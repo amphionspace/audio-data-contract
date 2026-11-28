@@ -2494,3 +2494,164 @@
       ID，用于报告干净子集。主要重合：AISHELL-1 test 96%、AISHELL-3 test 74%、MagicData test 60% 的句子出现在训练里（朗读语料跨划分复用提示句：aishell2 train、hw_sft train_hotwords）。警务词条集（police_terms_single_train 与 police_terms_single test 共享词条）按设计如此，不算泄露。不删任何版本里的记录。运行目录 /workspace/workspace/mingdong/data/amphiondata/contamination-20261128（README.md、scan.py、summarize.py、coverage.py、test_side.py）。'
     run_dir: /workspace/workspace/mingdong/data/amphiondata/contamination-20261128
     owner: mingdong
+- schema_version: dataset-catalog/2.0
+  dataset_id: eval_overlap
+  version: source-v1-20261128
+  languages:
+  - zh
+  tasks:
+  - asr
+  artifacts:
+  - name: train-wenetspeech_chuan--clean-qwen3-asr-v1-20261023--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/source-v1-20261128/training/wenetspeech_chuan@clean-qwen3-asr-v1-20261023@train.txt
+    expected_bytes: 4215512
+    sha256: 37f2e10758fb2eb476be60a37c5080b928b4fd50252259597079f4bdba25ca43
+    metadata:
+      record_count: 93790
+      description: wenetspeech_chuan@clean-qwen3-asr-v1-20261023@train 中来自四川话测试集视频的训练切片 ID（93,790 条 / 122.0 h，其中与测试语音是同一段音频的 522 条），按 lhotse 切片 ID 给出，可作排除名单
+  - name: train-wenetspeech_chuan--extracted-20261021--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/source-v1-20261128/training/wenetspeech_chuan@extracted-20261021@train.txt
+    expected_bytes: 5379411
+    sha256: 4a93027101a07c5b7bd23c319e293873422a900ced9abe6daa4edca2890c83ca
+    metadata:
+      record_count: 119560
+      description: wenetspeech_chuan@extracted-20261021@train 中来自四川话测试集视频的训练切片 ID（119,560 条 / 141.0 h，其中与测试语音是同一段音频的 665 条），按 lhotse 切片 ID 给出，可作排除名单
+  - name: train-wenetspeech_chuan--icefall-20260908--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/source-v1-20261128/training/wenetspeech_chuan@icefall-20260908@train.txt
+    expected_bytes: 5379411
+    sha256: 4a93027101a07c5b7bd23c319e293873422a900ced9abe6daa4edca2890c83ca
+    metadata:
+      record_count: 119560
+      description: wenetspeech_chuan@icefall-20260908@train 中来自四川话测试集视频的训练切片 ID（119,560 条 / 141.0 h，其中与测试语音是同一段音频的 665 条），按 lhotse 切片 ID 给出，可作排除名单
+  - name: train-wenetspeech_chuan--legacy-20260804--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/source-v1-20261128/training/wenetspeech_chuan@legacy-20260804@train.txt
+    expected_bytes: 5379411
+    sha256: 4a93027101a07c5b7bd23c319e293873422a900ced9abe6daa4edca2890c83ca
+    metadata:
+      record_count: 119560
+      description: wenetspeech_chuan@legacy-20260804@train 中来自四川话测试集视频的训练切片 ID（119,560 条 / 141.0 h，其中与测试语音是同一段音频的 665 条），按 lhotse 切片 ID 给出，可作排除名单
+  - name: train-wenetspeech_chuan--qwen3-asr-full-v1-20261023--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/source-v1-20261128/training/wenetspeech_chuan@qwen3-asr-full-v1-20261023@train.txt
+    expected_bytes: 5379411
+    sha256: 4a93027101a07c5b7bd23c319e293873422a900ced9abe6daa4edca2890c83ca
+    metadata:
+      record_count: 119560
+      description: wenetspeech_chuan@qwen3-asr-full-v1-20261023@train 中来自四川话测试集视频的训练切片 ID（119,560 条 / 141.0 h，其中与测试语音是同一段音频的 665 条），按 lhotse 切片 ID 给出，可作排除名单
+  - name: test-police_asr_unified--icefall-20260908--test-v6-test-instr
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/source-v1-20261128/test-side/police_asr_unified@icefall-20260908@test.v6-test-instr.txt
+    expected_bytes: 622656
+    sha256: 91bec1e30c22f3d40cfb690c5566cbc9da47da4f549cb7e2cc51eefb2e7d3a42
+    metadata:
+      record_count: 9729
+      description: police_asr_unified test 中 V6 留在测试集、police_v6_test_instr_train 训练过的 5 组指令的记录 ID（9,729 条：infrared_off 1,601、ai_distance_auto 2,075、volume_min 2,319、delay_300s 1,037、dim_recorder 2,697），用了该训练集时这几组要分开看
+  - name: test-police_asr_unified--v1-20261009--test-v6-test-instr
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/source-v1-20261128/test-side/police_asr_unified@v1-20261009@test.v6-test-instr.txt
+    expected_bytes: 574011
+    sha256: 7800350cba75d4e498af42db018e4c9d75abc974d3ee8eeb076e65bc17ca3759
+    metadata:
+      record_count: 9729
+      description: police_asr_unified test 中 V6 留在测试集、police_v6_test_instr_train 训练过的 5 组指令的记录 ID（9,729 条：infrared_off 1,601、ai_distance_auto 2,075、volume_min 2,319、delay_300s 1,037、dim_recorder 2,697），用了该训练集时这几组要分开看
+  - name: test-police_v6_8h--icefall-20260908--test-v6-test-instr
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/source-v1-20261128/test-side/police_v6_8h@icefall-20260908@test.v6-test-instr.txt
+    expected_bytes: 530468
+    sha256: eea0bb81f7f1f250cbcbe7459ecebde97e06ae2448e33eaa057ec209e1317610
+    metadata:
+      record_count: 9146
+      description: police_v6_8h test 中 V6 留在测试集、police_v6_test_instr_train 训练过的 5 组指令的记录 ID（9,146 条：volume_min 2,164、infrared_off 1,425、ai_distance_auto 2,031、dim_recorder 2,541、delay_300s 985），用了该训练集时这几组要分开看
+  - name: test-police_v6_8h--v6-8h-20260915--test-v6-test-instr
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/source-v1-20261128/test-side/police_v6_8h@v6-8h-20260915@test.v6-test-instr.txt
+    expected_bytes: 512176
+    sha256: 830f2cbac14f8d0fb5272cbd6698c3a3709fcc7d8aa9fc15b7fe1fa13b8d8edb
+    metadata:
+      record_count: 9146
+      description: police_v6_8h test 中 V6 留在测试集、police_v6_test_instr_train 训练过的 5 组指令的记录 ID（9,146 条：volume_min 2,164、infrared_off 1,425、ai_distance_auto 2,031、dim_recorder 2,541、delay_300s 985），用了该训练集时这几组要分开看
+  - name: test-police_v6_expanded--icefall-20260908--test-v6-test-instr
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/source-v1-20261128/test-side/police_v6_expanded@icefall-20260908@test.v6-test-instr.txt
+    expected_bytes: 37312
+    sha256: 7d99f84d3e5eaa809bcee80e0946b80f80702c3eda2ed56e31dc5138713c09ea
+    metadata:
+      record_count: 583
+      description: police_v6_expanded test 中 V6 留在测试集、police_v6_test_instr_train 训练过的 5 组指令的记录 ID（583 条：infrared_off 176、delay_300s 52、ai_distance_auto 44、dim_recorder 156、volume_min 155），用了该训练集时这几组要分开看
+  - name: test-police_v6_expanded--v6-expanded-20260915--test-v6-test-instr
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/source-v1-20261128/test-side/police_v6_expanded@v6-expanded-20260915@test.v6-test-instr.txt
+    expected_bytes: 39644
+    sha256: 1fb2657514dc14bd0e1141e14b845d7df6a63608d10b10fa209fa0e7c27fc368
+    metadata:
+      record_count: 583
+      description: police_v6_expanded test 中 V6 留在测试集、police_v6_test_instr_train 训练过的 5 组指令的记录 ID（583 条：infrared_off 176、delay_300s 52、ai_distance_auto 44、dim_recorder 156、volume_min 155），用了该训练集时这几组要分开看
+  - name: test-wenetspeech_chuan--eval-20261012--test_easy-same-audio
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/source-v1-20261128/test-side/wenetspeech_chuan@eval-20261012@test_easy.same-audio.txt
+    expected_bytes: 41484
+    sha256: 67de3b8e20a8e3f008181e13d1c3d0d3642ccf3bc525cb6e0baea125187f885e
+    metadata:
+      record_count: 604
+      description: 四川话测试集 test_easy 中与训练切片是同一段音频（编号相同）的测试记录 ID（共 6,981 条，此类 604 条；视频不在训练集的只有 20 条）
+  - name: test-wenetspeech_chuan--eval-20261012--test_easy-same-video
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/source-v1-20261128/test-side/wenetspeech_chuan@eval-20261012@test_easy.same-video.txt
+    expected_bytes: 480281
+    sha256: c931d6d30de703f0bc6cedf1926289f8d035e63371f65cf06384a4d6fed0451b
+    metadata:
+      record_count: 6961
+      description: 四川话测试集 test_easy 中所属视频在训练集里有切片的测试记录 ID（共 6,981 条，此类 6,961 条；视频不在训练集的只有 20 条）
+  - name: test-wenetspeech_chuan--eval-20261012--test_hard-same-audio
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/source-v1-20261128/test-side/wenetspeech_chuan@eval-20261012@test_hard.same-audio.txt
+    expected_bytes: 4212
+    sha256: bcc7a85839baffb18e0e588c8b1c9bfab8b77085670e4dd4bbccfe51dce600fd
+    metadata:
+      record_count: 61
+      description: 四川话测试集 test_hard 中与训练切片是同一段音频（编号相同）的测试记录 ID（共 1,392 条，此类 61 条；视频不在训练集的只有 25 条）
+  - name: test-wenetspeech_chuan--eval-20261012--test_hard-same-video
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/source-v1-20261128/test-side/wenetspeech_chuan@eval-20261012@test_hard.same-video.txt
+    expected_bytes: 94466
+    sha256: 55bd04ff854f2653c0d860e6ab307e575073c309276f03af004f2c8c5da22975
+    metadata:
+      record_count: 1367
+      description: 四川话测试集 test_hard 中所属视频在训练集里有切片的测试记录 ID（共 1,392 条，此类 1,367 条；视频不在训练集的只有 25 条）
+  - name: summary
+    kind: json-metadata
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/source-v1-20261128/summary.json
+    expected_bytes: 3064
+    sha256: 38bf82890479df42a9972644e259c0a121b18a15a723bd6da901dc8e25f9566f
+    metadata:
+      description: 四川话同音频/同视频统计、V6 五组指令在各测试集的条数
+  splits: {}
+  provenance:
+    summary: 按录音和视频来源的评测隔离名单：四川话测试集同视频、警务 V6 测试指令（标出不删）
+    status: complete
+    synthetic: none
+    owner: mingdong
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/contamination-20261128/source
+    description: 长期数据清洗计划 A 线（2026-11-28）。整句文本比对（oal-text-v1-20261128）查不出的三处已知重合，改按来源比。一、四川话：wenetspeech_chuan@eval-20261012 的 test_easy / test_hard 与 wenetspeech_chuan 各训练版本比，视频号取编号的第一段（测试 00959003782_4uZp9_2_10100、训练 1001_2680_32680）。测试集 4,827 个视频里 4,784 个在训练集里有切片；8,373 条测试语音中 665 条与训练切片是同一段音频（编号相同，其中 207 条两边文字也相同，其余训练侧是另一份自动标注），只有 45 条所属视频不在训练集里。训练侧每个版本列出来自测试视频的全部切片 （extracted-20261021：119,560 条 / 141.0 h，含同音频 665 条）。结论同 icefall 文档 finetune_small70m_police_v3_20261122.md：四川话的绝对字错率是"见过的视频"上的表现，偏乐观；用同一份训练数据的模型之间仍可比较；去掉同音频
+      665 条不改变比较结论。二、警务 V6：police_v6_test_instr_train@v1-20261123（及其 final-v4 版本）整份就是 V6 按语义指令组留在测试集的 5 条指令（dim_recorder、delay_300s、ai_distance_auto、infrared_off、volume_min，按 custom.split_group 对应），句子和说话人是新的。test-*.v6-test-instr 列出 police_v6_8h（9,146 条）、police_v6_expanded（583 条）、police_asr_unified（9,729 条）test 中这 5 组的记录；训练用了该集的模型，这几组要和其余组分开报。三、SPGISpeech 1.0 test：2026-11-25 构建 spgispeech2@hf-f4ce91de393c 时已按录音比过，没有同一录音，只有接线员开场白和安全港声明这类套话文本相同，记录在该版本的 metadata.spgispeech1_test_ids，这里不另列。评测侧 ID 按 amphion-eval 对
+      lhotse 样本的命名 <数据集>@<版本>:<划分>:<id>；训练侧为 lhotse 切片 ID。不删任何版本里的记录。脚本 /workspace/workspace/mingdong/data/amphiondata/contamination-20261128/source/source_lists.py、register_source.py。
