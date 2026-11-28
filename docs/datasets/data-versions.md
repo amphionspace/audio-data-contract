@@ -2553,6 +2553,18 @@ Emilia-YODAS 多语种 YouTube 语音
 
 - `emilia_yodas@tts-unified-v0.1`：音频编码字节存放在 Lance 表内；原始划分在 metadata_json.original_split，统一输出全部为 train。ASR 用 tts_lance.iter_asr_samples（tts-asr-rules/v1）读取，会排除原始 dev/test 等
 
+### eval_overlap
+
+训练文本与评测参考的同句名单（评测隔离，标出不删）
+
+语言：ar、en、es、ja、pt、zh · 任务：语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [eval_overlap@oal-text-v1-20261128](../../catalog/eval_overlap.yaml#L1) | — | 未登记 | 没有 |
+
+- `eval_overlap@oal-text-v1-20261128`：长期数据清洗计划 A 线第一次体检（2026-11-28）。训练侧：最近 7 天 /workspace/workspace/mingdong/repo/*/ 下修改过的 202 个训练配置的 572 个来源（88 个是注册表里没有的老 SOT 会议数据，读不到）；评测侧：amphion-eval 内置评测集的 2,028 个条目、353,043 句不同的参考。规则同 open-audio-llm PR #175：NFKC、小写、去掉非字词字符后整句相同，中文参考至少 8 字、其他语言至少 6 词。training-*：每个训练来源中与评测同句的记录 ID，配方按需用作 exclude_records（终版之间记录 ID 相同；lhotse 版本的 ID 带版本前缀，按版本给出）。test-*：测试集里句子出现在 11.17 任务混合与任务 29 回放（oal-clean-teacher runs/ts-overlap-20261119/configs/train-data-encreplay.yaml、-t29、train-data-asrreplay-t29.yaml 的来源并集）训练文本里的记录 ID，用于报告干净子集。主要重合：AISHELL-1 test 96%、AISHELL-3 test 74%、MagicData test 60% 的句子出现在训练里（朗读语料跨划分复用提示句：aishell2 train、hw_sft train_hotwords）。警务词条集（police_terms_single_train 与 police_terms_single test 共享词条）按设计如此，不算泄露。不删任何版本里的记录。运行目录 /workspace/workspace/mingdong/data/amphiondata/contamination-20261128（README.md、scan.py、summarize.py、coverage.py、test_side.py）
+
 ### farfield_speech_noise_1spk
 
 1–3 人远场人声噪声（Emilia 干声加混响）
