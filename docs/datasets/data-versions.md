@@ -3466,15 +3466,16 @@ AISHELL-1、LibriSpeech 合成的多人对话
 
 ### tts_crosslingual_enroll
 
-TS-ASR 训练用跨语言 TTS 注册音频
+—
 
 语言：en、zh · 任务：目标说话人语音识别
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
-| [tts_crosslingual_enroll@v1-20261110](../../catalog/tts_crosslingual_enroll.yaml#L2) | — | 未登记 | 没有 |
+| [tts_crosslingual_enroll@v2-20261110](../../catalog/tts_crosslingual_enroll.yaml#L37) | 10.9 | 已登记 | 没有 |
 
-- `tts_crosslingual_enroll@v1-20261110`：aishellmix 与 librimix train_1spk 各 1000 个训练目标说话人，以其一段真实注册音频为音色（Qwen3-TTS-12Hz-1.7B-Base，x-vector 模式）， 各合成 2 句另一种语言、2 句本语言，用作 TS-ASR 训练时的注册音频（目标在场与缺席都用，两种语言都有，使"合成"本身不成为线索）。 起因：ts_asr_crosslingual 上注册语言与混合段不同时真人漏识 18–39%。脚本 scripts/ts_benchmark/tts_training_enrollments.py
+- `tts_crosslingual_enroll@v2-20261110`：aishellmix 与 librimix train_1spk 各 1000 个训练目标说话人，以其一段 4–12 秒的真实注册片段为音色， 用 Qwen3-TTS-12Hz-1.7B-Base 上下文克隆（--voice icl：同时给出该片段的转写，即以它为混合段的 train_1spk 记录的标注）。 每人合成 2 句另一种语言、2 句本语言，用作 TS-ASR 训练时的注册音频。目标在场与缺席都用这些音频，两种语言都有，所以"合成"本身不会成为线索。 句子取自同一来源其他记录的标注，每句只用一次。 起因：ts_asr_crosslingual 上，注册语言与混合段不同时，真人漏识 18–39%。 质检：每条合成音频与音色来源片段算 ECAPA 余弦，保留 ≥ 0.5 的。 门槛高于不同说话人之间余弦的 p99（0.471，均值 0.111）；真人跨语言余弦均值 0.673。 7,879 条中保留 7,552 条 / 10.9 h，覆盖 1,995 个说话人。各类余弦均值：英文说话人说中文 0.674、中文说话人说英文 0.655、本语言 0.705 / 0.773。 没有做听审，也没有核对合成文本（注册音频的内容不进训练答案）。 取代 v1-20261110（x-vector 克隆，跨语言音色弱）。2026-11-09 生成，2026-11-28 登记转正。 音频与表格原样登记，路径相对版本目录。脚本 scripts/ts_benchmark/tts_training_enrollments.py（PR #186，--voice icl 为默认）
+- 已并入的旧版本：`tts_crosslingual_enroll@v1-20261110`（COS：没有）
 
 ### vitw
 
