@@ -1,0 +1,140 @@
+# 在线会议合成器的模板与素材库（音频训练时在线生成）。
+- schema_version: dataset-catalog/2.0
+  dataset_id: meeting_synth_zh
+  version: v1-20261031
+  languages:
+  - zh
+  tasks:
+  - speaker_attributed_asr
+  artifacts:
+  - name: material-audio
+    kind: source-directory
+    root_alias: meeting_synth_zh_v1
+    relative_path: material
+    metadata:
+      file_count: 1805
+      expected_bytes: 10975145032
+      tree_sha256: d6d006c2bdf277a8b3e6ac2de431b02c67e76ca32650b9bff5a1566216435db4
+      description: 素材音频：每场会议每人一条近讲 FLAC（AliMeeting、AISHELL-5）
+  - name: material
+    kind: jsonl-metadata
+    root_alias: meeting_synth_zh_v1
+    relative_path: material.jsonl.gz
+    expected_bytes: 11799459
+    sha256: 5b40c7c7f6e9ae37e56345f9ac06930e659e1f5784e37feaa684b60f37894dbf
+    metadata:
+      record_count: 261078
+      description: 素材句：会议、说话人、在近讲音轨里的起止、文本、与别人重叠的比例
+  - name: material-audio-index
+    kind: jsonl-metadata
+    root_alias: meeting_synth_zh_v1
+    relative_path: material-audio-index.jsonl.gz
+    expected_bytes: 30193
+    sha256: 2dfddc823c30223f1e538830572f833386add327946d1cc214238135aabe068d
+    metadata:
+      record_count: 1805
+  - name: templates
+    kind: jsonl-metadata
+    root_alias: meeting_synth_zh_v1
+    relative_path: templates.jsonl.gz
+    expected_bytes: 3328824
+    sha256: 9066b9e721cd1f9786d8a3e2fb8a574abd678bff2cbf774a42a3bbee176dc76a
+    metadata:
+      record_count: 911
+      description: 真实会议时间轴模板（谁在何时说、压着谁说）
+  - name: train_30s-records
+    kind: audio-records
+    root_alias: meeting_synth_zh_v1
+    relative_path: train_30s.jsonl.gz
+    expected_bytes: 5458685
+    sha256: 7001eb2af1290ab2167688bbbe6c6c87713f0b7112fe3025974f91c3d54f4e52
+    metadata:
+      record_count: 68995
+  - name: train_120s-records
+    kind: audio-records
+    root_alias: meeting_synth_zh_v1
+    relative_path: train_120s.jsonl.gz
+    expected_bytes: 5028347
+    sha256: 66f4448cca1a29ab5b1928aa4e9e13bf559911dabd7e265c9afe038b980c227d
+    metadata:
+      record_count: 17076
+  - name: train_300s-records
+    kind: audio-records
+    root_alias: meeting_synth_zh_v1
+    relative_path: train_300s.jsonl.gz
+    expected_bytes: 5233640
+    sha256: da9ae2eb04ef76e39b899e87d30b97ef78e5de4e88a22e3b11ac88f93cf16784
+    metadata:
+      record_count: 6578
+  - name: report
+    kind: json-metadata
+    root_alias: meeting_synth_zh_v1
+    relative_path: report.json
+    expected_bytes: 265602
+    sha256: 334f4dbad691b772d4543e8fc103cdcf954b8505df021305478a7bc62e8a1320
+    metadata:
+      description: 构建统计：模板与素材时长、各窗口数、对齐失败的音轨
+  splits:
+    material:
+      artifacts:
+        meeting_material:
+        - material
+        audio_index:
+        - material-audio-index
+    train_30s:
+      artifacts:
+        records:
+        - train_30s-records
+      statistics:
+        records: 68995
+        duration_hours: 575.0
+        duration_basis: Synthesized window duration
+    train_120s:
+      artifacts:
+        records:
+        - train_120s-records
+      statistics:
+        records: 17076
+        duration_hours: 569.2
+        duration_basis: Synthesized window duration
+    train_300s:
+      artifacts:
+        records:
+        - train_300s-records
+      statistics:
+        records: 6578
+        duration_hours: 548.2
+        duration_basis: Synthesized window duration
+  provenance:
+    summary: 在线合成会议的模板与素材库
+    status: complete
+    synthetic: speech
+    owner: mingdong
+    description: 在线会议合成器的素材库，训练时由 open-audio-llm 在线合成会议（catalog_dataset 的 online_meeting 来源，open_audio_llm.data.meeting_online）。以真实会议时间轴为模板：AliMeeting 167 场、AISHELL-4 176 场、AISHELL-5 568 场，共 295.1 h。每轮用另一场真实对话连续的近讲语音重新配音：素材
+      26.1 万句，AliMeeting 110.7 h、AISHELL-5 93.9 h。合成后再加真实房间冲激响应、各人音量差和会议室噪声。训练窗口 train_30s / 120s / 300s 的记录只写模板位置，音频在线生成。zh245 留出的 18 场会议不进池（provenance.holdout_excluded）。保真度检查、素材审计（之后排除了 49 场）和 AISHELL-5
+      听审见运行目录 README。2026-10-31 构建，当时只登记在版本目录的本地 catalog.jsonl（根别名 meeting_synth_zh_v1）；2026-11-28 补登进注册表，沿用同一根别名和相对路径，本地 catalog 照旧可用。构建脚本 runs/zh-diar-meeting-synth-20261031/scripts/build_meeting_pool.py。许可沿用
+      AliMeeting / AISHELL-4 / AISHELL-5 原条款。
+    sources:
+    - alimeeting_sdm_meeting_sot@real-meetings-v2-20261010
+    - aishell4_meeting_sot@real-meetings-v2-20261010
+    - aishell5_meeting_sot@far-mic-v1-20261010
+    holdout_excluded:
+    - 20200616_M_R001S07C01
+    - 20200620_M_R002S06C01
+    - 20200620_M_R002S08C01
+    - 20200621_M_R002S07C01
+    - 20200624_S_R001S06C01
+    - 20200630_S_R001S03C01
+    - 20200701_S_R001S03C01
+    - 20200714_M_R002S05C01
+    - 20200715_M_R002S07C01
+    - 20200808_S_R001S02C01
+    - R0008_M0050
+    - R0008_M0064
+    - R0008_M0073
+    - R0014_M0086
+    - R0014_M0087
+    - R1019_M1953
+    - R1019_M4035
+    - R1021_M4083
+    run_dir: /workspace/workspace/mingdong/repo/oal-audio-loop/runs/zh-diar-meeting-synth-20261031

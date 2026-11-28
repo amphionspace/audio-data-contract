@@ -1,0 +1,35 @@
+# 目标说话人识别串人诊断包（AISHELL-4 测试会议，诊断与评测用）。
+- schema_version: dataset-catalog/2.0
+  dataset_id: tsasr_cross_speaker_diag
+  version: v1-20261116
+  languages:
+  - zh
+  tasks:
+  - ts_asr
+  artifacts:
+  - name: pack
+    kind: diagnostic-pack
+    root_alias: aidc_data
+    relative_path: diagnostics/tsasr-cross-speaker-output-20261116
+    metadata:
+      file_count: 504
+      expected_bytes: 102739539
+      tree_sha256: 675ce5229a55d67d9464f9ef78cccfcee3218b0ffc88da11c0cda54255855048
+      description: README.md（结论与判定口径）、cases.jsonl（613 条 case）、enroll/ 与 mix/ 音频、rttm/ 人工标注、stats.json、replay.py 与 tools/（复现脚本）
+  splits:
+    cases:
+      artifacts:
+        pack:
+        - pack
+      task: ts_asr
+      statistics:
+        records: 613
+  provenance:
+    summary: 目标说话人识别串人诊断集
+    status: complete
+    synthetic: none
+    owner: mingdong
+    description: AmphionASR 目标说话人识别"目标人不在场时输出在场别人的话"的诊断包（2026-11-16），交给模型侧复现。取 AISHELL-4 测试集（Hugging Face argmaxinc/aishell-4）13 场会议远场第 0 通道，按 speaker-enroll 服务回放时实际发出的请求切段，并配干净的 5 秒注册音频。12 场留出会议里，不在场请求
+      8,787 次中有 335 次（3.8%）有输出；202 条 case 的输出和在场另一人的框相同，其中 198 条两人同性别。case 分四类：absent_dup 202、absent_other 166、overlap_dup 65、control 180。来自测试会议，只用于诊断和评测，不进训练。按原路径登记，文件不搬。AISHELL-4 许可 CC BY-SA 4.0。
+    sources:
+    - argmaxinc/aishell-4 (test)
