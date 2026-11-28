@@ -1691,6 +1691,18 @@ MagicData-RAMC 对话切窗的按人转写数据
 
 - 含派生版本（与源数据可能重叠）
 
+### meeting_synth_zh
+
+在线合成会议的模板与素材库
+
+语言：zh · 任务：带说话人标注的语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [meeting_synth_zh@v1-20261031](../../catalog/meeting_synth_zh.yaml#L2) | 1,692.4 | 部分划分 | 没有 |
+
+- `meeting_synth_zh@v1-20261031`：在线会议合成器的素材库，训练时由 open-audio-llm 在线合成会议（catalog_dataset 的 online_meeting 来源，open_audio_llm.data.meeting_online）。以真实会议时间轴为模板：AliMeeting 167 场、AISHELL-4 176 场、AISHELL-5 568 场，共 295.1 h。每轮用另一场真实对话连续的近讲语音重新配音：素材 26.1 万句，AliMeeting 110.7 h、AISHELL-5 93.9 h。合成后再加真实房间冲激响应、各人音量差和会议室噪声。训练窗口 train_30s / 120s / 300s 的记录只写模板位置，音频在线生成。zh245 留出的 18 场会议不进池（provenance.holdout_excluded）。保真度检查、素材审计（之后排除了 49 场）和 AISHELL-5 听审见运行目录 README。2026-10-31 构建，当时只登记在版本目录的本地 catalog.jsonl（根别名 meeting_synth_zh_v1）；2026-11-28 补登进注册表，沿用同一根别名和相对路径，本地 catalog 照旧可用。构建脚本 runs/zh-diar-meeting-synth-20261031/scripts/build_meeting_pool.py。许可沿用 AliMeeting / AISHELL-4 / AISHELL-5 原条款
+
 ### mir1k
 
 中文流行歌卡拉 OK 片段，人声伴奏分轨（MIR-1K）
@@ -2045,6 +2057,18 @@ TAL 中文语音识别数据
 | [ts_asr_playback@v1-20261022](../../catalog/ts_asr_playback.yaml#L1) | 3.4 | 已登记 | 没有 |
 
 - `ts_asr_playback@v1-20261022`：目标说话人 ASR 评测集：由 AISHELL-3、KeSpeech、MagicData、AISHELL-2、AISHELL-1 的官方 test 划分合成，覆盖注册音频劣化、目标说话人进场离场与缺席、纯噪声、环境与设备。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe.yaml
+
+### tsasr_cross_speaker_diag
+
+目标说话人识别串人诊断集
+
+语言：zh · 任务：目标说话人语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [tsasr_cross_speaker_diag@v1-20261116](../../catalog/tsasr_cross_speaker_diag.yaml#L2) | — | 未登记 | 没有 |
+
+- `tsasr_cross_speaker_diag@v1-20261116`：AmphionASR 目标说话人识别"目标人不在场时输出在场别人的话"的诊断包（2026-11-16），交给模型侧复现。取 AISHELL-4 测试集（Hugging Face argmaxinc/aishell-4）13 场会议远场第 0 通道，按 speaker-enroll 服务回放时实际发出的请求切段，并配干净的 5 秒注册音频。12 场留出会议里，不在场请求 8,787 次中有 335 次（3.8%）有输出；202 条 case 的输出和在场另一人的框相同，其中 198 条两人同性别。case 分四类：absent_dup 202、absent_other 166、overlap_dup 65、control 180。来自测试会议，只用于诊断和评测，不进训练。按原路径登记，文件不搬。AISHELL-4 许可 CC BY-SA 4.0
 
 ### vitw_zh_far_asr
 
@@ -2681,6 +2705,20 @@ Emilia-YODAS 多语种 YouTube 语音
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [indicvoices@hf-c96f9088f138](../../catalog/multilingual_multispeaker.yaml#L164) | — | 未登记 | 快照 20260914 |
+
+### lookalike_table
+
+TS 在线混合用的相近说话人查表
+
+语言：en、zh · 任务：目标说话人语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [lookalike_table@v1-20261108](../../catalog/lookalike_table.yaml#L2) | — | 未登记 | 没有 |
+| [lookalike_table@v2-samecorpus-20261108](../../catalog/lookalike_table.yaml#L54) | — | 未登记 | 没有 |
+
+- `lookalike_table@v1-20261108`：每条注册音频在干扰人片段池里余弦最高的 32 个片段，供 open-audio-llm 在线 TS 混合挑"声音相近的干扰人"（训练配置的 lookalike_table，按文件路径引用，所以文件留在 /workspace/data/lookalike/v1-20261108/ 原处）。注册音频来自 librimix@960-current-audio-record-20260910-punc-20261102 与 aishellmix@pack3-current-audio-record-20260910-punc-20261102 的 train_1spk；候选来自 ts_interference_pool@v3-20261018 的 en / zh 划分（干扰人片段池）。嵌入用 WeSpeaker ECAPA-TDNN512-LM（ONNX，TS 评测集挑相近负样本用的同一模型），每段最多取前 6 秒；余弦 ≥ 0.75 的候选多半是同一人，跳过，避免目标缺席的混合被标错。构建脚本 open-audio-llm scripts/build_lookalike_table.py，读取代码 open_audio_llm.data.lookalike。2026-11-08 构建，2026-11-28 补登记；同目录 SHA256SUMS 与登记的 sha256 一致
+- `lookalike_table@v2-samecorpus-20261108`：每条注册音频在同一语料其他说话人里余弦最高的 32 个片段，供 open-audio-llm 在线 TS 混合挑"声音相近的干扰人"（训练配置的 lookalike_table，按文件路径引用，所以文件留在 /workspace/data/lookalike/v2-samecorpus-20261108/ 原处）。注册音频来自 librimix@960-current-audio-record-20260910-punc-20261102 与 aishellmix@pack3-current-audio-record-20260910-punc-20261102 的 train_1spk；候选来自 同一语料本身（librimix / aishellmix train_1spk 的其他说话人，说话人按 `^([^_-]+)` 取）。嵌入用 WeSpeaker ECAPA-TDNN512-LM（ONNX，TS 评测集挑相近负样本用的同一模型），每段最多取前 6 秒；余弦 ≥ 0.75 的候选多半是同一人，跳过，避免目标缺席的混合被标错。构建脚本 open-audio-llm scripts/build_lookalike_table.py，读取代码 open_audio_llm.data.lookalike。2026-11-08 构建，2026-11-28 补登记；同目录 SHA256SUMS 与登记的 sha256 一致
 
 ### meeting_benchmark
 

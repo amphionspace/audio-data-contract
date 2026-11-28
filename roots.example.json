@@ -3,6 +3,7 @@
   "dingqiao_meeting": "/path/to/dingqiao-meeting-20260918",
   "dns5_noise_rir": "/path/to/dns5",
   "open_asr_leaderboard": "/workspace/data/datasets/open_asr_leaderboard",
+  "meeting_synth_zh_v1": "/workspace/data/datasets/meeting_synth_zh/versions/v1-20261031",
   "open_noise": "/path/to/noise_open",
   "alimeeting_far_raw": "/data/alimeeting/original/far",
   "audio_data_contract": "/path/to/audio-data-contract",

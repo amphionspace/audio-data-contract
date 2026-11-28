@@ -1,0 +1,103 @@
+# TS 在线混合用的相近说话人查表（npz，按文件路径被训练配置引用，文件不搬）。
+- schema_version: dataset-catalog/2.0
+  dataset_id: lookalike_table
+  version: v1-20261108
+  languages:
+  - en
+  - zh
+  tasks:
+  - ts_asr
+  artifacts:
+  - name: en-table
+    kind: lookalike-table
+    root_alias: aidc_data
+    relative_path: lookalike/v1-20261108/lookalike-en-librimix.npz
+    expected_bytes: 129605178
+    sha256: 289d889870847c4d8fe2f7fb7c6a5802db416045139b734d446942d794eeb280
+    metadata:
+      description: librimix train_1spk 的 175,006 条注册音频；npz 键 enroll_ids、pool_ids、neighbors（int32，每行 32 个 pool 下标）、cosines（float16）、meta（构建参数 JSON）
+  - name: zh-table
+    kind: lookalike-table
+    root_alias: aidc_data
+    relative_path: lookalike/v1-20261108/lookalike-zh-aishellmix.npz
+    expected_bytes: 174591498
+    sha256: 0cb7f08a2236955413ab5f29ca9353b6fce86bc02855813c8789a478392343c4
+    metadata:
+      description: aishellmix train_1spk 的 206,851 条注册音频；npz 键 enroll_ids、pool_ids、neighbors（int32，每行 32 个 pool 下标）、cosines（float16）、meta（构建参数 JSON）
+  splits:
+    en:
+      artifacts:
+        lookalike_table:
+        - en-table
+      task: ts_asr
+      statistics:
+        records: 175006
+    zh:
+      artifacts:
+        lookalike_table:
+        - zh-table
+      task: ts_asr
+      statistics:
+        records: 206851
+  provenance:
+    summary: TS 在线混合用的相近说话人查表
+    status: complete
+    synthetic: none
+    owner: mingdong
+    description: 每条注册音频在干扰人片段池里余弦最高的 32 个片段，供 open-audio-llm 在线 TS 混合挑"声音相近的干扰人"（训练配置的 lookalike_table，按文件路径引用，所以文件留在 /workspace/data/lookalike/v1-20261108/ 原处）。注册音频来自 librimix@960-current-audio-record-20260910-punc-20261102
+      与 aishellmix@pack3-current-audio-record-20260910-punc-20261102 的 train_1spk；候选来自 ts_interference_pool@v3-20261018 的 en / zh 划分（干扰人片段池）。嵌入用 WeSpeaker ECAPA-TDNN512-LM（ONNX，TS 评测集挑相近负样本用的同一模型），每段最多取前
+      6 秒；余弦 ≥ 0.75 的候选多半是同一人，跳过，避免目标缺席的混合被标错。构建脚本 open-audio-llm scripts/build_lookalike_table.py，读取代码 open_audio_llm.data.lookalike。2026-11-08 构建，2026-11-28 补登记；同目录 SHA256SUMS 与登记的 sha256 一致。
+    sources:
+    - librimix@960-current-audio-record-20260910-punc-20261102
+    - aishellmix@pack3-current-audio-record-20260910-punc-20261102
+    - ts_interference_pool@v3-20261018
+- schema_version: dataset-catalog/2.0
+  dataset_id: lookalike_table
+  version: v2-samecorpus-20261108
+  languages:
+  - en
+  - zh
+  tasks:
+  - ts_asr
+  artifacts:
+  - name: en-table
+    kind: lookalike-table
+    root_alias: aidc_data
+    relative_path: lookalike/v2-samecorpus-20261108/samecorpus-en-librimix.npz
+    expected_bytes: 123206746
+    sha256: 0284d21c46d7b2583eadfbee0fed9f4775bad1362ab0422a9a1149c02f10f03a
+    metadata:
+      description: librimix train_1spk 的 175,006 条注册音频；npz 键 enroll_ids、pool_ids、neighbors（int32，每行 32 个 pool 下标）、cosines（float16）、meta（构建参数 JSON）
+  - name: zh-table
+    kind: lookalike-table
+    root_alias: aidc_data
+    relative_path: lookalike/v2-samecorpus-20261108/samecorpus-zh-aishellmix.npz
+    expected_bytes: 145625642
+    sha256: 94596fbda3d98e1d36b61d9b4644022a613a98fd895895a9a1beaea49334fb29
+    metadata:
+      description: aishellmix train_1spk 的 206,851 条注册音频；npz 键 enroll_ids、pool_ids、neighbors（int32，每行 32 个 pool 下标）、cosines（float16）、meta（构建参数 JSON）
+  splits:
+    en:
+      artifacts:
+        lookalike_table:
+        - en-table
+      task: ts_asr
+      statistics:
+        records: 175006
+    zh:
+      artifacts:
+        lookalike_table:
+        - zh-table
+      task: ts_asr
+      statistics:
+        records: 206851
+  provenance:
+    status: complete
+    synthetic: none
+    owner: mingdong
+    description: 每条注册音频在同一语料其他说话人里余弦最高的 32 个片段，供 open-audio-llm 在线 TS 混合挑"声音相近的干扰人"（训练配置的 lookalike_table，按文件路径引用，所以文件留在 /workspace/data/lookalike/v2-samecorpus-20261108/ 原处）。注册音频来自 librimix@960-current-audio-record-20260910-punc-20261102
+      与 aishellmix@pack3-current-audio-record-20260910-punc-20261102 的 train_1spk；候选来自 同一语料本身（librimix / aishellmix train_1spk 的其他说话人，说话人按 `^([^_-]+)` 取）。嵌入用 WeSpeaker ECAPA-TDNN512-LM（ONNX，TS 评测集挑相近负样本用的同一模型），每段最多取前
+      6 秒；余弦 ≥ 0.75 的候选多半是同一人，跳过，避免目标缺席的混合被标错。构建脚本 open-audio-llm scripts/build_lookalike_table.py，读取代码 open_audio_llm.data.lookalike。2026-11-08 构建，2026-11-28 补登记；同目录 SHA256SUMS 与登记的 sha256 一致。
+    sources:
+    - librimix@960-current-audio-record-20260910-punc-20261102
+    - aishellmix@pack3-current-audio-record-20260910-punc-20261102
