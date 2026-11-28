@@ -127,6 +127,36 @@
 两边按 `<namespace>:<键>` 比较。`audio-data-contract check-holdout catalog <dataset_id> <version> <split> --roots roots.json` 统计一个划分里有多少记录用到留出键，有重叠时退出码为 1。Python 侧用 `load_holdouts(catalog, roots)` 和 `record_source_keys(record, source_key_specs(spec, split))`；open-audio-llm 训练读取时据此自动去掉这些记录，不再需要逐个配置排除清单。两项声明放在 `provenance` 里，是因为旧版读取器会拒绝未知的顶层字段，但接受任何 `provenance`。
 协议不包含任何训练框架专用字段；选用哪个声道、是否建模标点等读取策略由各训练项目自己决定。
 
+## 评测隔离：同句检查
+
+来源键只能查出同一段录音。同一句话换了人、换了录音（例如朗读语料在各划分之间复用提示句）就查不出来，要按文本比。登记含文本的新版本时，用 `scripts/eval_overlap/check_text.py` 查一遍。
+
+规则同 `eval_overlap@oal-text-v1-20261128`：NFKC、转小写、去掉非字词字符后整句相同；中文参考至少 8 字，其他语言至少 6 词。
+
+- **新训练版本**：和 amphion-eval 内置评测集的全部参考比，列出文本与评测参考相同的记录 ID。
+
+  ```bash
+  python scripts/eval_overlap/check_text.py train catalog <dataset_id> <version> --roots roots.json \
+      --eval-sets <amphion-eval>/src/amphion_eval/defaults/eval-sets --out <运行目录>/eval-overlap
+  ```
+
+  有重合时：
+  - 把名单作为 `record-id-list` 产物登记在同一版本里；
+  - 在 `provenance` 写明条数和主要来自哪些评测集；
+  - 名单由训练配方用作 `exclude_records`，不从版本里删记录。
+
+  名单里的记录 ID 是 open-audio-llm 读取时匹配的写法：records 用原 `id`，由 lhotse supervisions 或 cuts 构建的划分用 `<dataset_id>@<version>:<split>:<supervision id>`。
+- **新评测集**：和指定训练配置（`train:` 列表）里的来源比，列出句子在训练文本里出现过的测试记录 ID，用于单独报干净子集上的成绩。
+
+  ```bash
+  python scripts/eval_overlap/check_text.py eval catalog <dataset_id> <version> --split <split> --roots roots.json \
+      --configs <训练配置>... --out <运行目录>/eval-overlap
+  ```
+
+按录音或视频来源才能发现的重合（同一视频切出的训练和测试片段等），用上一节的来源键声明；做不到时登记来源名单，先例是 `eval_overlap@source-v1-20261128`。
+
+## 登记检查
+
 登记新版本时，在能访问数据的机器上运行 `audio-data-contract check-registration catalog <dataset_id> <version> --roots roots.json`。它检查：`audio-index` 中出现的每个 `root_alias` 都已在 `roots.json` 配置；每个索引按固定种子抽样 `--sample` 条（默认 20），确认文件存在且能读到头部；声明了 `sha256` 或 `metadata.tree_sha256` 的产物校验值一致。有问题时逐条列出并以非零状态退出。只检查当次新增的版本，必须指定数据集和版本。
 
 `check-dangling` 对所有未停用版本做同样的存在性检查（不校验哈希），用于清理数据后确认没有索引指向空地址；删除或移动已登记数据前必须按[固定流程](../docs/guides/retire-data.md)先跑 `find-dependents`、停用或替换依赖方。
