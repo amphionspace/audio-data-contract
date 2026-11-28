@@ -267,6 +267,18 @@ AR 眼镜嘈杂餐厅多人对话（EasyCom）
 
 - `edacc@datashare-v1.0`：爱丁堡大学的 Edinburgh International Accents of English Corpus V1.0：朋友之间的视频通话双人对话，共 122 位说话人，口音覆盖多种 一语和二语英语，76 个录音、35.6 小时，32 kHz 单声道。官方只划分 dev（36 个录音、62 人）和 test（40 个录音、60 人），用作评测； Kaldi 风格的 segments、text、utt2spk 和 stm（共 19,137 段人工转写，带 <laugh>、<overlap> 等标记），linguistic_background.csv 是每位说话人的语言背景。说话人还各朗读了一段控制文本，在 stm 里标为 IGNORE_TIME_SEGMENT_IN_SCORING，评分时要排除。 dev/conv.list 里的 EDACC-C33_P2 和 EDACC-C46 与实际文件不符（音频是 C33_P1、C46_P1、C46_P2），以 segments 引用的录音为准。 DataShare 上的旧记录（hdl 10283/4836）已标为被取代并撤回，本条取的是 2025-04 的 V1.0；HF 上 edinburghcstr/edacc 是更早的转存。 CC BY-SA 4.0
 
+### emilia2_en_dialogue_diarize
+
+Emilia2 英文对话的说话人日志伪标签
+
+语言：en · 任务：diarization、带说话人标注的语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [emilia2_en_dialogue_diarize@moss-transcribe-diarize-0.9B](../../catalog/emilia2_en_dialogue_diarize.yaml#L3) | — | 未登记 | 没有 |
+
+- `emilia2_en_dialogue_diarize@moss-transcribe-diarize-0.9B`：Emilia2 m4a-128k 英文对话（≥120 秒，共 139,933 条 / 25,000 h）按录音抽约 8,000 h，流程同 emilia2_zh_dialogue_diarize@moss-transcribe-diarize-0.9B：本地 MOSS-Transcribe-Diarize 0.9B 整条打说话人和文本，粗筛 ≥2 人且每人 ≥5 秒；在停顿处切 30–120 秒窗口，Qwen3-ASR-1.7B 英文整窗核对（WER ≤ 15%，不计重叠处），与 Emilia2 自带的带时间短句比对说话人（拆分比例 ≤ 0.2），被并人的窗口剔除。Emilia2 英文对话自带的整段文本没有逐轮时间，带时间的短句只覆盖约 44% 的音频，所以要重新打。音频引用 emilia2@extracted-enzh-flac16k-20261012 的 16 kHz FLAC。构建中
+
 ### emilia_en
 
 Emilia 英语野外语音（已清洗）

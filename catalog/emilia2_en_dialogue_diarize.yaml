@@ -1,0 +1,38 @@
+# 占位登记：Emilia2 英文多人对话的说话人日志伪标签，2026-11-28。open-audio-llm 任务 31 的英文"一人先独白再换人"片段（task31-dialog-real-en）从这里切。
+# 构建中，进度见状态文件。
+- schema_version: dataset-catalog/2.0
+  dataset_id: emilia2_en_dialogue_diarize
+  version: moss-transcribe-diarize-0.9B
+  languages:
+    - en
+  tasks:
+    - diarization
+    - speaker_attributed_asr
+  aliases: []
+  artifacts:
+    - name: preparation_state
+      kind: dataset-state
+      root_alias: aidc_data
+      relative_path: datasets/emilia2_en_dialogue_diarize/versions/moss-transcribe-diarize-0.9B/state.json
+  splits:
+    train_120s:
+      artifacts:
+        preparation_state:
+          - preparation_state
+      provenance:
+        preparation_status: building
+  provenance:
+    preparation_status: building
+    owner: mingdong
+    summary: Emilia2 英文对话的说话人日志伪标签
+    description: >-
+      Emilia2 m4a-128k 英文对话（≥120 秒，共 139,933 条 / 25,000 h）按录音抽约 8,000 h，流程同 emilia2_zh_dialogue_diarize@moss-transcribe-diarize-0.9B：本地 MOSS-Transcribe-Diarize 0.9B 整条打说话人和文本，粗筛 ≥2 人且每人 ≥5 秒；在停顿处切 30–120 秒窗口，Qwen3-ASR-1.7B 英文整窗核对（WER ≤ 15%，不计重叠处），与 Emilia2 自带的带时间短句比对说话人（拆分比例 ≤ 0.2），被并人的窗口剔除。Emilia2 英文对话自带的整段文本没有逐轮时间，带时间的短句只覆盖约 44% 的音频，所以要重新打。音频引用 emilia2@extracted-enzh-flac16k-20261012 的 16 kHz FLAC。构建中。
+    source: emilia2@extracted-enzh-flac16k-20261012
+    source_dataset: emilia2
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/emilia2-en-dialogue-diarize-20261128
+    source_keys:
+      - namespace: emilia2
+        fields:
+          - id
+          - metadata.recording_id
+        pattern: '(?<![0-9a-f])[0-9a-f]{16}(?![0-9a-f])'
