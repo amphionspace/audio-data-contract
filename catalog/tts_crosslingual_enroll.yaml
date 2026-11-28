@@ -1,4 +1,4 @@
-# 占位登记：TS-ASR 训练用的跨语言 TTS 注册音频（训练目标说话人的音色说另一种语言），生成中，进度见状态文件。
+# TS-ASR 训练用的跨语言 TTS 注册音频（训练目标说话人的音色说另一种语言）。v1 是未转正的 x-vector 版本，由 v2（上下文克隆）取代。
 - schema_version: dataset-catalog/2.0
   dataset_id: tts_crosslingual_enroll
   version: v1-20261110
@@ -19,14 +19,101 @@
         preparation_state:
           - preparation_state
       provenance:
-        preparation_status: building
+        preparation_status: superseded
   provenance:
-    preparation_status: building
+    preparation_status: superseded
+    superseded_by: tts_crosslingual_enroll@v2-20261110
     owner: mingdong
     summary: TS-ASR 训练用跨语言 TTS 注册音频
     description: >-
       aishellmix 与 librimix train_1spk 各 1000 个训练目标说话人，以其一段真实注册音频为音色（Qwen3-TTS-12Hz-1.7B-Base，x-vector 模式），
       各合成 2 句另一种语言、2 句本语言，用作 TS-ASR 训练时的注册音频（目标在场与缺席都用，两种语言都有，使"合成"本身不成为线索）。
       起因：ts_asr_crosslingual 上注册语言与混合段不同时真人漏识 18–39%。脚本 scripts/ts_benchmark/tts_training_enrollments.py。
+      未转正（2026-11-28 收尾）：x-vector 只给音色向量，英文说话人克隆说中文与本人的 ECAPA 余弦均值只有 0.49
+      （真人跨语言 0.673）；按余弦 ≥ 0.45 保留 7,239 / 7,992 条，但不同说话人之间余弦的 p99 是 0.475，这道门槛分不开同一人和不同人。
+      同日改用上下文克隆重做，即 v2-20261110；本版本的音频和 qc.json 留在版本目录，不再使用。
+    source: aishellmix@pack3-current-audio-record-20260910, librimix@960-current-audio-record-20260910, Qwen3-TTS-12Hz-1.7B-Base
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ts-asr-crosslingual-20261109
+- schema_version: dataset-catalog/2.0
+  dataset_id: tts_crosslingual_enroll
+  version: v2-20261110
+  languages:
+    - zh
+    - en
+  tasks:
+    - ts_asr
+  aliases: []
+  artifacts:
+    - name: audio
+      kind: source-directory
+      root_alias: aidc_data
+      relative_path: datasets/tts_crosslingual_enroll/versions/v2-20261110/audio
+      metadata:
+        file_count: 7879
+        expected_bytes: 667738279
+        tree_sha256: edf197ff60f8299d56279a6694a2eb2c36eeb612b51461e9524004b49b7be667
+        description: 每个说话人一个子目录，16 kHz FLAC；含未通过质检的 327 条
+    - name: enrollments
+      kind: jsonl-metadata
+      root_alias: aidc_data
+      relative_path: datasets/tts_crosslingual_enroll/versions/v2-20261110/utterances-qc.jsonl.gz
+      expected_bytes: 476478
+      sha256: a22ea40fb6f23482a773711eb4d0b42846fed74626053542e57dbfc9321aa6f8
+      metadata:
+        record_count: 7552
+        description: 通过质检的注册音频，每行 id、speaker（<dataset>:<id>）、language、kind（cross / same）、text、duration、path（相对版本目录）、ref_path（音色来源的真实片段，相对 /workspace/data）、voice、voice_cos
+    - name: all-utterances
+      kind: jsonl-metadata
+      root_alias: aidc_data
+      relative_path: datasets/tts_crosslingual_enroll/versions/v2-20261110/utterances.jsonl.gz
+      expected_bytes: 460716
+      sha256: 4db484dcc48879b7ae68dc8f501915a91489034bad79a811235f656247d52567
+      metadata:
+        record_count: 7879
+        description: 质检前的全部合成条目（不含 voice_cos）
+    - name: qc
+      kind: json-metadata
+      root_alias: aidc_data
+      relative_path: datasets/tts_crosslingual_enroll/versions/v2-20261110/qc.json
+      expected_bytes: 487
+      sha256: 2f207f7607c2c81d454c0a6c7ef8716d6bfc9a1bd41d60cb13a20b2473a80039
+      metadata:
+        description: 质检统计：门槛、不同说话人余弦分布、各类保留数
+  splits:
+    train:
+      artifacts:
+        enrollments:
+          - enrollments
+        audio:
+          - audio
+      statistics:
+        records: 7552
+        speakers: 1995
+        duration_hours: 10.897
+        duration_basis: Synthesized enrollment clip duration (kept clips)
+        by_kind_language:
+          cross-zh: 1784
+          cross-en: 1847
+          same-zh: 1932
+          same-en: 1989
+      provenance:
+        preparation_status: complete
+  provenance:
+    preparation_status: complete
+    status: complete
+    synthetic: speech
+    owner: mingdong
+    description: >-
+      aishellmix 与 librimix train_1spk 各 1000 个训练目标说话人，以其一段 4–12 秒的真实注册片段为音色，
+      用 Qwen3-TTS-12Hz-1.7B-Base 上下文克隆（--voice icl：同时给出该片段的转写，即以它为混合段的 train_1spk 记录的标注）。
+      每人合成 2 句另一种语言、2 句本语言，用作 TS-ASR 训练时的注册音频。目标在场与缺席都用这些音频，两种语言都有，所以"合成"本身不会成为线索。
+      句子取自同一来源其他记录的标注，每句只用一次。
+      起因：ts_asr_crosslingual 上，注册语言与混合段不同时，真人漏识 18–39%。
+      质检：每条合成音频与音色来源片段算 ECAPA 余弦，保留 ≥ 0.5 的。
+      门槛高于不同说话人之间余弦的 p99（0.471，均值 0.111）；真人跨语言余弦均值 0.673。
+      7,879 条中保留 7,552 条 / 10.9 h，覆盖 1,995 个说话人。各类余弦均值：英文说话人说中文 0.674、中文说话人说英文 0.655、本语言 0.705 / 0.773。
+      没有做听审，也没有核对合成文本（注册音频的内容不进训练答案）。
+      取代 v1-20261110（x-vector 克隆，跨语言音色弱）。2026-11-09 生成，2026-11-28 登记转正。
+      音频与表格原样登记，路径相对版本目录。脚本 scripts/ts_benchmark/tts_training_enrollments.py（PR #186，--voice icl 为默认）。
     source: aishellmix@pack3-current-audio-record-20260910, librimix@960-current-audio-record-20260910, Qwen3-TTS-12Hz-1.7B-Base
     run_dir: /workspace/workspace/mingdong/data/amphiondata/ts-asr-crosslingual-20261109

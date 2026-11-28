@@ -1,0 +1,697 @@
+# 训练文本终版 v3（text-final-v3，2026-11-24）：v2 加规则 8（删掉没读的拉丁文括注，issue #299），规范见 docs/reference/training-text.md（v3）。
+# 生成脚本 scripts/text_final/build_v3.py；只有 fleurs_zh 有 v3，其余来源的 v2 或 v1 终版仍是终版。
+- schema_version: dataset-catalog/2.0
+  dataset_id: fleurs_zh
+  version: legacy-20260804-final-v3-20261124
+  languages:
+  - zh
+  tasks:
+  - asr
+  aliases: []
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/fleurs_zh/versions/legacy-20260804-final-v3-20261124/state.json
+  - name: train_rec_0
+    kind: lhotse-recordings
+    root_alias: aidc_data
+    relative_path: datasets/fleurs_zh/versions/legacy/manifests/fleurs_zh_recordings_train.jsonl.gz
+    expected_bytes: 37300
+    sha256: 92da0adf67f00505cdb8db3dfd1b318078338aa39029cc218f2bc2c70b025300
+  - name: train_sup_0
+    kind: lhotse-supervisions
+    root_alias: aidc_data
+    relative_path: datasets/fleurs_zh/versions/legacy-20260804-final-v3-20261124/text/train_sup_0.jsonl.gz
+    expected_bytes: 267943
+    sha256: 3ef784d5a3c5c00b7c6c8de1f1fb5905d90e58f9006a6840147179ef35a625d7
+  - name: dev_rec_0
+    kind: lhotse-recordings
+    root_alias: aidc_data
+    relative_path: datasets/fleurs_zh/versions/legacy/manifests/fleurs_zh_recordings_validation.jsonl.gz
+    expected_bytes: 4349
+    sha256: a822d5d937ad63f357713432b3690929b77e87cceaf42d348bce1867e5e654ab
+  - name: dev_sup_0
+    kind: lhotse-supervisions
+    root_alias: aidc_data
+    relative_path: datasets/fleurs_zh/versions/legacy/manifests/fleurs_zh_supervisions_validation.jsonl.gz
+    expected_bytes: 22076
+    sha256: ae524d27b47bb5328c0d6cfc08a119d90967f601ed50911b3d9c9f95288cb69f
+  - name: test_rec_0
+    kind: lhotse-recordings
+    root_alias: aidc_data
+    relative_path: datasets/fleurs_zh/versions/legacy/manifests/fleurs_zh_recordings_test.jsonl.gz
+    expected_bytes: 10706
+    sha256: 588fca8ac57109e781e3f9e15814e6fd7d731ed1b3a8d8a242ce673685b4a0b6
+  - name: test_sup_0
+    kind: lhotse-supervisions
+    root_alias: aidc_data
+    relative_path: datasets/fleurs_zh/versions/legacy/manifests/fleurs_zh_supervisions_test.jsonl.gz
+    expected_bytes: 63420
+    sha256: 80a43dec56c588a8672dfd9faa37c365c00185017ad2cdb52bc6c43d84bb294c
+  splits:
+    train:
+      artifacts:
+        recordings:
+        - train_rec_0
+        supervisions:
+        - train_sup_0
+      statistics:
+        duration_hours: 9.688333333333333
+        duration_basis: 'sum of supervisions durations; overlapping segments may count speech more than once; sources: multilingual:zh/fleurs_zh/data/manifests/fleurs_zh_supervisions_train.jsonl.gz'
+        final_r1_changed_records: 2
+        final_v2_changed_records: 1005
+        final_v3_changed_records: 399
+    dev:
+      artifacts:
+        recordings:
+        - dev_rec_0
+        supervisions:
+        - dev_sup_0
+      statistics:
+        duration_hours: 1.280627777777778
+        duration_basis: 'sum of supervisions durations; overlapping segments may count speech more than once; sources: multilingual:zh/fleurs_zh/data/manifests/fleurs_zh_supervisions_validation.jsonl.gz'
+    test:
+      artifacts:
+        recordings:
+        - test_rec_0
+        supervisions:
+        - test_sup_0
+      statistics:
+        duration_hours: 3.1432777777777776
+        duration_basis: 'sum of supervisions durations; overlapping segments may count speech more than once; sources: multilingual:zh/fleurs_zh/data/manifests/fleurs_zh_supervisions_test.jsonl.gz'
+  provenance:
+    source: fleurs_zh@legacy-20260804-final-v2-20261123
+    snapshot_date: '2026-11-24'
+    upstream_version: unknown
+    description: 'fleurs_zh@legacy-20260804 的训练文本终版 v3：在 v2 终版 fleurs_zh@legacy-20260804-final-v2-20261123 上处理拉丁文括注（规则 8）399 条：没读的 480 处整段删掉，读了的 79 处只去括号，按 audio-data-contract docs/reference/training-text.md（v3）（issue #299：训练文本里的“孙德尔本斯（Sundarbans）”这类括注朗读人多数没读，模型学会了凭空输出括注）。其余字段、录音清单和音频照旧，引用起点版本的产物。'
+    method: text-final-v3
+    owner: mingdong
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/text-final-20261120
+    build_script: scripts/text_final/build_v3.py
+    superseded_by: fleurs_zh@legacy-20260804-final-v4-20261127
+  derived_from: fleurs_zh@legacy-20260804-final-v2-20261123
+  recipe_parameters:
+    spec: docs/reference/training-text.md（v3）
+    start: fleurs_zh@legacy-20260804-final-v2-20261123
+    rounds: 拉丁文括注（规则 8）399 条：没读的 480 处整段删掉，读了的 79 处只去括号
+    evidence: 每条录音逐处判断：whisper-large-v3（语种 zh）写出括注里的字母，或 whisper 与 Qwen3-ASR-1.7B 都在括注处多出音译汉字，算读了；两个 ASR 写出的括注逐处人工复核，改判 13 处。Qwen3-ASR 单独写出括注不算证据（它会复现 FLEURS 的括注写法）。
+    unchanged: 括号里有汉字的括注、录音清单、音频和 dev/test 划分，引用起点版本的产物
+# 英文榜单版（A 线，open-audio-llm PR #174）训练数据：VoxPopuli、Earnings-22/21、AMI 近讲、SPGISpeech 2.0 直接按规范 v3 建终版。占位，构建中。
+- schema_version: dataset-catalog/2.0
+  dataset_id: voxpopuli_en
+  version: hf-42f01879c780-final-v3-20261125
+  languages:
+  - en
+  tasks:
+  - asr
+  aliases: []
+  derived_from: voxpopuli_en@hf-42f01879c780
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/voxpopuli_en/versions/hf-42f01879c780-final-v3-20261125/state.json
+    expected_bytes: 1101
+    sha256: 39528e0b9c8f1b83ec12f32b99ac94b78c553958c81ce487ae87776c7977c222
+  - name: train
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/voxpopuli_en/versions/hf-42f01879c780-final-v3-20261125/records/train.jsonl.gz
+    expected_bytes: 20143920
+    sha256: 61e21d34de122f887b63d7b33d5897e2d30b8cbb1551672a9f6a337667764c92
+    metadata:
+      record_count: 181050
+  - name: audio_index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/voxpopuli_en/versions/hf-42f01879c780-final-v3-20261125/audio_index/audio-index.jsonl.gz
+    expected_bytes: 2800614
+    sha256: 3ecfe4b62e37456430e5bb5194cdc3a4976f45847a35d48931562c874a2083c4
+    metadata:
+      record_count: 182482
+  - name: duration_distribution
+    kind: statistics
+    root_alias: aidc_data
+    relative_path: datasets/voxpopuli_en/versions/hf-42f01879c780-final-v3-20261125/duration_distribution.json
+    expected_bytes: 168
+    sha256: b7bf251ccbb8029a25f91b5a23ab54701690f08ee8059eec1a56ec703a9b6c53
+  splits:
+    train:
+      group: train
+      artifacts:
+        records:
+        - train
+        audio_index:
+        - audio_index
+        preparation_state:
+        - preparation_state
+      statistics:
+        records: 181050
+        duration_hours: 507.9517
+        duration_basis: sum of record durations
+        languages:
+          en: 181050
+  recipe_parameters:
+    spec: docs/reference/training-text.md（v3）
+    duration_seconds:
+    - 0.5
+    - 30.0
+    text: raw_text；空的用 normalized_text + en-v1 学生模型（amphiondata written_punctuation_en.written_text）
+    rule2_fixes: "词中 em dash→连字符，其余 em dash→逗号；两侧没有字母的 ' 删掉；s 以外字母后的词尾 ' 是闭引号，删掉（normalized_text 的标签和学生输出同样处理）；句首大写；句末 , ; : 改 .，没有句末标点补 ."
+    audio_policy: 'parquet 里的 wav 字节原样写成 <version>/audio/<年份>/<audio_id>.wav（: 换成 -），不重新编码'
+    counts:
+      closing quote ' after a word (not s) removed: 2194
+      'dropped: duration outside 0.5-30.0 s': 1432
+      em dash after a word -> hyphen: 3192
+      'empty raw_text: normalized_text punctuated by the en-v1 student': 5305
+      'final , ; : -> .': 1482
+      final . added: 16046
+      first letter capitalized: 14549
+      other em dash -> comma: 1
+      'output changed words: label + .': 90
+      'output differed in hyphens only: marks moved to the label': 0
+      output kept words: 5215
+      pronoun I capitalized: 32
+      quote mark ' removed: 231
+      source rows: 182482
+    duration_distribution:
+      train:
+        count: 181050
+        hours: 507.9517
+        min: 0.52
+        p50: 9.0
+        p90: 18.78
+        p99: 26.24
+        max: 30.0
+        mean: 10.1
+  provenance:
+    snapshot_date: '2026-11-25'
+    description: VoxPopuli 英文 train（欧洲议会演讲）的训练文本终版，直接按训练文本规范 v3 建，供 open-audio-llm A 线（英文榜单版）训练。目标用 raw_text（带大小写和标点），按规则 2 只补句首大写和句末标点，词中的破折号改连字符、两侧没有字母的引号删掉，源文本丢了开引号后留在词尾的闭引号（s 以外字母后的 '，如 dignity'）删掉，不改词；raw_text 为空的行用 normalized_text 经 en-v1 学生模型补标点和大小写。wav 从 parquet 原样落盘（32 位浮点，16 kHz）。
+    source: voxpopuli_en@hf-42f01879c780
+    license: CC0-1.0
+    method: text-final-v3
+    owner: mingdong
+    requested_by: 'open-audio-llm A 线（open-audio-llm PR #174）'
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/aline-en-20261125
+    build_script: scripts/text_final/en_board/voxpopuli.py
+    quality_status: whisper-large-v3 spot check in run_dir/verify
+- schema_version: dataset-catalog/2.0
+  dataset_id: earnings22
+  version: github-c05ab6fd8b4b-final-v3-20261125
+  languages:
+  - en
+  tasks:
+  - asr
+  aliases: []
+  derived_from: earnings22@github-c05ab6fd8b4b
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/earnings22/versions/github-c05ab6fd8b4b-final-v3-20261125/state.json
+    expected_bytes: 1256
+    sha256: f754beb74fed66ffcc7bf6e0fb201c3e231f5ec277f936467790e4e93398004d
+  - name: dev
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/earnings22/versions/github-c05ab6fd8b4b-final-v3-20261125/records/dev.jsonl.gz
+    expected_bytes: 52869
+    sha256: 31b0b24beaddfd4b4a4ce8de13eba5bff459b02e304c956ac70435a486729467
+    metadata:
+      record_count: 501
+  - name: train
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/earnings22/versions/github-c05ab6fd8b4b-final-v3-20261125/records/train.jsonl.gz
+    expected_bytes: 1791815
+    sha256: e9b105558681e85efef6f64c547f4330ecb01a30f7be8f6e3d730a1ef85e6c2a
+    metadata:
+      record_count: 17747
+  - name: audio_index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/earnings22/versions/github-c05ab6fd8b4b-final-v3-20261125/audio_index/audio-index.jsonl.gz
+    expected_bytes: 2681
+    sha256: 15742e2505543b2db4b8b5850ff839ca3c68006cc81fae5028aec49355b7d72a
+    metadata:
+      record_count: 119
+  - name: duration_distribution
+    kind: statistics
+    root_alias: aidc_data
+    relative_path: datasets/earnings22/versions/github-c05ab6fd8b4b-final-v3-20261125/duration_distribution.json
+    expected_bytes: 332
+    sha256: 83bca056cc44e9922fe0a74e37e9945e97f0f73cf05de41243a532ad858f1360
+  splits:
+    dev:
+      group: eval
+      artifacts:
+        records:
+        - dev
+        audio_index:
+        - audio_index
+        preparation_state:
+        - preparation_state
+      statistics:
+        records: 501
+        duration_hours: 1.9006
+        duration_basis: sum of record durations
+        languages:
+          en: 501
+    train:
+      group: train
+      artifacts:
+        records:
+        - train
+        audio_index:
+        - audio_index
+        preparation_state:
+        - preparation_state
+      statistics:
+        records: 17747
+        duration_hours: 65.6719
+        duration_basis: sum of record durations
+        languages:
+          en: 17747
+  recipe_parameters:
+    spec: docs/reference/training-text.md（v3）
+    duration_seconds:
+    - 0.5
+    - 30.0
+    excluded_board_test_meetings:
+    - '4468919'
+    - '4471586'
+    - '4474955'
+    - '4475604'
+    - '4482968'
+    - '4483046'
+    dev_meetings:
+    - '4469528'
+    - '4481221'
+    - '4483668'
+    - '4482110'
+    cutting: 一段只含一个说话人；起止都落在有时间的词上，段内最多连续 2 个没对齐的词；<inaudible> 等标记处断开，<laugh>/<silence> 只从文本删掉；停顿 2 秒断开；超过每段随机目标（4–25 秒）后在句末断开，最长 30 秒；前后各留最多 0.15 秒（不超过到邻词间隔的一半）；窗口里混进其他词的段丢掉
+    audio_policy: ffmpeg 把 media 转成 <version>/audio/<file id>.flac（16 kHz 单声道 PCM16），记录按 start/duration 引用
+    counts:
+      board test meetings excluded: 6
+      break token <affirmative>: 31
+      break token <cough>: 2
+      break token <crosstalk>: 151
+      break token <foreign>: 1
+      break token <inaudible>: 2703
+      break token <phonetic>: 8
+      break token <unk>: 695
+      dev segments: 501
+      'dropped: duration outside 0.5-30.0 s': 2025
+      'dropped: whisper-large-v3 WER > 0.5 (whisper_qc.py)': 3228
+      'dropped: window overlaps other words (cross-talk)': 877
+      first word ends past 30 s: 4
+      'meetings skipped: >= 40% of words without times': 32
+      reference units without an aligned match: 11501
+      train segments: 17747
+      'unaligned run longer than 2 words: cut': 3761
+      unaligned words: 74231
+    duration_distribution:
+      dev:
+        count: 501
+        hours: 1.9006
+        min: 0.53
+        p50: 13.45
+        p90: 23.94
+        p99: 28.73
+        max: 29.86
+        mean: 13.657
+      train:
+        count: 17747
+        hours: 65.6719
+        min: 0.5
+        p50: 13.11
+        p90: 24.72
+        p99: 29.39
+        max: 30.0
+        mean: 13.322
+  provenance:
+    snapshot_date: '2026-11-25'
+    description: Earnings-22 财报电话会议切成不超过 30 秒的短句，直接按训练文本规范 v3 建，供 open-audio-llm A 线（英文榜单版）训练。文本用 nlp_references 的书面写法（大小写、标点、MTN/2019/31st 这类实体原样），时间取 force_aligned_nlp_references，两表按单元匹配；口语重复和 uh/um 保留。排除 Open ASR 榜单测试用的 6 场（4468919、4471586、4474955、4475604、4482968、4483046），另按口音组各取 1 场共 4 场作 dev。音频转成 16 kHz 单声道 FLAC。
+    source: earnings22@github-c05ab6fd8b4b
+    license: CC-BY-SA-4.0
+    method: text-final-v3
+    owner: mingdong
+    requested_by: 'open-audio-llm A 线（open-audio-llm PR #174）'
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/aline-en-20261125
+    build_script: scripts/text_final/en_board/earnings.py
+    quality_status: whisper-large-v3 spot check in run_dir/verify
+- schema_version: dataset-catalog/2.0
+  dataset_id: earnings21
+  version: github-c05ab6fd8b4b-final-v3-20261125
+  languages:
+  - en
+  tasks:
+  - asr
+  aliases: []
+  derived_from: earnings21@github-c05ab6fd8b4b
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/earnings21/versions/github-c05ab6fd8b4b-final-v3-20261125/state.json
+    expected_bytes: 836
+    sha256: e1723be679dcb74d88ec009b2651b07d2abf2795e4ed0d798c52503d4bb4e8fc
+  - name: test
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/earnings21/versions/github-c05ab6fd8b4b-final-v3-20261125/records/test.jsonl.gz
+    expected_bytes: 1059400
+    sha256: d1fc60de6848bb769ba41eefe831d1c31c45a93cefdc367d87bd5da64ffddb0a
+    metadata:
+      record_count: 9466
+  - name: audio_index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/earnings21/versions/github-c05ab6fd8b4b-final-v3-20261125/audio_index/audio-index.jsonl.gz
+    expected_bytes: 1135
+    sha256: 68b86bcb314fb750db155e5e281b9050fc111028446ea6c2678da1a58aaf1515
+    metadata:
+      record_count: 44
+  - name: duration_distribution
+    kind: statistics
+    root_alias: aidc_data
+    relative_path: datasets/earnings21/versions/github-c05ab6fd8b4b-final-v3-20261125/duration_distribution.json
+    expected_bytes: 168
+    sha256: a76d8d7c64f49b312fe74d9225b3edb5f1fcde719db2384d772ce07768501d5a
+  splits:
+    test:
+      group: eval
+      artifacts:
+        records:
+        - test
+        audio_index:
+        - audio_index
+        preparation_state:
+        - preparation_state
+      statistics:
+        records: 9466
+        duration_hours: 36.1627
+        duration_basis: sum of record durations
+        languages:
+          en: 9466
+  recipe_parameters:
+    spec: docs/reference/training-text.md（v3）
+    duration_seconds:
+    - 0.5
+    - 30.0
+    alignment: earnings21_align.py：whisper-large-v3 30 秒窗口文本 + Qwen3-ForcedAligner 作锚点（连续 3 词以上匹配），锚点间停顿处切块（≤60 秒，没有切点时 ≤180 秒），Qwen3-ForcedAligner-0.6B 对齐每块参考转写
+    cutting: 同 Earnings-22：一段只含一个说话人；<inaudible> 等标记处断开，<laugh>/<silence> 只从文本删掉；停顿 2 秒断开；超过每段随机目标（4–25 秒）后在句末断开，最长 30 秒；前后各留最多 0.15 秒；窗口里混进其他词的段丢掉
+    whisper_wer: metadata.whisper_wer：whisper-large-v3 对该段的 WER（Whisper 英文归一化后），只作标记，不据此丢段
+    audio_policy: ffmpeg 把 media 转成 <version>/audio/<file id>.flac（16 kHz 单声道 PCM16），记录按 start/duration 引用
+    counts:
+      break token <affirmative>: 22
+      break token <crosstalk>: 81
+      break token <foreign>: 1
+      break token <inaudible>: 725
+      break token <unk>: 106
+      'dropped: duration outside 0.5-30.0 s': 360
+      'dropped: window overlaps other words (cross-talk)': 14
+      test segments: 9466
+      unaligned words: 131
+    duration_distribution:
+      test:
+        count: 9466
+        hours: 36.1627
+        min: 0.51
+        p50: 13.87
+        p90: 24.98
+        p99: 29.34
+        max: 30.0
+        mean: 13.753
+  provenance:
+    snapshot_date: '2026-11-25'
+    description: Earnings-21 财报电话会议（44 场）切成不超过 30 秒的短句，只作 test，直接按训练文本规范 v3 建，供 open-audio-llm A 线（英文榜单版）评测。文本用 nlp_references 的书面写法（大小写、标点、实体原样），口语重复和 uh/um 保留。参考转写没有时间：whisper-large-v3 按 30 秒窗口识别、Qwen3-ForcedAligner 打时间作锚点，在锚点处的停顿把会议切成不超过 60 秒的块，再用 Qwen3-ForcedAligner 对齐每块的参考转写（earnings21_align.py），可对齐的词全部有时间。切句规则与 Earnings-22 相同；不按 whisper 丢段，每段的 whisper-large-v3 WER 记在 metadata.whisper_wer（> 0.5 的 420 段，约三到五成是 whisper 自己的错）。音频转成 16 kHz 单声道 FLAC。
+    source: earnings21@github-c05ab6fd8b4b
+    license: CC-BY-SA-4.0
+    method: text-final-v3
+    owner: mingdong
+    requested_by: 'open-audio-llm A 线（open-audio-llm PR #174）'
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/aline-en-20261125
+    build_script: scripts/text_final/en_board/earnings.py
+    quality_status: whisper-large-v3 spot check in run_dir/verify
+- schema_version: dataset-catalog/2.0
+  dataset_id: ami_ihm
+  version: hf-edinburghcstr-20261023-final-v3-20261125
+  languages:
+  - en
+  tasks:
+  - asr
+  aliases: []
+  derived_from: ami_ihm@hf-edinburghcstr-20261023
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/ami_ihm/versions/hf-edinburghcstr-20261023-final-v3-20261125/state.json
+    expected_bytes: 821
+    sha256: 374979755548b357a8128f4ec53d6a4dbdb00699a1a52503773352bf23e7abd3
+  - name: train
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ami_ihm/versions/hf-edinburghcstr-20261023-final-v3-20261125/records/train.jsonl.gz
+    expected_bytes: 7671514
+    sha256: 57d10a797719ea9ecdc5e4839e97e2fb455aa792534553fa92eb5b6bfe6d3b9a
+    metadata:
+      record_count: 86417
+  - name: audio_index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ami_ihm/versions/hf-edinburghcstr-20261023-final-v3-20261125/audio_index/audio-index.jsonl.gz
+    expected_bytes: 1920604
+    sha256: 02b4598284e4404a24b688d753bcd14f64903e912f5475c15b4c9a6071d74236
+    metadata:
+      record_count: 108502
+  - name: duration_distribution
+    kind: statistics
+    root_alias: aidc_data
+    relative_path: datasets/ami_ihm/versions/hf-edinburghcstr-20261023-final-v3-20261125/duration_distribution.json
+    expected_bytes: 167
+    sha256: 0e4565ab3ae0619e7489fc43f07d54056dd85bf3c71329ee9e2b0bebf284d336
+  splits:
+    train:
+      group: train
+      artifacts:
+        records:
+        - train
+        audio_index:
+        - audio_index
+        preparation_state:
+        - preparation_state
+      statistics:
+        records: 86417
+        duration_hours: 75.9077
+        duration_basis: sum of record durations
+        languages:
+          en: 86417
+  recipe_parameters:
+    spec: docs/reference/training-text.md（v3）
+    duration_seconds:
+    - 0.5
+    - 30.0
+    text: normalize_label(Kaldi 文本) + en-v1 学生模型（amphiondata written_punctuation_en.written_text）
+    audio_policy: parquet 里的 wav 字节原样写成 <version>/audio/<meeting>/<audio_id>.wav，不重新编码
+    counts:
+      'dropped: duration outside 0.5-30.0 s': 22085
+      final . added: 52
+      first letter capitalized: 43
+      'output changed words: label + .': 52
+      'output differed in hyphens only: marks moved to the label': 0
+      output kept words: 86365
+      pronoun I capitalized: 151
+      source rows: 108502
+    duration_distribution:
+      train:
+        count: 86417
+        hours: 75.9078
+        min: 0.5
+        p50: 2.27
+        p90: 6.88
+        p99: 12.01
+        max: 27.62
+        mean: 3.162
+  provenance:
+    snapshot_date: '2026-11-25'
+    description: AMI 会议近讲耳麦 train 的训练文本终版，直接按训练文本规范 v3 建，供 open-audio-llm A 线（英文榜单版）训练。Kaldi s5 的全大写无标点文本经 en-v1 学生模型补标点和大小写（规则 2），输出改了词的按原词只补句末标点；词、口语重复和语气词都保留。dev、test 会议不在 train 里（Kaldi 划分）。不足 0.5 秒的段（22,081 条、1.95 h，几乎都是 yeah、mm-hmm 这类单字附和）不收；0.5 秒以上的单字附和仍有 1.3 万条。wav 从 parquet 原样落盘（32 位浮点，16 kHz）。
+    source: ami_ihm@hf-edinburghcstr-20261023
+    license: CC BY 4.0
+    method: text-final-v3
+    owner: mingdong
+    requested_by: 'open-audio-llm A 线（open-audio-llm PR #174）'
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/aline-en-20261125
+    build_script: scripts/text_final/en_board/ami_ihm.py
+    quality_status: whisper-large-v3 spot check in run_dir/verify
+    record_correction: 2026-11-28 原地修正，版本名不变（用户决定修）：时长原来四舍五入到毫秒，446 条记录比片段音频长不到 1 个采样点（最多 0.0625 ms），amphion-eval 只容许 1 个采样点，浮点误差会越过（A 线 KD 因此有 67 条请求失败）。这些记录的 audio_slots[].ref.duration 改为向下取整到毫秒，不再超出音频；只改 records、duration_distribution.json，音频和 audio_index 不变。原 records sha256 1857b215ec4f89184c2d1b4c0f1cda3288be4965f330fcaaeefa63c377fc7ed3
+- schema_version: dataset-catalog/2.0
+  dataset_id: spgispeech2
+  version: hf-f4ce91de393c-final-v3-20261125
+  languages:
+  - en
+  tasks:
+  - asr
+  aliases: []
+  derived_from: spgispeech2@hf-f4ce91de393c
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/spgispeech2/versions/hf-f4ce91de393c-final-v3-20261125/state.json
+    expected_bytes: 1213
+    sha256: a924ea5a1ddb753c7b6efe7a992cdd7e54e9be661a713baafeb21ebc3e82fee6
+  - name: dev
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/spgispeech2/versions/hf-f4ce91de393c-final-v3-20261125/records/dev.jsonl.gz
+    expected_bytes: 3745598
+    sha256: 4dfa1aae4ea2450422ad878776493a8fc7bec9fcfff9a2266977b37fe6f1f651
+    metadata:
+      record_count: 34647
+  - name: test
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/spgispeech2/versions/hf-f4ce91de393c-final-v3-20261125/records/test.jsonl.gz
+    expected_bytes: 4198232
+    sha256: 4f33d70cd410725522d1fb98ccbf1373b507f72c86aefe7f6e45ac605d455a77
+    metadata:
+      record_count: 38744
+  - name: train
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/spgispeech2/versions/hf-f4ce91de393c-final-v3-20261125/records/train.jsonl.gz
+    expected_bytes: 95039053
+    sha256: dcebbcc8a9a26614669fe9dee3a86f99bf63d4710795a701b8d94be09f770149
+    metadata:
+      record_count: 877748
+  - name: audio_index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/spgispeech2/versions/hf-f4ce91de393c-final-v3-20261125/audio_index/audio-index.jsonl.gz
+    expected_bytes: 2119934
+    sha256: 33a17b1d92a23a1d485cbfa5371341f54bacd31e61a5c6ae03f03bbcf006ff25
+    metadata:
+      record_count: 169880
+  - name: duration_distribution
+    kind: statistics
+    root_alias: aidc_data
+    relative_path: datasets/spgispeech2/versions/hf-f4ce91de393c-final-v3-20261125/duration_distribution.json
+    expected_bytes: 500
+    sha256: 14bd3fc232e99cf5196152ba049b78525c5ee34560c708d981ee0652cd8b5dd2
+  splits:
+    dev:
+      group: eval
+      artifacts:
+        records:
+        - dev
+        audio_index:
+        - audio_index
+        preparation_state:
+        - preparation_state
+      statistics:
+        records: 34647
+        duration_hours: 122.7585
+        duration_basis: sum of record durations
+        languages:
+          en: 34647
+    test:
+      group: eval
+      artifacts:
+        records:
+        - test
+        audio_index:
+        - audio_index
+        preparation_state:
+        - preparation_state
+      statistics:
+        records: 38744
+        duration_hours: 137.356
+        duration_basis: sum of record durations
+        languages:
+          en: 38744
+    train:
+      group: train
+      artifacts:
+        records:
+        - train
+        audio_index:
+        - audio_index
+        preparation_state:
+        - preparation_state
+      statistics:
+        records: 877748
+        duration_hours: 3106.3229
+        duration_basis: sum of record durations
+        languages:
+          en: 877748
+  recipe_parameters:
+    spec: docs/reference/training-text.md（v3）
+    duration_seconds:
+    - 0.5
+    - 30.0
+    text: raw_transcript 原样（| 处换说话人），按规则 2 补句首大写和句末标点；-- 改逗号
+    timing: supplemental_data/alignment_files 的词级时间；两边都拆成字母数字片段后 difflib 匹配
+    cutting: 一段只含一个说话人；停顿 2 秒断开；超过每段随机目标（4–25 秒）后在句末断开，最长 30 秒；前后各留最多 0.15 秒；片段开头 0.1 秒内开始的首词、未完句且离结尾不到 0.1 秒的尾词不进文本；每秒超过 8 个词的段丢掉
+    spgispeech1_test: 与 SPGISpeech 1.0 test（open_asr_leaderboard 副本）按 10 词片段比文本，1.0 句子 80% 以上的词按序出现在记录里时记入 metadata.spgispeech1_test_ids；没有同一录音（一场 1.0 会议最多 4 句对上一场 2.0 会议，都是套话）
+    audio_policy: parquet 里的 WAV 转成 <version>/audio/<call_id>/<snippet_id>.flac（16 kHz 单声道 PCM16），记录按 start/duration 引用
+    counts:
+      break token <edge>: 4006
+      clipped first word left out: 2235
+      clipped last word left out: 1771
+      dev records overlapping SPGISpeech 1.0 test: 589
+      dev segments: 34647
+      dev snippets: 6195
+      'dropped: duration outside 0.5-30.0 s': 15612
+      'dropped: more than 8 words per second (collapsed alignment)': 2201
+      first word ends past 30 s: 67
+      test records overlapping SPGISpeech 1.0 test: 680
+      test segments: 38744
+      test snippets: 6932
+      tokens: 33162610
+      tokens without a time: 1
+      train records overlapping SPGISpeech 1.0 test: 16058
+      train segments: 877748
+      train snippets: 156753
+      unaligned words: 6853
+    duration_distribution:
+      dev:
+        count: 34647
+        hours: 122.7585
+        min: 0.5
+        p50: 12.17
+        p90: 23.25
+        p99: 28.82
+        max: 29.98
+        mean: 12.755
+      test:
+        count: 38744
+        hours: 137.356
+        min: 0.5
+        p50: 12.2
+        p90: 23.43
+        p99: 28.8
+        max: 30.0
+        mean: 12.763
+      train:
+        count: 877748
+        hours: 3106.3229
+        min: 0.5
+        p50: 12.12
+        p90: 23.34
+        p99: 28.78
+        max: 30.0
+        mean: 12.74
+  provenance:
+    snapshot_date: '2026-11-25'
+    description: SPGISpeech 2.0 财报电话会议（50–90 秒多说话人片段）切成不超过 30 秒的单说话人短句，train/dev/test 沿用原划分，直接按训练文本规范 v3 建，供 open-audio-llm A 线（英文榜单版）第二轮训练。文本用 raw_transcript（S&P Global 专业转写：书面写法，删了口吃和大部分语气词，不是逐字稿），时间取 supplemental_data 的词级对齐（按字母数字拆分后匹配，词全部有时间）。片段边缘可能被截断的首尾词不进文本；对齐把多个词挤在很短时间里的段（每秒超过 8 个词）丢掉。没有找到与 SPGISpeech 1.0 test（Open ASR 榜单）同一录音的条目；与 1.0 test 句子文本近乎相同的记录（多是主持人结束语等套话）在 metadata.spgispeech1_test_ids 标出。Kensho 研究许可：仅限非商用研究，用它训练的模型须免费提供。音频转成 16 kHz 单声道 FLAC。
+    source: spgispeech2@hf-f4ce91de393c
+    license: other (Kensho research terms, July 2025)
+    method: text-final-v3
+    owner: mingdong
+    requested_by: 'open-audio-llm A 线（open-audio-llm PR #174）'
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/aline-en-20261125
+    build_script: scripts/text_final/en_board/spgispeech2.py
+    quality_status: whisper-large-v3 spot check in run_dir/verify

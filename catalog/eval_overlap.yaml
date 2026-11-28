@@ -1,0 +1,2657 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: eval_overlap
+  version: oal-text-v1-20261128
+  languages:
+  - zh
+  - en
+  - es
+  - ja
+  - ar
+  - pt
+  tasks:
+  - asr
+  artifacts:
+  - name: train-aishell2--icefall-20260908--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/aishell2@icefall-20260908@train.txt
+    expected_bytes: 1412576
+    sha256: 048e02bc743a0a318d67cdeb367dc24e49cca20ff579688aaef1d6526d9de5a2
+    metadata:
+      record_count: 32104
+      description: aishell2@icefall-20260908@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：aishell3@icefall-20260908@test 22816、aishell_hotwords@hotwords-v1-20260805@test 10628、aishell@icefall-20260908@test 10628
+  - name: train-aishell2--legacy-20260804--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/aishell2@legacy-20260804@train.txt
+    expected_bytes: 1380472
+    sha256: e4685d775270bc1d79860073542071c7b93e719802da49a1cd8a0a310e5a7956
+    metadata:
+      record_count: 32104
+      description: aishell2@legacy-20260804@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：aishell3@icefall-20260908@test 22816、aishell_hotwords@hotwords-v1-20260805@test 10628、aishell@icefall-20260908@test 10628
+  - name: train-aishell2--train-punc-v1-20261102-final-v1-20261120--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/aishell2@train-punc-v1-20261102-final-v1-20261120@train.txt
+    expected_bytes: 2183072
+    sha256: f4d0b846399bfe07d5b6bdcd56939b897e8c4c4c0aa0a6379baddd448f85adca
+    metadata:
+      record_count: 32104
+      description: aishell2@train-punc-v1-20261102-final-v1-20261120@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：aishell3@icefall-20260908@test 22816、aishell_hotwords@hotwords-v1-20260805@test 10628、aishell@icefall-20260908@test 10628
+  - name: train-aishell2--train-punc-v1-20261102-final-v2-20261123--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/aishell2@train-punc-v1-20261102-final-v2-20261123@train.txt
+    expected_bytes: 2183072
+    sha256: b923f1aff27ca58bf8561fbf30750c94fbc56bc84ce3689b72dc5f3a5f729289
+    metadata:
+      record_count: 32104
+      description: aishell2@train-punc-v1-20261102-final-v2-20261123@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：aishell3@icefall-20260908@test 22816、aishell_hotwords@hotwords-v1-20260805@test 10628、aishell@icefall-20260908@test 10628
+  - name: train-aishell2--train-punc-v1-20261102--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/aishell2@train-punc-v1-20261102@train.txt
+    expected_bytes: 1605200
+    sha256: 3e2d0f8beb136db6ef44485dc3823f6e18f1f819b6a86904bca65abf2c87891a
+    metadata:
+      record_count: 32104
+      description: aishell2@train-punc-v1-20261102@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：aishell3@icefall-20260908@test 22816、aishell_hotwords@hotwords-v1-20260805@test 10628、aishell@icefall-20260908@test 10628
+  - name: train-aishell4--allspk-ts-v1-20261104-final-v1-20261120--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/aishell4@allspk-ts-v1-20261104-final-v1-20261120@train.txt
+    expected_bytes: 100
+    sha256: 17656067b269d8b3e0215660302fe7bdae3e3ae9118ccce8c8301b024be7bde1
+    metadata:
+      record_count: 2
+      description: aishell4@allspk-ts-v1-20261104-final-v1-20261120@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：ts_asr_real@overlap-v1-20261017@real-alimeeting-o100-pos 2
+  - name: train-aishell4--allspk-ts-v1-20261104-final-v2-20261123--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/aishell4@allspk-ts-v1-20261104-final-v2-20261123@train.txt
+    expected_bytes: 100
+    sha256: 17656067b269d8b3e0215660302fe7bdae3e3ae9118ccce8c8301b024be7bde1
+    metadata:
+      record_count: 2
+      description: aishell4@allspk-ts-v1-20261104-final-v2-20261123@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：ts_asr_real@overlap-v1-20261017@real-alimeeting-o100-pos 2
+  - name: train-aishell4--allspk-ts-v1-20261104--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/aishell4@allspk-ts-v1-20261104@train.txt
+    expected_bytes: 100
+    sha256: 17656067b269d8b3e0215660302fe7bdae3e3ae9118ccce8c8301b024be7bde1
+    metadata:
+      record_count: 2
+      description: aishell4@allspk-ts-v1-20261104@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：ts_asr_real@overlap-v1-20261017@real-alimeeting-o100-pos 2
+  - name: train-aishell4--turn-taking-20261014-utts-punc-20261102-ctxclean-20261110--train_2spk
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/aishell4@turn-taking-20261014-utts-punc-20261102-ctxclean-20261110@train_2spk.txt
+    expected_bytes: 114
+    sha256: dab433295efe3997cfbb7049193c595c6654bfd62601d1b220e98f9f91a94f9b
+    metadata:
+      record_count: 2
+      description: aishell4@turn-taking-20261014-utts-punc-20261102-ctxclean-20261110@train_2spk 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：ts_asr_real@overlap-v1-20261017@real-alimeeting-o100-pos 2
+  - name: train-aishell4--turn-taking-20261014-utts-punc-20261102-ctxclean-20261110--train_3spk
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/aishell4@turn-taking-20261014-utts-punc-20261102-ctxclean-20261110@train_3spk.txt
+    expected_bytes: 114
+    sha256: bbb98d8dc2908d7f6516e3cca810f2cfcfda374180b7b2c1a3c2a706939be228
+    metadata:
+      record_count: 2
+      description: aishell4@turn-taking-20261014-utts-punc-20261102-ctxclean-20261110@train_3spk 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：ts_asr_real@overlap-v1-20261017@real-alimeeting-o100-pos 1、ts_asr_real@overlap-v1-20261017@real-aishell4-o100-pos 1
+  - name: train-aishell4--turn-taking-20261014-utts-punc-20261102-final-v1-20261120--train_2spk
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/aishell4@turn-taking-20261014-utts-punc-20261102-final-v1-20261120@train_2spk.txt
+    expected_bytes: 114
+    sha256: dab433295efe3997cfbb7049193c595c6654bfd62601d1b220e98f9f91a94f9b
+    metadata:
+      record_count: 2
+      description: aishell4@turn-taking-20261014-utts-punc-20261102-final-v1-20261120@train_2spk 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：ts_asr_real@overlap-v1-20261017@real-alimeeting-o100-pos 2
+  - name: train-aishell4--turn-taking-20261014-utts-punc-20261102-final-v1-20261120--train_3spk
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/aishell4@turn-taking-20261014-utts-punc-20261102-final-v1-20261120@train_3spk.txt
+    expected_bytes: 114
+    sha256: bbb98d8dc2908d7f6516e3cca810f2cfcfda374180b7b2c1a3c2a706939be228
+    metadata:
+      record_count: 2
+      description: aishell4@turn-taking-20261014-utts-punc-20261102-final-v1-20261120@train_3spk 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：ts_asr_real@overlap-v1-20261017@real-alimeeting-o100-pos 1、ts_asr_real@overlap-v1-20261017@real-aishell4-o100-pos 1
+  - name: train-aishell4--turn-taking-20261014-utts-punc-20261102-final-v2-20261123--train_2spk
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/aishell4@turn-taking-20261014-utts-punc-20261102-final-v2-20261123@train_2spk.txt
+    expected_bytes: 114
+    sha256: dab433295efe3997cfbb7049193c595c6654bfd62601d1b220e98f9f91a94f9b
+    metadata:
+      record_count: 2
+      description: aishell4@turn-taking-20261014-utts-punc-20261102-final-v2-20261123@train_2spk 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：ts_asr_real@overlap-v1-20261017@real-alimeeting-o100-pos 2
+  - name: train-aishell4--turn-taking-20261014-utts-punc-20261102-final-v2-20261123--train_3spk
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/aishell4@turn-taking-20261014-utts-punc-20261102-final-v2-20261123@train_3spk.txt
+    expected_bytes: 114
+    sha256: bbb98d8dc2908d7f6516e3cca810f2cfcfda374180b7b2c1a3c2a706939be228
+    metadata:
+      record_count: 2
+      description: aishell4@turn-taking-20261014-utts-punc-20261102-final-v2-20261123@train_3spk 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：ts_asr_real@overlap-v1-20261017@real-alimeeting-o100-pos 1、ts_asr_real@overlap-v1-20261017@real-aishell4-o100-pos 1
+  - name: train-aishell4--turn-taking-20261014-utts-punc-20261102--train_2spk
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/aishell4@turn-taking-20261014-utts-punc-20261102@train_2spk.txt
+    expected_bytes: 114
+    sha256: dab433295efe3997cfbb7049193c595c6654bfd62601d1b220e98f9f91a94f9b
+    metadata:
+      record_count: 2
+      description: aishell4@turn-taking-20261014-utts-punc-20261102@train_2spk 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：ts_asr_real@overlap-v1-20261017@real-alimeeting-o100-pos 2
+  - name: train-aishell4--turn-taking-20261014-utts-punc-20261102--train_3spk
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/aishell4@turn-taking-20261014-utts-punc-20261102@train_3spk.txt
+    expected_bytes: 114
+    sha256: bbb98d8dc2908d7f6516e3cca810f2cfcfda374180b7b2c1a3c2a706939be228
+    metadata:
+      record_count: 2
+      description: aishell4@turn-taking-20261014-utts-punc-20261102@train_3spk 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：ts_asr_real@overlap-v1-20261017@real-alimeeting-o100-pos 1、ts_asr_real@overlap-v1-20261017@real-aishell4-o100-pos 1
+  - name: train-aishell4--turn-taking-20261014-utts--train_2spk
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/aishell4@turn-taking-20261014-utts@train_2spk.txt
+    expected_bytes: 114
+    sha256: dab433295efe3997cfbb7049193c595c6654bfd62601d1b220e98f9f91a94f9b
+    metadata:
+      record_count: 2
+      description: aishell4@turn-taking-20261014-utts@train_2spk 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：ts_asr_real@overlap-v1-20261017@real-alimeeting-o100-pos 2
+  - name: train-aishell4--turn-taking-20261014-utts--train_3spk
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/aishell4@turn-taking-20261014-utts@train_3spk.txt
+    expected_bytes: 114
+    sha256: bbb98d8dc2908d7f6516e3cca810f2cfcfda374180b7b2c1a3c2a706939be228
+    metadata:
+      record_count: 2
+      description: aishell4@turn-taking-20261014-utts@train_3spk 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：ts_asr_real@overlap-v1-20261017@real-alimeeting-o100-pos 1、ts_asr_real@overlap-v1-20261017@real-aishell4-o100-pos 1
+  - name: train-aishell4--turn-taking-20261014--train_2spk
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/aishell4@turn-taking-20261014@train_2spk.txt
+    expected_bytes: 114
+    sha256: dab433295efe3997cfbb7049193c595c6654bfd62601d1b220e98f9f91a94f9b
+    metadata:
+      record_count: 2
+      description: aishell4@turn-taking-20261014@train_2spk 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：ts_asr_real@overlap-v1-20261017@real-alimeeting-o100-pos 2
+  - name: train-aishell4--turn-taking-20261014--train_3spk
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/aishell4@turn-taking-20261014@train_3spk.txt
+    expected_bytes: 114
+    sha256: bbb98d8dc2908d7f6516e3cca810f2cfcfda374180b7b2c1a3c2a706939be228
+    metadata:
+      record_count: 2
+      description: aishell4@turn-taking-20261014@train_3spk 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：ts_asr_real@overlap-v1-20261017@real-alimeeting-o100-pos 1、ts_asr_real@overlap-v1-20261017@real-aishell4-o100-pos 1
+  - name: train-aishell--icefall-20260908--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/aishell@icefall-20260908@train.txt
+    expected_bytes: 129840
+    sha256: 008dd7a49912dd4392da901865a11223ae1a05dedec93be19fb6e41c58e846a2
+    metadata:
+      record_count: 2705
+      description: aishell@icefall-20260908@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：aishell3@icefall-20260908@test 2549、aishell_hotwords@hotwords-v1-20260805@test 729、aishell@icefall-20260908@test 729
+  - name: train-aishell--legacy-20260804--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/aishell@legacy-20260804@train.txt
+    expected_bytes: 127135
+    sha256: 56d7187a6a778e1c92e2fa2d0ac8fe8e5981fd320bae31816786449ecb3e7dfe
+    metadata:
+      record_count: 2705
+      description: aishell@legacy-20260804@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：aishell3@icefall-20260908@test 2549、aishell_hotwords@hotwords-v1-20260805@test 729、aishell@icefall-20260908@test 729
+  - name: train-aishell_hotwords--hotwords-v1-20260805--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/aishell_hotwords@hotwords-v1-20260805@train.txt
+    expected_bytes: 165005
+    sha256: d21600484cd64f32ad459f3ca875862baed8fafa7dba3414aae9660893d4f655
+    metadata:
+      record_count: 2705
+      description: aishell_hotwords@hotwords-v1-20260805@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：aishell3@icefall-20260908@test 2549、aishell_hotwords@hotwords-v1-20260805@test 729、aishell@icefall-20260908@test 729
+  - name: train-aishellmix--pack3-current-audio-record-20260910-punc-20261102-final-v1-20261120--train_1spk
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/aishellmix@pack3-current-audio-record-20260910-punc-20261102-final-v1-20261120@train_1spk.txt
+    expected_bytes: 1034
+    sha256: c76b83937f22f10aae2e1304a64b14f9d925a7ff753b65af848edf50cd99ec1d
+    metadata:
+      record_count: 47
+      description: aishellmix@pack3-current-audio-record-20260910-punc-20261102-final-v1-20261120@train_1spk 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：aishell_hotwords@hotwords-v1-20260805@test 35、aishell@icefall-20260908@test 35、aishell3@icefall-20260908@test 12
+  - name: train-aishellmix--pack3-current-audio-record-20260910-punc-20261102-final-v1-20261120--train_2spk
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/aishellmix@pack3-current-audio-record-20260910-punc-20261102-final-v1-20261120@train_2spk.txt
+    expected_bytes: 3740
+    sha256: e34f061e5f5375057b931987d1358ca699d6a34928a2169fc7d0b2a7b86e55e7
+    metadata:
+      record_count: 85
+      description: aishellmix@pack3-current-audio-record-20260910-punc-20261102-final-v1-20261120@train_2spk 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：aishell_hotwords@hotwords-v1-20260805@test 61、aishell@icefall-20260908@test 61、aishell3@icefall-20260908@test 24
+  - name: train-aishellmix--pack3-current-audio-record-20260910-punc-20261102-final-v1-20261120--train_3spk
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/aishellmix@pack3-current-audio-record-20260910-punc-20261102-final-v1-20261120@train_3spk.txt
+    expected_bytes: 6270
+    sha256: cb817ed900907dba8c71333c30a5bc7491784240329506c1182a9da2a7c1893a
+    metadata:
+      record_count: 114
+      description: aishellmix@pack3-current-audio-record-20260910-punc-20261102-final-v1-20261120@train_3spk 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：aishell_hotwords@hotwords-v1-20260805@test 81、aishell@icefall-20260908@test 81、aishell3@icefall-20260908@test 33
+  - name: train-aishellmix--pack3-current-audio-record-20260910-punc-20261102--train_1spk
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/aishellmix@pack3-current-audio-record-20260910-punc-20261102@train_1spk.txt
+    expected_bytes: 1034
+    sha256: c76b83937f22f10aae2e1304a64b14f9d925a7ff753b65af848edf50cd99ec1d
+    metadata:
+      record_count: 47
+      description: aishellmix@pack3-current-audio-record-20260910-punc-20261102@train_1spk 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：aishell_hotwords@hotwords-v1-20260805@test 35、aishell@icefall-20260908@test 35、aishell3@icefall-20260908@test 12
+  - name: train-aishellmix--pack3-current-audio-record-20260910-punc-20261102--train_2spk
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/aishellmix@pack3-current-audio-record-20260910-punc-20261102@train_2spk.txt
+    expected_bytes: 3740
+    sha256: e34f061e5f5375057b931987d1358ca699d6a34928a2169fc7d0b2a7b86e55e7
+    metadata:
+      record_count: 85
+      description: aishellmix@pack3-current-audio-record-20260910-punc-20261102@train_2spk 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：aishell_hotwords@hotwords-v1-20260805@test 61、aishell@icefall-20260908@test 61、aishell3@icefall-20260908@test 24
+  - name: train-aishellmix--pack3-current-audio-record-20260910-punc-20261102--train_3spk
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/aishellmix@pack3-current-audio-record-20260910-punc-20261102@train_3spk.txt
+    expected_bytes: 6270
+    sha256: cb817ed900907dba8c71333c30a5bc7491784240329506c1182a9da2a7c1893a
+    metadata:
+      record_count: 114
+      description: aishellmix@pack3-current-audio-record-20260910-punc-20261102@train_3spk 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：aishell_hotwords@hotwords-v1-20260805@test 81、aishell@icefall-20260908@test 81、aishell3@icefall-20260908@test 33
+  - name: train-aishellmix--pack3-current-audio-record-20260910--train_1spk
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/aishellmix@pack3-current-audio-record-20260910@train_1spk.txt
+    expected_bytes: 1034
+    sha256: c76b83937f22f10aae2e1304a64b14f9d925a7ff753b65af848edf50cd99ec1d
+    metadata:
+      record_count: 47
+      description: aishellmix@pack3-current-audio-record-20260910@train_1spk 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：aishell_hotwords@hotwords-v1-20260805@test 35、aishell@icefall-20260908@test 35、aishell3@icefall-20260908@test 12
+  - name: train-aishellmix--pack3-current-audio-record-20260910--train_2spk
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/aishellmix@pack3-current-audio-record-20260910@train_2spk.txt
+    expected_bytes: 3740
+    sha256: e34f061e5f5375057b931987d1358ca699d6a34928a2169fc7d0b2a7b86e55e7
+    metadata:
+      record_count: 85
+      description: aishellmix@pack3-current-audio-record-20260910@train_2spk 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：aishell_hotwords@hotwords-v1-20260805@test 61、aishell@icefall-20260908@test 61、aishell3@icefall-20260908@test 24
+  - name: train-aishellmix--pack3-current-audio-record-20260910--train_3spk
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/aishellmix@pack3-current-audio-record-20260910@train_3spk.txt
+    expected_bytes: 6270
+    sha256: cb817ed900907dba8c71333c30a5bc7491784240329506c1182a9da2a7c1893a
+    metadata:
+      record_count: 114
+      description: aishellmix@pack3-current-audio-record-20260910@train_3spk 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：aishell_hotwords@hotwords-v1-20260805@test 81、aishell@icefall-20260908@test 81、aishell3@icefall-20260908@test 33
+  - name: train-alimeeting_sdm--asr-20261014-punc-20261102-final-v1-20261120--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/alimeeting_sdm@asr-20261014-punc-20261102-final-v1-20261120@train.txt
+    expected_bytes: 960
+    sha256: 74a4fd7b49b8e1df459c8ff4b155a308bd0bc8d7178c07b5d9bf5b6adfd67149
+    metadata:
+      record_count: 36
+      description: alimeeting_sdm@asr-20261014-punc-20261102-final-v1-20261120@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：ts_asr_real@meeting-v5-20261125@meeting-alimeeting-pos-near 17、ts_asr_real@meeting-v5-20261125@meeting-alimeeting-pos-snr 17、ts_asr_real@meeting-v5-20261125@meeting-alimeeting-pos-enear 17
+  - name: train-alimeeting_sdm--asr-20261014-punc-20261102--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/alimeeting_sdm@asr-20261014-punc-20261102@train.txt
+    expected_bytes: 960
+    sha256: 74a4fd7b49b8e1df459c8ff4b155a308bd0bc8d7178c07b5d9bf5b6adfd67149
+    metadata:
+      record_count: 36
+      description: alimeeting_sdm@asr-20261014-punc-20261102@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：ts_asr_real@meeting-v5-20261125@meeting-alimeeting-pos-near 17、ts_asr_real@meeting-v5-20261125@meeting-alimeeting-pos-snr 17、ts_asr_real@meeting-v5-20261125@meeting-alimeeting-pos-enear 17
+  - name: train-alimeeting_sdm--asr-20261014--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/alimeeting_sdm@asr-20261014@train.txt
+    expected_bytes: 960
+    sha256: 74a4fd7b49b8e1df459c8ff4b155a308bd0bc8d7178c07b5d9bf5b6adfd67149
+    metadata:
+      record_count: 36
+      description: alimeeting_sdm@asr-20261014@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：ts_asr_real@meeting-v5-20261125@meeting-alimeeting-pos-near 17、ts_asr_real@meeting-v5-20261125@meeting-alimeeting-pos-snr 17、ts_asr_real@meeting-v5-20261125@meeting-alimeeting-pos-enear 17
+  - name: train-alimeeting_sdm--turn-taking-20261014-utts-punc-20261102-final-v1-20261120--train_2spk
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/alimeeting_sdm@turn-taking-20261014-utts-punc-20261102-final-v1-20261120@train_2spk.txt
+    expected_bytes: 88
+    sha256: db5a4ff415579335c182fd2884c87ad0ae14c9e3f4b4ec63bdb5783da56c7851
+    metadata:
+      record_count: 2
+      description: alimeeting_sdm@turn-taking-20261014-utts-punc-20261102-final-v1-20261120@train_2spk 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：ts_asr_real@overlap-v1-20261017@real-alimeeting-o100-pos 1、ts_asr_real@meeting-v3-20261117@meeting-aishell4-pos 1、ts_asr_real@v1-20261013@real-aishell4-3plus-pos 1
+  - name: train-alimeeting_sdm--turn-taking-20261014-utts-punc-20261102-final-v1-20261120--train_3spk
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/alimeeting_sdm@turn-taking-20261014-utts-punc-20261102-final-v1-20261120@train_3spk.txt
+    expected_bytes: 924
+    sha256: 42bdc399c72b8a04c41cf24bb973419047bd7bd7bd57c5396f78e440650f8714
+    metadata:
+      record_count: 21
+      description: alimeeting_sdm@turn-taking-20261014-utts-punc-20261102-final-v1-20261120@train_3spk 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：ts_asr_real@overlap-v1-20261017@real-aishell4-o100-pos 11、ts_asr_real@meeting-v5-20261125@meeting-alimeeting-pos-near 6、ts_asr_real@meeting-v5-20261125@meeting-alimeeting-pos-snr 6
+  - name: train-alimeeting_sdm--turn-taking-20261014-utts-punc-20261102--train_2spk
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/alimeeting_sdm@turn-taking-20261014-utts-punc-20261102@train_2spk.txt
+    expected_bytes: 88
+    sha256: db5a4ff415579335c182fd2884c87ad0ae14c9e3f4b4ec63bdb5783da56c7851
+    metadata:
+      record_count: 2
+      description: alimeeting_sdm@turn-taking-20261014-utts-punc-20261102@train_2spk 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：ts_asr_real@overlap-v1-20261017@real-alimeeting-o100-pos 1、ts_asr_real@meeting-v3-20261117@meeting-aishell4-pos 1、ts_asr_real@v1-20261013@real-aishell4-3plus-pos 1
+  - name: train-alimeeting_sdm--turn-taking-20261014-utts-punc-20261102--train_3spk
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/alimeeting_sdm@turn-taking-20261014-utts-punc-20261102@train_3spk.txt
+    expected_bytes: 924
+    sha256: 42bdc399c72b8a04c41cf24bb973419047bd7bd7bd57c5396f78e440650f8714
+    metadata:
+      record_count: 21
+      description: alimeeting_sdm@turn-taking-20261014-utts-punc-20261102@train_3spk 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：ts_asr_real@overlap-v1-20261017@real-aishell4-o100-pos 11、ts_asr_real@meeting-v5-20261125@meeting-alimeeting-pos-near 6、ts_asr_real@meeting-v5-20261125@meeting-alimeeting-pos-snr 6
+  - name: train-alimeeting_sdm--turn-taking-20261014-utts--train_2spk
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/alimeeting_sdm@turn-taking-20261014-utts@train_2spk.txt
+    expected_bytes: 88
+    sha256: db5a4ff415579335c182fd2884c87ad0ae14c9e3f4b4ec63bdb5783da56c7851
+    metadata:
+      record_count: 2
+      description: alimeeting_sdm@turn-taking-20261014-utts@train_2spk 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：ts_asr_real@overlap-v1-20261017@real-alimeeting-o100-pos 1、ts_asr_real@meeting-v3-20261117@meeting-aishell4-pos 1、ts_asr_real@v1-20261013@real-aishell4-3plus-pos 1
+  - name: train-alimeeting_sdm--turn-taking-20261014-utts--train_3spk
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/alimeeting_sdm@turn-taking-20261014-utts@train_3spk.txt
+    expected_bytes: 924
+    sha256: 42bdc399c72b8a04c41cf24bb973419047bd7bd7bd57c5396f78e440650f8714
+    metadata:
+      record_count: 21
+      description: alimeeting_sdm@turn-taking-20261014-utts@train_3spk 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：ts_asr_real@overlap-v1-20261017@real-aishell4-o100-pos 11、ts_asr_real@meeting-v5-20261125@meeting-alimeeting-pos-near 6、ts_asr_real@meeting-v5-20261125@meeting-alimeeting-pos-snr 6
+  - name: train-alimeeting_sdm--turn-taking-20261014--train_2spk
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/alimeeting_sdm@turn-taking-20261014@train_2spk.txt
+    expected_bytes: 88
+    sha256: db5a4ff415579335c182fd2884c87ad0ae14c9e3f4b4ec63bdb5783da56c7851
+    metadata:
+      record_count: 2
+      description: alimeeting_sdm@turn-taking-20261014@train_2spk 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：ts_asr_real@overlap-v1-20261017@real-alimeeting-o100-pos 1、ts_asr_real@meeting-v3-20261117@meeting-aishell4-pos 1、ts_asr_real@v1-20261013@real-aishell4-3plus-pos 1
+  - name: train-alimeeting_sdm--turn-taking-20261014--train_3spk
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/alimeeting_sdm@turn-taking-20261014@train_3spk.txt
+    expected_bytes: 924
+    sha256: 42bdc399c72b8a04c41cf24bb973419047bd7bd7bd57c5396f78e440650f8714
+    metadata:
+      record_count: 21
+      description: alimeeting_sdm@turn-taking-20261014@train_3spk 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：ts_asr_real@overlap-v1-20261017@real-aishell4-o100-pos 11、ts_asr_real@meeting-v5-20261125@meeting-alimeeting-pos-near 6、ts_asr_real@meeting-v5-20261125@meeting-alimeeting-pos-snr 6
+  - name: train-ami_ihm--hf-edinburghcstr-20261023-final-v3-20261125--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ami_ihm@hf-edinburghcstr-20261023-final-v3-20261125@train.txt
+    expected_bytes: 231
+    sha256: de9944ab2c4f57d626b61e54319d3851c87c6dd38079f3bfc98f13512066f2e3
+    metadata:
+      record_count: 5
+      description: ami_ihm@hf-edinburghcstr-20261023-final-v3-20261125@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：multilingual_asr_bench@v2-20261110@cv-en 3、multilingual_asr_bench@v1-20261110@cv-en 3、talcs@icefall-20260908@test 2
+  - name: train-ami_sdm--asr-20261014-punc-20261102-final-v1-20261120--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ami_sdm@asr-20261014-punc-20261102-final-v1-20261120@train.txt
+    expected_bytes: 54
+    sha256: 2d12f13ed0178f31ae36fbada873001a5bf6d2383ce70d582cb580b7386985c9
+    metadata:
+      record_count: 3
+      description: ami_sdm@asr-20261014-punc-20261102-final-v1-20261120@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：multilingual_asr_bench@v2-20261110@cv-en 2、multilingual_asr_bench@v1-20261110@cv-en 2、talcs@icefall-20260908@test 1
+  - name: train-ami_sdm--asr-20261014-punc-20261102--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ami_sdm@asr-20261014-punc-20261102@train.txt
+    expected_bytes: 54
+    sha256: 2d12f13ed0178f31ae36fbada873001a5bf6d2383ce70d582cb580b7386985c9
+    metadata:
+      record_count: 3
+      description: ami_sdm@asr-20261014-punc-20261102@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：multilingual_asr_bench@v2-20261110@cv-en 2、multilingual_asr_bench@v1-20261110@cv-en 2、talcs@icefall-20260908@test 1
+  - name: train-ami_sdm--asr-20261014--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ami_sdm@asr-20261014@train.txt
+    expected_bytes: 54
+    sha256: 2d12f13ed0178f31ae36fbada873001a5bf6d2383ce70d582cb580b7386985c9
+    metadata:
+      record_count: 3
+      description: ami_sdm@asr-20261014@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：multilingual_asr_bench@v2-20261110@cv-en 2、multilingual_asr_bench@v1-20261110@cv-en 2、talcs@icefall-20260908@test 1
+  - name: train-asr_babble_speech_pool--es-v1-20261110-final-v1-20261120--es
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/asr_babble_speech_pool@es-v1-20261110-final-v1-20261120@es.txt
+    expected_bytes: 66
+    sha256: e719fb79265add1cdf9505dac2af789488c453d62c3610ae8f8151dfd8eec629
+    metadata:
+      record_count: 2
+      description: asr_babble_speech_pool@es-v1-20261110-final-v1-20261120@es 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：multilingual_asr_bench@v1-20261110@cv-es 2、multilingual_asr_bench@v2-20261110@cv-es 2
+  - name: train-asr_babble_speech_pool--es-v1-20261110--es
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/asr_babble_speech_pool@es-v1-20261110@es.txt
+    expected_bytes: 66
+    sha256: e719fb79265add1cdf9505dac2af789488c453d62c3610ae8f8151dfd8eec629
+    metadata:
+      record_count: 2
+      description: asr_babble_speech_pool@es-v1-20261110@es 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：multilingual_asr_bench@v1-20261110@cv-es 2、multilingual_asr_bench@v2-20261110@cv-es 2
+  - name: train-asr_babble_speech_pool--v1-20261024-punc-20261102-final-v1-20261120--zh
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/asr_babble_speech_pool@v1-20261024-punc-20261102-final-v1-20261120@zh.txt
+    expected_bytes: 6039
+    sha256: ca416fadddaaf84ec0e0377b94d2e91b27d5b452b90c0f88ea5bbfd02bdccbe4
+    metadata:
+      record_count: 183
+      description: asr_babble_speech_pool@v1-20261024-punc-20261102-final-v1-20261120@zh 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：aishell3@icefall-20260908@test 161、kespeech@icefall-20260908@test 19、hotword_bench@v1-20261018@aishell3 10
+  - name: train-asr_babble_speech_pool--v1-20261024-punc-20261102--zh
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/asr_babble_speech_pool@v1-20261024-punc-20261102@zh.txt
+    expected_bytes: 6039
+    sha256: ca416fadddaaf84ec0e0377b94d2e91b27d5b452b90c0f88ea5bbfd02bdccbe4
+    metadata:
+      record_count: 183
+      description: asr_babble_speech_pool@v1-20261024-punc-20261102@zh 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：aishell3@icefall-20260908@test 161、kespeech@icefall-20260908@test 19、hotword_bench@v1-20261018@aishell3 10
+  - name: train-asr_babble_speech_pool--v1-20261024--zh
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/asr_babble_speech_pool@v1-20261024@zh.txt
+    expected_bytes: 6039
+    sha256: ca416fadddaaf84ec0e0377b94d2e91b27d5b452b90c0f88ea5bbfd02bdccbe4
+    metadata:
+      record_count: 183
+      description: asr_babble_speech_pool@v1-20261024@zh 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：aishell3@icefall-20260908@test 161、kespeech@icefall-20260908@test 19、hotword_bench@v1-20261018@aishell3 10
+  - name: train-common_voice_en--legacy-20260804--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/common_voice_en@legacy-20260804@train.txt
+    expected_bytes: 67128
+    sha256: ee6b3e7ad7bba2a4c85cc7e35119bad9bc02c9b7be5cdf931c97bdb54f05b8c1
+    metadata:
+      record_count: 1068
+      description: common_voice_en@legacy-20260804@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：multilingual_asr_bench@v2-20261110@cv-en 840、multilingual_asr_bench@v1-20261110@cv-en 840、common_voice_en@icefall-20260908@test 94
+  - name: train-common_voice_en--train-punc-v1-20261102-final-v1-20261120--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/common_voice_en@train-punc-v1-20261102-final-v1-20261120@train.txt
+    expected_bytes: 93828
+    sha256: 35d9b81a06a1ab4ba8d3e7d3bfa5c3d0c39f602248e5cc16cec4e34caaf8e85e
+    metadata:
+      record_count: 1068
+      description: common_voice_en@train-punc-v1-20261102-final-v1-20261120@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：multilingual_asr_bench@v2-20261110@cv-en 840、multilingual_asr_bench@v1-20261110@cv-en 840、common_voice_en@icefall-20260908@test 94
+  - name: train-common_voice_en--train-punc-v1-20261102--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/common_voice_en@train-punc-v1-20261102@train.txt
+    expected_bytes: 74604
+    sha256: 6a41db2f1053508734d3b4233e3125853e443c172fbf73f81fb84e32ab282fc3
+    metadata:
+      record_count: 1068
+      description: common_voice_en@train-punc-v1-20261102@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：multilingual_asr_bench@v2-20261110@cv-en 840、multilingual_asr_bench@v1-20261110@cv-en 840、common_voice_en@icefall-20260908@test 94
+  - name: train-common_voice_es--cv27-train-v1-20261111-final-v1-20261120--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/common_voice_es@cv27-train-v1-20261111-final-v1-20261120@train.txt
+    expected_bytes: 1936
+    sha256: 3f0f053cd87cb083986475682316f65ed587809735371f0da1fb0ff53473fe45
+    metadata:
+      record_count: 22
+      description: common_voice_es@cv27-train-v1-20261111-final-v1-20261120@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：multilingual_asr_bench@v1-20261110@cv-es 22、multilingual_asr_bench@v2-20261110@cv-es 22
+  - name: train-common_voice_es--cv27-train-v1-20261111--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/common_voice_es@cv27-train-v1-20261111@train.txt
+    expected_bytes: 1540
+    sha256: ec487e005b6ae303cfb30f653f2fcb9b193593158b9922d14caca72eae7160dd
+    metadata:
+      record_count: 22
+      description: common_voice_es@cv27-train-v1-20261111@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：multilingual_asr_bench@v1-20261110@cv-es 22、multilingual_asr_bench@v2-20261110@cv-es 22
+  - name: train-common_voice_es--es-train-hwconf-v1-20261111-final-v1-20261120--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/common_voice_es@es-train-hwconf-v1-20261111-final-v1-20261120@train.txt
+    expected_bytes: 975
+    sha256: 4f06509b44a7a4b6df5fbb3d6af401cb266ed9373fa737d16ad78f8858ebedb4
+    metadata:
+      record_count: 39
+      description: common_voice_es@es-train-hwconf-v1-20261111-final-v1-20261120@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：multilingual_asr_bench@v1-20261110@cv-es 37、multilingual_asr_bench@v2-20261110@cv-es 37、hotword_bench@es-v1-20261111@cv_es 9
+  - name: train-common_voice_es--es-train-hwconf-v1-20261111--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/common_voice_es@es-train-hwconf-v1-20261111@train.txt
+    expected_bytes: 975
+    sha256: 4f06509b44a7a4b6df5fbb3d6af401cb266ed9373fa737d16ad78f8858ebedb4
+    metadata:
+      record_count: 39
+      description: common_voice_es@es-train-hwconf-v1-20261111@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：multilingual_asr_bench@v1-20261110@cv-es 37、multilingual_asr_bench@v2-20261110@cv-es 37、hotword_bench@es-v1-20261111@cv_es 9
+  - name: train-common_voice_es--es-train-v1-20261108-final-v1-20261120--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/common_voice_es@es-train-v1-20261108-final-v1-20261120@train.txt
+    expected_bytes: 14792
+    sha256: 8f9c2aacc4875e303ac9f113306df6f8d6f4ecd5efd761083f778c843243bbf5
+    metadata:
+      record_count: 172
+      description: common_voice_es@es-train-v1-20261108-final-v1-20261120@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：multilingual_asr_bench@v1-20261110@cv-es 162、multilingual_asr_bench@v2-20261110@cv-es 162、hotword_bench@es-v1-20261111@cv_es 11
+  - name: train-common_voice_es--es-train-v1-20261108--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/common_voice_es@es-train-v1-20261108@train.txt
+    expected_bytes: 11696
+    sha256: 06239f2dd4ef3e4422fe5344cafbf374aff77251a5ea432cf51f824505bacc69
+    metadata:
+      record_count: 172
+      description: common_voice_es@es-train-v1-20261108@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：multilingual_asr_bench@v1-20261110@cv-es 162、multilingual_asr_bench@v2-20261110@cv-es 162、hotword_bench@es-v1-20261111@cv_es 11
+  - name: train-common_voice_zh--legacy-20260804--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/common_voice_zh@legacy-20260804@train.txt
+    expected_bytes: 3498
+    sha256: faeaa051759ce5929f222a0bf5f6120f41c7448c9761665ceb3388880f492be4
+    metadata:
+      record_count: 53
+      description: common_voice_zh@legacy-20260804@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：ts_asr_crosslingual@zh-v1-20261109@cv-k2-same 24、ts_asr_crosslingual@zh-v1-20261109@cv-k2-cross 23、ts_asr_crosslingual@zh-v1-20261109@cv-k1-same 16
+  - name: train-common_voice_zh--train-punc-v1-20261102-final-v1-20261120--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/common_voice_zh@train-punc-v1-20261102-final-v1-20261120@train.txt
+    expected_bytes: 4823
+    sha256: 8c031d8ed2182664ac2a9b5de5aa924c9e8caf789cc737b4a7456be93aefadbd
+    metadata:
+      record_count: 53
+      description: common_voice_zh@train-punc-v1-20261102-final-v1-20261120@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：ts_asr_crosslingual@zh-v1-20261109@cv-k2-same 24、ts_asr_crosslingual@zh-v1-20261109@cv-k2-cross 23、ts_asr_crosslingual@zh-v1-20261109@cv-k1-same 16
+  - name: train-common_voice_zh--train-punc-v1-20261102--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/common_voice_zh@train-punc-v1-20261102@train.txt
+    expected_bytes: 3869
+    sha256: bd26a7f565ded595007974c1097694f95a8893351f082e3cff90916f0ea030b8
+    metadata:
+      record_count: 53
+      description: common_voice_zh@train-punc-v1-20261102@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：ts_asr_crosslingual@zh-v1-20261109@cv-k2-same 24、ts_asr_crosslingual@zh-v1-20261109@cv-k2-cross 23、ts_asr_crosslingual@zh-v1-20261109@cv-k1-same 16
+  - name: train-commonvoice_en_clean--clean-v1-20260805--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/commonvoice_en_clean@clean-v1-20260805@train.txt
+    expected_bytes: 74604
+    sha256: 9573b2701a9def653f7c786a05163c25b900d2624067c27203d1f7c03dd12610
+    metadata:
+      record_count: 1068
+      description: commonvoice_en_clean@clean-v1-20260805@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：multilingual_asr_bench@v2-20261110@cv-en 840、multilingual_asr_bench@v1-20261110@cv-en 840、common_voice_en@icefall-20260908@test 94
+  - name: train-commonvoice_en_hotwords--hotwords-v1-20260805--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/commonvoice_en_hotwords@hotwords-v1-20260805@train.txt
+    expected_bytes: 81012
+    sha256: 0adfb73cd87711f0d0b004004c47ac341836201f2b07b164fce242e33f14294d
+    metadata:
+      record_count: 1068
+      description: commonvoice_en_hotwords@hotwords-v1-20260805@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：multilingual_asr_bench@v2-20261110@cv-en 840、multilingual_asr_bench@v1-20261110@cv-en 840、common_voice_en@icefall-20260908@test 94
+  - name: train-emilia2_dialog--dialog-turn-taking-20261013-enroll-ctxclean-20261110--train_2spk
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/emilia2_dialog@dialog-turn-taking-20261013-enroll-ctxclean-20261110@train_2spk.txt
+    expected_bytes: 1678
+    sha256: 2c27f6b3d4b1e4922a1350dab558259b5efc7759eaeff90098370d6ed8cfe322
+    metadata:
+      record_count: 22
+      description: emilia2_dialog@dialog-turn-taking-20261013-enroll-ctxclean-20261110@train_2spk 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：wenetspeech@icefall-20260908@test_net 7、hotword_bench@v3-20261020@gigaspeech_test 4、hotword_bench@v1-20261018@gigaspeech_test 4
+  - name: train-emilia2_dialog--dialog-turn-taking-20261013-enroll-ctxclean-20261110--train_3spk
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/emilia2_dialog@dialog-turn-taking-20261013-enroll-ctxclean-20261110@train_3spk.txt
+    expected_bytes: 1368
+    sha256: b47674bc264bea47c13b382905e5a679b1d40e8805651f3e254019a9f58ac8ee
+    metadata:
+      record_count: 18
+      description: emilia2_dialog@dialog-turn-taking-20261013-enroll-ctxclean-20261110@train_3spk 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：wenetspeech_chuan@eval-20261012@test_easy 4、hotword_bench@v3-20261020@real_zh 4、hotword_bench@v1-20261018@real_zh 4
+  - name: train-emilia2_dialog--dialog-turn-taking-20261013-enroll-final-v1-20261120--train_2spk
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/emilia2_dialog@dialog-turn-taking-20261013-enroll-final-v1-20261120@train_2spk.txt
+    expected_bytes: 1678
+    sha256: 2c27f6b3d4b1e4922a1350dab558259b5efc7759eaeff90098370d6ed8cfe322
+    metadata:
+      record_count: 22
+      description: emilia2_dialog@dialog-turn-taking-20261013-enroll-final-v1-20261120@train_2spk 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：wenetspeech@icefall-20260908@test_net 7、hotword_bench@v3-20261020@gigaspeech_test 4、hotword_bench@v1-20261018@gigaspeech_test 4
+  - name: train-emilia2_dialog--dialog-turn-taking-20261013-enroll-final-v1-20261120--train_3spk
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/emilia2_dialog@dialog-turn-taking-20261013-enroll-final-v1-20261120@train_3spk.txt
+    expected_bytes: 1368
+    sha256: b47674bc264bea47c13b382905e5a679b1d40e8805651f3e254019a9f58ac8ee
+    metadata:
+      record_count: 18
+      description: emilia2_dialog@dialog-turn-taking-20261013-enroll-final-v1-20261120@train_3spk 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：wenetspeech_chuan@eval-20261012@test_easy 4、hotword_bench@v3-20261020@real_zh 4、hotword_bench@v1-20261018@real_zh 4
+  - name: train-emilia2_dialog--dialog-turn-taking-20261013-enroll-final-v2-20261123--train_2spk
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/emilia2_dialog@dialog-turn-taking-20261013-enroll-final-v2-20261123@train_2spk.txt
+    expected_bytes: 1678
+    sha256: 2c27f6b3d4b1e4922a1350dab558259b5efc7759eaeff90098370d6ed8cfe322
+    metadata:
+      record_count: 22
+      description: emilia2_dialog@dialog-turn-taking-20261013-enroll-final-v2-20261123@train_2spk 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：wenetspeech@icefall-20260908@test_net 7、hotword_bench@v3-20261020@gigaspeech_test 4、hotword_bench@v1-20261018@gigaspeech_test 4
+  - name: train-emilia2_dialog--dialog-turn-taking-20261013-enroll-final-v2-20261123--train_3spk
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/emilia2_dialog@dialog-turn-taking-20261013-enroll-final-v2-20261123@train_3spk.txt
+    expected_bytes: 1368
+    sha256: b47674bc264bea47c13b382905e5a679b1d40e8805651f3e254019a9f58ac8ee
+    metadata:
+      record_count: 18
+      description: emilia2_dialog@dialog-turn-taking-20261013-enroll-final-v2-20261123@train_3spk 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：wenetspeech_chuan@eval-20261012@test_easy 4、hotword_bench@v3-20261020@real_zh 4、hotword_bench@v1-20261018@real_zh 4
+  - name: train-emilia2_dialog--dialog-turn-taking-20261013-enroll--train_2spk
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/emilia2_dialog@dialog-turn-taking-20261013-enroll@train_2spk.txt
+    expected_bytes: 2134
+    sha256: 5834d12025a8bc8e7431305d075670372061c5b5a1b9fe313ce24d0cadc7ea4d
+    metadata:
+      record_count: 28
+      description: emilia2_dialog@dialog-turn-taking-20261013-enroll@train_2spk 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：wenetspeech@icefall-20260908@test_net 8、wenetspeech@eval-zhen-v1-20261117@test_net 4、wenetspeech_chuan@eval-20261012@test_easy 4
+  - name: train-emilia2_dialog--dialog-turn-taking-20261013-enroll--train_3spk
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/emilia2_dialog@dialog-turn-taking-20261013-enroll@train_3spk.txt
+    expected_bytes: 1748
+    sha256: 78bea86420552f66ff4f2c3bf0935c359974e95dc2760287eab1323147786dd5
+    metadata:
+      record_count: 23
+      description: emilia2_dialog@dialog-turn-taking-20261013-enroll@train_3spk 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：wenetspeech_chuan@eval-20261012@test_easy 4、ts_asr_real@v4-20261022@real-emilia2-3plus-pos 4、ts_asr_real@v2-20261013@real-emilia2-3plus-pos 4
+  - name: train-emilia2_mix--mix-20261013-utts-ctxclean-20261110--train_2spk
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/emilia2_mix@mix-20261013-utts-ctxclean-20261110@train_2spk.txt
+    expected_bytes: 10222
+    sha256: f2f69a6798c6fb69e74daf93d7b4b603e37475fee91c12335b4c304638714584
+    metadata:
+      record_count: 191
+      description: emilia2_mix@mix-20261013-utts-ctxclean-20261110@train_2spk 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：wenetspeech@icefall-20260908@test_net 83、wenetspeech_chuan@eval-20261012@test_easy 77、wenetspeech@eval-zhen-v1-20261117@test_net 76
+  - name: train-emilia2_mix--mix-20261013-utts-ctxclean-20261110--train_3spk
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/emilia2_mix@mix-20261013-utts-ctxclean-20261110@train_3spk.txt
+    expected_bytes: 9274
+    sha256: 9a947bcae14aa2af6d2572d93c93e6dded544efab525c335c509d02e2450bf75
+    metadata:
+      record_count: 173
+      description: emilia2_mix@mix-20261013-utts-ctxclean-20261110@train_3spk 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：wenetspeech@icefall-20260908@test_net 68、wenetspeech@eval-zhen-v1-20261117@test_net 61、wenetspeech_chuan@eval-20261012@test_easy 61
+  - name: train-emilia2_mix--mix-20261013-utts-final-v1-20261120--train_2spk
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/emilia2_mix@mix-20261013-utts-final-v1-20261120@train_2spk.txt
+    expected_bytes: 10222
+    sha256: f2f69a6798c6fb69e74daf93d7b4b603e37475fee91c12335b4c304638714584
+    metadata:
+      record_count: 191
+      description: emilia2_mix@mix-20261013-utts-final-v1-20261120@train_2spk 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：wenetspeech@icefall-20260908@test_net 83、wenetspeech_chuan@eval-20261012@test_easy 77、wenetspeech@eval-zhen-v1-20261117@test_net 76
+  - name: train-emilia2_mix--mix-20261013-utts-final-v1-20261120--train_3spk
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/emilia2_mix@mix-20261013-utts-final-v1-20261120@train_3spk.txt
+    expected_bytes: 9274
+    sha256: 9a947bcae14aa2af6d2572d93c93e6dded544efab525c335c509d02e2450bf75
+    metadata:
+      record_count: 173
+      description: emilia2_mix@mix-20261013-utts-final-v1-20261120@train_3spk 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：wenetspeech@icefall-20260908@test_net 68、wenetspeech@eval-zhen-v1-20261117@test_net 61、wenetspeech_chuan@eval-20261012@test_easy 61
+  - name: train-emilia2_mix--mix-20261013-utts-final-v2-20261123--train_2spk
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/emilia2_mix@mix-20261013-utts-final-v2-20261123@train_2spk.txt
+    expected_bytes: 10222
+    sha256: f2f69a6798c6fb69e74daf93d7b4b603e37475fee91c12335b4c304638714584
+    metadata:
+      record_count: 191
+      description: emilia2_mix@mix-20261013-utts-final-v2-20261123@train_2spk 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：wenetspeech@icefall-20260908@test_net 83、wenetspeech_chuan@eval-20261012@test_easy 77、wenetspeech@eval-zhen-v1-20261117@test_net 76
+  - name: train-emilia2_mix--mix-20261013-utts-final-v2-20261123--train_3spk
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/emilia2_mix@mix-20261013-utts-final-v2-20261123@train_3spk.txt
+    expected_bytes: 9274
+    sha256: 9a947bcae14aa2af6d2572d93c93e6dded544efab525c335c509d02e2450bf75
+    metadata:
+      record_count: 173
+      description: emilia2_mix@mix-20261013-utts-final-v2-20261123@train_3spk 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：wenetspeech@icefall-20260908@test_net 68、wenetspeech@eval-zhen-v1-20261117@test_net 61、wenetspeech_chuan@eval-20261012@test_easy 61
+  - name: train-emilia2_mix--mix-20261013-utts--train_2spk
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/emilia2_mix@mix-20261013-utts@train_2spk.txt
+    expected_bytes: 10275
+    sha256: 57d313e206fabd0c59a1152f5047aaba1b5295d51a169e6bfdb4d901a23a684c
+    metadata:
+      record_count: 192
+      description: emilia2_mix@mix-20261013-utts@train_2spk 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：wenetspeech@icefall-20260908@test_net 84、wenetspeech_chuan@eval-20261012@test_easy 78、wenetspeech@eval-zhen-v1-20261117@test_net 77
+  - name: train-emilia2_mix--mix-20261013-utts--train_3spk
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/emilia2_mix@mix-20261013-utts@train_3spk.txt
+    expected_bytes: 9274
+    sha256: 9a947bcae14aa2af6d2572d93c93e6dded544efab525c335c509d02e2450bf75
+    metadata:
+      record_count: 173
+      description: emilia2_mix@mix-20261013-utts@train_3spk 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：wenetspeech@icefall-20260908@test_net 68、wenetspeech@eval-zhen-v1-20261117@test_net 61、wenetspeech_chuan@eval-20261012@test_easy 61
+  - name: train-emilia2_mix--mix-20261013--train_2spk
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/emilia2_mix@mix-20261013@train_2spk.txt
+    expected_bytes: 10275
+    sha256: 57d313e206fabd0c59a1152f5047aaba1b5295d51a169e6bfdb4d901a23a684c
+    metadata:
+      record_count: 192
+      description: emilia2_mix@mix-20261013@train_2spk 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：wenetspeech@icefall-20260908@test_net 84、wenetspeech_chuan@eval-20261012@test_easy 78、wenetspeech@eval-zhen-v1-20261117@test_net 77
+  - name: train-emilia2_mix--mix-20261013--train_3spk
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/emilia2_mix@mix-20261013@train_3spk.txt
+    expected_bytes: 9274
+    sha256: 9a947bcae14aa2af6d2572d93c93e6dded544efab525c335c509d02e2450bf75
+    metadata:
+      record_count: 173
+      description: emilia2_mix@mix-20261013@train_3spk 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：wenetspeech@icefall-20260908@test_net 68、wenetspeech@eval-zhen-v1-20261117@test_net 61、wenetspeech_chuan@eval-20261012@test_easy 61
+  - name: train-emilia2_short--short-20261014--train_en
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/emilia2_short@short-20261014@train_en.txt
+    expected_bytes: 5299
+    sha256: ae273a57d2536019f01a1f938932cb2d1203f4e122b3e78b404c06ea9a4e62e9
+    metadata:
+      record_count: 154
+      description: emilia2_short@short-20261014@train_en 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：multilingual_asr_bench@v2-20261110@cv-en 80、multilingual_asr_bench@v1-20261110@cv-en 80、common_voice_en@icefall-20260908@test 78
+  - name: train-emilia2_short--short-20261014--train_zh
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/emilia2_short@short-20261014@train_zh.txt
+    expected_bytes: 3820
+    sha256: febfba714d611173a40c4685a615d89947b78e37e34aa60d5e65158f2577d977
+    metadata:
+      record_count: 112
+      description: emilia2_short@short-20261014@train_zh 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：wenetspeech@icefall-20260908@test_net 56、wenetspeech_chuan@eval-20261012@test_easy 30、wenetspeech@eval-zhen-v1-20261117@test_net 26
+  - name: train-emilia2_short--short-lance-20261023-ctxclean-20261110--train_en
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/emilia2_short@short-lance-20261023-ctxclean-20261110@train_en.txt
+    expected_bytes: 5299
+    sha256: ae273a57d2536019f01a1f938932cb2d1203f4e122b3e78b404c06ea9a4e62e9
+    metadata:
+      record_count: 154
+      description: emilia2_short@short-lance-20261023-ctxclean-20261110@train_en 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：multilingual_asr_bench@v2-20261110@cv-en 80、multilingual_asr_bench@v1-20261110@cv-en 80、common_voice_en@icefall-20260908@test 78
+  - name: train-emilia2_short--short-lance-20261023-ctxclean-20261110--train_zh
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/emilia2_short@short-lance-20261023-ctxclean-20261110@train_zh.txt
+    expected_bytes: 3785
+    sha256: 42c13ab434d776944f666326e1681d32d9c1610b719ac31dec8657293d1c9f9c
+    metadata:
+      record_count: 111
+      description: emilia2_short@short-lance-20261023-ctxclean-20261110@train_zh 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：wenetspeech@icefall-20260908@test_net 55、wenetspeech_chuan@eval-20261012@test_easy 29、wenetspeech@eval-zhen-v1-20261117@test_net 25
+  - name: train-emilia2_short--short-lance-20261023-final-v1-20261120--train_en
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/emilia2_short@short-lance-20261023-final-v1-20261120@train_en.txt
+    expected_bytes: 5299
+    sha256: ae273a57d2536019f01a1f938932cb2d1203f4e122b3e78b404c06ea9a4e62e9
+    metadata:
+      record_count: 154
+      description: emilia2_short@short-lance-20261023-final-v1-20261120@train_en 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：multilingual_asr_bench@v2-20261110@cv-en 80、multilingual_asr_bench@v1-20261110@cv-en 80、common_voice_en@icefall-20260908@test 78
+  - name: train-emilia2_short--short-lance-20261023-final-v1-20261120--train_zh
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/emilia2_short@short-lance-20261023-final-v1-20261120@train_zh.txt
+    expected_bytes: 3785
+    sha256: 42c13ab434d776944f666326e1681d32d9c1610b719ac31dec8657293d1c9f9c
+    metadata:
+      record_count: 111
+      description: emilia2_short@short-lance-20261023-final-v1-20261120@train_zh 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：wenetspeech@icefall-20260908@test_net 55、wenetspeech_chuan@eval-20261012@test_easy 29、wenetspeech@eval-zhen-v1-20261117@test_net 25
+  - name: train-emilia2_short--short-lance-20261023-final-v2-20261123--train_en
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/emilia2_short@short-lance-20261023-final-v2-20261123@train_en.txt
+    expected_bytes: 5299
+    sha256: ae273a57d2536019f01a1f938932cb2d1203f4e122b3e78b404c06ea9a4e62e9
+    metadata:
+      record_count: 154
+      description: emilia2_short@short-lance-20261023-final-v2-20261123@train_en 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：multilingual_asr_bench@v2-20261110@cv-en 80、multilingual_asr_bench@v1-20261110@cv-en 80、common_voice_en@icefall-20260908@test 78
+  - name: train-emilia2_short--short-lance-20261023-final-v2-20261123--train_zh
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/emilia2_short@short-lance-20261023-final-v2-20261123@train_zh.txt
+    expected_bytes: 3785
+    sha256: 42c13ab434d776944f666326e1681d32d9c1610b719ac31dec8657293d1c9f9c
+    metadata:
+      record_count: 111
+      description: emilia2_short@short-lance-20261023-final-v2-20261123@train_zh 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：wenetspeech@icefall-20260908@test_net 55、wenetspeech_chuan@eval-20261012@test_easy 29、wenetspeech@eval-zhen-v1-20261117@test_net 25
+  - name: train-emilia2_short--short-lance-20261023--train_en
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/emilia2_short@short-lance-20261023@train_en.txt
+    expected_bytes: 5299
+    sha256: ae273a57d2536019f01a1f938932cb2d1203f4e122b3e78b404c06ea9a4e62e9
+    metadata:
+      record_count: 154
+      description: emilia2_short@short-lance-20261023@train_en 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：multilingual_asr_bench@v2-20261110@cv-en 80、multilingual_asr_bench@v1-20261110@cv-en 80、common_voice_en@icefall-20260908@test 78
+  - name: train-emilia2_short--short-lance-20261023--train_zh
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/emilia2_short@short-lance-20261023@train_zh.txt
+    expected_bytes: 3820
+    sha256: febfba714d611173a40c4685a615d89947b78e37e34aa60d5e65158f2577d977
+    metadata:
+      record_count: 112
+      description: emilia2_short@short-lance-20261023@train_zh 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：wenetspeech@icefall-20260908@test_net 56、wenetspeech_chuan@eval-20261012@test_easy 30、wenetspeech@eval-zhen-v1-20261117@test_net 26
+  - name: train-gigaspeech--icefall-20260908--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/gigaspeech@icefall-20260908@train.txt
+    expected_bytes: 43491
+    sha256: 9525d77bab87d80d331c19864556eb075436be4b273b9da53a15827ad5642a99
+    metadata:
+      record_count: 763
+      description: gigaspeech@icefall-20260908@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：multilingual_asr_bench@v2-20261110@cv-en 461、multilingual_asr_bench@v1-20261110@cv-en 461、common_voice_en@icefall-20260908@test 413
+  - name: train-gigaspeech--legacy-20260804--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/gigaspeech@legacy-20260804@train.txt
+    expected_bytes: 42728
+    sha256: 9ff5891296d63c61b0ba4039c201e80fef3629ce2f3d25785bef07fd1ab75871
+    metadata:
+      record_count: 763
+      description: gigaspeech@legacy-20260804@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：multilingual_asr_bench@v2-20261110@cv-en 461、multilingual_asr_bench@v1-20261110@cv-en 461、common_voice_en@icefall-20260908@test 413
+  - name: train-gigaspeech--train-punc-v1-20261102-final-v1-20261120--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/gigaspeech@train-punc-v1-20261102-final-v1-20261120@train.txt
+    expected_bytes: 61803
+    sha256: 622778acaef9a443324265b47bafd177b44a15a775a952335c8b5f2ad1bc33ff
+    metadata:
+      record_count: 763
+      description: gigaspeech@train-punc-v1-20261102-final-v1-20261120@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：multilingual_asr_bench@v2-20261110@cv-en 461、multilingual_asr_bench@v1-20261110@cv-en 461、common_voice_en@icefall-20260908@test 413
+  - name: train-gigaspeech--train-punc-v1-20261102--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/gigaspeech@train-punc-v1-20261102@train.txt
+    expected_bytes: 48069
+    sha256: 72753e40a0b4ed98675d7b3b06d996a8bc58feb90b0194bea3e03203b4c94072
+    metadata:
+      record_count: 763
+      description: gigaspeech@train-punc-v1-20261102@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：multilingual_asr_bench@v2-20261110@cv-en 461、multilingual_asr_bench@v1-20261110@cv-en 461、common_voice_en@icefall-20260908@test 413
+  - name: train-hard_hw_sft--hard-20261014-final-v1-20261120--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/hard_hw_sft@hard-20261014-final-v1-20261120@train.txt
+    expected_bytes: 4298
+    sha256: ae06d75bbdd2947be66cfb06626e0f127476dff5f8638c25af0107cd5b5f73e1
+    metadata:
+      record_count: 307
+      description: hard_hw_sft@hard-20261014-final-v1-20261120@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：magicdata@icefall-20260908@test 199、aishell3@icefall-20260908@test 56、multilingual_asr_bench@v2-20261110@cv-en 23
+  - name: train-hard_hw_sft--hard-20261014-final-v2-20261123--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/hard_hw_sft@hard-20261014-final-v2-20261123@train.txt
+    expected_bytes: 4298
+    sha256: ae06d75bbdd2947be66cfb06626e0f127476dff5f8638c25af0107cd5b5f73e1
+    metadata:
+      record_count: 307
+      description: hard_hw_sft@hard-20261014-final-v2-20261123@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：magicdata@icefall-20260908@test 199、aishell3@icefall-20260908@test 56、multilingual_asr_bench@v2-20261110@cv-en 23
+  - name: train-hard_hw_sft--hard-20261014--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/hard_hw_sft@hard-20261014@train.txt
+    expected_bytes: 4298
+    sha256: ae06d75bbdd2947be66cfb06626e0f127476dff5f8638c25af0107cd5b5f73e1
+    metadata:
+      record_count: 307
+      description: hard_hw_sft@hard-20261014@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：magicdata@icefall-20260908@test 199、aishell3@icefall-20260908@test 56、multilingual_asr_bench@v2-20261110@cv-en 23
+  - name: train-hw_sft--hw-20261014-final-v1-20261120--train_hotwords
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/hw_sft@hw-20261014-final-v1-20261120@train_hotwords.txt
+    expected_bytes: 255080
+    sha256: e1748dceb4b57c219aa083038e406aee8fca11aa69fbd46343a5850400996fbb
+    metadata:
+      record_count: 18220
+      description: hw_sft@hw-20261014-final-v1-20261120@train_hotwords 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：magicdata@icefall-20260908@test 14762、aishell3@icefall-20260908@test 2592、aishell_hotwords@hotwords-v1-20260805@test 995
+  - name: train-hw_sft--hw-20261014-final-v2-20261123--train_hotwords
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/hw_sft@hw-20261014-final-v2-20261123@train_hotwords.txt
+    expected_bytes: 255080
+    sha256: e1748dceb4b57c219aa083038e406aee8fca11aa69fbd46343a5850400996fbb
+    metadata:
+      record_count: 18220
+      description: hw_sft@hw-20261014-final-v2-20261123@train_hotwords 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：magicdata@icefall-20260908@test 14762、aishell3@icefall-20260908@test 2592、aishell_hotwords@hotwords-v1-20260805@test 995
+  - name: train-hw_sft--hw-20261014--train_hotwords
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/hw_sft@hw-20261014@train_hotwords.txt
+    expected_bytes: 255080
+    sha256: e1748dceb4b57c219aa083038e406aee8fca11aa69fbd46343a5850400996fbb
+    metadata:
+      record_count: 18220
+      description: hw_sft@hw-20261014@train_hotwords 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：magicdata@icefall-20260908@test 14762、aishell3@icefall-20260908@test 2592、aishell_hotwords@hotwords-v1-20260805@test 995
+  - name: train-kespeech--icefall-20260908--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/kespeech@icefall-20260908@train.txt
+    expected_bytes: 112766
+    sha256: 438fe7f0fa54bea96c5701451418118cfbf278a217747868d09f8df9a8baa457
+    metadata:
+      record_count: 2246
+      description: kespeech@icefall-20260908@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：kespeech@icefall-20260908@test 2173、kespeech@eval-southwestern-20261012@test 467、hotword_bench@v3-20261020@kespeech 168
+  - name: train-kespeech--legacy-20260804--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/kespeech@legacy-20260804@train.txt
+    expected_bytes: 110520
+    sha256: 88e3ee325079d1c7e7f14aafccc8110f582da8c95e9d75b32fc7f6caf30e6c12
+    metadata:
+      record_count: 2246
+      description: kespeech@legacy-20260804@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：kespeech@icefall-20260908@test 2173、kespeech@eval-southwestern-20261012@test 467、hotword_bench@v3-20261020@kespeech 168
+  - name: train-kespeech--train-punc-v1-20261102-final-v1-20261120--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/kespeech@train-punc-v1-20261102-final-v1-20261120@train.txt
+    expected_bytes: 166670
+    sha256: 3970bb233d61922915fa7e23678be9db8caaa2e0c6d906b07ed560a82b19d7cb
+    metadata:
+      record_count: 2246
+      description: kespeech@train-punc-v1-20261102-final-v1-20261120@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：kespeech@icefall-20260908@test 2173、kespeech@eval-southwestern-20261012@test 467、hotword_bench@v3-20261020@kespeech 168
+  - name: train-kespeech--train-punc-v1-20261102--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/kespeech@train-punc-v1-20261102@train.txt
+    expected_bytes: 126242
+    sha256: d1e3df5c4b69395753307a1baa04bc1eecc67818ddc813a520cbd6038fcbe548
+    metadata:
+      record_count: 2246
+      description: kespeech@train-punc-v1-20261102@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：kespeech@icefall-20260908@test 2173、kespeech@eval-southwestern-20261012@test 467、hotword_bench@v3-20261020@kespeech 168
+  - name: train-librimix--960-current-audio-record-20260910-punc-20261102-final-v1-20261120--train_1spk
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/librimix@960-current-audio-record-20260910-punc-20261102-final-v1-20261120@train_1spk.txt
+    expected_bytes: 162
+    sha256: f7358289fe7055964d4a600b9a9568d96c760e7cb9e839728777abde737060b6
+    metadata:
+      record_count: 6
+      description: librimix@960-current-audio-record-20260910-punc-20261102-final-v1-20261120@train_1spk 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：hotword_bench@v3-20261020@librispeech_test_clean 6、hotword_bench@v1-20261018@librispeech_test_clean 6、librispeech@icefall-20260908@test_clean 6
+  - name: train-librimix--960-current-audio-record-20260910-punc-20261102-final-v1-20261120--train_2spk
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/librimix@960-current-audio-record-20260910-punc-20261102-final-v1-20261120@train_2spk.txt
+    expected_bytes: 536
+    sha256: 66df154f4befa8e586cdf7f5ac7c606f8e814a80ee80b9ebcb1b3d46e45ca5d0
+    metadata:
+      record_count: 9
+      description: librimix@960-current-audio-record-20260910-punc-20261102-final-v1-20261120@train_2spk 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：hotword_bench@v3-20261020@librispeech_test_clean 9、hotword_bench@v1-20261018@librispeech_test_clean 9、librispeech@icefall-20260908@test_clean 9
+  - name: train-librimix--960-current-audio-record-20260910-punc-20261102-final-v1-20261120--train_3spk
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/librimix@960-current-audio-record-20260910-punc-20261102-final-v1-20261120@train_3spk.txt
+    expected_bytes: 1061
+    sha256: f5f68bb70c657ef6c4bd1504e0bd3c2fa45da89f4cea22e2fec8f565bdb1b115
+    metadata:
+      record_count: 14
+      description: librimix@960-current-audio-record-20260910-punc-20261102-final-v1-20261120@train_3spk 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：hotword_bench@v3-20261020@librispeech_test_clean 14、hotword_bench@v1-20261018@librispeech_test_clean 14、librispeech@icefall-20260908@test_clean 14
+  - name: train-librimix--960-current-audio-record-20260910-punc-20261102--train_1spk
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/librimix@960-current-audio-record-20260910-punc-20261102@train_1spk.txt
+    expected_bytes: 162
+    sha256: f7358289fe7055964d4a600b9a9568d96c760e7cb9e839728777abde737060b6
+    metadata:
+      record_count: 6
+      description: librimix@960-current-audio-record-20260910-punc-20261102@train_1spk 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：hotword_bench@v3-20261020@librispeech_test_clean 6、hotword_bench@v1-20261018@librispeech_test_clean 6、librispeech@icefall-20260908@test_clean 6
+  - name: train-librimix--960-current-audio-record-20260910-punc-20261102--train_2spk
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/librimix@960-current-audio-record-20260910-punc-20261102@train_2spk.txt
+    expected_bytes: 536
+    sha256: 66df154f4befa8e586cdf7f5ac7c606f8e814a80ee80b9ebcb1b3d46e45ca5d0
+    metadata:
+      record_count: 9
+      description: librimix@960-current-audio-record-20260910-punc-20261102@train_2spk 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：hotword_bench@v3-20261020@librispeech_test_clean 9、hotword_bench@v1-20261018@librispeech_test_clean 9、librispeech@icefall-20260908@test_clean 9
+  - name: train-librimix--960-current-audio-record-20260910-punc-20261102--train_3spk
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/librimix@960-current-audio-record-20260910-punc-20261102@train_3spk.txt
+    expected_bytes: 1061
+    sha256: f5f68bb70c657ef6c4bd1504e0bd3c2fa45da89f4cea22e2fec8f565bdb1b115
+    metadata:
+      record_count: 14
+      description: librimix@960-current-audio-record-20260910-punc-20261102@train_3spk 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：hotword_bench@v3-20261020@librispeech_test_clean 14、hotword_bench@v1-20261018@librispeech_test_clean 14、librispeech@icefall-20260908@test_clean 14
+  - name: train-librimix--960-current-audio-record-20260910--train_1spk
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/librimix@960-current-audio-record-20260910@train_1spk.txt
+    expected_bytes: 162
+    sha256: f7358289fe7055964d4a600b9a9568d96c760e7cb9e839728777abde737060b6
+    metadata:
+      record_count: 6
+      description: librimix@960-current-audio-record-20260910@train_1spk 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：hotword_bench@v3-20261020@librispeech_test_clean 6、hotword_bench@v1-20261018@librispeech_test_clean 6、librispeech@icefall-20260908@test_clean 6
+  - name: train-librimix--960-current-audio-record-20260910--train_2spk
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/librimix@960-current-audio-record-20260910@train_2spk.txt
+    expected_bytes: 536
+    sha256: 66df154f4befa8e586cdf7f5ac7c606f8e814a80ee80b9ebcb1b3d46e45ca5d0
+    metadata:
+      record_count: 9
+      description: librimix@960-current-audio-record-20260910@train_2spk 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：hotword_bench@v3-20261020@librispeech_test_clean 9、hotword_bench@v1-20261018@librispeech_test_clean 9、librispeech@icefall-20260908@test_clean 9
+  - name: train-librimix--960-current-audio-record-20260910--train_3spk
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/librimix@960-current-audio-record-20260910@train_3spk.txt
+    expected_bytes: 1061
+    sha256: f5f68bb70c657ef6c4bd1504e0bd3c2fa45da89f4cea22e2fec8f565bdb1b115
+    metadata:
+      record_count: 14
+      description: librimix@960-current-audio-record-20260910@train_3spk 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：hotword_bench@v3-20261020@librispeech_test_clean 14、hotword_bench@v1-20261018@librispeech_test_clean 14、librispeech@icefall-20260908@test_clean 14
+  - name: train-librispeech--icefall-20260908--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/librispeech@icefall-20260908@train.txt
+    expected_bytes: 460
+    sha256: ca9d84224a032f9ed64033955a190356c6a1cbcbf4c6811f26a2745c24351475
+    metadata:
+      record_count: 9
+      description: librispeech@icefall-20260908@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：hotword_bench@v3-20261020@librispeech_test_clean 6、hotword_bench@v1-20261018@librispeech_test_clean 6、librispeech@icefall-20260908@test_clean 6
+  - name: train-librispeech--legacy-20260804--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/librispeech@legacy-20260804@train.txt
+    expected_bytes: 451
+    sha256: 4af6fe87c46b31d6a90f495dd191cc0f2b7120ddb7edf6c7ab0d269ae8f789f2
+    metadata:
+      record_count: 9
+      description: librispeech@legacy-20260804@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：hotword_bench@v3-20261020@librispeech_test_clean 6、hotword_bench@v1-20261018@librispeech_test_clean 6、librispeech@icefall-20260908@test_clean 6
+  - name: train-librispeech--train-punc-v1-20261102-final-v1-20261120--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/librispeech@train-punc-v1-20261102-final-v1-20261120@train.txt
+    expected_bytes: 676
+    sha256: 14a32fbf240988ae49126b8565fca69694ecee8969ed076ba8e0500188ade15a
+    metadata:
+      record_count: 9
+      description: librispeech@train-punc-v1-20261102-final-v1-20261120@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：hotword_bench@v3-20261020@librispeech_test_clean 6、hotword_bench@v1-20261018@librispeech_test_clean 6、librispeech@icefall-20260908@test_clean 6
+  - name: train-librispeech--train-punc-v1-20261102--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/librispeech@train-punc-v1-20261102@train.txt
+    expected_bytes: 514
+    sha256: 5704ab2e916b1d87894f9079969503db89fa79ff732a829859907fcb623b8bab
+    metadata:
+      record_count: 9
+      description: librispeech@train-punc-v1-20261102@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：hotword_bench@v3-20261020@librispeech_test_clean 6、hotword_bench@v1-20261018@librispeech_test_clean 6、librispeech@icefall-20260908@test_clean 6
+  - name: train-magicdata_ramc--allspk-ts-v1-20261104-final-v1-20261120--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/magicdata_ramc@allspk-ts-v1-20261104-final-v1-20261120@train.txt
+    expected_bytes: 75
+    sha256: 82cf411014bc40844ed6fd732457c86c3a5e78aeff98f39ff6622927b70b7cca
+    metadata:
+      record_count: 1
+      description: magicdata_ramc@allspk-ts-v1-20261104-final-v1-20261120@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：ts_asr_real@overlap-v1-20261017@real-alimeeting-o100-pos 1
+  - name: train-magicdata_ramc--allspk-ts-v1-20261104-final-v2-20261123--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/magicdata_ramc@allspk-ts-v1-20261104-final-v2-20261123@train.txt
+    expected_bytes: 75
+    sha256: 82cf411014bc40844ed6fd732457c86c3a5e78aeff98f39ff6622927b70b7cca
+    metadata:
+      record_count: 1
+      description: magicdata_ramc@allspk-ts-v1-20261104-final-v2-20261123@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：ts_asr_real@overlap-v1-20261017@real-alimeeting-o100-pos 1
+  - name: train-magicdata_ramc--allspk-ts-v1-20261104--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/magicdata_ramc@allspk-ts-v1-20261104@train.txt
+    expected_bytes: 75
+    sha256: 82cf411014bc40844ed6fd732457c86c3a5e78aeff98f39ff6622927b70b7cca
+    metadata:
+      record_count: 1
+      description: magicdata_ramc@allspk-ts-v1-20261104@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：ts_asr_real@overlap-v1-20261017@real-alimeeting-o100-pos 1
+  - name: train-magicdata_ramc--asr-20261014--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/magicdata_ramc@asr-20261014@train.txt
+    expected_bytes: 217
+    sha256: 34bc246d951f53665f20de6802346a605965e34d18bbe0c49146e58b44914b45
+    metadata:
+      record_count: 4
+      description: magicdata_ramc@asr-20261014@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：magicdata@icefall-20260908@test 2、ntuml2021@eval-zhen-v1-20261117@test 1、ts_asr_real@overlap-v1-20261017@real-aishell4-o100-pos 1
+  - name: train-magicdata_ramc--clean-dual-qwen-moss-v1-20261008--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/magicdata_ramc@clean-dual-qwen-moss-v1-20261008@train.txt
+    expected_bytes: 409
+    sha256: 591bac3b3974f46d3d3a769c0389e095686b2ff957708744f2c52b014267f856
+    metadata:
+      record_count: 4
+      description: magicdata_ramc@clean-dual-qwen-moss-v1-20261008@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：magicdata@icefall-20260908@test 2、ntuml2021@eval-zhen-v1-20261117@test 1、ts_asr_real@overlap-v1-20261017@real-aishell4-o100-pos 1
+  - name: train-magicdata_ramc--train-punc-v1-20261102-ctxclean-20261110--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/magicdata_ramc@train-punc-v1-20261102-ctxclean-20261110@train.txt
+    expected_bytes: 441
+    sha256: 5b52747f6b1d745c4da9e60a98d94731215ee09df68b10948938a45483234455
+    metadata:
+      record_count: 4
+      description: magicdata_ramc@train-punc-v1-20261102-ctxclean-20261110@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：magicdata@icefall-20260908@test 2、ntuml2021@eval-zhen-v1-20261117@test 1、ts_asr_real@overlap-v1-20261017@real-aishell4-o100-pos 1
+  - name: train-magicdata_ramc--train-punc-v1-20261102-final-v1-20261120--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/magicdata_ramc@train-punc-v1-20261102-final-v1-20261120@train.txt
+    expected_bytes: 441
+    sha256: 0e44b0b830dd40d27726aae382bff1c800511e65306c64d557767b67bd78fca6
+    metadata:
+      record_count: 4
+      description: magicdata_ramc@train-punc-v1-20261102-final-v1-20261120@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：magicdata@icefall-20260908@test 2、ntuml2021@eval-zhen-v1-20261117@test 1、ts_asr_real@overlap-v1-20261017@real-aishell4-o100-pos 1
+  - name: train-magicdata_ramc--train-punc-v1-20261102-final-v2-20261123--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/magicdata_ramc@train-punc-v1-20261102-final-v2-20261123@train.txt
+    expected_bytes: 441
+    sha256: 373e9b301f0762769e63e9f4b8e13570b861d7cf2b3f87fdb9c99d75b410f4dc
+    metadata:
+      record_count: 4
+      description: magicdata_ramc@train-punc-v1-20261102-final-v2-20261123@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：magicdata@icefall-20260908@test 2、ntuml2021@eval-zhen-v1-20261117@test 1、ts_asr_real@overlap-v1-20261017@real-aishell4-o100-pos 1
+  - name: train-magicdata_ramc--train-punc-v1-20261102--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/magicdata_ramc@train-punc-v1-20261102@train.txt
+    expected_bytes: 369
+    sha256: f6c7570da5cb0db0b548c12df636f342038e0731d3e2f84d9a61496b2eff8264
+    metadata:
+      record_count: 4
+      description: magicdata_ramc@train-punc-v1-20261102@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：magicdata@icefall-20260908@test 2、ntuml2021@eval-zhen-v1-20261117@test 1、ts_asr_real@overlap-v1-20261017@real-aishell4-o100-pos 1
+  - name: train-magicdata_ramc--turn-taking-20261014-utts-punc-20261102-ctxclean-20261110--train_2spk
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/magicdata_ramc@turn-taking-20261014-utts-punc-20261102-ctxclean-20261110@train_2spk.txt
+    expected_bytes: 79
+    sha256: dfb79dd0c0ae2b38db4526604d5c09a92af67a77153f5dcfc5ce4ef2d0196b9f
+    metadata:
+      record_count: 1
+      description: magicdata_ramc@turn-taking-20261014-utts-punc-20261102-ctxclean-20261110@train_2spk 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：ts_asr_real@overlap-v1-20261017@real-alimeeting-o100-pos 1
+  - name: train-magicdata_ramc--turn-taking-20261014-utts-punc-20261102-final-v1-20261120--train_2spk
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/magicdata_ramc@turn-taking-20261014-utts-punc-20261102-final-v1-20261120@train_2spk.txt
+    expected_bytes: 79
+    sha256: dfb79dd0c0ae2b38db4526604d5c09a92af67a77153f5dcfc5ce4ef2d0196b9f
+    metadata:
+      record_count: 1
+      description: magicdata_ramc@turn-taking-20261014-utts-punc-20261102-final-v1-20261120@train_2spk 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：ts_asr_real@overlap-v1-20261017@real-alimeeting-o100-pos 1
+  - name: train-magicdata_ramc--turn-taking-20261014-utts-punc-20261102-final-v2-20261123--train_2spk
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/magicdata_ramc@turn-taking-20261014-utts-punc-20261102-final-v2-20261123@train_2spk.txt
+    expected_bytes: 79
+    sha256: dfb79dd0c0ae2b38db4526604d5c09a92af67a77153f5dcfc5ce4ef2d0196b9f
+    metadata:
+      record_count: 1
+      description: magicdata_ramc@turn-taking-20261014-utts-punc-20261102-final-v2-20261123@train_2spk 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：ts_asr_real@overlap-v1-20261017@real-alimeeting-o100-pos 1
+  - name: train-magicdata_ramc--turn-taking-20261014-utts-punc-20261102--train_2spk
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/magicdata_ramc@turn-taking-20261014-utts-punc-20261102@train_2spk.txt
+    expected_bytes: 79
+    sha256: dfb79dd0c0ae2b38db4526604d5c09a92af67a77153f5dcfc5ce4ef2d0196b9f
+    metadata:
+      record_count: 1
+      description: magicdata_ramc@turn-taking-20261014-utts-punc-20261102@train_2spk 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：ts_asr_real@overlap-v1-20261017@real-alimeeting-o100-pos 1
+  - name: train-magicdata_ramc--turn-taking-20261014-utts--train_2spk
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/magicdata_ramc@turn-taking-20261014-utts@train_2spk.txt
+    expected_bytes: 79
+    sha256: dfb79dd0c0ae2b38db4526604d5c09a92af67a77153f5dcfc5ce4ef2d0196b9f
+    metadata:
+      record_count: 1
+      description: magicdata_ramc@turn-taking-20261014-utts@train_2spk 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：ts_asr_real@overlap-v1-20261017@real-alimeeting-o100-pos 1
+  - name: train-magicdata_ramc--turn-taking-20261014--train_2spk
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/magicdata_ramc@turn-taking-20261014@train_2spk.txt
+    expected_bytes: 79
+    sha256: dfb79dd0c0ae2b38db4526604d5c09a92af67a77153f5dcfc5ce4ef2d0196b9f
+    metadata:
+      record_count: 1
+      description: magicdata_ramc@turn-taking-20261014@train_2spk 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：ts_asr_real@overlap-v1-20261017@real-alimeeting-o100-pos 1
+  - name: train-mls_es--es-train-hwconf-v1-20261111-final-v1-20261120--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/mls_es@es-train-hwconf-v1-20261111-final-v1-20261120@train.txt
+    expected_bytes: 108
+    sha256: e8dc41b3ba45c852e77610dfee07ace4faae6546b10655743ca1dd428532705e
+    metadata:
+      record_count: 6
+      description: mls_es@es-train-hwconf-v1-20261111-final-v1-20261120@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：hotword_bench@es-v1-20261111@mls_es 6
+  - name: train-mls_es--es-train-hwconf-v1-20261111--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/mls_es@es-train-hwconf-v1-20261111@train.txt
+    expected_bytes: 108
+    sha256: eebc0ef37913fefbe2058c341efdab7af99f59c643430e8d9413d8fb87cb6e57
+    metadata:
+      record_count: 6
+      description: mls_es@es-train-hwconf-v1-20261111@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：hotword_bench@es-v1-20261111@mls_es 6
+  - name: train-mls_es--es-train-v1-20261108-final-v1-20261120--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/mls_es@es-train-v1-20261108-final-v1-20261120@train.txt
+    expected_bytes: 420
+    sha256: 011a2f79c3b6eae47a5d78046ffcf1e9c703b6649e2dae797c63b2f7708ac21f
+    metadata:
+      record_count: 6
+      description: mls_es@es-train-v1-20261108-final-v1-20261120@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：hotword_bench@es-v1-20261111@mls_es 6
+  - name: train-mls_es--es-train-v1-20261108--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/mls_es@es-train-v1-20261108@train.txt
+    expected_bytes: 312
+    sha256: 8240ddb2af01ccef38aed9bec62a7888e4ddfd90929fbb8bdaf9c39aacf3ca4c
+    metadata:
+      record_count: 6
+      description: mls_es@es-train-v1-20261108@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：hotword_bench@es-v1-20261111@mls_es 6
+  - name: train-police_asr_unified--train-punc-v1-20261102-final-v1-20261120--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/police_asr_unified@train-punc-v1-20261102-final-v1-20261120@train.txt
+    expected_bytes: 5785
+    sha256: d6a4df99b03416caa9a4de35536e80fd91aa2d6222369bdf773d8ba45c46959d
+    metadata:
+      record_count: 65
+      description: police_asr_unified@train-punc-v1-20261102-final-v1-20261120@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：police_terms_single@v1-20261022@test 65
+  - name: train-police_asr_unified--train-punc-v1-20261102-final-v2-20261123--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/police_asr_unified@train-punc-v1-20261102-final-v2-20261123@train.txt
+    expected_bytes: 5785
+    sha256: 99f62b45c30e305970f7a79e5726098004cca0277016c5b9ac06135f492315b6
+    metadata:
+      record_count: 65
+      description: police_asr_unified@train-punc-v1-20261102-final-v2-20261123@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：police_terms_single@v1-20261022@test 65
+  - name: train-police_asr_unified--train-punc-v1-20261102--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/police_asr_unified@train-punc-v1-20261102@train.txt
+    expected_bytes: 4615
+    sha256: 891389df35d6879b66e648a2dd1894e6548ba74018b503157eb8ed714f4dd580
+    metadata:
+      record_count: 65
+      description: police_asr_unified@train-punc-v1-20261102@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：police_terms_single@v1-20261022@test 65
+  - name: train-police_asr_unified--v1-20261009--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/police_asr_unified@v1-20261009@train.txt
+    expected_bytes: 3900
+    sha256: 26dd9346e7a26c39e5ed48f493fe29320a5e0d345477b446030d1b5a98e87915
+    metadata:
+      record_count: 65
+      description: police_asr_unified@v1-20261009@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：police_terms_single@v1-20261022@test 65
+  - name: train-police_terms_single_train--hotwords-confusable-v1-20261102-final-v1-20261120--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/police_terms_single_train@hotwords-confusable-v1-20261102-final-v1-20261120@train.txt
+    expected_bytes: 14960
+    sha256: 4bf05757ea394c5c683d64ddfcb8a626fd6102537c9ccdfedde14b12d4bcd565
+    metadata:
+      record_count: 680
+      description: police_terms_single_train@hotwords-confusable-v1-20261102-final-v1-20261120@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：police_terms_single@v1-20261022@test 680
+  - name: train-police_terms_single_train--hotwords-confusable-v1-20261102--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/police_terms_single_train@hotwords-confusable-v1-20261102@train.txt
+    expected_bytes: 14960
+    sha256: 4bf05757ea394c5c683d64ddfcb8a626fd6102537c9ccdfedde14b12d4bcd565
+    metadata:
+      record_count: 680
+      description: police_terms_single_train@hotwords-confusable-v1-20261102@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：police_terms_single@v1-20261022@test 680
+  - name: train-police_terms_single_train--train-punc-v1-20261102-final-v1-20261120--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/police_terms_single_train@train-punc-v1-20261102-final-v1-20261120@train.txt
+    expected_bytes: 64600
+    sha256: 0429ae2e8eeeb1e408ab9729a15149b116ad468158f385f94d5165f67e58e6f7
+    metadata:
+      record_count: 680
+      description: police_terms_single_train@train-punc-v1-20261102-final-v1-20261120@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：police_terms_single@v1-20261022@test 680
+  - name: train-police_terms_single_train--train-punc-v1-20261102--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/police_terms_single_train@train-punc-v1-20261102@train.txt
+    expected_bytes: 52360
+    sha256: 7b988009df07140583aeeafb1eb01c90e69dd7b57c333c621deeb02d559ae142
+    metadata:
+      record_count: 680
+      description: police_terms_single_train@train-punc-v1-20261102@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：police_terms_single@v1-20261022@test 680
+  - name: train-police_terms_single_train--v1-20261023--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/police_terms_single_train@v1-20261023@train.txt
+    expected_bytes: 44880
+    sha256: ff3852f4f7c7e68d653ecaa1a673501487100fa841e2b1e0b06d4fb1f7c16885
+    metadata:
+      record_count: 680
+      description: police_terms_single_train@v1-20261023@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：police_terms_single@v1-20261022@test 680
+  - name: train-retention_replay--qwen3-base-v1-20261124--ar
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/retention_replay@qwen3-base-v1-20261124@ar.txt
+    expected_bytes: 1152
+    sha256: 5c7164d7716dbc69cae52a3a369e48db2379e1cba1249d8363e2ccfd7e338658
+    metadata:
+      record_count: 48
+      description: retention_replay@qwen3-base-v1-20261124@ar 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：multilingual_asr_bench@v2-20261110@cv-ar 44、multilingual_asr_bench@v1-20261110@cv-ar 44、common_voice_ar@ar-eval-v1-20261127@test 44
+  - name: train-retention_replay--qwen3-base-v1-20261124--fr
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/retention_replay@qwen3-base-v1-20261124@fr.txt
+    expected_bytes: 96
+    sha256: 75c6ea426742a83eab57513f9f0f75d4a347cb4dc9878a9b05a20906b2db696c
+    metadata:
+      record_count: 4
+      description: retention_replay@qwen3-base-v1-20261124@fr 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：multilingual_asr_bench@v1-20261110@cv-fr 4、multilingual_asr_bench@v2-20261110@cv-fr 4
+  - name: train-retention_replay--qwen3-base-v1-20261124--ja
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/retention_replay@qwen3-base-v1-20261124@ja.txt
+    expected_bytes: 2088
+    sha256: 7cc0de725fcacffb066a35143dfcf85683a243a5c5ffd87e688b8a56ae9b8b2c
+    metadata:
+      record_count: 87
+      description: retention_replay@qwen3-base-v1-20261124@ja 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：multilingual_asr_bench@v2-20261110@cv-ja 87、multilingual_asr_bench@v1-20261110@cv-ja 87
+  - name: train-retention_replay--qwen3-base-v1-20261124--ru
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/retention_replay@qwen3-base-v1-20261124@ru.txt
+    expected_bytes: 144
+    sha256: b192195940e4164cb20e7ac49b81c20c990ac1349cfa3500b5b50d75ce277a99
+    metadata:
+      record_count: 6
+      description: retention_replay@qwen3-base-v1-20261124@ru 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：multilingual_asr_bench@v1-20261110@cv-ru 6、multilingual_asr_bench@v2-20261110@cv-ru 6
+  - name: train-spgispeech2--hf-f4ce91de393c-final-v3-20261125--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/spgispeech2@hf-f4ce91de393c-final-v3-20261125@train.txt
+    expected_bytes: 123
+    sha256: eff36b1798a5281bce1bbcc7201f047cf22ff2e81a80d3bb8c9faa984ebaaff0
+    metadata:
+      record_count: 7
+      description: spgispeech2@hf-f4ce91de393c-final-v3-20261125@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：hotword_bench@v3-20261020@gigaspeech_test 4、hotword_bench@v1-20261018@gigaspeech_test 4、gigaspeech@icefall-20260908@test 4
+  - name: train-talcs--clean-dual-qwen-moss-v1-20261009--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/talcs@clean-dual-qwen-moss-v1-20261009@train.txt
+    expected_bytes: 6162
+    sha256: cb1e28bdc2dd9f9ddc9f5b276854c3946c86fa0057327befa599068d16a85fbb
+    metadata:
+      record_count: 65
+      description: talcs@clean-dual-qwen-moss-v1-20261009@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：talcs@icefall-20260908@test 59、talcs@eval-zhen-v1-20261117@test 59、ntuml2021@eval-zhen-v1-20261117@test 3
+  - name: train-ts_real_train--v1-20261017-utts-punc-20261102-final-v1-20261120--alimeeting
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_real_train@v1-20261017-utts-punc-20261102-final-v1-20261120@alimeeting.txt
+    expected_bytes: 111
+    sha256: 46224cbe7e2d60f79d41bfb58b77a8b5257eb48e7d8a97dc1b586e19831e6371
+    metadata:
+      record_count: 3
+      description: ts_real_train@v1-20261017-utts-punc-20261102-final-v1-20261120@alimeeting 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：ts_asr_real@overlap-v1-20261017@real-alimeeting-o100-pos 1、ts_asr_real@meeting-v3-20261117@meeting-aishell4-pos 1、ts_asr_real@v1-20261013@real-aishell4-3plus-pos 1
+  - name: train-ts_real_train--v1-20261017-utts-punc-20261102--alimeeting
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_real_train@v1-20261017-utts-punc-20261102@alimeeting.txt
+    expected_bytes: 111
+    sha256: 46224cbe7e2d60f79d41bfb58b77a8b5257eb48e7d8a97dc1b586e19831e6371
+    metadata:
+      record_count: 3
+      description: ts_real_train@v1-20261017-utts-punc-20261102@alimeeting 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：ts_asr_real@overlap-v1-20261017@real-alimeeting-o100-pos 1、ts_asr_real@meeting-v3-20261117@meeting-aishell4-pos 1、ts_asr_real@v1-20261013@real-aishell4-3plus-pos 1
+  - name: train-ts_real_train--v1-20261017-utts--alimeeting
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_real_train@v1-20261017-utts@alimeeting.txt
+    expected_bytes: 111
+    sha256: 46224cbe7e2d60f79d41bfb58b77a8b5257eb48e7d8a97dc1b586e19831e6371
+    metadata:
+      record_count: 3
+      description: ts_real_train@v1-20261017-utts@alimeeting 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：ts_asr_real@overlap-v1-20261017@real-alimeeting-o100-pos 1、ts_asr_real@meeting-v3-20261117@meeting-aishell4-pos 1、ts_asr_real@v1-20261013@real-aishell4-3plus-pos 1
+  - name: train-ts_real_train--v1-20261017--alimeeting
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_real_train@v1-20261017@alimeeting.txt
+    expected_bytes: 111
+    sha256: 46224cbe7e2d60f79d41bfb58b77a8b5257eb48e7d8a97dc1b586e19831e6371
+    metadata:
+      record_count: 3
+      description: ts_real_train@v1-20261017@alimeeting 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：ts_asr_real@overlap-v1-20261017@real-alimeeting-o100-pos 1、ts_asr_real@meeting-v3-20261117@meeting-aishell4-pos 1、ts_asr_real@v1-20261013@real-aishell4-3plus-pos 1
+  - name: train-ts_real_train--v2-20261018-utts-punc-20261102-final-v1-20261120--aishell4
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_real_train@v2-20261018-utts-punc-20261102-final-v1-20261120@aishell4.txt
+    expected_bytes: 35
+    sha256: 6e2761e6d408f89f1a534f858ef3d6980c50db4f18ac5bea7f1a7179c253e604
+    metadata:
+      record_count: 1
+      description: ts_real_train@v2-20261018-utts-punc-20261102-final-v1-20261120@aishell4 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：ts_asr_real@overlap-v1-20261017@real-alimeeting-o100-pos 1
+  - name: train-ts_real_train--v2-20261018-utts-punc-20261102-final-v1-20261120--alimeeting
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_real_train@v2-20261018-utts-punc-20261102-final-v1-20261120@alimeeting.txt
+    expected_bytes: 296
+    sha256: 53ce2e7948006b692a9b097183aa35d1e9b0e7beb0d4931ab106c247b6de3fc1
+    metadata:
+      record_count: 8
+      description: ts_real_train@v2-20261018-utts-punc-20261102-final-v1-20261120@alimeeting 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：ts_asr_real@overlap-v1-20261017@real-aishell4-o100-pos 4、ts_asr_real@overlap-v1-20261017@real-alimeeting-o100-pos 3、magicdata@icefall-20260908@test 1
+  - name: train-ts_real_train--v2-20261018-utts-punc-20261102--aishell4
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_real_train@v2-20261018-utts-punc-20261102@aishell4.txt
+    expected_bytes: 35
+    sha256: 6e2761e6d408f89f1a534f858ef3d6980c50db4f18ac5bea7f1a7179c253e604
+    metadata:
+      record_count: 1
+      description: ts_real_train@v2-20261018-utts-punc-20261102@aishell4 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：ts_asr_real@overlap-v1-20261017@real-alimeeting-o100-pos 1
+  - name: train-ts_real_train--v2-20261018-utts-punc-20261102--alimeeting
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_real_train@v2-20261018-utts-punc-20261102@alimeeting.txt
+    expected_bytes: 296
+    sha256: 53ce2e7948006b692a9b097183aa35d1e9b0e7beb0d4931ab106c247b6de3fc1
+    metadata:
+      record_count: 8
+      description: ts_real_train@v2-20261018-utts-punc-20261102@alimeeting 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：ts_asr_real@overlap-v1-20261017@real-aishell4-o100-pos 4、ts_asr_real@overlap-v1-20261017@real-alimeeting-o100-pos 3、magicdata@icefall-20260908@test 1
+  - name: train-ts_real_train--v2-20261018-utts--aishell4
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_real_train@v2-20261018-utts@aishell4.txt
+    expected_bytes: 35
+    sha256: 6e2761e6d408f89f1a534f858ef3d6980c50db4f18ac5bea7f1a7179c253e604
+    metadata:
+      record_count: 1
+      description: ts_real_train@v2-20261018-utts@aishell4 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：ts_asr_real@overlap-v1-20261017@real-alimeeting-o100-pos 1
+  - name: train-ts_real_train--v2-20261018-utts--alimeeting
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_real_train@v2-20261018-utts@alimeeting.txt
+    expected_bytes: 296
+    sha256: 53ce2e7948006b692a9b097183aa35d1e9b0e7beb0d4931ab106c247b6de3fc1
+    metadata:
+      record_count: 8
+      description: ts_real_train@v2-20261018-utts@alimeeting 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：ts_asr_real@overlap-v1-20261017@real-aishell4-o100-pos 4、ts_asr_real@overlap-v1-20261017@real-alimeeting-o100-pos 3、magicdata@icefall-20260908@test 1
+  - name: train-ts_real_train--v3-20261020-utts-punc-20261102-final-v1-20261120--alimeeting_en_mn
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_real_train@v3-20261020-utts-punc-20261102-final-v1-20261120@alimeeting_en_mn.txt
+    expected_bytes: 86
+    sha256: 2d06e1df9827e02a6e633f04931a1d50d6cf42fd328d59995cf0a4d42f202d89
+    metadata:
+      record_count: 2
+      description: ts_real_train@v3-20261020-utts-punc-20261102-final-v1-20261120@alimeeting_en_mn 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：ts_asr_real@overlap-v1-20261017@real-aishell4-o100-pos 1、ts_asr_real@overlap-v1-20261017@real-alimeeting-o100-pos 1
+  - name: train-ts_real_train--v3-20261020-utts-punc-20261102--alimeeting_en_mn
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_real_train@v3-20261020-utts-punc-20261102@alimeeting_en_mn.txt
+    expected_bytes: 86
+    sha256: 2d06e1df9827e02a6e633f04931a1d50d6cf42fd328d59995cf0a4d42f202d89
+    metadata:
+      record_count: 2
+      description: ts_real_train@v3-20261020-utts-punc-20261102@alimeeting_en_mn 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：ts_asr_real@overlap-v1-20261017@real-aishell4-o100-pos 1、ts_asr_real@overlap-v1-20261017@real-alimeeting-o100-pos 1
+  - name: train-ts_real_train--v3-20261020-utts--alimeeting_en_mn
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_real_train@v3-20261020-utts@alimeeting_en_mn.txt
+    expected_bytes: 86
+    sha256: 2d06e1df9827e02a6e633f04931a1d50d6cf42fd328d59995cf0a4d42f202d89
+    metadata:
+      record_count: 2
+      description: ts_real_train@v3-20261020-utts@alimeeting_en_mn 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：ts_asr_real@overlap-v1-20261017@real-aishell4-o100-pos 1、ts_asr_real@overlap-v1-20261017@real-alimeeting-o100-pos 1
+  - name: train-ts_scene_pool--alt-twins-20261024-punchw-20261102-final-v1-20261120--zh
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_scene_pool@alt-twins-20261024-punchw-20261102-final-v1-20261120@zh.txt
+    expected_bytes: 67573
+    sha256: 983e9a2d3fbb2addf1b9f826679b58d1c702e9aa042f250af3bcac34b3e8e1c7
+    metadata:
+      record_count: 2083
+      description: ts_scene_pool@alt-twins-20261024-punchw-20261102-final-v1-20261120@zh 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：aishell3@icefall-20260908@test 1522、aishell_hotwords@hotwords-v1-20260805@test 647、aishell@icefall-20260908@test 647
+  - name: train-ts_scene_pool--alt-twins-20261024-punchw-20261102-final-v2-20261123--zh
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_scene_pool@alt-twins-20261024-punchw-20261102-final-v2-20261123@zh.txt
+    expected_bytes: 67573
+    sha256: 983e9a2d3fbb2addf1b9f826679b58d1c702e9aa042f250af3bcac34b3e8e1c7
+    metadata:
+      record_count: 2083
+      description: ts_scene_pool@alt-twins-20261024-punchw-20261102-final-v2-20261123@zh 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：aishell3@icefall-20260908@test 1522、aishell_hotwords@hotwords-v1-20260805@test 647、aishell@icefall-20260908@test 647
+  - name: train-ts_scene_pool--alt-twins-20261024-punchw-20261102--zh
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_scene_pool@alt-twins-20261024-punchw-20261102@zh.txt
+    expected_bytes: 67573
+    sha256: 983e9a2d3fbb2addf1b9f826679b58d1c702e9aa042f250af3bcac34b3e8e1c7
+    metadata:
+      record_count: 2083
+      description: ts_scene_pool@alt-twins-20261024-punchw-20261102@zh 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：aishell3@icefall-20260908@test 1522、aishell_hotwords@hotwords-v1-20260805@test 647、aishell@icefall-20260908@test 647
+  - name: train-ts_scene_pool--alt-twins-20261024-punchw2-20261102-final-v1-20261120--en
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_scene_pool@alt-twins-20261024-punchw2-20261102-final-v1-20261120@en.txt
+    expected_bytes: 574
+    sha256: 30271e9743898b2f850c51a801cc9d2c523f91d1de35ab149d0d5a0d74a6a7cb
+    metadata:
+      record_count: 18
+      description: ts_scene_pool@alt-twins-20261024-punchw2-20261102-final-v1-20261120@en 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：multilingual_asr_bench@v2-20261110@cv-en 16、multilingual_asr_bench@v1-20261110@cv-en 16、common_voice_en@icefall-20260908@test 14
+  - name: train-ts_scene_pool--alt-twins-20261024-punchw2-20261102--en
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_scene_pool@alt-twins-20261024-punchw2-20261102@en.txt
+    expected_bytes: 574
+    sha256: 30271e9743898b2f850c51a801cc9d2c523f91d1de35ab149d0d5a0d74a6a7cb
+    metadata:
+      record_count: 18
+      description: ts_scene_pool@alt-twins-20261024-punchw2-20261102@en 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：multilingual_asr_bench@v2-20261110@cv-en 16、multilingual_asr_bench@v1-20261110@cv-en 16、common_voice_en@icefall-20260908@test 14
+  - name: train-ts_scene_pool--alt-twins-20261024--en
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_scene_pool@alt-twins-20261024@en.txt
+    expected_bytes: 574
+    sha256: 30271e9743898b2f850c51a801cc9d2c523f91d1de35ab149d0d5a0d74a6a7cb
+    metadata:
+      record_count: 18
+      description: ts_scene_pool@alt-twins-20261024@en 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：multilingual_asr_bench@v2-20261110@cv-en 16、multilingual_asr_bench@v1-20261110@cv-en 16、common_voice_en@icefall-20260908@test 14
+  - name: train-ts_scene_pool--alt-twins-20261024--zh
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_scene_pool@alt-twins-20261024@zh.txt
+    expected_bytes: 67573
+    sha256: 983e9a2d3fbb2addf1b9f826679b58d1c702e9aa042f250af3bcac34b3e8e1c7
+    metadata:
+      record_count: 2083
+      description: ts_scene_pool@alt-twins-20261024@zh 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：aishell3@icefall-20260908@test 1522、aishell_hotwords@hotwords-v1-20260805@test 647、aishell@icefall-20260908@test 647
+  - name: train-ts_scene_pool--csd-alt-twins-20261101-punchw2-20261102-final-v1-20261120--en
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_scene_pool@csd-alt-twins-20261101-punchw2-20261102-final-v1-20261120@en.txt
+    expected_bytes: 62
+    sha256: c02477f505ee654e5f9a8e513d580a23e50f2c9263c4caaff1547771b7b76448
+    metadata:
+      record_count: 2
+      description: ts_scene_pool@csd-alt-twins-20261101-punchw2-20261102-final-v1-20261120@en 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：talcs@icefall-20260908@test 2、talcs@eval-zhen-v1-20261117@test 2
+  - name: train-ts_scene_pool--csd-alt-twins-20261101-punchw2-20261102--en
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_scene_pool@csd-alt-twins-20261101-punchw2-20261102@en.txt
+    expected_bytes: 62
+    sha256: c02477f505ee654e5f9a8e513d580a23e50f2c9263c4caaff1547771b7b76448
+    metadata:
+      record_count: 2
+      description: ts_scene_pool@csd-alt-twins-20261101-punchw2-20261102@en 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：talcs@icefall-20260908@test 2、talcs@eval-zhen-v1-20261117@test 2
+  - name: train-ts_scene_pool--csd-handover-20261101-punchw2-20261102-final-v1-20261120--en
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_scene_pool@csd-handover-20261101-punchw2-20261102-final-v1-20261120@en.txt
+    expected_bytes: 88
+    sha256: a3b6f1553cf16f98a8e828f0001416a05aa431819382bd759a39794e50f024d1
+    metadata:
+      record_count: 2
+      description: ts_scene_pool@csd-handover-20261101-punchw2-20261102-final-v1-20261120@en 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：talcs@icefall-20260908@test 2、talcs@eval-zhen-v1-20261117@test 2
+  - name: train-ts_scene_pool--csd-handover-20261101-punchw2-20261102--en
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_scene_pool@csd-handover-20261101-punchw2-20261102@en.txt
+    expected_bytes: 88
+    sha256: a3b6f1553cf16f98a8e828f0001416a05aa431819382bd759a39794e50f024d1
+    metadata:
+      record_count: 2
+      description: ts_scene_pool@csd-handover-20261101-punchw2-20261102@en 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：talcs@icefall-20260908@test 2、talcs@eval-zhen-v1-20261117@test 2
+  - name: train-ts_scene_pool--csd-near-20261101-punchw2-20261102-final-v1-20261120--en
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_scene_pool@csd-near-20261101-punchw2-20261102-final-v1-20261120@en.txt
+    expected_bytes: 90
+    sha256: 0d81334a297ef2756c1027d13206e76452d51117ba60899b41a599ea7141ca91
+    metadata:
+      record_count: 3
+      description: ts_scene_pool@csd-near-20261101-punchw2-20261102-final-v1-20261120@en 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：hotword_bench@v3-20261020@gigaspeech_test 3、hotword_bench@v1-20261018@gigaspeech_test 3、gigaspeech@icefall-20260908@test 3
+  - name: train-ts_scene_pool--csd-near-20261101-punchw2-20261102--en
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_scene_pool@csd-near-20261101-punchw2-20261102@en.txt
+    expected_bytes: 90
+    sha256: 0d81334a297ef2756c1027d13206e76452d51117ba60899b41a599ea7141ca91
+    metadata:
+      record_count: 3
+      description: ts_scene_pool@csd-near-20261101-punchw2-20261102@en 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：hotword_bench@v3-20261020@gigaspeech_test 3、hotword_bench@v1-20261018@gigaspeech_test 3、gigaspeech@icefall-20260908@test 3
+  - name: train-ts_scene_pool--csd-solo-20261101-punchw2-20261102-final-v1-20261120--en
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_scene_pool@csd-solo-20261101-punchw2-20261102-final-v1-20261120@en.txt
+    expected_bytes: 30
+    sha256: 7b6ef112dab67dbc74b34aafb58bedb143d34567b1dcac5a26ca1bfac1f43739
+    metadata:
+      record_count: 1
+      description: ts_scene_pool@csd-solo-20261101-punchw2-20261102-final-v1-20261120@en 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：talcs@icefall-20260908@test 1、talcs@eval-zhen-v1-20261117@test 1
+  - name: train-ts_scene_pool--csd-solo-20261101-punchw2-20261102--en
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_scene_pool@csd-solo-20261101-punchw2-20261102@en.txt
+    expected_bytes: 30
+    sha256: 7b6ef112dab67dbc74b34aafb58bedb143d34567b1dcac5a26ca1bfac1f43739
+    metadata:
+      record_count: 1
+      description: ts_scene_pool@csd-solo-20261101-punchw2-20261102@en 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：talcs@icefall-20260908@test 1、talcs@eval-zhen-v1-20261117@test 1
+  - name: train-ts_scene_pool--cvaccent-alt-twins-20261101-punchw2-20261102-final-v1-20261120--en
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_scene_pool@cvaccent-alt-twins-20261101-punchw2-20261102-final-v1-20261120@en.txt
+    expected_bytes: 1417
+    sha256: 19784ac9777313b66f4da6779410b3c88bad6611bc938e5e4eb4ce1813dc2e6f
+    metadata:
+      record_count: 43
+      description: ts_scene_pool@cvaccent-alt-twins-20261101-punchw2-20261102-final-v1-20261120@en 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：multilingual_asr_bench@v2-20261110@cv-en 42、multilingual_asr_bench@v1-20261110@cv-en 42、hotword_bench@v3-20261020@librispeech_test_clean 1
+  - name: train-ts_scene_pool--cvaccent-alt-twins-20261101-punchw2-20261102--en
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_scene_pool@cvaccent-alt-twins-20261101-punchw2-20261102@en.txt
+    expected_bytes: 1417
+    sha256: 19784ac9777313b66f4da6779410b3c88bad6611bc938e5e4eb4ce1813dc2e6f
+    metadata:
+      record_count: 43
+      description: ts_scene_pool@cvaccent-alt-twins-20261101-punchw2-20261102@en 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：multilingual_asr_bench@v2-20261110@cv-en 42、multilingual_asr_bench@v1-20261110@cv-en 42、hotword_bench@v3-20261020@librispeech_test_clean 1
+  - name: train-ts_scene_pool--cvaccent-handover-20261101-punchw2-20261102-final-v1-20261120--en
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_scene_pool@cvaccent-handover-20261101-punchw2-20261102-final-v1-20261120@en.txt
+    expected_bytes: 825
+    sha256: 7b7a75f0f8fb2cb9b82177ec6c1705b2fef115b0b673d12ffbefe5a9cb033c07
+    metadata:
+      record_count: 21
+      description: ts_scene_pool@cvaccent-handover-20261101-punchw2-20261102-final-v1-20261120@en 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：multilingual_asr_bench@v2-20261110@cv-en 20、multilingual_asr_bench@v1-20261110@cv-en 20、hotword_bench@v3-20261020@librispeech_test_clean 1
+  - name: train-ts_scene_pool--cvaccent-handover-20261101-punchw2-20261102--en
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_scene_pool@cvaccent-handover-20261101-punchw2-20261102@en.txt
+    expected_bytes: 825
+    sha256: 7b7a75f0f8fb2cb9b82177ec6c1705b2fef115b0b673d12ffbefe5a9cb033c07
+    metadata:
+      record_count: 21
+      description: ts_scene_pool@cvaccent-handover-20261101-punchw2-20261102@en 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：multilingual_asr_bench@v2-20261110@cv-en 20、multilingual_asr_bench@v1-20261110@cv-en 20、hotword_bench@v3-20261020@librispeech_test_clean 1
+  - name: train-ts_scene_pool--cvaccent-hard-20261101-punchw2-20261102-final-v1-20261120--en
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_scene_pool@cvaccent-hard-20261101-punchw2-20261102-final-v1-20261120@en.txt
+    expected_bytes: 453
+    sha256: 9f3c33cf52d50afdeb78efe55319a59184f12f4cce051df8ebc38691b9d2b892
+    metadata:
+      record_count: 11
+      description: ts_scene_pool@cvaccent-hard-20261101-punchw2-20261102-final-v1-20261120@en 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：multilingual_asr_bench@v2-20261110@cv-en 11、multilingual_asr_bench@v1-20261110@cv-en 11
+  - name: train-ts_scene_pool--cvaccent-hard-20261101-punchw2-20261102--en
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_scene_pool@cvaccent-hard-20261101-punchw2-20261102@en.txt
+    expected_bytes: 453
+    sha256: 9f3c33cf52d50afdeb78efe55319a59184f12f4cce051df8ebc38691b9d2b892
+    metadata:
+      record_count: 11
+      description: ts_scene_pool@cvaccent-hard-20261101-punchw2-20261102@en 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：multilingual_asr_bench@v2-20261110@cv-en 11、multilingual_asr_bench@v1-20261110@cv-en 11
+  - name: train-ts_scene_pool--cvaccent-solo-20261101-punchw2-20261102-final-v1-20261120--en
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_scene_pool@cvaccent-solo-20261101-punchw2-20261102-final-v1-20261120@en.txt
+    expected_bytes: 840
+    sha256: 7209943f239cb97ea313dec9c0a5dc1b92682bdbd6fb00e192104365fecdbcf9
+    metadata:
+      record_count: 28
+      description: ts_scene_pool@cvaccent-solo-20261101-punchw2-20261102-final-v1-20261120@en 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：multilingual_asr_bench@v2-20261110@cv-en 27、multilingual_asr_bench@v1-20261110@cv-en 27、hotword_bench@v3-20261020@librispeech_test_clean 1
+  - name: train-ts_scene_pool--cvaccent-solo-20261101-punchw2-20261102--en
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_scene_pool@cvaccent-solo-20261101-punchw2-20261102@en.txt
+    expected_bytes: 840
+    sha256: 7209943f239cb97ea313dec9c0a5dc1b92682bdbd6fb00e192104365fecdbcf9
+    metadata:
+      record_count: 28
+      description: ts_scene_pool@cvaccent-solo-20261101-punchw2-20261102@en 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：multilingual_asr_bench@v2-20261110@cv-en 27、multilingual_asr_bench@v1-20261110@cv-en 27、hotword_bench@v3-20261020@librispeech_test_clean 1
+  - name: train-ts_scene_pool--es-1spk-v2-20261110-final-v1-20261120--es
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_scene_pool@es-1spk-v2-20261110-final-v1-20261120@es.txt
+    expected_bytes: 5781
+    sha256: 0a60a267db067a0aa0164625695b2399136dd1033a381d6a5421bc9f9cb90a92
+    metadata:
+      record_count: 123
+      description: ts_scene_pool@es-1spk-v2-20261110-final-v1-20261120@es 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：multilingual_asr_bench@v1-20261110@cv-es 117、multilingual_asr_bench@v2-20261110@cv-es 117、hotword_bench@es-v1-20261111@cv_es 7
+  - name: train-ts_scene_pool--es-1spk-v2-20261110--es
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_scene_pool@es-1spk-v2-20261110@es.txt
+    expected_bytes: 5781
+    sha256: 0a60a267db067a0aa0164625695b2399136dd1033a381d6a5421bc9f9cb90a92
+    metadata:
+      record_count: 123
+      description: ts_scene_pool@es-1spk-v2-20261110@es 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：multilingual_asr_bench@v1-20261110@cv-es 117、multilingual_asr_bench@v2-20261110@cv-es 117、hotword_bench@es-v1-20261111@cv_es 7
+  - name: train-ts_scene_pool--es-alt-twins-20261109-punchw-20261109-final-v1-20261120--es
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_scene_pool@es-alt-twins-20261109-punchw-20261109-final-v1-20261120@es.txt
+    expected_bytes: 1494
+    sha256: ffb9aae613aa367255b7459915fd69935f64fa5579b90a020e90480e579bb577
+    metadata:
+      record_count: 46
+      description: ts_scene_pool@es-alt-twins-20261109-punchw-20261109-final-v1-20261120@es 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：multilingual_asr_bench@v1-20261110@cv-es 46、multilingual_asr_bench@v2-20261110@cv-es 46、asr_babble_bench@es-v1-20261111@es-babble10-tight 2
+  - name: train-ts_scene_pool--es-alt-twins-20261109-punchw-20261109--es
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_scene_pool@es-alt-twins-20261109-punchw-20261109@es.txt
+    expected_bytes: 1494
+    sha256: ffb9aae613aa367255b7459915fd69935f64fa5579b90a020e90480e579bb577
+    metadata:
+      record_count: 46
+      description: ts_scene_pool@es-alt-twins-20261109-punchw-20261109@es 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：multilingual_asr_bench@v1-20261110@cv-es 46、multilingual_asr_bench@v2-20261110@cv-es 46、asr_babble_bench@es-v1-20261111@es-babble10-tight 2
+  - name: train-ts_scene_pool--es-handover-20261109-punchw-20261109-final-v1-20261120--es
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_scene_pool@es-handover-20261109-punchw-20261109-final-v1-20261120@es.txt
+    expected_bytes: 1438
+    sha256: 6dfc4af4d37a4e736f19e66eb8ba978a100e0b27135308d2e1466d0853fe449e
+    metadata:
+      record_count: 38
+      description: ts_scene_pool@es-handover-20261109-punchw-20261109-final-v1-20261120@es 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：multilingual_asr_bench@v1-20261110@cv-es 38、multilingual_asr_bench@v2-20261110@cv-es 38
+  - name: train-ts_scene_pool--es-handover-20261109-punchw-20261109--es
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_scene_pool@es-handover-20261109-punchw-20261109@es.txt
+    expected_bytes: 1438
+    sha256: 6dfc4af4d37a4e736f19e66eb8ba978a100e0b27135308d2e1466d0853fe449e
+    metadata:
+      record_count: 38
+      description: ts_scene_pool@es-handover-20261109-punchw-20261109@es 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：multilingual_asr_bench@v1-20261110@cv-es 38、multilingual_asr_bench@v2-20261110@cv-es 38
+  - name: train-ts_scene_pool--es-hard-20261109-punchw-20261109-final-v1-20261120--es
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_scene_pool@es-hard-20261109-punchw-20261109-final-v1-20261120@es.txt
+    expected_bytes: 1401
+    sha256: 66b4599119e3a20ee274bc66ce9c968c5dc8b8513e5aa7494558bfeefcc1a9b9
+    metadata:
+      record_count: 35
+      description: ts_scene_pool@es-hard-20261109-punchw-20261109-final-v1-20261120@es 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：multilingual_asr_bench@v1-20261110@cv-es 35、multilingual_asr_bench@v2-20261110@cv-es 35
+  - name: train-ts_scene_pool--es-hard-20261109-punchw-20261109--es
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_scene_pool@es-hard-20261109-punchw-20261109@es.txt
+    expected_bytes: 1401
+    sha256: 66b4599119e3a20ee274bc66ce9c968c5dc8b8513e5aa7494558bfeefcc1a9b9
+    metadata:
+      record_count: 35
+      description: ts_scene_pool@es-hard-20261109-punchw-20261109@es 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：multilingual_asr_bench@v1-20261110@cv-es 35、multilingual_asr_bench@v2-20261110@cv-es 35
+  - name: train-ts_scene_pool--es-solo-20261109-punchw-20261109-final-v1-20261120--es
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_scene_pool@es-solo-20261109-punchw-20261109-final-v1-20261120@es.txt
+    expected_bytes: 870
+    sha256: c7627758c05cc4bf37988077cf2a3e2db1f660ae2648c3750e34e633251e2cb3
+    metadata:
+      record_count: 29
+      description: ts_scene_pool@es-solo-20261109-punchw-20261109-final-v1-20261120@es 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：multilingual_asr_bench@v1-20261110@cv-es 28、multilingual_asr_bench@v2-20261110@cv-es 28、ts_asr_benchmark@es-v1-20261110@dyn-enter-k2 1
+  - name: train-ts_scene_pool--es-solo-20261109-punchw-20261109--es
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_scene_pool@es-solo-20261109-punchw-20261109@es.txt
+    expected_bytes: 870
+    sha256: c7627758c05cc4bf37988077cf2a3e2db1f660ae2648c3750e34e633251e2cb3
+    metadata:
+      record_count: 29
+      description: ts_scene_pool@es-solo-20261109-punchw-20261109@es 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：multilingual_asr_bench@v1-20261110@cv-es 28、multilingual_asr_bench@v2-20261110@cv-es 28、ts_asr_benchmark@es-v1-20261110@dyn-enter-k2 1
+  - name: train-ts_scene_pool--handover-20261021-punchw-20261102-final-v1-20261120--zh
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_scene_pool@handover-20261021-punchw-20261102-final-v1-20261120@zh.txt
+    expected_bytes: 36746
+    sha256: 7ea613b44282aa90a6985b926bb75b21ce8176f78118571225903fa6654b0ba0
+    metadata:
+      record_count: 928
+      description: ts_scene_pool@handover-20261021-punchw-20261102-final-v1-20261120@zh 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：aishell3@icefall-20260908@test 675、aishell_hotwords@hotwords-v1-20260805@test 297、aishell@icefall-20260908@test 297
+  - name: train-ts_scene_pool--handover-20261021-punchw-20261102-final-v2-20261123--zh
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_scene_pool@handover-20261021-punchw-20261102-final-v2-20261123@zh.txt
+    expected_bytes: 36746
+    sha256: 7ea613b44282aa90a6985b926bb75b21ce8176f78118571225903fa6654b0ba0
+    metadata:
+      record_count: 928
+      description: ts_scene_pool@handover-20261021-punchw-20261102-final-v2-20261123@zh 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：aishell3@icefall-20260908@test 675、aishell_hotwords@hotwords-v1-20260805@test 297、aishell@icefall-20260908@test 297
+  - name: train-ts_scene_pool--handover-20261021-punchw-20261102--zh
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_scene_pool@handover-20261021-punchw-20261102@zh.txt
+    expected_bytes: 36746
+    sha256: 7ea613b44282aa90a6985b926bb75b21ce8176f78118571225903fa6654b0ba0
+    metadata:
+      record_count: 928
+      description: ts_scene_pool@handover-20261021-punchw-20261102@zh 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：aishell3@icefall-20260908@test 675、aishell_hotwords@hotwords-v1-20260805@test 297、aishell@icefall-20260908@test 297
+  - name: train-ts_scene_pool--handover-20261021-punchw2-20261102-final-v1-20261120--en
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_scene_pool@handover-20261021-punchw2-20261102-final-v1-20261120@en.txt
+    expected_bytes: 114
+    sha256: 454f93bf2e061ac804551beff61d233b44a70731d7237b2e874eb1567397bad4
+    metadata:
+      record_count: 3
+      description: ts_scene_pool@handover-20261021-punchw2-20261102-final-v1-20261120@en 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：hotword_bench@v3-20261020@librispeech_test_clean 2、hotword_bench@v1-20261018@librispeech_test_clean 2、librispeech@icefall-20260908@test_clean 2
+  - name: train-ts_scene_pool--handover-20261021-punchw2-20261102--en
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_scene_pool@handover-20261021-punchw2-20261102@en.txt
+    expected_bytes: 114
+    sha256: 454f93bf2e061ac804551beff61d233b44a70731d7237b2e874eb1567397bad4
+    metadata:
+      record_count: 3
+      description: ts_scene_pool@handover-20261021-punchw2-20261102@en 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：hotword_bench@v3-20261020@librispeech_test_clean 2、hotword_bench@v1-20261018@librispeech_test_clean 2、librispeech@icefall-20260908@test_clean 2
+  - name: train-ts_scene_pool--handover-20261021--en
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_scene_pool@handover-20261021@en.txt
+    expected_bytes: 114
+    sha256: 454f93bf2e061ac804551beff61d233b44a70731d7237b2e874eb1567397bad4
+    metadata:
+      record_count: 3
+      description: ts_scene_pool@handover-20261021@en 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：hotword_bench@v3-20261020@librispeech_test_clean 2、hotword_bench@v1-20261018@librispeech_test_clean 2、librispeech@icefall-20260908@test_clean 2
+  - name: train-ts_scene_pool--handover-20261021--zh
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_scene_pool@handover-20261021@zh.txt
+    expected_bytes: 36746
+    sha256: 7ea613b44282aa90a6985b926bb75b21ce8176f78118571225903fa6654b0ba0
+    metadata:
+      record_count: 928
+      description: ts_scene_pool@handover-20261021@zh 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：aishell3@icefall-20260908@test 675、aishell_hotwords@hotwords-v1-20260805@test 297、aishell@icefall-20260908@test 297
+  - name: train-ts_scene_pool--hard-20261016-punchw-20261102-final-v1-20261120--zh
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_scene_pool@hard-20261016-punchw-20261102-final-v1-20261120@zh.txt
+    expected_bytes: 14631
+    sha256: e31442a74753a16b8875ae1963b71543ccc6ac95254e1e61cf92c92fbcd7a729
+    metadata:
+      record_count: 361
+      description: ts_scene_pool@hard-20261016-punchw-20261102-final-v1-20261120@zh 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：aishell3@icefall-20260908@test 269、aishell_hotwords@hotwords-v1-20260805@test 111、aishell@icefall-20260908@test 111
+  - name: train-ts_scene_pool--hard-20261016-punchw-20261102-final-v2-20261123--zh
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_scene_pool@hard-20261016-punchw-20261102-final-v2-20261123@zh.txt
+    expected_bytes: 14631
+    sha256: e31442a74753a16b8875ae1963b71543ccc6ac95254e1e61cf92c92fbcd7a729
+    metadata:
+      record_count: 361
+      description: ts_scene_pool@hard-20261016-punchw-20261102-final-v2-20261123@zh 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：aishell3@icefall-20260908@test 269、aishell_hotwords@hotwords-v1-20260805@test 111、aishell@icefall-20260908@test 111
+  - name: train-ts_scene_pool--hard-20261016-punchw-20261102--zh
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_scene_pool@hard-20261016-punchw-20261102@zh.txt
+    expected_bytes: 14631
+    sha256: e31442a74753a16b8875ae1963b71543ccc6ac95254e1e61cf92c92fbcd7a729
+    metadata:
+      record_count: 361
+      description: ts_scene_pool@hard-20261016-punchw-20261102@zh 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：aishell3@icefall-20260908@test 269、aishell_hotwords@hotwords-v1-20260805@test 111、aishell@icefall-20260908@test 111
+  - name: train-ts_scene_pool--hard-20261016-punchw2-20261102-final-v1-20261120--en
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_scene_pool@hard-20261016-punchw2-20261102-final-v1-20261120@en.txt
+    expected_bytes: 156
+    sha256: f6970b5743e2fc6f6ab30114ba82ef13918740e79de857c3a5e2bbf9d60a0a57
+    metadata:
+      record_count: 4
+      description: ts_scene_pool@hard-20261016-punchw2-20261102-final-v1-20261120@en 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：common_voice_en@icefall-20260908@test 4、multilingual_asr_bench@v2-20261110@cv-en 4、commonvoice_en_hotwords@hotwords-v1-20260805@test 4
+  - name: train-ts_scene_pool--hard-20261016-punchw2-20261102--en
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_scene_pool@hard-20261016-punchw2-20261102@en.txt
+    expected_bytes: 156
+    sha256: f6970b5743e2fc6f6ab30114ba82ef13918740e79de857c3a5e2bbf9d60a0a57
+    metadata:
+      record_count: 4
+      description: ts_scene_pool@hard-20261016-punchw2-20261102@en 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：common_voice_en@icefall-20260908@test 4、multilingual_asr_bench@v2-20261110@cv-en 4、commonvoice_en_hotwords@hotwords-v1-20260805@test 4
+  - name: train-ts_scene_pool--hard-20261016--en
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_scene_pool@hard-20261016@en.txt
+    expected_bytes: 156
+    sha256: f6970b5743e2fc6f6ab30114ba82ef13918740e79de857c3a5e2bbf9d60a0a57
+    metadata:
+      record_count: 4
+      description: ts_scene_pool@hard-20261016@en 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：common_voice_en@icefall-20260908@test 4、multilingual_asr_bench@v2-20261110@cv-en 4、commonvoice_en_hotwords@hotwords-v1-20260805@test 4
+  - name: train-ts_scene_pool--hard-20261016--zh
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_scene_pool@hard-20261016@zh.txt
+    expected_bytes: 14631
+    sha256: e31442a74753a16b8875ae1963b71543ccc6ac95254e1e61cf92c92fbcd7a729
+    metadata:
+      record_count: 361
+      description: ts_scene_pool@hard-20261016@zh 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：aishell3@icefall-20260908@test 269、aishell_hotwords@hotwords-v1-20260805@test 111、aishell@icefall-20260908@test 111
+  - name: train-ts_scene_pool--magicdata-alt-twins-20261024-punchw-20261102-final-v1-20261120--zh
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_scene_pool@magicdata-alt-twins-20261024-punchw-20261102-final-v1-20261120@zh.txt
+    expected_bytes: 559
+    sha256: 861c31e23778101164b7aa2a077ebf0c0af9ca3d225ba1774b6c683632248eeb
+    metadata:
+      record_count: 17
+      description: ts_scene_pool@magicdata-alt-twins-20261024-punchw-20261102-final-v1-20261120@zh 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：aishell3@icefall-20260908@test 8、ts_asr_dev@v1-20261017@dyn-enter-k2 3、ntuml2021@eval-zhen-v1-20261117@test 3
+  - name: train-ts_scene_pool--magicdata-alt-twins-20261024-punchw-20261102-final-v2-20261123--zh
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_scene_pool@magicdata-alt-twins-20261024-punchw-20261102-final-v2-20261123@zh.txt
+    expected_bytes: 559
+    sha256: 861c31e23778101164b7aa2a077ebf0c0af9ca3d225ba1774b6c683632248eeb
+    metadata:
+      record_count: 17
+      description: ts_scene_pool@magicdata-alt-twins-20261024-punchw-20261102-final-v2-20261123@zh 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：aishell3@icefall-20260908@test 8、ts_asr_dev@v1-20261017@dyn-enter-k2 3、ntuml2021@eval-zhen-v1-20261117@test 3
+  - name: train-ts_scene_pool--magicdata-alt-twins-20261024-punchw-20261102--zh
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_scene_pool@magicdata-alt-twins-20261024-punchw-20261102@zh.txt
+    expected_bytes: 559
+    sha256: 861c31e23778101164b7aa2a077ebf0c0af9ca3d225ba1774b6c683632248eeb
+    metadata:
+      record_count: 17
+      description: ts_scene_pool@magicdata-alt-twins-20261024-punchw-20261102@zh 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：aishell3@icefall-20260908@test 8、ts_asr_dev@v1-20261017@dyn-enter-k2 3、ntuml2021@eval-zhen-v1-20261117@test 3
+  - name: train-ts_scene_pool--magicdata-alt-twins-20261024--zh
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_scene_pool@magicdata-alt-twins-20261024@zh.txt
+    expected_bytes: 559
+    sha256: 861c31e23778101164b7aa2a077ebf0c0af9ca3d225ba1774b6c683632248eeb
+    metadata:
+      record_count: 17
+      description: ts_scene_pool@magicdata-alt-twins-20261024@zh 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：aishell3@icefall-20260908@test 8、ts_asr_dev@v1-20261017@dyn-enter-k2 3、ntuml2021@eval-zhen-v1-20261117@test 3
+  - name: train-ts_scene_pool--magicdata-handover-20261023-punchw-20261102-final-v1-20261120--zh
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_scene_pool@magicdata-handover-20261023-punchw-20261102-final-v1-20261120@zh.txt
+    expected_bytes: 342
+    sha256: bcf071c9e0759f875a2cdf286fac9dfaf9a13322eeffe527580df31f4e838c68
+    metadata:
+      record_count: 9
+      description: ts_scene_pool@magicdata-handover-20261023-punchw-20261102-final-v1-20261120@zh 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：aishell3@icefall-20260908@test 6、ts_asr_dev@v1-20261017@dyn-burst-k1 2、ts_asr_dev@v1-20261017@dyn-enter-k2 1
+  - name: train-ts_scene_pool--magicdata-handover-20261023-punchw-20261102-final-v2-20261123--zh
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_scene_pool@magicdata-handover-20261023-punchw-20261102-final-v2-20261123@zh.txt
+    expected_bytes: 342
+    sha256: bcf071c9e0759f875a2cdf286fac9dfaf9a13322eeffe527580df31f4e838c68
+    metadata:
+      record_count: 9
+      description: ts_scene_pool@magicdata-handover-20261023-punchw-20261102-final-v2-20261123@zh 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：aishell3@icefall-20260908@test 6、ts_asr_dev@v1-20261017@dyn-burst-k1 2、ts_asr_dev@v1-20261017@dyn-enter-k2 1
+  - name: train-ts_scene_pool--magicdata-handover-20261023-punchw-20261102--zh
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_scene_pool@magicdata-handover-20261023-punchw-20261102@zh.txt
+    expected_bytes: 342
+    sha256: bcf071c9e0759f875a2cdf286fac9dfaf9a13322eeffe527580df31f4e838c68
+    metadata:
+      record_count: 9
+      description: ts_scene_pool@magicdata-handover-20261023-punchw-20261102@zh 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：aishell3@icefall-20260908@test 6、ts_asr_dev@v1-20261017@dyn-burst-k1 2、ts_asr_dev@v1-20261017@dyn-enter-k2 1
+  - name: train-ts_scene_pool--magicdata-handover-20261023--zh
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_scene_pool@magicdata-handover-20261023@zh.txt
+    expected_bytes: 342
+    sha256: bcf071c9e0759f875a2cdf286fac9dfaf9a13322eeffe527580df31f4e838c68
+    metadata:
+      record_count: 9
+      description: ts_scene_pool@magicdata-handover-20261023@zh 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：aishell3@icefall-20260908@test 6、ts_asr_dev@v1-20261017@dyn-burst-k1 2、ts_asr_dev@v1-20261017@dyn-enter-k2 1
+  - name: train-ts_scene_pool--magicdata-hard-20261023-punchw-20261102-final-v1-20261120--zh
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_scene_pool@magicdata-hard-20261023-punchw-20261102-final-v1-20261120@zh.txt
+    expected_bytes: 199
+    sha256: cba6afeef91be4aebe95700591530c47768db4c0397764cb81ed7f2e5d38f5f3
+    metadata:
+      record_count: 5
+      description: ts_scene_pool@magicdata-hard-20261023-punchw-20261102-final-v1-20261120@zh 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：aishell3@icefall-20260908@test 2、ts_asr_dev@v1-20261017@dyn-burst-k2 1、ntuml2021@eval-zhen-v1-20261117@test 1
+  - name: train-ts_scene_pool--magicdata-hard-20261023-punchw-20261102-final-v2-20261123--zh
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_scene_pool@magicdata-hard-20261023-punchw-20261102-final-v2-20261123@zh.txt
+    expected_bytes: 199
+    sha256: cba6afeef91be4aebe95700591530c47768db4c0397764cb81ed7f2e5d38f5f3
+    metadata:
+      record_count: 5
+      description: ts_scene_pool@magicdata-hard-20261023-punchw-20261102-final-v2-20261123@zh 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：aishell3@icefall-20260908@test 2、ts_asr_dev@v1-20261017@dyn-burst-k2 1、ntuml2021@eval-zhen-v1-20261117@test 1
+  - name: train-ts_scene_pool--magicdata-hard-20261023-punchw-20261102--zh
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_scene_pool@magicdata-hard-20261023-punchw-20261102@zh.txt
+    expected_bytes: 199
+    sha256: cba6afeef91be4aebe95700591530c47768db4c0397764cb81ed7f2e5d38f5f3
+    metadata:
+      record_count: 5
+      description: ts_scene_pool@magicdata-hard-20261023-punchw-20261102@zh 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：aishell3@icefall-20260908@test 2、ts_asr_dev@v1-20261017@dyn-burst-k2 1、ntuml2021@eval-zhen-v1-20261117@test 1
+  - name: train-ts_scene_pool--magicdata-hard-20261023--zh
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_scene_pool@magicdata-hard-20261023@zh.txt
+    expected_bytes: 199
+    sha256: cba6afeef91be4aebe95700591530c47768db4c0397764cb81ed7f2e5d38f5f3
+    metadata:
+      record_count: 5
+      description: ts_scene_pool@magicdata-hard-20261023@zh 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：aishell3@icefall-20260908@test 2、ts_asr_dev@v1-20261017@dyn-burst-k2 1、ntuml2021@eval-zhen-v1-20261117@test 1
+  - name: train-ts_scene_pool--solo-20261020-punchw-20261102-final-v1-20261120--zh
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_scene_pool@solo-20261020-punchw-20261102-final-v1-20261120@zh.txt
+    expected_bytes: 27540
+    sha256: 603156d4ce08545c5a124c2d185abffcc8d037b91a0340f2342425a6580b7b6e
+    metadata:
+      record_count: 918
+      description: ts_scene_pool@solo-20261020-punchw-20261102-final-v1-20261120@zh 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：aishell3@icefall-20260908@test 738、aishell_hotwords@hotwords-v1-20260805@test 201、aishell@icefall-20260908@test 201
+  - name: train-ts_scene_pool--solo-20261020-punchw-20261102-final-v2-20261123--zh
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_scene_pool@solo-20261020-punchw-20261102-final-v2-20261123@zh.txt
+    expected_bytes: 27540
+    sha256: 603156d4ce08545c5a124c2d185abffcc8d037b91a0340f2342425a6580b7b6e
+    metadata:
+      record_count: 918
+      description: ts_scene_pool@solo-20261020-punchw-20261102-final-v2-20261123@zh 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：aishell3@icefall-20260908@test 738、aishell_hotwords@hotwords-v1-20260805@test 201、aishell@icefall-20260908@test 201
+  - name: train-ts_scene_pool--solo-20261020-punchw-20261102--zh
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_scene_pool@solo-20261020-punchw-20261102@zh.txt
+    expected_bytes: 27540
+    sha256: 603156d4ce08545c5a124c2d185abffcc8d037b91a0340f2342425a6580b7b6e
+    metadata:
+      record_count: 918
+      description: ts_scene_pool@solo-20261020-punchw-20261102@zh 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：aishell3@icefall-20260908@test 738、aishell_hotwords@hotwords-v1-20260805@test 201、aishell@icefall-20260908@test 201
+  - name: train-ts_scene_pool--solo-20261020-punchw2-20261102-final-v1-20261120--en
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_scene_pool@solo-20261020-punchw2-20261102-final-v1-20261120@en.txt
+    expected_bytes: 150
+    sha256: 7cac5e606900994a751ca172a5d58a96d32a1a194be551f6ab86dd4e870a99db
+    metadata:
+      record_count: 5
+      description: ts_scene_pool@solo-20261020-punchw2-20261102-final-v1-20261120@en 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：multilingual_asr_bench@v2-20261110@cv-en 5、multilingual_asr_bench@v1-20261110@cv-en 5、common_voice_en@icefall-20260908@test 4
+  - name: train-ts_scene_pool--solo-20261020-punchw2-20261102--en
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_scene_pool@solo-20261020-punchw2-20261102@en.txt
+    expected_bytes: 150
+    sha256: 7cac5e606900994a751ca172a5d58a96d32a1a194be551f6ab86dd4e870a99db
+    metadata:
+      record_count: 5
+      description: ts_scene_pool@solo-20261020-punchw2-20261102@en 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：multilingual_asr_bench@v2-20261110@cv-en 5、multilingual_asr_bench@v1-20261110@cv-en 5、common_voice_en@icefall-20260908@test 4
+  - name: train-ts_scene_pool--solo-20261020--en
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_scene_pool@solo-20261020@en.txt
+    expected_bytes: 150
+    sha256: 7cac5e606900994a751ca172a5d58a96d32a1a194be551f6ab86dd4e870a99db
+    metadata:
+      record_count: 5
+      description: ts_scene_pool@solo-20261020@en 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：multilingual_asr_bench@v2-20261110@cv-en 5、multilingual_asr_bench@v1-20261110@cv-en 5、common_voice_en@icefall-20260908@test 4
+  - name: train-ts_scene_pool--solo-20261020--zh
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_scene_pool@solo-20261020@zh.txt
+    expected_bytes: 27540
+    sha256: 603156d4ce08545c5a124c2d185abffcc8d037b91a0340f2342425a6580b7b6e
+    metadata:
+      record_count: 918
+      description: ts_scene_pool@solo-20261020@zh 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：aishell3@icefall-20260908@test 738、aishell_hotwords@hotwords-v1-20260805@test 201、aishell@icefall-20260908@test 201
+  - name: train-ts_scene_pool--xsession-alt-twins-20261024-punchw-20261102-final-v1-20261120--zh
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_scene_pool@xsession-alt-twins-20261024-punchw-20261102-final-v1-20261120@zh.txt
+    expected_bytes: 3448
+    sha256: 8b63b006284a695cc3ff686adf96759df266e60af338b255db093addc5361f28
+    metadata:
+      record_count: 108
+      description: ts_scene_pool@xsession-alt-twins-20261024-punchw-20261102-final-v1-20261120@zh 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：kespeech@icefall-20260908@test 104、kespeech@eval-southwestern-20261012@test 44、hotword_bench@v3-20261020@kespeech 4
+  - name: train-ts_scene_pool--xsession-alt-twins-20261024-punchw-20261102--zh
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_scene_pool@xsession-alt-twins-20261024-punchw-20261102@zh.txt
+    expected_bytes: 3448
+    sha256: 8b63b006284a695cc3ff686adf96759df266e60af338b255db093addc5361f28
+    metadata:
+      record_count: 108
+      description: ts_scene_pool@xsession-alt-twins-20261024-punchw-20261102@zh 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：kespeech@icefall-20260908@test 104、kespeech@eval-southwestern-20261012@test 44、hotword_bench@v3-20261020@kespeech 4
+  - name: train-ts_scene_pool--xsession-alt-twins-20261024--zh
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_scene_pool@xsession-alt-twins-20261024@zh.txt
+    expected_bytes: 3448
+    sha256: 8b63b006284a695cc3ff686adf96759df266e60af338b255db093addc5361f28
+    metadata:
+      record_count: 108
+      description: ts_scene_pool@xsession-alt-twins-20261024@zh 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：kespeech@icefall-20260908@test 104、kespeech@eval-southwestern-20261012@test 44、hotword_bench@v3-20261020@kespeech 4
+  - name: train-ts_scene_pool--xsession-handover-20261023-punchw-20261102-final-v1-20261120--zh
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_scene_pool@xsession-handover-20261023-punchw-20261102-final-v1-20261120@zh.txt
+    expected_bytes: 3493
+    sha256: 89b6bd85a3d4ae447b2cff3b67e0d1de72bfe704f85ac77e15dc2d4bb907e5b2
+    metadata:
+      record_count: 89
+      description: ts_scene_pool@xsession-handover-20261023-punchw-20261102-final-v1-20261120@zh 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：kespeech@icefall-20260908@test 88、kespeech@eval-southwestern-20261012@test 24、hotword_bench@v3-20261020@kespeech 8
+  - name: train-ts_scene_pool--xsession-handover-20261023-punchw-20261102--zh
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_scene_pool@xsession-handover-20261023-punchw-20261102@zh.txt
+    expected_bytes: 3493
+    sha256: 89b6bd85a3d4ae447b2cff3b67e0d1de72bfe704f85ac77e15dc2d4bb907e5b2
+    metadata:
+      record_count: 89
+      description: ts_scene_pool@xsession-handover-20261023-punchw-20261102@zh 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：kespeech@icefall-20260908@test 88、kespeech@eval-southwestern-20261012@test 24、hotword_bench@v3-20261020@kespeech 8
+  - name: train-ts_scene_pool--xsession-handover-20261023--zh
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_scene_pool@xsession-handover-20261023@zh.txt
+    expected_bytes: 3493
+    sha256: 89b6bd85a3d4ae447b2cff3b67e0d1de72bfe704f85ac77e15dc2d4bb907e5b2
+    metadata:
+      record_count: 89
+      description: ts_scene_pool@xsession-handover-20261023@zh 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：kespeech@icefall-20260908@test 88、kespeech@eval-southwestern-20261012@test 24、hotword_bench@v3-20261020@kespeech 8
+  - name: train-ts_scene_pool--xsession-hard-20261023-punchw-20261102-final-v1-20261120--zh
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_scene_pool@xsession-hard-20261023-punchw-20261102-final-v1-20261120@zh.txt
+    expected_bytes: 1792
+    sha256: a8f6df117efb58eff21976077ee56fd0d7fc03e736e8b0a18adef2a711b0a344
+    metadata:
+      record_count: 44
+      description: ts_scene_pool@xsession-hard-20261023-punchw-20261102-final-v1-20261120@zh 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：kespeech@icefall-20260908@test 44、kespeech@eval-southwestern-20261012@test 13、hotword_bench@v3-20261020@kespeech 4
+  - name: train-ts_scene_pool--xsession-hard-20261023-punchw-20261102--zh
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_scene_pool@xsession-hard-20261023-punchw-20261102@zh.txt
+    expected_bytes: 1792
+    sha256: a8f6df117efb58eff21976077ee56fd0d7fc03e736e8b0a18adef2a711b0a344
+    metadata:
+      record_count: 44
+      description: ts_scene_pool@xsession-hard-20261023-punchw-20261102@zh 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：kespeech@icefall-20260908@test 44、kespeech@eval-southwestern-20261012@test 13、hotword_bench@v3-20261020@kespeech 4
+  - name: train-ts_scene_pool--xsession-hard-20261023--zh
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/ts_scene_pool@xsession-hard-20261023@zh.txt
+    expected_bytes: 1792
+    sha256: a8f6df117efb58eff21976077ee56fd0d7fc03e736e8b0a18adef2a711b0a344
+    metadata:
+      record_count: 44
+      description: ts_scene_pool@xsession-hard-20261023@zh 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：kespeech@icefall-20260908@test 44、kespeech@eval-southwestern-20261012@test 13、hotword_bench@v3-20261020@kespeech 4
+  - name: train-vitw--2m-20261013-ctxclean-20261110--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/vitw@2m-20261013-ctxclean-20261110@train.txt
+    expected_bytes: 236493
+    sha256: 80507e18b43350ca480db90e4bdb15cb177d47f428a467a6e7a5ed8c6120cb5e
+    metadata:
+      record_count: 2924
+      description: vitw@2m-20261013-ctxclean-20261110@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：aishell3@icefall-20260908@test 2319、aishell_hotwords@hotwords-v1-20260805@test 666、aishell@icefall-20260908@test 666
+  - name: train-vitw--2m-20261013-final-v1-20261120--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/vitw@2m-20261013-final-v1-20261120@train.txt
+    expected_bytes: 236493
+    sha256: 45c63d1ebdf461887f88bc2d2b2efcd458279746c1459f415a11185729cacefd
+    metadata:
+      record_count: 2924
+      description: vitw@2m-20261013-final-v1-20261120@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：aishell3@icefall-20260908@test 2319、aishell_hotwords@hotwords-v1-20260805@test 666、aishell@icefall-20260908@test 666
+  - name: train-vitw--2m-20261013--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/vitw@2m-20261013@train.txt
+    expected_bytes: 183861
+    sha256: c9afffdb0dd333005549c6a6365dcda2361464e3d8e2c16ea49d152bca8cb9f4
+    metadata:
+      record_count: 2924
+      description: vitw@2m-20261013@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：aishell3@icefall-20260908@test 2319、aishell_hotwords@hotwords-v1-20260805@test 666、aishell@icefall-20260908@test 666
+  - name: train-vitw_zh_far_asr--zh-far-replay-v1-20261009--train_far_field
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/vitw_zh_far_asr@zh-far-replay-v1-20261009@train_far_field.txt
+    expected_bytes: 13050
+    sha256: 7be7845e8a23caa726e3ff81d00ddcea33e19b868ed50d8e443ceefa1069927a
+    metadata:
+      record_count: 150
+      description: vitw_zh_far_asr@zh-far-replay-v1-20261009@train_far_field 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：aishell3@icefall-20260908@test 148、hotword_bench@v3-20261020@aishell3 10、hotword_bench@v1-20261018@aishell3 10
+  - name: train-vitw_zh_far_asr--zh-far-replay-v1-20261009--train_far_field_noise
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/vitw_zh_far_asr@zh-far-replay-v1-20261009@train_far_field_noise.txt
+    expected_bytes: 11187
+    sha256: 5b4661de16ba95a57135bc3aa7f57e0c7b422cd59b58502fdcf3658f581eda2c
+    metadata:
+      record_count: 113
+      description: vitw_zh_far_asr@zh-far-replay-v1-20261009@train_far_field_noise 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：aishell3@icefall-20260908@test 108、hotword_bench@v3-20261020@aishell3 13、hotword_bench@v1-20261018@aishell3 13
+  - name: train-vitw_zh_far_asr--zh-far-replay-v1-20261009--train_far_field_recording
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/vitw_zh_far_asr@zh-far-replay-v1-20261009@train_far_field_recording.txt
+    expected_bytes: 11877
+    sha256: 49823b215a45f97dbf2976cf931eb5849848c37a53ddd82548387ec1407ff460
+    metadata:
+      record_count: 111
+      description: vitw_zh_far_asr@zh-far-replay-v1-20261009@train_far_field_recording 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：aishell3@icefall-20260908@test 109、hotword_bench@v3-20261020@aishell3 9、hotword_bench@v1-20261018@aishell3 9
+  - name: train-voxpopuli_en--hf-42f01879c780-final-v3-20261125--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/voxpopuli_en@hf-42f01879c780-final-v3-20261125@train.txt
+    expected_bytes: 268
+    sha256: 01e54389837b7ee4bd865e04b27fc2e7d59f49ab5eb9397183f497ab8fee7781
+    metadata:
+      record_count: 5
+      description: voxpopuli_en@hf-42f01879c780-final-v3-20261125@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：common_voice_en@icefall-20260908@test 4、multilingual_asr_bench@v2-20261110@cv-en 4、commonvoice_en_hotwords@hotwords-v1-20260805@test 4
+  - name: train-wenetspeech--clean-weak-v1-20260904--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/wenetspeech@clean-weak-v1-20260904@train.txt
+    expected_bytes: 11941
+    sha256: 5d82ba0cede08fb55723eec555848d625773f296d30c2d690823a99645ea41b9
+    metadata:
+      record_count: 167
+      description: wenetspeech@clean-weak-v1-20260904@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：wenetspeech@icefall-20260908@test_net 96、ntuml2021@eval-zhen-v1-20261117@test 33、aishell3@icefall-20260908@test 8
+  - name: train-wenetspeech_clean--clean-v3-20260828--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/wenetspeech_clean@clean-v3-20260828@train.txt
+    expected_bytes: 98650
+    sha256: 5c2b3b4983afd4fa90fe4f577a0477a3e3eb821f6da96afc8d5e25df5e8b7ad5
+    metadata:
+      record_count: 1368
+      description: wenetspeech_clean@clean-v3-20260828@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：wenetspeech@icefall-20260908@test_net 574、ntuml2021@eval-zhen-v1-20261117@test 291、aishell3@icefall-20260908@test 193
+  - name: train-wenetspeech_clean--clean-v3-pass-20261027--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/wenetspeech_clean@clean-v3-pass-20261027@train.txt
+    expected_bytes: 105337
+    sha256: 6704ce194b88a75ded0405f089c0f3b8ef509ced51608c3311bc975c22dd8ab8
+    metadata:
+      record_count: 1366
+      description: wenetspeech_clean@clean-v3-pass-20261027@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：wenetspeech@icefall-20260908@test_net 573、ntuml2021@eval-zhen-v1-20261117@test 291、aishell3@icefall-20260908@test 193
+  - name: train-wenetspeech_clean--train-punc-v1-20261102-ctxclean-20261110--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/wenetspeech_clean@train-punc-v1-20261102-ctxclean-20261110@train.txt
+    expected_bytes: 129275
+    sha256: 4d4396cea3dcaf75410f90c39ae3877c30fdbc0221dedab5927d3ec08a29c0b9
+    metadata:
+      record_count: 1359
+      description: wenetspeech_clean@train-punc-v1-20261102-ctxclean-20261110@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：wenetspeech@icefall-20260908@test_net 572、ntuml2021@eval-zhen-v1-20261117@test 289、aishell3@icefall-20260908@test 192
+  - name: train-wenetspeech_clean--train-punc-v1-20261102-final-v1-20261120--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/wenetspeech_clean@train-punc-v1-20261102-final-v1-20261120@train.txt
+    expected_bytes: 129275
+    sha256: a0195435848f485d29c0ebd55c4e271b3efd1442790d3f334feef145a68754a3
+    metadata:
+      record_count: 1359
+      description: wenetspeech_clean@train-punc-v1-20261102-final-v1-20261120@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：wenetspeech@icefall-20260908@test_net 572、ntuml2021@eval-zhen-v1-20261117@test 289、aishell3@icefall-20260908@test 192
+  - name: train-wenetspeech_clean--train-punc-v1-20261102-final-v2-20261123--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/wenetspeech_clean@train-punc-v1-20261102-final-v2-20261123@train.txt
+    expected_bytes: 129275
+    sha256: 6c800b0ffc85b77ea659b66aeb2d8f214c7cd2a342edf046b2000c3f51f577d7
+    metadata:
+      record_count: 1359
+      description: wenetspeech_clean@train-punc-v1-20261102-final-v2-20261123@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：wenetspeech@icefall-20260908@test_net 572、ntuml2021@eval-zhen-v1-20261117@test 289、aishell3@icefall-20260908@test 192
+  - name: train-wenetspeech_clean--train-punc-v1-20261102--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/wenetspeech_clean@train-punc-v1-20261102@train.txt
+    expected_bytes: 105337
+    sha256: 6c0aefe7fe3398d1b668b14cfc5c396497a5024bb3b718c736f8230f760696a3
+    metadata:
+      record_count: 1366
+      description: wenetspeech_clean@train-punc-v1-20261102@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：wenetspeech@icefall-20260908@test_net 573、ntuml2021@eval-zhen-v1-20261117@test 291、aishell3@icefall-20260908@test 193
+  - name: train-wenetspeech_podcast--l-20261014--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/wenetspeech_podcast@l-20261014@train.txt
+    expected_bytes: 30472
+    sha256: 645f099b77f6f224349a1b7575de0ee84b4d8c29205b00333c5395465f7d695d
+    metadata:
+      record_count: 466
+      description: wenetspeech_podcast@l-20261014@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：aishell3@icefall-20260908@test 148、ntuml2021@eval-zhen-v1-20261117@test 92、wenetspeech@icefall-20260908@test_net 71
+  - name: train-wenetspeech_youtube--l-20261014--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/training/wenetspeech_youtube@l-20261014@train.txt
+    expected_bytes: 64532
+    sha256: 847512766d4ca90bc3e30d15f46906daa1f0bfe770c216181f9daac33a325e0c
+    metadata:
+      record_count: 949
+      description: wenetspeech_youtube@l-20261014@train 中文本与评测参考相同的记录 ID（可作 exclude_records）；最多的评测集：wenetspeech@icefall-20260908@test_net 518、ntuml2021@eval-zhen-v1-20261117@test 223、magicdata@icefall-20260908@test 53
+  - name: test-aishell3--icefall-20260908--test
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/test-side/aishell3@icefall-20260908@test.txt
+    expected_bytes: 564762
+    sha256: a1e5db4c1f10b44b2d5b662436298e8a2e7703c114b95ea7fccc551a9995db3a
+    metadata:
+      record_count: 13134
+      description: aishell3@icefall-20260908@test 中句子出现在 11.17 任务混合与任务 29 回放训练文本里的测试记录 ID（共 24773 条，见过 13134 条，干净子集 11639 条）
+  - name: test-aishell--icefall-20260908--test
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/test-side/aishell@icefall-20260908@test.txt
+    expected_bytes: 318801
+    sha256: e7399f60e1534addd204fb75bca30841aa7ed868c42646790ba57ce1afaaf952
+    metadata:
+      record_count: 6783
+      description: aishell@icefall-20260908@test 中句子出现在 11.17 任务混合与任务 29 回放训练文本里的测试记录 ID（共 7176 条，见过 6783 条，干净子集 393 条）
+  - name: test-asr_babble_bench--v1-20261023--zh-babble10-tight
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/test-side/asr_babble_bench@v1-20261023@zh-babble10-tight.txt
+    expected_bytes: 2277
+    sha256: 6c51fecc18b5b98c02faa8bd27af154cb04336ad5debda6b024a0fdc6705a55f
+    metadata:
+      record_count: 99
+      description: asr_babble_bench@v1-20261023@zh-babble10-tight 中句子出现在 11.17 任务混合与任务 29 回放训练文本里的测试记录 ID（共 200 条，见过 99 条，干净子集 101 条）
+  - name: test-asr_babble_bench--v1-20261023--zh-babble10
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/test-side/asr_babble_bench@v1-20261023@zh-babble10.txt
+    expected_bytes: 1683
+    sha256: 2b93e8cccd701cd67850158f53834feeca0454bb2012872489ee1bd0f835a5db
+    metadata:
+      record_count: 99
+      description: asr_babble_bench@v1-20261023@zh-babble10 中句子出现在 11.17 任务混合与任务 29 回放训练文本里的测试记录 ID（共 200 条，见过 99 条，干净子集 101 条）
+  - name: test-asr_babble_bench--v1-20261023--zh-babble20
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/test-side/asr_babble_bench@v1-20261023@zh-babble20.txt
+    expected_bytes: 1683
+    sha256: 985801bc03f58bf1b829510d3d4608fa260a8a67e9689575083760dc3f023b7d
+    metadata:
+      record_count: 99
+      description: asr_babble_bench@v1-20261023@zh-babble20 中句子出现在 11.17 任务混合与任务 29 回放训练文本里的测试记录 ID（共 200 条，见过 99 条，干净子集 101 条）
+  - name: test-asr_babble_bench--v1-20261023--zh-babble5
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/test-side/asr_babble_bench@v1-20261023@zh-babble5.txt
+    expected_bytes: 1584
+    sha256: 364d97de2af600679cb39513f735eb06c265dbc0c19cc71154d4c73e62fc36c4
+    metadata:
+      record_count: 99
+      description: asr_babble_bench@v1-20261023@zh-babble5 中句子出现在 11.17 任务混合与任务 29 回放训练文本里的测试记录 ID（共 200 条，见过 99 条，干净子集 101 条）
+  - name: test-asr_babble_bench--v1-20261023--zh-clean
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/test-side/asr_babble_bench@v1-20261023@zh-clean.txt
+    expected_bytes: 1386
+    sha256: b68676797277bc2bb7e0810282ce73acaff7a309e6e1abf5238c129ae722480b
+    metadata:
+      record_count: 99
+      description: asr_babble_bench@v1-20261023@zh-clean 中句子出现在 11.17 任务混合与任务 29 回放训练文本里的测试记录 ID（共 200 条，见过 99 条，干净子集 101 条）
+  - name: test-asr_babble_bench--v2-20261023--zh-babble10-tight
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/test-side/asr_babble_bench@v2-20261023@zh-babble10-tight.txt
+    expected_bytes: 2277
+    sha256: 6c51fecc18b5b98c02faa8bd27af154cb04336ad5debda6b024a0fdc6705a55f
+    metadata:
+      record_count: 99
+      description: asr_babble_bench@v2-20261023@zh-babble10-tight 中句子出现在 11.17 任务混合与任务 29 回放训练文本里的测试记录 ID（共 200 条，见过 99 条，干净子集 101 条）
+  - name: test-asr_babble_bench--v2-20261023--zh-babble10
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/test-side/asr_babble_bench@v2-20261023@zh-babble10.txt
+    expected_bytes: 1683
+    sha256: 2b93e8cccd701cd67850158f53834feeca0454bb2012872489ee1bd0f835a5db
+    metadata:
+      record_count: 99
+      description: asr_babble_bench@v2-20261023@zh-babble10 中句子出现在 11.17 任务混合与任务 29 回放训练文本里的测试记录 ID（共 200 条，见过 99 条，干净子集 101 条）
+  - name: test-asr_babble_bench--v2-20261023--zh-babble20
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/test-side/asr_babble_bench@v2-20261023@zh-babble20.txt
+    expected_bytes: 1683
+    sha256: 985801bc03f58bf1b829510d3d4608fa260a8a67e9689575083760dc3f023b7d
+    metadata:
+      record_count: 99
+      description: asr_babble_bench@v2-20261023@zh-babble20 中句子出现在 11.17 任务混合与任务 29 回放训练文本里的测试记录 ID（共 200 条，见过 99 条，干净子集 101 条）
+  - name: test-asr_babble_bench--v2-20261023--zh-babble5
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/test-side/asr_babble_bench@v2-20261023@zh-babble5.txt
+    expected_bytes: 1584
+    sha256: 364d97de2af600679cb39513f735eb06c265dbc0c19cc71154d4c73e62fc36c4
+    metadata:
+      record_count: 99
+      description: asr_babble_bench@v2-20261023@zh-babble5 中句子出现在 11.17 任务混合与任务 29 回放训练文本里的测试记录 ID（共 200 条，见过 99 条，干净子集 101 条）
+  - name: test-asr_babble_bench--v2-20261023--zh-clean
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/test-side/asr_babble_bench@v2-20261023@zh-clean.txt
+    expected_bytes: 1386
+    sha256: b68676797277bc2bb7e0810282ce73acaff7a309e6e1abf5238c129ae722480b
+    metadata:
+      record_count: 99
+      description: asr_babble_bench@v2-20261023@zh-clean 中句子出现在 11.17 任务混合与任务 29 回放训练文本里的测试记录 ID（共 200 条，见过 99 条，干净子集 101 条）
+  - name: test-kespeech--icefall-20260908--test
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/test-side/kespeech@icefall-20260908@test.txt
+    expected_bytes: 35712
+    sha256: 39e004a4bf016124c87307e6481e849d9c430c0ac0fe6f003af6312712afbd47
+    metadata:
+      record_count: 738
+      description: kespeech@icefall-20260908@test 中句子出现在 11.17 任务混合与任务 29 回放训练文本里的测试记录 ID（共 19723 条，见过 738 条，干净子集 18985 条）
+  - name: test-magicdata--icefall-20260908--test
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/test-side/magicdata@icefall-20260908@test.txt
+    expected_bytes: 498850
+    sha256: 1138f47056360dfd41a73525dfd81d73b9cff1e25978339df8eff87c717b5992
+    metadata:
+      record_count: 9070
+      description: magicdata@icefall-20260908@test 中句子出现在 11.17 任务混合与任务 29 回放训练文本里的测试记录 ID（共 24279 条，见过 9070 条，干净子集 15209 条）
+  - name: test-wenetspeech--icefall-20260908--test_net
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/test-side/wenetspeech@icefall-20260908@test_net.txt
+    expected_bytes: 14352
+    sha256: ced9abe97cb06308ae0a754e3eeda0526162bd1798fe7ed8caab7d24c3bc48e2
+    metadata:
+      record_count: 184
+      description: wenetspeech@icefall-20260908@test_net 中句子出现在 11.17 任务混合与任务 29 回放训练文本里的测试记录 ID（共 24774 条，见过 184 条，干净子集 24590 条）
+  - name: summary
+    kind: json-metadata
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/oal-text-v1-20261128/summary.json
+    expected_bytes: 153367
+    sha256: f79e325a05058a7e0ecfb9003867f29a56b9d82d50179679d2f4631f8e33f0a2
+    metadata:
+      description: 比对规则、体检范围、各评测集句子出现在训练里的比例、测试集侧统计
+  splits: {}
+  provenance:
+    summary: 训练文本与评测参考的同句名单（评测隔离，标出不删）
+    status: complete
+    synthetic: none
+    description: '长期数据清洗计划 A 线第一次体检（2026-11-28）。训练侧：最近 7 天 /workspace/workspace/mingdong/repo/*/ 下修改过的 202 个训练配置的 572 个来源（88 个是注册表里没有的老 SOT 会议数据，读不到）；评测侧：amphion-eval 内置评测集的 2,028 个条目、353,043 句不同的参考。规则同 open-audio-llm PR #175：NFKC、小写、去掉非字词字符后整句相同，中文参考至少 8 字、其他语言至少 6 词。training-*：每个训练来源中与评测同句的记录 ID，配方按需用作 exclude_records（终版之间记录 ID 相同；lhotse 版本的 ID 带版本前缀，按版本给出）。test-*：测试集里句子出现在 11.17 任务混合与任务 29 回放（oal-clean-teacher runs/ts-overlap-20261119/configs/train-data-encreplay.yaml、-t29、train-data-asrreplay-t29.yaml 的来源并集）训练文本里的记录
+      ID，用于报告干净子集。主要重合：AISHELL-1 test 96%、AISHELL-3 test 74%、MagicData test 60% 的句子出现在训练里（朗读语料跨划分复用提示句：aishell2 train、hw_sft train_hotwords）。警务词条集（police_terms_single_train 与 police_terms_single test 共享词条）按设计如此，不算泄露。不删任何版本里的记录。运行目录 /workspace/workspace/mingdong/data/amphiondata/contamination-20261128（README.md、scan.py、summarize.py、coverage.py、test_side.py）。'
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/contamination-20261128
+    owner: mingdong
+- schema_version: dataset-catalog/2.0
+  dataset_id: eval_overlap
+  version: source-v1-20261128
+  languages:
+  - zh
+  tasks:
+  - asr
+  artifacts:
+  - name: train-wenetspeech_chuan--clean-qwen3-asr-v1-20261023--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/source-v1-20261128/training/wenetspeech_chuan@clean-qwen3-asr-v1-20261023@train.txt
+    expected_bytes: 4215512
+    sha256: 37f2e10758fb2eb476be60a37c5080b928b4fd50252259597079f4bdba25ca43
+    metadata:
+      record_count: 93790
+      description: wenetspeech_chuan@clean-qwen3-asr-v1-20261023@train 中来自四川话测试集视频的训练切片 ID（93,790 条 / 122.0 h，其中与测试语音是同一段音频的 522 条），按 lhotse 切片 ID 给出，可作排除名单
+  - name: train-wenetspeech_chuan--extracted-20261021--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/source-v1-20261128/training/wenetspeech_chuan@extracted-20261021@train.txt
+    expected_bytes: 5379411
+    sha256: 4a93027101a07c5b7bd23c319e293873422a900ced9abe6daa4edca2890c83ca
+    metadata:
+      record_count: 119560
+      description: wenetspeech_chuan@extracted-20261021@train 中来自四川话测试集视频的训练切片 ID（119,560 条 / 141.0 h，其中与测试语音是同一段音频的 665 条），按 lhotse 切片 ID 给出，可作排除名单
+  - name: train-wenetspeech_chuan--icefall-20260908--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/source-v1-20261128/training/wenetspeech_chuan@icefall-20260908@train.txt
+    expected_bytes: 5379411
+    sha256: 4a93027101a07c5b7bd23c319e293873422a900ced9abe6daa4edca2890c83ca
+    metadata:
+      record_count: 119560
+      description: wenetspeech_chuan@icefall-20260908@train 中来自四川话测试集视频的训练切片 ID（119,560 条 / 141.0 h，其中与测试语音是同一段音频的 665 条），按 lhotse 切片 ID 给出，可作排除名单
+  - name: train-wenetspeech_chuan--legacy-20260804--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/source-v1-20261128/training/wenetspeech_chuan@legacy-20260804@train.txt
+    expected_bytes: 5379411
+    sha256: 4a93027101a07c5b7bd23c319e293873422a900ced9abe6daa4edca2890c83ca
+    metadata:
+      record_count: 119560
+      description: wenetspeech_chuan@legacy-20260804@train 中来自四川话测试集视频的训练切片 ID（119,560 条 / 141.0 h，其中与测试语音是同一段音频的 665 条），按 lhotse 切片 ID 给出，可作排除名单
+  - name: train-wenetspeech_chuan--qwen3-asr-full-v1-20261023--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/source-v1-20261128/training/wenetspeech_chuan@qwen3-asr-full-v1-20261023@train.txt
+    expected_bytes: 5379411
+    sha256: 4a93027101a07c5b7bd23c319e293873422a900ced9abe6daa4edca2890c83ca
+    metadata:
+      record_count: 119560
+      description: wenetspeech_chuan@qwen3-asr-full-v1-20261023@train 中来自四川话测试集视频的训练切片 ID（119,560 条 / 141.0 h，其中与测试语音是同一段音频的 665 条），按 lhotse 切片 ID 给出，可作排除名单
+  - name: test-police_asr_unified--icefall-20260908--test-v6-test-instr
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/source-v1-20261128/test-side/police_asr_unified@icefall-20260908@test.v6-test-instr.txt
+    expected_bytes: 622656
+    sha256: 91bec1e30c22f3d40cfb690c5566cbc9da47da4f549cb7e2cc51eefb2e7d3a42
+    metadata:
+      record_count: 9729
+      description: police_asr_unified test 中 V6 留在测试集、police_v6_test_instr_train 训练过的 5 组指令的记录 ID（9,729 条：infrared_off 1,601、ai_distance_auto 2,075、volume_min 2,319、delay_300s 1,037、dim_recorder 2,697），用了该训练集时这几组要分开看
+  - name: test-police_asr_unified--v1-20261009--test-v6-test-instr
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/source-v1-20261128/test-side/police_asr_unified@v1-20261009@test.v6-test-instr.txt
+    expected_bytes: 574011
+    sha256: 7800350cba75d4e498af42db018e4c9d75abc974d3ee8eeb076e65bc17ca3759
+    metadata:
+      record_count: 9729
+      description: police_asr_unified test 中 V6 留在测试集、police_v6_test_instr_train 训练过的 5 组指令的记录 ID（9,729 条：infrared_off 1,601、ai_distance_auto 2,075、volume_min 2,319、delay_300s 1,037、dim_recorder 2,697），用了该训练集时这几组要分开看
+  - name: test-police_v6_8h--icefall-20260908--test-v6-test-instr
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/source-v1-20261128/test-side/police_v6_8h@icefall-20260908@test.v6-test-instr.txt
+    expected_bytes: 530468
+    sha256: eea0bb81f7f1f250cbcbe7459ecebde97e06ae2448e33eaa057ec209e1317610
+    metadata:
+      record_count: 9146
+      description: police_v6_8h test 中 V6 留在测试集、police_v6_test_instr_train 训练过的 5 组指令的记录 ID（9,146 条：volume_min 2,164、infrared_off 1,425、ai_distance_auto 2,031、dim_recorder 2,541、delay_300s 985），用了该训练集时这几组要分开看
+  - name: test-police_v6_8h--v6-8h-20260915--test-v6-test-instr
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/source-v1-20261128/test-side/police_v6_8h@v6-8h-20260915@test.v6-test-instr.txt
+    expected_bytes: 512176
+    sha256: 830f2cbac14f8d0fb5272cbd6698c3a3709fcc7d8aa9fc15b7fe1fa13b8d8edb
+    metadata:
+      record_count: 9146
+      description: police_v6_8h test 中 V6 留在测试集、police_v6_test_instr_train 训练过的 5 组指令的记录 ID（9,146 条：volume_min 2,164、infrared_off 1,425、ai_distance_auto 2,031、dim_recorder 2,541、delay_300s 985），用了该训练集时这几组要分开看
+  - name: test-police_v6_expanded--icefall-20260908--test-v6-test-instr
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/source-v1-20261128/test-side/police_v6_expanded@icefall-20260908@test.v6-test-instr.txt
+    expected_bytes: 37312
+    sha256: 7d99f84d3e5eaa809bcee80e0946b80f80702c3eda2ed56e31dc5138713c09ea
+    metadata:
+      record_count: 583
+      description: police_v6_expanded test 中 V6 留在测试集、police_v6_test_instr_train 训练过的 5 组指令的记录 ID（583 条：infrared_off 176、delay_300s 52、ai_distance_auto 44、dim_recorder 156、volume_min 155），用了该训练集时这几组要分开看
+  - name: test-police_v6_expanded--v6-expanded-20260915--test-v6-test-instr
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/source-v1-20261128/test-side/police_v6_expanded@v6-expanded-20260915@test.v6-test-instr.txt
+    expected_bytes: 39644
+    sha256: 1fb2657514dc14bd0e1141e14b845d7df6a63608d10b10fa209fa0e7c27fc368
+    metadata:
+      record_count: 583
+      description: police_v6_expanded test 中 V6 留在测试集、police_v6_test_instr_train 训练过的 5 组指令的记录 ID（583 条：infrared_off 176、delay_300s 52、ai_distance_auto 44、dim_recorder 156、volume_min 155），用了该训练集时这几组要分开看
+  - name: test-wenetspeech_chuan--eval-20261012--test_easy-same-audio
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/source-v1-20261128/test-side/wenetspeech_chuan@eval-20261012@test_easy.same-audio.txt
+    expected_bytes: 41484
+    sha256: 67de3b8e20a8e3f008181e13d1c3d0d3642ccf3bc525cb6e0baea125187f885e
+    metadata:
+      record_count: 604
+      description: 四川话测试集 test_easy 中与训练切片是同一段音频（编号相同）的测试记录 ID（共 6,981 条，此类 604 条；视频不在训练集的只有 20 条）
+  - name: test-wenetspeech_chuan--eval-20261012--test_easy-same-video
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/source-v1-20261128/test-side/wenetspeech_chuan@eval-20261012@test_easy.same-video.txt
+    expected_bytes: 480281
+    sha256: c931d6d30de703f0bc6cedf1926289f8d035e63371f65cf06384a4d6fed0451b
+    metadata:
+      record_count: 6961
+      description: 四川话测试集 test_easy 中所属视频在训练集里有切片的测试记录 ID（共 6,981 条，此类 6,961 条；视频不在训练集的只有 20 条）
+  - name: test-wenetspeech_chuan--eval-20261012--test_hard-same-audio
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/source-v1-20261128/test-side/wenetspeech_chuan@eval-20261012@test_hard.same-audio.txt
+    expected_bytes: 4212
+    sha256: bcc7a85839baffb18e0e588c8b1c9bfab8b77085670e4dd4bbccfe51dce600fd
+    metadata:
+      record_count: 61
+      description: 四川话测试集 test_hard 中与训练切片是同一段音频（编号相同）的测试记录 ID（共 1,392 条，此类 61 条；视频不在训练集的只有 25 条）
+  - name: test-wenetspeech_chuan--eval-20261012--test_hard-same-video
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/source-v1-20261128/test-side/wenetspeech_chuan@eval-20261012@test_hard.same-video.txt
+    expected_bytes: 94466
+    sha256: 55bd04ff854f2653c0d860e6ab307e575073c309276f03af004f2c8c5da22975
+    metadata:
+      record_count: 1367
+      description: 四川话测试集 test_hard 中所属视频在训练集里有切片的测试记录 ID（共 1,392 条，此类 1,367 条；视频不在训练集的只有 25 条）
+  - name: summary
+    kind: json-metadata
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/source-v1-20261128/summary.json
+    expected_bytes: 3064
+    sha256: 38bf82890479df42a9972644e259c0a121b18a15a723bd6da901dc8e25f9566f
+    metadata:
+      description: 四川话同音频/同视频统计、V6 五组指令在各测试集的条数
+  splits: {}
+  provenance:
+    summary: 按来源的评测隔离名单：四川话同视频、V6 测试指令
+    status: complete
+    synthetic: none
+    owner: mingdong
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/contamination-20261128/source
+    description: 长期数据清洗计划 A 线（2026-11-28）。整句文本比对（oal-text-v1-20261128）查不出的三处已知重合，改按来源比。一、四川话：wenetspeech_chuan@eval-20261012 的 test_easy / test_hard 与 wenetspeech_chuan 各训练版本比，视频号取编号的第一段（测试 00959003782_4uZp9_2_10100、训练 1001_2680_32680）。测试集 4,827 个视频里 4,784 个在训练集里有切片；8,373 条测试语音中 665 条与训练切片是同一段音频（编号相同，其中 207 条两边文字也相同，其余训练侧是另一份自动标注），只有 45 条所属视频不在训练集里。训练侧每个版本列出来自测试视频的全部切片 （extracted-20261021：119,560 条 / 141.0 h，含同音频 665 条）。结论同 icefall 文档 finetune_small70m_police_v3_20261122.md：四川话的绝对字错率是"见过的视频"上的表现，偏乐观；用同一份训练数据的模型之间仍可比较；去掉同音频
+      665 条不改变比较结论。二、警务 V6：police_v6_test_instr_train@v1-20261123（及其 final-v4 版本）整份就是 V6 按语义指令组留在测试集的 5 条指令（dim_recorder、delay_300s、ai_distance_auto、infrared_off、volume_min，按 custom.split_group 对应），句子和说话人是新的。test-*.v6-test-instr 列出 police_v6_8h（9,146 条）、police_v6_expanded（583 条）、police_asr_unified（9,729 条）test 中这 5 组的记录；训练用了该集的模型，这几组要和其余组分开报。三、SPGISpeech 1.0 test：2026-11-25 构建 spgispeech2@hf-f4ce91de393c 时已按录音比过，没有同一录音，只有接线员开场白和安全港声明这类套话文本相同，记录在该版本的 metadata.spgispeech1_test_ids，这里不另列。评测侧 ID 按 amphion-eval 对
+      lhotse 样本的命名 <数据集>@<版本>:<划分>:<id>；训练侧为 lhotse 切片 ID。不删任何版本里的记录。脚本 /workspace/workspace/mingdong/data/amphiondata/contamination-20261128/source/source_lists.py、register_source.py。
