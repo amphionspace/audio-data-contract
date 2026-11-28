@@ -2647,7 +2647,7 @@
       description: 四川话同音频/同视频统计、V6 五组指令在各测试集的条数
   splits: {}
   provenance:
-    summary: 按录音和视频来源的评测隔离名单：四川话测试集同视频、警务 V6 测试指令（标出不删）
+    summary: 按来源的评测隔离名单：四川话同视频、V6 测试指令
     status: complete
     synthetic: none
     owner: mingdong
