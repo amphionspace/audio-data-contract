@@ -661,3 +661,134 @@
     - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/scripts/label_hotwords.sh
     - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/scripts/finalize.py
     - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/scripts/register.py
+- schema_version: dataset-catalog/2.0
+  dataset_id: emilia2
+  version: ar-train-v1-20261128
+  languages:
+  - ar
+  tasks:
+  - asr
+  aliases: []
+  derived_from: emilia2@tts-unified-v0.1
+  artifacts:
+  - name: train_recordings
+    kind: lhotse-recordings
+    root_alias: aidc_data
+    relative_path: datasets/emilia2/versions/ar-train-v1-20261128/emilia2-ar_recordings_train.jsonl.gz
+    expected_bytes: 559607608
+    sha256: 2279b95b8261fb1bcf618f66bb538e9c8ad91741f65d52bfbdf5284fbe3cd8a6
+    metadata:
+      record_count: 10366492
+  - name: train_supervisions
+    kind: lhotse-supervisions
+    root_alias: aidc_data
+    relative_path: datasets/emilia2/versions/ar-train-v1-20261128/emilia2-ar_supervisions_train.jsonl.gz
+    expected_bytes: 963487056
+    sha256: 7b41db5a9c9ea0f72dc99bd021327bca55e03752907343bb796aec53d8acbd72
+    metadata:
+      record_count: 10366492
+      pass_count: 10366492
+      rows_with_hotwords: 1942171
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/emilia2/versions/ar-train-v1-20261128/state.json
+  - name: train_exclude_records
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/emilia2/versions/ar-train-v1-20261128/exclude-records-eval-isolation.txt
+    expected_bytes: 3300
+    sha256: d46032c5858289cdc4313a2625c56e139195ff30ac128799d1202ddcabed4741
+    metadata:
+      record_count: 33
+      description: '训练时的 exclude_records 名单（33 条）：文本与阿拉伯语测试句相同的训练记录。规则同 open-audio-llm PR #175（NFKC、小写、去掉所有非文字字符含空格后整句相同；测试句至少
+        5 个词），测试句取 ar-eval-v1-20261127 的 CV 24.0 dev/test、MGB-2 dev/test、FLEURS test，CV 17.0 test，Casablanca，以及 ar-v1-20261127
+        各阿拉伯语基准的目标句。版本本身已按 build_manifests.norm 去掉评测句，这里是只差空格（如 و الله / والله）的残余。ID 写法 <dataset>@<version>:train:<supervision
+        id>。见 run_dir scripts/eval_isolation.py 与 eval-isolation/report.json'
+  splits:
+    train:
+      artifacts:
+        recordings:
+        - train_recordings
+        supervisions:
+        - train_supervisions
+        preparation_state:
+        - preparation_state
+      statistics:
+        records: 10366492
+        duration_hours: 8333.71
+        duration_basis: sum of supervision durations of the kept rows
+        source_records: 10412946
+        source_hours: 8376.18
+        dropped_records:
+          clean bad_annotation: 19332
+          ar-5 other script: 15385
+          clean ambiguous: 7740
+          clean insufficient_engines: 1622
+          clean no_valid_engine: 268
+          ar-4 Persian letters: 2103
+          clean implausible_char_rate: 4
+        rows_with_hotwords: 1942171
+        hotwords: 2385026
+        speaker_groups: 109705
+        speaker_groups_with_6_rows_1_8s: 45383
+  recipe_parameters:
+    filter_rules: consensus-v9
+    engines:
+    - Qwen3-ASR-1.7B
+    - whisper-large-v3
+    language: ar
+    clean_pass_only: true
+    duration_seconds:
+    - 0.3
+    - 30.0
+    eval_exclusion: ar-eval-v1-20261127 speakers (CV 24.0 / 17.0 dev+test) and sentences (build_manifests.norm)
+    text: 'ar-v1 (scripts/ar_text.py: ar-1 no diacritics or tatweel, NFKC; ar-2 Western digits; ar-3 Arabic marks, final mark;
+      ar-4 drop Persian / Urdu letters; ar-5 drop scripts other than Arabic and Latin)'
+    hotwords: Qwen3.8-27B, amphiondata extract_hotword prompt, 12 rows per request, no review; kept when the word occurs in
+      the text as a whole word after the same mark removal; custom.hotwords
+    source_rules: tts-asr-rules/v1 (audio_data_contract.tts_lance.apply_asr_rules)
+    audio: 44.1 kHz -> 16 kHz scipy resample_poly(160, 441), FLAC PCM_16
+    clean_parts: 4 parts by Lance shard (index % 4), part 3 as three sub-parts; each node labelled the hotwords of the part
+      it cleaned
+  provenance:
+    preparation_status: prepared
+    owner: mingdong
+    description: Emilia2 阿拉伯语训练版本：emilia2@tts-unified-v0.1 中 language = 'ar' 的行（tts-asr-rules/v1 读取，排除原始 dev/test 等），44.1
+      kHz 重采样为 16 kHz FLAC。文本是 Emilia2 自带的机器转写，与 Qwen3-ASR-1.7B 的输出高度一致（试跑 3,000 条规整后完全相同 77%，whisper-large-v3 41%），实质是 Qwen3-ASR
+      的伪标签，宜单独定权重。去掉阿拉伯语评测集（ar-eval-v1-20261127）的 Common Voice 24.0 / 17.0 dev+test 说话人（1,081 人），以及去元音符号、统一 alef / ya / ta
+      marbuta、去标点后与评测句相同的句子（37,204 句：CV 24.0 dev/test、MGB-2 dev/test、FLEURS test、Casablanca、CV 17.0 test）；时长 0.3–30 秒。Qwen3-ASR-1.7B
+      + whisper-large-v3 双引擎清洗（consensus-v9：阿拉伯语按 AmphionEval 原生打分口径统一写法后再比较），先抽样试跑、看过被拒样本；双引擎里只有 whisper 是独立的校验。训练文本 ar-v1：去元音符号与延长符、东阿拉伯数字改西式、阿拉伯标点（،
+      ؛ ؟）且句末有标点，与 AmphionEval 原生打分口径一致；含波斯 / 乌尔都字母的行（ar-4）和含阿拉伯、拉丁以外文字的行（ar-5）去掉。保留 10,366,492 句 / 8333.71 h（源 10,412,946
+      句 / 8376.18 h）。许可：发布方没有写明（emilia2@tts-unified-v0.1 未登记许可）；用户 2026-11-28 决定使用，风险自担。只含清洗通过的行；custom.hotwords 是 Qwen3.8-27B
+      标的热词（1,942,171 句有），custom.source_text 是规整前的原文。规则、试跑与质检见 run_dir README 和 finalize-v2.json。
+    speaker_label: speaker 是 Emilia2 的说话人标签 emilia2:<录音>:<录音>_spkN，来自 Emilia2 对单个“录音”的说话人分离；Emilia2 的录音是长来源切成的约 1 分钟的片段，同一人在每个片段里都是新标签（向量核对：一个标签的中位数有
+      149 个其他标签余弦 ≥0.7），跨片段的身份未知。TS 用法按声纹分组，见 ts_scene_pool/source/ar-voice-identities-20261128。按说话人分组共 109,705 组，其中 1–8 秒的句子
+      ≥6 句的 45,383 组
+    source: emilia2@tts-unified-v0.1 (language = 'ar')
+    license:
+    - not stated (emilia2@tts-unified-v0.1 records no license)
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128
+    scripts:
+    - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/scripts/build_manifests.py
+    - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/scripts/build_cv17_other.py
+    - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/scripts/build_masc.py
+    - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/scripts/sample_pilot.py
+    - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/scripts/pilot_report.py
+    - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/scripts/clean.sh
+    - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/scripts/masc_spelling.py
+    - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/scripts/masc_rejudge.py
+    - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/scripts/ar_text.py
+    - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/scripts/label_hotwords.sh
+    - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/scripts/finalize.py
+    - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/scripts/register.py
+    - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/scripts/build_emilia2.py
+    - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/scripts/emilia2_part.sh
+    - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/scripts/emilia2_subpart.sh
+    - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/scripts/claim.sh
+    - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/scripts/hotwords_emilia2.sh
+    - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/scripts/build_opendatalab.py
+    - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/scripts/opendatalab_full.sh
+    - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/scripts/eval_isolation.py
+    - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/scripts/register_v11.py
+    - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/scripts/register_v2.py
