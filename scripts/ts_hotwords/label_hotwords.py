@@ -4,7 +4,8 @@
 usage: label_hotwords.py IN_JSONL OUT_JSONL PORT[,PORT...] --prompts AMPHIONDATA/src/amphiondata/llm/prompts.py
                          [--model NAME] [--no-review] [--batch N] [--workers N]
 Used for the hotword versions registered by register_hotwords.py (model qwen3.8-27b on vLLM 0.18, --no-review
---batch 12) and for the ts_asr_hotwords eval labels (review on, one text per request).
+--batch 12; a batch whose texts do not fit the context together falls back to one text per request) and for the
+ts_asr_hotwords eval labels (review on, one text per request).
 IN rows: {id, text, language}. OUT rows: {id, text, language, extracted, hotwords, review}; resumable (skips ids
 already in OUT). Extraction = amphiondata PROMPTS["extract_hotword"] (the prompt `amphion-data hotwords` uses);
 a word must occur verbatim in the text. Review = a second request that keeps only words matching the same
@@ -22,7 +23,7 @@ import threading
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from openai import OpenAI
+from openai import BadRequestError, OpenAI
 
 REVIEW = """You review hotwords extracted from one ASR transcript. A hotword is a proper noun or domain term that an
 ASR system could mis-transcribe from pronunciation alone: personal names, specific (not world-famous) places,
@@ -116,10 +117,13 @@ def main():
                 + "\n".join(f"{k}. {r['text']}" for k, r in enumerate(group, 1)))
         got = None
         for _ in range(2):
-            response = client.chat.completions.create(
-                model=args.model, temperature=0, max_tokens=64 * len(group) + 64,
-                messages=[{"role": "system", "content": extract}, {"role": "user", "content": user}],
-                extra_body={"chat_template_kwargs": {"enable_thinking": False}})
+            try:
+                response = client.chat.completions.create(
+                    model=args.model, temperature=0, max_tokens=64 * len(group) + 64,
+                    messages=[{"role": "system", "content": extract}, {"role": "user", "content": user}],
+                    extra_body={"chat_template_kwargs": {"enable_thinking": False}})
+            except BadRequestError:  # long texts that do not fit the context together: one text per request
+                break
             content = (response.choices[0].message.content or "").strip()
             if content.startswith("```"):
                 content = content.strip("`").removeprefix("json").strip()
