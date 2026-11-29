@@ -792,3 +792,129 @@
     - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/scripts/eval_isolation.py
     - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/scripts/register_v11.py
     - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/scripts/register_v2.py
+- schema_version: dataset-catalog/2.0
+  dataset_id: opendatalab_multilingual
+  version: ar-train-v1-20261128
+  languages:
+  - ar
+  tasks:
+  - asr
+  aliases: []
+  derived_from: opendatalab_multilingual@computer-2-20261009
+  artifacts:
+  - name: train_recordings
+    kind: lhotse-recordings
+    root_alias: aidc_data
+    relative_path: datasets/opendatalab_multilingual/versions/ar-train-v1-20261128/opendatalab-ar_recordings_train.jsonl.gz
+    expected_bytes: 12115264
+    sha256: e8e68f0b7823ceb34098fad6d425099c38111fef6abe2f91eb6f9da7064d2d13
+    metadata:
+      record_count: 345656
+  - name: train_supervisions
+    kind: lhotse-supervisions
+    root_alias: aidc_data
+    relative_path: datasets/opendatalab_multilingual/versions/ar-train-v1-20261128/opendatalab-ar_supervisions_train.jsonl.gz
+    expected_bytes: 47240649
+    sha256: 77170fab3b9b5c02dc1498c60bb44bebcb0f3d3ef9697d244d8662ae30f6ecae
+    metadata:
+      record_count: 345656
+      pass_count: 345656
+      rows_with_hotwords: 92192
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/opendatalab_multilingual/versions/ar-train-v1-20261128/state.json
+  - name: train_exclude_records
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/opendatalab_multilingual/versions/ar-train-v1-20261128/exclude-records-eval-isolation.txt
+    expected_bytes: 728
+    sha256: 295585f063401a9e07f621fccc46212bd2f54247dee2e348e23b1e8ee0a0b998
+    metadata:
+      record_count: 7
+      description: '训练时的 exclude_records 名单（7 条）：文本与阿拉伯语测试句相同的训练记录。规则同 open-audio-llm PR #175（NFKC、小写、去掉所有非文字字符含空格后整句相同；测试句至少
+        5 个词），测试句取 ar-eval-v1-20261127 的 CV 24.0 dev/test、MGB-2 dev/test、FLEURS test，CV 17.0 test，Casablanca，以及 ar-v1-20261127
+        各阿拉伯语基准的目标句。版本本身已按 build_manifests.norm 去掉评测句，这里是只差空格（如 و الله / والله）的残余。ID 写法 <dataset>@<version>:train:<supervision
+        id>。见 run_dir scripts/eval_isolation.py 与 eval-isolation/report.json'
+  splits:
+    train:
+      artifacts:
+        recordings:
+        - train_recordings
+        supervisions:
+        - train_supervisions
+        preparation_state:
+        - preparation_state
+      statistics:
+        records: 345656
+        duration_hours: 1037.96
+        duration_basis: sum of supervision durations of the kept rows
+        source_records: 346828
+        source_hours: 1039.47
+        dropped_records:
+          clean no_valid_engine: 54
+          clean bad_annotation: 525
+          clean insufficient_engines: 141
+          clean ambiguous: 449
+          ar-4 Persian letters: 3
+        rows_with_hotwords: 92192
+        hotwords: 150336
+  recipe_parameters:
+    filter_rules: consensus-v9
+    engines:
+    - Qwen3-ASR-1.7B
+    - whisper-large-v3
+    language: ar
+    clean_pass_only: true
+    duration_seconds:
+    - 0.3
+    - 30.0
+    eval_exclusion: ar-eval-v1-20261127 speakers (CV 24.0 / 17.0 dev+test) and sentences (build_manifests.norm)
+    text: 'ar-v1 (scripts/ar_text.py: ar-1 no diacritics or tatweel, NFKC; ar-2 Western digits; ar-3 Arabic marks, final mark;
+      ar-4 drop Persian / Urdu letters; ar-5 drop scripts other than Arabic and Latin)'
+    hotwords: Qwen3.8-27B, amphiondata extract_hotword prompt, 12 rows per request, no review; kept when the word occurs in
+      the text as a whole word after the same mark removal; custom.hotwords
+    spelling: masc_spelling.restore (hypothesis spellings; a spelling that only adds marks wins; no --maqsura) + masc_rejudge.py
+      (same consensus-v9 decision on the restored label); final ha -> ta marbuta when the lexicon has the ta marbuta form
+      >= 20 times and >= 20x the ha form
+    audio: source 16 kHz WAV, not copied
+  provenance:
+    preparation_status: prepared
+    owner: mingdong
+    description: OpenDataLab 阿拉伯语训练版本：opendatalab_multilingual@computer-2-20261009 的 ar（ar-all.jsonl，16 kHz 单声道 WAV，录音清单直接指向源
+      WAV；源 ar 目录 2026-11-28 从 COS 恢复）。去掉阿拉伯语评测集（ar-eval-v1-20261127）的 Common Voice 24.0 / 17.0 dev+test 说话人（1,081 人），以及去元音符号、统一
+      alef / ya / ta marbuta、去标点后与评测句相同的句子（37,204 句：CV 24.0 dev/test、MGB-2 dev/test、FLEURS test、Casablanca、CV 17.0 test）；时长
+      0.3–30 秒。Qwen3-ASR-1.7B + whisper-large-v3 双引擎清洗（consensus-v9：阿拉伯语按 AmphionEval 原生打分口径统一写法后再比较），先抽样试跑、看过被拒样本。原转写同 MASC
+      规整过（hamza 写成光 alef、词尾 ة 写成 ه、没有标点）：先按两个引擎的写法还原拼写再按同一规则重判（还原 1,550,685 个词，重判后多保留 2,324 句），没有引擎依据的词尾 ه 按词表改为 ة（27,489
+      处；词表取第一批最终文本与 OpenDataLab 全部引擎输出）；ى 按原文（试跑里改写 ى 多出错）。训练文本 ar-v1：去元音符号与延长符、东阿拉伯数字改西式、阿拉伯标点（، ؛ ؟）且句末有标点，与 AmphionEval
+      原生打分口径一致；含波斯 / 乌尔都字母的行（ar-4）和含阿拉伯、拉丁以外文字的行（ar-5）去掉。保留 345,656 句 / 1037.96 h（源 346,828 句 / 1039.47 h）。许可：发布方没有写明（opendatalab_multilingual@computer-2-20261009
+      未登记许可）；用户 2026-11-28 决定使用，风险自担。只含清洗通过的行；custom.hotwords 是 Qwen3.8-27B 标的热词（92,192 句有），custom.source_text 是规整前的原文。规则、试跑与质检见
+      run_dir README 和 finalize-v2.json。
+    speaker_label: 没有说话人标签（speaker 为空）；custom 保留 OpenDataLab 的内容分类（pjwk_level1/2）和 SNR
+    source: opendatalab_multilingual@computer-2-20261009 (ar)
+    license:
+    - not stated (opendatalab_multilingual@computer-2-20261009 records no license)
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128
+    scripts:
+    - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/scripts/build_manifests.py
+    - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/scripts/build_cv17_other.py
+    - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/scripts/build_masc.py
+    - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/scripts/sample_pilot.py
+    - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/scripts/pilot_report.py
+    - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/scripts/clean.sh
+    - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/scripts/masc_spelling.py
+    - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/scripts/masc_rejudge.py
+    - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/scripts/ar_text.py
+    - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/scripts/label_hotwords.sh
+    - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/scripts/finalize.py
+    - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/scripts/register.py
+    - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/scripts/build_emilia2.py
+    - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/scripts/emilia2_part.sh
+    - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/scripts/emilia2_subpart.sh
+    - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/scripts/claim.sh
+    - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/scripts/hotwords_emilia2.sh
+    - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/scripts/build_opendatalab.py
+    - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/scripts/opendatalab_full.sh
+    - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/scripts/eval_isolation.py
+    - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/scripts/register_v11.py
+    - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/scripts/register_v2.py
