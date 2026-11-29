@@ -20,6 +20,13 @@ target and its pool (es-v1) had no Common Voice; v70 trained on it tripled the f
 Portuguese (``--language pt``, ts_scene_pool@pt-1spk-v1-20261117) is the same from common_voice_pt@pt-train-v1-20261117:
 the targets are build_ts_scene_pool.pt_target_speakers() (Common Voice pt has too few accent answers), the other
 speakers are interferers in ts_interference_pool@pt-v1-20261117.
+Arabic (``--language ar --identities FILE``, ts_scene_pool@ar-1spk-v1-20261129) takes the targets of the Arabic scene
+pools from two corpora: the Common Voice ar targets (every clean-pass utterance, as pt) and the Emilia2 target labels of
+ar_voice_identities.py (only the utterances whose voice matches the rest of the label; AR_EMILIA2_SHARE / (1 -
+AR_EMILIA2_SHARE) times as many records as Common Voice, spread evenly over the labels, a seeded subset one more, so the
+two sources keep the scene pools' target shares, build_ts_scene_pool.AR_TARGET_WEIGHTS). The enrollment is another kept utterance of the same
+label. Records carry labels.target_source (emilia2 / common_voice_ar).
+
     python scripts/ts_robust/register_records_pool.py --catalog catalog --yaml ts_scene_pool_es.yaml \
         --dataset-id ts_scene_pool --version es-1spk-v2-20261110 --task ts_asr --splits es --languages es ...
 """
@@ -31,9 +38,13 @@ import random
 from collections import defaultdict
 from pathlib import Path
 
+import build_ts_scene_pool
 from build_ts_scene_pool import (
+    AR_TARGET_WEIGHTS,
+    AR_TRAIN,
     _plain,
     accent_group,
+    ar_identities,
     pt_target_speakers,
     pt_test_sentences,
 )
@@ -45,52 +56,85 @@ CATALOG = "/workspace/data/registry/catalog"
 ROOTS = "/workspace/data/registry/roots.json"
 ROOT_ALIAS = "aidc_data"
 DATASET_ID = "ts_scene_pool"
-# language: (source dataset, version, split), version, seed
-LANGUAGES = {"es": (("common_voice_es", "es-train-v1-20261108", "train"), "es-1spk-v2-20261110", 20261110),
-             "pt": (("common_voice_pt", "pt-train-v1-20261117", "train"), "pt-1spk-v1-20261117", 20261117)}
+# language: ((source dataset, version, split), ...), version, seed
+LANGUAGES = {"es": ((("common_voice_es", "es-train-v1-20261108", "train"),), "es-1spk-v2-20261110", 20261110),
+             "pt": ((("common_voice_pt", "pt-train-v1-20261117", "train"),), "pt-1spk-v1-20261117", 20261117),
+             "ar": ((("emilia2", AR_TRAIN, "train"), ("common_voice_ar", AR_TRAIN, "train")), "ar-1spk-v1-20261129", 20261129)}
+AR_EMILIA2_SHARE = AR_TARGET_WEIGHTS["emilia2"]
 # The online mix crops the enrollment to 1-20 s; a shorter clip leaves almost nothing of the voice.
 MIN_ENROLL_SECONDS = 1.5
 
 
-def lines(path):
+def lines(path, keep=None):
+    """The rows of a Lhotse manifest; with ``keep`` (a set of IDs) only those, skipped before they are parsed."""
     with gzip.open(path, "rt", encoding="utf-8") as stream:
-        yield from (json.loads(line) for line in stream)
+        for line in stream:
+            if keep is None or build_ts_scene_pool._row_id(line) in keep:
+                yield json.loads(line)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--language", choices=sorted(LANGUAGES), default="es")
+    parser.add_argument("--identities", type=Path, help="identities.json of ar_voice_identities.py (required with --language ar)")
     args = parser.parse_args()
-    SOURCE, VERSION, SEED = LANGUAGES[args.language]
+    if (args.language == "ar") != bool(args.identities):
+        parser.error("--language ar needs --identities, and --identities is for --language ar")
+    SOURCES, VERSION, SEED = LANGUAGES[args.language]
     SPLIT = args.language
+    if args.identities:
+        build_ts_scene_pool.AR_IDENTITIES = str(args.identities)
+    identities = ar_identities() if args.language == "ar" else None
     chosen = pt_target_speakers() if args.language == "pt" else None
     test = pt_test_sentences() if args.language == "pt" else frozenset()
     catalog, roots = load_catalog(CATALOG), load_roots(ROOTS)
     root = Path(roots[ROOT_ALIAS])
     recordings = {}
-    for path in resolve_split(catalog, *SOURCE, "recordings", roots):
-        for rec in lines(path):
-            recordings[rec["id"]] = rec
     by_speaker, labelled = defaultdict(list), set()
-    for path in resolve_split(catalog, *SOURCE, "supervisions", roots):
-        for sup in lines(path):
-            custom = sup.get("custom") or {}
-            if sup["speaker"] in chosen if chosen is not None else accent_group(custom.get("accents"), "common_voice_es"):
-                labelled.add(sup["speaker"])
-            if custom.get("clean", {}).get("pass") and sup["recording_id"] in recordings and _plain(sup["text"]) not in test:
-                by_speaker[sup["speaker"]].append(sup)
+    for SOURCE in SOURCES:
+        keep = None
+        if identities and SOURCE[0] == "emilia2":  # the kept utterances of the target labels only (of 10.4M rows)
+            keep = frozenset().union(*(v for k, v in identities["utterances"].items() if k in identities["targets"]))
+        for path in resolve_split(catalog, *SOURCE, "recordings", roots):
+            for rec in lines(path, keep):
+                recordings[(SOURCE[0], rec["id"])] = rec
+        for path in resolve_split(catalog, *SOURCE, "supervisions", roots):
+            for sup in lines(path, keep):
+                custom = sup.get("custom") or {}
+                name = f"{SOURCE[0]}:{sup['speaker']}"
+                if identities is not None:
+                    target = name in identities["targets"]
+                else:
+                    target = sup["speaker"] in chosen if chosen is not None else accent_group(custom.get("accents"), "common_voice_es")
+                if target:
+                    labelled.add(name)
+                if custom.get("clean", {}).get("pass") and (SOURCE[0], sup["recording_id"]) in recordings \
+                        and _plain(sup["text"]) not in test:
+                    by_speaker[name].append((SOURCE, sup))
     unlabelled = set(by_speaker) - labelled
     for speaker in unlabelled:
         del by_speaker[speaker]
     rng = random.Random(SEED)
+    quota = None
+    if identities is not None:
+        # Emilia2 labels: an even share of a budget of AR_EMILIA2_SHARE : the rest of the Common Voice records
+        cv = sum(len(v) for k, v in by_speaker.items() if not k.startswith("emilia2:") and len(v) >= 2)
+        labels = sorted(k for k, v in by_speaker.items() if k.startswith("emilia2:") and len(v) >= 2)
+        base, extra = divmod(round(AR_EMILIA2_SHARE / (1 - AR_EMILIA2_SHARE) * cv), max(len(labels), 1))
+        bonus = set(rng.sample(labels, extra))
+        quota = {k: base + (k in bonus) for k in labels}
     records, index, skipped = [], {}, {"single_utterance": 0, "no_enrollment": 0, "non_target_speakers": len(unlabelled)}
     for speaker in sorted(by_speaker):
-        sups = sorted(by_speaker[speaker], key=lambda s: s["id"])
+        SOURCE = by_speaker[speaker][0][0]
+        sups = sorted((s for _, s in by_speaker[speaker]), key=lambda s: s["id"])
         if len(sups) < 2:
             skipped["single_utterance"] += 1
             continue
-        for sup in sups:
+        mixtures = sups
+        if quota is not None and SOURCE[0] == "emilia2" and len(sups) > quota[speaker]:
+            mixtures = sorted(rng.sample(sups, quota[speaker]), key=lambda s: s["id"])
+        for sup in mixtures:
             others = [o for o in sups if o["id"] != sup["id"] and o["duration"] >= MIN_ENROLL_SECONDS]
             if not others:
                 skipped["no_enrollment"] += 1
@@ -102,18 +146,19 @@ def main():
                 slots.append({"name": name, "purpose": name,
                               "ref": {"dataset_id": DATASET_ID, "version": VERSION, "split": SPLIT, "cut_id": cut}})
                 if cut not in index:
-                    rec = recordings[item["recording_id"]]
+                    rec = recordings[(SOURCE[0], item["recording_id"])]
                     index[cut] = {"cut_id": cut, "root_alias": ROOT_ALIAS,
                                   "relative_path": str(Path(rec["sources"][0]["source"]).relative_to(root)),
                                   "sample_rate": rec["sampling_rate"], "channels": len(rec["channel_ids"]),
                                   "num_frames": rec["num_samples"], "duration": rec["duration"]}
             custom = sup.get("custom") or {}
+            labels = {"n_spk": 1, "target_present": True, **({"target_source": SOURCE[0]} if identities is not None else {})}
             records.append({
                 "schema_version": "audio-record/1.0", "id": f"{DATASET_ID}:{SPLIT}:1spk:{sup['id']}", "task": "ts_asr",
-                "target": sup["text"], "language": SPLIT, "labels": {"n_spk": 1, "target_present": True},
+                "target": sup["text"], "language": SPLIT, "labels": labels,
                 "hotwords": list(custom.get("hotwords") or []), "audio_slots": slots,
                 "metadata": {"source_dataset": f"{SOURCE[0]}@{SOURCE[1]}", "source_record_id": sup["id"],
-                             "target_speaker": f"{SOURCE[0]}:{speaker}", "accent": custom.get("accents", "")}})
+                             "target_speaker": speaker, "accent": custom.get("accents", "")}})
     args.output_dir.mkdir(parents=True, exist_ok=True)
     for stem, items in ((f"records_{SPLIT}", records), (f"audio_index_{SPLIT}", sorted(index.values(), key=lambda r: r["cut_id"]))):
         with gzip.open(args.output_dir / f"{stem}.jsonl.gz", "wt", encoding="utf-8") as stream:
@@ -121,6 +166,8 @@ def main():
                 stream.write(json.dumps(item, ensure_ascii=False) + "\n")
     hours = sum(index[r["audio_slots"][1]["ref"]["cut_id"]]["duration"] for r in records) / 3600
     report = {"records": len(records), "speakers": len({r["metadata"]["target_speaker"] for r in records}),
+              **({"emilia2_records_per_label": sorted(set(quota.values())), "by_source": {
+                  d: sum(r["labels"]["target_source"] == d for r in records) for d, _, _ in SOURCES}} if quota is not None else {}),
               "target_hours": round(hours, 1), "files": len(index),
               "with_hotwords": sum(bool(r["hotwords"]) for r in records), "skipped": skipped}
     (args.output_dir / "report.json").write_text(json.dumps(report, indent=1) + "\n")

@@ -43,6 +43,7 @@ def builder(corpora):
     b.where = {name: (c, i) for c in corpora for i, name in enumerate(c.speakers)}
     b.accent = {n: g for c in corpora for n, g in c.accent.items()}
     b.alike = {}
+    b.target_weights, b.voice = None, None
     b.audio, b.pending = {}, {}
     return b
 
@@ -124,7 +125,7 @@ def test_lhotse_splits_become_rows_with_spans_inside_their_recordings(monkeypatc
                    "sampling_rate": 16000, "num_samples": 32000, "duration": 2.0, "channel_ids": [0]}]
     supervisions = [{"id": "s1", "recording_id": "r1", "start": 0.0, "duration": 2.0004, "speaker": "0001", "text": "Hi."}]
     rows = {"recordings": recordings, "supervisions": supervisions}
-    monkeypatch.setitem(pool["lhotse_table"].__globals__, "lhotse_rows", lambda entry, split, role: iter(rows[role]))
+    monkeypatch.setitem(pool["lhotse_table"].__globals__, "lhotse_rows", lambda entry, split, role, only=None: iter(rows[role]))
     table = pool["lhotse_table"]({}, "train").to_pydict()
     assert table["relative_path"] == ["datasets/c/a.wav"] and table["root_alias"] == ["aidc_data"]
     assert table["cut_id"] == ["s1"] and table["speaker"] == ["0001"]
@@ -141,7 +142,7 @@ def test_neighbour_candidates_of_the_accent_pools_are_the_corpora_they_draw_from
         target = next(c[0] for c in corpora if c[4])
         assert neighbors["POOL_PEERS"][target] == {c[0] for c in corpora}, mode
     assert {c[0] for c in neighbors["EN_ACCENT_CORPORA"]["en"]} == \
-        set(pool["HELD_OUT_SPEAKERS"]) - {"common_voice_es", "common_voice_pt"}
+        set(pool["HELD_OUT_SPEAKERS"]) - {"common_voice_es", "common_voice_pt", "common_voice_ar"}
     assert neighbors["POOL_PEERS"]["common_voice_es"] == {c[0] for c in pool["ES_CORPORA"]}
     assert [c[:3] for c in neighbors["ES_ACCENT_CORPORA"]["es"]] == [c[:3] for c in pool["ES_CORPORA"]]
     assert neighbors["POOL_PEERS"]["common_voice_pt"] == {c[0] for c in pool["PT_CORPORA"]}

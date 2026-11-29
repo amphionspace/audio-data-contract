@@ -53,6 +53,8 @@ SOURCES = {
     "babble-es": [("babble_noise_train", "es-v1-20261110", "es", 12000, 40)],
     # Portuguese (version pt-babble-20261117): the same from the Portuguese training babble.
     "babble-pt": [("babble_noise_train", "pt-v1-20261117", "pt", 12000, 40)],
+    # Arabic (version ar-babble-20261129): the same from the Arabic training babble.
+    "babble-ar": [("babble_noise_train", "ar-v1-20261129", "ar", 12000, 40)],
 }
 
 

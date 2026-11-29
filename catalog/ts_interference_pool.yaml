@@ -346,3 +346,57 @@
     - yodas_granary_es_pt@pt000-clean-v1-20261114:train
     - mls_pt@pt-train-v1-20261117:train
     - common_voice_pt@pt-train-v1-20261117:train
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_interference_pool
+  version: ar-v1-20261129
+  languages:
+  - ar
+  tasks:
+  - ts_asr_interference
+  aliases: []
+  artifacts:
+  - name: ar-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_interference_pool/versions/ar-v1-20261129/records_ar.jsonl.gz
+    expected_bytes: 1746135
+    sha256: fb979334d14919bd5c41413fd06e1607eccabc2d057a219bec82514796a56576
+    metadata:
+      record_count: 38500
+  - name: ar-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_interference_pool/versions/ar-v1-20261129/audio_index_ar.jsonl.gz
+    expected_bytes: 877321
+    sha256: a38cc0698e20f9faad8dcc29952b9a55dec290f177ae5c35d425331a2a387441
+    metadata:
+      record_count: 32675
+  splits:
+    ar:
+      artifacts:
+        records:
+        - ar-records
+        audio_index:
+        - ar-audio-index
+      task: ts_asr_interference
+      statistics:
+        records: 38500
+        duration_hours: 46.9
+        duration_basis: clip duration (segment span, or the whole file)
+  provenance:
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-11-29'
+    description: 阿拉伯语干扰人素材池（对应葡语 pt-v1-20261117，同一构建脚本与质量门槛）：MGB-2 train 段落 8,000 条 / 16.7 h（2,175 组），MASC train 8,000 条 /
+      7.8 h（4,378 组），YODAS ar（v1.1） 8,000 条 / 8.2 h（2,420 组），Emilia2 另一侧标签 8,000 条 / 6.3 h（6,313 组），Common Voice ar train
+      非目标说话人 6,500 条 / 7.9 h（171 组）。CV 声音约占 17%，所以 CV 的声音并不总是目标（西语 v70 的错误）。阿语 TS 目标（ts_scene_pool ar-*-20261129、ar-1spk-v1-20261129）是
+      ar-voice-identities-20261128 对半分的目标侧：这里的 Emilia2 与 CV 只取另一侧（不含目标侧标签和与评测说话人相像而剔除的标签），并逐条声纹核对（ERes2NetV2）：与任一目标声音余弦 ≥0.7、与
+      CV 24.0 ar dev/test 说话人余弦 ≥0.8 的片段丢掉（没有说话人标签的 MGB-2 / MASC / YODAS 同样核对），每条记 target_cosine_max / eval_cosine_max。CV
+      24.0 / 17.0 ar dev/test 说话人不在 train；与阿语测试句相同的片段已剔除。评测隔离（ts_eval_isolation.py，规则同阿语训练版本）命中 0 条。共 38,500 条 / 46.9 h。生成脚本
+      scripts/ts_robust/build_interference_pool.py --languages ar --version ar-v1-20261129 --voice-check。
+    sources:
+    - mgb2@ar-train-v1-20261128:train
+    - masc@ar-train-v1-20261128:train
+    - yodas_ar@ar-train-v1.1-20261128:train
+    - emilia2@ar-train-v1-20261128:train
+    - common_voice_ar@ar-train-v1-20261128:train

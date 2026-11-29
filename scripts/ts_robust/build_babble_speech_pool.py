@@ -52,9 +52,13 @@ BABBLE = DATA / "datasets/babble_noise_train/source/v2-20261024"
 BABBLE_ES = DATA / "datasets/babble_noise_train/source/es-v1-20261110"
 # Portuguese (version pt-v1-20261117, --languages pt): the same with the Portuguese training babble and Common Voice pt.
 BABBLE_PT = DATA / "datasets/babble_noise_train/source/pt-v1-20261117"
-WRITTEN_TEXT = {"common_voice_es": ("es-train-v1-20261108", "train"), "common_voice_pt": ("pt-train-v1-20261117", "train")}
+# Arabic (version ar-v1-20261129, --languages ar): the Arabic training babble and Common Voice ar (ar-v1 text).
+BABBLE_AR = DATA / "datasets/babble_noise_train/source/ar-v1-20261129"
+WRITTEN_TEXT = {"common_voice_es": ("es-train-v1-20261108", "train"), "common_voice_pt": ("pt-train-v1-20261117", "train"),
+                "common_voice_ar": ("ar-train-v1-20261128", "train")}
 # The Portuguese benchmark's target sentences (CV 27.0 pt test) are held out like the zh / en recipe's.
 PT_BENCH_RECIPE = REPO / "scripts" / "asr_babble_bench" / "recipe-pt.yaml"
+AR_BENCH_RECIPE = REPO / "scripts" / "asr_babble_bench" / "recipe-ar.yaml"
 BENCH_RECIPE = REPO / "scripts" / "asr_babble_bench" / "recipe.yaml"
 SEED = 20261025
 SR = bench.SR
@@ -64,6 +68,7 @@ TARGETS = {
     "en": [{"dataset": "librispeech", "version": "legacy-20260804", "split": "train"}],
     "es": [{"dataset": "common_voice_es", "version": "es-train-v1-20261108", "split": "train"}],
     "pt": [{"dataset": "common_voice_pt", "version": "pt-train-v1-20261117", "split": "train"}],
+    "ar": [{"dataset": "common_voice_ar", "version": "ar-train-v1-20261128", "split": "train"}],
 }
 SECONDS = (1.0, 15.0)
 PAD_SECONDS = (0.0, 5.0)  # the benchmark pads 1-5 s; 0 keeps the plain "babble under the speech" case too
@@ -95,7 +100,7 @@ def plan(language, index, targets, clips):
     if rng.random() < SAME_LANGUAGE_PROB:
         babble_language = language
     else:  # zh and en take each other's babble; Spanish and Portuguese take either
-        babble_language = rng.choice(("zh", "en")) if language in ("es", "pt") else ("en" if language == "zh" else "zh")
+        babble_language = rng.choice(("zh", "en")) if language in ("es", "pt", "ar") else ("en" if language == "zh" else "zh")
     while True:
         clip = rng.choice(clips[babble_language])
         if utt.speaker not in clip["speakers"]:
@@ -145,12 +150,13 @@ def main():
     catalog, roots = load_catalog(str(DATA / "registry/catalog")), load_roots(str(DATA / "registry/roots.json"))
     held = {u.text for language, spec in recipe["targets"].items() for source in spec["sources"]
             for us in bench.load_utterances(source, language, catalog, roots).values() for u in us}
-    if "pt" in args.languages:
-        pt_recipe = yaml.safe_load(PT_BENCH_RECIPE.read_text())
-        held |= {u.text for language, spec in pt_recipe["targets"].items() for source in spec["sources"]
-                 for us in bench.load_utterances(source, language, catalog, roots).values() for u in us}
-    clips = {"zh": [], "en": [], "es": [], "pt": []}
-    extra = [root for language, root in (("es", BABBLE_ES), ("pt", BABBLE_PT)) if language in args.languages]
+    for language_recipe, path in (("pt", PT_BENCH_RECIPE), ("ar", AR_BENCH_RECIPE)):
+        if language_recipe in args.languages:
+            other = yaml.safe_load(path.read_text())
+            held |= {u.text for language, spec in other["targets"].items() for source in spec["sources"]
+                     for us in bench.load_utterances(source, language, catalog, roots).values() for u in us}
+    clips = {"zh": [], "en": [], "es": [], "pt": [], "ar": []}
+    extra = [root for language, root in (("es", BABBLE_ES), ("pt", BABBLE_PT), ("ar", BABBLE_AR)) if language in args.languages]
     for root in (BABBLE, *extra):
         for line in (root / "manifest.jsonl").read_text().splitlines():
             c = json.loads(line)
