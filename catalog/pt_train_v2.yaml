@@ -1,0 +1,755 @@
+# Portuguese round-2 training versions (pt-train-v2-20261129), scripts/register_pt.py of the run dir
+- schema_version: dataset-catalog/2.0
+  dataset_id: coraa
+  version: pt-train-v2-20261129
+  languages:
+  - pt
+  tasks:
+  - asr
+  aliases: []
+  derived_from: coraa@hf-719c91226a79
+  artifacts:
+  - name: train_recordings
+    kind: lhotse-recordings
+    root_alias: aidc_data
+    relative_path: datasets/coraa/versions/clean-v1-20261114/manifests/coraa_recordings.jsonl.gz
+    expected_bytes: 6998882
+    sha256: d0ebc6b7e93cf0b32c3695ce0674ac4657c1a967ac31077ad1698eb8554671b8
+    metadata:
+      record_count: 382258
+  - name: train_supervisions
+    kind: lhotse-supervisions
+    root_alias: aidc_data
+    relative_path: datasets/coraa/versions/pt-train-v2-20261129/coraa_supervisions_train.jsonl.gz
+    expected_bytes: 19770875
+    sha256: 1a86091d3aa09b557ba8ba332f0df1118826cf7d0c062e751a768f59b75f9858
+    metadata:
+      record_count: 369681
+      pass_count: 369681
+      rows_with_hotwords: 29110
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/coraa/versions/pt-train-v2-20261129/state.json
+  splits:
+    train:
+      artifacts:
+        recordings:
+        - train_recordings
+        supervisions:
+        - train_supervisions
+        preparation_state:
+        - preparation_state
+      statistics:
+        records: 369681
+        duration_hours: 267.52
+        duration_basis: sum of supervision durations of the kept rows
+        source_records: 382258
+        source_hours: 273.38
+        dropped_records:
+          eval sentence: 2317
+          not in the clean output (clean-v1 keeps only passing rows): 10260
+        rows_with_hotwords: 29110
+        hotwords: 33225
+  recipe_parameters:
+    engines:
+    - Qwen3-ASR-1.7B
+    - whisper-large-v3
+    language: pt
+    clean_pass_only: true
+    eval_exclusion: 'Portuguese eval sentences of >= 3 words (pt_eval_text.eval_sentences: pt-eval-v1-20261117, CV 17.0 test,
+      mTEDx pt test, CORAA / MUPE / NURC-SP test), NFKC + lower case + no P/S/Z characters'
+    text_filter: rows with letters outside Latin and Greek dropped (prepare_text.other_script)
+    hotwords: Qwen3.8-27B, amphiondata extract_hotword prompt, 12 rows per request, no review; kept when the word occurs in
+      the final text as a whole word (case-insensitive); custom.hotwords
+    filter_rules: consensus-v8 (clean-v1-20261114)
+    text: pt-v1 punctuation teacher (written_punctuation_pt, amphiondata-pt 7fef8b8), words unchanged
+  provenance:
+    preparation_status: prepared
+    owner: mingdong
+    description: 'CORAA ASR v1.1 训练版本（巴西葡语口语：ALIP、C-ORAL-BRASIL、NURC-Recife、SP2010、TEDx）。原转写全小写、没有标点，由 pt-v1 的标点老师（Qwen3.8-27B，amphiondata
+      written_punctuation_pt）补标点和大小写，词不变才采用，否则只加句号（scripts/node_punc_hotwords.sh，export_en.py --spec=pt 逐条回读 0 失败）。CORAA v1.1
+      的 TEDx 部分与 mTEDx pt 有 60 个演讲重合（同一音频两份转写），两者同用时这部分会重复。Qwen3-ASR-1.7B + whisper-large-v3 双引擎清洗沿用 2026-11-14 的 clean-v1-20261114（consensus-v8，Qwen
+      按 to_language 重跑），只用清洗通过的行。去掉文本与葡语评测句相同的行（NFKC、小写、去掉标点符号和空格后整句相同；评测句至少 3 个含字母或数字的词，否则会误伤“não”“sim”这类单词句）：pt-eval-v1-20261117
+      的 CV 27.0 dev/test、MLS dev/test、FLEURS test，CV 17.0 test，mTEDx pt test，CORAA / MUPE / NURC-SP 的 test（scripts/pt_eval_text.py）；含拉丁、希腊以外文字（希伯来、西里尔、孟加拉、阿拉伯等，多为引擎串语种）的行去掉。保留
+      369,681 句 / 267.52 h（源 382,258 句 / 273.38 h）。custom.hotwords 是 Qwen3.8-27B 标的热词（amphiondata extract_hotword 提示词，12 句一批，不复核），只保留在文本里以整词出现的（29,110
+      句有）。葡语第二轮（用户 2026-11-29 确认全部来源都用，许可按原样登记）；规则、核对与质检见 run_dir README 和 finalize.json。评测隔离检查（open-audio-llm PR #175 规则，scripts/pt_eval_overlap.py）没有命中，无
+      exclude 名单。'
+    speaker_label: 没有说话人标签（speaker 为空）；custom 保留 CORAA 的 variety / accent / speech_genre / speech_style
+    source: coraa@hf-719c91226a79 (train)
+    license:
+    - cc-by-nc-nd-4.0
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129
+    scripts:
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/pt_eval_text.py
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/build_emilia2_pt.py
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/build_manifests_pt.py
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/clean.sh
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/prepare_text.py
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/node_punc_hotwords.sh
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/node_hotwords.sh
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/finalize_pt.py
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/pt_eval_overlap.py
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/register_pt.py
+- schema_version: dataset-catalog/2.0
+  dataset_id: coraa_mupe
+  version: pt-train-v2-20261129
+  languages:
+  - pt
+  tasks:
+  - asr
+  aliases: []
+  derived_from: coraa_mupe@hf-437966f103b3
+  artifacts:
+  - name: train_recordings
+    kind: lhotse-recordings
+    root_alias: aidc_data
+    relative_path: datasets/coraa_mupe/versions/clean-v1-20261114/manifests/coraa_mupe_recordings.jsonl.gz
+    expected_bytes: 6092316
+    sha256: 344beb3766f7d1b66dc1a0f0feecc2c0a0735f609e88d2188c38c5d44a4ea023
+    metadata:
+      record_count: 276861
+  - name: train_supervisions
+    kind: lhotse-supervisions
+    root_alias: aidc_data
+    relative_path: datasets/coraa_mupe/versions/pt-train-v2-20261129/coraa_mupe_supervisions_train.jsonl.gz
+    expected_bytes: 19611176
+    sha256: 619957726d81ba118220f9af29093cea06b15ed63167bafb4558ff6ae2fda7ac
+    metadata:
+      record_count: 271460
+      pass_count: 271460
+      rows_with_hotwords: 39148
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/coraa_mupe/versions/pt-train-v2-20261129/state.json
+  splits:
+    train:
+      artifacts:
+        recordings:
+        - train_recordings
+        supervisions:
+        - train_supervisions
+        preparation_state:
+        - preparation_state
+      statistics:
+        records: 271460
+        duration_hours: 317.23
+        duration_basis: sum of supervision durations of the kept rows
+        source_records: 276861
+        source_hours: 319.98
+        dropped_records:
+          eval sentence: 1620
+          not in the clean output (clean-v1 keeps only passing rows): 3781
+        rows_with_hotwords: 39148
+        hotwords: 50691
+        speakers: 367
+        speakers_with_6_rows_1_8s: 338
+  recipe_parameters:
+    engines:
+    - Qwen3-ASR-1.7B
+    - whisper-large-v3
+    language: pt
+    clean_pass_only: true
+    eval_exclusion: 'Portuguese eval sentences of >= 3 words (pt_eval_text.eval_sentences: pt-eval-v1-20261117, CV 17.0 test,
+      mTEDx pt test, CORAA / MUPE / NURC-SP test), NFKC + lower case + no P/S/Z characters'
+    text_filter: rows with letters outside Latin and Greek dropped (prepare_text.other_script)
+    hotwords: Qwen3.8-27B, amphiondata extract_hotword prompt, 12 rows per request, no review; kept when the word occurs in
+      the final text as a whole word (case-insensitive); custom.hotwords
+    filter_rules: consensus-v8 (clean-v1-20261114)
+    text: clean input text, prepare_text.tidy
+  provenance:
+    preparation_status: prepared
+    owner: mingdong
+    description: 'CORAA-MUPE 训练版本（巴西葡语口述史访谈，自带标点和大小写）。Qwen3-ASR-1.7B + whisper-large-v3 双引擎清洗沿用 2026-11-14 的 clean-v1-20261114（consensus-v8，Qwen
+      按 to_language 重跑），只用清洗通过的行。训练文本是清洗输入的原文（标点和大小写照原样），只做不改词的整理：词间单空格、标点前不留空格、首字母大写、句末没有 . ? ! 时补句号（prepare_text.tidy）。去掉文本与葡语评测句相同的行（NFKC、小写、去掉标点符号和空格后整句相同；评测句至少
+      3 个含字母或数字的词，否则会误伤“não”“sim”这类单词句）：pt-eval-v1-20261117 的 CV 27.0 dev/test、MLS dev/test、FLEURS test，CV 17.0 test，mTEDx
+      pt test，CORAA / MUPE / NURC-SP 的 test（scripts/pt_eval_text.py）；含拉丁、希腊以外文字（希伯来、西里尔、孟加拉、阿拉伯等，多为引擎串语种）的行去掉。保留 271,460 句
+      / 317.23 h（源 276,861 句 / 319.98 h）。custom.hotwords 是 Qwen3.8-27B 标的热词（amphiondata extract_hotword 提示词，12 句一批，不复核），只保留在文本里以整词出现的（39,148
+      句有）。葡语第二轮（用户 2026-11-29 确认全部来源都用，许可按原样登记）；规则、核对与质检见 run_dir README 和 finalize.json。评测隔离检查（open-audio-llm PR #175 规则，scripts/pt_eval_overlap.py）没有命中，无
+      exclude 名单。'
+    speaker_label: speaker 是 MUPE 的说话人编号（访谈者 / 受访者见 custom.speaker_type）。共 367 个标签，其中 1–8 秒的句子 ≥6 句的 338 个
+    source: coraa_mupe@hf-437966f103b3 (train)
+    license:
+    - cc-by-sa-4.0
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129
+    scripts:
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/pt_eval_text.py
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/build_emilia2_pt.py
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/build_manifests_pt.py
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/clean.sh
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/prepare_text.py
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/node_punc_hotwords.sh
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/node_hotwords.sh
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/finalize_pt.py
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/pt_eval_overlap.py
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/register_pt.py
+- schema_version: dataset-catalog/2.0
+  dataset_id: coraa_nurc_sp
+  version: pt-train-v2-20261129
+  languages:
+  - pt
+  tasks:
+  - asr
+  aliases: []
+  derived_from: coraa_nurc_sp@hf-c02be121ec19
+  artifacts:
+  - name: train_recordings
+    kind: lhotse-recordings
+    root_alias: aidc_data
+    relative_path: datasets/coraa_nurc_sp/versions/clean-v1-20261114/manifests/coraa_nurc_sp_recordings.jsonl.gz
+    expected_bytes: 4351581
+    sha256: 88801ff1190f9e5fd23f754564ead69511938ab245eeb3d7683b9ecb9265d5bd
+    metadata:
+      record_count: 166971
+  - name: train_supervisions
+    kind: lhotse-supervisions
+    root_alias: aidc_data
+    relative_path: datasets/coraa_nurc_sp/versions/pt-train-v2-20261129/coraa_nurc_sp_supervisions_train.jsonl.gz
+    expected_bytes: 13394212
+    sha256: ff2828df933fc571d26c421ea615ece3cec54ccd5968041b7341b0db5c697145
+    metadata:
+      record_count: 161057
+      pass_count: 161057
+      rows_with_hotwords: 21939
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/coraa_nurc_sp/versions/pt-train-v2-20261129/state.json
+  splits:
+    train:
+      artifacts:
+        recordings:
+        - train_recordings
+        supervisions:
+        - train_supervisions
+        preparation_state:
+        - preparation_state
+      statistics:
+        records: 161057
+        duration_hours: 219.56
+        duration_basis: sum of supervision durations of the kept rows
+        source_records: 166971
+        source_hours: 224.47
+        dropped_records:
+          eval sentence: 595
+          not in the clean output (clean-v1 keeps only passing rows): 5319
+        rows_with_hotwords: 21939
+        hotwords: 28119
+  recipe_parameters:
+    engines:
+    - Qwen3-ASR-1.7B
+    - whisper-large-v3
+    language: pt
+    clean_pass_only: true
+    eval_exclusion: 'Portuguese eval sentences of >= 3 words (pt_eval_text.eval_sentences: pt-eval-v1-20261117, CV 17.0 test,
+      mTEDx pt test, CORAA / MUPE / NURC-SP test), NFKC + lower case + no P/S/Z characters'
+    text_filter: rows with letters outside Latin and Greek dropped (prepare_text.other_script)
+    hotwords: Qwen3.8-27B, amphiondata extract_hotword prompt, 12 rows per request, no review; kept when the word occurs in
+      the final text as a whole word (case-insensitive); custom.hotwords
+    filter_rules: consensus-v8 (clean-v1-20261114)
+    text: clean input text, prepare_text.tidy
+  provenance:
+    preparation_status: prepared
+    owner: mingdong
+    description: 'CORAA NURC-SP 训练版本（圣保罗城市口语档案，1970–90 年代录音，自带标点和大小写）。Qwen3-ASR-1.7B + whisper-large-v3 双引擎清洗沿用 2026-11-14
+      的 clean-v1-20261114（consensus-v8，Qwen 按 to_language 重跑），只用清洗通过的行。训练文本是清洗输入的原文（标点和大小写照原样），只做不改词的整理：词间单空格、标点前不留空格、首字母大写、句末没有
+      . ? ! 时补句号（prepare_text.tidy）。去掉文本与葡语评测句相同的行（NFKC、小写、去掉标点符号和空格后整句相同；评测句至少 3 个含字母或数字的词，否则会误伤“não”“sim”这类单词句）：pt-eval-v1-20261117
+      的 CV 27.0 dev/test、MLS dev/test、FLEURS test，CV 17.0 test，mTEDx pt test，CORAA / MUPE / NURC-SP 的 test（scripts/pt_eval_text.py）；含拉丁、希腊以外文字（希伯来、西里尔、孟加拉、阿拉伯等，多为引擎串语种）的行去掉。保留
+      161,057 句 / 219.56 h（源 166,971 句 / 224.47 h）。custom.hotwords 是 Qwen3.8-27B 标的热词（amphiondata extract_hotword 提示词，12 句一批，不复核），只保留在文本里以整词出现的（21,939
+      句有）。葡语第二轮（用户 2026-11-29 确认全部来源都用，许可按原样登记）；规则、核对与质检见 run_dir README 和 finalize.json。评测隔离检查（open-audio-llm PR #175 规则，scripts/pt_eval_overlap.py）没有命中，无
+      exclude 名单。'
+    speaker_label: speaker 是同一录音内的说话人序号（0.0、1.0 ……），不同录音的同一序号不是同一人；custom.speaker_id 为原始编号
+    source: coraa_nurc_sp@hf-c02be121ec19 (filtered train)
+    license:
+    - cc-by-nc-nd-4.0
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129
+    scripts:
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/pt_eval_text.py
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/build_emilia2_pt.py
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/build_manifests_pt.py
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/clean.sh
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/prepare_text.py
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/node_punc_hotwords.sh
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/node_hotwords.sh
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/finalize_pt.py
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/pt_eval_overlap.py
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/register_pt.py
+- schema_version: dataset-catalog/2.0
+  dataset_id: mtedx
+  version: pt-train-v2-20261129
+  languages:
+  - pt
+  tasks:
+  - asr
+  aliases: []
+  derived_from: mtedx@hf-0b97ef40298d
+  artifacts:
+  - name: train_recordings
+    kind: lhotse-recordings
+    root_alias: aidc_data
+    relative_path: datasets/mtedx/versions/clean-v1-20261114/manifests/mtedx_pt_recordings.jsonl.gz
+    expected_bytes: 1213776
+    sha256: 6c1721c682150b25a94e834a57170a846367647b2b3bbbd3c7ac9dbd68672ffe
+    metadata:
+      record_count: 88798
+  - name: train_supervisions
+    kind: lhotse-supervisions
+    root_alias: aidc_data
+    relative_path: datasets/mtedx/versions/pt-train-v2-20261129/mtedx_pt_supervisions_train.jsonl.gz
+    expected_bytes: 6526894
+    sha256: 2e6794b24b6c90de4d70a143b7a1688898c97437517cc9ee699b5e2ff3c182ac
+    metadata:
+      record_count: 86448
+      pass_count: 86448
+      rows_with_hotwords: 16230
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/mtedx/versions/pt-train-v2-20261129/state.json
+  splits:
+    train:
+      artifacts:
+        recordings:
+        - train_recordings
+        supervisions:
+        - train_supervisions
+        preparation_state:
+        - preparation_state
+      statistics:
+        records: 86448
+        duration_hours: 148.69
+        duration_basis: sum of supervision durations of the kept rows
+        source_records: 88798
+        source_hours: 152.08
+        dropped_records:
+          eval sentence: 233
+          other script: 4
+          not in the clean output (clean-v1 keeps only passing rows): 2113
+        rows_with_hotwords: 16230
+        hotwords: 22784
+  recipe_parameters:
+    engines:
+    - Qwen3-ASR-1.7B
+    - whisper-large-v3
+    language: pt
+    clean_pass_only: true
+    eval_exclusion: 'Portuguese eval sentences of >= 3 words (pt_eval_text.eval_sentences: pt-eval-v1-20261117, CV 17.0 test,
+      mTEDx pt test, CORAA / MUPE / NURC-SP test), NFKC + lower case + no P/S/Z characters'
+    text_filter: rows with letters outside Latin and Greek dropped (prepare_text.other_script)
+    hotwords: Qwen3.8-27B, amphiondata extract_hotword prompt, 12 rows per request, no review; kept when the word occurs in
+      the final text as a whole word (case-insensitive); custom.hotwords
+    filter_rules: consensus-v8 (clean-v1-20261114)
+    text: clean input text, prepare_text.tidy
+  provenance:
+    preparation_status: prepared
+    owner: mingdong
+    description: 'mTEDx pt 训练版本（TEDx 演讲，自带标点和大小写）。CORAA v1.1 的 TEDx 部分与 mTEDx pt 有 60 个演讲重合（同一音频两份转写），两者同用时这部分会重复。Qwen3-ASR-1.7B
+      + whisper-large-v3 双引擎清洗沿用 2026-11-14 的 clean-v1-20261114（consensus-v8，Qwen 按 to_language 重跑），只用清洗通过的行。训练文本是清洗输入的原文（标点和大小写照原样），只做不改词的整理：词间单空格、标点前不留空格、首字母大写、句末没有
+      . ? ! 时补句号（prepare_text.tidy）。去掉文本与葡语评测句相同的行（NFKC、小写、去掉标点符号和空格后整句相同；评测句至少 3 个含字母或数字的词，否则会误伤“não”“sim”这类单词句）：pt-eval-v1-20261117
+      的 CV 27.0 dev/test、MLS dev/test、FLEURS test，CV 17.0 test，mTEDx pt test，CORAA / MUPE / NURC-SP 的 test（scripts/pt_eval_text.py）；含拉丁、希腊以外文字（希伯来、西里尔、孟加拉、阿拉伯等，多为引擎串语种）的行去掉。保留
+      86,448 句 / 148.69 h（源 88,798 句 / 152.08 h）。custom.hotwords 是 Qwen3.8-27B 标的热词（amphiondata extract_hotword 提示词，12 句一批，不复核），只保留在文本里以整词出现的（16,230
+      句有）。葡语第二轮（用户 2026-11-29 确认全部来源都用，许可按原样登记）；规则、核对与质检见 run_dir README 和 finalize.json。评测隔离检查（open-audio-llm PR #175 规则，scripts/pt_eval_overlap.py）没有命中，无
+      exclude 名单。'
+    speaker_label: 没有说话人标签（speaker 为空）；custom.talk_id 是演讲，一个演讲基本是一个人
+    source: mtedx@hf-0b97ef40298d (pt train)
+    license:
+    - cc-by-nc-nd-4.0
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129
+    scripts:
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/pt_eval_text.py
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/build_emilia2_pt.py
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/build_manifests_pt.py
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/clean.sh
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/prepare_text.py
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/node_punc_hotwords.sh
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/node_hotwords.sh
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/finalize_pt.py
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/pt_eval_overlap.py
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/register_pt.py
+- schema_version: dataset-catalog/2.0
+  dataset_id: yodas_granary_es_pt
+  version: pt-train-v2-20261129
+  languages:
+  - pt
+  tasks:
+  - asr
+  aliases: []
+  derived_from: yodas_granary_es_pt@hf-969944574ea3
+  artifacts:
+  - name: train_recordings
+    kind: lhotse-recordings
+    root_alias: aidc_data
+    relative_path: datasets/yodas_granary_es_pt/versions/pt000-clean-v1-20261114/manifests/yodas-granary-pt_recordings.jsonl.gz
+    expected_bytes: 10120084
+    sha256: d450e3aad038d7dc471d94a4973e5d522cd295a61e0622dae7f91c2bdf276d44
+    metadata:
+      record_count: 547603
+  - name: train_supervisions
+    kind: lhotse-supervisions
+    root_alias: aidc_data
+    relative_path: datasets/yodas_granary_es_pt/versions/pt-train-v2-20261129/yodas-granary-pt_supervisions_train.jsonl.gz
+    expected_bytes: 79849320
+    sha256: 7c1cacd704d61e0f8445dd126d3305f46c1d432db328eb9af616e4e8284c9b8e
+    metadata:
+      record_count: 542591
+      pass_count: 542591
+      rows_with_hotwords: 153609
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/yodas_granary_es_pt/versions/pt-train-v2-20261129/state.json
+  splits:
+    train:
+      artifacts:
+        recordings:
+        - train_recordings
+        supervisions:
+        - train_supervisions
+        preparation_state:
+        - preparation_state
+      statistics:
+        records: 542591
+        duration_hours: 1201.89
+        duration_basis: sum of supervision durations of the kept rows
+        source_records: 547603
+        source_hours: 1205.96
+        dropped_records:
+          eval sentence: 1600
+          other script: 1
+          not in the clean output (clean-v1 keeps only passing rows): 3411
+        rows_with_hotwords: 153609
+        hotwords: 252920
+  recipe_parameters:
+    engines:
+    - Qwen3-ASR-1.7B
+    - whisper-large-v3
+    language: pt
+    clean_pass_only: true
+    eval_exclusion: 'Portuguese eval sentences of >= 3 words (pt_eval_text.eval_sentences: pt-eval-v1-20261117, CV 17.0 test,
+      mTEDx pt test, CORAA / MUPE / NURC-SP test), NFKC + lower case + no P/S/Z characters'
+    text_filter: rows with letters outside Latin and Greek dropped (prepare_text.other_script)
+    hotwords: Qwen3.8-27B, amphiondata extract_hotword prompt, 12 rows per request, no review; kept when the word occurs in
+      the final text as a whole word (case-insensitive); custom.hotwords
+    filter_rules: consensus-v8 (clean-v1-20261114)
+    text: clean input text, prepare_text.tidy
+  provenance:
+    preparation_status: prepared
+    owner: mingdong
+    description: 'YODAS-Granary pt000 训练版本（YouTube 字幕句，自带标点和大小写）。Qwen3-ASR-1.7B + whisper-large-v3 双引擎清洗沿用 2026-11-14 的 clean-v1-20261114（consensus-v8，Qwen
+      按 to_language 重跑），只用清洗通过的行。训练文本是清洗输入的原文（标点和大小写照原样），只做不改词的整理：词间单空格、标点前不留空格、首字母大写、句末没有 . ? ! 时补句号（prepare_text.tidy）。去掉文本与葡语评测句相同的行（NFKC、小写、去掉标点符号和空格后整句相同；评测句至少
+      3 个含字母或数字的词，否则会误伤“não”“sim”这类单词句）：pt-eval-v1-20261117 的 CV 27.0 dev/test、MLS dev/test、FLEURS test，CV 17.0 test，mTEDx
+      pt test，CORAA / MUPE / NURC-SP 的 test（scripts/pt_eval_text.py）；含拉丁、希腊以外文字（希伯来、西里尔、孟加拉、阿拉伯等，多为引擎串语种）的行去掉。保留 542,591 句
+      / 1201.89 h（源 547,603 句 / 1205.96 h）。custom.hotwords 是 Qwen3.8-27B 标的热词（amphiondata extract_hotword 提示词，12 句一批，不复核），只保留在文本里以整词出现的（153,609
+      句有）。葡语第二轮（用户 2026-11-29 确认全部来源都用，许可按原样登记）；规则、核对与质检见 run_dir README 和 finalize.json。评测隔离检查（open-audio-llm PR #175 规则，scripts/pt_eval_overlap.py）没有命中，无
+      exclude 名单。'
+    speaker_label: 没有说话人标签（speaker 为空）；custom.original_audio_id 是源视频，一个视频可能有多人
+    source: yodas_granary_es_pt@hf-969944574ea3 (pt000)
+    license:
+    - cc-by-3.0
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129
+    scripts:
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/pt_eval_text.py
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/build_emilia2_pt.py
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/build_manifests_pt.py
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/clean.sh
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/prepare_text.py
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/node_punc_hotwords.sh
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/node_hotwords.sh
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/finalize_pt.py
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/pt_eval_overlap.py
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/register_pt.py
+- schema_version: dataset-catalog/2.0
+  dataset_id: emilia2
+  version: pt-train-v2-20261129
+  languages:
+  - pt
+  tasks:
+  - asr
+  aliases: []
+  derived_from: emilia2@tts-unified-v0.1
+  artifacts:
+  - name: train_recordings
+    kind: lhotse-recordings
+    root_alias: aidc_data
+    relative_path: datasets/emilia2/versions/pt-train-v2-20261129/manifests/emilia2-pt_recordings_train.jsonl.gz
+    expected_bytes: 23045445
+    sha256: 0bad1a555e016a4b8a01cdb01c0e667b03e501b3e862b6a1a1bd1a833d438c4c
+    metadata:
+      record_count: 428814
+  - name: train_supervisions
+    kind: lhotse-supervisions
+    root_alias: aidc_data
+    relative_path: datasets/emilia2/versions/pt-train-v2-20261129/emilia2-pt_supervisions_train.jsonl.gz
+    expected_bytes: 42883731
+    sha256: e36f59a22130179bd52a49adce141989949b7f6eac2aee6b16faefa54cb9579a
+    metadata:
+      record_count: 423513
+      pass_count: 423513
+      rows_with_hotwords: 83575
+  - name: train_exclude_records
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/emilia2/versions/pt-train-v2-20261129/exclude-records-eval-isolation.txt
+    expected_bytes: 200
+    sha256: 27f0114811b173d29f771e5b18e3c011f281d9ddeaad29c96512bac43880e0bb
+    metadata:
+      record_count: 2
+      description: '训练时的 exclude_records 名单（2 条）：文本与评测参考句相同的训练记录，规则同 open-audio-llm PR #175（NFKC、小写、去掉所有非文字字符含空格后整句相同；参考句至少
+        6 个词，取 contamination-20261128/eval-refs.pkl 的全部内置评测集）。版本本身已按 ≥3 词的葡语评测句去重，这里是另外命中的。ID 写法 <dataset>@<version>:train:<supervision
+        id>；见 run_dir scripts/pt_eval_overlap.py 与 eval-isolation/report.json'
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/emilia2/versions/pt-train-v2-20261129/state.json
+  splits:
+    train:
+      artifacts:
+        recordings:
+        - train_recordings
+        supervisions:
+        - train_supervisions
+        preparation_state:
+        - preparation_state
+        exclude_records:
+        - train_exclude_records
+      statistics:
+        records: 423513
+        duration_hours: 471.93
+        duration_basis: sum of supervision durations of the kept rows
+        source_records: 428814
+        source_hours: 474.28
+        dropped_records:
+          other script: 959
+          ambiguous: 2773
+          insufficient_engines: 310
+          bad_annotation: 1149
+          implausible_char_rate: 46
+          no_valid_engine: 64
+        rows_with_hotwords: 83575
+        hotwords: 120442
+        speakers: 80039
+        speakers_with_6_rows_1_8s: 3416
+  recipe_parameters:
+    engines:
+    - Qwen3-ASR-1.7B
+    - whisper-large-v3
+    language: pt
+    clean_pass_only: true
+    eval_exclusion: 'Portuguese eval sentences of >= 3 words (pt_eval_text.eval_sentences: pt-eval-v1-20261117, CV 17.0 test,
+      mTEDx pt test, CORAA / MUPE / NURC-SP test), NFKC + lower case + no P/S/Z characters'
+    text_filter: rows with letters outside Latin and Greek dropped (prepare_text.other_script)
+    hotwords: Qwen3.8-27B, amphiondata extract_hotword prompt, 12 rows per request, no review; kept when the word occurs in
+      the final text as a whole word (case-insensitive); custom.hotwords
+    filter_rules: consensus-v9
+    text: Emilia2 transcript, prepare_text.tidy
+    audio: 44.1 kHz -> 16 kHz FLAC PCM_16
+  provenance:
+    preparation_status: prepared
+    owner: mingdong
+    description: Emilia2 葡萄牙语训练版本：emilia2@tts-unified-v0.1 中 language = 'pt' 的行，44.1 kHz 重采样为 16 kHz FLAC（scripts/build_emilia2_pt.py）。文本是
+      Emilia2 自带的机器转写（标点和大小写不统一：约六成句末有标点、四成有大写），按 prepare_text.tidy 整理，不改词；清洗输出只多去掉连字符（disse-lhes → disselhes），所以文本取清洗输入。Qwen3-ASR-1.7B
+      + whisper-large-v3 双引擎清洗（consensus-v9，2026-11-29），只用清洗通过的行。去掉文本与葡语评测句相同的行（NFKC、小写、去掉标点符号和空格后整句相同；评测句至少 3 个含字母或数字的词，否则会误伤“não”“sim”这类单词句）：pt-eval-v1-20261117
+      的 CV 27.0 dev/test、MLS dev/test、FLEURS test，CV 17.0 test，mTEDx pt test，CORAA / MUPE / NURC-SP 的 test（scripts/pt_eval_text.py）；含拉丁、希腊以外文字（希伯来、西里尔、孟加拉、阿拉伯等，多为引擎串语种）的行去掉。保留
+      423,513 句 / 471.93 h（源 428,814 句 / 474.28 h）。custom.hotwords 是 Qwen3.8-27B 标的热词（amphiondata extract_hotword 提示词，12 句一批，不复核），只保留在文本里以整词出现的（83,575
+      句有）。葡语第二轮（用户 2026-11-29 确认全部来源都用，许可按原样登记）；规则、核对与质检见 run_dir README 和 finalize.json。
+    speaker_label: speaker 是 Emilia2 的说话人标签 emilia2:<录音>:<录音>_spkN，来自 Emilia2 对单个约 1 分钟片段的说话人分离，同一人在每个片段里都是新标签，跨片段身份未知；TS
+      用法按声纹分组，见 ts_scene_pool/source/pt-voice-identities-20261129。共 80,039 个标签，其中 1–8 秒的句子 ≥6 句的 3,416 个
+    source: emilia2@tts-unified-v0.1 (language = 'pt')
+    license:
+    - not stated (emilia2@tts-unified-v0.1 records no license)
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129
+    scripts:
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/pt_eval_text.py
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/build_emilia2_pt.py
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/build_manifests_pt.py
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/clean.sh
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/prepare_text.py
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/node_punc_hotwords.sh
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/node_hotwords.sh
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/finalize_pt.py
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/pt_eval_overlap.py
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/register_pt.py
+- schema_version: dataset-catalog/2.0
+  dataset_id: fleurs_pt
+  version: pt-train-v2-20261129
+  languages:
+  - pt
+  tasks:
+  - asr
+  aliases: []
+  derived_from: fleurs_pt@hf-70bb2e84b976
+  artifacts:
+  - name: train_recordings
+    kind: lhotse-recordings
+    root_alias: aidc_data
+    relative_path: datasets/fleurs_pt/versions/pt-train-v2-20261129/manifests/fleurs_pt_recordings_train.jsonl.gz
+    expected_bytes: 63276
+    sha256: b0864adbdaf2e6aacce7b924ba97b7f27d049e06c97e98b6e6d010e8ead22c5d
+    metadata:
+      record_count: 2793
+  - name: train_supervisions
+    kind: lhotse-supervisions
+    root_alias: aidc_data
+    relative_path: datasets/fleurs_pt/versions/pt-train-v2-20261129/fleurs_pt_supervisions_train.jsonl.gz
+    expected_bytes: 353511
+    sha256: 333389cff2c6755bed974126fcd7d9d68ef2f089963fff9fd1415ee9ea74b250
+    metadata:
+      record_count: 2793
+      pass_count: 2793
+      rows_with_hotwords: 1388
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/fleurs_pt/versions/pt-train-v2-20261129/state.json
+  splits:
+    train:
+      artifacts:
+        recordings:
+        - train_recordings
+        supervisions:
+        - train_supervisions
+        preparation_state:
+        - preparation_state
+      statistics:
+        records: 2793
+        duration_hours: 10.18
+        duration_basis: sum of supervision durations of the kept rows
+        source_records: 2793
+        source_hours: 10.18
+        dropped_records: {}
+        rows_with_hotwords: 1388
+        hotwords: 2673
+  recipe_parameters:
+    engines:
+    - Qwen3-ASR-1.7B
+    - whisper-large-v3
+    language: pt
+    clean_pass_only: true
+    eval_exclusion: 'Portuguese eval sentences of >= 3 words (pt_eval_text.eval_sentences: pt-eval-v1-20261117, CV 17.0 test,
+      mTEDx pt test, CORAA / MUPE / NURC-SP test), NFKC + lower case + no P/S/Z characters'
+    text_filter: rows with letters outside Latin and Greek dropped (prepare_text.other_script)
+    hotwords: Qwen3.8-27B, amphiondata extract_hotword prompt, 12 rows per request, no review; kept when the word occurs in
+      the final text as a whole word (case-insensitive); custom.hotwords
+    filter_rules: consensus-v9
+    text: FLEURS raw transcription, prepare_text.tidy
+    audio: 32-bit float WAV -> 16-bit FLAC
+  provenance:
+    preparation_status: prepared
+    owner: mingdong
+    description: 'FLEURS pt_br train 训练版本（朗读维基句，音频由 train.tar.gz 解出后转成 16 位 FLAC：原文件是 32 位浮点 WAV，清洗的 http 后端读错，第一次清洗两个引擎在
+      2,786 / 2,793 句上都只听出同一句话；scripts/build_manifests_pt.py）。文本是原始转写（标点和大小写照原样），按 prepare_text.tidy 整理。Qwen3-ASR-1.7B + whisper-large-v3
+      双引擎清洗（consensus-v9，2026-11-29），只用清洗通过的行。去掉文本与葡语评测句相同的行（NFKC、小写、去掉标点符号和空格后整句相同；评测句至少 3 个含字母或数字的词，否则会误伤“não”“sim”这类单词句）：pt-eval-v1-20261117
+      的 CV 27.0 dev/test、MLS dev/test、FLEURS test，CV 17.0 test，mTEDx pt test，CORAA / MUPE / NURC-SP 的 test（scripts/pt_eval_text.py）；含拉丁、希腊以外文字（希伯来、西里尔、孟加拉、阿拉伯等，多为引擎串语种）的行去掉。保留
+      2,793 句 / 10.18 h（源 2,793 句 / 10.18 h）。custom.hotwords 是 Qwen3.8-27B 标的热词（amphiondata extract_hotword 提示词，12 句一批，不复核），只保留在文本里以整词出现的（1,388
+      句有）。葡语第二轮（用户 2026-11-29 确认全部来源都用，许可按原样登记）；规则、核对与质检见 run_dir README 和 finalize.json。评测隔离检查（open-audio-llm PR #175 规则，scripts/pt_eval_overlap.py）没有命中，无
+      exclude 名单。'
+    speaker_label: 没有说话人标签（speaker 为空；FLEURS 不给说话人）
+    source: fleurs_pt@hf-70bb2e84b976 (pt_br train)
+    license:
+    - cc-by-4.0
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129
+    scripts:
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/pt_eval_text.py
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/build_emilia2_pt.py
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/build_manifests_pt.py
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/clean.sh
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/prepare_text.py
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/node_punc_hotwords.sh
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/node_hotwords.sh
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/finalize_pt.py
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/pt_eval_overlap.py
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/register_pt.py
+- schema_version: dataset-catalog/2.0
+  dataset_id: cetuc
+  version: pt-train-v2-20261129
+  languages:
+  - pt
+  tasks:
+  - asr
+  aliases: []
+  derived_from: cetuc@hf-6dbc8081d35f
+  artifacts:
+  - name: train_recordings
+    kind: lhotse-recordings
+    root_alias: aidc_data
+    relative_path: datasets/cetuc/versions/pt-train-v2-20261129/manifests/cetuc_recordings_train.jsonl.gz
+    expected_bytes: 1199769
+    sha256: d6000627b819213a4340e3302d6b099c8ffcbfc0e6db1e6313630e00cce6e4b6
+    metadata:
+      record_count: 100998
+  - name: train_supervisions
+    kind: lhotse-supervisions
+    root_alias: aidc_data
+    relative_path: datasets/cetuc/versions/pt-train-v2-20261129/cetuc_supervisions_train.jsonl.gz
+    expected_bytes: 6400926
+    sha256: f3889713068514f702ae46a56c111724a6ef94360f08fe1e07a478b4c6ba5086
+    metadata:
+      record_count: 100672
+      pass_count: 100672
+      rows_with_hotwords: 30767
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/cetuc/versions/pt-train-v2-20261129/state.json
+  splits:
+    train:
+      artifacts:
+        recordings:
+        - train_recordings
+        supervisions:
+        - train_supervisions
+        preparation_state:
+        - preparation_state
+      statistics:
+        records: 100672
+        duration_hours: 144.18
+        duration_basis: sum of supervision durations of the kept rows
+        source_records: 100998
+        source_hours: 144.66
+        dropped_records:
+          bad_annotation: 324
+          ambiguous: 2
+        rows_with_hotwords: 30767
+        hotwords: 37929
+        speakers: 101
+        speakers_with_6_rows_1_8s: 101
+  recipe_parameters:
+    engines:
+    - Qwen3-ASR-1.7B
+    - whisper-large-v3
+    language: pt
+    clean_pass_only: true
+    eval_exclusion: 'Portuguese eval sentences of >= 3 words (pt_eval_text.eval_sentences: pt-eval-v1-20261117, CV 17.0 test,
+      mTEDx pt test, CORAA / MUPE / NURC-SP test), NFKC + lower case + no P/S/Z characters'
+    text_filter: rows with letters outside Latin and Greek dropped (prepare_text.other_script)
+    hotwords: Qwen3.8-27B, amphiondata extract_hotword prompt, 12 rows per request, no review; kept when the word occurs in
+      the final text as a whole word (case-insensitive); custom.hotwords
+    filter_rules: consensus-v9
+    text: pt-v1 punctuation teacher per distinct label (written_text), words unchanged
+  provenance:
+    preparation_status: prepared
+    owner: mingdong
+    description: 'CETUC 训练版本（101 人各读同一张约 1,000 句的文本表，巴西葡语朗读；原 train / dev / test 都作训练用，scripts/build_manifests_pt.py）。原转写全小写、没有标点，每个不同的句子过一次
+      pt-v1 标点老师，词不变才采用（997 句里 993 句采用）。Qwen3-ASR-1.7B + whisper-large-v3 双引擎清洗（consensus-v9，2026-11-29），只用清洗通过的行。去掉文本与葡语评测句相同的行（NFKC、小写、去掉标点符号和空格后整句相同；评测句至少
+      3 个含字母或数字的词，否则会误伤“não”“sim”这类单词句）：pt-eval-v1-20261117 的 CV 27.0 dev/test、MLS dev/test、FLEURS test，CV 17.0 test，mTEDx
+      pt test，CORAA / MUPE / NURC-SP 的 test（scripts/pt_eval_text.py）；含拉丁、希腊以外文字（希伯来、西里尔、孟加拉、阿拉伯等，多为引擎串语种）的行去掉。保留 100,672 句
+      / 144.18 h（源 100,998 句 / 144.66 h）。custom.hotwords 是 Qwen3.8-27B 标的热词（amphiondata extract_hotword 提示词，12 句一批，不复核），只保留在文本里以整词出现的（30,767
+      句有）。葡语第二轮（用户 2026-11-29 确认全部来源都用，许可按原样登记）；规则、核对与质检见 run_dir README 和 finalize.json。评测隔离检查（open-audio-llm PR #175 规则，scripts/pt_eval_overlap.py）没有命中，无
+      exclude 名单。'
+    speaker_label: speaker 是 CETUC 的说话人（101 人，真实身份，跨句一致）。共 101 个标签，其中 1–8 秒的句子 ≥6 句的 101 个
+    source: cetuc@hf-6dbc8081d35f (train + dev + test)
+    license:
+    - mit
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129
+    scripts:
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/pt_eval_text.py
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/build_emilia2_pt.py
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/build_manifests_pt.py
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/clean.sh
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/prepare_text.py
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/node_punc_hotwords.sh
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/node_hotwords.sh
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/finalize_pt.py
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/pt_eval_overlap.py
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/register_pt.py
