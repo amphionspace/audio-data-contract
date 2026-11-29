@@ -2698,3 +2698,543 @@
     run_dir: /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129
     description: 葡语第二轮核对（2026-11-29）。Common Voice 匿名录音每次会话给新的说话人 ID，所以按 ID 隔离的 common_voice_pt@pt-train-v1-20261117 与 pt-eval-v1-20261117 仍可能是同一个人。用 ERes2NetV2 声纹（每人最多 10 句）比较 754 名 CV / MLS pt 训练说话人与 2,773 名评测说话人：71 名训练说话人与某个评测说话人的均值余弦 ≥0.8（26 名 ≥0.9，最高 0.938），对上 65 名评测说话人（test 47、dev 18）；同一 ID 两半句子之间的余弦 P1 为 0.827、中位数 0.931，≥0.9 基本是同一个人。这些声音在 test 有 151 条（1.6%）、dev 有 278 条（2.9%）。训练版本不改（这 71 人占 CV pt train 27,234 / 81,960 行）；报 asr/pt-asr-test 的 cv_pt_test 时全量与去掉 test-side 名单的分数并列，门槛按全量判。葡语 TS 第二版构建时去掉这些 CV 标签。ID
       按 amphion-eval 对 lhotse 样本的命名 <数据集>@<版本>:<划分>:<id>。脚本 /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/pt_voice_check.py、register_voice_lists.py。
+- schema_version: dataset-catalog/2.0
+  dataset_id: eval_overlap
+  version: board-en-v1-20261129
+  languages:
+  - en
+  tasks:
+  - asr
+  artifacts:
+  - name: train-ami_ihm--hf-edinburghcstr-20261023-final-v3-20261125--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/board-en-v1-20261129/training/ami_ihm@hf-edinburghcstr-20261023-final-v3-20261125@train.txt
+    expected_bytes: 499
+    sha256: 3b013978d6079a238e0eedff05a32cb56a29107130182dcf1cca82ff087bc790
+    metadata:
+      record_count: 11
+      description: ami_ihm@hf-edinburghcstr-20261023-final-v3-20261125@train（b1 配置的来源）中按 board-en-v1 规则排除的记录 ID（11 条，其中整条录音排除 0 条），可作 exclude_records；命中最多的测试集：ami 26、gigaspeech 3、spgispeech 2
+  - name: train-ami_sdm--asr-20261014-punc-20261102-final-v1-20261120--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/board-en-v1-20261129/training/ami_sdm@asr-20261014-punc-20261102-final-v1-20261120@train.txt
+    expected_bytes: 143
+    sha256: cf5b5002b11606763ac7504e7a20a9b681b0f5139b5a40f6f64af27463f87436
+    metadata:
+      record_count: 8
+      description: ami_sdm@asr-20261014-punc-20261102-final-v1-20261120@train（b1 配置的来源）中按 board-en-v1 规则排除的记录 ID（8 条，其中整条录音排除 0 条），可作 exclude_records；命中最多的测试集：ami 28、gigaspeech 6、spgispeech 2
+  - name: train-ami_sdm--turn-taking-20261014-utts-punc-20261102-final-v1-20261120--train_3spk
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/board-en-v1-20261129/training/ami_sdm@turn-taking-20261014-utts-punc-20261102-final-v1-20261120@train_3spk.txt
+    expected_bytes: 83
+    sha256: 10cb750b41e75c419658453c614434feec3305567446b86680e3d37d08ccea0c
+    metadata:
+      record_count: 2
+      description: ami_sdm@turn-taking-20261014-utts-punc-20261102-final-v1-20261120@train_3spk（b1 配置的来源）中按 board-en-v1 规则排除的记录 ID（2 条，其中整条录音排除 0 条），可作 exclude_records；命中最多的测试集：gigaspeech 33、ami 20
+  - name: train-asr_babble_speech_pool--v1-20261024-punc-20261102-final-v1-20261120--en
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/board-en-v1-20261129/training/asr_babble_speech_pool@v1-20261024-punc-20261102-final-v1-20261120@en.txt
+    expected_bytes: 99
+    sha256: 45c0db9375eacab56000489d8a2cf45d77886fe832038cc30e8ce803a8736ac4
+    metadata:
+      record_count: 3
+      description: asr_babble_speech_pool@v1-20261024-punc-20261102-final-v1-20261120@en（b1 配置的来源）中按 board-en-v1 规则排除的记录 ID（3 条，其中整条录音排除 0 条），可作 exclude_records；命中最多的测试集：librispeech-test-clean 3、librispeech-test-other 2、gigaspeech 1
+  - name: train-chime6--turn-taking-20261014-final-v1-20261120--train_3spk
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/board-en-v1-20261129/training/chime6@turn-taking-20261014-final-v1-20261120@train_3spk.txt
+    expected_bytes: 35
+    sha256: 103f4ec5f9a4c4ad016d4789b0612049293dfe7d71dbc706f08f19e1e136795e
+    metadata:
+      record_count: 1
+      description: chime6@turn-taking-20261014-final-v1-20261120@train_3spk（b1 配置的来源）中按 board-en-v1 规则排除的记录 ID（1 条，其中整条录音排除 0 条），可作 exclude_records；命中最多的测试集：gigaspeech 15、ami 6、urgent24 1
+  - name: train-common_voice_en--train-punc-v1-20261102-final-v1-20261120--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/board-en-v1-20261129/training/common_voice_en@train-punc-v1-20261102-final-v1-20261120@train.txt
+    expected_bytes: 7920
+    sha256: 670af0865b6bde8245d6033ea5513357afa043a03c1956966c4fb9ae091bb878
+    metadata:
+      record_count: 90
+      description: common_voice_en@train-punc-v1-20261102-final-v1-20261120@train（b1 配置的来源）中按 board-en-v1 规则排除的记录 ID（90 条，其中整条录音排除 0 条），可作 exclude_records；命中最多的测试集：urgent24 82、urgent24-clean 82、librispeech-test-clean 6
+  - name: train-dialog_synth_en--v1-20261129--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/board-en-v1-20261129/training/dialog_synth_en@v1-20261129@train.txt
+    expected_bytes: 160
+    sha256: 43528860d66c82af5fba0ea0d5b34af8fb4fc9bd13de544f2a1615dbe1a5ff9e
+    metadata:
+      record_count: 5
+      description: dialog_synth_en@v1-20261129@train（b1 配置的来源）中按 board-en-v1 规则排除的记录 ID（5 条，其中整条录音排除 0 条），可作 exclude_records；命中最多的测试集：gigaspeech 51、ami 11、tedlium 2
+  - name: train-earnings22--github-c05ab6fd8b4b-final-v3-20261125-turnwin-v1-20261129--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/board-en-v1-20261129/training/earnings22@github-c05ab6fd8b4b-final-v3-20261125-turnwin-v1-20261129@train.txt
+    expected_bytes: 63
+    sha256: 95f51499439347645491b79dcdde063de58a672f9167c8468fd934f8f61783ae
+    metadata:
+      record_count: 3
+      description: earnings22@github-c05ab6fd8b4b-final-v3-20261125-turnwin-v1-20261129@train（b1 配置的来源）中按 board-en-v1 规则排除的记录 ID（3 条，其中整条录音排除 0 条），可作 exclude_records；命中最多的测试集：spgispeech 5
+  - name: train-earnings22--github-c05ab6fd8b4b-final-v3-20261125--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/board-en-v1-20261129/training/earnings22@github-c05ab6fd8b4b-final-v3-20261125@train.txt
+    expected_bytes: 500
+    sha256: 482d41793de8420ae819b2310f8b023034742ea5c34b6651aa98cc293de0c6d5
+    metadata:
+      record_count: 25
+      description: earnings22@github-c05ab6fd8b4b-final-v3-20261125@train（b1 配置的来源）中按 board-en-v1 规则排除的记录 ID（25 条，其中整条录音排除 0 条），可作 exclude_records；命中最多的测试集：earnings21 53、spgispeech 41、earnings22 29
+  - name: train-emilia2_dialog--dialog-turn-taking-20261013-enroll-final-v2-20261123--train_2spk
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/board-en-v1-20261129/training/emilia2_dialog@dialog-turn-taking-20261013-enroll-final-v2-20261123@train_2spk.txt
+    expected_bytes: 1602
+    sha256: b3e6c00d4dc767ac61371aff1c0983b483eb859998645f844f5463779e3b7b2b
+    metadata:
+      record_count: 21
+      description: emilia2_dialog@dialog-turn-taking-20261013-enroll-final-v2-20261123@train_2spk（b1 配置的来源）中按 board-en-v1 规则排除的记录 ID（21 条，其中整条录音排除 0 条），可作 exclude_records；命中最多的测试集：gigaspeech 648、ami 64、tedlium 4
+  - name: train-emilia2_dialog--dialog-turn-taking-20261013-enroll-final-v2-20261123--train_3spk
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/board-en-v1-20261129/training/emilia2_dialog@dialog-turn-taking-20261013-enroll-final-v2-20261123@train_3spk.txt
+    expected_bytes: 532
+    sha256: e130d90581354bc15366ced61409a7710c34d9b4fd24e90b67657948872c8ab7
+    metadata:
+      record_count: 7
+      description: emilia2_dialog@dialog-turn-taking-20261013-enroll-final-v2-20261123@train_3spk（b1 配置的来源）中按 board-en-v1 规则排除的记录 ID（7 条，其中整条录音排除 0 条），可作 exclude_records；命中最多的测试集：gigaspeech 234、ami 22、spgispeech 1
+  - name: train-emilia2_mix--mix-20261013-utts-final-v2-20261123--train_2spk
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/board-en-v1-20261129/training/emilia2_mix@mix-20261013-utts-final-v2-20261123@train_2spk.txt
+    expected_bytes: 16077
+    sha256: d02328cb6716c0d0de51056f6fdfa548df656cc0bc8eac15edc4ff4b9f196d8f
+    metadata:
+      record_count: 299
+      description: emilia2_mix@mix-20261013-utts-final-v2-20261123@train_2spk（b1 配置的来源）中按 board-en-v1 规则排除的记录 ID（299 条，其中整条录音排除 250 条），可作 exclude_records；命中最多的测试集：gigaspeech 440、ami 64、tedlium 16
+  - name: train-emilia2_mix--mix-20261013-utts-final-v2-20261123--train_3spk
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/board-en-v1-20261129/training/emilia2_mix@mix-20261013-utts-final-v2-20261123@train_3spk.txt
+    expected_bytes: 21225
+    sha256: 22d5c98962ca9bd5ec03b58abb4f87778e6aff9b103336e065e8d1c651c86eee
+    metadata:
+      record_count: 393
+      description: emilia2_mix@mix-20261013-utts-final-v2-20261123@train_3spk（b1 配置的来源）中按 board-en-v1 规则排除的记录 ID（393 条，其中整条录音排除 348 条），可作 exclude_records；命中最多的测试集：gigaspeech 423、ami 59、tedlium 17
+  - name: train-emilia2_short--short-lance-20261023-final-v2-20261123--train_en
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/board-en-v1-20261129/training/emilia2_short@short-lance-20261023-final-v2-20261123@train_en.txt
+    expected_bytes: 6678
+    sha256: 2fa9728ff047ebd2aa3621ee6fac68c3ff29f9ea58c34bdbe151016688b24ba6
+    metadata:
+      record_count: 196
+      description: emilia2_short@short-lance-20261023-final-v2-20261123@train_en（b1 配置的来源）中按 board-en-v1 规则排除的记录 ID（196 条，其中整条录音排除 68 条），可作 exclude_records；命中最多的测试集：gigaspeech 535、ami 123、tedlium 7
+  - name: train-gigaspeech--train-punc-v1-20261102-final-v1-20261120--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/board-en-v1-20261129/training/gigaspeech@train-punc-v1-20261102-final-v1-20261120@train.txt
+    expected_bytes: 1055754
+    sha256: 662046e099198cb0f21f6e934a09b3f71b3cb29c469dfd4fc03b939a7ed07ba7
+    metadata:
+      record_count: 13034
+      description: gigaspeech@train-punc-v1-20261102-final-v1-20261120@train（b1 配置的来源）中按 board-en-v1 规则排除的记录 ID（13,034 条，其中整条录音排除 12,656 条），可作 exclude_records；命中最多的测试集：gigaspeech 477、librispeech-test-clean 209、ami 156
+  - name: train-hard_hw_sft--hard-20261014-final-v2-20261123--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/board-en-v1-20261129/training/hard_hw_sft@hard-20261014-final-v2-20261123@train.txt
+    expected_bytes: 28
+    sha256: acc3fd275f3946df45396bec02bf5ac2c30e2fa70e4a08f622426b9e7ea699c0
+    metadata:
+      record_count: 2
+      description: hard_hw_sft@hard-20261014-final-v2-20261123@train（b1 配置的来源）中按 board-en-v1 规则排除的记录 ID（2 条，其中整条录音排除 0 条），可作 exclude_records；命中最多的测试集：urgent24 2、urgent24-clean 2、gigaspeech 1
+  - name: train-hw_sft--hw-20261014-final-v2-20261123--train_hotwords
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/board-en-v1-20261129/training/hw_sft@hw-20261014-final-v2-20261123@train_hotwords.txt
+    expected_bytes: 336
+    sha256: efe69bcd5869c62c8e6b564f46df9eb76e3342e253dacc71b5aae164550314b2
+    metadata:
+      record_count: 24
+      description: hw_sft@hw-20261014-final-v2-20261123@train_hotwords（b1 配置的来源）中按 board-en-v1 规则排除的记录 ID（24 条，其中整条录音排除 0 条），可作 exclude_records；命中最多的测试集：urgent24 24、urgent24-clean 24、gigaspeech 2
+  - name: train-librimix--960-current-audio-record-20260910-punc-20261102-final-v1-20261120--train_1spk
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/board-en-v1-20261129/training/librimix@960-current-audio-record-20260910-punc-20261102-final-v1-20261120@train_1spk.txt
+    expected_bytes: 2593
+    sha256: 6f5baf1bb660dd317e143758bc8b77ba1e66e3ce2d15751795bce2a07465b1da
+    metadata:
+      record_count: 95
+      description: librimix@960-current-audio-record-20260910-punc-20261102-final-v1-20261120@train_1spk（b1 配置的来源）中按 board-en-v1 规则排除的记录 ID（95 条，其中整条录音排除 0 条），可作 exclude_records；命中最多的测试集：librispeech-test-clean 73、librispeech-test-other 57、urgent24 13
+  - name: train-librimix--960-current-audio-record-20260910-punc-20261102-final-v1-20261120--train_2spk
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/board-en-v1-20261129/training/librimix@960-current-audio-record-20260910-punc-20261102-final-v1-20261120@train_2spk.txt
+    expected_bytes: 11669
+    sha256: 09c570905c2f4bfe2534cbb4540d5aa5172d50e6df511cccf48fd6ef0e6cc8e3
+    metadata:
+      record_count: 195
+      description: librimix@960-current-audio-record-20260910-punc-20261102-final-v1-20261120@train_2spk（b1 配置的来源）中按 board-en-v1 规则排除的记录 ID（195 条，其中整条录音排除 0 条），可作 exclude_records；命中最多的测试集：librispeech-test-clean 140、librispeech-test-other 116、urgent24 28
+  - name: train-librimix--960-current-audio-record-20260910-punc-20261102-final-v1-20261120--train_3spk
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/board-en-v1-20261129/training/librimix@960-current-audio-record-20260910-punc-20261102-final-v1-20261120@train_3spk.txt
+    expected_bytes: 21853
+    sha256: e76501b80c28d239c75108fd74af7b24bad63aa5493bc4f1caa159c72b08b72b
+    metadata:
+      record_count: 287
+      description: librimix@960-current-audio-record-20260910-punc-20261102-final-v1-20261120@train_3spk（b1 配置的来源）中按 board-en-v1 规则排除的记录 ID（287 条，其中整条录音排除 0 条），可作 exclude_records；命中最多的测试集：librispeech-test-clean 216、librispeech-test-other 168、urgent24 46
+  - name: train-librimix--960-current-audio-record-20260910--train_1spk
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/board-en-v1-20261129/training/librimix@960-current-audio-record-20260910@train_1spk.txt
+    expected_bytes: 2593
+    sha256: 6f5baf1bb660dd317e143758bc8b77ba1e66e3ce2d15751795bce2a07465b1da
+    metadata:
+      record_count: 95
+      description: librimix@960-current-audio-record-20260910@train_1spk（b1 未用（v99e/v99s 用过））中按 board-en-v1 规则排除的记录 ID（95 条，其中整条录音排除 0 条），可作 exclude_records；命中最多的测试集：librispeech-test-clean 73、librispeech-test-other 57、urgent24 13
+  - name: train-librispeech--train-punc-v1-20261102-final-v1-20261120--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/board-en-v1-20261129/training/librispeech@train-punc-v1-20261102-final-v1-20261120@train.txt
+    expected_bytes: 7227
+    sha256: 23b36a9075efe51b1fa78ae730ba4884f519198aca6342aac5e1f24b173769e6
+    metadata:
+      record_count: 96
+      description: librispeech@train-punc-v1-20261102-final-v1-20261120@train（b1 配置的来源）中按 board-en-v1 规则排除的记录 ID（96 条，其中整条录音排除 0 条），可作 exclude_records；命中最多的测试集：librispeech-test-clean 74、librispeech-test-other 57、urgent24 13
+  - name: train-spgispeech2--hf-f4ce91de393c-final-v3-20261125--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/board-en-v1-20261129/training/spgispeech2@hf-f4ce91de393c-final-v3-20261125@train.txt
+    expected_bytes: 104922
+    sha256: 9b7929a5df4e66a9fcb23efd21dc8b1e7be1d5cdf01e4423add8568c8743685e
+    metadata:
+      record_count: 5914
+      description: spgispeech2@hf-f4ce91de393c-final-v3-20261125@train（b1 未用（v99e/v99s 用过））中按 board-en-v1 规则排除的记录 ID（5,914 条，其中整条录音排除 0 条），可作 exclude_records；命中最多的测试集：spgispeech 7777、earnings21 1881、earnings22 820
+  - name: train-spgispeech--hf-14e69dd3b80e-s-final-v3-20261127-musci-kd-v1-20261127--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/board-en-v1-20261129/training/spgispeech@hf-14e69dd3b80e-s-final-v3-20261127-musci-kd-v1-20261127@train.txt
+    expected_bytes: 2813
+    sha256: 3950c9d036eee3fbcb06830b07f94f3c233d0a9399cdf34fd7c930d029df9e32
+    metadata:
+      record_count: 67
+      description: spgispeech@hf-14e69dd3b80e-s-final-v3-20261127-musci-kd-v1-20261127@train（b1 配置的来源）中按 board-en-v1 规则排除的记录 ID（67 条，其中整条录音排除 0 条），可作 exclude_records；命中最多的测试集：spgispeech 69、earnings21 5、ami 4
+  - name: train-ts_interference_pool--v3-20261018--en
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/board-en-v1-20261129/training/ts_interference_pool@v3-20261018@en.txt
+    expected_bytes: 423
+    sha256: 0da155d53aec8c927cb44c56c85302473920d0b82c59e0a4c74b3129b532852d
+    metadata:
+      record_count: 11
+      description: ts_interference_pool@v3-20261018@en（b1 未用（v99e/v99s 用过））中按 board-en-v1 规则排除的记录 ID（11 条，其中整条录音排除 11 条），可作 exclude_records
+  - name: train-ts_real_train--en-v1-20261101-utts-punc-20261102-final-v1-20261120--ami
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/board-en-v1-20261129/training/ts_real_train@en-v1-20261101-utts-punc-20261102-final-v1-20261120@ami.txt
+    expected_bytes: 30
+    sha256: f96e8c9142de0251b80b9e0625b3e5b3935e6d3482526c968bde90abfbed8a6b
+    metadata:
+      record_count: 1
+      description: ts_real_train@en-v1-20261101-utts-punc-20261102-final-v1-20261120@ami（b1 配置的来源）中按 board-en-v1 规则排除的记录 ID（1 条，其中整条录音排除 0 条），可作 exclude_records；命中最多的测试集：ami 12、gigaspeech 6、spgispeech 2
+  - name: train-ts_scene_pool--alt-twins-20261024-punchw2-20261102-final-v1-20261120--en
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/board-en-v1-20261129/training/ts_scene_pool@alt-twins-20261024-punchw2-20261102-final-v1-20261120@en.txt
+    expected_bytes: 3424
+    sha256: 30b478edd7e109ceef7df26f5f905ceac6c4aaa0f3b33593227cd5e1a78bda08
+    metadata:
+      record_count: 103
+      description: ts_scene_pool@alt-twins-20261024-punchw2-20261102-final-v1-20261120@en（b1 配置的来源）中按 board-en-v1 规则排除的记录 ID（103 条，其中整条录音排除 91 条），可作 exclude_records；命中最多的测试集：librispeech-test-clean 16、librispeech-test-other 1
+  - name: train-ts_scene_pool--csd-near-20261101-punchw2-20261102-final-v1-20261120--en
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/board-en-v1-20261129/training/ts_scene_pool@csd-near-20261101-punchw2-20261102-final-v1-20261120@en.txt
+    expected_bytes: 90
+    sha256: 0d81334a297ef2756c1027d13206e76452d51117ba60899b41a599ea7141ca91
+    metadata:
+      record_count: 3
+      description: ts_scene_pool@csd-near-20261101-punchw2-20261102-final-v1-20261120@en（b1 配置的来源）中按 board-en-v1 规则排除的记录 ID（3 条，其中整条录音排除 0 条），可作 exclude_records；命中最多的测试集：gigaspeech 11
+  - name: train-ts_scene_pool--cvaccent-alt-twins-20261101-punchw2-20261102-final-v1-20261120--en
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/board-en-v1-20261129/training/ts_scene_pool@cvaccent-alt-twins-20261101-punchw2-20261102-final-v1-20261120@en.txt
+    expected_bytes: 31
+    sha256: d2ee1271cb7aec2aed2f1262fd0c0861a9f366b99ee0daf0a54623352823e70c
+    metadata:
+      record_count: 1
+      description: ts_scene_pool@cvaccent-alt-twins-20261101-punchw2-20261102-final-v1-20261120@en（b1 配置的来源）中按 board-en-v1 规则排除的记录 ID（1 条，其中整条录音排除 0 条），可作 exclude_records；命中最多的测试集：librispeech-test-clean 1
+  - name: train-ts_scene_pool--cvaccent-handover-20261101-punchw2-20261102-final-v1-20261120--en
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/board-en-v1-20261129/training/ts_scene_pool@cvaccent-handover-20261101-punchw2-20261102-final-v1-20261120@en.txt
+    expected_bytes: 44
+    sha256: 95fa81ee0f9794414547c86f816c8611de06509e8b796a6cab75febc64d0ebc2
+    metadata:
+      record_count: 1
+      description: ts_scene_pool@cvaccent-handover-20261101-punchw2-20261102-final-v1-20261120@en（b1 配置的来源）中按 board-en-v1 规则排除的记录 ID（1 条，其中整条录音排除 0 条），可作 exclude_records；命中最多的测试集：librispeech-test-clean 1
+  - name: train-ts_scene_pool--cvaccent-hard-20261101-punchw2-20261102-final-v1-20261120--en
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/board-en-v1-20261129/training/ts_scene_pool@cvaccent-hard-20261101-punchw2-20261102-final-v1-20261120@en.txt
+    expected_bytes: 80
+    sha256: 360e387eaab4b0831bc7a09a1caad85812c2cd1ca69cc7d522e559007c14ae67
+    metadata:
+      record_count: 2
+      description: ts_scene_pool@cvaccent-hard-20261101-punchw2-20261102-final-v1-20261120@en（b1 配置的来源）中按 board-en-v1 规则排除的记录 ID（2 条，其中整条录音排除 2 条），可作 exclude_records
+  - name: train-ts_scene_pool--cvaccent-near-20261101-punchw2-20261102-final-v1-20261120--en
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/board-en-v1-20261129/training/ts_scene_pool@cvaccent-near-20261101-punchw2-20261102-final-v1-20261120@en.txt
+    expected_bytes: 60
+    sha256: a448ca09c1478acd1933f038c7a8011d1882198430cbb95ba8d2532cdb04f0fb
+    metadata:
+      record_count: 2
+      description: ts_scene_pool@cvaccent-near-20261101-punchw2-20261102-final-v1-20261120@en（b1 配置的来源）中按 board-en-v1 规则排除的记录 ID（2 条，其中整条录音排除 1 条），可作 exclude_records；命中最多的测试集：gigaspeech 1
+  - name: train-ts_scene_pool--cvaccent-solo-20261101-punchw2-20261102-final-v1-20261120--en
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/board-en-v1-20261129/training/ts_scene_pool@cvaccent-solo-20261101-punchw2-20261102-final-v1-20261120@en.txt
+    expected_bytes: 30
+    sha256: 8b4e824d801f2bdf64b174dd3be0fa2ac80f5c43f1c0e9513c7fe6ebcfc06a4e
+    metadata:
+      record_count: 1
+      description: ts_scene_pool@cvaccent-solo-20261101-punchw2-20261102-final-v1-20261120@en（b1 配置的来源）中按 board-en-v1 规则排除的记录 ID（1 条，其中整条录音排除 0 条），可作 exclude_records；命中最多的测试集：librispeech-test-clean 1
+  - name: train-ts_scene_pool--handover-20261021-punchw2-20261102-final-v1-20261120--en
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/board-en-v1-20261129/training/ts_scene_pool@handover-20261021-punchw2-20261102-final-v1-20261120@en.txt
+    expected_bytes: 154
+    sha256: 2bbf5d56b1a4f5de54740d88ed4c0bd426c3ec2f07d37a659ffe691265c53343
+    metadata:
+      record_count: 4
+      description: ts_scene_pool@handover-20261021-punchw2-20261102-final-v1-20261120@en（b1 配置的来源）中按 board-en-v1 规则排除的记录 ID（4 条，其中整条录音排除 2 条），可作 exclude_records；命中最多的测试集：librispeech-test-clean 2
+  - name: train-ts_scene_pool--hard-20261016-punchw2-20261102-final-v1-20261120--en
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/board-en-v1-20261129/training/ts_scene_pool@hard-20261016-punchw2-20261102-final-v1-20261120@en.txt
+    expected_bytes: 753
+    sha256: fa41ca753c364cfe5c157629976e1a507ee55a9c8ddd528a39d423637401a1a4
+    metadata:
+      record_count: 19
+      description: ts_scene_pool@hard-20261016-punchw2-20261102-final-v1-20261120@en（b1 配置的来源）中按 board-en-v1 规则排除的记录 ID（19 条，其中整条录音排除 18 条），可作 exclude_records；命中最多的测试集：librispeech-test-clean 3
+  - name: train-ts_scene_pool--multi-20261017-punchw2-20261102-final-v1-20261120--en
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/board-en-v1-20261129/training/ts_scene_pool@multi-20261017-punchw2-20261102-final-v1-20261120@en.txt
+    expected_bytes: 1680
+    sha256: ec5ca54d71621a781fa38f88521f80c8531ace2b11be88822c56052c8d581336
+    metadata:
+      record_count: 54
+      description: ts_scene_pool@multi-20261017-punchw2-20261102-final-v1-20261120@en（b1 配置的来源）中按 board-en-v1 规则排除的记录 ID（54 条，其中整条录音排除 43 条），可作 exclude_records；命中最多的测试集：librispeech-test-clean 11、librispeech-test-other 3
+  - name: train-ts_scene_pool--solo-20261020-punchw2-20261102-final-v1-20261120--en
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/board-en-v1-20261129/training/ts_scene_pool@solo-20261020-punchw2-20261102-final-v1-20261120@en.txt
+    expected_bytes: 130
+    sha256: 0b78b527e1e90171237889c9208108a6c3be5952b08f639801d590cf17345f70
+    metadata:
+      record_count: 4
+      description: ts_scene_pool@solo-20261020-punchw2-20261102-final-v1-20261120@en（b1 配置的来源）中按 board-en-v1 规则排除的记录 ID（4 条，其中整条录音排除 2 条），可作 exclude_records；命中最多的测试集：librispeech-test-clean 2
+  - name: train-vitw--2m-20261013-final-v1-20261120--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/board-en-v1-20261129/training/vitw@2m-20261013-final-v1-20261120@train.txt
+    expected_bytes: 8756
+    sha256: 66b47bfb2cd1379deee7ae20f4c6e4352e1bd113c114df190bcd834c6d445fe2
+    metadata:
+      record_count: 111
+      description: vitw@2m-20261013-final-v1-20261120@train（b1 配置的来源）中按 board-en-v1 规则排除的记录 ID（111 条，其中整条录音排除 0 条），可作 exclude_records；命中最多的测试集：urgent24 79、urgent24-clean 79、librispeech-test-clean 78
+  - name: train-voxpopuli_en--hf-42f01879c780-final-v3-20261125--train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/board-en-v1-20261129/training/voxpopuli_en@hf-42f01879c780-final-v3-20261125@train.txt
+    expected_bytes: 55
+    sha256: 82226bfd8b290f73cd7f81e9fbe8561a57040bf85bd609fb86b23702554aa6d6
+    metadata:
+      record_count: 1
+      description: voxpopuli_en@hf-42f01879c780-final-v3-20261125@train（b1 未用（v99e/v99s 用过））中按 board-en-v1 规则排除的记录 ID（1 条，其中整条录音排除 0 条），可作 exclude_records；命中最多的测试集：gigaspeech 1、ami 1、tedlium 1
+  - name: test-ami-all
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/board-en-v1-20261129/test-side/ami.all.txt
+    expected_bytes: 1914
+    sha256: cc4c98e897c0d210c0995515e86905f9edbd093b5808d0e1c0ad7801d4e8ddbb
+    metadata:
+      record_count: 37
+      description: AMI（ami-cleaned） 中被b1 训练来源以及 voxpopuli_en、spgispeech2看过的测试记录 ID（共 7,805 条，此类 37 条），在其余记录上重算即干净子集成绩
+  - name: test-ami-b1
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/board-en-v1-20261129/test-side/ami.b1.txt
+    expected_bytes: 1812
+    sha256: 50aacb50180e91480b649c2c24ba6c791a26340bfb79e40c771b8450a61d2e79
+    metadata:
+      record_count: 35
+      description: AMI（ami-cleaned） 中被b1 训练来源看过的测试记录 ID（共 7,805 条，此类 35 条；b1 按原因：文本 35），在其余记录上重算即干净子集成绩
+  - name: test-gigaspeech-all
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/board-en-v1-20261129/test-side/gigaspeech.all.txt
+    expected_bytes: 48468
+    sha256: f80155aa921dfe2346a99ea68e677a9f3c4b421ee86b5e0d79e399f132ed45df
+    metadata:
+      record_count: 1154
+      description: GigaSpeech（gigaspeech-cleaned） 中被b1 训练来源以及 voxpopuli_en、spgispeech2看过的测试记录 ID（共 18,768 条，此类 1,154 条），在其余记录上重算即干净子集成绩
+  - name: test-gigaspeech-b1
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/board-en-v1-20261129/test-side/gigaspeech.b1.txt
+    expected_bytes: 48300
+    sha256: 010e538024e92498d4754eefaba939f6c8b416cd81ff335396dcfd9bcab3b60a
+    metadata:
+      record_count: 1150
+      description: GigaSpeech（gigaspeech-cleaned） 中被b1 训练来源看过的测试记录 ID（共 18,768 条，此类 1,150 条；b1 按原因：同一录音 991、文本 448），在其余记录上重算即干净子集成绩
+  - name: test-librispeech-test-clean-all
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/board-en-v1-20261129/test-side/librispeech-test-clean.all.txt
+    expected_bytes: 12904
+    sha256: 16bcea89caff9d9cec0c995e13434c033f500e024d13905f3c129c67d3387ddb
+    metadata:
+      record_count: 230
+      description: LibriSpeech test-clean 中被b1 训练来源以及 voxpopuli_en、spgispeech2看过的测试记录 ID（共 2,620 条，此类 230 条），在其余记录上重算即干净子集成绩
+  - name: test-librispeech-test-clean-b1
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/board-en-v1-20261129/test-side/librispeech-test-clean.b1.txt
+    expected_bytes: 12904
+    sha256: 16bcea89caff9d9cec0c995e13434c033f500e024d13905f3c129c67d3387ddb
+    metadata:
+      record_count: 230
+      description: LibriSpeech test-clean 中被b1 训练来源看过的测试记录 ID（共 2,620 条，此类 230 条；b1 按原因：同一录音 68、文本 207），在其余记录上重算即干净子集成绩
+  - name: test-librispeech-test-other-all
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/board-en-v1-20261129/test-side/librispeech-test-other.all.txt
+    expected_bytes: 1348
+    sha256: c287fb9d6f418d4479053e772aadc84a5f1995c18eaf125f4df5ab139a6536ec
+    metadata:
+      record_count: 24
+      description: LibriSpeech test-other 中被b1 训练来源以及 voxpopuli_en、spgispeech2看过的测试记录 ID（共 2,939 条，此类 24 条），在其余记录上重算即干净子集成绩
+  - name: test-librispeech-test-other-b1
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/board-en-v1-20261129/test-side/librispeech-test-other.b1.txt
+    expected_bytes: 1348
+    sha256: c287fb9d6f418d4479053e772aadc84a5f1995c18eaf125f4df5ab139a6536ec
+    metadata:
+      record_count: 24
+      description: LibriSpeech test-other 中被b1 训练来源看过的测试记录 ID（共 2,939 条，此类 24 条；b1 按原因：文本 24），在其余记录上重算即干净子集成绩
+  - name: test-monsoon-en-in-all
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/board-en-v1-20261129/test-side/monsoon-en-in.all.txt
+    expected_bytes: 182
+    sha256: 2c5a62e276871c37cc1bf1339b56580ab12760e1443fce2770cd2f003683d5ca
+    metadata:
+      record_count: 5
+      description: MonsoonASR en-IN 中被b1 训练来源以及 voxpopuli_en、spgispeech2看过的测试记录 ID（共 2,102 条，此类 5 条），在其余记录上重算即干净子集成绩
+  - name: test-monsoon-en-in-b1
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/board-en-v1-20261129/test-side/monsoon-en-in.b1.txt
+    expected_bytes: 109
+    sha256: e2b9547f7034cb284ad4a5c02d39fd99cc13f71ff6bb490e5e5ab338fa6e80e8
+    metadata:
+      record_count: 3
+      description: MonsoonASR en-IN 中被b1 训练来源看过的测试记录 ID（共 2,102 条，此类 3 条；b1 按原因：文本 3），在其余记录上重算即干净子集成绩
+  - name: test-spgispeech-all
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/board-en-v1-20261129/test-side/spgispeech.all.txt
+    expected_bytes: 31473
+    sha256: cc52211fd0be02c4cc46960f6cd8ec19f274b37002622b2bd04a19061fa6896d
+    metadata:
+      record_count: 616
+      description: SPGISpeech 中被b1 训练来源以及 voxpopuli_en、spgispeech2看过的测试记录 ID（共 39,341 条，此类 616 条），在其余记录上重算即干净子集成绩
+  - name: test-spgispeech-b1
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/board-en-v1-20261129/test-side/spgispeech.b1.txt
+    expected_bytes: 5775
+    sha256: d51c413d897a089c5aa48ef2373203fedb9e3efe90bedb8d8df352b855c8adf5
+    metadata:
+      record_count: 113
+      description: SPGISpeech 中被b1 训练来源看过的测试记录 ID（共 39,341 条，此类 113 条；b1 按原因：文本 113），在其余记录上重算即干净子集成绩
+  - name: test-urgent24-clean-all
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/board-en-v1-20261129/test-side/urgent24-clean.all.txt
+    expected_bytes: 2948
+    sha256: c6a93d0a7ab022314d1453cacbeba90201fdff209d1e7c805be8e3349ee59d37
+    metadata:
+      record_count: 114
+      description: URGENT24 clean 中被b1 训练来源以及 voxpopuli_en、spgispeech2看过的测试记录 ID（共 1,000 条，此类 114 条），在其余记录上重算即干净子集成绩
+  - name: test-urgent24-clean-b1
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/board-en-v1-20261129/test-side/urgent24-clean.b1.txt
+    expected_bytes: 2948
+    sha256: c6a93d0a7ab022314d1453cacbeba90201fdff209d1e7c805be8e3349ee59d37
+    metadata:
+      record_count: 114
+      description: URGENT24 clean 中被b1 训练来源看过的测试记录 ID（共 1,000 条，此类 114 条；b1 按原因：同一音频 78、同一录音 1、文本 114），在其余记录上重算即干净子集成绩
+  - name: test-urgent24-all
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/board-en-v1-20261129/test-side/urgent24.all.txt
+    expected_bytes: 2264
+    sha256: 54ee4f48818adc06f8787d6ca72a39791996df9e9fabeb6b8ffae62b56eeb3fd
+    metadata:
+      record_count: 114
+      description: URGENT24 中被b1 训练来源以及 voxpopuli_en、spgispeech2看过的测试记录 ID（共 1,000 条，此类 114 条），在其余记录上重算即干净子集成绩
+  - name: test-urgent24-b1
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/board-en-v1-20261129/test-side/urgent24.b1.txt
+    expected_bytes: 2264
+    sha256: 54ee4f48818adc06f8787d6ca72a39791996df9e9fabeb6b8ffae62b56eeb3fd
+    metadata:
+      record_count: 114
+      description: URGENT24 中被b1 训练来源看过的测试记录 ID（共 1,000 条，此类 114 条；b1 按原因：同一音频 78、同一录音 1、文本 114），在其余记录上重算即干净子集成绩
+  - name: test-voxpopuli-all
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/board-en-v1-20261129/test-side/voxpopuli.all.txt
+    expected_bytes: 66
+    sha256: 9af5c3c8ea49017ab4578d807eacdabe48b9ad208e3ffedbce4ef1368bb3d4d5
+    metadata:
+      record_count: 1
+      description: VoxPopuli（voxpopuli-cleaned-aa） 中被b1 训练来源以及 voxpopuli_en、spgispeech2看过的测试记录 ID（共 628 条，此类 1 条），在其余记录上重算即干净子集成绩
+  - name: test-voxpopuli-b1
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/board-en-v1-20261129/test-side/voxpopuli.b1.txt
+    expected_bytes: 66
+    sha256: 9af5c3c8ea49017ab4578d807eacdabe48b9ad208e3ffedbce4ef1368bb3d4d5
+    metadata:
+      record_count: 1
+      description: VoxPopuli（voxpopuli-cleaned-aa） 中被b1 训练来源看过的测试记录 ID（共 628 条，此类 1 条；b1 按原因：文本 1），在其余记录上重算即干净子集成绩
+  - name: summary
+    kind: json-metadata
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/board-en-v1-20261129/summary.json
+    expected_bytes: 32374
+    sha256: 7bdb29bfd40d230139924c846f4aa1e9aef2935bdeed87238c93b8aebc06761e
+    metadata:
+      description: 各训练来源的命中与排除统计、各测试集被看过的条数、同录音候选对的判定、整条排除的训练录音、URGENT24 与 CV clip 的对应
+  splits: {}
+  provenance:
+    summary: 评测隔离名单（标出不删）：英文榜单
+    status: complete
+    synthetic: none
+    owner: mingdong
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/b1-en-contam-20261129
+    requested_by: open-audio-llm-45（A 线不含 Musci 权重的榜单模型，核实领先是否真实）
+    description: 2026-11-29。训练侧：open-audio-llm-ts-robust runs/ts-robust-acp-20261015/configs/train-data-b1-decontam.yaml 的 train 与 interference_sources（115 个来源，不含西语），另加 b1 未用的 voxpopuli_en、spgispeech2。测试侧：LibriSpeech test-clean/other（icefall-20260908）、open_asr_leaderboard@v1-20261124 的英文各集、TED-LIUM test（Open ASR Leaderboard revision 20a009a，仅文本）、Earnings-21 test。文本规则：同句（check_text.py）、≥13 词测试句与训练文本有连续 13 词相同、6–12 词测试句整句被包含；排除同句与 ≤100 词测试句的长句命中，短句只在该测试句全部训练源里最多命中 2 条时排除（其余是口语套话）。Earnings22 分块记录和 Earnings-21 参考是整场会议全文，只按同一录音判断。同一录音：训练录音与测试录音共享
+      ≥10 个罕见 13 词窗口的 214 对逐对比音频（指纹对齐与采样级波形相关），同一音频 36 对、只有文本且 ≥50 窗口 4 对，整条训练录音排除（26 条录音 / 13,322 条记录：GigaSpeech YOU0000007866 含 LibriSpeech test-clean 1089 号的两章、YOU0000012762 即 TED-LIUM Bill Gates 演讲、Emilia2 含 GigaSpeech test 的视频）；SPGISpeech2/SPGISpeech/Earnings22 与 SPGI、E21、E22 test 的相似全部是同公司其他季度的发言稿，音频不同。URGENT24：1000 条干净语音中 78 条与训练音频相同（Common Voice 英文 train 68 条及其 hw_sft/vitw 副本、GigaSpeech 两个 YouTube 视频 7 条），b1 现有名单已排掉其作为 ASR 目标的副本，TS 场景池与干扰池中含这些 clip 的 170 条记录（作目标 6、注册 9、干扰约 150 次）和 GigaSpeech 同段 1 条列入本名单；加噪版减干净版的噪声残差在全部加噪素材（229,403
+      个文件）里没有匹配。按 ID 核对：AMI 会议、GigaSpeech 音频号、SPGISpeech 通话号、LibriSpeech 说话人与章节在 b1 里与测试集无重叠。b1 各源排除 15,170 条（不在 b1 现有 exclude_records 中的 14,604 条）。test-*：各测试集被看过的记录，用于报告干净子集。不删任何版本里的记录。脚本在运行目录 scripts/（b1_contain.py、same_recording.py、verify_pairs.py、recording_excl.py、fingerprint.py、clean_pairs.py、urgent_id_records.py、summarize.py、test_side.py、register_board.py）。
