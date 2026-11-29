@@ -183,3 +183,64 @@
     - babble_noise_train@pt-v1-20261117:pt
     - babble_noise_train@v2-20261024:zh
     - babble_noise_train@v2-20261024:en
+- schema_version: dataset-catalog/2.0
+  dataset_id: asr_babble_speech_pool
+  version: ar-v1-20261129
+  languages:
+  - ar
+  tasks:
+  - asr
+  aliases: []
+  artifacts:
+  - name: ar-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/asr_babble_speech_pool/versions/ar-v1-20261129/records_ar.jsonl.gz
+    expected_bytes: 1311126
+    sha256: be149b6888c020089fa1a84f8ddf8d4c1ab579276a642c66fa1fec26f91fadaa
+    metadata:
+      record_count: 12000
+  - name: ar-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/asr_babble_speech_pool/versions/ar-v1-20261129/audio_index_ar.jsonl.gz
+    expected_bytes: 165000
+    sha256: d8f5c624852484749274e8f0f8088e4fc187ec6a56c1d2e97a8cb817acaeac0d
+    metadata:
+      record_count: 12000
+  - name: train_exclude_records
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/asr_babble_speech_pool/versions/ar-v1-20261129/exclude-records-eval-isolation.txt
+    expected_bytes: 66
+    sha256: f20f4a7c1b4e0b3c136f07e52e96cd18a7a600f6b3252883880a0f5bf71ae5b0
+    metadata:
+      record_count: 2
+      description: 目标文本是阿拉伯语测试句的记录 ID（2 条），可作 exclude_records
+  splits:
+    ar:
+      artifacts:
+        records:
+        - ar-records
+        audio_index:
+        - ar-audio-index
+      task: asr
+      statistics:
+        records: 12000
+        duration_hours: 30.37
+        duration_basis: clip duration (segment span, or the whole file)
+  provenance:
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-11-29'
+    description: '阿拉伯语普通 ASR 的语句，前后和下方叠加房间背景人声（对应葡语 pt-v1-20261117、西语 es-v1-20261110，同一渲染参数）：每条的目标是 common_voice_ar@ar-train-v1-20261128
+      train 的一句话（1–15 s，训练文本 ar-v1），前后各有 0–5 s 背景人声，语句下方的 SNR 为 0–20 dB。79% 用阿语背景人声（babble_noise_train@ar-v1-20261129），其余
+      2,477 条随机用中文或英文的（v2-20261024）。已剔除与阿语测试集句子相同的目标（含 asr_babble_bench@ar-v1-20261127 的目标句）。评测隔离（ts_eval_isolation.py，规则同阿语训练版本：open-audio-llm
+      PR #175）另命中 2 条，名单为 train_exclude_records（训练时作 exclude_records，记录保留）。共 12,000 条 / 30.37 h。脚本 scripts/ts_robust/build_babble_speech_pool.py
+      --languages ar。'
+    sources:
+    - common_voice_ar@ar-train-v1-20261128:train
+    - babble_noise_train@ar-v1-20261129:ar
+    - babble_noise_train@v2-20261024:zh
+    - babble_noise_train@v2-20261024:en
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ar-ts-train-20261129
