@@ -66,7 +66,7 @@
           en: 519
   provenance:
     owner: mingdong
-    summary: A 线换人片段：Earnings-22 train 相邻单人段合成跨说话人的 ≤30 秒窗口
+    summary: A 线换人窗口：Earnings-22 跨说话人 ≤30 秒
     source: earnings22@github-c05ab6fd8b4b-final-v3-20261125
     snapshot_date: '2026-11-29'
     method: merge consecutive final-v3 train records across speaker changes
