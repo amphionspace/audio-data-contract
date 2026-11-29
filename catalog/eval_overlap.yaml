@@ -2655,3 +2655,46 @@
     description: 长期数据清洗计划 A 线（2026-11-28）。整句文本比对（oal-text-v1-20261128）查不出的三处已知重合，改按来源比。一、四川话：wenetspeech_chuan@eval-20261012 的 test_easy / test_hard 与 wenetspeech_chuan 各训练版本比，视频号取编号的第一段（测试 00959003782_4uZp9_2_10100、训练 1001_2680_32680）。测试集 4,827 个视频里 4,784 个在训练集里有切片；8,373 条测试语音中 665 条与训练切片是同一段音频（编号相同，其中 207 条两边文字也相同，其余训练侧是另一份自动标注），只有 45 条所属视频不在训练集里。训练侧每个版本列出来自测试视频的全部切片 （extracted-20261021：119,560 条 / 141.0 h，含同音频 665 条）。结论同 icefall 文档 finetune_small70m_police_v3_20261122.md：四川话的绝对字错率是"见过的视频"上的表现，偏乐观；用同一份训练数据的模型之间仍可比较；去掉同音频
       665 条不改变比较结论。二、警务 V6：police_v6_test_instr_train@v1-20261123（及其 final-v4 版本）整份就是 V6 按语义指令组留在测试集的 5 条指令（dim_recorder、delay_300s、ai_distance_auto、infrared_off、volume_min，按 custom.split_group 对应），句子和说话人是新的。test-*.v6-test-instr 列出 police_v6_8h（9,146 条）、police_v6_expanded（583 条）、police_asr_unified（9,729 条）test 中这 5 组的记录；训练用了该集的模型，这几组要和其余组分开报。三、SPGISpeech 1.0 test：2026-11-25 构建 spgispeech2@hf-f4ce91de393c 时已按录音比过，没有同一录音，只有接线员开场白和安全港声明这类套话文本相同，记录在该版本的 metadata.spgispeech1_test_ids，这里不另列。评测侧 ID 按 amphion-eval 对
       lhotse 样本的命名 <数据集>@<版本>:<划分>:<id>；训练侧为 lhotse 切片 ID。不删任何版本里的记录。脚本 /workspace/workspace/mingdong/data/amphiondata/contamination-20261128/source/source_lists.py、register_source.py。
+- schema_version: dataset-catalog/2.0
+  dataset_id: eval_overlap
+  version: pt-voice-v1-20261129
+  languages:
+  - pt
+  tasks:
+  - asr
+  artifacts:
+  - name: test-common_voice_pt--pt-eval-v1-20261117--test-voice-seen
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/pt-voice-v1-20261129/test-side/common_voice_pt@pt-eval-v1-20261117@test.voice-seen.txt
+    expected_bytes: 9966
+    sha256: 8fc969b62e3dd79a08374fe5d565c8a185d5ed47ec051c876cd9b7a30cc7c7e1
+    metadata:
+      record_count: 151
+      description: Common Voice 27.0 pt test（9,707 条）中说话人声音与 CV pt 训练说话人相同的记录 ID：151 条，47 名说话人（声纹均值余弦 ≥0.8）；报普通识别时可另报去掉这些记录的分数
+  - name: test-common_voice_pt--pt-eval-v1-20261117--dev-voice-seen
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/pt-voice-v1-20261129/test-side/common_voice_pt@pt-eval-v1-20261117@dev.voice-seen.txt
+    expected_bytes: 18070
+    sha256: ac027191bdb7c3c97004aacc73809673410aed9c6e292fbf5960eeac61285bec
+    metadata:
+      record_count: 278
+      description: Common Voice 27.0 pt dev（9,705 条）中说话人声音与 CV pt 训练说话人相同的记录 ID：278 条，18 名说话人（声纹均值余弦 ≥0.8）；报普通识别时可另报去掉这些记录的分数
+  - name: summary
+    kind: json-metadata
+    root_alias: aidc_data
+    relative_path: datasets/eval_overlap/versions/pt-voice-v1-20261129/summary.json
+    expected_bytes: 30855
+    sha256: dcc30d859111a43a554030556644f6f0b8b33f23ff21d9a612dbf32472f9d20e
+    metadata:
+      description: 声纹核对的规则、校准、各划分条数、被标出的训练说话人与对应评测说话人、pt-v1 干扰池的声纹统计
+  splits: {}
+  provenance:
+    summary: 葡语 CV 评测中声音与训练说话人相同的记录（按声纹）
+    status: complete
+    synthetic: none
+    owner: mingdong
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129
+    description: 葡语第二轮核对（2026-11-29）。Common Voice 匿名录音每次会话给新的说话人 ID，所以按 ID 隔离的 common_voice_pt@pt-train-v1-20261117 与 pt-eval-v1-20261117 仍可能是同一个人。用 ERes2NetV2 声纹（每人最多 10 句）比较 754 名 CV / MLS pt 训练说话人与 2,773 名评测说话人：71 名训练说话人与某个评测说话人的均值余弦 ≥0.8（26 名 ≥0.9，最高 0.938），对上 65 名评测说话人（test 47、dev 18）；同一 ID 两半句子之间的余弦 P1 为 0.827、中位数 0.931，≥0.9 基本是同一个人。这些声音在 test 有 151 条（1.6%）、dev 有 278 条（2.9%）。训练版本不改（这 71 人占 CV pt train 27,234 / 81,960 行）；报 asr/pt-asr-test 的 cv_pt_test 时全量与去掉 test-side 名单的分数并列，门槛按全量判。葡语 TS 第二版构建时去掉这些 CV 标签。ID
+      按 amphion-eval 对 lhotse 样本的命名 <数据集>@<版本>:<划分>:<id>。脚本 /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/pt_voice_check.py、register_voice_lists.py。
