@@ -1,0 +1,542 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: ami_ihm
+  version: hf-edinburghcstr-20261023-dev-v1-20261129
+  languages:
+  - en
+  tasks:
+  - asr
+  aliases: []
+  derived_from: ami_ihm@hf-edinburghcstr-20261023
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/ami_ihm/versions/hf-edinburghcstr-20261023-dev-v1-20261129/state.json
+    expected_bytes: 1004
+    sha256: 430c86ca2115b4f0d0a5a2eff32eb8348199d1e64accc4b90ce0d54c3d19bd66
+  - name: dev
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ami_ihm/versions/hf-edinburghcstr-20261023-dev-v1-20261129/records/dev.jsonl.gz
+    expected_bytes: 915812
+    sha256: 6ab57a9b38cfa80fc4fb44b386c30dcab3b065cf06283407490ad2c2b1cd7c3c
+    metadata:
+      record_count: 10709
+  - name: audio_index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ami_ihm/versions/hf-edinburghcstr-20261023-dev-v1-20261129/audio_index/audio-index.jsonl.gz
+    expected_bytes: 233509
+    sha256: a8c393d44f050fb4fd88eea78fc4b31144ae5eb13a35fda1d92df56872f5aeb0
+    metadata:
+      record_count: 13098
+  - name: duration_distribution
+    kind: statistics
+    root_alias: aidc_data
+    relative_path: datasets/ami_ihm/versions/hf-edinburghcstr-20261023-dev-v1-20261129/duration_distribution.json
+    expected_bytes: 164
+    sha256: c76208a3a91db8cf3447ebeded361c9654783dbe1c53f7bea1f1b61ec7a3cbc9
+  - name: dev_board_test_overlap
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ami_ihm/versions/hf-edinburghcstr-20261023-dev-v1-20261129/eval_isolation/dev-board-test-overlap.txt
+    expected_bytes: 131
+    sha256: a6367a83ff976c49b94cfe5670807b1bca1ffead657cd28b43a1680f4c297b79
+    metadata:
+      record_count: 3
+      description: dev 中与英文榜单测试集有句子重合的记录（同句、≥13 词连续相同或罕见短句整句包含）：3 条（ami 3），多为套话
+  - name: dev_seen_b1_same_sentence
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ami_ihm/versions/hf-edinburghcstr-20261023-dev-v1-20261129/eval_isolation/dev-seen-b1-same-sentence.txt
+    expected_bytes: 215713
+    sha256: 709de8723305223583bf79698bf4a415bfa0d8c6d48bdf6fd1ad12f4e721012e
+    metadata:
+      record_count: 4988
+      description: dev 中句子出现在 b1 训练来源（open-audio-llm-ts-robust runs/ts-robust-acp-20261015/configs/train-data-b1-decontam.yaml）里的记录（check_text.py eval）：4988 条，占 ≥6 词记录的 84.4%；最多的来源 ami_sdm@asr-20261014-punc-20261102-final-v1-20261120@train 4986、ami_sdm@turn-taking-20261014-utts-punc-20261102-final-v1-20261120@train_3spk 377
+  - name: train_exclude_ami_sdm_train_dev_meetings
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ami_ihm/versions/hf-edinburghcstr-20261023-dev-v1-20261129/eval_isolation/ami_sdm@asr-20261014-punc-20261102-final-v1-20261120@train.txt
+    expected_bytes: 177166
+    sha256: 536211d107170ab6de3fca7eb505c04ec6e58496fe63f2f095902b97c2f0f8ad
+    metadata:
+      record_count: 10138
+      description: ami_sdm@asr-20261014-punc-20261102-final-v1-20261120@train 中来自这 18 场 AMI dev 会议的训练记录：10138 条；训练时排除它们，本开发集才是没见过的
+  - name: train_exclude_ami_sdm_train_2spk_dev_meetings
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ami_ihm/versions/hf-edinburghcstr-20261023-dev-v1-20261129/eval_isolation/ami_sdm@turn-taking-20261014-utts-punc-20261102-final-v1-20261120@train_2spk.txt
+    expected_bytes: 21520
+    sha256: af0a17cc575ce07ca1741df9ac97ca4d4d16d554fd80b9786fcfc9c2b4768582
+    metadata:
+      record_count: 510
+      description: ami_sdm@turn-taking-20261014-utts-punc-20261102-final-v1-20261120@train_2spk 中来自这 18 场 AMI dev 会议的训练记录：510 条；训练时排除它们，本开发集才是没见过的
+  - name: train_exclude_ami_sdm_train_3spk_dev_meetings
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ami_ihm/versions/hf-edinburghcstr-20261023-dev-v1-20261129/eval_isolation/ami_sdm@turn-taking-20261014-utts-punc-20261102-final-v1-20261120@train_3spk.txt
+    expected_bytes: 127571
+    sha256: a264f3ae491ce8c3e09d0688a1eeed4edc3da27f4ed9a8affc6b1141576efcd5
+    metadata:
+      record_count: 3022
+      description: ami_sdm@turn-taking-20261014-utts-punc-20261102-final-v1-20261120@train_3spk 中来自这 18 场 AMI dev 会议的训练记录：3022 条；训练时排除它们，本开发集才是没见过的
+  - name: train_exclude_ami_sdm_train_neg_dev_meetings
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ami_ihm/versions/hf-edinburghcstr-20261023-dev-v1-20261129/eval_isolation/ami_sdm@turn-taking-20261014-utts-punc-20261102-final-v1-20261120@train_neg.txt
+    expected_bytes: 77014
+    sha256: 9342680305a9bd955a7de479767d6504fe8eafb48744322942804d33a964e408
+    metadata:
+      record_count: 1572
+      description: ami_sdm@turn-taking-20261014-utts-punc-20261102-final-v1-20261120@train_neg 中来自这 18 场 AMI dev 会议的训练记录：1572 条；训练时排除它们，本开发集才是没见过的
+  splits:
+    dev:
+      group: eval
+      artifacts:
+        records:
+        - dev
+        audio_index:
+        - audio_index
+        preparation_state:
+        - preparation_state
+      statistics:
+        records: 10709
+        duration_hours: 8.7333
+        duration_basis: sum of record durations
+        languages:
+          en: 10709
+  recipe_parameters:
+    duration_seconds: &id001
+    - 0.5
+    - 30.0
+    audio_policy: 源 parquet 的音频字节原样写成 WAV，记录按整段引用
+    duration_rounding: 记录 duration 向下取整到毫秒，不超出音频
+    source: HF edinburghcstr/ami ihm validation parquet（Kaldi 划分）
+    target: Kaldi 标注小写、去标记（written_punctuation_en.normalize_label），不加标点
+    counts:
+      'dropped: duration outside 0.5-30.0 s': 2389
+      kept: 10709
+      meetings: 18
+      source rows: 13098
+    duration_distribution:
+      dev:
+        count: 10709
+        hours: 8.7333
+        min: 0.5
+        p50: 2.15
+        p90: 6.36
+        p99: 10.11
+        max: 24.22
+        mean: 2.936
+  provenance:
+    snapshot_date: '2026-11-29'
+    summary: AMI IHM 开发集（榜单挑模型用）
+    description: AMI IHM 的 validation（Kaldi 划分，18 场会议：ES2011a-d、IB4001-4004、IB4010-4011、IS1008a-d、TS3004a-d），作英文榜单（Open ASR Leaderboard ami-cleaned）的开发集；榜单测试会议 EN2002a-d、ES2004a-d、IS1009a-d、TS3003a-d 都不在里面。0.5 秒以下的段（多是 mm/yeah 这类应答）不收。
+    license: CC-BY-4.0
+    owner: mingdong
+    requested_by: open-audio-llm-45（A 线英文榜单：用开发集挑模型，榜单测试集只在最后测一次）
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/board-en-dev-20261129
+    build_script: scripts/build_dev.py
+    eval_isolation: 评测隔离（2026-11-29）：18 场 dev 会议都不是榜单测试会议，与榜单测试集句子重合 3 条（套话）。但 b1 训练里的 ami_sdm@asr-20261014-punc-20261102-final-v1-20261120:train 和 turn-taking 各 split 收了这 18 场会议（远场 SDM 声道，同一段话），≥6 词记录中 84.4% 的句子在训练里出现过；ami_ihm final-v3 train 与 ts_real_train ami没有收。用 ami_sdm 训练过的模型在本开发集上的分数偏乐观，只宜同一训练数据的模型之间相互比较；要它没见过，训练时排除 train_exclude_ami_sdm_* 名单（asr train 10,138 条、turn-taking 5,104 条）。
+- schema_version: dataset-catalog/2.0
+  dataset_id: voxpopuli_en
+  version: hf-42f01879c780-dev-v1-20261129
+  languages:
+  - en
+  tasks:
+  - asr
+  aliases: []
+  derived_from: voxpopuli_en@hf-42f01879c780
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/voxpopuli_en/versions/hf-42f01879c780-dev-v1-20261129/state.json
+    expected_bytes: 1003
+    sha256: b0c17f4ba1ed33b9ad1d81b081446bda6b6daa4445b877860df472b897656ebc
+  - name: dev
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/voxpopuli_en/versions/hf-42f01879c780-dev-v1-20261129/records/dev.jsonl.gz
+    expected_bytes: 74922
+    sha256: 6c9a0160cb9c927b98768146fe5691bb8899e81e7d9c260644a78b92ff83d0be
+    metadata:
+      record_count: 701
+  - name: audio_index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/voxpopuli_en/versions/hf-42f01879c780-dev-v1-20261129/audio_index/audio-index.jsonl.gz
+    expected_bytes: 12857
+    sha256: 9747a36898fdfa9482993103df8327577b180ea5f6a59510604f70a3027abdd0
+    metadata:
+      record_count: 707
+  - name: duration_distribution
+    kind: statistics
+    root_alias: aidc_data
+    relative_path: datasets/voxpopuli_en/versions/hf-42f01879c780-dev-v1-20261129/duration_distribution.json
+    expected_bytes: 165
+    sha256: 9f48c91492e8c2d92905472424274b286cc639a617976bfa06040d259907a979
+  - name: dev_board_test_overlap
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/voxpopuli_en/versions/hf-42f01879c780-dev-v1-20261129/eval_isolation/dev-board-test-overlap.txt
+    expected_bytes: 0
+    sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+    metadata:
+      record_count: 0
+      description: dev 中与英文榜单测试集有句子重合的记录（同句、≥13 词连续相同或罕见短句整句包含）：0 条（无），多为套话
+  - name: dev_seen_b1_same_sentence
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/voxpopuli_en/versions/hf-42f01879c780-dev-v1-20261129/eval_isolation/dev-seen-b1-same-sentence.txt
+    expected_bytes: 101
+    sha256: 8729c089c1187d039c4c82327d2cbc33a16e90b6b6feee77abac4fa0295710dd
+    metadata:
+      record_count: 2
+      description: dev 中句子出现在 b1 训练来源（open-audio-llm-ts-robust runs/ts-robust-acp-20261015/configs/train-data-b1-decontam.yaml）里的记录（check_text.py eval）：2 条，占 ≥6 词记录的 0.3%；最多的来源 gigaspeech@train-punc-v1-20261102-final-v1-20261120@train 2
+  splits:
+    dev:
+      group: eval
+      artifacts:
+        records:
+        - dev
+        audio_index:
+        - audio_index
+        preparation_state:
+        - preparation_state
+      statistics:
+        records: 701
+        duration_hours: 1.9944
+        duration_basis: sum of record durations
+        languages:
+          en: 701
+  recipe_parameters:
+    duration_seconds: *id001
+    audio_policy: 源 parquet 的音频字节原样写成 WAV，记录按整段引用
+    duration_rounding: 记录 duration 向下取整到毫秒，不超出音频
+    source: HF facebook/voxpopuli en validation parquet
+    target: raw_text 按 final-v3 的 fix_raw 规则（em dash、引号、首字母、句末标点）；raw_text 为空时用 normalized_text
+    session_filter: 去掉与榜单 voxpopuli-cleaned-aa 测试记录同场次（YYYYMMDD-HHMM-PLENARY）的全部段
+    counts:
+      closing quote ' after a word (not s) removed: 13
+      'dropped: duration outside 0.5-30.0 s': 6
+      'dropped: session of a board test record': 1046
+      em dash after a word -> hyphen: 6
+      'empty raw_text: normalized_text used': 13
+      'final , ; : -> .': 8
+      final . added: 67
+      first letter capitalized: 64
+      kept: 701
+      other em dash -> comma: 0
+      quote mark ' removed: 2
+      sessions: 108
+      source rows: 1753
+    duration_distribution:
+      dev:
+        count: 701
+        hours: 1.9944
+        min: 0.66
+        p50: 8.94
+        p90: 19.24
+        p99: 27.14
+        max: 29.52
+        mean: 10.243
+  provenance:
+    snapshot_date: '2026-11-29'
+    summary: VoxPopuli 英文开发集（去掉榜单同场次）
+    description: VoxPopuli 英文 validation，作英文榜单 voxpopuli-cleaned-aa 的开发集。官方 validation 和 test 共用很多全会场次：1,753 段里 1,046 段与榜单测试记录同场次，整场去掉，剩 108 场、701 段。
+    license: CC0-1.0
+    owner: mingdong
+    requested_by: open-audio-llm-45（A 线英文榜单：用开发集挑模型，榜单测试集只在最后测一次）
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/board-en-dev-20261129
+    build_script: scripts/build_dev.py
+    eval_isolation: 评测隔离（2026-11-29）：dev：与榜单测试集句子重合 0 条；句子在 b1 训练里 2 条（0.3%）。与榜单测试集重合的都是套话，按录音无重合。
+- schema_version: dataset-catalog/2.0
+  dataset_id: spgispeech
+  version: hf-14e69dd3b80e-dev-v1-20261129
+  languages:
+  - en
+  tasks:
+  - asr
+  aliases: []
+  derived_from: spgispeech@hf-14e69dd3b80e-s
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/spgispeech/versions/hf-14e69dd3b80e-dev-v1-20261129/state.json
+    expected_bytes: 580
+    sha256: 07c742e1178f761887f3cc2591a137e45c1f8ca5d45e3792bb3197b78d24c23c
+  - name: dev
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/spgispeech/versions/hf-14e69dd3b80e-dev-v1-20261129/records/dev.jsonl.gz
+    expected_bytes: 1030818
+    sha256: e57aad9359dd1ebda921aabc9ad98cacb19a2b425394418787dd1ba351aa4138
+    metadata:
+      record_count: 13102
+  - name: audio_index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/spgispeech/versions/hf-14e69dd3b80e-dev-v1-20261129/audio_index/audio-index.jsonl.gz
+    expected_bytes: 170515
+    sha256: 19e2e21f18caafa5303386dcb0ffd22b74541f0032e58101c930709c25716079
+    metadata:
+      record_count: 13102
+  - name: duration_distribution
+    kind: statistics
+    root_alias: aidc_data
+    relative_path: datasets/spgispeech/versions/hf-14e69dd3b80e-dev-v1-20261129/duration_distribution.json
+    expected_bytes: 166
+    sha256: 90b596e9dc2bd8e46260bb9cb6a9b041db3f3d702f5f9aba0e2d5639e60ac447
+  - name: dev_board_test_overlap
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/spgispeech/versions/hf-14e69dd3b80e-dev-v1-20261129/eval_isolation/dev-board-test-overlap.txt
+    expected_bytes: 5735
+    sha256: 5962721aa5451cdcd703a6e047309585a11dae751816c97d3d7222c0b6f37746
+    metadata:
+      record_count: 143
+      description: dev 中与英文榜单测试集有句子重合的记录（同句、≥13 词连续相同或罕见短句整句包含）：143 条（spgispeech 202），多为套话
+  - name: dev_seen_b1_same_sentence
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/spgispeech/versions/hf-14e69dd3b80e-dev-v1-20261129/eval_isolation/dev-seen-b1-same-sentence.txt
+    expected_bytes: 360
+    sha256: cbb78e923e516f68dcd39c8be992c16ffdc4c74b188d712c60e809a1f09b28ff
+    metadata:
+      record_count: 9
+      description: dev 中句子出现在 b1 训练来源（open-audio-llm-ts-robust runs/ts-robust-acp-20261015/configs/train-data-b1-decontam.yaml）里的记录（check_text.py eval）：9 条，占 ≥6 词记录的 0.1%；最多的来源 spgispeech@hf-14e69dd3b80e-s-final-v3-20261127-musci-kd-v1-20261127@train 7、earnings22@github-c05ab6fd8b4b-final-v3-20261125@train 1
+  splits:
+    dev:
+      group: eval
+      artifacts:
+        records:
+        - dev
+        audio_index:
+        - audio_index
+        preparation_state:
+        - preparation_state
+      statistics:
+        records: 13102
+        duration_hours: 33.3166
+        duration_basis: sum of record durations
+        languages:
+          en: 13102
+  recipe_parameters:
+    duration_seconds: *id001
+    audio_policy: 源 parquet 的音频字节原样写成 WAV，记录按整段引用
+    duration_rounding: 记录 duration 向下取整到毫秒，不超出音频
+    source: HF kensho/spgispeech@14e69dd3b80e dev/validation-00000-of-00003.parquet
+    target: transcript 原样
+    counts:
+      calls: 396
+      kept: 13102
+      source rows: 13102
+    duration_distribution:
+      dev:
+        count: 13102
+        hours: 33.3166
+        min: 5.01
+        p50: 8.88
+        p90: 13.11
+        p99: 14.79
+        max: 15.0
+        mean: 9.154
+  provenance:
+    snapshot_date: '2026-11-29'
+    summary: SPGISpeech 1.0 开发集（dev 三分之一）
+    description: SPGISpeech 1.0 dev 的第一个分片（三个之一，13,102 段 / 396 通电话），作英文榜单 spgispeech 的开发集；没有榜单测试集的通话（按 call id 比）。整个 dev 约 3.9 万段，挑模型用一个分片已经足够。
+    license: Kensho SPGISpeech（非商用研究许可，见 HF kensho/spgispeech）
+    owner: mingdong
+    requested_by: open-audio-llm-45（A 线英文榜单：用开发集挑模型，榜单测试集只在最后测一次）
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/board-en-dev-20261129
+    build_script: scripts/build_dev.py
+    eval_isolation: 评测隔离（2026-11-29）：dev：与榜单测试集句子重合 143 条；句子在 b1 训练里 9 条（0.1%）。与榜单测试集重合的都是套话，按录音无重合。
+- schema_version: dataset-catalog/2.0
+  dataset_id: urgent2024
+  version: hf-231e45142538
+  languages:
+  - en
+  tasks:
+  - asr
+  aliases: []
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/urgent2024/versions/hf-231e45142538/state.json
+    expected_bytes: 584
+    sha256: e63bea2b3ee3ac4dd76a452792f92dfdab49eae7f9e50b7d8eaffdad8395c651
+  - name: validation
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/urgent2024/versions/hf-231e45142538/records/validation.jsonl.gz
+    expected_bytes: 35777
+    sha256: ed104f5fd4518bb005bdf7fde08d3f5d9008885dcb5efcea5eeb2ab29b62def4
+    metadata:
+      record_count: 631
+  - name: validation_clean
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/urgent2024/versions/hf-231e45142538/records/validation_clean.jsonl.gz
+    expected_bytes: 36019
+    sha256: da9fff9319dd7ea6b1c0c490481345d152f33b25c62b66be36020bbf45b59b98
+    metadata:
+      record_count: 631
+  - name: audio_index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/urgent2024/versions/hf-231e45142538/audio_index/audio-index.jsonl.gz
+    expected_bytes: 18532
+    sha256: 6556a655ab330e5525a4eab15c05378a29b8cf2ae51ea48b191acd7dcccf6f44
+    metadata:
+      record_count: 1262
+  - name: duration_distribution
+    kind: statistics
+    root_alias: aidc_data
+    relative_path: datasets/urgent2024/versions/hf-231e45142538/duration_distribution.json
+    expected_bytes: 341
+    sha256: 7dc7ca43938bf6dfd3f2f7258397c02b9afd926c16291c891af414d3a702ba9a
+  - name: validation_board_test_overlap
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/urgent2024/versions/hf-231e45142538/eval_isolation/validation-board-test-overlap.txt
+    expected_bytes: 24
+    sha256: 0f444faa48549e6f4f7c071d41958b1f48a9cb71835715be07bfb34e156d37ad
+    metadata:
+      record_count: 1
+      description: validation 中与英文榜单测试集有句子重合的记录（同句、≥13 词连续相同或罕见短句整句包含）：1 条（librispeech-test-clean 1），多为套话
+  - name: validation_seen_b1_same_sentence
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/urgent2024/versions/hf-231e45142538/eval_isolation/validation-seen-b1-same-sentence.txt
+    expected_bytes: 3597
+    sha256: 1edce23d84fbaddfaae7506ac4d543d452cb4bf064e2266f56157802a5058636
+    metadata:
+      record_count: 150
+      description: validation 中句子出现在 b1 训练来源（open-audio-llm-ts-robust runs/ts-robust-acp-20261015/configs/train-data-b1-decontam.yaml）里的记录（check_text.py eval）：150 条，占 ≥6 词记录的 28.1%；最多的来源 common_voice_en@train-punc-v1-20261102-final-v1-20261120@train 142、vitw@2m-20261013-final-v1-20261120@train 77
+  - name: validation_clean_board_test_overlap
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/urgent2024/versions/hf-231e45142538/eval_isolation/validation_clean-board-test-overlap.txt
+    expected_bytes: 30
+    sha256: bc7ae285189839146317074b39854be1c5729a9c9c6ecf2b5055f42c55d7b8f5
+    metadata:
+      record_count: 1
+      description: validation_clean 中与英文榜单测试集有句子重合的记录（同句、≥13 词连续相同或罕见短句整句包含）：1 条（librispeech-test-clean 1），多为套话
+  - name: validation_clean_seen_b1_same_sentence
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/urgent2024/versions/hf-231e45142538/eval_isolation/validation_clean-seen-b1-same-sentence.txt
+    expected_bytes: 4497
+    sha256: 82c0f51648e67c5061009ae1bd691578c425c429696d289e8dd665cd11464617
+    metadata:
+      record_count: 150
+      description: validation_clean 中句子出现在 b1 训练来源（open-audio-llm-ts-robust runs/ts-robust-acp-20261015/configs/train-data-b1-decontam.yaml）里的记录（check_text.py eval）：150 条，占 ≥6 词记录的 28.1%；最多的来源 common_voice_en@train-punc-v1-20261102-final-v1-20261120@train 142、vitw@2m-20261013-final-v1-20261120@train 77
+  - name: validation_seen_b1
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/urgent2024/versions/hf-231e45142538/eval_isolation/seen-validation.txt
+    expected_bytes: 3692
+    sha256: cae53ade0432134b848b23a0cb8709f7a34db2c874e0973392c0cba13fcaac4c
+    metadata:
+      record_count: 154
+      description: validation 中被 b1 训练数据看过的记录（文本相同或与训练音频相同）：154 条；R4 开发集印证用其余记录
+  - name: validation_seen_audio_b1
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/urgent2024/versions/hf-231e45142538/eval_isolation/seen-audio-validation.txt
+    expected_bytes: 3358
+    sha256: 3214aa6a49e62a63d26d0c82a80551dfe3067ffb505c59173fb49ee54d7f518f
+    metadata:
+      record_count: 140
+      description: validation 中被 b1 训练数据看过的记录（与训练里的 Common Voice clip 是同一音频）：140 条；R4 开发集印证用其余记录
+  - name: validation_clean_seen_b1
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/urgent2024/versions/hf-231e45142538/eval_isolation/seen-validation_clean.txt
+    expected_bytes: 4616
+    sha256: 82bd749e1065d6aaff93a4e161fac5b414c7d25f5405111ed5dd62db6999c9b1
+    metadata:
+      record_count: 154
+      description: validation_clean 中被 b1 训练数据看过的记录（文本相同或与训练音频相同）：154 条；R4 开发集印证用其余记录
+  - name: validation_clean_seen_audio_b1
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/urgent2024/versions/hf-231e45142538/eval_isolation/seen-audio-validation_clean.txt
+    expected_bytes: 4198
+    sha256: 5e420710ed304015ab76767b232c905e38c126a17ce5c71acf962f927175c295
+    metadata:
+      record_count: 140
+      description: validation_clean 中被 b1 训练数据看过的记录（与训练里的 Common Voice clip 是同一音频）：140 条；R4 开发集印证用其余记录
+  splits:
+    validation:
+      group: eval
+      artifacts:
+        records:
+        - validation
+        audio_index:
+        - audio_index
+        preparation_state:
+        - preparation_state
+      statistics:
+        records: 631
+        duration_hours: 0.9841
+        duration_basis: sum of record durations
+        languages:
+          en: 631
+    validation_clean:
+      group: eval
+      artifacts:
+        records:
+        - validation_clean
+        audio_index:
+        - audio_index
+        preparation_state:
+        - preparation_state
+      statistics:
+        records: 631
+        duration_hours: 0.9841
+        duration_basis: sum of record durations
+        languages:
+          en: 631
+  recipe_parameters:
+    source: HF urgent-challenge/urgent2024_official@231e45142538 data/validation
+    target: transcript 原样；transcript 为 <not-available> 的 369 条不收
+    audio_policy: noisy_audio / clean_audio 的 WAV 字节原样写出（8–48 kHz），记录按整段引用
+    splits: validation = 加噪，validation_clean = 配对的干净语音；同一批 ID 和 target
+    counts:
+      'dropped: transcript <not-available>': 369
+      kept: 631
+      source rows: 1000
+    duration_distribution:
+      validation:
+        count: 631
+        hours: 0.9841
+        min: 0.36
+        p50: 5.43
+        p90: 9.0
+        p99: 17.03
+        max: 20.35
+        mean: 5.615
+      validation_clean:
+        count: 631
+        hours: 0.9841
+        min: 0.36
+        p50: 5.43
+        p90: 9.0
+        p99: 17.03
+        max: 20.35
+        mean: 5.615
+  provenance:
+    snapshot_date: '2026-11-29'
+    summary: URGENT 2024 官方验证集（加噪与干净）
+    description: URGENT 2024 语音增强挑战的官方验证集（validation 阶段，1,000 条仿真样本），作英文榜单 urgent24 / urgent24-clean（同一挑战的 non-blind test）的开发集。转写为 <not-available> 的 369 条没有 ASR 标注，不收，剩 631 条。源语音和噪声来源见 HF README（LibriVox/DNS5、LibriTTS、CommonVoice 11、VCTK、YouTube 等）。
+    license: CC-BY-NC-SA-4.0
+    owner: mingdong
+    requested_by: open-audio-llm-45（A 线英文榜单：用开发集挑模型，榜单测试集只在最后测一次）
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/board-en-dev-20261129
+    build_script: scripts/build_urgent_val.py
+    eval_isolation: 评测隔离（2026-11-29）：与英文榜单 URGENT24（同一挑战的 non-blind test）无重合：干净语音指纹无匹配、无相同句子。与 b1 训练数据：631 条中 140 条的干净语音就是 Common Voice 英文 train 的原 clip（指纹对齐 ≥7 或波形相关 ≥0.3，偏移 0；训练里还有 hw_sft 45、hard_hw_sft 7、vitw 增强版 65 条副本，TS 场景池中作干扰约 350 次、目标约 19 次），另 14 条只是文本相同；b1 的 exclude_records 没有排掉它们（名单是按测试集做的）。开发集印证用去掉 seen 名单后的 477 条。训练侧排除名单（可选）在运行目录 check/val-exclude/。
