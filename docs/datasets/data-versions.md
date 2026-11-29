@@ -273,13 +273,16 @@ AR 眼镜嘈杂餐厅多人对话（EasyCom）
 
 Emilia2 英文对话的说话人日志伪标签
 
-语言：en · 任务：diarization、带说话人标注的语音识别
+语言：en · 任务：语音识别、diarization、带说话人标注的语音识别
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [emilia2_en_dialogue_diarize@moss-transcribe-diarize-0.9B](../../catalog/emilia2_en_dialogue_diarize.yaml#L3) | — | 未登记 | 没有 |
+| [emilia2_en_dialogue_diarize@moss-transcribe-diarize-0.9B-task31-clips-v1-20261129](../../catalog/emilia2_en_dialogue_diarize.yaml#L140) | — | 未登记 | 没有 |
 
-- `emilia2_en_dialogue_diarize@moss-transcribe-diarize-0.9B`：Emilia2 m4a-128k 英文对话（≥120 秒，共 139,933 条 / 25,000 h）按录音抽约 8,000 h，流程同 emilia2_zh_dialogue_diarize@moss-transcribe-diarize-0.9B：本地 MOSS-Transcribe-Diarize 0.9B 整条打说话人和文本，粗筛 ≥2 人且每人 ≥5 秒；在停顿处切 30–120 秒窗口，Qwen3-ASR-1.7B 英文整窗核对（WER ≤ 15%，不计重叠处），与 Emilia2 自带的带时间短句比对说话人（拆分比例 ≤ 0.2），被并人的窗口剔除。Emilia2 英文对话自带的整段文本没有逐轮时间，带时间的短句只覆盖约 44% 的音频，所以要重新打。音频引用 emilia2@extracted-enzh-flac16k-20261012 的 16 kHz FLAC。构建中
+- `emilia2_en_dialogue_diarize@moss-transcribe-diarize-0.9B`：Emilia2 m4a-128k 英文对话（≥120 秒，共 139,933 段 / 24,995.9 h）按录音随机抽 8,000.9 h（16,703 条录音、44,992 段）， 流程同 emilia2_zh_dialogue_diarize@moss-transcribe-diarize-0.9B：本地 MOSS-Transcribe-Diarize 0.9B 整段打说话人和文本， 粗筛 ≥2 人且每人 ≥5 秒（保留 7,771.3 h）；在停顿处切 30–120 秒窗口（281,816 个 / 7,762.1 h），按窗口整体保留或丢弃： Qwen3-ASR-1.7B 英文整窗识别，两边先统一写法（标点当词界，再过 whisper EnglishTextNormalizer）后 WER ≤ 15%（不计重叠处）， 拒 6,284 窗 / 156.9 h；与 Emilia2 自带的带时间短句比对说话人，拆分比例 ≤ 0.2，拒 1,971 窗 / 54.4 h；Qwen 输出循环 602 窗 / 16.3 h， 其他 75 窗 / 3.6 h。保留窗口里一个 MOSS 说话人覆盖两个及以上 Emilia2 说话人的（并人）11,733 窗 / 334.3 h 导出时直接丢弃， 不另列排除名单。Emilia2 英文对话自带的整段文本没有逐轮时间，带时间的短句只覆盖约 44% 的音频，所以要重新打。 记录按 cut_id + start/duration 引用 16 kHz FLAC。已知局限：约 11% 的窗口只有一个说话人；伪标签本身有错 （试跑抽样：文字核对误杀约 25%，说话人检查和并人检查的样本约一半是 MOSS 的错、一半是 Emilia2 的错）。 与 emilia2@tts-unified-v0.1、emilia2_short 同源，可按 recording_id 对应；如需留验证/测试集，请两边一起排除
+- `emilia2_en_dialogue_diarize@moss-transcribe-diarize-0.9B-task31-clips-v1-20261129`：交给 open-audio-llm 71（任务 31 对话 KL 流）和 45（A 线方案 B）的 task31-dialog-real-en 清单，每段一条记录， 音频按 cut_id + start/duration 引用来源版本的 16 kHz FLAC，目标是交付的文本（不带说话人标签）。片段从一个说话人开始说话处起 （前 0.1 秒没人说话），opening_s（到另一人 ≥1 秒的发言开始，不计更短的附和）在 10–25 秒或 3–10 秒，两档 7:3； 片段 30–60 秒，止于没有别的轮跨过的轮尾，其他人共说 ≥3 秒，同一录音的片段互不重叠。文本按 en-v1：各轮按时间用空格拼接， 同一人相邻的轮次先接起来，只在换人处和片段结尾补 . ? !（原本没有时才补），没有跑标点学生模型，数字保持 MOSS 的写法 （阿拉伯数字和英文单词混用，不做 ITN）。伪标签本身有错，45 和 71 都只算 KL、不算 CE
+- 含派生版本（与源数据可能重叠）
 
 ### emilia_en
 
