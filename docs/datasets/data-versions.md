@@ -2571,15 +2571,17 @@ Emilia2 长音频合成的 2/3 人目标说话人混合
 
 ### emilia2_short
 
-Emilia2 中英短音频普通转写
+A 线英文合成对话（Emilia2 短句拼接）
 
 语言：en、zh · 任务：语音识别
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
+| [dialog_synth_en@v1-20261129](../../catalog/aline_turn_taking_v1.yaml#L112) | — | 未登记 | 没有 |
 | [emilia2_short@short-20261014](../../catalog/amphionasr_v4.yaml#L2458) | 5,102.9 | 已登记 | 没有 |
 | [emilia2_short@short-lance-20261023-final-v4-20261127](../../catalog/text_final_v4.yaml#L2795) | 5,096.7 | 已登记 | 没有 |
 
+- `dialog_synth_en@v1-20261129`：用 emilia2_short final-v4 train_en 的真实单人短句拼成的英文多人对话，每段 2 或 3 个说话人（3 人概率 0.3），只配不同录音的说话人。S1 先说整句直到开场时长 U(3,25) s，之后每轮 1–2 句、同一人不连说，直到 U(30,60) s；每人音量 U(-6,0) dB，句间 U(0.15,0.8) s，底噪 -45 dB。每个说话人的句子不放回抽取。目标是各句 final-v4 文本按时间顺序用空格连接（不改写）。由 open-audio-llm-45 渲染，数据侧登记
 - `emilia2_short@short-20261014`：Emilia2 已抽出的 m4a-128k short。每条短音频是一条普通转写，只保留语言标签为纯中文或纯英文、时长 0.5～30 秒的片段。不使用 m4a-64k 和 asmr
 - `emilia2_short@short-lance-20261023-final-v4-20261127`：emilia2_short@short-lance-20261023 的训练文本终版 v4：在 emilia2_short@short-lance-20261023-final-v2-20261123 上补做数字写成阿拉伯数字（规则 9，zh-num-v1）131,373 条，value 107,948 处、digits 28,390 处、latin 24,117 处、date 11,858 处、percent 7,624 处、decimal 7,176 处、time 6,028 处，按 audio-data-contract docs/reference/training-text.md（v4）。同一行里的场景文本跟着 target 改，热词表的词各自转换（原样出现在 target 里的不动）；其余字段、录音清单和音频照旧，引用起点版本的产物
 - 含派生版本（与源数据可能重叠）

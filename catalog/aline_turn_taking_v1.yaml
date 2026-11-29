@@ -108,3 +108,119 @@
       'no token check, gap <= 1.0 s (request as written)': 604 windows / 2.96 h
       'clean, gap <= 2.0 s': 868 windows / 4.53 h
       'clean, any gap': 1075 windows / 5.99 h
+
+- schema_version: dataset-catalog/2.0
+  dataset_id: dialog_synth_en
+  version: v1-20261129
+  languages:
+  - en
+  tasks:
+  - asr
+  aliases: []
+  derived_from: emilia2_short@short-lance-20261023-final-v4-20261127
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/dialog_synth_en/versions/v1-20261129/state.json
+    expected_bytes: 564
+    sha256: 29d75a49f5becdd7e20048c80ccc63d0eea50ac4e09c00ec15a4c5ed9c1991ad
+  - name: train
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/dialog_synth_en/versions/v1-20261129/records/train.jsonl.gz
+    expected_bytes: 9374187
+    sha256: 433d7304d3340d520c6ec08631de348ec81f118855b69c4b2fd5877a9382a670
+    metadata:
+      record_count: 20000
+  - name: audio_index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/dialog_synth_en/versions/v1-20261129/audio_index/audio-index.jsonl.gz
+    expected_bytes: 322306
+    sha256: b81dc90ea19f3c19037dc34a69e18993c9bc683b0069e8a0dbd377c0405fd6d8
+    metadata:
+      record_count: 20000
+  - name: manifest
+    kind: jsonl-metadata
+    root_alias: aidc_data
+    relative_path: datasets/dialog_synth_en/versions/v1-20261129/manifest.jsonl
+    expected_bytes: 28740856
+    sha256: 09c3a57087ec0664840551988f9e37ec16aba7a5eee8e4d3d7ecec50b148d508
+    metadata:
+      record_count: 20000
+  - name: render_summary
+    kind: json-metadata
+    root_alias: aidc_data
+    relative_path: datasets/dialog_synth_en/versions/v1-20261129/summary.json
+    expected_bytes: 364
+    sha256: c31888e24f635e4fb2a27efd868682fd825acf3bbea070eefcf23df7a3a84e90
+  - name: duration_distribution
+    kind: statistics
+    root_alias: aidc_data
+    relative_path: datasets/dialog_synth_en/versions/v1-20261129/duration_distribution.json
+    expected_bytes: 140
+    sha256: c851478b1e672fe82a92adfd0556b705be9c36dcd5a3203890904e052e02ca96
+  - name: record_index
+    kind: lance-record-index
+    root_alias: aidc_data
+    relative_path: datasets/dialog_synth_en/versions/v1-20261129/record_index/index.json
+    expected_bytes: 722
+    sha256: e9c14085d55a7a1886b938f795fd092b1270135331ff965c0d78a3fb4d0a709b
+    metadata:
+      snapshot_version: 13
+      rows: 20000
+      schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  splits:
+    train:
+      group: train
+      artifacts:
+        records:
+        - train
+        audio_index:
+        - audio_index
+        preparation_state:
+        - preparation_state
+        records_lance:
+        - record_index
+      statistics:
+        records: 20000
+        duration_hours: 285.7862
+        duration_basis: sum of record durations
+        languages:
+          en: 20000
+  provenance:
+    owner: mingdong
+    summary: A 线英文合成对话（Emilia2 短句拼接）
+    source: emilia2_short@short-lance-20261023-final-v4-20261127:train_en
+    snapshot_date: '2026-11-29'
+    synthetic: partial
+    method: 71 Dialogues rules (oal-clean-teacher b47ed17 DIALOG_*) over real single-speaker utterances
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/dialog-synth-en-20261129
+    build_script: build_records.py（记录和核对）；渲染为 open-audio-llm-ts-robust runs/ts-robust-acp-20261015/scripts/render_dialog_synth_en.py
+    description: 用 emilia2_short final-v4 train_en 的真实单人短句拼成的英文多人对话，每段 2 或 3 个说话人（3 人概率 0.3），只配不同录音的说话人。S1
+      先说整句直到开场时长 U(3,25) s，之后每轮 1–2 句、同一人不连说，直到 U(30,60) s；每人音量 U(-6,0) dB，句间 U(0.15,0.8) s，底噪 -45
+      dB。每个说话人的句子不放回抽取。目标是各句 final-v4 文本按时间顺序用空格连接（不改写）。由 open-audio-llm-45 渲染，数据侧登记。
+    requested_by: open-audio-llm A 线（open-audio-llm-45 会话，2026-11-29，方案 B：英文纯 ASR 换人流）
+    quality_status: 全部 20,000 条核对通过：16 kHz 单声道、长度与清单一致，文本等于来源句目标的拼接，来源句不在公开测试去重名单和 exclude_records_non_target_script
+      里，说话人来自不同录音。开场 ≥10 s 占 83.1%；开场按整句加到超过目标为止，超过 25 s 的 3,781 段（18.9%）。
+  recipe_parameters:
+    dialog_seconds: [30.0, 60.0]
+    opening_seconds: [3.0, 25.0]
+    gap_seconds: [0.15, 0.8]
+    three_speaker_probability: 0.3
+    level_db: [-6.0, 0.0]
+    floor_db: -45.0
+    utterance_draw: without replacement per speaker
+    speaker_filter: 说话人的任何一句里有非拉丁字母就整个说话人不用（剩 51,747 人）；去掉公开测试去重名单 decontam-public-test-v1-20261124-v99a 的 284 句
+    counts:
+      dialogues: 20000
+      2 speakers: 13973
+      3 speakers: 6027
+      speakers used: 30345
+      utterances used: 184313
+      distinct utterances: 163118
+    duration_seconds:
+      p50: 51.1
+      p90: 65.27
+      max: 112.25
