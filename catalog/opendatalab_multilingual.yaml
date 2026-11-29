@@ -229,7 +229,7 @@
   provenance:
     retired:
       date: '2026-11-18'
-      reason: /workspace/data 上的本地副本已删除以释放空间（30 天以上无人读写，没有其他版本引用）；完整备份在 COS amphion-audio-backup-1373259071:audio-data-contract/datasets/opendatalab_multilingual/，删除前按路径与大小逐个文件核对一致。需要时用 ab pull 恢复到原路径，再去掉本标记。记录见 /workspace/data/migration/offload-20261118-unused-raw-datasets/
+      reason: /workspace/data 上的本地副本已删除以释放空间（30 天以上无人读写，没有其他版本引用）；完整备份在 COS amphion-audio-backup-1373259071:audio-data-contract/datasets/opendatalab_multilingual/，删除前按路径与大小逐个文件核对一致。需要时用 ab pull 恢复到原路径，再去掉本标记。记录见 /workspace/data/migration/offload-20261118-unused-raw-datasets/。2026-11-28 ar/ 已从 COS 恢复到原路径（source/computer-2-20261009/ar/），opendatalab_multilingual@ar-train-v1-20261128 的录音清单直接引用其中的 WAV，不能再删除；其他 7 个语种仍只在 COS，所以本版本仍标为 retired。
     summary: 8 个语种的语音识别数据（OpenDataLab）
     status: complete
     synthetic: none

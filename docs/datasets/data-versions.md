@@ -2862,9 +2862,12 @@ Open ASR 榜公开测试集的 HF 快照
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
+| [opendatalab_multilingual@ar-train-v1-20261128](../../catalog/ar_train_v1.yaml#L795) | 1,038.0 | 已登记 | 没有 |
 | [opendatalab_multilingual@computer-2-20261009](../../catalog/opendatalab_multilingual.yaml#L1) | 8,588.2 | 已登记 | `amphion-audio-backup-1373259071:computer-2/audio/`（原始数据）、`amphion-audio-backup-1373259071:opendatalab-multilingual/`（原始数据） |
 
+- `opendatalab_multilingual@ar-train-v1-20261128`：OpenDataLab 阿拉伯语训练版本：opendatalab_multilingual@computer-2-20261009 的 ar（ar-all.jsonl，16 kHz 单声道 WAV，录音清单直接指向源 WAV；源 ar 目录 2026-11-28 从 COS 恢复）。去掉阿拉伯语评测集（ar-eval-v1-20261127）的 Common Voice 24.0 / 17.0 dev+test 说话人（1,081 人），以及去元音符号、统一 alef / ya / ta marbuta、去标点后与评测句相同的句子（37,204 句：CV 24.0 dev/test、MGB-2 dev/test、FLEURS test、Casablanca、CV 17.0 test）；时长 0.3–30 秒。Qwen3-ASR-1.7B + whisper-large-v3 双引擎清洗（consensus-v9：阿拉伯语按 AmphionEval 原生打分口径统一写法后再比较），先抽样试跑、看过被拒样本。原转写同 MASC 规整过（hamza 写成光 alef、词尾 ة 写成 ه、没有标点）：先按两个引擎的写法还原拼写再按同一规则重判（还原 1,550,685 个词，重判后多保留 2,324 句），没有引擎依据的词尾 ه 按词表改为 ة（27,489 处；词表取第一批最终文本与 OpenDataLab 全部引擎输出）；ى 按原文（试跑里改写 ى 多出错）。训练文本 ar-v1：去元音符号与延长符、东阿拉伯数字改西式、阿拉伯标点（، ؛ ؟）且句末有标点，与 AmphionEval 原生打分口径一致；含波斯 / 乌尔都字母的行（ar-4）和含阿拉伯、拉丁以外文字的行（ar-5）去掉。保留 345,656 句 / 1037.96 h（源 346,828 句 / 1039.47 h）。许可：发布方没有写明（opendatalab_multilingual@computer-2-20261009 未登记许可）；用户 2026-11-28 决定使用，风险自担。只含清洗通过的行；custom.hotwords 是 Qwen3.8-27B 标的热词（92,192 句有），custom.source_text 是规整前的原文。规则、试跑与质检见 run_dir README 和 finalize-v2.json
 - `opendatalab_multilingual@computer-2-20261009`：OpenDataLab 多语言语音识别数据，8 个语种（ar 阿拉伯语、cs 捷克语、hu 匈牙利语、ko 韩语、ru 俄语、sr 塞尔维亚语、th 泰语、vi 越南语），每语种约 1000 小时。16 kHz 单声道 WAV 切片，每个语种一份 JSONL 清单（id、audio.path/duration/snr、text.content/lang、pjwk_cates 内容分类）。清单中 audio.path 相对于本版本目录。不分 train/dev/test
+- 含派生版本（与源数据可能重叠）
 
 ### real_t
 
