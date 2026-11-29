@@ -39,10 +39,12 @@ AMI 英文会议的近讲耳麦版
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [ami_ihm@hf-edinburghcstr-20261023](../../catalog/ami_ihm.yaml#L1) | 95.5 | 已登记 | 没有 |
+| [ami_ihm@hf-edinburghcstr-20261023-dev-v1-20261129](../../catalog/aline_board_dev_v1.yaml#L1) | — | 未登记 | 没有 |
 | [ami_ihm@hf-edinburghcstr-20261023-final-v3-20261125](../../catalog/text_final_v3.yaml#L439) | — | 未登记 | 没有 |
 | [ami_ihm@hf-edinburghcstr-20261023-final-v3-20261125-musci-kd-v1-20261127](../../catalog/aline_musci_kd_v1.yaml#L67) | — | 未登记 | 没有 |
 
 - `ami_ihm@hf-edinburghcstr-20261023`：AMI 会议语料的近讲耳麦（IHM）版本：英文 16 kHz 单声道，按 Kaldi AMI s5 切句、文本大写归一化，带会议、说话人和耳麦编号。train / dev / test 分别 108502、13098、12643 句，共 95.5 小时，会议划分与 Kaldi full-corpus-ASR 一致。本机已有 AMI 单远场麦克风版 `ami_sdm`，可与这份近讲版对照近场和远场
+- `ami_ihm@hf-edinburghcstr-20261023-dev-v1-20261129`：AMI IHM 的 validation（Kaldi 划分，18 场会议：ES2011a-d、IB4001-4004、IB4010-4011、IS1008a-d、TS3004a-d），作英文榜单（Open ASR Leaderboard ami-cleaned）的开发集；榜单测试会议 EN2002a-d、ES2004a-d、IS1009a-d、TS3003a-d 都不在里面。0.5 秒以下的段（多是 mm/yeah 这类应答）不收
 - `ami_ihm@hf-edinburghcstr-20261023-final-v3-20261125`：AMI 会议近讲耳麦 train 的训练文本终版，直接按训练文本规范 v3 建，供 open-audio-llm A 线（英文榜单版）训练。Kaldi s5 的全大写无标点文本经 en-v1 学生模型补标点和大小写（规则 2），输出改了词的按原词只补句末标点；词、口语重复和语气词都保留。dev、test 会议不在 train 里（Kaldi 划分）。不足 0.5 秒的段（22,081 条、1.95 h，几乎都是 yeah、mm-hmm 这类单字附和）不收；0.5 秒以上的单字附和仍有 1.3 万条。wav 从 parquet 原样落盘（32 位浮点，16 kHz）
 - `ami_ihm@hf-edinburghcstr-20261023-final-v3-20261125-musci-kd-v1-20261127`：A 线序列级蒸馏：ami_ihm@hf-edinburghcstr-20261023-final-v3-20261125 的随机子集，目标换成 Musci 的贪心解码（与参考的榜单归一化 WER > 0.3 的丢弃，按 A 线去重清单排除），音频不变
 - 含派生版本（与源数据可能重叠）
@@ -742,16 +744,18 @@ LibriSpeech 混合的目标说话人数据
 
 ### spgispeech
 
-SPGISpeech 1.0 S train 原始下载
+SPGISpeech 1.0 开发集（dev 三分之一）
 
 语言：en · 任务：语音识别
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
+| [spgispeech@hf-14e69dd3b80e-dev-v1-20261129](../../catalog/aline_board_dev_v1.yaml#L255) | — | 未登记 | 没有 |
 | [spgispeech@hf-14e69dd3b80e-s](../../catalog/spgispeech.yaml#L3) | — | 未登记 | 没有 |
 | [spgispeech@hf-14e69dd3b80e-s-final-v3-20261127](../../catalog/spgispeech.yaml#L48) | — | 未登记 | 没有 |
 | [spgispeech@hf-14e69dd3b80e-s-final-v3-20261127-musci-kd-v1-20261127](../../catalog/aline_musci_kd_v1.yaml#L388) | — | 未登记 | 没有 |
 
+- `spgispeech@hf-14e69dd3b80e-dev-v1-20261129`：SPGISpeech 1.0 dev 的第一个分片（三个之一，13,102 段 / 396 通电话），作英文榜单 spgispeech 的开发集；没有榜单测试集的通话（按 call id 比）。整个 dev 约 3.9 万段，挑模型用一个分片已经足够
 - `spgispeech@hf-14e69dd3b80e-s`：Kensho（S&P Global）SPGISpeech 1.0 的 S 配置 train：2007–2020 年上市公司财报电话会议切成 5–15 秒的单人片段，77,073 段、196.2 小时，16 kHz 单声道。转写是 S&P Global 的专业转写，按编辑规范写成书面形式（大小写、标点、非标准词书面化），口吃和语气词大多删掉。数据有访问门控，用户 2026-11-27 用 HF 账号接受了条款：仅限非商业研究，不得再分发。只下载了 S 的 train（6 个 parquet）；validation、test 没下（榜单 test 在 open_asr_leaderboard 副本里）
 - `spgispeech@hf-14e69dd3b80e-s-final-v3-20261127`：spgispeech@hf-14e69dd3b80e-s 的 train 按训练文本规范 v3 建的训练版本，供 open-audio-llm A 线（英文榜单版）用 Musci 做序列级蒸馏，学榜单 SPGISpeech test 的整理稿写法（Musci 在 SPGISpeech 2.0 音频上按逐字写，只在与 test 同分布的 1.0 音频上按整理稿写）。目标是 S&P Global 转写原文（规则 2 只补句首大写和句末标点）。与榜单 test 句子文本近乎相同的记录在 metadata.spgispeech1_test_ids 标出，训练配方按它排除。Kensho 条款：仅限非商业研究
 - `spgispeech@hf-14e69dd3b80e-s-final-v3-20261127-musci-kd-v1-20261127`：A 线序列级蒸馏：spgispeech@hf-14e69dd3b80e-s-final-v3-20261127 的随机子集，目标换成 Musci 的贪心解码（与参考的榜单归一化 WER > 0.3 的丢弃，按 A 线去重清单排除），音频不变
@@ -786,6 +790,18 @@ TAL 英语语音识别数据
 | [tal100_en@legacy-20260804](../../catalog/icefall_base.yaml#L432) | 4.8 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/tal100_en/` |
 
 - 含派生版本（与源数据可能重叠）
+
+### urgent2024
+
+URGENT 2024 官方验证集（加噪与干净）
+
+语言：en · 任务：语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [urgent2024@hf-231e45142538](../../catalog/aline_board_dev_v1.yaml#L357) | — | 未登记 | 没有 |
+
+- `urgent2024@hf-231e45142538`：URGENT 2024 语音增强挑战的官方验证集（validation 阶段，1,000 条仿真样本），作英文榜单 urgent24 / urgent24-clean（同一挑战的 non-blind test）的开发集。转写为 <not-available> 的 369 条没有 ASR 标注，不收，剩 631 条。源语音和噪声来源见 HF README（LibriVox/DNS5、LibriTTS、CommonVoice 11、VCTK、YouTube 等）
 
 ### uwb_atcc
 
@@ -844,9 +860,11 @@ VoxPopuli 英语欧洲议会发言
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [voxpopuli_en@hf-42f01879c780](../../catalog/voxpopuli_en.yaml#L1) | 532.5 | 已登记 | 没有 |
+| [voxpopuli_en@hf-42f01879c780-dev-v1-20261129](../../catalog/aline_board_dev_v1.yaml#L142) | — | 未登记 | 没有 |
 | [voxpopuli_en@hf-42f01879c780-final-v3-20261125](../../catalog/text_final_v3.yaml#L101) | — | 未登记 | 没有 |
 
 - `voxpopuli_en@hf-42f01879c780`：VoxPopuli 人工转写 ASR 数据的英语全部划分（HF parquet 转换版，音频以 16 kHz WAV 字节存在 parquet 内）： 2009–2020 年欧洲议会全会的现场发言，不少议员以英语为外语，口音多样，以即席或半即席讲话为主，train 中男声约占 57%（按条数）。 train 182,482 条、639 人、522.6 小时；test 1,842 条、286 人、4.9 小时；validation 1,753 条、71 人、5.0 小时；全部标为 gold transcript。raw_text 为空的有 train 5,463 条、test 52 条、validation 58 条，这些行只有 normalized_text，使用时需回退到 规范化文本。Granary v2（已登记）也含 train 这部分。与已有 voxpopuli_fr/de 取自同一 HF 修订。CC0
+- `voxpopuli_en@hf-42f01879c780-dev-v1-20261129`：VoxPopuli 英文 validation，作英文榜单 voxpopuli-cleaned-aa 的开发集。官方 validation 和 test 共用很多全会场次：1,753 段里 1,046 段与榜单测试记录同场次，整场去掉，剩 108 场、701 段
 - `voxpopuli_en@hf-42f01879c780-final-v3-20261125`：VoxPopuli 英文 train（欧洲议会演讲）的训练文本终版，直接按训练文本规范 v3 建，供 open-audio-llm A 线（英文榜单版）训练。目标用 raw_text（带大小写和标点），按规则 2 只补句首大写和句末标点，词中的破折号改连字符、两侧没有字母的引号删掉，源文本丢了开引号后留在词尾的闭引号（s 以外字母后的 '，如 dignity'）删掉，不改词；raw_text 为空的行用 normalized_text 经 en-v1 学生模型补标点和大小写。wav 从 parquet 原样落盘（32 位浮点，16 kHz）
 - 含派生版本（与源数据可能重叠）
 
@@ -2615,7 +2633,7 @@ Emilia-YODAS 多语种 YouTube 语音
 | [eval_overlap@pt-voice-v1-20261129](../../catalog/eval_overlap.yaml#L2658) | — | 未登记 | 没有 |
 | [eval_overlap@source-v1-20261128](../../catalog/eval_overlap.yaml#L2497) | — | 未登记 | 没有 |
 
-- `eval_overlap@board-en-v1-20261129`：2026-11-29。训练侧：open-audio-llm-ts-robust runs/ts-robust-acp-20261015/configs/train-data-b1-decontam.yaml 的 train 与 interference_sources（115 个来源，不含西语），另加 b1 未用的 voxpopuli_en、spgispeech2。测试侧：LibriSpeech test-clean/other（icefall-20260908）、open_asr_leaderboard@v1-20261124 的英文各集、TED-LIUM test（Open ASR Leaderboard revision 20a009a，仅文本）、Earnings-21 test。文本规则：同句（check_text.py）、≥13 词测试句与训练文本有连续 13 词相同、6–12 词测试句整句被包含；排除同句与 ≤100 词测试句的长句命中，短句只在该测试句全部训练源里最多命中 2 条时排除（其余是口语套话）。Earnings22 分块记录和 Earnings-21 参考是整场会议全文，只按同一录音判断。同一录音：训练录音与测试录音共享 ≥10 个罕见 13 词窗口的 214 对逐对比音频（指纹对齐与采样级波形相关），同一音频 36 对、只有文本且 ≥50 窗口 4 对，整条训练录音排除（26 条录音 / 13,322 条记录：GigaSpeech YOU0000007866 含 LibriSpeech test-clean 1089 号的两章、YOU0000012762 即 TED-LIUM Bill Gates 演讲、Emilia2 含 GigaSpeech test 的视频）；SPGISpeech2/SPGISpeech/Earnings22 与 SPGI、E21、E22 test 的相似全部是同公司其他季度的发言稿，音频不同。URGENT24：1000 条干净语音中 78 条与训练音频相同（Common Voice 英文 train 68 条及其 hw_sft/vitw 副本、GigaSpeech 两个 YouTube 视频 7 条），b1 现有名单已排掉其作为 ASR 目标的副本，TS 场景池与干扰池中含这些 clip 的 170 条记录（作目标 6、注册 9、干扰约 150 次）和 GigaSpeech 同段 1 条列入本名单；加噪版减干净版的噪声残差在全部加噪素材（229,403 个文件）里没有匹配。按 ID 核对：AMI 会议、GigaSpeech 音频号、SPGISpeech 通话号、LibriSpeech 说话人与章节在 b1 里与测试集无重叠。b1 各源排除 15,170 条（不在 b1 现有 exclude_records 中的 14,604 条）。test-*：各测试集被看过的记录，用于报告干净子集。不删任何版本里的记录。脚本在运行目录 scripts/（b1_contain.py、same_recording.py、verify_pairs.py、recording_excl.py、fingerprint.py、clean_pairs.py、urgent_id_records.py、summarize.py、test_side.py、register_board.py）
+- `eval_overlap@board-en-v1-20261129`：2026-11-29。训练侧：open-audio-llm-ts-robust runs/ts-robust-acp-20261015/configs/train-data-b1-decontam.yaml 的 train 与 interference_sources（115 个来源，不含西语），另加 b1 未用的 voxpopuli_en、spgispeech2。测试侧：LibriSpeech test-clean/other（icefall-20260908）、open_asr_leaderboard@v1-20261124 的英文各集、TED-LIUM test（Open ASR Leaderboard revision 20a009a，仅文本）、Earnings-21 test。文本规则：同句（check_text.py）、≥13 词测试句与训练文本有连续 13 词相同、6–12 词测试句整句被包含；排除同句与 ≤100 词测试句的长句命中，短句只在该测试句全部训练源里最多命中 2 条时排除（其余是口语套话）。Earnings22 分块记录和 Earnings-21 参考是整场会议全文，只按同一录音判断。同一录音：训练录音与测试录音共享 ≥10 个罕见 13 词窗口的 214 对逐对比音频（指纹对齐与采样级波形相关），同一音频 36 对、只有文本且 ≥50 窗口 4 对，整条训练录音排除（26 条录音 / 13,322 条记录：GigaSpeech YOU0000007866 含 LibriSpeech test-clean 1089 号的两章、YOU0000012762 即 TED-LIUM Bill Gates 演讲、Emilia2 含 GigaSpeech test 的视频）；SPGISpeech2/SPGISpeech/Earnings22 与 SPGI、E21、E22 test 的相似全部是同公司其他季度的发言稿，音频不同。URGENT24：1000 条干净语音中 89 条与训练音频相同（Common Voice 英文 train 82 条及其 hw_sft/vitw 副本、GigaSpeech 两个 YouTube 视频 7 条；2026-11-29 更正：按统一的同音频判定，指纹对齐 ≥7 或波形相关 ≥0.3，原写的 78 / 68 是相关 ≥0.9 的口径，summary.json 里仍是旧数；多出的 11 条都已在 test-urgent24 名单里，名单不变），b1 现有名单已排掉其作为 ASR 目标的副本，TS 场景池与干扰池中含这些 clip 的 170 条记录（作目标 6、注册 9、干扰约 150 次）和 GigaSpeech 同段 1 条列入本名单；加噪版减干净版的噪声残差在全部加噪素材（229,403 个文件）里没有匹配。按 ID 核对：AMI 会议、GigaSpeech 音频号、SPGISpeech 通话号、LibriSpeech 说话人与章节在 b1 里与测试集无重叠。b1 各源排除 15,170 条（不在 b1 现有 exclude_records 中的 14,604 条）。test-*：各测试集被看过的记录，用于报告干净子集。不删任何版本里的记录。脚本在运行目录 scripts/（b1_contain.py、same_recording.py、verify_pairs.py、recording_excl.py、fingerprint.py、clean_pairs.py、urgent_id_records.py、summarize.py、test_side.py、register_board.py）
 - `eval_overlap@oal-text-v1-20261128`：长期数据清洗计划 A 线第一次体检（2026-11-28）。训练侧：最近 7 天 /workspace/workspace/mingdong/repo/*/ 下修改过的 202 个训练配置的 572 个来源（88 个是注册表里没有的老 SOT 会议数据，读不到）；评测侧：amphion-eval 内置评测集的 2,028 个条目、353,043 句不同的参考。规则同 open-audio-llm PR #175：NFKC、小写、去掉非字词字符后整句相同，中文参考至少 8 字、其他语言至少 6 词。training-*：每个训练来源中与评测同句的记录 ID，配方按需用作 exclude_records（终版之间记录 ID 相同；lhotse 版本的 ID 带版本前缀，按版本给出）。test-*：测试集里句子出现在 11.17 任务混合与任务 29 回放（oal-clean-teacher runs/ts-overlap-20261119/configs/train-data-encreplay.yaml、-t29、train-data-asrreplay-t29.yaml 的来源并集）训练文本里的记录 ID，用于报告干净子集。主要重合：AISHELL-1 test 96%、AISHELL-3 test 74%、MagicData test 60% 的句子出现在训练里（朗读语料跨划分复用提示句：aishell2 train、hw_sft train_hotwords）。警务词条集（police_terms_single_train 与 police_terms_single test 共享词条）按设计如此，不算泄露。不删任何版本里的记录。运行目录 /workspace/workspace/mingdong/data/amphiondata/contamination-20261128（README.md、scan.py、summarize.py、coverage.py、test_side.py）
 - `eval_overlap@pt-voice-v1-20261129`：葡语第二轮核对（2026-11-29）。Common Voice 匿名录音每次会话给新的说话人 ID，所以按 ID 隔离的 common_voice_pt@pt-train-v1-20261117 与 pt-eval-v1-20261117 仍可能是同一个人。用 ERes2NetV2 声纹（每人最多 10 句）比较 754 名 CV / MLS pt 训练说话人与 2,773 名评测说话人：71 名训练说话人与某个评测说话人的均值余弦 ≥0.8（26 名 ≥0.9，最高 0.938），对上 65 名评测说话人（test 47、dev 18）；同一 ID 两半句子之间的余弦 P1 为 0.827、中位数 0.931，≥0.9 基本是同一个人。这些声音在 test 有 151 条（1.6%）、dev 有 278 条（2.9%）。训练版本不改（这 71 人占 CV pt train 27,234 / 81,960 行）；报 asr/pt-asr-test 的 cv_pt_test 时全量与去掉 test-side 名单的分数并列，门槛按全量判。葡语 TS 第二版构建时去掉这些 CV 标签。ID 按 amphion-eval 对 lhotse 样本的命名 <数据集>@<版本>:<划分>:<id>。脚本 /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/pt_voice_check.py、register_voice_lists.py
 - `eval_overlap@source-v1-20261128`：长期数据清洗计划 A 线（2026-11-28）。整句文本比对（oal-text-v1-20261128）查不出的三处已知重合，改按来源比。一、四川话：wenetspeech_chuan@eval-20261012 的 test_easy / test_hard 与 wenetspeech_chuan 各训练版本比，视频号取编号的第一段（测试 00959003782_4uZp9_2_10100、训练 1001_2680_32680）。测试集 4,827 个视频里 4,784 个在训练集里有切片；8,373 条测试语音中 665 条与训练切片是同一段音频（编号相同，其中 207 条两边文字也相同，其余训练侧是另一份自动标注），只有 45 条所属视频不在训练集里。训练侧每个版本列出来自测试视频的全部切片 （extracted-20261021：119,560 条 / 141.0 h，含同音频 665 条）。结论同 icefall 文档 finetune_small70m_police_v3_20261122.md：四川话的绝对字错率是"见过的视频"上的表现，偏乐观；用同一份训练数据的模型之间仍可比较；去掉同音频 665 条不改变比较结论。二、警务 V6：police_v6_test_instr_train@v1-20261123（及其 final-v4 版本）整份就是 V6 按语义指令组留在测试集的 5 条指令（dim_recorder、delay_300s、ai_distance_auto、infrared_off、volume_min，按 custom.split_group 对应），句子和说话人是新的。test-*.v6-test-instr 列出 police_v6_8h（9,146 条）、police_v6_expanded（583 条）、police_asr_unified（9,729 条）test 中这 5 组的记录；训练用了该集的模型，这几组要和其余组分开报。三、SPGISpeech 1.0 test：2026-11-25 构建 spgispeech2@hf-f4ce91de393c 时已按录音比过，没有同一录音，只有接线员开场白和安全港声明这类套话文本相同，记录在该版本的 metadata.spgispeech1_test_ids，这里不另列。评测侧 ID 按 amphion-eval 对 lhotse 样本的命名 <数据集>@<版本>:<划分>:<id>；训练侧为 lhotse 切片 ID。不删任何版本里的记录。脚本 /workspace/workspace/mingdong/data/amphiondata/contamination-20261128/source/source_lists.py、register_source.py
