@@ -225,10 +225,12 @@ CS-Dialogue 对话中的纯英文语句
 | [earnings22@github-c05ab6fd8b4b](../../catalog/earnings.yaml#L66) | 119.9 | 已登记 | 没有 |
 | [earnings22@github-c05ab6fd8b4b-final-v3-20261125](../../catalog/text_final_v3.yaml#L199) | — | 未登记 | 没有 |
 | [earnings22@github-c05ab6fd8b4b-final-v3-20261125-musci-kd-v1-20261127](../../catalog/aline_musci_kd_v1.yaml#L230) | — | 未登记 | 没有 |
+| [earnings22@github-c05ab6fd8b4b-final-v3-20261125-turnwin-v1-20261129](../../catalog/aline_turn_taking_v1.yaml#L1) | — | 未登记 | 没有 |
 
 - `earnings22@github-c05ab6fd8b4b`：Rev 发布的带口音英文真实财报电话会议评测集：125 场、119.9 小时，公司来自 27 个国家，metadata.csv 按语言背景分组（西葡 31 场、 亚洲 28、英语 26、其他罗曼语 13、日耳曼语 12、斯拉夫语 10、非洲 5）。transcripts 下有逐词人工转写（带说话人编号、标点、大小写和 实体标签）、强制对齐版本和归一化规则；subset10 另给 10 场的非逐字转写，其余 subset10 条目是指向主目录的符号链接，未重复下载。 用于口音、长音频和实体识别的真实场景评测。CC BY-SA 4.0
 - `earnings22@github-c05ab6fd8b4b-final-v3-20261125`：Earnings-22 财报电话会议切成不超过 30 秒的短句，直接按训练文本规范 v3 建，供 open-audio-llm A 线（英文榜单版）训练。文本用 nlp_references 的书面写法（大小写、标点、MTN/2019/31st 这类实体原样），时间取 force_aligned_nlp_references，两表按单元匹配；口语重复和 uh/um 保留。排除 Open ASR 榜单测试用的 6 场（4468919、4471586、4474955、4475604、4482968、4483046），另按口音组各取 1 场共 4 场作 dev。音频转成 16 kHz 单声道 FLAC
 - `earnings22@github-c05ab6fd8b4b-final-v3-20261125-musci-kd-v1-20261127`：A 线序列级蒸馏：earnings22@github-c05ab6fd8b4b-final-v3-20261125 的随机子集，目标换成 Musci 的贪心解码（与参考的榜单归一化 WER > 0.3 的丢弃，按 A 线去重清单排除），音频不变
+- `earnings22@github-c05ab6fd8b4b-final-v3-20261125-turnwin-v1-20261129`：榜单 Earnings22-Cleaned-AA-chunked 的测试片段是跨说话人的 ≤30 秒块（中位数 24.4 秒），而 final-v3 的 train 每段只有一个说话人（中位数 13 秒）。本版本在每场会议内按时间顺序把相邻段合成窗口，只保留含 ≥2 个说话人的窗口。目标是各段 final-v3 文本按时间顺序用空格连接（不改写），音频是会议 FLAC 从第一段起点到最后一段终点
 - 含派生版本（与源数据可能重叠）
 
 ### earnings25

@@ -1,0 +1,110 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: earnings22
+  version: github-c05ab6fd8b4b-final-v3-20261125-turnwin-v1-20261129
+  languages:
+  - en
+  tasks:
+  - asr
+  aliases: []
+  derived_from: earnings22@github-c05ab6fd8b4b-final-v3-20261125
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/earnings22/versions/github-c05ab6fd8b4b-final-v3-20261125-turnwin-v1-20261129/state.json
+    expected_bytes: 761
+    sha256: 52a68e2d6fdb8ebf61109ec7df1ac79dc1bfe5c8b1da78b686d7449ad1a4a446
+  - name: train
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/earnings22/versions/github-c05ab6fd8b4b-final-v3-20261125-turnwin-v1-20261129/records/train.jsonl.gz
+    expected_bytes: 81870
+    sha256: 42bf51b36be4a06699a485eaf2c860effd92821a35d379d339255d98a9790e69
+    metadata:
+      record_count: 519
+  - name: audio_index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/earnings22/versions/github-c05ab6fd8b4b-final-v3-20261125/audio_index/audio-index.jsonl.gz
+    expected_bytes: 2681
+    sha256: 15742e2505543b2db4b8b5850ff839ca3c68006cc81fae5028aec49355b7d72a
+    metadata:
+      record_count: 119
+  - name: duration_distribution
+    kind: statistics
+    root_alias: aidc_data
+    relative_path: datasets/earnings22/versions/github-c05ab6fd8b4b-final-v3-20261125-turnwin-v1-20261129/duration_distribution.json
+    expected_bytes: 167
+    sha256: 84f04451aaece2e8dbd70f6396b2982d70bb381ae8b7c4fbfdb05cba7e6119d1
+  - name: record_index
+    kind: lance-record-index
+    root_alias: aidc_data
+    relative_path: datasets/earnings22/versions/github-c05ab6fd8b4b-final-v3-20261125-turnwin-v1-20261129/record_index/index.json
+    expected_bytes: 759
+    sha256: 5a71cde66f994a48d9e3ac77336be4b5352e95ce5b8fc43f84a240444b8fd71c
+    metadata:
+      snapshot_version: 13
+      rows: 519
+      schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  splits:
+    train:
+      group: train
+      artifacts:
+        records:
+        - train
+        audio_index:
+        - audio_index
+        preparation_state:
+        - preparation_state
+        records_lance:
+        - record_index
+      statistics:
+        records: 519
+        duration_hours: 2.4131
+        duration_basis: sum of record durations
+        languages:
+          en: 519
+  provenance:
+    owner: mingdong
+    summary: A 线换人窗口：Earnings-22 跨说话人 ≤30 秒
+    source: earnings22@github-c05ab6fd8b4b-final-v3-20261125
+    snapshot_date: '2026-11-29'
+    method: merge consecutive final-v3 train records across speaker changes
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/e22-turn-windows-20261129
+    build_script: build_turn_windows.py
+    description: 榜单 Earnings22-Cleaned-AA-chunked 的测试片段是跨说话人的 ≤30 秒块（中位数 24.4 秒），而 final-v3 的
+      train 每段只有一个说话人（中位数 13 秒）。本版本在每场会议内按时间顺序把相邻段合成窗口，只保留含 ≥2 个说话人的窗口。目标是各段
+      final-v3 文本按时间顺序用空格连接（不改写），音频是会议 FLAC 从第一段起点到最后一段终点。
+    requested_by: open-audio-llm A 线（open-audio-llm-45 会话，2026-11-29，方案 B：英文纯 ASR 换人流）
+    quality_status: 并段条件由官方转写直接判定（见 recipe_parameters），没有用 ASR 核对；抽查 24 个被“间隔里有转写词”拒绝的间隔，24
+      个里确实有转写里的话（话务员插话、被丢弃的段、<inaudible>），合进来会让目标缺词。同说话人相邻段 79 处都在原转写的句末，没有 final-v3
+      强加的句号。
+  recipe_parameters:
+    max_window_seconds: 30.0
+    max_gap_seconds: 1.0
+    min_speakers: 2
+    merge_rule: 两段之间只有 ≤1.0 秒的间隔，且官方转写（nlp_references，时间取 force_aligned_nlp_references，读法同 final-v3
+      的 earnings.py）在两段的词之间没有任何词或标记（只允许 <laugh>/<silence>），也没有别人的带时间的词落在间隔里
+    skipped_records: metadata.unaligned_words > 0 的段和公开测试去重名单（decontam-public-test-v1-20261124-v99e）里的 4
+      段，跳过并断开窗口
+    excluded_board_test_meetings: 继承来源版本（6 场榜单测试会议不在 train）
+    counts:
+      source records: 17747
+      'records skipped: unaligned_words > 0': 724
+      'records skipped: decontam': 4
+      'break: gap > 1.0 s': 6693
+      'break: transcript token in gap': 1448
+      'break: window would pass 30 s': 5452
+      windows: 14321
+      'windows dropped: 1 speaker': 13802
+      kept: 519
+      kept 3+ speakers: 22
+      meetings: 73
+    duration_seconds:
+      p50: 17.85
+      p90: 27.16
+      max: 30.0
+    other_gap_limits_not_included:
+      'no token check, gap <= 1.0 s (request as written)': 604 windows / 2.96 h
+      'clean, gap <= 2.0 s': 868 windows / 4.53 h
+      'clean, any gap': 1075 windows / 5.99 h
