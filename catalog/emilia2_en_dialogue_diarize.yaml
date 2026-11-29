@@ -1,38 +1,273 @@
-# 占位登记：Emilia2 英文多人对话的说话人日志伪标签，2026-11-28。open-audio-llm 任务 31 的英文"一人先独白再换人"片段（task31-dialog-real-en）从这里切。
-# 构建中，进度见状态文件。
+
+# Emilia2 英文多人对话的说话人日志伪标签（2026-11-29 导出）。open-audio-llm 任务 31 的英文"一人先独白再换人"片段（task31-dialog-real-en）从这里切，片段另登记为下面的 -task31-clips 版本。
 - schema_version: dataset-catalog/2.0
   dataset_id: emilia2_en_dialogue_diarize
   version: moss-transcribe-diarize-0.9B
   languages:
     - en
   tasks:
-    - diarization
     - speaker_attributed_asr
+    - diarization
   aliases: []
   artifacts:
     - name: preparation_state
       kind: dataset-state
       root_alias: aidc_data
       relative_path: datasets/emilia2_en_dialogue_diarize/versions/moss-transcribe-diarize-0.9B/state.json
+    - name: train-audio-index
+      kind: audio-index
+      root_alias: aidc_data
+      relative_path: datasets/emilia2_en_dialogue_diarize/versions/moss-transcribe-diarize-0.9B/emilia2_en_dialogue-train-audio-index.jsonl.gz
+      expected_bytes: 950879
+      sha256: 05b522bb2bf49446440b764f0453026a260ee2b2b8f8739f2cc9620319c7b831
+      metadata:
+        record_count: 41369
+        description: cut_id → emilia2@extracted-enzh-flac16k-20261012 的 16 kHz 单声道 FLAC（m4a-128k/en/dialog）
+    - name: train_120s-records
+      kind: audio-records
+      root_alias: aidc_data
+      relative_path: datasets/emilia2_en_dialogue_diarize/versions/moss-transcribe-diarize-0.9B/emilia2_en_dialogue-train_120s.jsonl.gz
+      expected_bytes: 444607568
+      sha256: ea1ca93556e55fa2ee54654c849561e6a42979490b5a93753f6b408d94691657
+      metadata:
+        record_count: 261151
+    - name: audit
+      kind: json-metadata
+      root_alias: aidc_data
+      relative_path: datasets/emilia2_en_dialogue_diarize/versions/moss-transcribe-diarize-0.9B/audit.json
+      expected_bytes: 9602
+      sha256: b629a1c71072f734da5bbc6df52ef3589eff1930dd820d4eaeb4907ffc859b5a
+    - name: record_index
+      kind: lance-record-index
+      root_alias: aidc_data
+      relative_path: datasets/emilia2_en_dialogue_diarize/versions/moss-transcribe-diarize-0.9B/record_index/index.json
+      expected_bytes: 777
+      sha256: cc7019e35e683e08f5cde2b49ec026ec058aeba158177c8567b54b063fe389c4
+      metadata:
+        snapshot_version: 13
+        rows: 261151
+        schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+    - name: train_120s_exclude_records
+      kind: record-id-list
+      root_alias: aidc_data
+      relative_path: datasets/emilia2_en_dialogue_diarize/versions/moss-transcribe-diarize-0.9B/exclude-records-eval-isolation.txt
+      expected_bytes: 1606
+      sha256: f71020f008b9e887544341bb340f21a21c66e800e40ab17574894d36bdca006e
+      metadata:
+        record_count: 25
+        description: 训练时的 exclude_records 名单（25 窗 / 0.66 h）：窗口文本与 ≥13 词的评测句有连续 13 词相同（run_dir scripts/eval_contain.py），见 provenance.eval_isolation
   splits:
     train_120s:
       artifacts:
+        records:
+          - train_120s-records
+        audio_index:
+          - train-audio-index
         preparation_state:
           - preparation_state
+        records_lance:
+          - record_index
+      group: train
+      statistics:
+        records: 261151
+        recordings: 41369
+        duration_hours: 7196.6
+        target_speech_hours: 6644.9
+        max_duration_seconds: 120.0
+        speaker_count_share_percent:
+          "1": 11.1
+          "2": 57.2
+          "3": 21.9
+          "4": 6.7
+          "5+": 3.2
       provenance:
-        preparation_status: building
+        training_use: train
   provenance:
-    preparation_status: building
+    preparation_status: prepared
     owner: mingdong
     summary: Emilia2 英文对话的说话人日志伪标签
     description: >-
-      Emilia2 m4a-128k 英文对话（≥120 秒，共 139,933 条 / 25,000 h）按录音抽约 8,000 h，流程同 emilia2_zh_dialogue_diarize@moss-transcribe-diarize-0.9B：本地 MOSS-Transcribe-Diarize 0.9B 整条打说话人和文本，粗筛 ≥2 人且每人 ≥5 秒；在停顿处切 30–120 秒窗口，Qwen3-ASR-1.7B 英文整窗核对（WER ≤ 15%，不计重叠处），与 Emilia2 自带的带时间短句比对说话人（拆分比例 ≤ 0.2），被并人的窗口剔除。Emilia2 英文对话自带的整段文本没有逐轮时间，带时间的短句只覆盖约 44% 的音频，所以要重新打。音频引用 emilia2@extracted-enzh-flac16k-20261012 的 16 kHz FLAC。构建中。
+      Emilia2 m4a-128k 英文对话（≥120 秒，共 139,933 段 / 24,995.9 h）按录音随机抽 8,000.9 h（16,703 条录音、44,992 段），
+      流程同 emilia2_zh_dialogue_diarize@moss-transcribe-diarize-0.9B：本地 MOSS-Transcribe-Diarize 0.9B 整段打说话人和文本，
+      粗筛 ≥2 人且每人 ≥5 秒（保留 7,771.3 h）；在停顿处切 30–120 秒窗口（281,816 个 / 7,762.1 h），按窗口整体保留或丢弃：
+      Qwen3-ASR-1.7B 英文整窗识别，两边先统一写法（标点当词界，再过 whisper EnglishTextNormalizer）后 WER ≤ 15%（不计重叠处），
+      拒 6,284 窗 / 156.9 h；与 Emilia2 自带的带时间短句比对说话人，拆分比例 ≤ 0.2，拒 1,971 窗 / 54.4 h；Qwen 输出循环 602 窗 / 16.3 h，
+      其他 75 窗 / 3.6 h。保留窗口里一个 MOSS 说话人覆盖两个及以上 Emilia2 说话人的（并人）11,733 窗 / 334.3 h 导出时直接丢弃，
+      不另列排除名单。Emilia2 英文对话自带的整段文本没有逐轮时间，带时间的短句只覆盖约 44% 的音频，所以要重新打。
+      记录按 cut_id + start/duration 引用 16 kHz FLAC。已知局限：约 11% 的窗口只有一个说话人；伪标签本身有错
+      （试跑抽样：文字核对误杀约 25%，说话人检查和并人检查的样本约一半是 MOSS 的错、一半是 Emilia2 的错）。
+      与 emilia2@tts-unified-v0.1、emilia2_short 同源，可按 recording_id 对应；如需留验证/测试集，请两边一起排除。
     source: emilia2@extracted-enzh-flac16k-20261012
     source_dataset: emilia2
+    annotation: moss-transcribe-diarize-0.9b+qwen3-asr-window-check(wer<=15)+emilia2-utterance-speaker-check(split<=0.2)+speaker-merge-excluded
+    window_rule: windows kept whole by the window text and speaker checks
+    training_exclusions: exclude_records exclude-records-eval-isolation.txt in this version directory (train_120s_exclude_records, 25 windows, eval isolation)
+    audit: datasets/emilia2_en_dialogue_diarize/versions/moss-transcribe-diarize-0.9B/audit.json
+    audio_source: emilia2@extracted-enzh-flac16k-20261012
     run_dir: /workspace/workspace/mingdong/data/amphiondata/emilia2-en-dialogue-diarize-20261128
+    build_script: scripts/stage_a.sh、scripts/stage_w.sh、scripts/export.sh（amphiondata 1ffedf4，英文写法统一为 MR !38）；漏斗 analysis/funnel-full.json
+    eval_isolation: >-
+      2026-11-29。同句规则（scripts/eval_overlap/check_text.py，amphion-eval ca7d87f 内置评测集 2,028 个条目 / 353,097 条参考）：0 条。
+      读不到的 34 个条目是注册表里没有的 contract-v1-20261113 版本，其中英文的 LibriSpeech test_clean/test_other、GigaSpeech test
+      已由 icefall-20260908 版本覆盖。窗口长 30–120 秒，测试句被包含在窗口里时整句规则查不出，另按包含查（run_dir scripts/eval_contain.py：
+      6–12 词的评测句整句出现在窗口文本里，或 ≥13 词的评测句与窗口有连续 13 词相同），参考另加 open_asr_leaderboard@v1-20261124 的英文各集、
+      Earnings-21 和 Earnings-22 各场完整转写、榜单 TED-LIUM test（20a009a；2026-05-27 已移出榜单，不在 de79e57 快照里）。
+      13 词以上命中 25 窗 / 0.66 h，登记为 train_120s_exclude_records：GigaSpeech test 14 窗（乔布斯斯坦福演讲、WatchMojo 等频道的固定片头片尾、
+      广告、名言引文），Earnings-22 6 窗、ts_asr_hotwords en-real 2 窗（都是 "it s a it s a…"、"i don t think it s…" 一类口吃式重复的巧合），
+      Common Voice 2 窗、LibriSpeech 1 窗（都是书面引文）。6–12 词命中 4,410 窗，只涉及 319 个不同的口语套话（"i don t know i don t know" 1,466 次），
+      不排除，明细在 run_dir eval-overlap/contain/。每条录音命中同一个测试音频（GigaSpeech YOU/POD、AMI 会议、Common Voice 句子）的冷门句
+      最多 2 句（WatchMojo 固定词），没有发现与测试集同一视频或同一场会议的录音。按来源：已知英文评测集都不是用 Emilia2 录音做的。
     source_keys:
       - namespace: emilia2
         fields:
           - id
           - metadata.recording_id
         pattern: '(?<![0-9a-f])[0-9a-f]{16}(?![0-9a-f])'
+  recipe_parameters:
+    diarization_model: MOSS-Transcribe-Diarize-0.9B
+    prescreen: at_least_2_speakers_each_5s
+    window_seconds: [30, 120]
+    text_check_model: Qwen3-ASR-1.7B
+    text_check_unit: window
+    text_check_norm: punctuation as word boundary + whisper EnglishTextNormalizer, both sides
+    max_text_wer: 15
+    speaker_check_reference: emilia2_own_timed_utterances
+    max_speaker_split: 0.2
+    speaker_merge: dropped at export
+    selection: by recording, sha256(seed 20261128 + recording_id) order, up to 8,000 h
+
+# task31-dialog-real-en 作为 asr 训练版本（open-audio-llm A 线方案 B 的英文纯 ASR 换人流；71 的任务 31 用同一份清单作对话 KL 流）。
+- schema_version: dataset-catalog/2.0
+  dataset_id: emilia2_en_dialogue_diarize
+  version: moss-transcribe-diarize-0.9B-task31-clips-v1-20261129
+  languages:
+    - en
+  tasks:
+    - asr
+  aliases: []
+  derived_from: emilia2_en_dialogue_diarize@moss-transcribe-diarize-0.9B
+  artifacts:
+    - name: preparation_state
+      kind: dataset-state
+      root_alias: aidc_data
+      relative_path: datasets/emilia2_en_dialogue_diarize/versions/moss-transcribe-diarize-0.9B-task31-clips-v1-20261129/state.json
+      expected_bytes: 684
+      sha256: 7c643a9e6641622563adc240bfb66c0c607300ae7d15ff313fcf6600c83f5129
+    - name: train
+      kind: audio-records
+      root_alias: aidc_data
+      relative_path: datasets/emilia2_en_dialogue_diarize/versions/moss-transcribe-diarize-0.9B-task31-clips-v1-20261129/records/train.jsonl.gz
+      expected_bytes: 32237795
+      sha256: a8c2476c390e5e1a2bbc0d5362cba22122ccf49c0cc8810c0de0e01bab344816
+      metadata:
+        record_count: 100000
+    - name: audio_index
+      kind: audio-index
+      root_alias: aidc_data
+      relative_path: datasets/emilia2_en_dialogue_diarize/versions/moss-transcribe-diarize-0.9B/emilia2_en_dialogue-train-audio-index.jsonl.gz
+      expected_bytes: 950879
+      sha256: 05b522bb2bf49446440b764f0453026a260ee2b2b8f8739f2cc9620319c7b831
+      metadata:
+        record_count: 41369
+    - name: duration_distribution
+      kind: statistics
+      root_alias: aidc_data
+      relative_path: datasets/emilia2_en_dialogue_diarize/versions/moss-transcribe-diarize-0.9B-task31-clips-v1-20261129/duration_distribution.json
+      expected_bytes: 137
+      sha256: d9dbc0eecefede5307e6e693a921dd3ea181fe43538d0900139bad836b598752
+    - name: record_index
+      kind: lance-record-index
+      root_alias: aidc_data
+      relative_path: datasets/emilia2_en_dialogue_diarize/versions/moss-transcribe-diarize-0.9B-task31-clips-v1-20261129/record_index/index.json
+      expected_bytes: 778
+      sha256: 9bdda427880f121c50a46787426cee6d5a8cbc4eb774c8eee4de5d7ce7a817b0
+      metadata:
+        snapshot_version: 13
+        rows: 100000
+        schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+    - name: train_exclude_records
+      kind: record-id-list
+      root_alias: aidc_data
+      relative_path: datasets/emilia2_en_dialogue_diarize/versions/moss-transcribe-diarize-0.9B-task31-clips-v1-20261129/exclude-records-eval-isolation.txt
+      expected_bytes: 280
+      sha256: 6b5cd0510409f5ba51f81eeca282139648a02063ca2935dda3417b8d86c330c0
+      metadata:
+        record_count: 4
+        description: 训练时的 exclude_records 名单（4 段 / 0.05 h）：片段文本与 ≥13 词的评测句有连续 13 词相同（GigaSpeech test），见 provenance.eval_isolation
+  splits:
+    train:
+      group: train
+      artifacts:
+        records:
+          - train
+        audio_index:
+          - audio_index
+        preparation_state:
+          - preparation_state
+        records_lance:
+          - record_index
+      statistics:
+        records: 100000
+        recordings: 30705
+        duration_hours: 1205.0222
+        duration_basis: sum of record durations
+        languages:
+          en: 100000
+        speaker_count_share_percent:
+          "2": 67.5
+          "3": 24.5
+          "4+": 7.9
+  provenance:
+    preparation_status: prepared
+    owner: mingdong
+    summary: 任务 31 英文对话片段（先独白再换人）
+    source: emilia2_en_dialogue_diarize@moss-transcribe-diarize-0.9B:train_120s
+    snapshot_date: '2026-11-29'
+    method: task31-dialog-real rules (one speaker alone first, then a change) over the train_120s windows
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/monologue-20261128/en
+    build_script: build_clips_en.py（切片段）、deliver_en.py（交付清单）、register_asr.py（记录和核对）
+    training_exclusions: exclude_records exclude-records-eval-isolation.txt in this version directory (train_exclude_records, 4 clips, eval isolation)
+    delivered_list: /workspace/data/ts-overlap-20261119/task31-dialog-real-en（dialog-real-en.jsonl、README.txt、SHA256SUMS）
+    description: >-
+      交给 open-audio-llm 71（任务 31 对话 KL 流）和 45（A 线方案 B）的 task31-dialog-real-en 清单，每段一条记录，
+      音频按 cut_id + start/duration 引用来源版本的 16 kHz FLAC，目标是交付的文本（不带说话人标签）。片段从一个说话人开始说话处起
+      （前 0.1 秒没人说话），opening_s（到另一人 ≥1 秒的发言开始，不计更短的附和）在 10–25 秒或 3–10 秒，两档 7:3；
+      片段 30–60 秒，止于没有别的轮跨过的轮尾，其他人共说 ≥3 秒，同一录音的片段互不重叠。文本按 en-v1：各轮按时间用空格拼接，
+      同一人相邻的轮次先接起来，只在换人处和片段结尾补 . ? !（原本没有时才补），没有跑标点学生模型，数字保持 MOSS 的写法
+      （阿拉伯数字和英文单词混用，不做 ITN）。伪标签本身有错，45 和 71 都只算 KL、不算 CE。
+    requested_by: open-audio-llm 71（任务 31，2026-11-28）；open-audio-llm-45（A 线方案 B (b)，2026-11-29）
+    quality_status: >-
+      交付清单 100,000 段逐条核对：路径、起止、文本、opening_s、speakers 与切片段输出一致，cut_id 都在音频索引里，起止不超出文件；
+      16 kHz 单声道。开场核对（随机 3,000 段，对照 Emilia2 自带短句）：Emilia2 认为没换人的 226 段里 197 段是 Emilia2 没有标到，
+      真正不一致 12 段；去掉没标到的，换人吻合 10–25 秒档 95.6%、3–10 秒档 93.9%。过滤：非拉丁字母 154 段、长重复 67 段。
+    eval_isolation: >-
+      2026-11-29，与来源版本一起查（/workspace/workspace/mingdong/data/amphiondata/emilia2-en-dialogue-diarize-20261128/eval-overlap/）。
+      同句规则（check_text.py，amphion-eval ca7d87f 内置评测集）：0 条。包含检查（同来源版本，参考另加榜单英文各集、Earnings-21/22、TED-LIUM test）：
+      13 词以上命中 4 段 / 0.05 h，都是 GigaSpeech test（乔布斯斯坦福演讲、广告和频道固定词），登记为 train_exclude_records；
+      6–12 词命中 998 段，只是口语套话，不排除。没有发现与测试集同一录音的片段。
+    source_keys:
+      - namespace: emilia2
+        fields:
+          - id
+          - metadata.recording_id
+        pattern: '(?<![0-9a-f])[0-9a-f]{16}(?![0-9a-f])'
+  recipe_parameters:
+    opening_bins_seconds:
+      10-25: 70000
+      3-10: 30000
+    clip_seconds: [30.0, 60.0]
+    min_other_speakers_seconds: 3.0
+    backchannel_ignored_below_seconds: 1.0
+    text_rule: en-v1, sentence end added only at speaker changes and the clip end; no punctuation student; numbers as written by MOSS
+    seed: 20261128
+    counts:
+      candidate clips 10-25: 116602
+      candidate clips 3-10: 68348
+      dropped non-Latin letters: 154
+      dropped long repeats: 67
+      open continuations: 167574
+      sentence ends added: 24032
+    duration_seconds:
+      p50: 42.54
+      p90: 56.12
+      max: 60.1

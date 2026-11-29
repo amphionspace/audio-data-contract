@@ -40,7 +40,7 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [earnings25](data-versions.md#earnings25) | en | 语音识别、带说话人标注的语音识别 | 543.8 | 美股财报电话会议英语（Earnings25） | 没有 |
 | [easycom](data-versions.md#easycom) | en | 语音识别、带说话人标注的语音识别 | 6.6 | AR 眼镜嘈杂餐厅多人对话（EasyCom） | 没有 |
 | [edacc](data-versions.md#edacc) | en | 语音识别、带说话人标注的语音识别 | 35.6 | 多国口音英语自然对话（EdAcc） | 没有 |
-| [emilia2_en_dialogue_diarize](data-versions.md#emilia2_en_dialogue_diarize) | en | diarization、带说话人标注的语音识别 | — | Emilia2 英文对话的说话人日志伪标签 | 没有 |
+| [emilia2_en_dialogue_diarize](data-versions.md#emilia2_en_dialogue_diarize) | en | 语音识别、diarization、带说话人标注的语音识别 | — | Emilia2 英文对话的说话人日志伪标签 | 没有 |
 | [emilia_en](data-versions.md#emilia_en) | en | 语音识别 | 43,624.0 | Emilia 英语野外语音（已清洗） | 快照 20260914 |
 | [emotion1200_en](data-versions.md#emotion1200_en) | en | 说话人情感分类、情感与说话风格描述、语音情感识别 | 5.2 | 英文情感识别与描述评测（Emotion1200） | 快照 20260914 |
 | [eurospeech](data-versions.md#eurospeech) | en | 语音识别 | 3,788.3 | 英国议会发言语音（EuroSpeech） | 没有 |
