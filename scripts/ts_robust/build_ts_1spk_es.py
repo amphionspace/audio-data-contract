@@ -26,6 +26,10 @@ ar_voice_identities.py (only the utterances whose voice matches the rest of the 
 AR_EMILIA2_SHARE) times as many records as Common Voice, spread evenly over the labels, a seeded subset one more, so the
 two sources keep the scene pools' target shares, build_ts_scene_pool.AR_TARGET_WEIGHTS). The enrollment is another kept utterance of the same
 label. Records carry labels.target_source (emilia2 / common_voice_ar).
+Portuguese v2 (``--language pt --identities FILE``, ts_scene_pool@pt-1spk-v2-20261129) is the Arabic layout on Emilia2 pt
+(emilia2@pt-train-v2-20261129) and Common Voice pt (ar_voice_identities.py --language pt; target shares
+build_ts_scene_pool.PT_V2_TARGET_WEIGHTS), as the pt-v2 scene pools; only Common Voice pt rows are held to
+pt_test_sentences() (the Emilia2 pt version holds no test sentence of 3 words or more).
 
     python scripts/ts_robust/register_records_pool.py --catalog catalog --yaml ts_scene_pool_es.yaml \
         --dataset-id ts_scene_pool --version es-1spk-v2-20261110 --task ts_asr --splits es --languages es ...
@@ -42,6 +46,9 @@ import build_ts_scene_pool
 from build_ts_scene_pool import (
     AR_TARGET_WEIGHTS,
     AR_TRAIN,
+    PT_TRAIN,
+    PT_V2_TARGET_WEIGHTS,
+    PT_V2_TRAIN,
     _plain,
     accent_group,
     ar_identities,
@@ -60,6 +67,8 @@ DATASET_ID = "ts_scene_pool"
 LANGUAGES = {"es": ((("common_voice_es", "es-train-v1-20261108", "train"),), "es-1spk-v2-20261110", 20261110),
              "pt": ((("common_voice_pt", "pt-train-v1-20261117", "train"),), "pt-1spk-v1-20261117", 20261117),
              "ar": ((("emilia2", AR_TRAIN, "train"), ("common_voice_ar", AR_TRAIN, "train")), "ar-1spk-v1-20261129", 20261129)}
+# --language pt --identities: the second Portuguese version (pt-v2, as build_ts_scene_pool.py --pt --same-voice)
+PT_V2 = ((("emilia2", PT_V2_TRAIN, "train"), ("common_voice_pt", PT_TRAIN, "train")), "pt-1spk-v2-20261129", 20261129)
 AR_EMILIA2_SHARE = AR_TARGET_WEIGHTS["emilia2"]
 # The online mix crops the enrollment to 1-20 s; a shorter clip leaves almost nothing of the voice.
 MIN_ENROLL_SECONDS = 1.5
@@ -77,16 +86,18 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--language", choices=sorted(LANGUAGES), default="es")
-    parser.add_argument("--identities", type=Path, help="identities.json of ar_voice_identities.py (required with --language ar)")
+    parser.add_argument("--identities", type=Path, help="identities.json of ar_voice_identities.py (required with --language ar; "
+                        "with --language pt, the pt-v2 version)")
     args = parser.parse_args()
-    if (args.language == "ar") != bool(args.identities):
-        parser.error("--language ar needs --identities, and --identities is for --language ar")
-    SOURCES, VERSION, SEED = LANGUAGES[args.language]
+    if args.language == "ar" and not args.identities or args.identities and args.language not in ("ar", "pt"):
+        parser.error("--language ar needs --identities, and --identities is for --language ar or pt")
+    SOURCES, VERSION, SEED = PT_V2 if args.language == "pt" and args.identities else LANGUAGES[args.language]
     SPLIT = args.language
     if args.identities:
         build_ts_scene_pool.AR_IDENTITIES = str(args.identities)
-    identities = ar_identities() if args.language == "ar" else None
-    chosen = pt_target_speakers() if args.language == "pt" else None
+    identities = ar_identities() if args.identities else None
+    chosen = pt_target_speakers() if args.language == "pt" and identities is None else None
+    share = PT_V2_TARGET_WEIGHTS["emilia2"] if args.language == "pt" else AR_EMILIA2_SHARE
     test = pt_test_sentences() if args.language == "pt" else frozenset()
     catalog, roots = load_catalog(CATALOG), load_roots(ROOTS)
     root = Path(roots[ROOT_ALIAS])
@@ -110,7 +121,7 @@ def main():
                 if target:
                     labelled.add(name)
                 if custom.get("clean", {}).get("pass") and (SOURCE[0], sup["recording_id"]) in recordings \
-                        and _plain(sup["text"]) not in test:
+                        and (SOURCE[0] == "emilia2" or _plain(sup["text"]) not in test):
                     by_speaker[name].append((SOURCE, sup))
     unlabelled = set(by_speaker) - labelled
     for speaker in unlabelled:
@@ -118,10 +129,10 @@ def main():
     rng = random.Random(SEED)
     quota = None
     if identities is not None:
-        # Emilia2 labels: an even share of a budget of AR_EMILIA2_SHARE : the rest of the Common Voice records
+        # Emilia2 labels: an even share of a budget of share (AR_EMILIA2_SHARE) : the rest of the Common Voice records
         cv = sum(len(v) for k, v in by_speaker.items() if not k.startswith("emilia2:") and len(v) >= 2)
         labels = sorted(k for k, v in by_speaker.items() if k.startswith("emilia2:") and len(v) >= 2)
-        base, extra = divmod(round(AR_EMILIA2_SHARE / (1 - AR_EMILIA2_SHARE) * cv), max(len(labels), 1))
+        base, extra = divmod(round(share / (1 - share) * cv), max(len(labels), 1))
         bonus = set(rng.sample(labels, extra))
         quota = {k: base + (k in bonus) for k in labels}
     records, index, skipped = [], {}, {"single_utterance": 0, "no_enrollment": 0, "non_target_speakers": len(unlabelled)}

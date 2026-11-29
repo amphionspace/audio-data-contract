@@ -28,6 +28,11 @@ is left out for the same reason as LibriSpeech: it holds every Spanish TS-ASR ta
 Portuguese (``--languages pt --version pt-v1-20261117``), split ``pt``: YODAS-Granary pt000 (clean pass), MLS pt and
 the Common Voice pt train speakers that are not Portuguese TS targets, built like es-v2-20261110.
 
+Portuguese v2 (``--languages pt --version pt-v2-20261129 --voice-check DIR``, DIR from ar_voice_identities.py --language
+pt) is the Arabic layout: YODAS-Granary pt000 and MLS pt as in pt-v1, the non-target half of the Emilia2 pt labels and every
+Common Voice pt speaker that is not a target nor dropped as like an eval speaker; every clip is voice-checked against the
+Portuguese TS targets (Emilia2 pt and Common Voice pt) and the Common Voice / MLS pt dev / test speakers.
+
 Arabic (``--languages ar --version ar-v1-20261129 --voice-check DIR``), split ``ar``: MGB-2 (broadcast segments,
 grouped by programme), MASC and YODAS ar (YouTube, grouped by video), the non-target half of the Emilia2 labels and every
 Common Voice ar speaker that is not a target (ar_voice_identities.py in DIR). MGB-2, MASC and YODAS have no speaker labels
@@ -119,9 +124,17 @@ SOURCES = [
     # Common Voice pt has 525 such speakers, so their cap is 60 and YODAS is cut to keep Common Voice near the 21% of
     # es-v2-20261110 (interferers are drawn uniformly over the pool's clips). 24% of its clips fail the gates (sparse:
     # Common Voice pt clips carry long silences; es 8%), hence the overdraw. MLS pt has 2,670 clips of 15 s or less.
-    {"language": "pt", "kind": "granary", "dataset": "yodas_granary_es_pt", "version": "pt000-clean-v1-20261114", "split": "train", "count": 30000, "cap": 10, "speaker": False, "measure": True},
-    {"language": "pt", "kind": "recordings", "dataset": "mls_pt", "version": "pt-train-v1-20261117", "split": "train", "count": 2000, "cap": 400, "speaker": True, "measure": True},
-    {"language": "pt", "kind": "recordings", "dataset": "common_voice_pt", "version": "pt-train-v1-20261117", "split": "train", "count": 7000, "cap": 60, "speaker": True, "measure": True, "non_target": True, "overdraw": 1.4},
+    # "until": the first version without the source.
+    {"language": "pt", "kind": "granary", "dataset": "yodas_granary_es_pt", "version": "pt000-clean-v1-20261114", "split": "train", "count": 30000, "cap": 10, "speaker": False, "measure": True, "until": "pt-v2-20261129"},
+    {"language": "pt", "kind": "recordings", "dataset": "mls_pt", "version": "pt-train-v1-20261117", "split": "train", "count": 2000, "cap": 400, "speaker": True, "measure": True, "until": "pt-v2-20261129"},
+    {"language": "pt", "kind": "recordings", "dataset": "common_voice_pt", "version": "pt-train-v1-20261117", "split": "train", "count": 7000, "cap": 60, "speaker": True, "measure": True, "non_target": True, "overdraw": 1.4, "until": "pt-v2-20261129"},
+    # Portuguese v2 (pt-v2-20261129), the Arabic layout, about the pt-v1 size: YODAS-Granary and MLS pt as pt-v1, the
+    # non-target Emilia2 pt labels (ar_voice_identities.py --language pt) and the non-target Common Voice pt speakers near
+    # the 18% of pt-v1; every clip voice-checked (VOICE_MAX to a target, EVAL_MAX to an eval speaker), hence the overdraws.
+    {"language": "pt", "kind": "granary", "dataset": "yodas_granary_es_pt", "version": "pt000-clean-v1-20261114", "split": "train", "count": 22000, "cap": 10, "speaker": False, "measure": True, "voice_check": True, "overdraw": 1.4, "since": "pt-v2-20261129"},
+    {"language": "pt", "kind": "recordings", "dataset": "mls_pt", "version": "pt-train-v1-20261117", "split": "train", "count": 2000, "cap": 400, "speaker": True, "measure": True, "voice_check": True, "since": "pt-v2-20261129"},
+    {"language": "pt", "kind": "identities", "dataset": "emilia2", "version": "pt-train-v2-20261129", "split": "train", "count": 8000, "cap": 10, "speaker": True, "measure": True, "voice_check": True, "overdraw": 2.4, "since": "pt-v2-20261129"},
+    {"language": "pt", "kind": "recordings", "dataset": "common_voice_pt", "version": "pt-train-v1-20261117", "split": "train", "count": 7000, "cap": 60, "speaker": True, "measure": True, "non_target": True, "overdraw": 1.5, "voice_check": True, "since": "pt-v2-20261129"},
     # Arabic (ar-v1-20261129), about the pt-v1 size (38,500): four sources without target speakers and the non-target
     # Common Voice ar speakers near the 18% of pt-v1 (the 36 non-target speakers with enough utterances and the 236 with
     # fewer, 17,630 clips of 1-15 s; a few speakers hold most of them, so the cap is 800 and 6,500 clips are 17%).
@@ -184,7 +197,7 @@ def utterance_candidates(catalog, roots, source):
                 if source.get("unlabelled_accent") and accent_group((sup.get("custom") or {}).get("accents"), source["dataset"]):
                     labelled.add(speaker)
     if source.get("non_target"):
-        if source["language"] == "ar":  # the Common Voice targets of ar_voice_identities.py and its eval-like drops
+        if build_ts_scene_pool.identity_pools(source["language"]):  # the Common Voice targets of ar_voice_identities.py and its eval-like drops
             prefix, identities = f"{source['dataset']}:", ar_identities()
             labelled = {n[len(prefix):] for n in identities["targets"] | identities["drop"] if n.startswith(prefix)}
         else:
@@ -439,11 +452,13 @@ def main():
     parser.add_argument("--workers", type=int, default=12)
     parser.add_argument("--languages", nargs="+", default=["zh", "en"])
     parser.add_argument("--version", default=VERSION)
-    parser.add_argument("--voice-check", type=Path, help="ar_voice_identities.py output (required with --languages ar)")
+    parser.add_argument("--voice-check", type=Path, help="ar_voice_identities.py output (required with --languages ar, and pt from pt-v2)")
     parser.add_argument("--device", default="cuda:0", help="for --voice-check")
     args = parser.parse_args()
-    if ("ar" in args.languages) != bool(args.voice_check):
-        parser.error("--languages ar needs --voice-check, and --voice-check is for ar")
+    # "since" / "until": the first version holding / no longer holding the source (versions of one language sort by number)
+    selected = [s for s in SOURCES if s["language"] in args.languages and s.get("since", "") <= args.version < s.get("until", "~")]
+    if any(s.get("voice_check") for s in selected) != bool(args.voice_check):
+        parser.error("--languages ar (and pt from pt-v2) needs --voice-check, and --voice-check is only for them")
     voice = None
     if args.voice_check:
         build_ts_scene_pool.AR_IDENTITIES = str(args.voice_check / "identities.json")
@@ -454,8 +469,7 @@ def main():
     args.output_dir.mkdir(parents=True, exist_ok=True)
     records, indexes, report = defaultdict(list), defaultdict(dict), {}
     checked_dirs = set()
-    # "since": the first version holding the source (versions of one language sort by their number).
-    for source in (s for s in SOURCES if s["language"] in args.languages and args.version >= s.get("since", "")):
+    for source in selected:
         name = f"{source['dataset']}:{source['split']}"
         count = max(1, int(source["count"] * args.scale))
         rng = random.Random(f"{SEED}:{name}")

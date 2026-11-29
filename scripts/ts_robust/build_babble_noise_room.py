@@ -58,6 +58,9 @@ TALKERS = {
     "ar": [{"dataset": "common_voice_ar", "version": "ar-train-v1-20261128", "split": "train"},
            {"dataset": "emilia2", "version": "ar-train-v1-20261128", "split": "train"}],
 }
+# --pt-emilia2 (version pt-v2-20261129): the Portuguese talkers also from Emilia2 pt, as the pt-v2 TS pools; pass the
+# labels ar_voice_identities.py --language pt dropped as like an eval speaker with --exclude-speakers.
+PT_EMILIA2 = {"dataset": "emilia2", "version": "pt-train-v2-20261129", "split": "train"}
 # The Portuguese benchmark's babble talkers (CV 27.0 pt dev, MLS pt dev / test) are held out too.
 PT_BENCH_MANIFEST = DATA / "datasets/asr_babble_bench/source/pt-v1-20261117/babble/manifest.jsonl"
 # The Arabic benchmark's babble talkers (CV 24.0 ar dev) are held out too.
@@ -82,9 +85,13 @@ def main():
     parser.add_argument("--exclude-speakers", type=Path,
                         help="file of speaker labels (<dataset>:<speaker>, one per line) left out of the talker pools, "
                              "e.g. the labels ar_voice_identities.py dropped as like an eval speaker")
+    parser.add_argument("--pt-emilia2", action="store_true", help="pt talkers from Emilia2 pt too (pt-v2, PT_EMILIA2)")
     args = parser.parse_args()
+    if args.pt_emilia2 and "pt" not in args.languages:
+        parser.error("--pt-emilia2 is for --languages pt")
     excluded = set(args.exclude_speakers.read_text().split()) if args.exclude_speakers else set()
-    languages = {language: TALKERS[language] for language in args.languages}
+    languages = {language: TALKERS[language] + ([PT_EMILIA2] if language == "pt" and args.pt_emilia2 else [])
+                 for language in args.languages}
     import yaml
     recipe = {**yaml.safe_load(BENCH_RECIPE.read_text()), "seed": SEED}
     catalog, roots = load_catalog(str(DATA / "registry/catalog")), load_roots(str(DATA / "registry/roots.json"))
