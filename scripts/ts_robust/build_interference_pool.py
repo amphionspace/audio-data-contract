@@ -28,6 +28,14 @@ is left out for the same reason as LibriSpeech: it holds every Spanish TS-ASR ta
 Portuguese (``--languages pt --version pt-v1-20261117``), split ``pt``: YODAS-Granary pt000 (clean pass), MLS pt and
 the Common Voice pt train speakers that are not Portuguese TS targets, built like es-v2-20261110.
 
+Arabic (``--languages ar --version ar-v1-20261129 --voice-check DIR``), split ``ar``: MGB-2 (broadcast segments,
+grouped by programme), MASC and YODAS ar (YouTube, grouped by video), the non-target half of the Emilia2 labels and every
+Common Voice ar speaker that is not a target (ar_voice_identities.py in DIR). MGB-2, MASC and YODAS have no speaker labels
+to trust and are never targets. Every clip is checked against the Arabic TS targets (Emilia2 and Common Voice):
+a clip whose ERes2NetV2 embedding has cosine >= VOICE_MAX with a target's mean embedding is dropped (``target_voice``
+in the report), since a YouTube video or a broadcast can hold an Emilia2 speaker, and so is one with cosine >= EVAL_MAX
+with a Common Voice ar dev / test speaker's (``eval_voice``; ar_voice_identities.EVAL_SAME).
+
 ``--version es-v2-20261110`` adds the Common Voice es train speakers without an accent answer. The Spanish TS-ASR
 targets are the accent-labelled speakers (the es scene pools; ts_scene_pool@es-1spk-v2-20261110), so these share no
 speaker with a target, and without them a Common Voice voice was only ever the target: v70 (es-v1) tripled the false
@@ -42,10 +50,14 @@ from collections import defaultdict
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
+import build_ts_scene_pool
 import numpy as np
 from build_ts_scene_pool import (
+    AR_TRAIN,
     _plain,
+    _row_id,
     accent_group,
+    ar_identities,
     pt_target_speakers,
     pt_test_sentences,
 )
@@ -73,6 +85,13 @@ MIN_VOICED_RATIO = 0.5
 VOICED_FRAME_DBFS = -50.0
 # Over-draw candidates because the gates drop some.
 OVERDRAW = 1.2
+# --voice-check (Arabic): a clip this close (cosine) to a target's mean embedding is taken for that target's voice.
+# 2026-11-28: a target's own utterance reaches 0.7 to its label's mean 90% of the time (median 0.84); the best of the
+# 22k target means for a clip of another corpus has a median of 0.60 (MGB-2) / 0.63 (MASC), so 0.6 drops half of them,
+# 0.7 drops 5% / 15% and 0.8 0% / 1.3%. 0.7 is ar_voice_identities.SAME_VOICE.
+VOICE_MAX = 0.7
+EVAL_MAX = 0.8
+SPEAKER_MODEL = "/workspace/model/modelscope/models/iic--speech_eres2netv2_sv_zh-cn_16k-common/snapshots/master"
 
 # kind: recordings = one file per utterance, speaker from supervisions;
 #       audio_index = Emilia2 short files, grouped by source video directory;
@@ -103,6 +122,17 @@ SOURCES = [
     {"language": "pt", "kind": "granary", "dataset": "yodas_granary_es_pt", "version": "pt000-clean-v1-20261114", "split": "train", "count": 30000, "cap": 10, "speaker": False, "measure": True},
     {"language": "pt", "kind": "recordings", "dataset": "mls_pt", "version": "pt-train-v1-20261117", "split": "train", "count": 2000, "cap": 400, "speaker": True, "measure": True},
     {"language": "pt", "kind": "recordings", "dataset": "common_voice_pt", "version": "pt-train-v1-20261117", "split": "train", "count": 7000, "cap": 60, "speaker": True, "measure": True, "non_target": True, "overdraw": 1.4},
+    # Arabic (ar-v1-20261129), about the pt-v1 size (38,500): four sources without target speakers and the non-target
+    # Common Voice ar speakers near the 18% of pt-v1 (the 36 non-target speakers with enough utterances and the 236 with
+    # fewer, 17,630 clips of 1-15 s; a few speakers hold most of them, so the cap is 800 and 6,500 clips are 17%).
+    # The voice check drops 8-14% of MGB-2 / MASC / YODAS clips, about half of the non-target Emilia2 ones (one person's
+    # labels can fall on both sides of the voice split) and 1% of Common Voice ones, hence the overdraws. YODAS is v1.1
+    # (v1 has 377 truncated wav files).
+    {"language": "ar", "kind": "segments", "dataset": "mgb2", "version": AR_TRAIN, "split": "train", "count": 8000, "cap": 10, "speaker": False, "measure": True, "voice_check": True, "overdraw": 1.4},
+    {"language": "ar", "kind": "masc", "dataset": "masc", "version": AR_TRAIN, "split": "train", "count": 8000, "cap": 10, "speaker": False, "measure": True, "voice_check": True, "overdraw": 1.4},
+    {"language": "ar", "kind": "videos", "dataset": "yodas_ar", "version": "ar-train-v1.1-20261128", "split": "train", "count": 8000, "cap": 10, "speaker": False, "measure": True, "voice_check": True, "overdraw": 1.4},
+    {"language": "ar", "kind": "identities", "dataset": "emilia2", "version": AR_TRAIN, "split": "train", "count": 8000, "cap": 10, "speaker": True, "measure": True, "voice_check": True, "overdraw": 2.4},
+    {"language": "ar", "kind": "recordings", "dataset": "common_voice_ar", "version": AR_TRAIN, "split": "train", "count": 6500, "cap": 800, "speaker": True, "measure": True, "non_target": True, "overdraw": 1.5, "voice_check": True},
 ]
 
 
@@ -154,7 +184,11 @@ def utterance_candidates(catalog, roots, source):
                 if source.get("unlabelled_accent") and accent_group((sup.get("custom") or {}).get("accents"), source["dataset"]):
                     labelled.add(speaker)
     if source.get("non_target"):
-        labelled = pt_target_speakers()
+        if source["language"] == "ar":  # the Common Voice targets of ar_voice_identities.py and its eval-like drops
+            prefix, identities = f"{source['dataset']}:", ar_identities()
+            labelled = {n[len(prefix):] for n in identities["targets"] | identities["drop"] if n.startswith(prefix)}
+        else:
+            labelled = pt_target_speakers()
     if labelled:
         speakers = {rec: spk for rec, spk in speakers.items() if spk not in labelled}
         print(f"  {source['dataset']}: {len(labelled)} accent-labelled (target) speakers left out", flush=True)
@@ -189,6 +223,72 @@ def video_candidates(catalog, roots, source):
                                   rec["num_samples"], rec["duration"], len(rec["channel_ids"]),
                                   f"{source['dataset']}:{rec['id'].rsplit('-', 3)[0]}"))
     return rows
+
+
+def masc_candidates(catalog, roots, source):
+    """MASC sentence files (one per supervision, clean-pass rows of the training version), grouped by YouTube video."""
+    video = {}
+    for path in resolve_split(catalog, source["dataset"], source["version"], source["split"], "supervisions", roots):
+        for sup in lines(path):
+            if (sup.get("text") or "").strip() and ((sup.get("custom") or {}).get("clean") or {}).get("pass"):
+                video[sup["recording_id"]] = sup["custom"]["video_id"]
+    rows = []
+    for path in resolve_split(catalog, source["dataset"], source["version"], source["split"], "recordings", roots):
+        for rec in lines(path):
+            if rec["id"] not in video or not MIN_SECONDS <= rec["duration"] <= MAX_SECONDS:
+                continue
+            rows.append(candidate(source, rec["id"], rec["id"], rec["sources"][0]["source"], rec["sampling_rate"],
+                                  rec["num_samples"], rec["duration"], len(rec["channel_ids"]),
+                                  f"{source['dataset']}:{video[rec['id']]}"))
+    return rows
+
+
+def identity_candidates(catalog, roots, source):
+    """The kept utterances (ar_voice_identities.py) of the non-target Emilia2 labels, grouped by label."""
+    identities = ar_identities()
+    label_of = {i: n for n, ids in identities["utterances"].items() if n in identities["others"] for i in ids}
+    rows = []
+    for path in resolve_split(catalog, source["dataset"], source["version"], source["split"], "recordings", roots):
+        with gzip.open(path, "rt", encoding="utf-8") as stream:
+            for line in stream:
+                if _row_id(line) not in label_of:
+                    continue
+                rec = json.loads(line)
+                if MIN_SECONDS <= rec["duration"] <= MAX_SECONDS:
+                    rows.append(candidate(source, rec["id"], rec["id"], rec["sources"][0]["source"], rec["sampling_rate"],
+                                          rec["num_samples"], rec["duration"], len(rec["channel_ids"]),
+                                          label_of[rec["id"]]))
+    return rows
+
+
+class VoiceCheck:
+    """Cosine of a clip's ERes2NetV2 embedding to the closest Arabic TS target (centroids.npz of ar_voice_identities.py)."""
+
+    def __init__(self, directory, device):
+        from modelscope.pipelines import pipeline
+
+        z = np.load(Path(directory) / "centroids.npz")
+        targets = ar_identities()["targets"]
+        keep = np.array([n in targets for n in z["names"].tolist()])
+        self.vectors = z["vectors"][keep]
+        self.eval_vectors = z["eval_vectors"]
+        self.model = pipeline(task="speaker-verification", model=SPEAKER_MODEL, device=device)
+        print(f"  voice check against {len(self.vectors)} target voices and {len(self.eval_vectors)} eval speakers", flush=True)
+
+    def closest(self, row):
+        from lhotse import AudioSource, Recording
+
+        recording = Recording(id="x", sources=[AudioSource("file", list(range(row["channels"])), row["path"])],
+                              sampling_rate=row["rate"], num_samples=row["frames"], duration=row["duration"])
+        audio = recording.load_audio() if row["span"] is None else recording.load_audio(offset=row["start"], duration=row["span"])
+        clip = audio.mean(axis=0).astype(np.float32)
+        if row["rate"] != SAMPLE_RATE:
+            from scipy.signal import resample_poly
+
+            clip = resample_poly(clip, SAMPLE_RATE, row["rate"]).astype(np.float32)
+        vector = np.asarray(self.model([clip], output_emb=True)["embs"])[0]
+        vector = vector / np.linalg.norm(vector)
+        return float(np.max(self.vectors @ vector)), float(np.max(self.eval_vectors @ vector))
 
 
 def granary_candidates(catalog, roots, source):
@@ -339,7 +439,15 @@ def main():
     parser.add_argument("--workers", type=int, default=12)
     parser.add_argument("--languages", nargs="+", default=["zh", "en"])
     parser.add_argument("--version", default=VERSION)
+    parser.add_argument("--voice-check", type=Path, help="ar_voice_identities.py output (required with --languages ar)")
+    parser.add_argument("--device", default="cuda:0", help="for --voice-check")
     args = parser.parse_args()
+    if ("ar" in args.languages) != bool(args.voice_check):
+        parser.error("--languages ar needs --voice-check, and --voice-check is for ar")
+    voice = None
+    if args.voice_check:
+        build_ts_scene_pool.AR_IDENTITIES = str(args.voice_check / "identities.json")
+        voice = VoiceCheck(args.voice_check, args.device)
     catalog, roots = load_catalog(CATALOG), load_roots(ROOTS)
     root = str(roots[ROOT_ALIAS])
     held_out = set(Path(HELD_OUT_MEDIA).read_text().split())
@@ -357,6 +465,10 @@ def main():
             rows = video_candidates(catalog, roots, source)
         elif source["kind"] == "granary":
             rows = granary_candidates(catalog, roots, source)
+        elif source["kind"] == "masc":
+            rows = masc_candidates(catalog, roots, source)
+        elif source["kind"] == "identities":
+            rows = identity_candidates(catalog, roots, source)
         elif source["kind"] == "audio_index":
             rows = emilia_candidates(catalog, roots, source, held_out)
         else:
@@ -365,7 +477,20 @@ def main():
             drawn = take_with_cap(rng, rows, int(count * source.get("overdraw", OVERDRAW)), source["cap"])
             print(f"{name}: {len(rows)} candidates, measuring {len(drawn)}", flush=True)
             stats, dropped = measure(drawn, args.workers)
-            passed = [(row, stats[i]) for i, row in enumerate(drawn) if i in stats][:count]
+            passed = [(row, stats[i]) for i, row in enumerate(drawn) if i in stats]
+            if source.get("voice_check"):
+                checked = []
+                for row, columns in passed:
+                    if len(checked) == count:
+                        break
+                    cosine, held = voice.closest(row)
+                    if cosine >= VOICE_MAX or held >= EVAL_MAX:
+                        reason = "target_voice" if cosine >= VOICE_MAX else "eval_voice"
+                        dropped[reason] = dropped.get(reason, 0) + 1
+                        continue
+                    checked.append((row, {**columns, "target_cosine_max": round(cosine, 4), "eval_cosine_max": round(held, 4)}))
+                passed = checked
+            passed = passed[:count]
         else:
             drawn = take_with_cap(rng, rows, count, source["cap"])
             print(f"{name}: {len(rows)} candidates, taking {len(drawn)} unmeasured", flush=True)

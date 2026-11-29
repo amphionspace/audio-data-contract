@@ -190,6 +190,20 @@ speaker's accent group). Neighbours from ``speaker_neighbors.py --en-accents``; 
     python build_ts_scene_pool.py --output-dir DIR --version cvaccent-solo-20261101 --solo --cv-accents \\
         --neighbors FILE --twin-share 0.3 --zh 0 --en 30000
     (the same five with --cs-dialogue and csd-*-20261101 versions, smaller: CS-Dialogue has 4.3k usable utterances)
+
+With ``--ar`` it builds the Arabic pools, the same five kinds and sizes as the Portuguese ones (pt-*-20261117). The
+targets are Emilia2 speakers (emilia2@ar-train-v1-20261128, per-recording diarized labels, machine transcripts) and the
+72 Common Voice ar train speakers with MIN_SPEAKER_UTTERANCES utterances (common_voice_ar@ar-train-v1-20261128);
+AR_TARGET_WEIGHTS sets how often a scene's target comes from each. ``--same-voice`` (ar_voice_identities.py) is required:
+it holds the Emilia2 utterances whose voice matches the rest of their label (only these are used), the half of the
+Emilia2 labels that are targets (the other half are only ever other speakers or interferers) and the labels that sound
+like one person, which are kept apart as in the RAMC pools. MGB-2, MASC and YODAS have no reliable speaker labels and
+are only interferers (ts_interference_pool) and babble. Records carry ``labels.target_source``, the corpus of the
+enrolled speaker. Neighbours from ``ar_voice_identities.py decide`` (neighbors.json):
+
+    python build_ts_scene_pool.py --output-dir DIR --version ar-near-20261129 --multi --ar 60000 --zh 0 --en 0 \\
+        --same-voice FILE --neighbors FILE --twin-share 0.3
+    (alt-twins 40000, hard 25000, handover 20000, solo 30000 as --pt)
 """
 
 import argparse
@@ -222,9 +236,10 @@ CORPORA = {
 MODES = {"zh": (("alternate", 0.35), ("burst", 0.35), ("short", 0.30)),
          "en": (("alternate", 0.40), ("burst", 0.40), ("short", 0.20)),
          "es": (("alternate", 0.40), ("burst", 0.40), ("short", 0.20)),
-         "pt": (("alternate", 0.40), ("burst", 0.40), ("short", 0.20))}
-UTTERANCE_SECONDS = {"zh": (1.0, 12.0), "en": (1.0, 8.0), "es": (1.0, 8.0), "pt": (1.0, 8.0)}
-SHORT_TARGET_SECONDS = {"zh": (0.8, 2.5), "en": (1.0, 3.5), "es": (1.0, 3.5), "pt": (1.0, 3.5)}
+         "pt": (("alternate", 0.40), ("burst", 0.40), ("short", 0.20)),
+         "ar": (("alternate", 0.40), ("burst", 0.40), ("short", 0.20))}
+UTTERANCE_SECONDS = {"zh": (1.0, 12.0), "en": (1.0, 8.0), "es": (1.0, 8.0), "pt": (1.0, 8.0), "ar": (1.0, 8.0)}
+SHORT_TARGET_SECONDS = {"zh": (0.8, 2.5), "en": (1.0, 3.5), "es": (1.0, 3.5), "pt": (1.0, 3.5), "ar": (1.0, 3.5)}
 ENROLLMENT_SECONDS = (2.5, 8.0)
 # --xsession: targets are KeSpeech speakers with both sessions (phase1 Mandarin, phase2 dialect, the directory names).
 XSESSION_CORPORA = [("aishell2", "legacy-20260804", "train", 0.5, False), ("kespeech", "legacy-20260804", "train", 0.5, True)]
@@ -254,6 +269,16 @@ ES_CORPORA = [("common_voice_es", "legacy", "train", 0.5, False), ("common_voice
 PT_TRAIN = "pt-train-v1-20261117"
 PT_CORPORA = [("common_voice_pt", PT_TRAIN, "train", 0.5, False), ("common_voice_pt", PT_TRAIN, "train", 0.5, True)]
 PT_SPLIT_SEED = "pt-targets-20261117"
+# --ar: Arabic pools. Both corpora are split in half by ar_voice_identities.py (targets / others). Other speakers: the
+# non-target and the target half of the Emilia2 labels (as the Portuguese pools) and the non-target Common Voice half, so
+# a Common Voice voice is not always the target (the es v70 error; the Arabic benchmark's other speakers are all Common
+# Voice). A corpus with weight 0 is never another speaker, near voices included: the Common Voice targets are only ever
+# targets and the Common Voice others never are (the twins of the Arabic pools enroll target-half labels only).
+AR_TRAIN = "ar-train-v1-20261128"
+AR_CORPORA = [("emilia2", AR_TRAIN, "train", 0.4, False), ("emilia2", AR_TRAIN, "train", 0.4, True),
+              ("common_voice_ar", AR_TRAIN, "train", 0.2, False), ("common_voice_ar", AR_TRAIN, "train", 0.0, True)]
+AR_TARGET_WEIGHTS = {"emilia2": 0.7, "common_voice_ar": 0.3}
+AR_IDENTITIES = None  # identities.json of ar_voice_identities.py (--same-voice with --ar)
 CS_DIALOGUE_CORPORA = [("librispeech", "legacy-20260804", "train", 0.25, False),
                        ("common_voice_en", "legacy-20260804", "train", 0.25, False),
                        ("cs_dialogue_en", "legacy-20260804", "train", 0.5, True)]
@@ -263,11 +288,13 @@ HELD_OUT_SPEAKERS = {"librispeech": ("legacy-20260804", ("dev", "test_clean", "t
                      "common_voice_en": ("legacy-20260804", ("dev", "test")),
                      "cs_dialogue_en": ("legacy-20260804", ("dev", "test")),
                      "common_voice_es": ("legacy", ("dev", "test")),
-                     "common_voice_pt": ("pt-eval-v1-20261117", ("dev", "test"))}
+                     "common_voice_pt": ("pt-eval-v1-20261117", ("dev", "test")),
+                     "common_voice_ar": ("ar-eval-v1-20261127", ("dev", "test"))}
 # Common Voice text, clean-pass mark and accent answer of the accent pools: (version, split, artifact role).
 CV_CLEAN = {"common_voice_en": ("icefall-20260908", "train", "clean_supervisions"),
             "common_voice_es": ("es-train-v1-20261108", "train", "supervisions"),
-            "common_voice_pt": (PT_TRAIN, "train", "supervisions")}
+            "common_voice_pt": (PT_TRAIN, "train", "supervisions"),
+            "common_voice_ar": (AR_TRAIN, "train", "supervisions"), "emilia2": (AR_TRAIN, "train", "supervisions")}
 # CS-Dialogue marks: <NPS/> someone else talking, ** not intelligible (skipped); other tags (<FIL/>, <SPK/>) are removed.
 SKIP_TEXT = {"cs_dialogue_en": re.compile(r"<NPS/>|\*\*")}
 TAGGED_TEXT = {"cs_dialogue_en"}
@@ -292,11 +319,11 @@ ACCENT_PRESETS = {"common_voice_en": {
     "España: Centro-Sur peninsular (Madrid, Toledo, Castilla-La Mancha)": "spain_centre_south",
     "España: Sur peninsular (Andalucia, Extremadura, Murcia)": "spain_south", "España: Islas Canarias": "canary",
     "Español de Filipinas": "philippines",
-}, "common_voice_pt": {}}
+}, "common_voice_pt": {}, "common_voice_ar": {}, "emilia2": {}}
 FREE_TEXT_ACCENTS = {"common_voice_en": {
     "Northern Irish": "ireland", "Nigerian English": "africa", "Kenyan": "africa", "Kenyan English": "africa",
     "West African": "africa", "Indonesian English": "southeast_asia", "Bangladeshi": "south_asia", "bangladesh": "south_asia"},
-    "common_voice_es": {}, "common_voice_pt": {}}
+    "common_voice_es": {}, "common_voice_pt": {}, "common_voice_ar": {}, "emilia2": {}}
 # Draw share of an accent group: speakers ** ACCENT_EXPONENT (a square root, as in multilingual data sampling), capped
 # at MAX_ACCENT_SHARE: plain speaker counts give United States 52% and England 16%, already the LibriSpeech pools' voice.
 ACCENT_EXPONENT = 0.5
@@ -335,13 +362,22 @@ def catalog_entry(dataset, version):
     raise KeyError(f"{dataset}@{version} is not in {REGISTRY.parent}")
 
 
-def lhotse_rows(entry, split, role):
-    """Every row of the Lhotse manifests a split lists under ``role`` (recordings, supervisions, ...)."""
+def lhotse_rows(entry, split, role, only=None):
+    """Every row of the Lhotse manifests a split lists under ``role`` (recordings, supervisions, ...); with ``only`` (a
+    set of IDs) just those rows, the others skipped before they are parsed."""
     roots = json.loads((DATA / "registry/roots.json").read_text())
     for name in entry["splits"][split]["artifacts"][role]:
         artifact = next(a for a in entry["artifacts"] if a["name"] == name)
         with gzip.open(Path(roots[artifact["root_alias"]]) / artifact["relative_path"], "rt", encoding="utf-8") as stream:
-            yield from (json.loads(line) for line in stream if line.strip())
+            for line in stream:
+                if line.strip() and (only is None or _row_id(line) in only):
+                    yield json.loads(line)
+
+
+def _row_id(line):
+    """The "id" of a Lhotse manifest line without parsing it (Lhotse writes "id" first)."""
+    start = line.index('"id": "') + 7
+    return line[start:line.index('"', start)]
 
 
 def held_out_speakers(dataset):
@@ -351,11 +387,12 @@ def held_out_speakers(dataset):
     return {row["speaker"] for split in splits for row in lhotse_rows(entry, split, "supervisions")}
 
 
-def lhotse_table(entry, split):
-    """COLUMNS of a split that has no Lance record index, from its Lhotse recordings and supervisions."""
-    recordings = {r["id"]: r for r in lhotse_rows(entry, split, "recordings")}
+def lhotse_table(entry, split, only=None):
+    """COLUMNS of a split that has no Lance record index, from its Lhotse recordings and supervisions (``only``: these
+    supervision IDs, whose recordings have the same IDs)."""
+    recordings = {r["id"]: r for r in lhotse_rows(entry, split, "recordings", only)}
     rows = {c: [] for c in COLUMNS}
-    for s in lhotse_rows(entry, split, "supervisions"):
+    for s in lhotse_rows(entry, split, "supervisions", only):
         recording = recordings[s["recording_id"]]
         path = Path(recording["sources"][0]["source"])
         rate = recording["sampling_rate"]
@@ -422,6 +459,14 @@ def pt_target_speakers():
                      for i in range(0, len(ranked) - 1, 2))
 
 
+@functools.cache
+def ar_identities():
+    """identities.json of ar_voice_identities.py: kept Emilia2 utterances per label, the target labels, same-voice pairs."""
+    data = json.loads(Path(AR_IDENTITIES).read_text())
+    return {"utterances": {k: frozenset(v) for k, v in data["utterances"].items()}, "targets": frozenset(data["targets"]),
+            "others": frozenset(data["others"]), "drop": frozenset(data["drop"])}
+
+
 def accent_shares(counts):
     """Draw share per accent group: speakers ** ACCENT_EXPONENT, none above MAX_ACCENT_SHARE (the rest gets the excess)."""
     if MAX_ACCENT_SHARE * len(counts) < 1:
@@ -456,12 +501,15 @@ class Corpus:
             table = lance.dataset(str(directory / manifest["table_path"])).to_table(
                 columns=COLUMNS, filter=f"array_has(splits, '{split}')")
         else:
-            table = lhotse_table(entry, split)
+            # --ar: only the Emilia2 utterances ar_voice_identities.py kept (10 of a label at most, of 10.4M rows)
+            only = frozenset().union(*ar_identities()["utterances"].values()) if dataset == "emilia2" else None
+            table = lhotse_table(entry, split, only)
         accent_of = {}
         if accents and dataset in CV_CLEAN:
             # The clean manifest's text (original case and punctuation), its pass mark and the speaker's accent answer.
             version, *where = CV_CLEAN[dataset]
-            clean = {row["id"]: row for row in lhotse_rows(catalog_entry(dataset, version), *where)}
+            clean = {row["id"]: row for row in lhotse_rows(catalog_entry(dataset, version), *where,
+                                                           only=None if dataset != "emilia2" else frozenset(table["id"].to_pylist()))}
             rows = [clean.get(i) for i in table["id"].to_pylist()]
             passed = [r is not None and (r.get("custom", {}).get("clean") or {}).get("pass") is True for r in rows]
             groups = [accent_group(r.get("custom", {}).get("accents"), dataset) if r else None for r in rows]
@@ -475,6 +523,14 @@ class Corpus:
             if dataset == "common_voice_pt":  # split by speaker, not accent: uniform draws, no accent labels
                 chosen, test = pt_target_speakers(), pt_test_sentences()
                 wanted = [p and (r["speaker"] in chosen) == target and _plain(r["text"]) not in test for p, r in zip(passed, rows)]
+                accent_of, unlabelled = {}, not target
+            if dataset in ("common_voice_ar", "emilia2"):  # --ar: the halves and kept utterances of ar_identities()
+                identities = ar_identities()
+                side = identities["targets"] if target else identities["others"]
+                kept = identities["utterances"]
+                wanted = [p and f"{dataset}:{r['speaker']}" in side
+                          and (dataset != "emilia2" or r["id"] in kept.get(f"{dataset}:{r['speaker']}", ()))
+                          for p, r in zip(passed, rows)]
                 accent_of, unlabelled = {}, not target
             print(dataset, "clean-pass utterances", sum(passed), "without an accent group" if unlabelled else "with an accent group",
                   sum(wanted), flush=True)
@@ -564,19 +620,41 @@ class Corpus:
         return len(self.by_speaker[speaker]) >= count
 
 
+class SameVoice:
+    """The speakers of a scene (and their --same-voice IDs) as a container: a speaker is in it when it is one of them or
+    its mean embedding has cosine >= threshold with one of theirs (--ar)."""
+
+    def __init__(self, names, voice):
+        self.names, self.threshold, self.vectors = names, voice["threshold"], voice["vectors"]
+        mine = [self.vectors[n] for n in names if n in self.vectors]
+        self.matrix = np.stack(mine) if mine else None
+
+    def __contains__(self, name):
+        if name in self.names:
+            return True
+        vector = self.vectors.get(name)
+        return vector is not None and self.matrix is not None and float(np.max(self.matrix @ vector)) >= self.threshold
+
+
 class Builder:
     def __init__(self, language, rng, neighbors=None, hard_rank=10, xsession=False, magicdata=False, ramc=False, same_voice=None,
                  cv_accents=False, cs_dialogue=False):
         self.language, self.rng, self.xsession = language, rng, xsession
-        spanish = language in ("es", "pt")
+        spanish = language in ("es", "pt", "ar")
         corpora = XSESSION_CORPORA if xsession else MAGICDATA_CORPORA if magicdata else RAMC_CORPORA if ramc \
             else CV_ACCENT_CORPORA if cv_accents else CS_DIALOGUE_CORPORA if cs_dialogue else PT_CORPORA if language == "pt" \
-            else ES_CORPORA if spanish else CORPORA[language]
+            else AR_CORPORA if language == "ar" else ES_CORPORA if spanish else CORPORA[language]
         drop = {n.split(":", 1)[1] for n in (same_voice or {}).get("drop", {})}
         self.corpora = [Corpus(*c, language, sessions=xsession and c[4], accents=cv_accents or cs_dialogue or spanish,
                                drop=drop if c[0] == "magicdata_ramc" else ())
                         for c in corpora]
         self.targets = [c for c in self.corpora if c.target]
+        # --ar draws the target corpus by AR_TARGET_WEIGHTS; the others draw it uniformly (rng.choice, as before)
+        self.target_weights = [AR_TARGET_WEIGHTS[c.name] for c in self.targets] if language == "ar" else None
+        # Speakers of a corpus with weight 0 are never another speaker, not even as a near voice; --ar twins enroll only
+        # target-half speakers, so a non-target speaker is never the enrolled one
+        self.never_other = {n for c in self.corpora if c.weight == 0 for n in c.speakers}
+        self.enrollable = {n for c in self.targets for n in c.speakers} if language == "ar" else None
         self.accent = {name: group for c in self.corpora for name, group in c.accent.items()}
         # IDs that sound like one person (--same-voice): kept apart like one speaker, and no near voice of each other.
         self.alike = {}
@@ -587,11 +665,26 @@ class Builder:
             neighbors = {k: [x for x in v if x[0] not in self.alike.get(k, ())] for k, v in neighbors.items()}
         self.neighbors, self.hard_rank = neighbors, hard_rank
         self.where = {name: (c, i) for c in self.corpora for i, name in enumerate(c.speakers)}
+        # --ar: one person has many Emilia2 labels (one per chunk of a long source), too many to list as --same-voice
+        # pairs, so scenes compare the labels' mean embeddings (ar_voice_identities.py centroids.npz) instead
+        self.voice = None
+        if language == "ar":
+            parameters = json.loads(Path(AR_IDENTITIES).read_text())["parameters"]
+            z = np.load(Path(AR_IDENTITIES).parent / "centroids.npz")
+            self.voice = {"threshold": parameters["same_voice"],
+                          "vectors": dict(zip(z["names"].tolist(), z["vectors"]))}
         self.audio, self.pending = {}, {}
 
+    def target_corpus(self):
+        if self.target_weights is None:
+            return self.rng.choice(self.targets)
+        return self.rng.choices(self.targets, self.target_weights)[0]
+
     def blocked(self, names):
-        """The speakers who must not join a scene of ``names``: those speakers and every ID that sounds like one of them."""
-        return set(names).union(*(self.alike.get(n, ()) for n in names))
+        """The speakers who must not join a scene of ``names``: those speakers and every ID that sounds like one of them
+        (--same-voice pairs; for --ar every label whose mean embedding is that close to one of them, see SameVoice)."""
+        out = set(names).union(*(self.alike.get(n, ()) for n in names))
+        return SameVoice(out, self.voice) if self.voice else out
 
     def ref(self, corpus, i):
         rows = corpus.rows
@@ -635,12 +728,13 @@ class Builder:
 
     def draw(self, mode, hard=None):
         rng = self.rng
-        corpus = rng.choice(self.targets)
+        corpus = self.target_corpus()
         short_low, short_high = SHORT_TARGET_SECONDS[self.language]
         while True:
             speaker = corpus.draw_speaker(rng)
             if hard:
-                near = [n for n, _ in self.neighbors.get(corpus.speakers[speaker], [])[: self.hard_rank] if n in self.where]
+                near = [n for n, _ in self.neighbors.get(corpus.speakers[speaker], [])[: self.hard_rank]
+                        if n in self.where and n not in self.never_other]
                 if not near:
                     continue
             wanted = 0 if hard == "absent" else 1 if mode != "alternate" else (2 if rng.random() < 0.4 else 1)
@@ -711,7 +805,7 @@ class Builder:
 
     def draw_full(self):
         rng = self.rng
-        corpus = rng.choice(self.targets)
+        corpus = self.target_corpus()
         turns = rng.choices(*FULL_TARGET_TURNS)[0]
         low, high = FULL_UTTERANCE_SECONDS
         while True:
@@ -749,7 +843,7 @@ class Builder:
         """One short target utterance and, when ``twin``, the scene with another speaker enrolled (transcript empty)."""
         rng = self.rng
         self.pending = {}
-        corpus = rng.choice(self.targets)
+        corpus = self.target_corpus()
         while True:
             speaker = corpus.draw_speaker(rng)
             targets = corpus.pick(rng, speaker, 1, *SOLO_UTTERANCE_SECONDS)
@@ -768,7 +862,7 @@ class Builder:
         """One target utterance and one other speaker's utterance in a row; when ``twin``, the same with another speaker enrolled."""
         rng = self.rng
         self.pending = {}
-        corpus = rng.choice(self.targets)
+        corpus = self.target_corpus()
         low, high = HANDOVER_UTTERANCE_SECONDS
         while True:
             speaker = corpus.draw_speaker(rng)
@@ -779,7 +873,8 @@ class Builder:
                 break
         name = corpus.speakers[speaker]
         hard, other = None, None
-        near = [(n, c) for n, c in (self.neighbors or {}).get(name, [])[: self.hard_rank] if n in self.where]
+        near = [(n, c) for n, c in (self.neighbors or {}).get(name, [])[: self.hard_rank]
+                if n in self.where and n not in self.never_other]
         if near and rng.random() < 0.5:
             neighbor, cosine = rng.choice(near)
             close, who = self.where[neighbor]
@@ -825,7 +920,7 @@ class Builder:
         present = self.blocked({scene["target_speaker"], *(o["speaker"] for o in scene["interferers"])})
         kind, cosine = "random", None
         near = [(n, c) for n, c in (self.neighbors or {}).get(scene["target_speaker"], [])[: self.hard_rank]
-                if n in self.where and n not in present]
+                if n in self.where and n not in present and (self.enrollable is None or n in self.enrollable)]
         enrollment = None
         if near and rng.random() < 0.5:
             name, cosine = rng.choice(near)
@@ -834,7 +929,7 @@ class Builder:
             if picks:
                 kind, enrollment = "near", (corpus, who, picks[0])
         while enrollment is None:
-            corpus = rng.choice(self.targets)
+            corpus = self.target_corpus()
             who = corpus.draw_speaker(rng)
             picks = corpus.pick(rng, who, 1, *ENROLLMENT_SECONDS) if corpus.speakers[who] not in present else None
             enrollment = (corpus, who, picks[0]) if picks else None
@@ -873,6 +968,8 @@ def record(language, number, scene, joiner, pair=None, accent=None):
             labels["hard_cosine"] = scene["twin"]["cosine"]
     if accent:
         labels["accent"] = accent
+    if language == "ar":
+        labels["target_source"] = scene["target_speaker"].split(":", 1)[0]
     return {
         "schema_version": "audio-record/1.0", "id": f"{DATASET_ID}:{language}:{kind}{scene['mode']}:{number:07d}",
         "task": "ts_asr", "target": target, "language": language, "labels": labels,
@@ -884,13 +981,14 @@ def record(language, number, scene, joiner, pair=None, accent=None):
 
 
 def main():
-    global VERSION
+    global VERSION, AR_IDENTITIES
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--zh", type=int, default=150000)
     parser.add_argument("--en", type=int, default=100000)
     parser.add_argument("--es", type=int, default=0, help="Spanish records (Common Voice es, by accent); pass --zh 0 --en 0")
     parser.add_argument("--pt", type=int, default=0, help="Portuguese records (Common Voice pt, pt_target_speakers); pass --zh 0 --en 0")
+    parser.add_argument("--ar", type=int, default=0, help="Arabic records (Emilia2 and Common Voice ar, needs --same-voice); pass --zh 0 --en 0")
     parser.add_argument("--version", default=VERSION)
     parser.add_argument("--neighbors", type=Path, help="neighbors.json: build the hard (similar voice) version")
     parser.add_argument("--hard-rank", type=int, default=10)
@@ -904,7 +1002,8 @@ def main():
     parser.add_argument("--xsession", action="store_true", help="KeSpeech targets enrolled from the same or the other session (zh only)")
     parser.add_argument("--magicdata", action="store_true", help="MagicData targets (zh only)")
     parser.add_argument("--ramc", action="store_true", help="MagicData-RAMC conversation targets (zh only)")
-    parser.add_argument("--same-voice", type=Path, help="identities.json of ramc_voice_identities.py (required with --ramc)")
+    parser.add_argument("--same-voice", type=Path, help="identities.json of ramc_voice_identities.py (required with --ramc) "
+                        "or ar_voice_identities.py (required with --ar)")
     parser.add_argument("--cv-accents", action="store_true", help="accent-labelled Common Voice targets, balanced by accent (en only)")
     parser.add_argument("--cs-dialogue", action="store_true", help="CS-Dialogue English targets: Mandarin speakers' English (en only)")
     args = parser.parse_args()
@@ -915,14 +1014,14 @@ def main():
         parser.error("--hard-twins needs --neighbors")
     if (args.xsession or args.magicdata or args.ramc) and (args.en or args.solo):
         parser.error("--xsession, --magicdata and --ramc build zh pools: pass --en 0, without --solo")
-    if args.ramc != bool(args.same_voice):
-        parser.error("--ramc needs --same-voice, and --same-voice is for --ramc")
+    if (args.ramc or bool(args.ar)) != bool(args.same_voice):
+        parser.error("--ramc and --ar need --same-voice, and --same-voice is for --ramc or --ar")
     if english and args.zh:
         parser.error("--cv-accents and --cs-dialogue build en pools: pass --zh 0")
-    if args.es and args.pt:
-        parser.error("--es and --pt build separate versions; pick one")
-    if (args.es or args.pt) and (args.zh or args.en or args.xsession or args.magicdata or args.ramc or english):
-        parser.error("--es / --pt build the Spanish / Portuguese pools alone: pass --zh 0 --en 0, without a zh/en target option")
+    if sum(bool(n) for n in (args.es, args.pt, args.ar)) > 1:
+        parser.error("--es, --pt and --ar build separate versions; pick one")
+    if (args.es or args.pt or args.ar) and (args.zh or args.en or args.xsession or args.magicdata or args.ramc or english):
+        parser.error("--es / --pt / --ar build the Spanish / Portuguese / Arabic pools alone: pass --zh 0 --en 0, without a zh/en target option")
     if sum((args.xsession, args.magicdata, args.ramc, args.cv_accents, args.cs_dialogue)) > 1:
         parser.error("--xsession, --magicdata, --ramc, --cv-accents and --cs-dialogue take their targets from different corpora; pick one")
     twinned = args.multi or args.solo or args.handover or args.alt_twins or args.hard_twins
@@ -932,9 +1031,12 @@ def main():
     args.output_dir.mkdir(parents=True, exist_ok=True)
     neighbors = json.loads(args.neighbors.read_text()) if args.neighbors else None
     same_voice = json.loads(args.same_voice.read_text()) if args.same_voice else None
+    if args.ar:
+        AR_IDENTITIES = str(args.same_voice)
     report = {}
-    for language, count in (("zh", args.zh), ("en", args.en), ("es", args.es), ("pt", args.pt)):
-        if (args.xsession or args.magicdata or args.ramc or english or args.es or args.pt or language in ("es", "pt")) and not count:
+    for language, count in (("zh", args.zh), ("en", args.en), ("es", args.es), ("pt", args.pt), ("ar", args.ar)):
+        if (args.xsession or args.magicdata or args.ramc or english or args.es or args.pt or args.ar
+                or language in ("es", "pt", "ar")) and not count:
             continue
         builder = Builder(language, random.Random(f"{SEED}:{language}:{args.version}"),
                           neighbors and neighbors[language], args.hard_rank, args.xsession, args.magicdata, args.ramc, same_voice,

@@ -1,0 +1,352 @@
+#!/usr/bin/env python3
+"""Which Arabic TS-ASR speaker labels are one clean voice, and which labels sound like one person: input to
+``build_ts_scene_pool.py --ar``, ``build_ts_1spk_es.py --language ar`` and ``build_interference_pool.py --languages ar``.
+
+The Arabic targets are Emilia2 speakers (emilia2@ar-train-v1-20261128) and Common Voice ar train speakers
+(common_voice_ar@ar-train-v1-20261128). An Emilia2 speaker label (emilia2:<recording>:<recording>_spkN) comes from
+Emilia2's diarization of one "recording", which is a chunk of about a minute of a longer source, so
+  - one label can hold two voices (a diarization error): the enrollment would then be another person than the target;
+  - one person has a new label in every chunk: on 2026-11-28 (ERes2NetV2, 10 utterances a label), the median label had
+    149 other labels at cosine >= 0.7 and 8 at >= 0.9, the largest 1,789 at >= 0.9. Linking labels at a threshold chains
+    nearly all of them into one group (99.7% at 0.6, 35% at 0.8), so labels are grouped by voice instead (below).
+Neither shows in the labels, so both are checked on ERes2NetV2 embeddings (speaker_neighbors.MODEL).
+
+    plan    (CPU)  candidates.jsonl: the utterances to embed (one fixed draw)
+    embed   (GPU)  up to UNIT_UTTERANCES utterances of 1-8 s of every Emilia2 label with MIN_SPEAKER_UTTERANCES of them,
+                   up to UNIT_UTTERANCES of every Common Voice speaker with MIN_SPEAKER_UTTERANCES, EVAL_UTTERANCES of
+                   every Common Voice 24.0 ar dev / test speaker (the Arabic benchmarks' speakers): embeddings-*.npz
+    decide  (CPU)  with the Emilia2 clean-pass rows (finals of the ar-train run, after its clean):
+      purity   an Emilia2 utterance stays when its cosine to the mean of the label's other utterances is >= PURITY
+               (twice; 0.6% of the utterances fall below); a label with fewer than MIN_SPEAKER_UTTERANCES left is
+               dropped, the rest use only these
+      drop     labels with cosine >= EVAL_SAME to a Common Voice dev / test speaker's mean. Different Common Voice IDs
+               reach 0.7 often (222 of the 1,073 dev / test IDs have another one there: read speech, similar devices),
+               0.8 rarely; at 0.8 three Common Voice train speakers go (0.81-0.88, one person under two IDs, which
+               Common Voice allows) and no Emilia2 label (54 at 0.75, 1,429 at 0.7)
+      voices   leader clustering of the label means, largest labels first: a label joins the voice whose leader is
+               closest when that cosine is >= SAME_VOICE, else it leads a new voice (no chaining)
+      targets  voices split in half as pt_target_speakers() does: ranked and taken in pairs, the one of each pair with
+               the lower sha256(SPLIT_SEED:leader) is a target voice, every label of it a target. Voices with a Common
+               Voice speaker are split first, ranked by Common Voice utterances (Common Voice ar has 72 speakers with
+               enough utterances and 236 with 602 utterances between them; without the split a Common Voice voice is
+               nearly always the target, the es v70 error), the Emilia2-only voices by kept utterances.
+               ``--cv-all-targets`` makes every voice with a Common Voice speaker a target instead.
+The builders keep one person out of a scene twice on the label means (centroids.npz): no two speakers of a scene, nor
+an enrollment and its scene, have cosine >= SAME_VOICE; neighbors.json holds only labels below SAME_VOICE, so a "near
+voice" is never the same person (NEAR_MAX, with a margin); build_interference_pool.py drops clips that sound like a target.
+SAME_VOICE (0.7): labels of one chunk (mostly two people of one conversation) have a median cosine of 0.47 and 26% reach
+0.6, random label pairs 0.34 (P90 0.53); one person's labels in two RAMC recordings scored 0.72-0.93.
+
+Labels are written as build_ts_scene_pool.Corpus names them, <dataset>:<speaker> (emilia2:emilia2:<recording>:<label>,
+common_voice_ar:<client_id>). Output identities.json {utterances: {label: [utterance id]}, voices: {label: leader},
+drop: {label: [eval speaker, cosine]}, targets: [label], others: [label]}, neighbors.json {"ar": {target: [[label,
+cosine], ...]}} (the TOP closest labels of the pools below NEAR_MAX), centroids.npz (label names and vectors, and those
+of the Common Voice dev / test speakers),
+report.json with the distributions behind PURITY and SAME_VOICE.
+
+    python ar_voice_identities.py plan --output-dir DIR
+    CUDA_VISIBLE_DEVICES=4 python ar_voice_identities.py embed --output-dir DIR --shard 0 --shards 8
+    python ar_voice_identities.py decide --output-dir DIR
+"""
+
+import argparse
+import gzip
+import hashlib
+import json
+import random
+from collections import Counter, defaultdict
+from glob import glob
+from pathlib import Path
+
+import numpy as np
+import soundfile as sf
+
+DATA = Path("/workspace/data")
+MODEL = "/workspace/model/modelscope/models/iic--speech_eres2netv2_sv_zh-cn_16k-common/snapshots/master"
+TRAIN = "ar-train-v1-20261128"
+EMILIA2 = DATA / f"datasets/emilia2/versions/{TRAIN}/manifests/emilia2-ar"
+CV_TRAIN = DATA / f"datasets/common_voice_ar/versions/{TRAIN}/cv-ar"
+CV_EVAL = DATA / "datasets/common_voice_ar/versions/ar-eval-v1-20261127/manifests/cv24-ar"
+FINALS = "/workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/finals/emilia2-emilia2-*.jsonl.gz"
+SECONDS = (1.0, 8.0)  # build_ts_scene_pool.UTTERANCE_SECONDS["ar"]
+MIN_SPEAKER_UTTERANCES = 6
+UNIT_UTTERANCES = 10
+EVAL_UTTERANCES = 4
+PURITY = 0.45
+SAME_VOICE = 0.7
+EVAL_SAME = 0.8
+NEAR_MAX = 0.65
+SPLIT_SEED = "ar-targets-20261128"
+TOP = 30
+SEED = 20261128
+
+
+def jsonl(path):
+    with gzip.open(path, "rt", encoding="utf-8") as stream:
+        for line in stream:
+            if line.strip():
+                yield json.loads(line)
+
+
+def candidates():
+    """[(utterance id, label, audio path)] to embed, in a fixed order."""
+    rng = random.Random(SEED)
+    out = []
+    paths = {r["id"]: r["sources"][0]["source"] for r in jsonl(f"{EMILIA2}_recordings_train.jsonl.gz")}
+    by_label = defaultdict(list)
+    for r in jsonl(f"{EMILIA2}_supervisions_train.jsonl.gz"):
+        if r.get("speaker") and SECONDS[0] <= r["duration"] <= SECONDS[1]:
+            by_label[r["speaker"]].append(r["id"])
+    for label in sorted(by_label):
+        ids = by_label[label]
+        if len(ids) >= MIN_SPEAKER_UTTERANCES:
+            out += [(i, label, paths[i]) for i in sorted(rng.sample(ids, min(UNIT_UTTERANCES, len(ids))))]
+    for prefix, split, count, everyone in ((CV_TRAIN, "train", UNIT_UTTERANCES, False), (CV_EVAL, "dev", EVAL_UTTERANCES, True),
+                                           (CV_EVAL, "test", EVAL_UTTERANCES, True)):
+        paths = {r["id"]: r["sources"][0]["source"] for r in jsonl(f"{prefix}_recordings_{split}.jsonl.gz")}
+        by_label = defaultdict(list)
+        for r in jsonl(f"{prefix}_supervisions_{split}.jsonl.gz"):
+            passed = everyone or ((r.get("custom") or {}).get("clean") or {}).get("pass") is True
+            if r.get("speaker") and passed and SECONDS[0] <= r["duration"] <= SECONDS[1]:
+                by_label[r["speaker"]].append(r["id"])
+        tag = "common_voice_ar" if split == "train" else f"common_voice_ar_eval_{split}"
+        for speaker in sorted(by_label):
+            ids = by_label[speaker]
+            if everyone or len(ids) >= MIN_SPEAKER_UTTERANCES:
+                out += [(i, f"{tag}:{speaker}", paths[i]) for i in sorted(rng.sample(ids, min(count, len(ids))))]
+    return out
+
+
+def plan(args):
+    rows = candidates()
+    with open(args.output_dir / "candidates.jsonl.tmp", "w", encoding="utf-8") as stream:
+        stream.writelines(json.dumps(r, ensure_ascii=False) + "\n" for r in rows)
+    (args.output_dir / "candidates.jsonl.tmp").replace(args.output_dir / "candidates.jsonl")
+    print(json.dumps({"utterances": len(rows), "labels": dict(Counter(r[1].split(":", 1)[0] for r in rows))}), flush=True)
+
+
+def embed(args):
+    from concurrent.futures import ThreadPoolExecutor
+
+    from modelscope.pipelines import pipeline
+
+    with open(args.output_dir / "candidates.jsonl", encoding="utf-8") as stream:
+        todo = [r for r in (json.loads(line) for line in stream) if r[1].startswith(args.only or "")][args.shard::args.shards]
+    out = args.output_dir / f"embeddings-{args.only + '-' if args.only else ''}{args.shard}.npz"
+    print(f"shard {args.shard}/{args.shards}: {len(todo)} utterances", flush=True)
+    model = pipeline(task="speaker-verification", model=MODEL, device="cuda:0")
+
+    def read(item):
+        try:
+            audio, rate = sf.read(item[2], dtype="float32", always_2d=True)
+        except Exception:  # noqa: BLE001  an unreadable clip is left out
+            return None
+        audio = audio.mean(axis=1)
+        if rate != 16000:  # Common Voice files are 48 / 32 kHz
+            from math import gcd
+
+            from scipy.signal import resample_poly
+
+            g = gcd(rate, 16000)
+            audio = resample_poly(audio, 16000 // g, rate // g).astype(np.float32)
+        return audio
+
+    ids, labels, vectors = [], [], []
+    with ThreadPoolExecutor(4) as pool:
+        for number, (item, audio) in enumerate(zip(todo, pool.map(read, todo))):
+            if audio is None:
+                continue
+            vector = np.asarray(model([audio], output_emb=True)["embs"])[0]
+            ids.append(item[0])
+            labels.append(item[1])
+            vectors.append(vector / np.linalg.norm(vector))
+            if number % 10000 == 0:
+                print(f"  {number}/{len(todo)}", flush=True)
+    np.savez(out, ids=np.array(ids), labels=np.array(labels), vectors=np.array(vectors, dtype=np.float32))
+    print(f"shard {args.shard} done: {len(ids)}", flush=True)
+
+
+def percentiles(values):
+    return np.round(np.percentile(values, [1, 5, 10, 25, 50, 75, 90]), 3).tolist() if len(values) else []
+
+
+def leave_one_out(vectors):
+    """Cosine of every row to the normalised mean of the other rows."""
+    total = vectors.sum(axis=0)
+    others = total[None, :] - vectors
+    others /= np.maximum(np.linalg.norm(others, axis=1, keepdims=True), 1e-9)
+    return (vectors * others).sum(axis=1)
+
+
+def leaders(names, matrix, weight):
+    """Leader clustering: in order of weight (largest first), a label joins the closest leader at cosine >= SAME_VOICE,
+    else it leads a new voice. {label: leader}."""
+    order = sorted(range(len(names)), key=lambda i: (-weight(names[i]), names[i]))
+    lead = np.zeros((len(names), matrix.shape[1]), dtype=np.float32)
+    lead_names, voice = [], {}
+    for i in order:
+        if lead_names:
+            scores = lead[: len(lead_names)] @ matrix[i]
+            j = int(np.argmax(scores))
+            if scores[j] >= SAME_VOICE:
+                voice[names[i]] = lead_names[j]
+                continue
+        lead[len(lead_names)] = matrix[i]
+        lead_names.append(names[i])
+        voice[names[i]] = names[i]
+    return voice
+
+
+def split_halves(groups, weight):
+    """pt_target_speakers() over groups (leader, [labels]): ranked by weight and taken in pairs, the one of each pair with
+    the lower sha256(SPLIT_SEED:leader) is the target half (an odd last group is not a target)."""
+    ranked = sorted(groups, key=lambda g: (-weight(g[1]), g[0]))
+    targets = set()
+    for i in range(0, len(ranked) - 1, 2):
+        targets.update(min(ranked[i:i + 2], key=lambda g: hashlib.sha256(f"{SPLIT_SEED}:{g[0]}".encode()).hexdigest())[1])
+    return targets
+
+
+def cv_counts():
+    """Clean-pass 1-8 s utterances per Common Voice ar train speaker (Corpus name)."""
+    counts = Counter()
+    for r in jsonl(f"{CV_TRAIN}_supervisions_train.jsonl.gz"):
+        if r.get("speaker") and ((r.get("custom") or {}).get("clean") or {}).get("pass") is True \
+                and SECONDS[0] <= r["duration"] <= SECONDS[1]:
+            counts[f"common_voice_ar:{r['speaker']}"] += 1
+    return counts
+
+
+def decide(args):
+    shards = sorted(glob(str(args.output_dir / "embeddings-*.npz")))
+    ids, labels, vectors = [], [], []
+    for path in shards:
+        z = np.load(path)
+        ids += z["ids"].tolist()
+        # build_ts_scene_pool.Corpus names a speaker <dataset>:<speaker>; the Emilia2 speaker already starts with "emilia2:"
+        labels += [f"emilia2:{x}" if x.startswith("emilia2:") else x for x in z["labels"].tolist()]
+        vectors.append(z["vectors"])
+    vectors = np.concatenate(vectors)
+    passed = set()
+    for path in sorted(glob(FINALS)):
+        passed.update(r["id"] for r in jsonl(path))
+    out = args.output_dir / "dry-run" if args.skip_clean else args.output_dir  # --skip-clean: a look before the clean
+    out.mkdir(exist_ok=True)
+    if args.skip_clean:
+        passed = set(ids)
+    print(f"{len(ids)} embeddings from {len(shards)} shards, {len(passed)} Emilia2 clean-pass rows", flush=True)
+    rows = defaultdict(list)
+    for n, label in enumerate(labels):
+        rows[label].append(n)
+    report = Counter()
+    utterances, centroids, purity_scores, kept_scores, eval_centroids = {}, {}, [], [], {}
+    for label, members in rows.items():
+        corpus = label.split(":", 1)[0]
+        if corpus.startswith("common_voice_ar_eval"):
+            v = vectors[members].mean(axis=0)
+            eval_centroids[label] = v / np.linalg.norm(v)
+            continue
+        if corpus == "emilia2":
+            members = [n for n in members if ids[n] in passed]
+            report["emilia2 utterances not clean-pass"] += len(rows[label]) - len(members)
+            clean = len(members)
+            if len(members) >= 2:
+                scores = leave_one_out(vectors[members])
+                purity_scores += scores.tolist()
+                for _ in range(2):
+                    members = [n for n, s in zip(members, scores) if s >= PURITY]
+                    if len(members) < 2:
+                        break
+                    scores = leave_one_out(vectors[members])
+                report["emilia2 utterances below purity"] += clean - len(members)
+            if len(members) < MIN_SPEAKER_UTTERANCES:
+                report["emilia2 labels dropped: too few clean-pass, pure utterances"] += 1
+                continue
+            kept_scores += leave_one_out(vectors[members]).tolist()
+            utterances[label] = [ids[n] for n in members]
+        v = vectors[members].mean(axis=0)
+        centroids[label] = v / np.linalg.norm(v)
+    names = sorted(centroids)
+    matrix = np.stack([centroids[n] for n in names]).astype(np.float32)
+    index = {n: i for i, n in enumerate(names)}
+    drop = {}
+    if eval_centroids:
+        held_names = sorted(eval_centroids)
+        scores = matrix @ np.stack([eval_centroids[n] for n in held_names]).T
+        for i, j in zip(*np.nonzero(scores >= EVAL_SAME)):
+            drop.setdefault(names[i], [held_names[j], round(float(scores[i, j]), 4)])
+    pool = [n for n in names if n not in drop]
+    cv = cv_counts()
+    weight = {n: cv[n] if n.startswith("common_voice_ar:") else len(utterances[n]) for n in pool}
+    voice = leaders(pool, matrix[[index[n] for n in pool]], weight.get)
+    members = defaultdict(list)
+    for n in pool:
+        members[voice[n]].append(n)
+    with_cv = [(k, m) for k, m in members.items() if any(x.startswith("common_voice_ar:") for x in m)]
+    emilia2_only = [(k, m) for k, m in members.items() if not any(x.startswith("common_voice_ar:") for x in m)]
+    if args.cv_all_targets:
+        targets = {x for _, m in with_cv for x in m}
+    else:
+        targets = split_halves(with_cv, lambda m: sum(cv[x] for x in m if x.startswith("common_voice_ar:")))
+    targets |= split_halves(emilia2_only, lambda m: sum(weight[x] for x in m))
+    others = sorted(set(pool) - targets)
+    # neighbours: the TOP closest labels below NEAR_MAX (a near voice is never one person under two labels)
+    pool_matrix = matrix[[index[n] for n in pool]]
+    neighbors = {}
+    for name in sorted(targets):
+        scores = pool_matrix @ matrix[index[name]]
+        order = [j for j in np.argsort(-scores) if scores[j] < NEAR_MAX][:TOP]
+        neighbors[name] = [[pool[j], round(float(scores[j]), 4)] for j in order]
+    (out / "neighbors.json").write_text(json.dumps({"ar": neighbors}, ensure_ascii=False))
+    top1 = np.array([v[0][1] for v in neighbors.values() if v])
+    # how often a random other label of the pool is the same voice as a target (what the scene check blocks)
+    rng = np.random.default_rng(SEED)
+    t_idx = np.array([index[n] for n in sorted(targets)])
+    o_idx = np.array([index[n] for n in pool])
+    a, b = rng.choice(t_idx, 100000), rng.choice(o_idx, 100000)
+    random_pairs = (matrix[a] * matrix[b]).sum(axis=1)[a != b]
+    result = {"utterances": utterances, "voices": voice, "drop": drop, "targets": sorted(targets), "others": others,
+              "parameters": {"purity": PURITY, "same_voice": SAME_VOICE, "eval_same": EVAL_SAME, "near_max": NEAR_MAX, "min_speaker_utterances": MIN_SPEAKER_UTTERANCES,
+                             "unit_utterances": UNIT_UTTERANCES, "split_seed": SPLIT_SEED, "model": MODEL,
+                             "cv_all_targets": args.cv_all_targets}}
+    (out / "identities.json").write_text(json.dumps(result, ensure_ascii=False))
+    held_names = sorted(eval_centroids)
+    np.savez(out / "centroids.npz", names=np.array(names), vectors=matrix, eval_names=np.array(held_names),
+             eval_vectors=np.stack([eval_centroids[n] for n in held_names]).astype(np.float32))
+    voice_sizes = Counter(len(m) for m in members.values())
+    cv_t = [n for n in targets if n.startswith("common_voice_ar:")]
+    cv_o = [n for n in others if n.startswith("common_voice_ar:")]
+    summary = {**dict(report), "labels": len(names), "dropped: like an eval speaker (cosine >= EVAL_SAME)": len(drop),
+               "dropped by corpus": dict(Counter(n.split(":", 1)[0] for n in drop)),
+               "voices": len(members), "voices with a Common Voice speaker": len(with_cv),
+               "labels per voice (size: voices), largest": dict(sorted(voice_sizes.items())[-12:]),
+               "largest voices": sorted((len(m) for m in members.values()), reverse=True)[:10],
+               "emilia2 targets": sum(1 for n in targets if n.startswith("emilia2:")),
+               "emilia2 others": sum(1 for n in others if n.startswith("emilia2:")),
+               "common voice targets": len(cv_t), "common voice others": len(cv_o),
+               "common voice target utterances": sum(cv[n] for n in cv_t), "common voice other utterances": sum(cv[n] for n in cv_o),
+               "purity: utterance to rest-of-label cosine, percentiles 1 5 10 25 50 75 90": percentiles(purity_scores),
+               "purity after the filter": percentiles(kept_scores),
+               "target to closest neighbour below NEAR_MAX, percentiles": percentiles(top1),
+               "random target / pool label pairs >= SAME_VOICE": round(float((random_pairs >= SAME_VOICE).mean()), 4),
+               "random target / pool label pairs, percentiles": percentiles(random_pairs)}
+    (out / "report.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1) + "\n")
+    print(json.dumps(summary, ensure_ascii=False, indent=1))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("stage", choices=("plan", "embed", "decide"))
+    parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--shard", type=int, default=0)
+    parser.add_argument("--shards", type=int, default=1)
+    parser.add_argument("--only", help="embed: only the candidates whose label starts with this (a re-run of one corpus)")
+    parser.add_argument("--skip-clean", action="store_true", help="decide: without the clean-pass filter, into DIR/dry-run")
+    parser.add_argument("--cv-all-targets", action="store_true", help="decide: every Common Voice speaker is a target (no split)")
+    args = parser.parse_args()
+    args.output_dir.mkdir(parents=True, exist_ok=True)
+    {"plan": plan, "embed": embed, "decide": decide}[args.stage](args)
+
+
+if __name__ == "__main__":
+    main()
