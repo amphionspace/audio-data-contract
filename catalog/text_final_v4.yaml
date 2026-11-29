@@ -2822,6 +2822,15 @@
     sha256: 6b8d5a93783cac3f3b9094f1d50506716def8452773d25cd5dcab60385406302
     metadata:
       record_count: 1908804
+  - name: exclude_records_non_target_script
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/emilia2_short/versions/short-lance-20261023-final-v4-20261127/exclude-records-non-target-script-20261129.txt
+    expected_bytes: 1053694
+    sha256: afca75018127e051fced1ae713678f5145c3eff0b7447d9b60abd2b991f6987d
+    metadata:
+      record_count: 30780
+      description: 目标文本用了本划分语言不用的文字的记录 ID（train_en 29,895 条 / 63.1 h，train_zh 885 条 / 1.4 h），可作 exclude_records
   splits:
     train_en:
       group: train
@@ -2881,6 +2890,10 @@
     rules: zhen-fix-v1
     changed_records: 15965
     build_script: scripts/text_final/build_v4.py
+    quality_status: 2026-11-29 标记（open-audio-llm-45 渲染英文合成对话时发现）：train_en 有 29,895 条（63.1 h，19,217 个说话人）目标里有非拉丁字母，多是
+      Emilia 语种判错的日语歌词、韩语、泰语、俄语、阿语、印地语、希腊语歌曲，以及中英夹杂的讲课；train_zh 有 885 条（1.4 h）含假名、谚文、西里尔、泰文、希伯来文、孟加拉文等。规则：train_en
+      出现任何非拉丁字母，train_zh 出现汉字和拉丁字母以外的字母；单个希腊字母是数学符号（μ、π、ΔG），不算，两个以上连写算希腊语。记录不删，名单为 exclude_records_non_target_script，训练配方用作
+      exclude_records。拉丁字母写的其他语言（西语、罗马字日语等）查不出来。脚本和逐条结果在 /workspace/workspace/mingdong/data/amphiondata/emilia2-short-en-script-20261129。
     record_correction: "2026-11-27 登记（PR #318）后修正，版本名不变：钟点“八点四十五”原来只改了分钟（写成“八点45”），改为“8点45”；“数字一百的百”这类说一个字怎么写的保留汉字；“十三香”“这一点十分重要”不改；labels.context_correction （segments、marked_text、cot）跟着 target 改。被替换文件的原 sha256：train_zh 6dd24c2bd9e6c3126199c8295557708a0a289e99f1d0793a61a1d5347657ee74\n2026-11-28 再次原地修正，版本名不变：专名保留约定写法（春风十里、降龙十八掌、党的十八大、十八届三中全会、十二指肠、十里堡、四句话十六字等，zh_numbers 专名词表）；字母后面的型号和版本号连小数一起改（PM2点五改为 PM2.5、Web3点零改为 Web3.0、iOS26点四点一改为 iOS26.4.1）；热词表里不在 target 中的词各自按规则 9 转换（原样出现在 target 里的不动）。被替换文件的原 sha256：train_zh 2e29697c7b66912ff39efecc37a71846be59656ffb3222704147219b2c855040"
 - schema_version: dataset-catalog/2.0
   dataset_id: police_asr_unified
