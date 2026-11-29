@@ -118,8 +118,8 @@
     kind: audio-records
     root_alias: aidc_data
     relative_path: datasets/voxpopuli_en/versions/hf-42f01879c780-final-v3-20261125/records/train.jsonl.gz
-    expected_bytes: 20143920
-    sha256: 61e21d34de122f887b63d7b33d5897e2d30b8cbb1551672a9f6a337667764c92
+    expected_bytes: 20172757
+    sha256: 01132fd18d0882bb2d56717b6daadc36e7cf67d8a38fc470e87ae18d213b1b94
     metadata:
       record_count: 181050
   - name: audio_index
@@ -135,7 +135,7 @@
     root_alias: aidc_data
     relative_path: datasets/voxpopuli_en/versions/hf-42f01879c780-final-v3-20261125/duration_distribution.json
     expected_bytes: 168
-    sha256: b7bf251ccbb8029a25f91b5a23ab54701690f08ee8059eec1a56ec703a9b6c53
+    sha256: 551eb0b25f3951ad68df22c128566593eddab8a1707b726d195de22792ac1034
   splits:
     train:
       group: train
@@ -148,7 +148,7 @@
         - preparation_state
       statistics:
         records: 181050
-        duration_hours: 507.9517
+        duration_hours: 507.9294
         duration_basis: sum of record durations
         languages:
           en: 181050
@@ -196,6 +196,7 @@
     run_dir: /workspace/workspace/mingdong/data/amphiondata/aline-en-20261125
     build_script: scripts/text_final/en_board/voxpopuli.py
     quality_status: whisper-large-v3 spot check in run_dir/verify
+    record_correction: 2026-11-29 原地修正，版本名不变：时长原来四舍五入到毫秒，train 84,628 条记录比音频文件长不到 1 毫秒（最多 0.500 ms），amphion-eval 报 Audio slice exceeds duration（open-audio-llm-45，spgispeech2 dev:46062-2-002）。这些记录的 audio_slots[].ref.duration 改为向下取整到毫秒，不再超出音频；只改 records、duration_distribution.json，音频和 audio_index 不变。原 records sha256：train 61e21d34de122f887b63d7b33d5897e2d30b8cbb1551672a9f6a337667764c92
 - schema_version: dataset-catalog/2.0
   dataset_id: earnings22
   version: github-c05ab6fd8b4b-final-v3-20261125
@@ -547,24 +548,24 @@
     kind: audio-records
     root_alias: aidc_data
     relative_path: datasets/spgispeech2/versions/hf-f4ce91de393c-final-v3-20261125/records/dev.jsonl.gz
-    expected_bytes: 3745598
-    sha256: 4dfa1aae4ea2450422ad878776493a8fc7bec9fcfff9a2266977b37fe6f1f651
+    expected_bytes: 3745608
+    sha256: a83bd3c5dcaab4c6e8748e09d2d0ebd7495dd3ccfbaa0e9fbadd4ca55ce31ea4
     metadata:
       record_count: 34647
   - name: test
     kind: audio-records
     root_alias: aidc_data
     relative_path: datasets/spgispeech2/versions/hf-f4ce91de393c-final-v3-20261125/records/test.jsonl.gz
-    expected_bytes: 4198232
-    sha256: 4f33d70cd410725522d1fb98ccbf1373b507f72c86aefe7f6e45ac605d455a77
+    expected_bytes: 4198245
+    sha256: 03b42fb290d5f2251ca9d87e8bba9f064896b30cf7adebd42e4ed7a4105ba46d
     metadata:
       record_count: 38744
   - name: train
     kind: audio-records
     root_alias: aidc_data
     relative_path: datasets/spgispeech2/versions/hf-f4ce91de393c-final-v3-20261125/records/train.jsonl.gz
-    expected_bytes: 95039053
-    sha256: dcebbcc8a9a26614669fe9dee3a86f99bf63d4710795a701b8d94be09f770149
+    expected_bytes: 95039060
+    sha256: 5cac03ae246307fc9cd4ca895fede0261ddd784bda78687599603be83c16d379
     metadata:
       record_count: 877748
   - name: audio_index
@@ -579,8 +580,8 @@
     kind: statistics
     root_alias: aidc_data
     relative_path: datasets/spgispeech2/versions/hf-f4ce91de393c-final-v3-20261125/duration_distribution.json
-    expected_bytes: 500
-    sha256: 14bd3fc232e99cf5196152ba049b78525c5ee34560c708d981ee0652cd8b5dd2
+    expected_bytes: 501
+    sha256: 85b1d317d85cd2ac7869539c2b8997c7b941119415100dbcf7b4eba6fee02ac5
   splits:
     dev:
       group: eval
@@ -695,3 +696,4 @@
     run_dir: /workspace/workspace/mingdong/data/amphiondata/aline-en-20261125
     build_script: scripts/text_final/en_board/spgispeech2.py
     quality_status: whisper-large-v3 spot check in run_dir/verify
+    record_correction: 2026-11-29 原地修正，版本名不变：时长原来四舍五入到毫秒，dev 1、test 2、train 26 条记录比音频文件长不到 1 毫秒（最多 0.438 ms），amphion-eval 报 Audio slice exceeds duration（open-audio-llm-45，spgispeech2 dev:46062-2-002）。这些记录的 audio_slots[].ref.duration 改为向下取整到毫秒，不再超出音频；只改 records、duration_distribution.json，音频和 audio_index 不变。原 records sha256：dev 4dfa1aae4ea2450422ad878776493a8fc7bec9fcfff9a2266977b37fe6f1f651；test 4f33d70cd410725522d1fb98ccbf1373b507f72c86aefe7f6e45ac605d455a77；train dcebbcc8a9a26614669fe9dee3a86f99bf63d4710795a701b8d94be09f770149
