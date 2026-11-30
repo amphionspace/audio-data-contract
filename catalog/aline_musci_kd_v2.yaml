@@ -226,7 +226,7 @@
     status: complete
     requested_by: open-audio-llm-45（A 线英文榜单：Musci 只当老师、不进权重）
     registered_by: 数据侧（amphiondata，2026-11-30；文件由 45 的运行目录原样复制）
-    quality_status: 被拒（错误过多）1,552 条（1.9%），抽 25 条看：约 10 条是参考与音频切段边界不一致、Musci 其实对（误杀约四成）；2 条音频是西语 / 德语、Musci 转出原文，参考却是英文（源数据本身的问题）
+    quality_status: 被拒（错误过多）1,552 条（1.9%），抽 25 条看：约 10 条是参考与音频切段边界不一致、Musci 其实对（误杀约四成）；2 条音频是西语 / 德语、Musci 转出原文，参考却是英文（源数据本身的问题）。语种核查（2026-11-30，whisper-large-v3 + 原版 Qwen3-ASR 自动语种，两者都判非英语才算）：保留的 78,443 条中非英语 3 条（0.004%），逐条看是主持人法语串场加英文发言、带口音的英语和单词误听，没有真正的翻译样本；被拒的 1,557 条中非英语 36 条（2.3%，多为主持人用别的语言的串场话），其中 Musci 译成英文的 5 条都已被错误率规则拒掉。名单与方法见 /workspace/workspace/mingdong/data/amphiondata/voxpopuli-lid-20261130
     eval_isolation: 标注池已排除 eval_overlap@board-en-v1-20261129 的 merged 名单（训练侧排除名单在 v2 中不变）和第一批已标注的条目；伪标注文本另按 b1_contain.py 扫描，命中 3 条，排除 1 条（train_exclude_records）
   recipe_parameters:
     teacher: Musci-ASR-qwen-1019@c376e9c on the 11.17 serving stack (greedy, force_language en, max_new_tokens 512)
