@@ -28,6 +28,10 @@
       inventory_status: download_planned
       dataset_family: common_voice_pt
       description: 等待 Mozilla Data Collective 授权；下载后按口音/地区与已有版本去重。
+      retired:
+        date: '2026-11-30'
+        superseded_by: common_voice_pt@mdc-27.0
+        reason: 计划中的 26.0 从未下载（登记的两个路径都不存在，存储巡检一直报 missing）；实际下载、登记的是 Mozilla Data Collective 27.0（common_voice_pt@mdc-27.0，见 common_voice_27.yaml）
   - schema_version: dataset-catalog/2.0
     dataset_id: common_voice_pt
     version: hf-8262c16bf297

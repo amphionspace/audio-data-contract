@@ -4018,7 +4018,7 @@ Common Voice 17 葡语朗读
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
-| [common_voice_pt@hf-8262c16bf297](../../catalog/common_voice_pt.yaml#L31) | 184.3 | 已登记 | 没有 |
+| [common_voice_pt@hf-8262c16bf297](../../catalog/common_voice_pt.yaml#L35) | 184.3 | 已登记 | 没有 |
 | [common_voice_pt@mdc-27.0](../../catalog/common_voice_27.yaml#L83) | 93.8 | 已登记 | 没有 |
 | [common_voice_pt@pt-eval-v1-20261117](../../catalog/pt_eval_v1.yaml#L2) | — | 未登记 | 没有 |
 | [common_voice_pt@pt-train-v1-20261117](../../catalog/pt_train_v1.yaml#L2) | 93.8 | 已登记 | 没有 |
