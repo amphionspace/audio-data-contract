@@ -3653,6 +3653,36 @@ Open ASR 榜公开测试集的 HF 快照
 - `tts_crosslingual_enroll@v2-20261110`：aishellmix 与 librimix train_1spk 各 1000 个训练目标说话人，以其一段 4–12 秒的真实注册片段为音色， 用 Qwen3-TTS-12Hz-1.7B-Base 上下文克隆（--voice icl：同时给出该片段的转写，即以它为混合段的 train_1spk 记录的标注）。 每人合成 2 句另一种语言、2 句本语言，用作 TS-ASR 训练时的注册音频。目标在场与缺席都用这些音频，两种语言都有，所以"合成"本身不会成为线索。 句子取自同一来源其他记录的标注，每句只用一次。 起因：ts_asr_crosslingual 上，注册语言与混合段不同时，真人漏识 18–39%。 质检：每条合成音频与音色来源片段算 ECAPA 余弦，保留 ≥ 0.5 的。 门槛高于不同说话人之间余弦的 p99（0.471，均值 0.111）；真人跨语言余弦均值 0.673。 7,879 条中保留 7,552 条 / 10.9 h，覆盖 1,995 个说话人。各类余弦均值：英文说话人说中文 0.674、中文说话人说英文 0.655、本语言 0.705 / 0.773。 没有做听审，也没有核对合成文本（注册音频的内容不进训练答案）。 取代 v1-20261110（x-vector 克隆，跨语言音色弱）。2026-11-09 生成，2026-11-28 登记转正。 音频与表格原样登记，路径相对版本目录。脚本 scripts/ts_benchmark/tts_training_enrollments.py（PR #186，--voice icl 为默认）
 - 已并入的旧版本：`tts_crosslingual_enroll@v1-20261110`（COS：没有）
 
+### verifier_calibration
+
+核对模型校准集：已知答案的样本，测核对方判不判得准
+
+语言：ar、en、es、pt、zh · 任务：verifier-calibration
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [verifier_calibration@ar-lid-7x300-v1-20261130](../../catalog/verifier_calibration.yaml#L246) | — | 未登记 | 没有 |
+| [verifier_calibration@context-correction-zh-v2-spotcheck-v1-20261116](../../catalog/verifier_calibration.yaml#L459) | — | 未登记 | 没有 |
+| [verifier_calibration@cv-punc-reference-v1-20261109](../../catalog/verifier_calibration.yaml#L184) | — | 未登记 | 没有 |
+| [verifier_calibration@emilia2-zh-listen-top10-v1-20261011](../../catalog/verifier_calibration.yaml#L158) | — | 未登记 | 没有 |
+| [verifier_calibration@emilia2-zh-window-pilot-v1-20261011](../../catalog/verifier_calibration.yaml#L97) | — | 未登记 | 没有 |
+| [verifier_calibration@fleurs-zh-brackets-v1-20261124](../../catalog/verifier_calibration.yaml#L64) | — | 未登记 | 没有 |
+| [verifier_calibration@police-keyword-checker-v1-20261123](../../catalog/verifier_calibration.yaml#L398) | — | 未登记 | 没有 |
+| [verifier_calibration@spelling-synth-review-v1-20261114](../../catalog/verifier_calibration.yaml#L424) | — | 未登记 | 没有 |
+| [verifier_calibration@ts-enroll-failure-v1-20261128](../../catalog/verifier_calibration.yaml#L529) | — | 未登记 | 没有 |
+| [verifier_calibration@zhen-wenet-632-v1-20261120](../../catalog/verifier_calibration.yaml#L1) | — | 未登记 | 没有 |
+
+- `verifier_calibration@ar-lid-7x300-v1-20261130`：阿语训练数据 7 个来源各 300 条（common_voice_ar、fleurs_ar、mgb2、opendatalab_multilingual、emilia2、yodas_ar、masc），检验自动语种判断能不能找出混进来的外语。没有逐条人工标签：干净来源（CV、FLEURS 等）按应为阿语看；两判据分歧处逐条看过，结论写在运行目录 README。附原版 Qwen3-ASR-1.7B 自动语种的转写和语种（71 的探针），以及 whisper-large-v3 语种 token 概率。结论：Qwen3 对 YODAS 可靠，对 MASC 方言和歌曲不可靠；whisper 对 1–3 秒短句会很有把握地判错。用途：检验核对模型（ASR、说话人日志、声纹、大模型判官等）在某种条件下能不能判对，结论汇总在 amphiondata docs/verifier-capabilities.md。不用于训练，也不是评测集
+- `verifier_calibration@context-correction-zh-v2-spotcheck-v1-20261116`：context_correction_zh v2 的逐条抽检（执行者核对文本），检验 deepseek-v4-pro + doubao-seed-2.1-pro 双复核：合成独立组 200 对错 2 对（1.0%），真实 Emilia 标注 101 条错 3 条（3.0%）。文件就在该数据集 source 目录里，原处引用，不复制。用途：检验核对模型（ASR、说话人日志、声纹、大模型判官等）在某种条件下能不能判对，结论汇总在 amphiondata docs/verifier-capabilities.md。不用于训练，也不是评测集
+- `verifier_calibration@cv-punc-reference-v1-20261109`：西语、葡语书面化标点的参照集：Common Voice 原文（人写的标点和大小写）各 2,000 句，其中各 500 句是问句或感叹句。label 是去标点转小写后交给老师的文本，reference 是原文。附 Qwen3.8-27B 标点老师（es-v1、pt-v1）的输出；葡语附逐个标点的 P/R。结论：句号、逗号可用，问号、感叹号召回低（西语 ¡ 0.06，葡语 ! 0.01）。用途：检验核对模型（ASR、说话人日志、声纹、大模型判官等）在某种条件下能不能判对，结论汇总在 amphiondata docs/verifier-capabilities.md。不用于训练，也不是评测集
+- `verifier_calibration@emilia2-zh-listen-top10-v1-20261011`：2026-10-11 用户听审的 10 个 Emilia2 窗口，检验粗筛、跨身份断点、整窗文字核对和多人窗口的判断。页面的答案列是空的，答案按 README 听审表逐条转写（answer：correct / false_reject / wrong_keep / undecided）。主要结论：单人 ASR 判不了重叠（04 误杀），文字核对查不出说话人拆错（08）。listening_review 的登记脚本只读听审页的 answers.json，这批答案只在 README 里，所以没进 listening_review。用途：检验核对模型（ASR、说话人日志、声纹、大模型判官等）在某种条件下能不能判对，结论汇总在 amphiondata docs/verifier-capabilities.md。不用于训练，也不是评测集
+- `verifier_calibration@emilia2-zh-window-pilot-v1-20261011`：Emilia2 中文对话 100 段（337 个窗口、8.73 h），以 MOSS Pro（moss-transcribe-diarize-pro）为参照：用来定本地 MOSS-Transcribe-Diarize 0.9B 的整窗文字核对门槛（Qwen3-ASR-1.7B 整窗转写，CER ≤15）。recordings 给出每段在 Emilia2 tar 里的字节位置；moss-pro-labels 是参照，local-moss-labels 是被核对的本地标签；windows 是逐窗结果（本地、Pro、Qwen 三方文本，CER、说话人混淆、重叠比例）；window-calibration 是门槛扫描（门槛 15 时保留 319 窗，好窗口 90.0%）。用途：检验核对模型（ASR、说话人日志、声纹、大模型判官等）在某种条件下能不能判对，结论汇总在 amphiondata docs/verifier-capabilities.md。不用于训练，也不是评测集
+- `verifier_calibration@fleurs-zh-brackets-v1-20261124`：FLEURS 中文训练句里的拉丁文括注（399 条句子、559 处）有没有被朗读出来。decisions 是逐处判定（read、reason），其中 13 处是人工复核改判（reason 以 manual 开头）；judge2 是 552 条逐处的 Qwen3-ASR（自动语种）和 whisper-large-v3（zh）转写与是否写出字母。已知：Qwen3-ASR 会复现 FLEURS 括注写法，不能单独作证据。fleurs_zh 终版 v3 按此构建。用途：检验核对模型（ASR、说话人日志、声纹、大模型判官等）在某种条件下能不能判对，结论汇总在 amphiondata docs/verifier-capabilities.md。不用于训练，也不是评测集
+- `verifier_calibration@police-keyword-checker-v1-20261123`：警务测试音频里 12 类目标说法（调到最暗、三百秒、关闭红外、情指行、戴肩灯、H点二六五 等）各抽最多 30 条，共 274 条，检验 Qwen3-ASR-1.7B 能不能听出这些说法。参照是合成用的参考文本 text；exact 为按字听对，heard 为口音宽松拼音听对。原结果文件没有音频 ID，这里按原脚本的固定种子（random.Random(0)）在同一测试清单上复现抽样补上 supervision_id，274 条文本逐条一致。结论：读反和数值可靠，新说法和少见术语要按宽松拼音、认不出的词（情指行）不查。用途：检验核对模型（ASR、说话人日志、声纹、大模型判官等）在某种条件下能不能判对，结论汇总在 amphiondata docs/verifier-capabilities.md。不用于训练，也不是评测集
+- `verifier_calibration@spelling-synth-review-v1-20261114`：合成说字题试跑的逐条人工核对（执行者按训练数据标准判断），检验 deepseek-v4-pro 复核各项和 TTS 质检规则判得对不对。text-reject-review：被文本复核拒掉的 57 对逐对判断（verdict、note）；new-pass-review：规则修改后新增通过的 38 条文本和 14 段音频逐条判断（should_pass）。结论：只因 prior_matches 被拒的 13 对里 8 对是好题，但去掉这项会放进 8 条说明写错的题。用途：检验核对模型（ASR、说话人日志、声纹、大模型判官等）在某种条件下能不能判对，结论汇总在 amphiondata docs/verifier-capabilities.md。不用于训练，也不是评测集
+- `verifier_calibration@ts-enroll-failure-v1-20261128`：会议评测的 190 段注册（aishell4-pos 116、ramc-pos 74），failing 标出哪 10 段注册让下游 TS-ASR 漏识增加。每段附注册质量特征：enroll_own_sim（ECAPA 注册对本人平均声纹）、SNR、电平、削波、VAD、串音、语速、是否取自录音开头。用来检验注册质检规则能不能预测失败：enroll_own_sim 秩相关只有 −0.12，真正区分的是注册取自录音开头（71 的因果实验已证实）。用途：检验核对模型（ASR、说话人日志、声纹、大模型判官等）在某种条件下能不能判对，结论汇总在 amphiondata docs/verifier-capabilities.md。不用于训练，也不是评测集
+- `verifier_calibration@zhen-wenet-632-v1-20261120`：WenetSpeech 中英校准集 632 条：标注里的汉字片段，说话人说的是英文还是中文读法。三组：品牌名 200（应为英文）、弗洛格 187（绘本朗读，应为中文）、常见人名重复 245（同一录音前后应一致）。参照按组给出，没有逐条人工答案（以后要先请人听约 30 条）。items 每行有片段在 WenetSpeech 原始音频里的位置（src、start、duration）、标注原文、汉字片段和英文候选。附三个音频大模型的回答（A 英文 / B 中文读法 / C 听不清）：doubao-seed-2-1-lite-260915、qwen3.8-omni-flash、qwen3.5-omni-plus，三个都判不准；asr-hit-rates 是 FireRedASR2-AED、Qwen3-ASR（强制中文）、whisper-large-v3 在同三组的全部行（品牌名 1,221、弗洛格 187、人名 1,366）上写出英文的比例。用途：检验核对模型（ASR、说话人日志、声纹、大模型判官等）在某种条件下能不能判对，结论汇总在 amphiondata docs/verifier-capabilities.md。不用于训练，也不是评测集
+
 ### vitw
 
 真实场景中英语音（VITW）；含回声、远场等评测
