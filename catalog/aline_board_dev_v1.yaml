@@ -471,6 +471,15 @@
     metadata:
       record_count: 140
       description: validation_clean 中被 b1 训练数据看过的记录（与训练里的 Common Voice clip 是同一音频）：140 条；R4 开发集印证用其余记录
+  - name: validation_rir_in_training
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/urgent2024/versions/hf-231e45142538/eval_isolation/rir-in-training-validation.txt
+    expected_bytes: 4778
+    sha256: 8287e1340154114707ddd412c0e407b0197b7b672d11c90bd2f4ba448ae5520c
+    metadata:
+      record_count: 200
+      description: validation 中房间冲激响应（RIR）就在训练 RIR 池里的记录：200 条（sim_rir_slr26 与 sim_rir_slr28 各 199、dns5_noise_train 21，同一条 RIR 可在几个池里）；与 validation_seen_b1 一起去掉后剩 333 条，语音和混响都没见过
   splits:
     validation:
       group: eval
@@ -539,4 +548,4 @@
     requested_by: open-audio-llm-45（A 线英文榜单：用开发集挑模型，榜单测试集只在最后测一次）
     run_dir: /workspace/workspace/mingdong/data/amphiondata/board-en-dev-20261129
     build_script: scripts/build_urgent_val.py
-    eval_isolation: 评测隔离（2026-11-29）：与英文榜单 URGENT24（同一挑战的 non-blind test）无重合：干净语音指纹无匹配、无相同句子。与 b1 训练数据：631 条中 140 条的干净语音就是 Common Voice 英文 train 的原 clip（指纹对齐 ≥7 或波形相关 ≥0.3，偏移 0；训练里还有 hw_sft 45、hard_hw_sft 7、vitw 增强版 65 条副本，TS 场景池中作干扰约 350 次、目标约 19 次），另 14 条只是文本相同；b1 的 exclude_records 没有排掉它们（名单是按测试集做的）。开发集印证用去掉 seen 名单后的 477 条。训练侧排除名单（可选）在运行目录 check/val-exclude/。
+    eval_isolation: 评测隔离（2026-11-29）：与英文榜单 URGENT24（同一挑战的 non-blind test）无重合：干净语音指纹无匹配、无相同句子。与 b1 训练数据：631 条中 140 条的干净语音就是 Common Voice 英文 train 的原 clip（指纹对齐 ≥7 或波形相关 ≥0.3，偏移 0；训练里还有 hw_sft 45、hard_hw_sft 7、vitw 增强版 65 条副本，TS 场景池中作干扰约 350 次、目标约 19 次），另 14 条只是文本相同；b1 的 exclude_records 没有排掉它们（名单是按测试集做的）。开发集印证用去掉 seen 名单后的 477 条。训练侧排除名单（可选）在运行目录 check/val-exclude/。RIR（2026-11-29 补查，方法和脚本见 b1-en-contam-20261129 运行目录 urgent24/rir/）：本验证集的 RIR 取自 DNS5 的 SLR26 模拟 RIR（48 kHz 版），与训练用的 sim_rir_slr26 / sim_rir_slr28（16 kHz，同房间同文件名就是同一条 RIR）是同一批。631 条中认出 RIR 217 条，其中 200 条的 RIR 在训练池里（validation_rir_in_training；477 条里占 144 条）。榜单 URGENT24 的 RIR 大多不在我们的池里，所以带混响的样本在本验证集上偏乐观；要混响条件也没见过，再去掉这份名单，剩 333 条。
