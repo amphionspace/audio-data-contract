@@ -73,8 +73,31 @@ entries:
     note: farfield_speech_noise_{1,2,3}spk@20261014 的 records 直接引用 {1,2,3}spk/ 下的 wav
   # 不是数据集版本、但有明确用途的目录。
   - path: /workspace/data/DATA-TTS-UNIFIED
-    owner: yanglin
-    note: TTS 组自管的数据仓（CONTRACT.md、PUBLICATIONS.md），selections、annotations、specs 等配套目录一并登记；各 release 另在 catalog 登记
+    owner: mingdong
+    note: TTS 组自管的数据仓（CONTRACT.md、PUBLICATIONS.md），selections、annotations、specs 等配套目录一并登记；各 release 另在 catalog 登记（tts_unified.yaml，由 deploy/tts-unified-sync.sh 每小时同步）。2026-11-30 起由 mingdong 接手 yanglin 的工作
+  - path: /workspace/data/tts-unified-sync
+    owner: mingdong
+    note: deploy/tts-unified-sync.sh 的部署副本、日志与告警状态（每小时把 DATA-TTS-UNIFIED 的发布同步进注册表）；容器重启后要重新启动
+  - path: /workspace/data/TS-004_素人感成熟大气女声
+    owner: lx
+    note: TS-004 单音色原始录音（wav + 文本），是 DATA-TTS-UNIFIED ts004/v0.1（catalog 的 ts004@tts-unified-v0.1）的来源
+  - path: /workspace/data/ts-overlap-20261119
+    owner: mingdong
+    note: open-audio-llm TS 重叠场景实验（open-audio-llm-71）的运行目录：检查点、探针、交付给训练的片段（如 task31-dialog-real*）；实验进行中，收尾时清理早期中间文件
+  - path: /workspace/data/whitebox-20261119-overlap
+    owner: mingdong
+    note: TS 白盒分析的输出（字错拆分、ref-score 逐字打分），scratch/acp-wbov 的脚本把它当输出目录
+  - path: /workspace/data/staging
+    owner: mingdong
+    stale_days: 30
+    note: 采集工作区：下载日志、校验记录、抽取中间件；已登记版本的 state.json 引用其中的 verified.jsonl；下载完成并登记后清理对应子目录
+  - path: /workspace/data/datasets/meeting_synth_fidelity
+    owner: mingdong
+    note: 会议合成保真度检查的探针集 v1–v6（实验已出结论），oal-audio-loop / clean-teacher 的 probe-fidelity 配置仍引用；作废的 v1 attempt001（噪声被数字静音）已于 2026-11-30 删除
+  - path: /workspace/data/datasets/yodas3
+    owner: mingdong
+    stale_days: 60
+    note: YODAS v3 的 es / pt 元数据（source/bucket-20261103，2026-11-03 拉取，目前没有配置使用）；catalog 的 yodas3 条目是未下载的整套 HF 快照计划。以后按语种挑分片时用，到期仍没人用就删
   - path: /workspace/data/ae-runs
     owner: mingdong
     note: amphion-eval 评测运行目录，每次评测带一份 checkpoint 和推理输出
@@ -89,5 +112,5 @@ entries:
     note: 开源模型权重，整体算已登记，不逐个巡检
   - path: /workspace/LM-TTS-Training-Runs
     contents: listed
-    owner: 待填写
-    note: 子目录需逐个登记
+    owner: mingdong
+    note: 子目录需逐个登记。2026-11-30 核对：11-24 巡检报的 4 个 yanglin 的 TTS 训练目录（约 457 GiB）已不在共享盘上（yanglin 离职前移走或删除），没有要登记的；mingdong 接手
