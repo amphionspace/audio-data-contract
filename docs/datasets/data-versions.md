@@ -41,11 +41,15 @@ AMI 英文会议的近讲耳麦版
 | [ami_ihm@hf-edinburghcstr-20261023](../../catalog/ami_ihm.yaml#L1) | 95.5 | 已登记 | 没有 |
 | [ami_ihm@hf-edinburghcstr-20261023-dev-v1-20261129](../../catalog/aline_board_dev_v1.yaml#L1) | — | 未登记 | 没有 |
 | [ami_ihm@hf-edinburghcstr-20261023-final-v3-20261125](../../catalog/text_final_v3.yaml#L439) | — | 未登记 | 没有 |
+| [ami_ihm@hf-edinburghcstr-20261023-final-v3-20261125-kd-pool-v2-20261130](../../catalog/aline_kd_pool_v2.yaml#L57) | — | 未登记 | 没有 |
+| [ami_ihm@hf-edinburghcstr-20261023-final-v3-20261125-kd-pool-v2-20261130-musci-kd-v2-20261130](../../catalog/aline_musci_kd_v2.yaml#L80) | — | 未登记 | 没有 |
 | [ami_ihm@hf-edinburghcstr-20261023-final-v3-20261125-musci-kd-v1-20261127](../../catalog/aline_musci_kd_v1.yaml#L67) | — | 未登记 | 没有 |
 
 - `ami_ihm@hf-edinburghcstr-20261023`：AMI 会议语料的近讲耳麦（IHM）版本：英文 16 kHz 单声道，按 Kaldi AMI s5 切句、文本大写归一化，带会议、说话人和耳麦编号。train / dev / test 分别 108502、13098、12643 句，共 95.5 小时，会议划分与 Kaldi full-corpus-ASR 一致。本机已有 AMI 单远场麦克风版 `ami_sdm`，可与这份近讲版对照近场和远场
 - `ami_ihm@hf-edinburghcstr-20261023-dev-v1-20261129`：AMI IHM 的 validation（Kaldi 划分，18 场会议：ES2011a-d、IB4001-4004、IB4010-4011、IS1008a-d、TS3004a-d），作英文榜单（Open ASR Leaderboard ami-cleaned）的开发集；榜单测试会议 EN2002a-d、ES2004a-d、IS1009a-d、TS3003a-d 都不在里面。0.5 秒以下的段（多是 mm/yeah 这类应答）不收
 - `ami_ihm@hf-edinburghcstr-20261023-final-v3-20261125`：AMI 会议近讲耳麦 train 的训练文本终版，直接按训练文本规范 v3 建，供 open-audio-llm A 线（英文榜单版）训练。Kaldi s5 的全大写无标点文本经 en-v1 学生模型补标点和大小写（规则 2），输出改了词的按原词只补句末标点；词、口语重复和语气词都保留。dev、test 会议不在 train 里（Kaldi 划分）。不足 0.5 秒的段（22,081 条、1.95 h，几乎都是 yeah、mm-hmm 这类单字附和）不收；0.5 秒以上的单字附和仍有 1.3 万条。wav 从 parquet 原样落盘（32 位浮点，16 kHz）
+- `ami_ihm@hf-edinburghcstr-20261023-final-v3-20261125-kd-pool-v2-20261130`：A 线伪标注第二批的标注池：ami_ihm@hf-edinburghcstr-20261023-final-v3-20261125，排除数据侧全量污染核查名单和第一批已标注的条目，文本、录音和音频不变
+- `ami_ihm@hf-edinburghcstr-20261023-final-v3-20261125-kd-pool-v2-20261130-musci-kd-v2-20261130`：A 线序列级蒸馏第二批：ami_ihm@hf-edinburghcstr-20261023-final-v3-20261125-kd-pool-v2-20261130 标注池，目标换成 Musci 的贪心解码（与参考的榜单归一化 WER > 0.3 的丢弃，按 A 线去重清单排除），音频不变
 - `ami_ihm@hf-edinburghcstr-20261023-final-v3-20261125-musci-kd-v1-20261127`：A 线序列级蒸馏：ami_ihm@hf-edinburghcstr-20261023-final-v3-20261125 的随机子集，目标换成 Musci 的贪心解码（与参考的榜单归一化 WER > 0.3 的丢弃，按 A 线去重清单排除），音频不变
 - 含派生版本（与源数据可能重叠）
 
@@ -358,6 +362,8 @@ Emilia 英语野外语音（已清洗）
 | [gigaspeech@train-punc-v1-20261102-final-v1-20261120](../../catalog/text_final_v1.yaml#L1673) | — | 未登记 | 没有 |
 | [gigaspeech@train-punc-v1-20261102-final-v1-20261120-kd-pool-v1-20261127](../../catalog/aline_musci_kd_v1.yaml#L3) | — | 未登记 | 没有 |
 | [gigaspeech@train-punc-v1-20261102-final-v1-20261120-kd-pool-v1-20261127-musci-kd-v1-20261127](../../catalog/aline_musci_kd_v1.yaml#L311) | — | 未登记 | 没有 |
+| [gigaspeech@train-punc-v1-20261102-final-v1-20261120-kd-pool-v2-20261130](../../catalog/aline_kd_pool_v2.yaml#L2) | — | 未登记 | 没有 |
+| [gigaspeech@train-punc-v1-20261102-final-v1-20261120-kd-pool-v2-20261130-musci-kd-v2-20261130](../../catalog/aline_musci_kd_v2.yaml#L2) | — | 未登记 | 没有 |
 | [gigaspeech@youtube-diarize-census-v1-20261009](../../catalog/diarization_raw_gigaspeech-census.yaml#L2) | — | 未登记 | 没有 |
 | [gigaspeech@legacy-20260804](../../catalog/icefall_base.yaml#L190) | 10,000.0 | [参考表](https://ccnuebbmik1f.feishu.cn/wiki/CEXFwEjPoi2bIukVjk9c5FdOn12?sheet=3d4d23) | 快照 20260914 |
 
@@ -366,6 +372,8 @@ Emilia 英语野外语音（已清洗）
 - `gigaspeech@train-punc-v1-20261102-final-v1-20261120`：gigaspeech@train-punc-v1-20261102（交付配方 v7set34 训练用的版本）的训练文本终版，按 audio-data-contract docs/reference/training-text.md（v1） 应用全部已执行的文本修正，替代配方原来的版本和中间修正版本。起点 gigaspeech@train-punc-v1-20261102；已含修正：无（各轮修正对本数据都没有改动）。其余字段、录音清单和音频照旧，引用起点版本的产物
 - `gigaspeech@train-punc-v1-20261102-final-v1-20261120-kd-pool-v1-20261127`：A 线序列级蒸馏的伪标注池：gigaspeech@train-punc-v1-20261102-final-v1-20261120 随机 25000 条（种子 20261127），排除 A 线去重清单，文本、录音和音频不变
 - `gigaspeech@train-punc-v1-20261102-final-v1-20261120-kd-pool-v1-20261127-musci-kd-v1-20261127`：A 线序列级蒸馏：gigaspeech@train-punc-v1-20261102-final-v1-20261120-kd-pool-v1-20261127 的随机子集，目标换成 Musci 的贪心解码（与参考的榜单归一化 WER > 0.3 的丢弃，按 A 线去重清单排除），音频不变
+- `gigaspeech@train-punc-v1-20261102-final-v1-20261120-kd-pool-v2-20261130`：A 线伪标注第二批的标注池：gigaspeech@train-punc-v1-20261102-final-v1-20261120，排除数据侧全量污染核查名单和第一批已标注的条目，文本、录音和音频不变
+- `gigaspeech@train-punc-v1-20261102-final-v1-20261120-kd-pool-v2-20261130-musci-kd-v2-20261130`：A 线序列级蒸馏第二批：gigaspeech@train-punc-v1-20261102-final-v1-20261120-kd-pool-v2-20261130 标注池，目标换成 Musci 的贪心解码（与参考的榜单归一化 WER > 0.3 的丢弃，按 A 线去重清单排除），音频不变
 - `gigaspeech@youtube-diarize-census-v1-20261009`：GigaSpeech XL 全部 YouTube 录音（YOU*，21,472 条 / 11,765.9 h）的说话人数普查，只做了一小部分，占位登记，不要用于训练。2026-10-09 用本机 MOSS-Transcribe-Diarize 0.9B 整条打说话人和文本，完成 1082 条成功（共 1087 行，含失败待重试），约占计划 5%；Qwen3-ASR 文本校验只做了 36 条。用户决定先做中文，英文暂缓，没有继续。local_moss_records：每行一条录音，target 是按时间排序的 [说话人][起-止] 文本，metadata.local_moss 保留教师返回的分块、说话人链接、身份断点和 speaker_census（三种说话人数：global_labels 偏高、global_active、max_chunk_active）。qwen3_asr_en_records：Qwen3-ASR 对 MOSS 片段的转写（metadata.qwen3_asr_en）。audio_slots 指向本版本 youtube_xl_recordings 里的同名录音。脚本 scripts/diarization_raw_labels/register_raw_labels.py
 - 含派生版本（与源数据可能重叠）
 - 已并入的旧版本：`gigaspeech@train-punc-v1-20261102`（COS：没有）
@@ -862,10 +870,14 @@ VoxPopuli 英语欧洲议会发言
 | [voxpopuli_en@hf-42f01879c780](../../catalog/voxpopuli_en.yaml#L1) | 532.5 | 已登记 | 没有 |
 | [voxpopuli_en@hf-42f01879c780-dev-v1-20261129](../../catalog/aline_board_dev_v1.yaml#L142) | — | 未登记 | 没有 |
 | [voxpopuli_en@hf-42f01879c780-final-v3-20261125](../../catalog/text_final_v3.yaml#L101) | — | 未登记 | 没有 |
+| [voxpopuli_en@hf-42f01879c780-final-v3-20261125-kd-pool-v2-20261130](../../catalog/aline_kd_pool_v2.yaml#L114) | — | 未登记 | 没有 |
+| [voxpopuli_en@hf-42f01879c780-final-v3-20261125-kd-pool-v2-20261130-musci-kd-v2-20261130](../../catalog/aline_musci_kd_v2.yaml#L160) | — | 未登记 | 没有 |
 
 - `voxpopuli_en@hf-42f01879c780`：VoxPopuli 人工转写 ASR 数据的英语全部划分（HF parquet 转换版，音频以 16 kHz WAV 字节存在 parquet 内）： 2009–2020 年欧洲议会全会的现场发言，不少议员以英语为外语，口音多样，以即席或半即席讲话为主，train 中男声约占 57%（按条数）。 train 182,482 条、639 人、522.6 小时；test 1,842 条、286 人、4.9 小时；validation 1,753 条、71 人、5.0 小时；全部标为 gold transcript。raw_text 为空的有 train 5,463 条、test 52 条、validation 58 条，这些行只有 normalized_text，使用时需回退到 规范化文本。Granary v2（已登记）也含 train 这部分。与已有 voxpopuli_fr/de 取自同一 HF 修订。CC0
 - `voxpopuli_en@hf-42f01879c780-dev-v1-20261129`：VoxPopuli 英文 validation，作英文榜单 voxpopuli-cleaned-aa 的开发集。官方 validation 和 test 共用很多全会场次：1,753 段里 1,046 段与榜单测试记录同场次，整场去掉，剩 108 场、701 段
 - `voxpopuli_en@hf-42f01879c780-final-v3-20261125`：VoxPopuli 英文 train（欧洲议会演讲）的训练文本终版，直接按训练文本规范 v3 建，供 open-audio-llm A 线（英文榜单版）训练。目标用 raw_text（带大小写和标点），按规则 2 只补句首大写和句末标点，词中的破折号改连字符、两侧没有字母的引号删掉，源文本丢了开引号后留在词尾的闭引号（s 以外字母后的 '，如 dignity'）删掉，不改词；raw_text 为空的行用 normalized_text 经 en-v1 学生模型补标点和大小写。wav 从 parquet 原样落盘（32 位浮点，16 kHz）
+- `voxpopuli_en@hf-42f01879c780-final-v3-20261125-kd-pool-v2-20261130`：A 线伪标注第二批的标注池：voxpopuli_en@hf-42f01879c780-final-v3-20261125，排除数据侧全量污染核查名单和第一批已标注的条目，文本、录音和音频不变
+- `voxpopuli_en@hf-42f01879c780-final-v3-20261125-kd-pool-v2-20261130-musci-kd-v2-20261130`：A 线序列级蒸馏第二批：voxpopuli_en@hf-42f01879c780-final-v3-20261125-kd-pool-v2-20261130 标注池，目标换成 Musci 的贪心解码（与参考的榜单归一化 WER > 0.3 的丢弃，按 A 线去重清单排除），音频不变
 - 含派生版本（与源数据可能重叠）
 
 ## 中文及粤语数据
