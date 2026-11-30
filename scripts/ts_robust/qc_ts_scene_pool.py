@@ -26,6 +26,7 @@ from build_ts_scene_pool import (
     CV_CLEAN,
     DATA,
     HELD_OUT_SPEAKERS,
+    PT_V2_TRAIN,
     TAGGED_TEXT,
     catalog_entry,
     lhotse_rows,
@@ -79,6 +80,8 @@ def main():
     parser.add_argument("--split", default="en")
     parser.add_argument("--files", action="store_true", help="also check that every indexed file exists")
     args = parser.parse_args()
+    if args.split == "pt":  # the pt-v2 pools take Emilia2 from pt-train-v2 (the builder's --pt --same-voice); pt-v1 has none
+        CV_CLEAN["emilia2"] = (PT_V2_TRAIN, "train", "supervisions")
     records = read(args.dir / f"records_{args.split}.jsonl.gz")
     index = {row["cut_id"]: row for row in read(args.dir / f"audio_index_{args.split}.jsonl.gz")}
     failures = Counter()

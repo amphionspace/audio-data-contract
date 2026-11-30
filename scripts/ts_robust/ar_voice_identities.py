@@ -47,6 +47,18 @@ report.json with the distributions behind PURITY and SAME_VOICE.
     python ar_voice_identities.py plan --output-dir DIR
     CUDA_VISIBLE_DEVICES=4 python ar_voice_identities.py embed --output-dir DIR --shard 0 --shards 8
     python ar_voice_identities.py decide --output-dir DIR
+
+``--language pt`` (the second Portuguese TS pools, pt-v2-20261129, the same rules): Emilia2 pt labels
+(emilia2@pt-train-v2-20261129, its clean-pass rows: finals/emilia2.jsonl.gz of the pt-train run) and Common Voice pt train
+speakers (common_voice_pt@pt-train-v1-20261117); the eval speakers are those of Common Voice 27.0 pt and MLS pt dev / test
+(pt-eval-v1-20261117, as pt_voice_check.py of that run). Common Voice gives an anonymous contributor a new ID per
+session, so Common Voice pt train IDs at cosine >= EVAL_SAME to an eval speaker are dropped here too (the 71 IDs of
+eval_overlap@pt-voice-v1-20261129 used the same model and threshold). Labels: emilia2:emilia2:<recording>:<label>,
+common_voice_pt:<client_id>, eval speakers <dataset>_eval_<split>:<speaker>; neighbors.json {"pt": ...}.
+``decide --also-drop FILE`` ({label: [eval speaker, cosine]}) adds labels found by another check to drop, whether or not
+they were embedded here (pt: the 71 Common Voice pt train IDs of eval_overlap@pt-voice-v1-20261129, whose check
+averaged more utterances per speaker; 29 of them reach EVAL_SAME here too, 35 have too few utterances to be embedded);
+the builders then keep them out of the targets, the other speakers, the interferers and the babble talkers.
 """
 
 import argparse
@@ -69,6 +81,28 @@ CV_TRAIN = DATA / f"datasets/common_voice_ar/versions/{TRAIN}/cv-ar"
 CV_EVAL = DATA / "datasets/common_voice_ar/versions/ar-eval-v1-20261127/manifests/cv24-ar"
 FINALS = "/workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/finals/emilia2-emilia2-*.jsonl.gz"
 SECONDS = (1.0, 8.0)  # build_ts_scene_pool.UTTERANCE_SECONDS["ar"]
+PT_EMILIA2 = DATA / "datasets/emilia2/versions/pt-train-v2-20261129/manifests/emilia2-pt"
+PT_EVAL = DATA / "datasets/{}/versions/pt-eval-v1-20261117/manifests/{}_{}_{}.jsonl.gz"
+# per language: Emilia2 (recordings, supervisions), the Common Voice dataset and its train (recordings, supervisions),
+# the eval splits (label prefix, recordings, supervisions, longest utterance in seconds), the Emilia2 clean-pass finals,
+# the split seed and the draw seed. MLS pt dev / test utterances run 10-20 s, so its eval speakers take them up to 20 s.
+LANGUAGES = {
+    "ar": {"emilia2": (f"{EMILIA2}_recordings_train.jsonl.gz", f"{EMILIA2}_supervisions_train.jsonl.gz"),
+           "cv": "common_voice_ar", "cv_train": (f"{CV_TRAIN}_recordings_train.jsonl.gz", f"{CV_TRAIN}_supervisions_train.jsonl.gz"),
+           "eval": [(f"common_voice_ar_eval_{split}", f"{CV_EVAL}_recordings_{split}.jsonl.gz", f"{CV_EVAL}_supervisions_{split}.jsonl.gz",
+                     SECONDS[1]) for split in ("dev", "test")],
+           "finals": FINALS, "split_seed": "ar-targets-20261128", "seed": 20261128},
+    "pt": {"emilia2": (f"{PT_EMILIA2}_recordings_train.jsonl.gz", f"{PT_EMILIA2}_supervisions_train.jsonl.gz"),
+           "cv": "common_voice_pt",
+           "cv_train": (DATA / "datasets/common_voice_pt/versions/mdc-27.0/manifests/cv27-pt_recordings.jsonl.gz",
+                        DATA / "datasets/common_voice_pt/versions/pt-train-v1-20261117/cv27-pt_supervisions_train.jsonl.gz"),
+           "eval": [(f"{dataset}_eval_{split}", str(PT_EVAL).format(dataset, prefix, "recordings", split),
+                     str(PT_EVAL).format(dataset, prefix, "supervisions", split), high)
+                    for dataset, prefix, high in (("common_voice_pt", "cv27-pt", SECONDS[1]), ("mls_pt", "mls-portuguese", 20.0))
+                    for split in ("dev", "test")],
+           "finals": "/workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/finals/emilia2.jsonl.gz",
+           "split_seed": "pt-targets-20261129", "seed": 20261129},
+}
 MIN_SPEAKER_UTTERANCES = 6
 UNIT_UTTERANCES = 10
 EVAL_UTTERANCES = 4
@@ -79,6 +113,7 @@ NEAR_MAX = 0.65
 SPLIT_SEED = "ar-targets-20261128"
 TOP = 30
 SEED = 20261128
+LANGUAGE = "ar"  # --language: main() sets the module names above from LANGUAGES
 
 
 def jsonl(path):
@@ -92,24 +127,26 @@ def candidates():
     """[(utterance id, label, audio path)] to embed, in a fixed order."""
     rng = random.Random(SEED)
     out = []
-    paths = {r["id"]: r["sources"][0]["source"] for r in jsonl(f"{EMILIA2}_recordings_train.jsonl.gz")}
+    config = LANGUAGES[LANGUAGE]
+    paths = {r["id"]: r["sources"][0]["source"] for r in jsonl(config["emilia2"][0])}
     by_label = defaultdict(list)
-    for r in jsonl(f"{EMILIA2}_supervisions_train.jsonl.gz"):
+    for r in jsonl(config["emilia2"][1]):
         if r.get("speaker") and SECONDS[0] <= r["duration"] <= SECONDS[1]:
             by_label[r["speaker"]].append(r["id"])
     for label in sorted(by_label):
         ids = by_label[label]
         if len(ids) >= MIN_SPEAKER_UTTERANCES:
             out += [(i, label, paths[i]) for i in sorted(rng.sample(ids, min(UNIT_UTTERANCES, len(ids))))]
-    for prefix, split, count, everyone in ((CV_TRAIN, "train", UNIT_UTTERANCES, False), (CV_EVAL, "dev", EVAL_UTTERANCES, True),
-                                           (CV_EVAL, "test", EVAL_UTTERANCES, True)):
-        paths = {r["id"]: r["sources"][0]["source"] for r in jsonl(f"{prefix}_recordings_{split}.jsonl.gz")}
+    for tag, recordings, supervisions, count, everyone, high in (
+            (config["cv"], *config["cv_train"], UNIT_UTTERANCES, False, SECONDS[1]),
+            *((t, rec, sup, EVAL_UTTERANCES, True, h) for t, rec, sup, h in config["eval"])):
         by_label = defaultdict(list)
-        for r in jsonl(f"{prefix}_supervisions_{split}.jsonl.gz"):
+        for r in jsonl(supervisions):
             passed = everyone or ((r.get("custom") or {}).get("clean") or {}).get("pass") is True
-            if r.get("speaker") and passed and SECONDS[0] <= r["duration"] <= SECONDS[1]:
+            if r.get("speaker") and passed and SECONDS[0] <= r["duration"] <= high:
                 by_label[r["speaker"]].append(r["id"])
-        tag = "common_voice_ar" if split == "train" else f"common_voice_ar_eval_{split}"
+        wanted = {i for ids in by_label.values() for i in ids}
+        paths = {r["id"]: r["sources"][0]["source"] for r in jsonl(recordings) if r["id"] in wanted}
         for speaker in sorted(by_label):
             ids = by_label[speaker]
             if everyone or len(ids) >= MIN_SPEAKER_UTTERANCES:
@@ -208,12 +245,12 @@ def split_halves(groups, weight):
 
 
 def cv_counts():
-    """Clean-pass 1-8 s utterances per Common Voice ar train speaker (Corpus name)."""
+    """Clean-pass 1-8 s utterances per Common Voice train speaker (Corpus name)."""
     counts = Counter()
-    for r in jsonl(f"{CV_TRAIN}_supervisions_train.jsonl.gz"):
+    for r in jsonl(LANGUAGES[LANGUAGE]["cv_train"][1]):
         if r.get("speaker") and ((r.get("custom") or {}).get("clean") or {}).get("pass") is True \
                 and SECONDS[0] <= r["duration"] <= SECONDS[1]:
-            counts[f"common_voice_ar:{r['speaker']}"] += 1
+            counts[f"{LANGUAGES[LANGUAGE]['cv']}:{r['speaker']}"] += 1
     return counts
 
 
@@ -228,7 +265,8 @@ def decide(args):
         vectors.append(z["vectors"])
     vectors = np.concatenate(vectors)
     passed = set()
-    for path in sorted(glob(FINALS)):
+    cv_prefix = f"{LANGUAGES[LANGUAGE]['cv']}:"
+    for path in sorted(glob(LANGUAGES[LANGUAGE]["finals"])):
         passed.update(r["id"] for r in jsonl(path))
     out = args.output_dir / "dry-run" if args.skip_clean else args.output_dir  # --skip-clean: a look before the clean
     out.mkdir(exist_ok=True)
@@ -242,7 +280,7 @@ def decide(args):
     utterances, centroids, purity_scores, kept_scores, eval_centroids = {}, {}, [], [], {}
     for label, members in rows.items():
         corpus = label.split(":", 1)[0]
-        if corpus.startswith("common_voice_ar_eval"):
+        if "_eval_" in corpus:
             v = vectors[members].mean(axis=0)
             eval_centroids[label] = v / np.linalg.norm(v)
             continue
@@ -275,19 +313,22 @@ def decide(args):
         scores = matrix @ np.stack([eval_centroids[n] for n in held_names]).T
         for i, j in zip(*np.nonzero(scores >= EVAL_SAME)):
             drop.setdefault(names[i], [held_names[j], round(float(scores[i, j]), 4)])
+    if args.also_drop:
+        for name, why in json.loads(args.also_drop.read_text()).items():
+            drop.setdefault(name, why)
     pool = [n for n in names if n not in drop]
     cv = cv_counts()
-    weight = {n: cv[n] if n.startswith("common_voice_ar:") else len(utterances[n]) for n in pool}
+    weight = {n: cv[n] if n.startswith(cv_prefix) else len(utterances[n]) for n in pool}
     voice = leaders(pool, matrix[[index[n] for n in pool]], weight.get)
     members = defaultdict(list)
     for n in pool:
         members[voice[n]].append(n)
-    with_cv = [(k, m) for k, m in members.items() if any(x.startswith("common_voice_ar:") for x in m)]
-    emilia2_only = [(k, m) for k, m in members.items() if not any(x.startswith("common_voice_ar:") for x in m)]
+    with_cv = [(k, m) for k, m in members.items() if any(x.startswith(cv_prefix) for x in m)]
+    emilia2_only = [(k, m) for k, m in members.items() if not any(x.startswith(cv_prefix) for x in m)]
     if args.cv_all_targets:
         targets = {x for _, m in with_cv for x in m}
     else:
-        targets = split_halves(with_cv, lambda m: sum(cv[x] for x in m if x.startswith("common_voice_ar:")))
+        targets = split_halves(with_cv, lambda m: sum(cv[x] for x in m if x.startswith(cv_prefix)))
     targets |= split_halves(emilia2_only, lambda m: sum(weight[x] for x in m))
     others = sorted(set(pool) - targets)
     # neighbours: the TOP closest labels below NEAR_MAX (a near voice is never one person under two labels)
@@ -297,7 +338,7 @@ def decide(args):
         scores = pool_matrix @ matrix[index[name]]
         order = [j for j in np.argsort(-scores) if scores[j] < NEAR_MAX][:TOP]
         neighbors[name] = [[pool[j], round(float(scores[j]), 4)] for j in order]
-    (out / "neighbors.json").write_text(json.dumps({"ar": neighbors}, ensure_ascii=False))
+    (out / "neighbors.json").write_text(json.dumps({LANGUAGE: neighbors}, ensure_ascii=False))
     top1 = np.array([v[0][1] for v in neighbors.values() if v])
     # how often a random other label of the pool is the same voice as a target (what the scene check blocks)
     rng = np.random.default_rng(SEED)
@@ -308,15 +349,17 @@ def decide(args):
     result = {"utterances": utterances, "voices": voice, "drop": drop, "targets": sorted(targets), "others": others,
               "parameters": {"purity": PURITY, "same_voice": SAME_VOICE, "eval_same": EVAL_SAME, "near_max": NEAR_MAX, "min_speaker_utterances": MIN_SPEAKER_UTTERANCES,
                              "unit_utterances": UNIT_UTTERANCES, "split_seed": SPLIT_SEED, "model": MODEL,
-                             "cv_all_targets": args.cv_all_targets}}
+                             "cv_all_targets": args.cv_all_targets,
+                             **({"also_drop": str(args.also_drop)} if args.also_drop else {})}}
     (out / "identities.json").write_text(json.dumps(result, ensure_ascii=False))
     held_names = sorted(eval_centroids)
     np.savez(out / "centroids.npz", names=np.array(names), vectors=matrix, eval_names=np.array(held_names),
              eval_vectors=np.stack([eval_centroids[n] for n in held_names]).astype(np.float32))
     voice_sizes = Counter(len(m) for m in members.values())
-    cv_t = [n for n in targets if n.startswith("common_voice_ar:")]
-    cv_o = [n for n in others if n.startswith("common_voice_ar:")]
+    cv_t = [n for n in targets if n.startswith(cv_prefix)]
+    cv_o = [n for n in others if n.startswith(cv_prefix)]
     summary = {**dict(report), "labels": len(names), "dropped: like an eval speaker (cosine >= EVAL_SAME)": len(drop),
+               "dropped among the embedded labels": len(set(drop) & set(names)),
                "dropped by corpus": dict(Counter(n.split(":", 1)[0] for n in drop)),
                "voices": len(members), "voices with a Common Voice speaker": len(with_cv),
                "labels per voice (size: voices), largest": dict(sorted(voice_sizes.items())[-12:]),
@@ -337,13 +380,17 @@ def decide(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("stage", choices=("plan", "embed", "decide"))
+    parser.add_argument("--language", choices=sorted(LANGUAGES), default="ar")
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--shard", type=int, default=0)
     parser.add_argument("--shards", type=int, default=1)
     parser.add_argument("--only", help="embed: only the candidates whose label starts with this (a re-run of one corpus)")
     parser.add_argument("--skip-clean", action="store_true", help="decide: without the clean-pass filter, into DIR/dry-run")
     parser.add_argument("--cv-all-targets", action="store_true", help="decide: every Common Voice speaker is a target (no split)")
+    parser.add_argument("--also-drop", type=Path, help="decide: JSON {label: [eval speaker, cosine]} of labels to drop as well")
     args = parser.parse_args()
+    global LANGUAGE, SPLIT_SEED, SEED
+    LANGUAGE, SPLIT_SEED, SEED = args.language, LANGUAGES[args.language]["split_seed"], LANGUAGES[args.language]["seed"]
     args.output_dir.mkdir(parents=True, exist_ok=True)
     {"plan": plan, "embed": embed, "decide": decide}[args.stage](args)
 
