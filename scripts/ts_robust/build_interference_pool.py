@@ -130,11 +130,13 @@ SOURCES = [
     {"language": "pt", "kind": "recordings", "dataset": "common_voice_pt", "version": "pt-train-v1-20261117", "split": "train", "count": 7000, "cap": 60, "speaker": True, "measure": True, "non_target": True, "overdraw": 1.4, "until": "pt-v2-20261129"},
     # Portuguese v2 (pt-v2-20261129), the Arabic layout, about the pt-v1 size: YODAS-Granary and MLS pt as pt-v1, the
     # non-target Emilia2 pt labels (ar_voice_identities.py --language pt) and the non-target Common Voice pt speakers near
-    # the 18% of pt-v1; every clip voice-checked (VOICE_MAX to a target, EVAL_MAX to an eval speaker), hence the overdraws.
+    # the 18% of pt-v1; every clip voice-checked (VOICE_MAX to a target, EVAL_MAX to an eval speaker), hence the overdraws (MLS pt:
+    # 1,922 of 2,400 passed at the default 1.2). Common Voice pt: 6,000 (6,019 of the 8,596 that 163 speakers at 60 each
+    # allow passed), about 16%.
     {"language": "pt", "kind": "granary", "dataset": "yodas_granary_es_pt", "version": "pt000-clean-v1-20261114", "split": "train", "count": 22000, "cap": 10, "speaker": False, "measure": True, "voice_check": True, "overdraw": 1.4, "since": "pt-v2-20261129"},
-    {"language": "pt", "kind": "recordings", "dataset": "mls_pt", "version": "pt-train-v1-20261117", "split": "train", "count": 2000, "cap": 400, "speaker": True, "measure": True, "voice_check": True, "since": "pt-v2-20261129"},
+    {"language": "pt", "kind": "recordings", "dataset": "mls_pt", "version": "pt-train-v1-20261117", "split": "train", "count": 2000, "cap": 400, "speaker": True, "measure": True, "voice_check": True, "overdraw": 1.4, "since": "pt-v2-20261129"},
     {"language": "pt", "kind": "identities", "dataset": "emilia2", "version": "pt-train-v2-20261129", "split": "train", "count": 8000, "cap": 10, "speaker": True, "measure": True, "voice_check": True, "overdraw": 2.4, "since": "pt-v2-20261129"},
-    {"language": "pt", "kind": "recordings", "dataset": "common_voice_pt", "version": "pt-train-v1-20261117", "split": "train", "count": 7000, "cap": 60, "speaker": True, "measure": True, "non_target": True, "overdraw": 1.5, "voice_check": True, "since": "pt-v2-20261129"},
+    {"language": "pt", "kind": "recordings", "dataset": "common_voice_pt", "version": "pt-train-v1-20261117", "split": "train", "count": 6000, "cap": 60, "speaker": True, "measure": True, "non_target": True, "overdraw": 1.5, "voice_check": True, "since": "pt-v2-20261129"},
     # Arabic (ar-v1-20261129), about the pt-v1 size (38,500): four sources without target speakers and the non-target
     # Common Voice ar speakers near the 18% of pt-v1 (the 36 non-target speakers with enough utterances and the 236 with
     # fewer, 17,630 clips of 1-15 s; a few speakers hold most of them, so the cap is 800 and 6,500 clips are 17%).

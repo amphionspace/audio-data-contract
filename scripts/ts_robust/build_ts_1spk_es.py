@@ -29,7 +29,9 @@ label. Records carry labels.target_source (emilia2 / common_voice_ar).
 Portuguese v2 (``--language pt --identities FILE``, ts_scene_pool@pt-1spk-v2-20261129) is the Arabic layout on Emilia2 pt
 (emilia2@pt-train-v2-20261129) and Common Voice pt (ar_voice_identities.py --language pt; target shares
 build_ts_scene_pool.PT_V2_TARGET_WEIGHTS), as the pt-v2 scene pools; only Common Voice pt rows are held to
-pt_test_sentences() (the Emilia2 pt version holds no test sentence of 3 words or more).
+pt_test_sentences() (the Emilia2 pt version holds no test sentence of 3 words or more). Its Emilia2 target labels hold
+fewer kept utterances than the quota, so Common Voice pt is cut to the Emilia2 supply times (1 - share) / share instead,
+spread evenly over the Common Voice targets (a seeded subset one more); the enrollment is still any other utterance.
 
     python scripts/ts_robust/register_records_pool.py --catalog catalog --yaml ts_scene_pool_es.yaml \
         --dataset-id ts_scene_pool --version es-1spk-v2-20261110 --task ts_asr --splits es --languages es ...
@@ -135,6 +137,19 @@ def main():
         base, extra = divmod(round(share / (1 - share) * cv), max(len(labels), 1))
         bonus = set(rng.sample(labels, extra))
         quota = {k: base + (k in bonus) for k in labels}
+        supply = sum(min(len(by_speaker[k]), quota[k]) for k in labels)
+        if supply < base * len(labels) + extra:
+            # the Emilia2 labels hold fewer kept utterances than their quota (pt-v2: about 9 a label): Common Voice gets
+            # (1 - share) / share times the Emilia2 supply instead, spread evenly over its speakers, a seeded subset one more
+            speakers = sorted(k for k, v in by_speaker.items() if not k.startswith("emilia2:") and len(v) >= 2)
+            budget, cap, most = round((1 - share) / share * supply), 0, max(len(by_speaker[k]) for k in speakers)
+            while cap < most and sum(min(len(by_speaker[k]), cap + 1) for k in speakers) <= budget:
+                cap += 1
+            room = [k for k in speakers if len(by_speaker[k]) > cap]
+            cv_quota = {k: min(len(by_speaker[k]), cap) for k in speakers}
+            for k in rng.sample(room, min(len(room), budget - sum(cv_quota.values()))):
+                cv_quota[k] += 1
+            quota.update(cv_quota)
     records, index, skipped = [], {}, {"single_utterance": 0, "no_enrollment": 0, "non_target_speakers": len(unlabelled)}
     for speaker in sorted(by_speaker):
         SOURCE = by_speaker[speaker][0][0]
@@ -143,7 +158,7 @@ def main():
             skipped["single_utterance"] += 1
             continue
         mixtures = sups
-        if quota is not None and SOURCE[0] == "emilia2" and len(sups) > quota[speaker]:
+        if quota is not None and speaker in quota and len(sups) > quota[speaker]:
             mixtures = sorted(rng.sample(sups, quota[speaker]), key=lambda s: s["id"])
         for sup in mixtures:
             others = [o for o in sups if o["id"] != sup["id"] and o["duration"] >= MIN_ENROLL_SECONDS]
@@ -177,7 +192,7 @@ def main():
                 stream.write(json.dumps(item, ensure_ascii=False) + "\n")
     hours = sum(index[r["audio_slots"][1]["ref"]["cut_id"]]["duration"] for r in records) / 3600
     report = {"records": len(records), "speakers": len({r["metadata"]["target_speaker"] for r in records}),
-              **({"emilia2_records_per_label": sorted(set(quota.values())), "by_source": {
+              **({"emilia2_records_per_label": sorted({v for k, v in quota.items() if k.startswith("emilia2:")}), "by_source": {
                   d: sum(r["labels"]["target_source"] == d for r in records) for d, _, _ in SOURCES}} if quota is not None else {}),
               "target_hours": round(hours, 1), "files": len(index),
               "with_hotwords": sum(bool(r["hotwords"]) for r in records), "skipped": skipped}

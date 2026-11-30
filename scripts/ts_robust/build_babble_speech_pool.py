@@ -52,6 +52,9 @@ BABBLE = DATA / "datasets/babble_noise_train/source/v2-20261024"
 BABBLE_ES = DATA / "datasets/babble_noise_train/source/es-v1-20261110"
 # Portuguese (version pt-v1-20261117, --languages pt): the same with the Portuguese training babble and Common Voice pt.
 BABBLE_PT = DATA / "datasets/babble_noise_train/source/pt-v1-20261117"
+# Portuguese v2 (version pt-v2-20261129): the same targets with the second Portuguese training babble (Emilia2 pt talkers
+# too, no Common Voice talker whose voice is like an eval speaker's).
+BABBLE_PT_V2 = DATA / "datasets/babble_noise_train/source/pt-v2-20261129"
 # Arabic (version ar-v1-20261129, --languages ar): the Arabic training babble and Common Voice ar (ar-v1 text).
 BABBLE_AR = DATA / "datasets/babble_noise_train/source/ar-v1-20261129"
 WRITTEN_TEXT = {"common_voice_es": ("es-train-v1-20261108", "train"), "common_voice_pt": ("pt-train-v1-20261117", "train"),
@@ -156,7 +159,8 @@ def main():
             held |= {u.text for language, spec in other["targets"].items() for source in spec["sources"]
                      for us in bench.load_utterances(source, language, catalog, roots).values() for u in us}
     clips = {"zh": [], "en": [], "es": [], "pt": [], "ar": []}
-    extra = [root for language, root in (("es", BABBLE_ES), ("pt", BABBLE_PT), ("ar", BABBLE_AR)) if language in args.languages]
+    babble_pt = BABBLE_PT_V2 if args.version == "pt-v2-20261129" else BABBLE_PT
+    extra = [root for language, root in (("es", BABBLE_ES), ("pt", babble_pt), ("ar", BABBLE_AR)) if language in args.languages]
     for root in (BABBLE, *extra):
         for line in (root / "manifest.jsonl").read_text().splitlines():
             c = json.loads(line)
