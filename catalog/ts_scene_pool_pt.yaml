@@ -624,3 +624,639 @@
     sources:
     - common_voice_pt@pt-train-v1-20261117:train
     run_dir: /workspace/workspace/mingdong/data/amphiondata/pt-ts-train-20261117
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_scene_pool
+  version: pt-near-v2-20261129
+  languages:
+  - pt
+  tasks:
+  - ts_asr
+  aliases: []
+  artifacts:
+  - name: pt-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/pt-near-v2-20261129/records_pt.jsonl.gz
+    expected_bytes: 30622788
+    sha256: 1532703c70b000764cf4f7104936434b78dc495f105079ff27007bf1577013c0
+    metadata:
+      record_count: 60000
+  - name: pt-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/pt-near-v2-20261129/audio_index_pt.jsonl.gz
+    expected_bytes: 1861867
+    sha256: 8146497637a815a1a63e5061e571db855ad413fd877c292d9e51bf70d10654ec
+    metadata:
+      record_count: 57055
+  - name: record_index
+    kind: lance-record-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/pt-near-v2-20261129/record_index/index.json
+    expected_bytes: 733
+    sha256: b03b830ae2207c828c3bfd361aaf4381afb8c142bb1968ff38e9df22b1b3de47
+    metadata:
+      snapshot_version: 13
+      rows: 60000
+      schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  splits:
+    pt:
+      artifacts:
+        records:
+        - pt-records
+        audio_index:
+        - pt-audio-index
+        records_lance:
+        - record_index
+      task: ts_asr
+      statistics:
+        records: 60000
+        duration_hours: 61.89
+        duration_basis: clip duration (segment span, or the whole file)
+  provenance:
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-11-29'
+    description: 'pt-near-v2-20261129：多句场景（目标说 2–5 句，1–4 个他人各一条轨道），约 30% 缺席孪生（同一场景换人注册，一半取目标近邻，转写为空）。葡语 TS 第二版，按阿语方案（ar-*-20261129，同一构建脚本、参数，条数同 pt-*-20261117）。目标与他人取 emilia2@pt-train-v2-20261129 train（清洗通过的 1–8 秒句子、pt-train-v2 书面文本）与 common_voice_pt@pt-train-v1-20261117 train（清洗通过的句子、原文书面文本），目标来源按 Emilia2 0.7 / CV 0.3 抽取，每条记录写 labels.target_source。说话人分组见 ts_scene_pool/source/pt-voice-identities-20261129（ar_voice_identities.py --language pt，ERes2NetV2）：Emilia2 的说话人标签是约 1 分钟片段内的说话人分离，同一人跨片段有许多标签，所以按声纹 leader 聚类（余弦 ≥0.7 合为一个声音，不链式合并），3,769 个标签（Emilia2 与 CV pt 说话人）得到 1,852 个声音；标签内与其余句子余弦 <0.45 的句子去掉（纯度），剩不到 6 句的标签不用；与 CV 27.0 pt dev/test、MLS pt dev/test 说话人余弦 ≥0.8 的标签剔除（74 个，都是 CV pt train 说话人，含 eval_overlap@pt-voice-v1-20261129 的 71 个）。声音按 build_ts_scene_pool.pt_target_speakers 的方式对半分（排序两两配对，每对 sha256 较小者为目标），含 CV 说话人的声音先单独对半分：CV 175 人作目标，163 人只作他人与干扰人（任何池里都不作目标、不被注册）；Emilia2 1,843 个标签在目标侧、1,549 个在另一侧。他人一半取目标侧、一半取另一侧；同一场景内任两人、注册与场景里的人，声纹余弦都 <0.7（同一人不会在一个场景出现两次），近邻表只含余弦 <0.65 的标签（near 声音不是同一人）。剔除 CV 27.0 pt dev/test、MLS pt dev/test 说话人（葡语测试集所用）；CV 目标句不含葡语测试句。pt-*-20261117（只用 CV pt）不变。60,000 条，目标在场 70.0%；目标来源 emilia2 42,659、common_voice_pt 17,341。QC 见版本目录 qc.json（通过）。评测隔离（ts_eval_isolation.py，规则同 pt-train-v2：open-audio-llm PR #175，6 词及以上的评测参考句，目标或其中一句相同）没有命中。'
+    sources:
+    - emilia2:pt-train-v2-20261129
+    - common_voice_pt:pt-train-v1-20261117
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/pt-ts-v2-20261129
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_scene_pool
+  version: pt-near-v2-20261129-punchw-20261129
+  languages:
+  - pt
+  tasks:
+  - ts_asr
+  aliases: []
+  derived_from: ts_scene_pool@pt-near-v2-20261129
+  artifacts:
+  - name: pt-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/pt-near-v2-20261129-punchw-20261129/records_pt.jsonl.gz
+    expected_bytes: 31749320
+    sha256: 45d7cf2262766b045d6383387907db56bea839974cf3bd9776bd2c550bda4dbc
+    metadata:
+      record_count: 60000
+  - name: pt-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/pt-near-v2-20261129/audio_index_pt.jsonl.gz
+    expected_bytes: 1861867
+    sha256: 8146497637a815a1a63e5061e571db855ad413fd877c292d9e51bf70d10654ec
+    metadata:
+      record_count: 57055
+  - name: record_index
+    kind: lance-record-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/pt-near-v2-20261129-punchw-20261129/record_index/index.json
+    expected_bytes: 749
+    sha256: 7b23dca71fdc600c9478d7ab2c8e614ff65bb1ad707b13fa2a8202ef99c3bb3a
+    metadata:
+      snapshot_version: 13
+      rows: 60000
+      schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  splits:
+    pt:
+      artifacts:
+        records:
+        - pt-records
+        audio_index:
+        - pt-audio-index
+        records_lance:
+        - record_index
+      task: ts_asr
+      statistics:
+        records: 60000
+        duration_hours: 61.89
+        duration_basis: clip duration (segment span, or the whole file)
+  provenance:
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-11-29'
+    description: 'ts_scene_pool@pt-near-v2-20261129 的带标点 + 热词版本（同 pt-*-20261117-punchw-20261117），供 TS + 热词训练：目标文本本身是书面文本（带标点、大小写），不改；hotwords 为目标所说的热词，metadata.interferer_hotwords 为他人所说、目标没说的热词（emilia2@pt-train-v2-20261129 与 common_voice_pt@pt-train-v1-20261117 的 custom.hotwords：Qwen3.8-27B + amphiondata 热词提示词，整词匹配）。其余字段、场景与音频同源版本（记录引用源版本音频）。60,000 条，带目标热词 19,561，带他人热词 44,082。评测隔离（ts_eval_isolation.py，规则同 pt-train-v2：open-audio-llm PR #175，6 词及以上的评测参考句，目标或其中一句相同）没有命中。'
+    sources:
+    - ts_scene_pool:pt-near-v2-20261129
+    - emilia2:pt-train-v2-20261129
+    - common_voice_pt:pt-train-v1-20261117
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/pt-ts-v2-20261129
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_scene_pool
+  version: pt-alt-twins-v2-20261129
+  languages:
+  - pt
+  tasks:
+  - ts_asr
+  aliases: []
+  artifacts:
+  - name: pt-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/pt-alt-twins-v2-20261129/records_pt.jsonl.gz
+    expected_bytes: 16622903
+    sha256: e7fb7a506f1e3bc11538add085b1b3daf880e958ba5996f62f4cf2ec4e645fda
+    metadata:
+      record_count: 40000
+  - name: pt-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/pt-alt-twins-v2-20261129/audio_index_pt.jsonl.gz
+    expected_bytes: 1818879
+    sha256: b71cece25eacfa4653fb2771fedb1c80c6169591b4c7a247b2f7090b23d8b3bf
+    metadata:
+      record_count: 51754
+  - name: record_index
+    kind: lance-record-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/pt-alt-twins-v2-20261129/record_index/index.json
+    expected_bytes: 738
+    sha256: b8896c77296a799386d0dc395dc6934deaf51f36795473676895444081616492
+    metadata:
+      snapshot_version: 13
+      rows: 40000
+      schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  splits:
+    pt:
+      artifacts:
+        records:
+        - pt-records
+        audio_index:
+        - pt-audio-index
+        records_lance:
+        - record_index
+      task: ts_asr
+      statistics:
+        records: 40000
+        duration_hours: 36.83
+        duration_basis: clip duration (segment span, or the whole file)
+  provenance:
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-11-29'
+    description: 'pt-alt-twins-v2-20261129：alternate/burst/short 轮流与插话场景，约 30% 缺席孪生（一半近邻注册）。葡语 TS 第二版，按阿语方案（ar-*-20261129，同一构建脚本、参数，条数同 pt-*-20261117）。目标与他人取 emilia2@pt-train-v2-20261129 train（清洗通过的 1–8 秒句子、pt-train-v2 书面文本）与 common_voice_pt@pt-train-v1-20261117 train（清洗通过的句子、原文书面文本），目标来源按 Emilia2 0.7 / CV 0.3 抽取，每条记录写 labels.target_source。说话人分组见 ts_scene_pool/source/pt-voice-identities-20261129（ar_voice_identities.py --language pt，ERes2NetV2）：Emilia2 的说话人标签是约 1 分钟片段内的说话人分离，同一人跨片段有许多标签，所以按声纹 leader 聚类（余弦 ≥0.7 合为一个声音，不链式合并），3,769 个标签（Emilia2 与 CV pt 说话人）得到 1,852 个声音；标签内与其余句子余弦 <0.45 的句子去掉（纯度），剩不到 6 句的标签不用；与 CV 27.0 pt dev/test、MLS pt dev/test 说话人余弦 ≥0.8 的标签剔除（74 个，都是 CV pt train 说话人，含 eval_overlap@pt-voice-v1-20261129 的 71 个）。声音按 build_ts_scene_pool.pt_target_speakers 的方式对半分（排序两两配对，每对 sha256 较小者为目标），含 CV 说话人的声音先单独对半分：CV 175 人作目标，163 人只作他人与干扰人（任何池里都不作目标、不被注册）；Emilia2 1,843 个标签在目标侧、1,549 个在另一侧。他人一半取目标侧、一半取另一侧；同一场景内任两人、注册与场景里的人，声纹余弦都 <0.7（同一人不会在一个场景出现两次），近邻表只含余弦 <0.65 的标签（near 声音不是同一人）。剔除 CV 27.0 pt dev/test、MLS pt dev/test 说话人（葡语测试集所用）；CV 目标句不含葡语测试句。pt-*-20261117（只用 CV pt）不变。40,000 条，目标在场 69.7%；目标来源 emilia2 28,205、common_voice_pt 11,795。QC 见版本目录 qc.json（通过）。评测隔离（ts_eval_isolation.py，规则同 pt-train-v2：open-audio-llm PR #175，6 词及以上的评测参考句，目标或其中一句相同）没有命中。'
+    sources:
+    - emilia2:pt-train-v2-20261129
+    - common_voice_pt:pt-train-v1-20261117
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/pt-ts-v2-20261129
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_scene_pool
+  version: pt-alt-twins-v2-20261129-punchw-20261129
+  languages:
+  - pt
+  tasks:
+  - ts_asr
+  aliases: []
+  derived_from: ts_scene_pool@pt-alt-twins-v2-20261129
+  artifacts:
+  - name: pt-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/pt-alt-twins-v2-20261129-punchw-20261129/records_pt.jsonl.gz
+    expected_bytes: 17272755
+    sha256: 4d83e72c660b83aae2cd2bc0720513b376fff867cf069ce7f8eafd8a69f1ea6b
+    metadata:
+      record_count: 40000
+  - name: pt-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/pt-alt-twins-v2-20261129/audio_index_pt.jsonl.gz
+    expected_bytes: 1818879
+    sha256: b71cece25eacfa4653fb2771fedb1c80c6169591b4c7a247b2f7090b23d8b3bf
+    metadata:
+      record_count: 51754
+  - name: record_index
+    kind: lance-record-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/pt-alt-twins-v2-20261129-punchw-20261129/record_index/index.json
+    expected_bytes: 754
+    sha256: 28daf21475cfb0a22518a5c9716b57d1be81895583902e1b0c2c94c3f4f36a4c
+    metadata:
+      snapshot_version: 13
+      rows: 40000
+      schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  splits:
+    pt:
+      artifacts:
+        records:
+        - pt-records
+        audio_index:
+        - pt-audio-index
+        records_lance:
+        - record_index
+      task: ts_asr
+      statistics:
+        records: 40000
+        duration_hours: 36.83
+        duration_basis: clip duration (segment span, or the whole file)
+  provenance:
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-11-29'
+    description: 'ts_scene_pool@pt-alt-twins-v2-20261129 的带标点 + 热词版本（同 pt-*-20261117-punchw-20261117），供 TS + 热词训练：目标文本本身是书面文本（带标点、大小写），不改；hotwords 为目标所说的热词，metadata.interferer_hotwords 为他人所说、目标没说的热词（emilia2@pt-train-v2-20261129 与 common_voice_pt@pt-train-v1-20261117 的 custom.hotwords：Qwen3.8-27B + amphiondata 热词提示词，整词匹配）。其余字段、场景与音频同源版本（记录引用源版本音频）。40,000 条，带目标热词 6,747，带他人热词 27,511。评测隔离（ts_eval_isolation.py，规则同 pt-train-v2：open-audio-llm PR #175，6 词及以上的评测参考句，目标或其中一句相同）没有命中。'
+    sources:
+    - ts_scene_pool:pt-alt-twins-v2-20261129
+    - emilia2:pt-train-v2-20261129
+    - common_voice_pt:pt-train-v1-20261117
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/pt-ts-v2-20261129
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_scene_pool
+  version: pt-hard-v2-20261129
+  languages:
+  - pt
+  tasks:
+  - ts_asr
+  aliases: []
+  artifacts:
+  - name: pt-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/pt-hard-v2-20261129/records_pt.jsonl.gz
+    expected_bytes: 13468840
+    sha256: df7f0cfa1b588ba17594cbba742d662ed5812365915da58c3cc3042e1283f7fb
+    metadata:
+      record_count: 25000
+  - name: pt-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/pt-hard-v2-20261129/audio_index_pt.jsonl.gz
+    expected_bytes: 1772712
+    sha256: af76d95e6fd6e032d2bd7df1145d0a81c04f43c6e04d620167504a28bfd3f0cb
+    metadata:
+      record_count: 48486
+  - name: record_index
+    kind: lance-record-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/pt-hard-v2-20261129/record_index/index.json
+    expected_bytes: 733
+    sha256: c3b7b3c283a30a9d2c4b1aa85621f3ba7a9f73076f9da48398667897e640dff6
+    metadata:
+      snapshot_version: 13
+      rows: 25000
+      schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  splits:
+    pt:
+      artifacts:
+        records:
+        - pt-records
+        audio_index:
+        - pt-audio-index
+        records_lance:
+        - record_index
+      task: ts_asr
+      statistics:
+        records: 25000
+        duration_hours: 23.48
+        duration_basis: clip duration (segment span, or the whole file)
+  provenance:
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-11-29'
+    description: 'pt-hard-v2-20261129：相近声音场景：他人之一是目标 ERes2NetV2 最近邻前 10 名之一，约 55% 目标缺席（转写为空）。葡语 TS 第二版，按阿语方案（ar-*-20261129，同一构建脚本、参数，条数同 pt-*-20261117）。目标与他人取 emilia2@pt-train-v2-20261129 train（清洗通过的 1–8 秒句子、pt-train-v2 书面文本）与 common_voice_pt@pt-train-v1-20261117 train（清洗通过的句子、原文书面文本），目标来源按 Emilia2 0.7 / CV 0.3 抽取，每条记录写 labels.target_source。说话人分组见 ts_scene_pool/source/pt-voice-identities-20261129（ar_voice_identities.py --language pt，ERes2NetV2）：Emilia2 的说话人标签是约 1 分钟片段内的说话人分离，同一人跨片段有许多标签，所以按声纹 leader 聚类（余弦 ≥0.7 合为一个声音，不链式合并），3,769 个标签（Emilia2 与 CV pt 说话人）得到 1,852 个声音；标签内与其余句子余弦 <0.45 的句子去掉（纯度），剩不到 6 句的标签不用；与 CV 27.0 pt dev/test、MLS pt dev/test 说话人余弦 ≥0.8 的标签剔除（74 个，都是 CV pt train 说话人，含 eval_overlap@pt-voice-v1-20261129 的 71 个）。声音按 build_ts_scene_pool.pt_target_speakers 的方式对半分（排序两两配对，每对 sha256 较小者为目标），含 CV 说话人的声音先单独对半分：CV 175 人作目标，163 人只作他人与干扰人（任何池里都不作目标、不被注册）；Emilia2 1,843 个标签在目标侧、1,549 个在另一侧。他人一半取目标侧、一半取另一侧；同一场景内任两人、注册与场景里的人，声纹余弦都 <0.7（同一人不会在一个场景出现两次），近邻表只含余弦 <0.65 的标签（near 声音不是同一人）。剔除 CV 27.0 pt dev/test、MLS pt dev/test 说话人（葡语测试集所用）；CV 目标句不含葡语测试句。pt-*-20261117（只用 CV pt）不变。25,000 条，目标在场 44.8%；目标来源 emilia2 17,720、common_voice_pt 7,280。QC 见版本目录 qc.json（通过）。评测隔离（ts_eval_isolation.py，规则同 pt-train-v2：open-audio-llm PR #175，6 词及以上的评测参考句，目标或其中一句相同）没有命中。'
+    sources:
+    - emilia2:pt-train-v2-20261129
+    - common_voice_pt:pt-train-v1-20261117
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/pt-ts-v2-20261129
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_scene_pool
+  version: pt-hard-v2-20261129-punchw-20261129
+  languages:
+  - pt
+  tasks:
+  - ts_asr
+  aliases: []
+  derived_from: ts_scene_pool@pt-hard-v2-20261129
+  artifacts:
+  - name: pt-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/pt-hard-v2-20261129-punchw-20261129/records_pt.jsonl.gz
+    expected_bytes: 14053583
+    sha256: 52cedafee39e7ecad58f765cfa4f3da5eef3d42be433929f238a5b1cff314d36
+    metadata:
+      record_count: 25000
+  - name: pt-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/pt-hard-v2-20261129/audio_index_pt.jsonl.gz
+    expected_bytes: 1772712
+    sha256: af76d95e6fd6e032d2bd7df1145d0a81c04f43c6e04d620167504a28bfd3f0cb
+    metadata:
+      record_count: 48486
+  - name: record_index
+    kind: lance-record-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/pt-hard-v2-20261129-punchw-20261129/record_index/index.json
+    expected_bytes: 749
+    sha256: dbe0a610202de7fc236d747c3d831539e15dd052e44a662eb0020f55fe280aad
+    metadata:
+      snapshot_version: 13
+      rows: 25000
+      schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  splits:
+    pt:
+      artifacts:
+        records:
+        - pt-records
+        audio_index:
+        - pt-audio-index
+        records_lance:
+        - record_index
+      task: ts_asr
+      statistics:
+        records: 25000
+        duration_hours: 23.48
+        duration_basis: clip duration (segment span, or the whole file)
+  provenance:
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-11-29'
+    description: 'ts_scene_pool@pt-hard-v2-20261129 的带标点 + 热词版本（同 pt-*-20261117-punchw-20261117），供 TS + 热词训练：目标文本本身是书面文本（带标点、大小写），不改；hotwords 为目标所说的热词，metadata.interferer_hotwords 为他人所说、目标没说的热词（emilia2@pt-train-v2-20261129 与 common_voice_pt@pt-train-v1-20261117 的 custom.hotwords：Qwen3.8-27B + amphiondata 热词提示词，整词匹配）。其余字段、场景与音频同源版本（记录引用源版本音频）。25,000 条，带目标热词 2,660，带他人热词 17,781。评测隔离（ts_eval_isolation.py，规则同 pt-train-v2：open-audio-llm PR #175，6 词及以上的评测参考句，目标或其中一句相同）没有命中。'
+    sources:
+    - ts_scene_pool:pt-hard-v2-20261129
+    - emilia2:pt-train-v2-20261129
+    - common_voice_pt:pt-train-v1-20261117
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/pt-ts-v2-20261129
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_scene_pool
+  version: pt-handover-v2-20261129
+  languages:
+  - pt
+  tasks:
+  - ts_asr
+  aliases: []
+  artifacts:
+  - name: pt-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/pt-handover-v2-20261129/records_pt.jsonl.gz
+    expected_bytes: 4104464
+    sha256: 29262aa70cc0a1112e0bce623727859fa7f97cd044953d8b578ad5d9ba489cfa
+    metadata:
+      record_count: 20000
+  - name: pt-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/pt-handover-v2-20261129/audio_index_pt.jsonl.gz
+    expected_bytes: 933913
+    sha256: 2c543e46713384d03a5070908776c5c7332eada1f2a38f2a98e8a4606c806e56
+    metadata:
+      record_count: 24426
+  - name: record_index
+    kind: lance-record-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/pt-handover-v2-20261129/record_index/index.json
+    expected_bytes: 737
+    sha256: a3a76823df7d83347a431191581e339aac2a35befce9b22727acc65ee728f810
+    metadata:
+      snapshot_version: 13
+      rows: 20000
+      schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  splits:
+    pt:
+      artifacts:
+        records:
+        - pt-records
+        audio_index:
+        - pt-audio-index
+        records_lance:
+        - record_index
+      task: ts_asr
+      statistics:
+        records: 20000
+        duration_hours: 17.93
+        duration_basis: clip duration (segment span, or the whole file)
+  provenance:
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-11-29'
+    description: 'pt-handover-v2-20261129：交接场景：目标与另一人各说一句、先后不重叠（一半另一人取目标近邻），约 30% 缺席孪生。葡语 TS 第二版，按阿语方案（ar-*-20261129，同一构建脚本、参数，条数同 pt-*-20261117）。目标与他人取 emilia2@pt-train-v2-20261129 train（清洗通过的 1–8 秒句子、pt-train-v2 书面文本）与 common_voice_pt@pt-train-v1-20261117 train（清洗通过的句子、原文书面文本），目标来源按 Emilia2 0.7 / CV 0.3 抽取，每条记录写 labels.target_source。说话人分组见 ts_scene_pool/source/pt-voice-identities-20261129（ar_voice_identities.py --language pt，ERes2NetV2）：Emilia2 的说话人标签是约 1 分钟片段内的说话人分离，同一人跨片段有许多标签，所以按声纹 leader 聚类（余弦 ≥0.7 合为一个声音，不链式合并），3,769 个标签（Emilia2 与 CV pt 说话人）得到 1,852 个声音；标签内与其余句子余弦 <0.45 的句子去掉（纯度），剩不到 6 句的标签不用；与 CV 27.0 pt dev/test、MLS pt dev/test 说话人余弦 ≥0.8 的标签剔除（74 个，都是 CV pt train 说话人，含 eval_overlap@pt-voice-v1-20261129 的 71 个）。声音按 build_ts_scene_pool.pt_target_speakers 的方式对半分（排序两两配对，每对 sha256 较小者为目标），含 CV 说话人的声音先单独对半分：CV 175 人作目标，163 人只作他人与干扰人（任何池里都不作目标、不被注册）；Emilia2 1,843 个标签在目标侧、1,549 个在另一侧。他人一半取目标侧、一半取另一侧；同一场景内任两人、注册与场景里的人，声纹余弦都 <0.7（同一人不会在一个场景出现两次），近邻表只含余弦 <0.65 的标签（near 声音不是同一人）。剔除 CV 27.0 pt dev/test、MLS pt dev/test 说话人（葡语测试集所用）；CV 目标句不含葡语测试句。pt-*-20261117（只用 CV pt）不变。20,000 条，目标在场 69.8%；目标来源 emilia2 14,066、common_voice_pt 5,934。QC 见版本目录 qc.json（通过）。评测隔离（ts_eval_isolation.py，规则同 pt-train-v2：open-audio-llm PR #175，6 词及以上的评测参考句，目标或其中一句相同）没有命中。'
+    sources:
+    - emilia2:pt-train-v2-20261129
+    - common_voice_pt:pt-train-v1-20261117
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/pt-ts-v2-20261129
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_scene_pool
+  version: pt-handover-v2-20261129-punchw-20261129
+  languages:
+  - pt
+  tasks:
+  - ts_asr
+  aliases: []
+  derived_from: ts_scene_pool@pt-handover-v2-20261129
+  artifacts:
+  - name: pt-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/pt-handover-v2-20261129-punchw-20261129/records_pt.jsonl.gz
+    expected_bytes: 4184535
+    sha256: 89075e58bd752a9550c9f0c843086fab309c85d1d694eb9c2afb5fede9c141c4
+    metadata:
+      record_count: 20000
+  - name: pt-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/pt-handover-v2-20261129/audio_index_pt.jsonl.gz
+    expected_bytes: 933913
+    sha256: 2c543e46713384d03a5070908776c5c7332eada1f2a38f2a98e8a4606c806e56
+    metadata:
+      record_count: 24426
+  - name: record_index
+    kind: lance-record-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/pt-handover-v2-20261129-punchw-20261129/record_index/index.json
+    expected_bytes: 753
+    sha256: bd8e0c1ecc474e0160fcc8120edd774896c483cfd8f84deed01043c44f01d1f2
+    metadata:
+      snapshot_version: 13
+      rows: 20000
+      schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  splits:
+    pt:
+      artifacts:
+        records:
+        - pt-records
+        audio_index:
+        - pt-audio-index
+        records_lance:
+        - record_index
+      task: ts_asr
+      statistics:
+        records: 20000
+        duration_hours: 17.93
+        duration_basis: clip duration (segment span, or the whole file)
+  provenance:
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-11-29'
+    description: 'ts_scene_pool@pt-handover-v2-20261129 的带标点 + 热词版本（同 pt-*-20261117-punchw-20261117），供 TS + 热词训练：目标文本本身是书面文本（带标点、大小写），不改；hotwords 为目标所说的热词，metadata.interferer_hotwords 为他人所说、目标没说的热词（emilia2@pt-train-v2-20261129 与 common_voice_pt@pt-train-v1-20261117 的 custom.hotwords：Qwen3.8-27B + amphiondata 热词提示词，整词匹配）。其余字段、场景与音频同源版本（记录引用源版本音频）。20,000 条，带目标热词 3,081，带他人热词 4,996。评测隔离（ts_eval_isolation.py，规则同 pt-train-v2：open-audio-llm PR #175，6 词及以上的评测参考句，目标或其中一句相同）没有命中。'
+    sources:
+    - ts_scene_pool:pt-handover-v2-20261129
+    - emilia2:pt-train-v2-20261129
+    - common_voice_pt:pt-train-v1-20261117
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/pt-ts-v2-20261129
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_scene_pool
+  version: pt-solo-v2-20261129
+  languages:
+  - pt
+  tasks:
+  - ts_asr
+  aliases: []
+  artifacts:
+  - name: pt-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/pt-solo-v2-20261129/records_pt.jsonl.gz
+    expected_bytes: 4362071
+    sha256: 3b6c5726fffd6ee7a11b66d73662f955652ed56335d7c4f6d56f11b7f94e6440
+    metadata:
+      record_count: 30000
+  - name: pt-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/pt-solo-v2-20261129/audio_index_pt.jsonl.gz
+    expected_bytes: 734653
+    sha256: 53f86f9d74a7991330230e061fdfba1cfab7aec4b0ca1386e068c1c8341334f4
+    metadata:
+      record_count: 19961
+  - name: record_index
+    kind: lance-record-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/pt-solo-v2-20261129/record_index/index.json
+    expected_bytes: 733
+    sha256: 2be41e59a9835f76de3a8d2e05b8d528740c61edef64a2e8bd121c8bc7ae00b6
+    metadata:
+      snapshot_version: 13
+      rows: 30000
+      schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  splits:
+    pt:
+      artifacts:
+        records:
+        - pt-records
+        audio_index:
+        - pt-audio-index
+        records_lance:
+        - record_index
+      task: ts_asr
+      statistics:
+        records: 30000
+        duration_hours: 20.04
+        duration_basis: clip duration (segment span, or the whole file)
+  provenance:
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-11-29'
+    description: 'pt-solo-v2-20261129：短句单人场景：目标单独说一句 1–3.5 秒的话，没有其他说话人，约 30% 缺席孪生（一半近邻注册）。葡语 TS 第二版，按阿语方案（ar-*-20261129，同一构建脚本、参数，条数同 pt-*-20261117）。目标与他人取 emilia2@pt-train-v2-20261129 train（清洗通过的 1–8 秒句子、pt-train-v2 书面文本）与 common_voice_pt@pt-train-v1-20261117 train（清洗通过的句子、原文书面文本），目标来源按 Emilia2 0.7 / CV 0.3 抽取，每条记录写 labels.target_source。说话人分组见 ts_scene_pool/source/pt-voice-identities-20261129（ar_voice_identities.py --language pt，ERes2NetV2）：Emilia2 的说话人标签是约 1 分钟片段内的说话人分离，同一人跨片段有许多标签，所以按声纹 leader 聚类（余弦 ≥0.7 合为一个声音，不链式合并），3,769 个标签（Emilia2 与 CV pt 说话人）得到 1,852 个声音；标签内与其余句子余弦 <0.45 的句子去掉（纯度），剩不到 6 句的标签不用；与 CV 27.0 pt dev/test、MLS pt dev/test 说话人余弦 ≥0.8 的标签剔除（74 个，都是 CV pt train 说话人，含 eval_overlap@pt-voice-v1-20261129 的 71 个）。声音按 build_ts_scene_pool.pt_target_speakers 的方式对半分（排序两两配对，每对 sha256 较小者为目标），含 CV 说话人的声音先单独对半分：CV 175 人作目标，163 人只作他人与干扰人（任何池里都不作目标、不被注册）；Emilia2 1,843 个标签在目标侧、1,549 个在另一侧。他人一半取目标侧、一半取另一侧；同一场景内任两人、注册与场景里的人，声纹余弦都 <0.7（同一人不会在一个场景出现两次），近邻表只含余弦 <0.65 的标签（near 声音不是同一人）。剔除 CV 27.0 pt dev/test、MLS pt dev/test 说话人（葡语测试集所用）；CV 目标句不含葡语测试句。pt-*-20261117（只用 CV pt）不变。30,000 条，目标在场 69.9%；目标来源 emilia2 21,401、common_voice_pt 8,599。QC 见版本目录 qc.json（通过）。评测隔离（ts_eval_isolation.py，规则同 pt-train-v2：open-audio-llm PR #175，6 词及以上的评测参考句，目标或其中一句相同）没有命中。'
+    sources:
+    - emilia2:pt-train-v2-20261129
+    - common_voice_pt:pt-train-v1-20261117
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/pt-ts-v2-20261129
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_scene_pool
+  version: pt-solo-v2-20261129-punchw-20261129
+  languages:
+  - pt
+  tasks:
+  - ts_asr
+  aliases: []
+  derived_from: ts_scene_pool@pt-solo-v2-20261129
+  artifacts:
+  - name: pt-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/pt-solo-v2-20261129-punchw-20261129/records_pt.jsonl.gz
+    expected_bytes: 4406028
+    sha256: 20e1515d9150929cf840f4f7763e990c592b775a3e09757b35602cffeb505c3e
+    metadata:
+      record_count: 30000
+  - name: pt-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/pt-solo-v2-20261129/audio_index_pt.jsonl.gz
+    expected_bytes: 734653
+    sha256: 53f86f9d74a7991330230e061fdfba1cfab7aec4b0ca1386e068c1c8341334f4
+    metadata:
+      record_count: 19961
+  - name: record_index
+    kind: lance-record-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/pt-solo-v2-20261129-punchw-20261129/record_index/index.json
+    expected_bytes: 749
+    sha256: 7d9b3fc42c18cb9982a081c10dc7c3484410a7877cb0c2c8fccc4244ca96f409
+    metadata:
+      snapshot_version: 13
+      rows: 30000
+      schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  splits:
+    pt:
+      artifacts:
+        records:
+        - pt-records
+        audio_index:
+        - pt-audio-index
+        records_lance:
+        - record_index
+      task: ts_asr
+      statistics:
+        records: 30000
+        duration_hours: 20.04
+        duration_basis: clip duration (segment span, or the whole file)
+  provenance:
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-11-29'
+    description: 'ts_scene_pool@pt-solo-v2-20261129 的带标点 + 热词版本（同 pt-*-20261117-punchw-20261117），供 TS + 热词训练：目标文本本身是书面文本（带标点、大小写），不改；hotwords 为目标所说的热词，metadata.interferer_hotwords 为他人所说、目标没说的热词（emilia2@pt-train-v2-20261129 与 common_voice_pt@pt-train-v1-20261117 的 custom.hotwords：Qwen3.8-27B + amphiondata 热词提示词，整词匹配）。其余字段、场景与音频同源版本（记录引用源版本音频）。30,000 条，带目标热词 4,453，带他人热词 1,949。评测隔离（ts_eval_isolation.py，规则同 pt-train-v2：open-audio-llm PR #175，6 词及以上的评测参考句，目标或其中一句相同）没有命中。'
+    sources:
+    - ts_scene_pool:pt-solo-v2-20261129
+    - emilia2:pt-train-v2-20261129
+    - common_voice_pt:pt-train-v1-20261117
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/pt-ts-v2-20261129
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_scene_pool
+  version: pt-1spk-v2-20261129
+  languages:
+  - pt
+  tasks:
+  - ts_asr
+  aliases: []
+  artifacts:
+  - name: pt-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/pt-1spk-v2-20261129/records_pt.jsonl.gz
+    expected_bytes: 2010183
+    sha256: 21038c3c4f9b76e130e57a7d82b7b890830ba8628b40a9ab81d9f0611968800f
+    metadata:
+      record_count: 24513
+  - name: pt-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/pt-1spk-v2-20261129/audio_index_pt.jsonl.gz
+    expected_bytes: 986220
+    sha256: 264b8d8cecd071044a7a44edf1a43aef63a8a4a12f1fd523c5a392802ee09db0
+    metadata:
+      record_count: 26547
+  splits:
+    pt:
+      artifacts:
+        records:
+        - pt-records
+        audio_index:
+        - pt-audio-index
+      task: ts_asr
+      statistics:
+        records: 24513
+        duration_hours: 24.2
+        duration_basis: duration of the target (mixture slot) files
+  provenance:
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-11-29'
+    description: '葡萄牙语单人 TS-ASR 记录第二版（对应阿语 ar-1spk-v1-20261129，供 online_mix 在线混音）：目标是 emilia2@pt-train-v2-20261129 或 common_voice_pt@pt-train-v1-20261117 train 一句（清洗通过、书面文本与热词），注册是同一人的另一句（≥1.5 s，固定种子；Emilia2 的“同一人”是同一说话人标签）。目标侧说话人与 pt-*-v2-20261129 场景池相同（见 pt-voice-identities-20261129 的对半分），目标来源保持 Emilia2 0.7 / CV 0.3：Emilia2 目标标签的保留句不够定额（每个标签 5–10 句，全部用上），CV 压到 Emilia2 条数的 3/7，均摊到 175 个 CV 目标人（每人最多 52 条）；Emilia2 17,142 条、CV 7,371 条，每条写 labels.target_source；另一侧（含 CV 只作干扰人的说话人）不作目标，目标不会和干扰人是同一人。24,513 条、2,012 个目标标签、目标 24.2 h，5,451 条带热词。CV 27.0 pt dev/test 说话人不在 train，CV 目标句不含葡语测试句。pt-1spk-v1-20261117 不变。生成脚本 scripts/ts_robust/build_ts_1spk_es.py --language pt --identities。评测隔离（ts_eval_isolation.py，规则同 pt-train-v2：open-audio-llm PR #175，6 词及以上的评测参考句，目标或其中一句相同）没有命中。'
+    sources:
+    - emilia2@pt-train-v2-20261129:train
+    - common_voice_pt@pt-train-v1-20261117:train
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/pt-ts-v2-20261129

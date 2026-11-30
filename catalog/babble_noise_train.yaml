@@ -211,3 +211,40 @@
     - emilia2@ar-train-v1-20261128:train
     - sim_rir_slr28@legacy-20260804:all
     description: 训练用阿拉伯语房间背景人声（babble）：与 v2-20261024、es-v1-20261110、pt-v1-20261117 同一渲染函数与参数（30 秒、16–24 人同时说话、SLR28 中/大模拟房间），说话人取自 common_voice_ar 与 emilia2 @ar-train-v1-20261128 train（这两个版本已去掉 CV 24.0 / 17.0 ar dev/test 说话人；与阿语评测集 asr_babble_bench@ar-v1-20261127 的背景人声说话人零重叠，构建时检查），另去掉 3 个声音像评测说话人的 CV 训练标签（ts_scene_pool/source/ar-voice-identities-20261128 identities.json 的 drop，与评测说话人 cosine ≥ 0.8；--exclude-speakers）。只有 ar 划分；用作普通 ASR 空目标片段（ts_nonspeech_pool@ar-babble-20261129）和背景人声语音池（asr_babble_speech_pool@ar-v1-20261129）的来源。脚本 scripts/ts_robust/build_babble_noise_room.py --languages ar。
+- schema_version: dataset-catalog/2.0
+  dataset_id: babble_noise_train
+  version: pt-v2-20261129
+  languages:
+  - pt
+  tasks:
+  - noise
+  aliases: []
+  artifacts:
+  - name: pt-recordings
+    kind: lhotse-recordings
+    root_alias: aidc_data
+    relative_path: datasets/babble_noise_train/source/pt-v2-20261129/recordings/babble_pt_recordings.jsonl.gz
+    expected_bytes: 18807
+    sha256: f5d4cf7f6eb3af337cbf55d62f101cd7fad2a7073bac88dd166d7f726776e00d
+    metadata:
+      record_count: 3000
+  splits:
+    pt:
+      artifacts:
+        recordings:
+        - pt-recordings
+      task: noise
+      statistics:
+        records: 3000
+        duration_hours: 25.0
+        talkers_in_pool: 12704
+  provenance:
+    status: complete
+    synthetic: full
+    snapshot_date: '20261129'
+    sources:
+    - common_voice_pt@pt-train-v1-20261117:train
+    - mls_pt@pt-train-v1-20261117:train
+    - emilia2@pt-train-v2-20261129:train
+    - sim_rir_slr28@legacy-20260804:all
+    description: 训练用葡萄牙语房间背景人声（babble）第二版：与 v2-20261024、pt-v1-20261117、ar-v1-20261129 同一渲染函数与参数（30 秒、16–24 人同时说话、SLR28 中/大模拟房间），说话人取自 common_voice_pt / mls_pt @pt-train-v1-20261117 与 emilia2@pt-train-v2-20261129 train（与葡语评测集 asr_babble_bench@pt-v1-20261117 的背景人声说话人零重叠，构建时检查），另去掉声音像评测说话人的 CV pt 训练 ID（ts_scene_pool/source/pt-voice-identities-20261129 identities.json 的 drop：与 CV 27.0 / MLS pt dev/test 说话人 cosine ≥ 0.8，含 eval_overlap@pt-voice-v1-20261129 的 71 个；--exclude-speakers）。只有 pt 划分；用作普通 ASR 空目标片段（ts_nonspeech_pool@pt-babble-v2-20261129）和背景人声语音池（asr_babble_speech_pool@pt-v2-20261129）的来源。pt-v1-20261117 不变。脚本 scripts/ts_robust/build_babble_noise_room.py --languages pt --pt-emilia2。

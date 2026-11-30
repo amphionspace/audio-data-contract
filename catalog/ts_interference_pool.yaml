@@ -400,3 +400,57 @@
     - yodas_ar@ar-train-v1.1-20261128:train
     - emilia2@ar-train-v1-20261128:train
     - common_voice_ar@ar-train-v1-20261128:train
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_interference_pool
+  version: pt-v2-20261129
+  languages:
+  - pt
+  tasks:
+  - ts_asr_interference
+  aliases: []
+  artifacts:
+  - name: pt-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_interference_pool/versions/pt-v2-20261129/records_pt.jsonl.gz
+    expected_bytes: 1559393
+    sha256: 76ffa33d3dba817eca9ac08b02f46894db462aad7b8332bfedd5f05a5e70699b
+    metadata:
+      record_count: 38000
+  - name: pt-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_interference_pool/versions/pt-v2-20261129/audio_index_pt.jsonl.gz
+    expected_bytes: 1008378
+    sha256: 66c41086493acf4051217800f6ef5e8380d3e2f9fd119b99fe307bdddf315e02
+    metadata:
+      record_count: 38000
+  splits:
+    pt:
+      artifacts:
+        records:
+        - pt-records
+        audio_index:
+        - pt-audio-index
+      task: ts_asr_interference
+      statistics:
+        records: 38000
+        duration_hours: 53.1
+        duration_basis: clip duration (segment span, or the whole file)
+  provenance:
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-11-29'
+    description: '葡萄牙语干扰人素材池第二版（按阿语 ar-v1-20261129 的做法，同一构建脚本与质量门槛）：YODAS-Granary pt000 清洗通过的句子 22,000 条 / 31.5 h（7,328 组），MLS
+      pt train 2,000 条 / 7.0 h（33 组），Emilia2 pt 另一侧标签 8,000 条 / 6.8 h（1,528 组），Common Voice pt train 非目标说话人 6,000 条 / 7.8
+      h（416 组）。CV 声音约占 16%（pt-v1 为 18%），所以 CV 的声音并不总是目标（西语 v70 的错误）。葡语 v2 TS 目标（ts_scene_pool pt-*-v2-20261129、pt-1spk-v2-20261129）是
+      pt-voice-identities-20261129 对半分的目标侧：这里的 Emilia2 只取另一侧标签，CV 取目标侧以外的全部说话人（含句子太少、不进分组的说话人；不含与评测说话人相像而剔除的 74 个），并逐条声纹核对（ERes2NetV2）：与任一目标声音余弦
+      ≥0.7、与 CV 27.0 pt / MLS pt dev/test 说话人余弦 ≥0.8 的片段丢掉（YODAS（没有说话人标签）与 MLS 也逐条核对），每条记 target_cosine_max / eval_cosine_max。CV
+      27.0 pt dev/test、MLS pt dev/test 的说话人不在 train；与葡语测试句相同的片段已剔除。评测隔离（ts_eval_isolation.py，规则同 pt-train-v2：open-audio-llm
+      PR #175，6 词及以上的评测参考句，目标或其中一句相同）命中 0 条。共 38,000 条 / 53.1 h。pt-v1-20261117 不变。生成脚本 scripts/ts_robust/build_interference_pool.py
+      --languages pt --version pt-v2-20261129 --voice-check。'
+    sources:
+    - yodas_granary_es_pt@pt000-clean-v1-20261114:train
+    - mls_pt@pt-train-v1-20261117:train
+    - emilia2@pt-train-v2-20261129:train
+    - common_voice_pt@pt-train-v1-20261117:train
