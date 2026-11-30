@@ -1,0 +1,170 @@
+# A 线伪标注第二批的标注池（open-audio-llm-45 make_pools_v2.py；数据侧登记）
+- schema_version: dataset-catalog/2.0
+  dataset_id: gigaspeech
+  version: train-punc-v1-20261102-final-v1-20261120-kd-pool-v2-20261130
+  languages:
+  - en
+  tasks:
+  - asr
+  aliases: []
+  derived_from: gigaspeech@train-punc-v1-20261102-final-v1-20261120
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/gigaspeech/versions/train-punc-v1-20261102-final-v1-20261120-kd-pool-v2-20261130/state.json
+    expected_bytes: 619
+    sha256: 5e9ed2f623a0153cb7ce574e2d697ba214d2ade2328a3b7153b5b541365c8757
+  - kind: lhotse-recordings
+    name: train_rec_0
+    relative_path: datasets/gigaspeech/versions/legacy-20260804/train_rec_0/gigaspeech_recordings_XL.jsonl.gz
+    root_alias: aidc_data
+    expected_bytes: 631262
+    sha256: b1e711b713e19395b118482936f2ea2bec3ad22bc4dbd875c1217001991c949c
+  - name: train_supervisions_pool_0
+    kind: lhotse-supervisions
+    root_alias: aidc_data
+    relative_path: datasets/gigaspeech/versions/train-punc-v1-20261102-final-v1-20261120-kd-pool-v2-20261130/supervisions/train.jsonl.gz
+    expected_bytes: 10659802
+    sha256: 181665323c10ba7835bd0966f3ad1767ca1cc775c1763c813abcd4f3346c57ec
+    metadata:
+      record_count: 220000
+  splits:
+    train:
+      group: train
+      artifacts:
+        recordings:
+        - train_rec_0
+        supervisions:
+        - train_supervisions_pool_0
+        preparation_state:
+        - preparation_state
+      statistics:
+        records: 220000
+        duration_hours: 265.623
+        duration_basis: sum of durations
+  provenance:
+    owner: mingdong
+    source: gigaspeech@train-punc-v1-20261102-final-v1-20261120
+    snapshot_date: '2026-11-30'
+    method: random subset for KD labelling
+    run_dir: /workspace/workspace/mingdong/data/aline-kd-v2-20261130
+    build_script: make_pools_v2.py
+    description: A 线伪标注第二批的标注池：gigaspeech@train-punc-v1-20261102-final-v1-20261120，排除数据侧全量污染核查名单和第一批已标注的条目，文本、录音和音频不变。
+    status: complete
+    requested_by: open-audio-llm-45（A 线英文榜单：Musci 只当老师、不进权重）
+    registered_by: 数据侧（amphiondata，2026-11-30；文件由 45 的运行目录原样复制）
+- schema_version: dataset-catalog/2.0
+  dataset_id: ami_ihm
+  version: hf-edinburghcstr-20261023-final-v3-20261125-kd-pool-v2-20261130
+  languages:
+  - en
+  tasks:
+  - asr
+  aliases: []
+  derived_from: ami_ihm@hf-edinburghcstr-20261023-final-v3-20261125
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/ami_ihm/versions/hf-edinburghcstr-20261023-final-v3-20261125-kd-pool-v2-20261130/state.json
+    expected_bytes: 609
+    sha256: ef0277cbf8566d007112191c6beebb50a46e2c2b3ecd4fa30a9a18a2f340fa18
+  - name: train
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ami_ihm/versions/hf-edinburghcstr-20261023-final-v3-20261125-kd-pool-v2-20261130/records/train.jsonl.gz
+    expected_bytes: 5103470
+    sha256: c150348f05673bb3993ce0793fa0319a5d5778ce7dfa24f0a33e7ad1a51c1455
+    metadata:
+      record_count: 61407
+  - name: audio_index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ami_ihm/versions/hf-edinburghcstr-20261023-final-v3-20261125/audio_index/audio-index.jsonl.gz
+    expected_bytes: 1920604
+    sha256: 02b4598284e4404a24b688d753bcd14f64903e912f5475c15b4c9a6071d74236
+    metadata:
+      record_count: 108502
+  splits:
+    train:
+      group: train
+      artifacts:
+        records:
+        - train
+        audio_index:
+        - audio_index
+        preparation_state:
+        - preparation_state
+      statistics:
+        records: 61407
+        duration_hours: 53.8173
+        duration_basis: sum of durations
+  provenance:
+    owner: mingdong
+    source: ami_ihm@hf-edinburghcstr-20261023-final-v3-20261125
+    snapshot_date: '2026-11-30'
+    method: random subset for KD labelling
+    run_dir: /workspace/workspace/mingdong/data/aline-kd-v2-20261130
+    build_script: make_pools_v2.py
+    description: A 线伪标注第二批的标注池：ami_ihm@hf-edinburghcstr-20261023-final-v3-20261125，排除数据侧全量污染核查名单和第一批已标注的条目，文本、录音和音频不变。
+    status: complete
+    requested_by: open-audio-llm-45（A 线英文榜单：Musci 只当老师、不进权重）
+    registered_by: 数据侧（amphiondata，2026-11-30；文件由 45 的运行目录原样复制）
+- schema_version: dataset-catalog/2.0
+  dataset_id: voxpopuli_en
+  version: hf-42f01879c780-final-v3-20261125-kd-pool-v2-20261130
+  languages:
+  - en
+  tasks:
+  - asr
+  aliases: []
+  derived_from: voxpopuli_en@hf-42f01879c780-final-v3-20261125
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/voxpopuli_en/versions/hf-42f01879c780-final-v3-20261125-kd-pool-v2-20261130/state.json
+    expected_bytes: 597
+    sha256: c231640cd0b1bc1b7f51205b3ded32f2d3f579513816272f3018efd5cd226267
+  - name: train
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/voxpopuli_en/versions/hf-42f01879c780-final-v3-20261125-kd-pool-v2-20261130/records/train.jsonl.gz
+    expected_bytes: 7073492
+    sha256: 27afe2cb12234c6c4433d483336bcf1d1fffdf231b2ad541859696b164fdf5d6
+    metadata:
+      record_count: 80000
+  - name: audio_index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/voxpopuli_en/versions/hf-42f01879c780-final-v3-20261125/audio_index/audio-index.jsonl.gz
+    expected_bytes: 2800614
+    sha256: 3ecfe4b62e37456430e5bb5194cdc3a4976f45847a35d48931562c874a2083c4
+    metadata:
+      record_count: 182482
+  splits:
+    train:
+      group: train
+      artifacts:
+        records:
+        - train
+        audio_index:
+        - audio_index
+        preparation_state:
+        - preparation_state
+      statistics:
+        records: 80000
+        duration_hours: 224.5756
+        duration_basis: sum of durations
+  provenance:
+    owner: mingdong
+    source: voxpopuli_en@hf-42f01879c780-final-v3-20261125
+    snapshot_date: '2026-11-30'
+    method: random subset for KD labelling
+    run_dir: /workspace/workspace/mingdong/data/aline-kd-v2-20261130
+    build_script: make_pools_v2.py
+    description: A 线伪标注第二批的标注池：voxpopuli_en@hf-42f01879c780-final-v3-20261125，排除数据侧全量污染核查名单和第一批已标注的条目，文本、录音和音频不变。
+    status: complete
+    requested_by: open-audio-llm-45（A 线英文榜单：Musci 只当老师、不进权重）
+    registered_by: 数据侧（amphiondata，2026-11-30；文件由 45 的运行目录原样复制）
