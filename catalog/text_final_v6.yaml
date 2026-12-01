@@ -1,0 +1,32 @@
+# 训练文本终版 v6（text-final-v6）：规则 4 英文写回改用 zhen-fix-en-v3，只有 wenetspeech_clean，规范见 docs/reference/training-text.md（v6）。
+# 生成脚本 scripts/text_final/build_v6.py。
+# 占位，构建中。
+- schema_version: dataset-catalog/2.0
+  dataset_id: wenetspeech_clean
+  version: train-punc-v1-20261102-final-v6-20261201
+  languages:
+  - zh
+  tasks:
+  - asr
+  aliases: []
+  derived_from: wenetspeech_clean@train-punc-v1-20261102-final-v5-20261201
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/wenetspeech_clean/versions/train-punc-v1-20261102-final-v6-20261201/state.json
+  splits:
+    train:
+      artifacts:
+        preparation_state:
+        - preparation_state
+      provenance:
+        preparation_status: building
+  provenance:
+    preparation_status: building
+    owner: mingdong
+    description: wenetspeech_clean@train-punc-v1-20261102 的训练文本终版 v6：在 wenetspeech_clean@train-punc-v1-20261102-final-v5-20261201 上按 zhen-fix-en-v3 补改说话人说英文、标注写成汉字的句子（规则 4）。构建中。
+    source: wenetspeech_clean@train-punc-v1-20261102-final-v5-20261201
+    method: text-final-v6
+    rules: zhen-fix-en-v3
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/zhen-fix-20261117/wenet
