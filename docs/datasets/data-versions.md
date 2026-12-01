@@ -3661,16 +3661,17 @@ Open ASR 榜公开测试集的 HF 快照
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
-| [verifier_calibration@ar-lid-7x300-v1-20261130](../../catalog/verifier_calibration.yaml#L246) | — | 未登记 | 没有 |
-| [verifier_calibration@context-correction-zh-v2-spotcheck-v1-20261116](../../catalog/verifier_calibration.yaml#L459) | — | 未登记 | 没有 |
-| [verifier_calibration@cv-punc-reference-v1-20261109](../../catalog/verifier_calibration.yaml#L184) | — | 未登记 | 没有 |
-| [verifier_calibration@emilia2-zh-listen-top10-v1-20261011](../../catalog/verifier_calibration.yaml#L158) | — | 未登记 | 没有 |
-| [verifier_calibration@emilia2-zh-window-pilot-v1-20261011](../../catalog/verifier_calibration.yaml#L97) | — | 未登记 | 没有 |
-| [verifier_calibration@fleurs-zh-brackets-v1-20261124](../../catalog/verifier_calibration.yaml#L64) | — | 未登记 | 没有 |
-| [verifier_calibration@police-keyword-checker-v1-20261123](../../catalog/verifier_calibration.yaml#L398) | — | 未登记 | 没有 |
-| [verifier_calibration@spelling-synth-review-v1-20261114](../../catalog/verifier_calibration.yaml#L424) | — | 未登记 | 没有 |
-| [verifier_calibration@ts-enroll-failure-v1-20261128](../../catalog/verifier_calibration.yaml#L529) | — | 未登记 | 没有 |
+| [verifier_calibration@ar-lid-7x300-v1-20261130](../../catalog/verifier_calibration.yaml#L290) | — | 未登记 | 没有 |
+| [verifier_calibration@context-correction-zh-v2-spotcheck-v1-20261116](../../catalog/verifier_calibration.yaml#L503) | — | 未登记 | 没有 |
+| [verifier_calibration@cv-punc-reference-v1-20261109](../../catalog/verifier_calibration.yaml#L228) | — | 未登记 | 没有 |
+| [verifier_calibration@emilia2-zh-listen-top10-v1-20261011](../../catalog/verifier_calibration.yaml#L202) | — | 未登记 | 没有 |
+| [verifier_calibration@emilia2-zh-window-pilot-v1-20261011](../../catalog/verifier_calibration.yaml#L141) | — | 未登记 | 没有 |
+| [verifier_calibration@fleurs-zh-brackets-v1-20261124](../../catalog/verifier_calibration.yaml#L108) | — | 未登记 | 没有 |
+| [verifier_calibration@police-keyword-checker-v1-20261123](../../catalog/verifier_calibration.yaml#L442) | — | 未登记 | 没有 |
+| [verifier_calibration@spelling-synth-review-v1-20261114](../../catalog/verifier_calibration.yaml#L468) | — | 未登记 | 没有 |
+| [verifier_calibration@ts-enroll-failure-v1-20261128](../../catalog/verifier_calibration.yaml#L573) | — | 未登记 | 没有 |
 | [verifier_calibration@zhen-wenet-632-v1-20261120](../../catalog/verifier_calibration.yaml#L1) | — | 未登记 | 没有 |
+| [verifier_calibration@zhen-wenet-ref30-v1-20261201](../../catalog/verifier_calibration.yaml#L65) | — | 未登记 | 没有 |
 
 - `verifier_calibration@ar-lid-7x300-v1-20261130`：阿语训练数据 7 个来源各 300 条（common_voice_ar、fleurs_ar、mgb2、opendatalab_multilingual、emilia2、yodas_ar、masc），检验自动语种判断能不能找出混进来的外语。没有逐条人工标签：干净来源（CV、FLEURS 等）按应为阿语看；两判据分歧处逐条看过，结论写在运行目录 README。附原版 Qwen3-ASR-1.7B 自动语种的转写和语种（71 的探针），以及 whisper-large-v3 语种 token 概率。结论：Qwen3 对 YODAS 可靠，对 MASC 方言和歌曲不可靠；whisper 对 1–3 秒短句会很有把握地判错。用途：检验核对模型（ASR、说话人日志、声纹、大模型判官等）在某种条件下能不能判对，结论汇总在 amphiondata docs/verifier-capabilities.md。不用于训练，也不是评测集
 - `verifier_calibration@context-correction-zh-v2-spotcheck-v1-20261116`：context_correction_zh v2 的逐条抽检（执行者核对文本），检验 deepseek-v4-pro + doubao-seed-2.1-pro 双复核：合成独立组 200 对错 2 对（1.0%），真实 Emilia 标注 101 条错 3 条（3.0%）。文件就在该数据集 source 目录里，原处引用，不复制。用途：检验核对模型（ASR、说话人日志、声纹、大模型判官等）在某种条件下能不能判对，结论汇总在 amphiondata docs/verifier-capabilities.md。不用于训练，也不是评测集
@@ -3682,6 +3683,7 @@ Open ASR 榜公开测试集的 HF 快照
 - `verifier_calibration@spelling-synth-review-v1-20261114`：合成说字题试跑的逐条人工核对（执行者按训练数据标准判断），检验 deepseek-v4-pro 复核各项和 TTS 质检规则判得对不对。text-reject-review：被文本复核拒掉的 57 对逐对判断（verdict、note）；new-pass-review：规则修改后新增通过的 38 条文本和 14 段音频逐条判断（should_pass）。结论：只因 prior_matches 被拒的 13 对里 8 对是好题，但去掉这项会放进 8 条说明写错的题。用途：检验核对模型（ASR、说话人日志、声纹、大模型判官等）在某种条件下能不能判对，结论汇总在 amphiondata docs/verifier-capabilities.md。不用于训练，也不是评测集
 - `verifier_calibration@ts-enroll-failure-v1-20261128`：会议评测的 190 段注册（aishell4-pos 116、ramc-pos 74），failing 标出哪 10 段注册让下游 TS-ASR 漏识增加。每段附注册质量特征：enroll_own_sim（ECAPA 注册对本人平均声纹）、SNR、电平、削波、VAD、串音、语速、是否取自录音开头。用来检验注册质检规则能不能预测失败：enroll_own_sim 秩相关只有 −0.12，真正区分的是注册取自录音开头（71 的因果实验已证实）。用途：检验核对模型（ASR、说话人日志、声纹、大模型判官等）在某种条件下能不能判对，结论汇总在 amphiondata docs/verifier-capabilities.md。不用于训练，也不是评测集
 - `verifier_calibration@zhen-wenet-632-v1-20261120`：WenetSpeech 中英校准集 632 条：标注里的汉字片段，说话人说的是英文还是中文读法。三组：品牌名 200（应为英文）、弗洛格 187（绘本朗读，应为中文）、常见人名重复 245（同一录音前后应一致）。参照按组给出，没有逐条人工答案（以后要先请人听约 30 条）。items 每行有片段在 WenetSpeech 原始音频里的位置（src、start、duration）、标注原文、汉字片段和英文候选。附三个音频大模型的回答（A 英文 / B 中文读法 / C 听不清）：doubao-seed-2-1-lite-260915、qwen3.8-omni-flash、qwen3.5-omni-plus，三个都判不准；asr-hit-rates 是 FireRedASR2-AED、Qwen3-ASR（强制中文）、whisper-large-v3 在同三组的全部行（品牌名 1,221、弗洛格 187、人名 1,366）上写出英文的比例。用途：检验核对模型（ASR、说话人日志、声纹、大模型判官等）在某种条件下能不能判对，结论汇总在 amphiondata docs/verifier-capabilities.md。不用于训练，也不是评测集
+- `verifier_calibration@zhen-wenet-ref30-v1-20261201`：WenetSpeech 中英读法的人工参照：用户 2026-12-01 听了 30 条（品牌名 8、弗洛格 6、常见人名 8 即 4 段录音各 2 处、“对不上”类 8；种子 20261201 分层随机，页面不显示分组和模型答案）。28 条选“英文”，另 2 条没选只写备注，也偏英文（福袋→flag、外卖→wifi），没有一条是中文读法；弗洛格 6 段录音都念 Frog，推翻了 632 条那版“弗洛格应为中文”的假设。和人一致：Qwen3-ASR-1.7B（强制中文）28/28、qwen3.5-omni-plus 22/22、doubao-seed-2-1-lite 19/28、whisper-large-v3 17/28、qwen3.8-omni-flash 11/22、FireRedASR2-AED 3/28。样本里没有中文读法，只能说明核对方会不会漏掉英文，不能说明会不会把真念中文的写成英文。用途：检验核对模型，不用于训练，也不是评测集
 
 ### vitw
 

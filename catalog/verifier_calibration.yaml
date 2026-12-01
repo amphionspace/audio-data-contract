@@ -61,6 +61,50 @@
     description: WenetSpeech 中英校准集 632 条：标注里的汉字片段，说话人说的是英文还是中文读法。三组：品牌名 200（应为英文）、弗洛格 187（绘本朗读，应为中文）、常见人名重复 245（同一录音前后应一致）。参照按组给出，没有逐条人工答案（以后要先请人听约 30 条）。items 每行有片段在 WenetSpeech 原始音频里的位置（src、start、duration）、标注原文、汉字片段和英文候选。附三个音频大模型的回答（A 英文 / B 中文读法 / C 听不清）：doubao-seed-2-1-lite-260915、qwen3.8-omni-flash、qwen3.5-omni-plus，三个都判不准；asr-hit-rates 是 FireRedASR2-AED、Qwen3-ASR（强制中文）、whisper-large-v3 在同三组的全部行（品牌名 1,221、弗洛格 187、人名 1,366）上写出英文的比例。用途：检验核对模型（ASR、说话人日志、声纹、大模型判官等）在某种条件下能不能判对，结论汇总在 amphiondata docs/verifier-capabilities.md。不用于训练，也不是评测集。
     run_dir: /workspace/workspace/mingdong/data/amphiondata/zhen-fix-20261117
     owner: mingdong
+    correction: 2026-12-01：人工听审（verifier_calibration@zhen-wenet-ref30-v1-20261201）里弗洛格 6 段录音都念英文 Frog，常见人名也都是英文；本版按组给的参照（弗洛格应为中文、人名不定）不成立，参照以 ref30 的人工答案为准。
+- schema_version: dataset-catalog/2.0
+  dataset_id: verifier_calibration
+  version: zhen-wenet-ref30-v1-20261201
+  languages:
+  - zh
+  - en
+  tasks:
+  - verifier-calibration
+  artifacts:
+  - name: answers
+    kind: jsonl-metadata
+    root_alias: aidc_data
+    relative_path: datasets/verifier_calibration/versions/zhen-wenet-ref30-v1-20261201/answers.jsonl
+    expected_bytes: 18650
+    sha256: 4c72189897b3df7207a0b79b99cf1631e03ebf5339f5cd690f9568cc08af2586
+    metadata:
+      record_count: 30
+      description: 30 条：片段位置、标注原句、【】位置、英文候选、用户答案和 6 个核对方的判断（english / chinese）
+  - name: review-spec
+    kind: json-metadata
+    root_alias: aidc_data
+    relative_path: datasets/verifier_calibration/versions/zhen-wenet-ref30-v1-20261201/review-spec.json
+    expected_bytes: 23438
+    sha256: ad04ff8834155de5d1d4960a96fe8e9ff6f45d9072afc05dd2dc27057bede50a
+    metadata:
+      description: 听审页题目（amphion-data review 规格）
+  - name: review-answers
+    kind: json-metadata
+    root_alias: aidc_data
+    relative_path: datasets/verifier_calibration/versions/zhen-wenet-ref30-v1-20261201/review-answers.json
+    expected_bytes: 3053
+    sha256: 1bfb8a11af28c250ac7d52ce96e9f0c2ca795a7e0b107155d2b7094990cb8ce4
+    metadata:
+      description: 听审页原始答案
+  splits: {}
+  provenance:
+    preparation_status: prepared
+    status: complete
+    synthetic: none
+    source: verifier_calibration@zhen-wenet-632-v1-20261120 所在的 1022 条校准片段（WenetSpeech 训练集）
+    description: WenetSpeech 中英读法的人工参照：用户 2026-12-01 听了 30 条（品牌名 8、弗洛格 6、常见人名 8 即 4 段录音各 2 处、“对不上”类 8；种子 20261201 分层随机，页面不显示分组和模型答案）。28 条选“英文”，另 2 条没选只写备注，也偏英文（福袋→flag、外卖→wifi），没有一条是中文读法；弗洛格 6 段录音都念 Frog，推翻了 632 条那版“弗洛格应为中文”的假设。和人一致：Qwen3-ASR-1.7B（强制中文）28/28、qwen3.5-omni-plus 22/22、doubao-seed-2-1-lite 19/28、whisper-large-v3 17/28、qwen3.8-omni-flash 11/22、FireRedASR2-AED 3/28。样本里没有中文读法，只能说明核对方会不会漏掉英文，不能说明会不会把真念中文的写成英文。用途：检验核对模型，不用于训练，也不是评测集。
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/zhen-fix-20261117
+    owner: mingdong
 - schema_version: dataset-catalog/2.0
   dataset_id: verifier_calibration
   version: fleurs-zh-brackets-v1-20261124
