@@ -1,6 +1,5 @@
 # 训练文本终版 v5（text-final-v5）：规则 4 英文写回改用 zhen-fix-en-v2，只有 wenetspeech_clean，规范见 docs/reference/training-text.md（v5）。
 # 生成脚本 scripts/text_final/build_v5.py。
-# 占位，构建中。
 - schema_version: dataset-catalog/2.0
   dataset_id: wenetspeech_clean
   version: train-punc-v1-20261102-final-v5-20261201
@@ -9,24 +8,89 @@
   tasks:
   - asr
   aliases: []
-  derived_from: wenetspeech_clean@train-punc-v1-20261102-final-v4-20261127
   artifacts:
   - name: preparation_state
     kind: dataset-state
     root_alias: aidc_data
     relative_path: datasets/wenetspeech_clean/versions/train-punc-v1-20261102-final-v5-20261201/state.json
+  - name: train_recordings
+    kind: lhotse-recordings
+    root_alias: aidc_data
+    relative_path: datasets/wenetspeech_clean/versions/train-punc-v1-20261102-ctxclean-20261110/recordings/train.jsonl.gz
+    expected_bytes: 1437000
+    sha256: 792596fc3a2d6b0992ae95f7dbad715d85fae66efc748c0d1249c202bac9acd4
+    metadata:
+      record_count: 60937
+  - name: train_supervisions_punc_0
+    kind: lhotse-supervisions
+    root_alias: aidc_data
+    relative_path: datasets/wenetspeech_clean/versions/train-punc-v1-20261102-final-v5-20261201/text/train_supervisions_punc_0.jsonl.gz
+    expected_bytes: 525291673
+    sha256: 915b2855dd1bca0ba7d43f9e1d23c70cbaae729e85a3930b47073e93a8de45e3
+    metadata:
+      record_count: 14480879
+  - name: zhen_fix_patches
+    kind: jsonl-metadata
+    root_alias: aidc_data
+    relative_path: datasets/wenetspeech_clean/versions/train-punc-v1-20261102-final-v5-20261201/evidence/patches.jsonl
+    expected_bytes: 16228249
+    sha256: 3af140c4895d0f2a8f38d8a6c5f6e677f812bef10e05c7438a8067ad67ff941c
+    metadata:
+      record_count: 20510
+      description: 全部候选的逐条处理（zhen-fix-en-v1 和 v2）：标注原文、改后文本、替换或插入、标注片段和英文、Qwen3-ASR（自动语种、强制中文）、whisper-large-v3、FireRedASR2-AED 的转写、v1 的处理和原因、朗读语料对照（命中次数、写成英文次数）、WenetSpeech 全量里含该片段的条数 N 和 Qwen 写出该英文的条数 Q、估计改错率、v2 的处理和原因、终版 v4 原文和改后文本
+  - name: record_index
+    kind: lance-record-index
+    root_alias: aidc_data
+    relative_path: datasets/wenetspeech_clean/versions/train-punc-v1-20261102-final-v5-20261201/record_index/index.json
+    expected_bytes: 796
+    sha256: 336cd536ceae53b1ebfff53f326140e5dcc1324e0eaf6e378ac7bc05ea2f5801
+    metadata:
+      snapshot_version: 13
+      rows: 14480879
+      schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  - name: train_exclude_records
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/wenetspeech_clean/versions/train-punc-v1-20261102-final-v5-20261201/exclude-records-eval-isolation.txt
+    expected_bytes: 125976
+    sha256: 68f15bc1bf148013adab4338b6b8113eced99ed7b9e1ca5042642fa63c636330
+    metadata:
+      record_count: 1324
+      description: 训练时的 exclude_records 名单（1,324 条）：文本与 amphion-eval 内置评测集参考同句的记录（scripts/eval_overlap/check_text.py，规则同 eval_overlap@oal-text-v1-20261128），ID 带本版本前缀
   splits:
     train:
       artifacts:
-        preparation_state:
-        - preparation_state
-      provenance:
-        preparation_status: building
+        recordings:
+        - train_recordings
+        supervisions:
+        - train_supervisions_punc_0
+        records_lance:
+        - record_index
+      statistics:
+        records: 14480879
+        recordings: 60937
+        recordings_with_supervisions: 60928
+        duration_hours: 9919.264
+        duration_basis: sum of supervision duration
+        zhen_fix_changed_records: 3727
+        final_v2_changed_records: 8
+        final_v4_changed_records: 446486
+        zhen_fix_v2_changed_records: 4898
+  derived_from: wenetspeech_clean@train-punc-v1-20261102-final-v4-20261127
+  recipe_parameters:
+    spec: docs/reference/training-text.md（v5）
+    start: wenetspeech_clean@train-punc-v1-20261102-final-v4-20261127
+    rounds: 重做规则 4（英文写回，zhen-fix-en-v2）：v1 已改 3,727 条，本版再改 4,898 条（片段里的数字已被 v4 改写、定位不到的 5 条跳过）；新英文旁的汉字数字 73 处逐条判定，52 处改阿拉伯数字（Model3、1500cc），21 处保留汉字（两两PK、PK三局）
+    unchanged: 其余文本、录音清单、音频和 dev/test 划分，引用起点版本的产物
   provenance:
-    preparation_status: building
+    summary: WenetSpeech 训练文本英文写法修正
+    description: wenetspeech_clean@train-punc-v1-20261102 的训练文本终版 v5：在 wenetspeech_clean@train-punc-v1-20261102-final-v4-20261127 上重做规则 4（英文写回，zhen-fix-en-v2）：v1 已改 3,727 条，本版再改 4,898 条（片段里的数字已被 v4 改写、定位不到的 5 条跳过）；新英文旁的汉字数字 73 处逐条判定，52 处改阿拉伯数字（Model3、1500cc），21 处保留汉字（两两PK、PK三局），按 audio-data-contract docs/reference/training-text.md（v5）。v2 不再要求 whisper-large-v3 也听出英文，也不再一律保留通行译名：人工听审 30 条里 Qwen3-ASR-1.7B（强制中文）写出英文的 28 条人都听成英文（whisper 只对 17 条）；朗读语料（AISHELL-2、MagicData 等，朗读人照汉字念）里 Qwen3-ASR 很少把中文念法写成英文（大卫 1/164、推特 0/54、谷歌 1/1,205）。按每一对（标注片段, 英文）估计改错率，不超过 10% 才改；哈喽、歪歪、扣扣这类本身照英文发音的词，朗读时也有 30%～80% 被写成英文，不改。原文本存进 custom.zhen_fix；其余字段、录音清单和音频照旧，引用起点版本的产物。
     owner: mingdong
-    description: wenetspeech_clean@train-punc-v1-20261102 的训练文本终版 v5：在 wenetspeech_clean@train-punc-v1-20261102-final-v4-20261127 上按 zhen-fix-en-v2 补改说话人说英文、标注写成汉字的句子（规则 4）。构建中。
+    snapshot_date: '2026-12-01'
     source: wenetspeech_clean@train-punc-v1-20261102-final-v4-20261127
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/zhen-fix-20261117/wenet
     method: text-final-v5
     rules: zhen-fix-en-v2
-    run_dir: /workspace/workspace/mingdong/data/amphiondata/zhen-fix-20261117/wenet
+    changed_records: 8625
+    build_script: scripts/text_final/build_v5.py
+    eval_isolation: 按 catalog/README.md“评测隔离：同句检查”查了一遍（注册表 catalog，2,028 个评测条目里 34 个读不到，都是同一测试集的 contract-v1 副本）：1,324 条与评测参考同句，最多的是 wenetspeech test_net 569、ntuml2021 eval-zhen test 289、aishell3 test 171、magicdata test 83、wenetspeech_chuan test_easy 42；名单见 train_exclude_records，配方用作 exclude_records，不删记录。和起点版本的情况基本相同（eval_overlap@oal-text-v1-20261128 里 final-v2 是 1,359 条），本版改动的行只占其中 2 条
