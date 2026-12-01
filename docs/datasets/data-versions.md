@@ -2385,6 +2385,20 @@ WenetSpeech L 中的 YouTube 部分
 
 - `wildelder@hf-643c4fb5c6e2`：南开大学（NKU-HLT）发布的中文老年人真实场景语音：从网络视频（9 个视频博主频道和 7 组 YouTube 视频，目录名有养老院、北京、上海知青、 华侨等主题）中切出老人说话片段并人工转写，共 23,700 句、33.7 小时，16 kHz 单声道 WAV，平均约 5 秒。train/dev/test 按视频划分， 三者之间没有重复视频，但 dev 和 test 只来自 9 个博主频道和两组养老院视频，这 11 个来源在 train 里也都有，同一位老人可能出现在 不同划分中。data_split 下是 Kaldi 风格 wav.scp 和 text（wav.scp 路径带 WildElder/ 前缀，读取时要去掉）；每个 WAV 旁有同名 txt 转写，根目录 train/validation/test.csv 是给 HF 预览用的同一份清单。test/wav.scp 比 text 多一条没有转写的条目。 许可证标为 CC BY-NC-SA 4.0；数据卡同时说明音频取自第三方平台，版权归原权利人，只供学术研究和内部测试，不授权再分发或商用
 
+### zh_first_char_quiet
+
+首字偏轻的中文识别评测集
+
+语言：zh · 任务：语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [zh_first_char_quiet@eval-v1-20261201](../../catalog/zh_first_char_quiet.yaml#L101) | 2.1 | 已登记 | 没有 |
+| [zh_first_char_quiet@train-v1-20261201](../../catalog/zh_first_char_quiet.yaml#L4) | 26.1 | 已登记 | 没有 |
+
+- `zh_first_char_quiet@eval-v1-20261201`：首字偏轻的中文识别评测集，400 句 × 5 档 = 2,000 条、2.1 小时。MagicData test 里没在训练文本出现过的句子，用强制对齐取第一个汉字，同一句分别降 0/6/12/18/24 dB（0 dB 即原音频），标注不变；每句降 24 dB 后首字仍比底噪高至少 10 dB。按 custom.base_id 配对比较各档首字是否保留。不用于训练
+- `zh_first_char_quiet@train-v1-20261201`：首字偏轻的中文识别训练数据，19,998 条、26.1 小时。从 wenetspeech_clean 终版 v5 和 police_asr_unified 终版 v4 抽取以汉字开头的句子，用强制对齐取第一个汉字的边界，只把这段降 6–24 dB（每 2 dB 一档、各档条数相同），标注不变；降完后首字仍比该条底噪高至少 10 dB。高降幅档以警务 TTS 音频为主，因为 WenetSpeech 的首字和底噪大多只差十几 dB
+
 ## 混合语言及多语数据
 
 ### BAAI/CS-Dialogue long_wav (ModelScope master)

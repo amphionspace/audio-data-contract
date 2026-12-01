@@ -1,0 +1,182 @@
+# 首字偏轻的中文识别数据（任务 33：FourHz 首字漏识别）：用强制对齐找出第一个汉字，只把这段音频降 6–24 dB，标注不变。
+# 训练版本给阶段 2 的 CE；评测版本同一句按 0/6/12/18/24 dB 五档，量出首字漏识别修好了多少。
+# 生成脚本在运行目录 scripts/（sample.py 抽样、amphion-data align run 对齐、build.py 构建），见 provenance.run_dir。
+- schema_version: dataset-catalog/2.0
+  dataset_id: zh_first_char_quiet
+  version: train-v1-20261201
+  languages:
+  - zh
+  tasks:
+  - asr
+  aliases: []
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/zh_first_char_quiet/versions/train-v1-20261201/state.json
+  - name: train_recordings
+    kind: lhotse-recordings
+    root_alias: aidc_data
+    relative_path: datasets/zh_first_char_quiet/versions/train-v1-20261201/train_recordings.jsonl.gz
+    expected_bytes: 437923
+    sha256: ff2e354655085c31b020f771a8e40650564db4076e19c09487cc29b55523762f
+    metadata:
+      record_count: 19998
+      description: 16 kHz 单声道 PCM16 WAV，在版本目录 audio/ 下，每条一个文件
+  - name: train_supervisions
+    kind: lhotse-supervisions
+    root_alias: aidc_data
+    relative_path: datasets/zh_first_char_quiet/versions/train-v1-20261201/train_supervisions.jsonl.gz
+    expected_bytes: 2131395
+    sha256: 8c7baf17f35ccf3bfd5691c9e0fa328bd6903b56f865f376be54a9e0e163f076
+    metadata:
+      record_count: 19998
+      description: text 是来源终版的标注原文（不改）；custom.first_char_quiet 记降幅 gain_db、首字、窗口（秒）、窗口外渐变毫秒数、首字电平、底噪、降后余量 margin_db；custom.source 记来源记录 ID、版本和原片段起止
+  - name: build_report
+    kind: json-metadata
+    root_alias: aidc_data
+    relative_path: datasets/zh_first_char_quiet/versions/train-v1-20261201/build_report.json
+    expected_bytes: 1023
+    sha256: be1620cbfd331be0b7b78b05fcdba7c4464b2300a15ef7360137dc60195dcf96
+    metadata:
+      description: 候选数、各拒绝原因条数、每个降幅档按来源的条数、降幅和余量的分位数
+  - name: record_index
+    kind: lance-record-index
+    root_alias: aidc_data
+    relative_path: datasets/zh_first_char_quiet/versions/train-v1-20261201/record_index/index.json
+    expected_bytes: 762
+    sha256: 822c5fd7c877ef621413d85c601126c09aa8fa351c9a5b4538614793c2e7ff2f
+    metadata:
+      snapshot_version: 13
+      rows: 19998
+      schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  - name: train_exclude_records
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/zh_first_char_quiet/versions/train-v1-20261201/exclude-records-eval-isolation.txt
+    expected_bytes: 195
+    sha256: 068d4f2c73dd20040b45a1bf51fe425d94ab657a43b252244e68e11340fc6593
+    metadata:
+      record_count: 3
+      description: 训练时的 exclude_records 名单（3 条）：文本与 amphion-eval 内置评测集参考同句的记录，都来自警务、与 police_terms_single@v1-20261022 test 同句（scripts/eval_overlap/check_text.py，规则同 eval_overlap@oal-text-v1-20261128），ID 带本版本前缀
+  splits:
+    train:
+      artifacts:
+        recordings:
+        - train_recordings
+        supervisions:
+        - train_supervisions
+        records_lance:
+        - record_index
+      statistics:
+        records: 19998
+        recordings: 19998
+        duration_hours: 26.091
+        duration_basis: sum of supervision duration
+        records_by_source:
+          police_asr_unified: 10684
+          wenetspeech_clean: 9314
+        gain_db_range: [6.0, 24.0]
+        gain_bins: 9 档，每 2 dB 一档，每档 2,222 条
+  recipe_parameters:
+    sources:
+    - wenetspeech_clean@train-punc-v1-20261102-final-v5-20261201（清洗通过，去掉 train_exclude_records 评测同句名单）
+    - police_asr_unified@train-punc-v1-20261102-final-v4-20261127（Qwen3-TTS 合成的警务语音）
+    candidates: 标注以汉字开头、时长 1.5–20 秒的行，按记录 ID 加盐哈希取 WenetSpeech 22,000 条、警务 12,000 条
+    aligner: Qwen3-ForcedAligner-0.6B（amphion-data align，时间步长 80 ms）；首字必须是标注的第一个字，时长 80–600 ms
+    levels: 按 20 ms 帧算 RMS dBFS；底噪取整段帧电平的第 10 百分位；首字电平取首字窗口的 RMS
+    gain: 只在首字窗口内按降幅整段乘增益，窗口外两侧各 5 ms 升余弦过渡（不让电平突跳成为提示）；其余采样点不变（原音频超过满幅的极少数点写 PCM16 时截到满幅）
+    selection: 6–24 dB 分 9 档、每档 2,222 条，从最高档往下填；一档只收首字电平减底噪比该档上限高出至少 10 dB 的行，档内均匀抽降幅。原计划按来源 13k/7k，但只有警务 TTS 音频够安静，能撑起高降幅档，所以来源比例由各档容量决定（高档以警务为主）
+    eval_isolation: 和 amphion-eval 内置评测集参考同句 3 条（police_terms_single test），登记为 train_exclude_records，不删记录
+    rejected: 对齐首字为 0 时长 1,400 条、长于 600 ms 99 条（多是把句首静音并进了首字）、首字比底噪高不到 18 dB（连最低档都不够）11,443 条、分档后用不上 1,060 条
+  provenance:
+    summary: 首字偏轻的中文识别训练数据
+    owner: mingdong
+    snapshot_date: '2026-12-01'
+    requested_by: open-audio-llm-71（任务 33）
+    source: wenetspeech_clean@train-punc-v1-20261102-final-v5-20261201, police_asr_unified@train-punc-v1-20261102-final-v4-20261127
+    method: first-char-gain-v1
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/first-char-quiet-20261201
+    description: 首字偏轻的中文识别训练数据，19,998 条、26.1 小时。从 wenetspeech_clean 终版 v5 和 police_asr_unified 终版 v4 抽取以汉字开头的句子，用强制对齐取第一个汉字的边界，只把这段降 6–24 dB（每 2 dB 一档、各档条数相同），标注不变；降完后首字仍比该条底噪高至少 10 dB。高降幅档以警务 TTS 音频为主，因为 WenetSpeech 的首字和底噪大多只差十几 dB。
+- schema_version: dataset-catalog/2.0
+  dataset_id: zh_first_char_quiet
+  version: eval-v1-20261201
+  languages:
+  - zh
+  tasks:
+  - asr
+  aliases: []
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/zh_first_char_quiet/versions/eval-v1-20261201/state.json
+  - name: test_recordings
+    kind: lhotse-recordings
+    root_alias: aidc_data
+    relative_path: datasets/zh_first_char_quiet/versions/eval-v1-20261201/test_recordings.jsonl.gz
+    expected_bytes: 43029
+    sha256: d0ac4ddc38651519c333ecdd25f68d9680a5990f8313668d6b1cb0a609611f84
+    metadata:
+      record_count: 2000
+      description: 16 kHz 单声道 PCM16 WAV，在版本目录 audio/ 下，每条一个文件
+  - name: test_supervisions
+    kind: lhotse-supervisions
+    root_alias: aidc_data
+    relative_path: datasets/zh_first_char_quiet/versions/eval-v1-20261201/test_supervisions.jsonl.gz
+    expected_bytes: 167778
+    sha256: 4e524226671fed12c6cc271b38b22dd700f5ee6c84afff74f2b68fc98958b19a
+    metadata:
+      record_count: 2000
+      description: text 是 MagicData test 的参考原文（无标点）；custom.base_id 把同一句的五档配成一组；custom.first_char_quiet.gain_db 是 0/6/12/18/24；其余字段同训练版本
+  - name: build_report
+    kind: json-metadata
+    root_alias: aidc_data
+    relative_path: datasets/zh_first_char_quiet/versions/eval-v1-20261201/build_report.json
+    expected_bytes: 269
+    sha256: 3ed113ab7301419dc2e63112bbf98ca7f78049d0e7e6d88d781990b68538106a
+    metadata:
+      description: 候选数、各拒绝原因条数、入选句数、余量分位数
+  - name: record_index
+    kind: lance-record-index
+    root_alias: aidc_data
+    relative_path: datasets/zh_first_char_quiet/versions/eval-v1-20261201/record_index/index.json
+    expected_bytes: 756
+    sha256: 6a6177bf2f877fe62a3d2234f06a40fcbbcc94ecad3a83380963f141b9c258af
+    metadata:
+      snapshot_version: 13
+      rows: 2000
+      schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  splits:
+    test:
+      artifacts:
+        recordings:
+        - test_recordings
+        supervisions:
+        - test_supervisions
+        records_lance:
+        - record_index
+      statistics:
+        records: 2000
+        base_sentences: 400
+        levels_db: [0, 6, 12, 18, 24]
+        recordings: 2000
+        duration_hours: 2.112
+        duration_basis: sum of supervision duration
+  recipe_parameters:
+    source: magicdata@icefall-20260908 test（安静环境的手机朗读），只取句子没在训练文本里出现过的（去掉 eval_overlap@oal-text-v1-20261128 测试侧名单 9,070 句）
+    candidates: 以汉字开头、1.5–20 秒的 1,000 句（按记录 ID 加盐哈希）
+    aligner_levels_gain: 同训练版本
+    selection: 降 24 dB 后首字仍比底噪高至少 10 dB 的句子才收，同一句五档都在，取 400 句
+    eval_isolation: 和 open-audio-llm 任务 32 第四轮训练配置（train-t32-stage2-asrce.yaml、t32-ce-data-asrce.yaml、t32-replay-data.yaml，135 个来源）比，够长的 755 条里同句 0 条
+    tried_first: WenetSpeech test_net / test_meeting 首字与底噪的差中位数只有 17 / 11 dB，1,200 句里只有 45 句经得起 24 dB；AISHELL-1 test 没见过的 393 句里只有 8% 够。都没用
+    rejected: 对齐首字为 0 时长 106 条、长于 600 ms 11 条、经不起 24 dB 482 条（含 AISHELL-1 的候选）
+  provenance:
+    summary: 首字偏轻的中文识别评测集
+    owner: mingdong
+    snapshot_date: '2026-12-01'
+    requested_by: open-audio-llm-71（任务 33）
+    source: magicdata@icefall-20260908
+    method: first-char-gain-v1
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/first-char-quiet-20261201
+    description: 首字偏轻的中文识别评测集，400 句 × 5 档 = 2,000 条、2.1 小时。MagicData test 里没在训练文本出现过的句子，用强制对齐取第一个汉字，同一句分别降 0/6/12/18/24 dB（0 dB 即原音频），标注不变；每句降 24 dB 后首字仍比底噪高至少 10 dB。按 custom.base_id 配对比较各档首字是否保留。不用于训练。
