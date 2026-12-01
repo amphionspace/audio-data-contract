@@ -13,21 +13,38 @@
       kind: hf-dataset-snapshot
       root_alias: datahive_en_conversations
       relative_path: source/hf-4406150157ea
+      metadata:
+        file_count: 39
+        expected_bytes: 293045277
+        tree_sha256: fa0d34bfc1a5cef1fe055e750c48ecb74a28a7bb1f5bd41627d1995b9fa6976c
+    - name: download_state
+      kind: dataset-state
+      root_alias: datahive_en_conversations
+      relative_path: versions/hf-4406150157ea/download_state/state.json
+      expected_bytes: 946
+      sha256: 496dd6a613b6cf99f47cf41473f9a7eda5fb1dd887df0f9b43ef9efc36882a35
   splits:
     all:
       artifacts:
         source:
           - source
+      statistics:
+        count: 36
+        speakers: 63
+        duration_hours: 5.0253
+        duration_basis: soundfile header duration of the 36 preview/*.ogg calls (metadata.jsonl duration_seconds sums to 5.0254 h); speakers are distinct anonymous speaker ids in metadata.jsonl
+        sample_formats:
+          2ch/48000Hz/OPUS: 36
   provenance:
     summary: 美式英语熟人双声道通话（DataHive 公开样本）
     source: Hugging Face
     source_id: datahiveai/en-us-conversations-sample
     revision: 4406150157ea2de08f0dc1ee19b26aec4f58c85b
     url: https://huggingface.co/datasets/datahiveai/en-us-conversations-sample
+    download_mirror: https://hf-mirror.com
     release_date: '2026-11-30'
     license:
       - cc-by-4.0
-    inventory_status: download_planned
     description: >-
       DataHive 用自家 Hive Calls 手机 App 收集的北美英语自然通话：参与者给自己认识的亲友打电话，不给脚本也不指定话题，2026-10-28 至 11-28 录制。公开样本 36 场、5
       小时 1 分 31 秒、63 位说话人（18–30 岁 17 人、31–45 岁 28 人、46 岁以上 18 人），单场 3–25
@@ -36,3 +53,6 @@
     download_scope: Full open sample repository (36 stereo Ogg Opus calls, metadata.jsonl, README)
     expected_download_files: 39
     expected_download_bytes: 293045277
+    integrity: verified
+    integrity_method: pinned upstream LFS sha256 per file (git blob sha1 for the small non-LFS files)
+    local_scan_date: '2026-12-01'
