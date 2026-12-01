@@ -31,6 +31,17 @@
     kind: dataset-state
     root_alias: aidc_data
     relative_path: datasets/coraa/versions/pt-train-v2-20261129/state.json
+  - name: train_exclude_records
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/coraa/versions/pt-train-v2-20261129/exclude-records.txt
+    expected_bytes: 131544
+    sha256: 5d97c28f51a46963b267f148d3da0c313825f6f9ab75c47bea8b042bc2aeda93
+    metadata:
+      record_count: 1827
+      description: '训练时的 exclude_records 名单（1,827 条 / 4.1 h，2026-11-29 open-audio-llm-71 定）：CORAA TEDx 部分与 mTEDx pt train 重合的 60 个演讲（同一音频两份转写），保留
+        mTEDx 那份，去掉 CORAA 这份。演讲 id 用正则从行 id 取（YouTube id 本身可能带下划线，按 _ 切只能找到 51 个）。ID 写法 <dataset>@<version>:train:<supervision
+        id>。见 run_dir dedup/coraa-tedx-in-mtedx-train.txt 与 README“CORAA 去重”'
   splits:
     train:
       artifacts:
@@ -73,8 +84,8 @@
       按 to_language 重跑），只用清洗通过的行。去掉文本与葡语评测句相同的行（NFKC、小写、去掉标点符号和空格后整句相同；评测句至少 3 个含字母或数字的词，否则会误伤“não”“sim”这类单词句）：pt-eval-v1-20261117
       的 CV 27.0 dev/test、MLS dev/test、FLEURS test，CV 17.0 test，mTEDx pt test，CORAA / MUPE / NURC-SP 的 test（scripts/pt_eval_text.py）；含拉丁、希腊以外文字（希伯来、西里尔、孟加拉、阿拉伯等，多为引擎串语种）的行去掉。保留
       369,681 句 / 267.52 h（源 382,258 句 / 273.38 h）。custom.hotwords 是 Qwen3.8-27B 标的热词（amphiondata extract_hotword 提示词，12 句一批，不复核），只保留在文本里以整词出现的（29,110
-      句有）。葡语第二轮（用户 2026-11-29 确认全部来源都用，许可按原样登记）；规则、核对与质检见 run_dir README 和 finalize.json。评测隔离检查（open-audio-llm PR #175 规则，scripts/pt_eval_overlap.py）没有命中，无
-      exclude 名单。'
+      句有）。葡语第二轮（用户 2026-11-29 确认全部来源都用，许可按原样登记）；规则、核对与质检见 run_dir README 和 finalize.json。评测隔离检查（open-audio-llm PR #175 规则，scripts/pt_eval_overlap.py）没有命中。2026-12-01
+      补登 train_exclude_records：与 mTEDx pt 重合的 60 个演讲（1,827 条），训练配方排除，版本里不删。'
     speaker_label: 没有说话人标签（speaker 为空）；custom 保留 CORAA 的 variety / accent / speech_genre / speech_style
     source: coraa@hf-719c91226a79 (train)
     license:
@@ -307,6 +318,18 @@
     kind: dataset-state
     root_alias: aidc_data
     relative_path: datasets/mtedx/versions/pt-train-v2-20261129/state.json
+  - name: train_exclude_records
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/mtedx/versions/pt-train-v2-20261129/exclude-records.txt
+    expected_bytes: 62068
+    sha256: 3fb23b5693f79fb538e8273c33acbf91279237903773deab29c1df733466ccc4
+    metadata:
+      record_count: 1052
+      description: '训练时的 exclude_records 名单（1,052 条 / 1.0 h，2026-11-30 open-audio-llm-71 定），两部分合并去重（重合 1 条）：一是英文语音配葡语译文 335 条 / 0.55
+        h，原版 Qwen3-ASR-1.7B 不指定语种重听 2–30 s 的 68,988 条，判成英语且输出里英语虚词多于葡语虚词的 319 条，分布在 39 场演讲，其中 3 场过半判成英语的整场去掉（run_dir lid-probe/mtedx-non-pt-train.txt、scripts/mtedx_lid_exclude.py）；二是整行只有事件标注的
+        718 条 / 0.44 h，去掉 (…) / […] 后只剩标点和空格，主要是「(Aplausos).」，训练约定没有语音就不出字（lid-probe/event-only-train.txt、scripts/event_only_exclude.py）。ID
+        写法 <dataset>@<version>:train:<supervision id>。见 run_dir README“语种抽检”“整行只有事件标注的行”'
   splits:
     train:
       artifacts:
@@ -349,8 +372,8 @@
       . ? ! 时补句号（prepare_text.tidy）。去掉文本与葡语评测句相同的行（NFKC、小写、去掉标点符号和空格后整句相同；评测句至少 3 个含字母或数字的词，否则会误伤“não”“sim”这类单词句）：pt-eval-v1-20261117
       的 CV 27.0 dev/test、MLS dev/test、FLEURS test，CV 17.0 test，mTEDx pt test，CORAA / MUPE / NURC-SP 的 test（scripts/pt_eval_text.py）；含拉丁、希腊以外文字（希伯来、西里尔、孟加拉、阿拉伯等，多为引擎串语种）的行去掉。保留
       86,448 句 / 148.69 h（源 88,798 句 / 152.08 h）。custom.hotwords 是 Qwen3.8-27B 标的热词（amphiondata extract_hotword 提示词，12 句一批，不复核），只保留在文本里以整词出现的（16,230
-      句有）。葡语第二轮（用户 2026-11-29 确认全部来源都用，许可按原样登记）；规则、核对与质检见 run_dir README 和 finalize.json。评测隔离检查（open-audio-llm PR #175 规则，scripts/pt_eval_overlap.py）没有命中，无
-      exclude 名单。'
+      句有）。葡语第二轮（用户 2026-11-29 确认全部来源都用，许可按原样登记）；规则、核对与质检见 run_dir README 和 finalize.json。评测隔离检查（open-audio-llm PR #175 规则，scripts/pt_eval_overlap.py）没有命中。2026-12-01
+      补登 train_exclude_records：英文语音配葡语译文 335 条和整行只有事件标注的 718 条（合并 1,052 条），训练配方排除，版本里不删。'
     speaker_label: 没有说话人标签（speaker 为空）；custom.talk_id 是演讲，一个演讲基本是一个人
     source: mtedx@hf-0b97ef40298d (pt train)
     license:
