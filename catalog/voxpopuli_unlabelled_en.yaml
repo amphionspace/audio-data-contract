@@ -1,0 +1,35 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: voxpopuli_unlabelled_en
+  version: fair-v1
+  languages:
+    - en
+  tasks:
+    - asr
+  aliases: []
+  artifacts:
+    - name: source
+      kind: source-directory
+      root_alias: voxpopuli_unlabelled_en
+      relative_path: source/fair-v1
+  splits:
+    all:
+      artifacts:
+        source:
+          - source
+  provenance:
+    summary: 欧洲议会英语原声无标注（VoxPopuli）
+    source: Meta FAIR download server
+    source_id: facebookresearch/voxpopuli
+    url: https://github.com/facebookresearch/voxpopuli
+    paper: https://arxiv.org/abs/2101.00390
+    release_date: '2021-01-02'
+    license:
+      - cc0-1.0
+    inventory_status: download_planned
+    description: >-
+      VoxPopuli 的无标注部分中英语子集：2009–2020 年欧洲议会全体会议的英语原声发言，约 24,100 小时，按年份分为 12 个
+      tar（dl.fbaipublicfiles.com/voxpopuli/audios/en_<年>.tar，每个 5.1–8.5 GB，合计 77,853,030,400 字节，服务器未公布哈希）。已登记的
+      voxpopuli_en 是同一来源有官方转写对齐的 train 部分（522.6 小时）；这部分没有转写，是同一来源的更大量真实会场语音。CC0。
+    download_scope: 12 per-year English unlabelled audio tars en_2009.tar to en_2020.tar
+    expected_download_files: 12
+    expected_download_bytes: 77853030400

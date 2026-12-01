@@ -1,0 +1,39 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: podcast_fillers
+  version: hf-5fa6e462b3d3
+  languages:
+    - en
+  tasks:
+    - asr
+  aliases: []
+  artifacts:
+    - name: source
+      kind: hf-dataset-snapshot
+      root_alias: podcast_fillers
+      relative_path: source/hf-5fa6e462b3d3
+  splits:
+    all:
+      artifacts:
+        source:
+          - source
+  provenance:
+    summary: 英语播客整集（PodcastFillers 音频）
+    source: Hugging Face
+    source_id: ylacombe/podcast_fillers
+    revision: 5fa6e462b3d3f4b6aaf965b7e512f1d23875b3bc
+    url: https://huggingface.co/datasets/ylacombe/podcast_fillers
+    paper: https://arxiv.org/abs/2203.15135
+    release_date: '2024-10-15'
+    license:
+      - cc-by-3.0
+      - cc-by-sa-3.0
+      - cc-by-nd-3.0
+    inventory_status: download_planned
+    description: >-
+      Adobe Research（Zhu、Caceres、Salamon，Interspeech 2022）的 PodcastFillers：199 集完整英语播客、145 小时、350
+      多位说话人，男女均衡，音频取自 SoundCloud 上按 CC 许可发布的节目，逐集许可见 metadata.csv：CC BY 3.0 100 集、CC BY-SA 3.0 79 集、CC BY-ND
+      3.0 20 集。原版另附 85,803 个人工标注的音频事件（约 3.5 万个 uh/um 填充词，其余是呼吸、笑声、音乐等）和自动转写，标注为非商用许可，不在这个副本里。原版放在
+      Zenodo（本机访问被拒），这里登记 Hugging Face 上 ylacombe 按集整理的 mp3 副本：按原划分放在 data/ 下，另有 metadata.csv。
+    download_scope: ylacombe/podcast_fillers full repository (199 episode mp3 files in data/, metadata.csv, README)
+    expected_download_files: 203
+    expected_download_bytes: 8374944402

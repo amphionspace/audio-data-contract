@@ -1,0 +1,39 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: opendialog
+  version: hf-be9e48fbc34b
+  languages:
+    - en
+    - zh
+  tasks:
+    - asr
+    - speaker_diarization
+    - speaker_attributed_asr
+  aliases: []
+  artifacts:
+    - name: source
+      kind: hf-dataset-snapshot
+      root_alias: opendialog
+      relative_path: source/hf-be9e48fbc34b
+  splits:
+    all:
+      artifacts:
+        source:
+          - source
+  provenance:
+    summary: 网络真实音频中挖出的中英双人对话（OpenDialog）
+    source: Hugging Face
+    source_id: k2-fsa/OpenDialog
+    revision: be9e48fbc34bf870417d42f1b2fe0b72eac8beff
+    url: https://huggingface.co/datasets/k2-fsa/OpenDialog
+    paper: https://arxiv.org/abs/2507.09318
+    release_date: '2025-07-09'
+    license:
+      - cc-by-nc-4.0
+    inventory_status: download_planned
+    description: >-
+      小米 k2-fsa 团队（ZipVoice-Dialog 论文）从大规模网络真实音频中挖掘的双人口语对话：经人声检测、转写和多阶段筛选得到对话片段，共约 6,833 小时，其中英语 5,074 小时、中文
+      1,759 小时。manifest.en.jsonl、manifest.zh.jsonl 每行一段 24 kHz mp3 对话，给出带 [S1]/[S2] 说话人标记的自动转写和 DNSMOS 分；按条目
+      id 看，中英文片段都取自 B 站视频（英文抽样里有动画片配音），论文未另写来源。ModelScope 有同名镜像。CC BY-NC 4.0。
+    download_scope: Full repository (107 audio shards, manifest.en.jsonl, manifest.zh.jsonl, README)
+    expected_download_files: 111
+    expected_download_bytes: 101493879900
