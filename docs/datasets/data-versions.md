@@ -2339,17 +2339,17 @@ WenetSpeech L 中的 YouTube 部分
 
 ### zh_first_char_quiet
 
-—
+首字偏轻的中文识别评测集
 
 语言：zh · 任务：语音识别
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
-| [zh_first_char_quiet@eval-v1-20261201](../../catalog/zh_first_char_quiet.yaml#L32) | — | 未登记 | 没有 |
-| [zh_first_char_quiet@train-v1-20261201](../../catalog/zh_first_char_quiet.yaml#L4) | — | 未登记 | 没有 |
+| [zh_first_char_quiet@eval-v1-20261201](../../catalog/zh_first_char_quiet.yaml#L101) | 2.1 | 已登记 | 没有 |
+| [zh_first_char_quiet@train-v1-20261201](../../catalog/zh_first_char_quiet.yaml#L4) | 26.1 | 已登记 | 没有 |
 
-- `zh_first_char_quiet@eval-v1-20261201`：首字偏轻的中文识别评测集，约 2,000 条：WenetSpeech test_net / test_meeting 里没在训练文本出现过的句子，同一句按 0 / 6 / 12 / 18 / 24 dB 五档降首字，做法同训练版本。构建中
-- `zh_first_char_quiet@train-v1-20261201`：首字偏轻的中文识别训练数据，约 2 万条。从 wenetspeech_clean 终版 v5（排除评测同句名单）和 police_asr_unified 终版 v4 抽取以汉字开头的句子，用 Qwen3-ForcedAligner-0.6B 取第一个汉字的时间边界，只在这段窗口内乘增益降 6–24 dB，标注不变。降完后首字仍比该条底噪高不到 10 dB 的、首字时长不在 80–600 ms 的不收。构建中
+- `zh_first_char_quiet@eval-v1-20261201`：首字偏轻的中文识别评测集，400 句 × 5 档 = 2,000 条、2.1 小时。MagicData test 里没在训练文本出现过的句子，用强制对齐取第一个汉字，同一句分别降 0/6/12/18/24 dB（0 dB 即原音频），标注不变；每句降 24 dB 后首字仍比底噪高至少 10 dB。按 custom.base_id 配对比较各档首字是否保留。不用于训练
+- `zh_first_char_quiet@train-v1-20261201`：首字偏轻的中文识别训练数据，19,998 条、26.1 小时。从 wenetspeech_clean 终版 v5 和 police_asr_unified 终版 v4 抽取以汉字开头的句子，用强制对齐取第一个汉字的边界，只把这段降 6–24 dB（每 2 dB 一档、各档条数相同），标注不变；降完后首字仍比该条底噪高至少 10 dB。高降幅档以警务 TTS 音频为主，因为 WenetSpeech 的首字和底噪大多只差十几 dB
 
 ## 混合语言及多语数据
 
