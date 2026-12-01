@@ -2197,8 +2197,7 @@ VITW 中文远场转写训练数据
 | [wenetspeech_clean@punc-gold-v1-20261029](../../catalog/punc_teacher_v1.yaml#L555) | 0.1 | 已登记 | 没有 |
 | [wenetspeech_clean@punc-teacher-v1-20261029](../../catalog/punc_teacher_v1.yaml#L2) | 44.7 | 已登记 | 没有 |
 | [wenetspeech_clean@punc-written-v1-20261029](../../catalog/zh_punc_written_v1.yaml#L792) | 9,971.1 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/wenetspeech_clean/` |
-| [wenetspeech_clean@train-punc-v1-20261102-final-v5-20261201](../../catalog/text_final_v5.yaml#L3) | 9,919.3 | 已登记 | 没有 |
-| [wenetspeech_clean@train-punc-v1-20261102-final-v6-20261201](../../catalog/text_final_v6.yaml#L4) | — | 未登记 | 没有 |
+| [wenetspeech_clean@train-punc-v1-20261102-final-v6-20261201](../../catalog/text_final_v6.yaml#L3) | 9,919.3 | 已登记 | 没有 |
 | [wenetspeech_test_meeting@eval-20260804](../../catalog/open_audio_eval.yaml#L764) | 15.2 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/wenetspeech/` |
 | [wenetspeech_test_net@eval-20260804](../../catalog/open_audio_eval.yaml#L729) | 23.1 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/wenetspeech/` |
 | [wenetspeech_traffic_snr0@icefall-20260908](../../catalog/icefall_runtime.yaml#L3900) | — | 未登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/wenetspeech/` |
@@ -2218,10 +2217,9 @@ VITW 中文远场转写训练数据
 - `wenetspeech_clean@punc-gold-v1-20261029`：wenetspeech_clean@clean-v3-pass-20261027 的 train 监督片段里的 普通话标点试点的 120 句手写参照标点（规范 v1，逗号从紧）：custom.punctuation_gold.text 是参照，custom.punctuation_hint 记试点用的 Qwen3-ASR 与 FireRedPunc 带标点转写。只含这些句子，text 与父版本相同，不是标点后的文本；录音沿用父版本，不复制音频。中间产物，供复现和比较学生，不直接用于训练。脚本 scripts/punctuation/register_punc_intermediates.py
 - `wenetspeech_clean@punc-teacher-v1-20261029`：wenetspeech_clean@clean-v3-pass-20261027 的 train 监督片段里的 Qwen3.8-27B 老师给 65000 句加的书面化标点（64406 句去掉标点后与输入一致，ok=true）：custom.punctuation_teacher 记输出 text、ok 和模型看到的无标点输入 input；custom.punctuation_hint.qwen 是提示用的 Qwen3-ASR 转写；其中 1309 句是留出的评测句，另带学生 v1 的输出 custom.punctuation_student。这批句子用来微调 Qwen3-4B 学生，抽样见 amphiondata scripts/punctuation/build_teacher_set.py。只含这些句子，text 与父版本相同，不是标点后的文本；录音沿用父版本，不复制音频。中间产物，供复现和比较学生，不直接用于训练。脚本 scripts/punctuation/register_punc_intermediates.py
 - `wenetspeech_clean@punc-written-v1-20261029`：wenetspeech_clean@clean-v3-20260828 训练集原标注加书面化标点（GB/T 15834，逗号从紧）：微调后的 Qwen3-4B（Qwen3.8-27B 的 9.6 万条输出蒸馏）以 Qwen3-ASR-1.7B 听音频得到的带标点转写作语气提示，只往原标注里插标点。模型改动了原文的条目，把模型输出的标点按字对齐搬回原标注；每条以 。？！ 结尾；原标注的字、空格（首尾除外）和大小写不变。没有汉字的条目（英文句子、拼读字母）和标注为空的条目原样保留。文件与源 supervisions 条数、顺序相同，只换 text。试点 200 条人工参照上：WenetSpeech markF1 92.4、其他来源 88.9（老师 93.2 / 88.2，原 FireRedPunc 79.8）。本数据的条目与 wenetspeech（原始 L 标注）同序，标注不同的 244,507 条即 wenetspeech_disfluency，标点取自这两者的结果
-- `wenetspeech_clean@train-punc-v1-20261102-final-v5-20261201`：wenetspeech_clean@train-punc-v1-20261102 的训练文本终版 v5：在 wenetspeech_clean@train-punc-v1-20261102-final-v4-20261127 上重做规则 4（英文写回，zhen-fix-en-v2）：v1 已改 3,727 条，本版再改 4,898 条（片段里的数字已被 v4 改写、定位不到的 5 条跳过）；新英文旁的汉字数字 73 处逐条判定，52 处改阿拉伯数字（Model3、1500cc），21 处保留汉字（两两PK、PK三局），按 audio-data-contract docs/reference/training-text.md（v5）。v2 不再要求 whisper-large-v3 也听出英文，也不再一律保留通行译名：人工听审 30 条里 Qwen3-ASR-1.7B（强制中文）写出英文的 28 条人都听成英文（whisper 只对 17 条）；朗读语料（AISHELL-2、MagicData 等，朗读人照汉字念）里 Qwen3-ASR 很少把中文念法写成英文（大卫 1/164、推特 0/54、谷歌 1/1,205）。按每一对（标注片段, 英文）估计改错率，不超过 10% 才改；哈喽、歪歪、扣扣这类本身照英文发音的词，朗读时也有 30%～80% 被写成英文，不改。原文本存进 custom.zhen_fix；其余字段、录音清单和音频照旧，引用起点版本的产物
-- `wenetspeech_clean@train-punc-v1-20261102-final-v6-20261201`：wenetspeech_clean@train-punc-v1-20261102 的训练文本终版 v6：在 wenetspeech_clean@train-punc-v1-20261102-final-v5-20261201 上按 zhen-fix-en-v3 补改说话人说英文、标注写成汉字的句子（规则 4）。构建中
+- `wenetspeech_clean@train-punc-v1-20261102-final-v6-20261201`：wenetspeech_clean@train-punc-v1-20261102 的训练文本终版 v6：在 wenetspeech_clean@train-punc-v1-20261102-final-v5-20261201 上规则 4（英文写回，zhen-fix-en-v3）：v1 已改 3,727 条、v2 已改 4,903 条，本版再改 2,896 条（片段里的数字已被 v4 改写、定位不到的 17 条跳过）；新英文旁的汉字数字 24 处逐条判定，18 处改阿拉伯数字，6 处保留汉字，按 audio-data-contract docs/reference/training-text.md（v6）。v3 补改 v2 因朗读对照估计改错率超过 10% 而没改的行（标注片段是常用词时 N−Q 很大，朗读样本量压不低估计值），只取标注片段两个字以上的：第二轮人工听审抽这类 40 条，38 条说的就是 Qwen3-ASR-1.7B（强制中文）写出的英文（按 whisper 同意与否、出现次数多少分 4 层各 10 条，分别 10、10、9、9 条对）；单字片段 10 条只有 7 条对，不改。原文本存进 custom.zhen_fix；其余字段、录音清单和音频照旧，引用起点版本的产物
 - 含派生版本（与源数据可能重叠）
-- 已并入的旧版本：`wenetspeech_clean@train-punc-v1-20261102-final-v4-20261127`（COS：没有）
+- 已并入的旧版本：`wenetspeech_clean@train-punc-v1-20261102-final-v5-20261201`（COS：没有）
 
 ### wenetspeech4tts
 
@@ -3725,16 +3723,17 @@ Open ASR 榜公开测试集的 HF 快照
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
-| [verifier_calibration@ar-lid-7x300-v1-20261130](../../catalog/verifier_calibration.yaml#L290) | — | 未登记 | 没有 |
-| [verifier_calibration@context-correction-zh-v2-spotcheck-v1-20261116](../../catalog/verifier_calibration.yaml#L503) | — | 未登记 | 没有 |
-| [verifier_calibration@cv-punc-reference-v1-20261109](../../catalog/verifier_calibration.yaml#L228) | — | 未登记 | 没有 |
-| [verifier_calibration@emilia2-zh-listen-top10-v1-20261011](../../catalog/verifier_calibration.yaml#L202) | — | 未登记 | 没有 |
-| [verifier_calibration@emilia2-zh-window-pilot-v1-20261011](../../catalog/verifier_calibration.yaml#L141) | — | 未登记 | 没有 |
-| [verifier_calibration@fleurs-zh-brackets-v1-20261124](../../catalog/verifier_calibration.yaml#L108) | — | 未登记 | 没有 |
-| [verifier_calibration@police-keyword-checker-v1-20261123](../../catalog/verifier_calibration.yaml#L442) | — | 未登记 | 没有 |
-| [verifier_calibration@spelling-synth-review-v1-20261114](../../catalog/verifier_calibration.yaml#L468) | — | 未登记 | 没有 |
-| [verifier_calibration@ts-enroll-failure-v1-20261128](../../catalog/verifier_calibration.yaml#L573) | — | 未登记 | 没有 |
+| [verifier_calibration@ar-lid-7x300-v1-20261130](../../catalog/verifier_calibration.yaml#L333) | — | 未登记 | 没有 |
+| [verifier_calibration@context-correction-zh-v2-spotcheck-v1-20261116](../../catalog/verifier_calibration.yaml#L546) | — | 未登记 | 没有 |
+| [verifier_calibration@cv-punc-reference-v1-20261109](../../catalog/verifier_calibration.yaml#L271) | — | 未登记 | 没有 |
+| [verifier_calibration@emilia2-zh-listen-top10-v1-20261011](../../catalog/verifier_calibration.yaml#L245) | — | 未登记 | 没有 |
+| [verifier_calibration@emilia2-zh-window-pilot-v1-20261011](../../catalog/verifier_calibration.yaml#L184) | — | 未登记 | 没有 |
+| [verifier_calibration@fleurs-zh-brackets-v1-20261124](../../catalog/verifier_calibration.yaml#L151) | — | 未登记 | 没有 |
+| [verifier_calibration@police-keyword-checker-v1-20261123](../../catalog/verifier_calibration.yaml#L485) | — | 未登记 | 没有 |
+| [verifier_calibration@spelling-synth-review-v1-20261114](../../catalog/verifier_calibration.yaml#L511) | — | 未登记 | 没有 |
+| [verifier_calibration@ts-enroll-failure-v1-20261128](../../catalog/verifier_calibration.yaml#L616) | — | 未登记 | 没有 |
 | [verifier_calibration@zhen-wenet-632-v1-20261120](../../catalog/verifier_calibration.yaml#L1) | — | 未登记 | 没有 |
+| [verifier_calibration@zhen-wenet-readerr-ref50-v1-20261201](../../catalog/verifier_calibration.yaml#L108) | — | 未登记 | 没有 |
 | [verifier_calibration@zhen-wenet-ref30-v1-20261201](../../catalog/verifier_calibration.yaml#L65) | — | 未登记 | 没有 |
 
 - `verifier_calibration@ar-lid-7x300-v1-20261130`：阿语训练数据 7 个来源各 300 条（common_voice_ar、fleurs_ar、mgb2、opendatalab_multilingual、emilia2、yodas_ar、masc），检验自动语种判断能不能找出混进来的外语。没有逐条人工标签：干净来源（CV、FLEURS 等）按应为阿语看；两判据分歧处逐条看过，结论写在运行目录 README。附原版 Qwen3-ASR-1.7B 自动语种的转写和语种（71 的探针），以及 whisper-large-v3 语种 token 概率。结论：Qwen3 对 YODAS 可靠，对 MASC 方言和歌曲不可靠；whisper 对 1–3 秒短句会很有把握地判错。用途：检验核对模型（ASR、说话人日志、声纹、大模型判官等）在某种条件下能不能判对，结论汇总在 amphiondata docs/verifier-capabilities.md。不用于训练，也不是评测集
@@ -3747,6 +3746,7 @@ Open ASR 榜公开测试集的 HF 快照
 - `verifier_calibration@spelling-synth-review-v1-20261114`：合成说字题试跑的逐条人工核对（执行者按训练数据标准判断），检验 deepseek-v4-pro 复核各项和 TTS 质检规则判得对不对。text-reject-review：被文本复核拒掉的 57 对逐对判断（verdict、note）；new-pass-review：规则修改后新增通过的 38 条文本和 14 段音频逐条判断（should_pass）。结论：只因 prior_matches 被拒的 13 对里 8 对是好题，但去掉这项会放进 8 条说明写错的题。用途：检验核对模型（ASR、说话人日志、声纹、大模型判官等）在某种条件下能不能判对，结论汇总在 amphiondata docs/verifier-capabilities.md。不用于训练，也不是评测集
 - `verifier_calibration@ts-enroll-failure-v1-20261128`：会议评测的 190 段注册（aishell4-pos 116、ramc-pos 74），failing 标出哪 10 段注册让下游 TS-ASR 漏识增加。每段附注册质量特征：enroll_own_sim（ECAPA 注册对本人平均声纹）、SNR、电平、削波、VAD、串音、语速、是否取自录音开头。用来检验注册质检规则能不能预测失败：enroll_own_sim 秩相关只有 −0.12，真正区分的是注册取自录音开头（71 的因果实验已证实）。用途：检验核对模型（ASR、说话人日志、声纹、大模型判官等）在某种条件下能不能判对，结论汇总在 amphiondata docs/verifier-capabilities.md。不用于训练，也不是评测集
 - `verifier_calibration@zhen-wenet-632-v1-20261120`：WenetSpeech 中英校准集 632 条：标注里的汉字片段，说话人说的是英文还是中文读法。三组：品牌名 200（应为英文）、弗洛格 187（绘本朗读，应为中文）、常见人名重复 245（同一录音前后应一致）。参照按组给出，没有逐条人工答案（以后要先请人听约 30 条）。items 每行有片段在 WenetSpeech 原始音频里的位置（src、start、duration）、标注原文、汉字片段和英文候选。附三个音频大模型的回答（A 英文 / B 中文读法 / C 听不清）：doubao-seed-2-1-lite-260915、qwen3.8-omni-flash、qwen3.5-omni-plus，三个都判不准；asr-hit-rates 是 FireRedASR2-AED、Qwen3-ASR（强制中文）、whisper-large-v3 在同三组的全部行（品牌名 1,221、弗洛格 187、人名 1,366）上写出英文的比例。用途：检验核对模型（ASR、说话人日志、声纹、大模型判官等）在某种条件下能不能判对，结论汇总在 amphiondata docs/verifier-capabilities.md。不用于训练，也不是评测集
+- `verifier_calibration@zhen-wenet-readerr-ref50-v1-20261201`：WenetSpeech 中英读法的第二轮人工参照：zhen-fix-en-v2 因朗读对照估计改错率超过 10% 没改的行（Qwen3-ASR-1.7B 强制中文写出英文），按 whisper 是否同意、同一说法写出英文的次数是否不少于 3、单字片段分 5 层，各 10 条（种子 20261202，每层同一对片段和英文只取一条，页面不显示分层和模型答案）。用户 2026-12-01 听：两个字以上的 4 层分别 10、10、9、9 条是 Qwen 写的英文（拜拜→boy boy 是中文；安利→On Live 是英文但实为 on leaf），单字层 7 条（魏→TV 是中文；拍→Pablo、抗→COM 是英文但词不对）。whisper 不同意的两个字以上 20 条有 18 条其实是英文。据此定 zhen-fix-en-v3（终版 v6）。用途：检验核对模型，不用于训练，也不是评测集
 - `verifier_calibration@zhen-wenet-ref30-v1-20261201`：WenetSpeech 中英读法的人工参照：用户 2026-12-01 听了 30 条（品牌名 8、弗洛格 6、常见人名 8 即 4 段录音各 2 处、“对不上”类 8；种子 20261201 分层随机，页面不显示分组和模型答案）。28 条选“英文”，另 2 条没选只写备注，也偏英文（福袋→flag、外卖→wifi），没有一条是中文读法；弗洛格 6 段录音都念 Frog，推翻了 632 条那版“弗洛格应为中文”的假设。和人一致：Qwen3-ASR-1.7B（强制中文）28/28、qwen3.5-omni-plus 22/22、doubao-seed-2-1-lite 19/28、whisper-large-v3 17/28、qwen3.8-omni-flash 11/22、FireRedASR2-AED 3/28。样本里没有中文读法，只能说明核对方会不会漏掉英文，不能说明会不会把真念中文的写成英文。用途：检验核对模型，不用于训练，也不是评测集
 
 ### vitw

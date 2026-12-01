@@ -107,6 +107,49 @@
     owner: mingdong
 - schema_version: dataset-catalog/2.0
   dataset_id: verifier_calibration
+  version: zhen-wenet-readerr-ref50-v1-20261201
+  languages:
+  - zh
+  - en
+  tasks:
+  - verifier-calibration
+  artifacts:
+  - name: answers
+    kind: jsonl-metadata
+    root_alias: aidc_data
+    relative_path: datasets/verifier_calibration/versions/zhen-wenet-readerr-ref50-v1-20261201/answers.jsonl
+    expected_bytes: 41759
+    sha256: bef019f81acea00110548dee540b09e4a82a6c95e7d2174dd561b5bac19a1b8a
+    metadata:
+      record_count: 50
+      description: 50 条：分层、片段位置、标注原句、标注片段和英文候选、用户答案和备注、Qwen3-ASR（强制中文、自动语种）、whisper-large-v3、FireRedASR2-AED 的转写、朗读对照计数、WenetSpeech 全量的 N 和 Q、v2 的估计改错率
+  - name: review-spec
+    kind: json-metadata
+    root_alias: aidc_data
+    relative_path: datasets/verifier_calibration/versions/zhen-wenet-readerr-ref50-v1-20261201/review-spec.json
+    expected_bytes: 38957
+    sha256: 9e398b9b725abedcc820f5610cbd08b409e7a6938255508b004e530b6e928be1
+    metadata:
+      description: 听审页题目（amphion-data review 规格），group 是分层
+  - name: review-answers
+    kind: json-metadata
+    root_alias: aidc_data
+    relative_path: datasets/verifier_calibration/versions/zhen-wenet-readerr-ref50-v1-20261201/review-answers.json
+    expected_bytes: 5175
+    sha256: ff558511b46f3b970d51f442e3e98cbf237df9a55ae381a47cca4491a8d3abc6
+    metadata:
+      description: 听审页原始答案
+  splits: {}
+  provenance:
+    preparation_status: prepared
+    status: complete
+    synthetic: none
+    source: wenetspeech_clean@train-punc-v1-20261102-final-v5-20261201 的 zhen_fix_patches 里 reason 为 read_err 的 3,708 条（WenetSpeech 训练集）
+    description: WenetSpeech 中英读法的第二轮人工参照：zhen-fix-en-v2 因朗读对照估计改错率超过 10% 没改的行（Qwen3-ASR-1.7B 强制中文写出英文），按 whisper 是否同意、同一说法写出英文的次数是否不少于 3、单字片段分 5 层，各 10 条（种子 20261202，每层同一对片段和英文只取一条，页面不显示分层和模型答案）。用户 2026-12-01 听：两个字以上的 4 层分别 10、10、9、9 条是 Qwen 写的英文（拜拜→boy boy 是中文；安利→On Live 是英文但实为 on leaf），单字层 7 条（魏→TV 是中文；拍→Pablo、抗→COM 是英文但词不对）。whisper 不同意的两个字以上 20 条有 18 条其实是英文。据此定 zhen-fix-en-v3（终版 v6）。用途：检验核对模型，不用于训练，也不是评测集。
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/zhen-fix-20261117
+    owner: mingdong
+- schema_version: dataset-catalog/2.0
+  dataset_id: verifier_calibration
   version: fleurs-zh-brackets-v1-20261124
   languages:
   - zh
