@@ -170,7 +170,7 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [wenetspeech_youtube](data-versions.md#wenetspeech_youtube) | zh | 语音识别 | 6,113.1 | WenetSpeech L 中的 YouTube 部分 | 没有 |
 | [wenetspeech_yue_all](data-versions.md#wenetspeech_yue_all) | yue | 语音识别 | 17,373.9 | 粤语网络语音（WenetSpeech-Yue）；含清洗版 | 部分版本：快照 20260914、`备份桶:audio-data-contract/datasets/wenetspeech_yue/` |
 | [wildelder](data-versions.md#wildelder) | zh | 语音识别 | 33.7 | 真实场景中文老年人语音（WildElder） | 没有 |
-| [zh_first_char_quiet](data-versions.md#zh_first_char_quiet) | zh | 语音识别 | 26.1 | 首字偏轻的中文识别评测集 | 没有 |
+| [zh_first_char_quiet](data-versions.md#zh_first_char_quiet) | zh | 语音识别 | 23.9 | 首词偏轻、后接停顿的中文识别评测集 | 没有 |
 
 ## 混合语言及多语数据
 

@@ -90,6 +90,8 @@
     eval_isolation: 和 amphion-eval 内置评测集参考同句 3 条（police_terms_single test），登记为 train_exclude_records，不删记录
     rejected: 对齐首字为 0 时长 1,400 条、长于 600 ms 99 条（多是把句首静音并进了首字）、首字比底噪高不到 18 dB（连最低档都不够）11,443 条、分档后用不上 1,060 条
   provenance:
+    superseded_by: zh_first_char_quiet@train-v2-20261201
+    superseded_note: 首字和后文连读的句子测不出下游漏字（open-audio-llm-71 实测 11.06 / 11.17 / 第三轮各档首字都保留 96–97%），v2 改为首词后有停顿的句子；v1 训练版本没有进配方
     summary: 首字偏轻的中文识别训练数据
     owner: mingdong
     snapshot_date: '2026-12-01'
@@ -172,6 +174,8 @@
     tried_first: WenetSpeech test_net / test_meeting 首字与底噪的差中位数只有 17 / 11 dB，1,200 句里只有 45 句经得起 24 dB；AISHELL-1 test 没见过的 393 句里只有 8% 够。都没用
     rejected: 对齐首字为 0 时长 106 条、长于 600 ms 11 条、经不起 24 dB 482 条（含 AISHELL-1 的候选）
   provenance:
+    superseded_by: zh_first_char_quiet@eval-v2-20261201
+    superseded_note: 首字和后文连读的句子测不出下游漏字（open-audio-llm-71 实测 11.06 / 11.17 / 第三轮各档首字都保留 96–97%），v2 改为首词后有停顿的句子；v1 训练版本没有进配方
     summary: 首字偏轻的中文识别评测集
     owner: mingdong
     snapshot_date: '2026-12-01'
@@ -180,8 +184,8 @@
     method: first-char-gain-v1
     run_dir: /workspace/workspace/mingdong/data/amphiondata/first-char-quiet-20261201
     description: 首字偏轻的中文识别评测集，400 句 × 5 档 = 2,000 条、2.1 小时。MagicData test 里没在训练文本出现过的句子，用强制对齐取第一个汉字，同一句分别降 0/6/12/18/24 dB（0 dB 即原音频），标注不变；每句降 24 dB 后首字仍比底噪高至少 10 dB。按 custom.base_id 配对比较各档首字是否保留。不用于训练。
-# v2（占位，构建中）：v1 评测在 11.06 / 11.17 / 第三轮上各档首字都保留 96–97%，复现不了下游漏字。下游样本是“八，今天……”，单独一个音节后接停顿；
-# MagicData 的首字和后文连读，模型靠上下文能补回。v2 只取首词（1–2 个字）后面有停顿的句子，只压首词。
+# v2：v1 评测在 11.06 / 11.17 / 第三轮上各档首字都保留 96–97%，复现不了下游漏字。下游样本是“八，今天……”，单独一个音节后接停顿；
+# v1 的首字和后文连读，模型靠上下文能补回。v2 只取首词（1–2 个字）后面有停顿的句子，只压首词。
 - schema_version: dataset-catalog/2.0
   dataset_id: zh_first_char_quiet
   version: train-v2-20261201
@@ -195,21 +199,79 @@
     kind: dataset-state
     root_alias: aidc_data
     relative_path: datasets/zh_first_char_quiet/versions/train-v2-20261201/state.json
+  - name: train_recordings
+    kind: lhotse-recordings
+    root_alias: aidc_data
+    relative_path: datasets/zh_first_char_quiet/versions/train-v2-20261201/train_recordings.jsonl.gz
+    expected_bytes: 437660
+    sha256: 661fb795797a61327df5924085b80a523113a5e70f9c71d9398c0c005e17aff8
+    metadata:
+      record_count: 19998
+      description: 16 kHz 单声道 PCM16 WAV，在版本目录 audio/ 下，每条一个文件
+  - name: train_supervisions
+    kind: lhotse-supervisions
+    root_alias: aidc_data
+    relative_path: datasets/zh_first_char_quiet/versions/train-v2-20261201/train_supervisions.jsonl.gz
+    expected_bytes: 2290191
+    sha256: 04efa850e8ad051de1e117fb7ea88894260b60f3caa9b9522a3ce13a0e587504
+    metadata:
+      record_count: 19998
+      description: text 是来源终版的标注原文（不改）；custom.first_char_quiet 记降幅 gain_db、首词 first_char、首词窗口（秒）、窗口外渐变毫秒数、首词电平、底噪、降后余量 margin_db、首词后停顿的时长 gap_ms 和电平 gap_dbfs；custom.source 记来源记录 ID、版本和原片段起止
+  - name: build_report
+    kind: json-metadata
+    root_alias: aidc_data
+    relative_path: datasets/zh_first_char_quiet/versions/train-v2-20261201/build_report.json
+    expected_bytes: 1070
+    sha256: 5f96cfcb9363e401d9ac5436a3ac22cd17d96addcb0db90d58fd5f5425712561
+    metadata:
+      description: 候选数、各拒绝原因条数、每个降幅档按来源的条数、降幅和余量的分位数
+  - name: record_index
+    kind: lance-record-index
+    root_alias: aidc_data
+    relative_path: datasets/zh_first_char_quiet/versions/train-v2-20261201/record_index/index.json
+    expected_bytes: 762
+    sha256: 95b5b487e8606d21e3f05c6496367405156b5e21c08feae223e22b8a37d84a6a
+    metadata:
+      snapshot_version: 13
+      rows: 19998
+      schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
   splits:
     train:
       artifacts:
-        preparation_state:
-        - preparation_state
-      provenance:
-        preparation_status: building
+        recordings:
+        - train_recordings
+        supervisions:
+        - train_supervisions
+        records_lance:
+        - record_index
+      statistics:
+        records: 19998
+        recordings: 19998
+        duration_hours: 23.924
+        duration_basis: sum of supervision duration
+        records_by_source:
+          wenetspeech_clean: 16818
+          police_asr_unified: 3180
+        gain_db_range: [6.0, 24.0]
+        gain_bins: 9 档，每 2 dB 一档，每档 2,222 条
+  recipe_parameters:
+    sources:
+    - wenetspeech_clean@train-punc-v1-20261102-final-v6-20261201（清洗通过，去掉 train_exclude_records 评测同句名单）
+    - police_asr_unified@train-punc-v1-20261102-final-v4-20261127（Qwen3-TTS 合成的警务语音）
+    candidates: 标注以 1–2 个字的词加逗号开头、后面还有至少 4 个字的行，不含纯语气词（嗯、啊、呃、哦、哎等），时长 1.5–20 秒；按记录 ID 加盐哈希取 WenetSpeech 9 万条（先 3 万，高降幅档不够再补 6 万）、警务全部 6,865 条
+    aligner: Qwen3-ForcedAligner-0.6B（amphion-data align，时间步长 80 ms）；对齐的前几个字要拼出首词，首词时长 80–800 ms，首词结束到下一个字开始至少 80 ms，且这段停顿比首词轻至少 10 dB
+    levels_gain_selection: 同 train-v1-20261201（底噪取第 10 百分位帧，首词窗口内整段按降幅衰减、窗口外 5 ms 升余弦，6–24 dB 分 9 档等量、从最高档往下填，降完首词仍比底噪高至少 10 dB）
+    eval_isolation: 和 amphion-eval 内置评测集参考同句 0 条（scripts/eval_overlap/check_text.py）
+    rejected: 候选 96,865 条：停顿不够安静 37,710（抽 2,000 条看：73% 首词本来就比底噪高不到 18 dB，过不了余量；其余停顿段中位数只比首词轻 6 dB，段里有明显的声音，可能是背景音乐或对齐边界偏差，没有听音频）、没有停顿 19,922、首词比底噪高不到 18 dB 8,700、首词时长不在 80–800 ms 2,659、分档后用不上 7,876
   provenance:
-    preparation_status: building
+    summary: 首词偏轻、后接停顿的中文识别训练数据
     owner: mingdong
-    description: 首词偏轻的中文识别训练数据 v2，约 2 万条。标注以 1–2 个字的词加逗号开头（不含嗯、啊等纯语气词）、对齐后首词和下一个字之间停顿至少 80 ms 的句子，只把首词降 6–24 dB，标注不变；余量规则同 v1。来源 wenetspeech_clean 终版 v6 和 police_asr_unified 终版 v4。构建中。
+    snapshot_date: '2026-12-01'
+    requested_by: open-audio-llm-71（任务 33）
     source: wenetspeech_clean@train-punc-v1-20261102-final-v6-20261201, police_asr_unified@train-punc-v1-20261102-final-v4-20261127
     method: first-word-pause-gain-v2
-    requested_by: open-audio-llm-71（任务 33）
     run_dir: /workspace/workspace/mingdong/data/amphiondata/first-char-quiet-20261201
+    description: 首词偏轻、后接停顿的中文识别训练数据，19,998 条、23.9 小时。标注以“好，”“喂，”“老何，”这类 1–2 个字的词加逗号开头、对齐后首词和下一个字之间有至少 80 ms 且比首词轻 10 dB 以上的停顿，只把首词降 6–24 dB（每 2 dB 一档、各档条数相同），标注不变；降完后首词仍比该条底噪高至少 10 dB。和下游 FourHz 样本“八，今天……”同一结构。
 - schema_version: dataset-catalog/2.0
   dataset_id: zh_first_char_quiet
   version: eval-v2-20261201
@@ -223,18 +285,72 @@
     kind: dataset-state
     root_alias: aidc_data
     relative_path: datasets/zh_first_char_quiet/versions/eval-v2-20261201/state.json
+  - name: test_recordings
+    kind: lhotse-recordings
+    root_alias: aidc_data
+    relative_path: datasets/zh_first_char_quiet/versions/eval-v2-20261201/test_recordings.jsonl.gz
+    expected_bytes: 22834
+    sha256: 6a01c130476a0d0e30d0ce22b83b94ea646d0f66a2d80522e9541bc254a685b4
+    metadata:
+      record_count: 1025
+      description: 16 kHz 单声道 PCM16 WAV，在版本目录 audio/ 下，每条一个文件
+  - name: test_supervisions
+    kind: lhotse-supervisions
+    root_alias: aidc_data
+    relative_path: datasets/zh_first_char_quiet/versions/eval-v2-20261201/test_supervisions.jsonl.gz
+    expected_bytes: 109973
+    sha256: 80248a8d8be2c977cba34506d13ec93e2077a79f0d715a3c6720548ede2b5bf8
+    metadata:
+      record_count: 1025
+      description: text 是警务测试集、开发集的参考原文；custom.base_id 把同一句的五档配成一组；custom.first_char_quiet.gain_db 是 0/6/12/18/24，first_char 是首词；其余字段同训练版本
+  - name: build_report
+    kind: json-metadata
+    root_alias: aidc_data
+    relative_path: datasets/zh_first_char_quiet/versions/eval-v2-20261201/build_report.json
+    expected_bytes: 319
+    sha256: 997468552a2f9065d1a0b2bb6fb8dee8f3d932d026ece8e3fae79107e360f7d4
+    metadata:
+      description: 候选数、各拒绝原因条数、入选句数、余量分位数
+  - name: record_index
+    kind: lance-record-index
+    root_alias: aidc_data
+    relative_path: datasets/zh_first_char_quiet/versions/eval-v2-20261201/record_index/index.json
+    expected_bytes: 756
+    sha256: 5d34aba0e2954f510783fd82f20a4c5e4be28ea2171ba0a7ff12730bded95b6a
+    metadata:
+      snapshot_version: 13
+      rows: 1025
+      schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
   splits:
     test:
       artifacts:
-        preparation_state:
-        - preparation_state
-      provenance:
-        preparation_status: building
+        recordings:
+        - test_recordings
+        supervisions:
+        - test_supervisions
+        records_lance:
+        - record_index
+      statistics:
+        records: 1025
+        base_sentences: 205
+        levels_db: [0, 6, 12, 18, 24]
+        recordings: 1025
+        duration_hours: 2.06
+        duration_basis: sum of supervision duration
+        first_words: 22 种，最多的是 喂 33、收到 27、哦对 27、您好 26、对了 19、你好 17、那个 17
+  recipe_parameters:
+    source: police_asr_unified@v1-20261009 的 test 和 dev（Qwen3-TTS 合成的警务语音，和下游样本同类），只取句子没在警务和 WenetSpeech 训练文本里出现过的
+    candidates: 规则同训练版本 v2；每个首词最多 120 句（不限时“您好”“哦对”占一半以上），共 817 句
+    aligner_levels_gain: 同训练版本 v2
+    selection: 降 24 dB 后首词仍比底噪高至少 10 dB 的句子才收，同一句五档都在，共 205 句（目标约 400 句；警务 TTS 首词比底噪高出的中位数约 31 dB，只有约三分之一经得起 24 dB）
+    eval_isolation: 和 open-audio-llm 任务 32 第四轮训练配置（135 个来源）比，1,025 条里同句 0 条；抽样时已去掉和警务、WenetSpeech 训练文本同句的句子
+    rejected: 经不起 24 dB 445 句、没有停顿 98 句、停顿不够安静 54 句、首词时长不合 15 句
   provenance:
-    preparation_status: building
+    summary: 首词偏轻、后接停顿的中文识别评测集
     owner: mingdong
-    description: 首词偏轻的中文识别评测集 v2，约 400 句 × 0/6/12/18/24 dB：police_asr_unified 测试集和开发集（Qwen3-TTS 合成的警务语音，和下游样本同类）里首词后有停顿、没在训练文本出现过的句子，做法同训练版本 v2。构建中。
-    source: police_asr_unified@v1-20261009 test, dev
-    method: first-word-pause-gain-v2
+    snapshot_date: '2026-12-01'
     requested_by: open-audio-llm-71（任务 33）
+    source: police_asr_unified@v1-20261009
+    method: first-word-pause-gain-v2
     run_dir: /workspace/workspace/mingdong/data/amphiondata/first-char-quiet-20261201
+    description: 首词偏轻、后接停顿的中文识别评测集，205 句 × 5 档 = 1,025 条、2.1 小时。警务 TTS 测试集和开发集里以“喂，”“收到，”“您好，”这类短词加逗号开头、首词后有停顿、没在训练文本出现过的句子，同一句分别降 0/6/12/18/24 dB（0 dB 即原音频），标注不变；每句降 24 dB 后首词仍比底噪高至少 10 dB。按 custom.base_id 配对比较各档首词是否保留。不用于训练。
