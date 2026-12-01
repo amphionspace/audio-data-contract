@@ -2387,21 +2387,18 @@ WenetSpeech L 中的 YouTube 部分
 
 ### zh_first_char_quiet
 
-首字偏轻的中文识别评测集
+首词偏轻、后接停顿的中文识别评测集
 
 语言：zh · 任务：语音识别
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
-| [zh_first_char_quiet@eval-v1-20261201](../../catalog/zh_first_char_quiet.yaml#L101) | 2.1 | 已登记 | 没有 |
-| [zh_first_char_quiet@eval-v2-20261201](../../catalog/zh_first_char_quiet.yaml#L213) | — | 未登记 | 没有 |
-| [zh_first_char_quiet@train-v1-20261201](../../catalog/zh_first_char_quiet.yaml#L4) | 26.1 | 已登记 | 没有 |
-| [zh_first_char_quiet@train-v2-20261201](../../catalog/zh_first_char_quiet.yaml#L185) | — | 未登记 | 没有 |
+| [zh_first_char_quiet@eval-v2-20261201](../../catalog/zh_first_char_quiet.yaml#L275) | 2.1 | 已登记 | 没有 |
+| [zh_first_char_quiet@train-v2-20261201](../../catalog/zh_first_char_quiet.yaml#L189) | 23.9 | 已登记 | 没有 |
 
-- `zh_first_char_quiet@eval-v1-20261201`：首字偏轻的中文识别评测集，400 句 × 5 档 = 2,000 条、2.1 小时。MagicData test 里没在训练文本出现过的句子，用强制对齐取第一个汉字，同一句分别降 0/6/12/18/24 dB（0 dB 即原音频），标注不变；每句降 24 dB 后首字仍比底噪高至少 10 dB。按 custom.base_id 配对比较各档首字是否保留。不用于训练
-- `zh_first_char_quiet@eval-v2-20261201`：首词偏轻的中文识别评测集 v2，约 400 句 × 0/6/12/18/24 dB：police_asr_unified 测试集和开发集（Qwen3-TTS 合成的警务语音，和下游样本同类）里首词后有停顿、没在训练文本出现过的句子，做法同训练版本 v2。构建中
-- `zh_first_char_quiet@train-v1-20261201`：首字偏轻的中文识别训练数据，19,998 条、26.1 小时。从 wenetspeech_clean 终版 v5 和 police_asr_unified 终版 v4 抽取以汉字开头的句子，用强制对齐取第一个汉字的边界，只把这段降 6–24 dB（每 2 dB 一档、各档条数相同），标注不变；降完后首字仍比该条底噪高至少 10 dB。高降幅档以警务 TTS 音频为主，因为 WenetSpeech 的首字和底噪大多只差十几 dB
-- `zh_first_char_quiet@train-v2-20261201`：首词偏轻的中文识别训练数据 v2，约 2 万条。标注以 1–2 个字的词加逗号开头（不含嗯、啊等纯语气词）、对齐后首词和下一个字之间停顿至少 80 ms 的句子，只把首词降 6–24 dB，标注不变；余量规则同 v1。来源 wenetspeech_clean 终版 v6 和 police_asr_unified 终版 v4。构建中
+- `zh_first_char_quiet@eval-v2-20261201`：首词偏轻、后接停顿的中文识别评测集，205 句 × 5 档 = 1,025 条、2.1 小时。警务 TTS 测试集和开发集里以“喂，”“收到，”“您好，”这类短词加逗号开头、首词后有停顿、没在训练文本出现过的句子，同一句分别降 0/6/12/18/24 dB（0 dB 即原音频），标注不变；每句降 24 dB 后首词仍比底噪高至少 10 dB。按 custom.base_id 配对比较各档首词是否保留。不用于训练
+- `zh_first_char_quiet@train-v2-20261201`：首词偏轻、后接停顿的中文识别训练数据，19,998 条、23.9 小时。标注以“好，”“喂，”“老何，”这类 1–2 个字的词加逗号开头、对齐后首词和下一个字之间有至少 80 ms 且比首词轻 10 dB 以上的停顿，只把首词降 6–24 dB（每 2 dB 一档、各档条数相同），标注不变；降完后首词仍比该条底噪高至少 10 dB。和下游 FourHz 样本“八，今天……”同一结构
+- 已并入的旧版本：`zh_first_char_quiet@eval-v1-20261201`（COS：没有）、`zh_first_char_quiet@train-v1-20261201`（COS：没有）
 
 ## 混合语言及多语数据
 
