@@ -83,6 +83,7 @@
     rounds: 重做规则 4（英文写回，zhen-fix-en-v2）：v1 已改 3,727 条，本版再改 4,898 条（片段里的数字已被 v4 改写、定位不到的 5 条跳过）；新英文旁的汉字数字 73 处逐条判定，52 处改阿拉伯数字（Model3、1500cc），21 处保留汉字（两两PK、PK三局）
     unchanged: 其余文本、录音清单、音频和 dev/test 划分，引用起点版本的产物
   provenance:
+    superseded_by: wenetspeech_clean@train-punc-v1-20261102-final-v6-20261201
     summary: WenetSpeech 训练文本英文写法修正
     description: wenetspeech_clean@train-punc-v1-20261102 的训练文本终版 v5：在 wenetspeech_clean@train-punc-v1-20261102-final-v4-20261127 上重做规则 4（英文写回，zhen-fix-en-v2）：v1 已改 3,727 条，本版再改 4,898 条（片段里的数字已被 v4 改写、定位不到的 5 条跳过）；新英文旁的汉字数字 73 处逐条判定，52 处改阿拉伯数字（Model3、1500cc），21 处保留汉字（两两PK、PK三局），按 audio-data-contract docs/reference/training-text.md（v5）。v2 不再要求 whisper-large-v3 也听出英文，也不再一律保留通行译名：人工听审 30 条里 Qwen3-ASR-1.7B（强制中文）写出英文的 28 条人都听成英文（whisper 只对 17 条）；朗读语料（AISHELL-2、MagicData 等，朗读人照汉字念）里 Qwen3-ASR 很少把中文念法写成英文（大卫 1/164、推特 0/54、谷歌 1/1,205）。按每一对（标注片段, 英文）估计改错率，不超过 10% 才改；哈喽、歪歪、扣扣这类本身照英文发音的词，朗读时也有 30%～80% 被写成英文，不改。原文本存进 custom.zhen_fix；其余字段、录音清单和音频照旧，引用起点版本的产物。
     owner: mingdong
