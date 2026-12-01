@@ -191,6 +191,18 @@ CS-Dialogue 对话中的纯英文语句
 - `cs_dialogue_en@hotwords-v1-20261102`：cs_dialogue_en@legacy-20260804 中被 TS 场景池（open-audio-llm 训练配方 train-data-v7set30）用作目标或干扰语音的句子，带热词标注：custom.hotwords 是这句里说到的热词，按本行文本的写法（英文按整词匹配、不分大小写，所有格算同一个词；本行文本里找不到的词去掉）；custom.hotword_labeling 记标注来源、标注时看到的文本和模型原始抽取。4330 句里 260 句有热词。只含标过的句子，文本与父版本相同；录音沿用父版本，不复制音频。脚本 scripts/ts_hotwords/register_hotwords.py，标注工具 scripts/ts_hotwords/label_hotwords.py
 - 含派生版本（与源数据可能重叠）
 
+### datahive_en_conversations
+
+美式英语熟人双声道通话（DataHive 公开样本）
+
+语言：en · 任务：语音识别、带说话人标注的语音识别、说话人分段与归属
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [datahive_en_conversations@hf-4406150157ea](../../catalog/datahive_en_conversations.yaml#L1) | 5.0 | 已登记 | 没有 |
+
+- `datahive_en_conversations@hf-4406150157ea`：DataHive 用自家 Hive Calls 手机 App 收集的北美英语自然通话：参与者给自己认识的亲友打电话，不给脚本也不指定话题，2026-10-28 至 11-28 录制。公开样本 36 场、5 小时 1 分 31 秒、63 位说话人（18–30 岁 17 人、31–45 岁 28 人、46 岁以上 18 人），单场 3–25 分钟；每个文件是整通电话，主叫在左声道、被叫在右声道，两路按同一时间轴对齐，Ogg Opus 约 128 kbps，除个人信息打码音外没有降噪或响度处理，适合全双工对话、话轮和重叠研究。每场附 JSONL 元数据：话题、年龄段、话轮速率、停顿、重叠比例、带时间戳的机器转写（不是人工转写）和打码位置。完整 100 小时（356 场、399 人）需发邮件申请，不在本登记范围内。样本 CC BY 4.0
+
 ### dipco
 
 家庭晚宴英文对话，近讲与远场阵列（DiPCo）
@@ -377,6 +389,18 @@ Emilia 英语野外语音（已清洗）
 - `gigaspeech@youtube-diarize-census-v1-20261009`：GigaSpeech XL 全部 YouTube 录音（YOU*，21,472 条 / 11,765.9 h）的说话人数普查，只做了一小部分，占位登记，不要用于训练。2026-10-09 用本机 MOSS-Transcribe-Diarize 0.9B 整条打说话人和文本，完成 1082 条成功（共 1087 行，含失败待重试），约占计划 5%；Qwen3-ASR 文本校验只做了 36 条。用户决定先做中文，英文暂缓，没有继续。local_moss_records：每行一条录音，target 是按时间排序的 [说话人][起-止] 文本，metadata.local_moss 保留教师返回的分块、说话人链接、身份断点和 speaker_census（三种说话人数：global_labels 偏高、global_active、max_chunk_active）。qwen3_asr_en_records：Qwen3-ASR 对 MOSS 片段的转写（metadata.qwen3_asr_en）。audio_slots 指向本版本 youtube_xl_recordings 里的同名录音。脚本 scripts/diarization_raw_labels/register_raw_labels.py
 - 含派生版本（与源数据可能重叠）
 - 已并入的旧版本：`gigaspeech@train-punc-v1-20261102`（COS：没有）
+
+### groundtruth_meetings_en_in
+
+印度英语三人会议，房间麦加领夹麦（GroundTruth）
+
+语言：en · 任务：语音识别、带说话人标注的语音识别、说话人分段与归属
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [groundtruth_meetings_en_in@hf-710b148ab41f](../../catalog/groundtruth_meetings_en_in.yaml#L1) | 10.2 | 已登记 | 没有 |
+
+- `groundtruth_meetings_en_in@hf-710b148ab41f`：GroundTruth 2026 年 3 月录制的印度英语（en-IN）小型会议：40 场、约 10.08 小时（36,289 秒），12 位说话人轮流组合，每场固定 3 人，同处一间小会议室。每场有一路房间内置麦克风的整场录音（48 kHz 双声道 AAC），另有每位参与者领夹近讲麦的单独音轨（48 kHz 单声道 AAC，共 120 条）， 可做远场/近讲对照；会议领域为 NonBusiness 28 场、BusinessTechnical 7 场、BusinessGeneral 5 场，附说话人和录音环境的 JSON 元数据。不含转写。CC BY-NC 4.0
 
 ### hifitts
 
@@ -696,6 +720,18 @@ LibriSpeech 混合的目标说话人数据
 
 - `open_yap@hf-a08b1c80e501`：The Agentic Data Company 2026-09 发布的 Open Yap 1K 的公开样本：16 段、8.92 小时、8 位说话人的英文自然对话， 双方是朋友或家人，用自己的设备在真实环境里通话，每人一条 48 kHz 单声道 FLAC 音轨，保留重叠、附和、笑声。 每段一个 JSON：两侧词级时间戳转写、话题、轮次统计、说话人自报的年龄段/性别/口音、响度和底噪等测量值。 转写是 Deepgram Nova-3 自动生成，未经人工核对。仓库里 open-yap-1k-sample.tar 与 shard-00000/00001.tar 是同样的 16 段， 不要重复计数。样本为 CC BY 4.0（可商用），附带请求：不要识别说话人、不要克隆具体某人的声音。完整 1,000 小时语料需按 Open Yap 1K 数据使用协议向发布方申请，不在 Hugging Face 上
 
+### podcast_fillers
+
+英语播客整集（PodcastFillers 音频）
+
+语言：en · 任务：语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [podcast_fillers@hf-5fa6e462b3d3](../../catalog/podcast_fillers.yaml#L1) | 145.2 | 已登记 | 没有 |
+
+- `podcast_fillers@hf-5fa6e462b3d3`：Adobe Research（Zhu、Caceres、Salamon，Interspeech 2022）的 PodcastFillers：199 集完整英语播客、145 小时、350 多位说话人，男女均衡，音频取自 SoundCloud 上按 CC 许可发布的节目，逐集许可见 metadata.csv：CC BY 3.0 100 集、CC BY-SA 3.0 79 集、CC BY-ND 3.0 20 集。原版另附 85,803 个人工标注的音频事件（约 3.5 万个 uh/um 填充词，其余是呼吸、笑声、音乐等）和自动转写，标注为非商用许可，不在这个副本里。原版放在 Zenodo（本机访问被拒），这里登记 Hugging Face 上 ylacombe 按集整理的 mp3 副本：按原划分放在 data/train、validation、test 下（173、6、20 集，44.1 kHz 双声道 mp3），另有 metadata.csv；data/.DS_Store 是上传者的 macOS 目录缓存，无用
+
 ### primock57
 
 英文全科医生模拟问诊分轨录音（PriMock57）
@@ -749,6 +785,18 @@ LibriSpeech 混合的目标说话人数据
 
 - `singaporean@legacy-20260804`：新加坡英语；登记 cleaned 标注，尚未核实清洗引擎和规则
 - 含派生版本（与源数据可能重叠）
+
+### slr162_noisy_conversation
+
+约 1 小时多人嘈杂环境英语对话（OpenSLR 162）
+
+语言：en · 任务：语音识别、说话人分段与归属
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [slr162_noisy_conversation@openslr-162](../../catalog/slr162_noisy_conversation.yaml#L1) | 1.0 | 已登记 | 没有 |
+
+- `slr162_noisy_conversation@openslr-162`：尼日利亚明纳联邦理工大学 Rasheed Mudasiru 的本科项目录音（2025）：真实声学环境下多人英语自然交谈，有重叠说话和明显背景噪声，用于音频取证、多说话人分离和语音增强研究。 页面写 63 分钟；实际 zip 内 190 个 WAV，其中 189 个可读、共 59.05 分钟，audio_189.wav 只有 44 字节文件头。片段多为 15–25 秒（20 秒的 110 个），格式不统一： 48 kHz 双声道 126 个、44.1 kHz 单声道 45 个、48 kHz 单声道 18 个，均为 16 位 PCM。另有 info.txt、about.html。不含转写和说话人标注。单个 zip，OpenSLR 未公布哈希，sha256 为本地计算。MIT
 
 ### spgispeech
 

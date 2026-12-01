@@ -12,25 +12,46 @@
       kind: source-archive
       root_alias: slr162_noisy_conversation
       relative_path: source/openslr-162/audio-for-forensic-and-multi-speaker-separation.zip
+      expected_bytes: 400168112
+      sha256: ee229394ebebd937cb135e43037d417b0c59c83e715bc20fd959e22294013d4d
       metadata:
         url: https://openslr.trmal.net/resources/162/audio-for-forensic-and-multi-speaker-separation.zip
+    - name: download_state
+      kind: dataset-state
+      root_alias: slr162_noisy_conversation
+      relative_path: versions/openslr-162/download_state/state.json
+      expected_bytes: 900
+      sha256: 53e66bb4baa4dc143d708dc13d7e78d8661025f008b51cfd90c18810b252f55a
   splits:
     all:
       artifacts:
         source:
           - source
+      statistics:
+        count: 189
+        duration_hours: 0.9842
+        duration_basis: soundfile header duration of every decodable WAV member, read from the zip; audio_189.wav is a 44-byte header with no audio and is not counted
+        sample_formats:
+          2ch/48000Hz/PCM_16: 126
+          1ch/44100Hz/PCM_16: 45
+          1ch/48000Hz/PCM_16: 18
   provenance:
-    summary: 63 分钟多人嘈杂环境自然对话（OpenSLR 162）
+    summary: 约 1 小时多人嘈杂环境英语对话（OpenSLR 162）
     source: OpenSLR
     source_id: SLR162
     url: https://www.openslr.org/162/
+    download_mirror: https://openslr.trmal.net (through the configured proxy)
     release_date: '2026-01-30'
     license:
       - mit
-    inventory_status: download_planned
     description: >-
-      Rasheed Mudasiru 的本科项目录音：真实声学环境下多人自然交谈，背景噪声明显，共 63 分钟，用于音频取证、多说话人分离和语音增强研究。单个 zip（400,168,112 字节，OpenSLR
-      未公布哈希），不含转写。MIT。
+      尼日利亚明纳联邦理工大学 Rasheed Mudasiru 的本科项目录音（2025）：真实声学环境下多人英语自然交谈，有重叠说话和明显背景噪声，用于音频取证、多说话人分离和语音增强研究。
+      页面写 63 分钟；实际 zip 内 190 个 WAV，其中 189 个可读、共 59.05 分钟，audio_189.wav 只有 44 字节文件头。片段多为 15–25 秒（20 秒的 110 个），格式不统一：
+      48 kHz 双声道 126 个、44.1 kHz 单声道 45 个、48 kHz 单声道 18 个，均为 16 位 PCM。另有 info.txt、about.html。不含转写和说话人标注。单个 zip，OpenSLR
+      未公布哈希，sha256 为本地计算。MIT。
     download_scope: Single corpus archive (OpenSLR 162)
     expected_download_files: 1
     expected_download_bytes: 400168112
+    integrity: verified
+    integrity_method: zip CRC test of all 192 members and full WAV header read; sha256 computed locally because OpenSLR publishes no checksum
+    local_scan_date: '2026-12-01'
