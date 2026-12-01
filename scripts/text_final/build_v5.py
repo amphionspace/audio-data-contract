@@ -226,9 +226,10 @@ def main():
         if ARTIFACT in ((s.get("artifacts") or {}).get("supervisions") or []):
             s.setdefault("statistics", {})["zhen_fix_v2_changed_records"] = n["changed_records"]
     what = (
-        f"规则 4 英文写回改用 {RULES}：在 v1 已改的 {v1:,} 条之外再改 {n['changed_records']:,} 条"
-        + (f"（映射到终版文本时跳过 {sum(skips.values())} 条：" + "、".join(f"{k} {v}" for k, v in skips.items()) + "）"
-           if skips else "")
+        f"重做规则 4（英文写回，{RULES}）：v1 已改 {v1:,} 条，本版再改 {n['changed_records']:,} 条"
+        + (f"（片段里的数字已被 v4 改写、定位不到的 {sum(skips.values())} 条跳过）" if skips else "")
+        + f"；新英文旁的汉字数字 {n['rule9_numbers'] + n['rule9_kept_numerals']} 处逐条判定，{n['rule9_numbers']} 处改阿拉伯数字"
+        f"（Model3、1500cc），{n['rule9_kept_numerals']} 处保留汉字（两两PK、PK三局）"
     )
     (args.root / state).write_text(json.dumps({
         "schema_version": "dataset-state/1.0", "dataset_id": DATASET, "version": VERSION, "state": "prepared",

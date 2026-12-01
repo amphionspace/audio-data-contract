@@ -2781,6 +2781,7 @@
     rounds: 数字写成阿拉伯数字（规则 9，zh-num-v1）446,486 条，value 321,612 处、digits 78,457 处、date 76,526 处、percent 29,113 处、time 25,096 处、decimal 13,681 处、latin 2,767 处
     unchanged: 规则没有改动的文本文件、录音清单、音频和 dev/test 划分，引用起点版本的产物
   provenance:
+    superseded_by: wenetspeech_clean@train-punc-v1-20261102-final-v5-20261201
     summary: WenetSpeech 训练文本英文写法修正
     description: wenetspeech_clean@train-punc-v1-20261102 的训练文本终版 v4：在 wenetspeech_clean@train-punc-v1-20261102-final-v2-20261123 上补做数字写成阿拉伯数字（规则 9，zh-num-v1）446,486 条，value 321,612 处、digits 78,457 处、date 76,526 处、percent 29,113 处、time 25,096 处、decimal 13,681 处、latin 2,767 处，按 audio-data-contract docs/reference/training-text.md（v4）。同一行里的场景文本跟着 target 改，热词表的词各自转换（原样出现在 target 里的不动）；其余字段、录音清单和音频照旧，引用起点版本的产物。
     owner: mingdong
