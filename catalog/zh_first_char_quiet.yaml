@@ -1,0 +1,59 @@
+# 首字偏轻的中文识别数据（任务 33：FourHz 首字漏识别）：用强制对齐找出第一个汉字，只把这段音频降 6–24 dB，标注不变。
+# 训练版本给阶段 2 的 CE；评测版本按降幅分档，量出首字漏识别修好了多少。运行目录见 provenance.run_dir。
+# 占位，构建中。
+- schema_version: dataset-catalog/2.0
+  dataset_id: zh_first_char_quiet
+  version: train-v1-20261201
+  languages:
+  - zh
+  tasks:
+  - asr
+  aliases: []
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/zh_first_char_quiet/versions/train-v1-20261201/state.json
+  splits:
+    train:
+      artifacts:
+        preparation_state:
+        - preparation_state
+      provenance:
+        preparation_status: building
+  provenance:
+    preparation_status: building
+    owner: mingdong
+    description: 首字偏轻的中文识别训练数据，约 2 万条。从 wenetspeech_clean 终版 v5（排除评测同句名单）和 police_asr_unified 终版 v4 抽取以汉字开头的句子，用 Qwen3-ForcedAligner-0.6B 取第一个汉字的时间边界，只在这段窗口内乘增益降 6–24 dB，标注不变。降完后首字仍比该条底噪高不到 10 dB 的、首字时长不在 80–600 ms 的不收。构建中。
+    source: wenetspeech_clean@train-punc-v1-20261102-final-v5-20261201, police_asr_unified@train-punc-v1-20261102-final-v4-20261127
+    method: first-char-gain-v1
+    requested_by: open-audio-llm-71（任务 33）
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/first-char-quiet-20261201
+- schema_version: dataset-catalog/2.0
+  dataset_id: zh_first_char_quiet
+  version: eval-v1-20261201
+  languages:
+  - zh
+  tasks:
+  - asr
+  aliases: []
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/zh_first_char_quiet/versions/eval-v1-20261201/state.json
+  splits:
+    test:
+      artifacts:
+        preparation_state:
+        - preparation_state
+      provenance:
+        preparation_status: building
+  provenance:
+    preparation_status: building
+    owner: mingdong
+    description: 首字偏轻的中文识别评测集，约 2,000 条：WenetSpeech test_net / test_meeting 里没在训练文本出现过的句子，同一句按 0 / 6 / 12 / 18 / 24 dB 五档降首字，做法同训练版本。构建中。
+    source: wenetspeech test_net / test_meeting
+    method: first-char-gain-v1
+    requested_by: open-audio-llm-71（任务 33）
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/first-char-quiet-20261201
