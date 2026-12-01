@@ -1,0 +1,37 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: unsupervised_peoples_speech
+  version: hf-d917e17e86f6
+  languages:
+    - en
+  tasks:
+    - asr
+  aliases: []
+  artifacts:
+    - name: source
+      kind: hf-dataset-snapshot
+      root_alias: unsupervised_peoples_speech
+      relative_path: source/hf-d917e17e86f6
+  splits:
+    all:
+      artifacts:
+        source:
+          - source
+  provenance:
+    summary: Archive.org 无标注英语音频（UPS）
+    source: Hugging Face
+    source_id: MLCommons/unsupervised_peoples_speech
+    revision: d917e17e86f6abc4fa4d83e958c8f4173f45f0e7
+    url: https://huggingface.co/datasets/MLCommons/unsupervised_peoples_speech
+    release_date: '2023-11-10'
+    license:
+      - cc-by-4.0
+      - cc-by-sa-4.0
+    inventory_status: download_planned
+    description: >-
+      MLCommons 从 Archive.org 抓取的 CC BY / CC BY-SA 音频原文件，超过 100 万小时，卡片说绝大多数是美式英语口音，没有切分和转写。附
+      licenses.jsonl（逐文件许可）、lang_id_results.jsonl（Whisper large-v3 语种判断）和 vad_results.jsonl（Silero VAD
+      人声区间）。音频以约 5 GB 的 tar 存放在 audio/ 和 audio2/，共 11,131 个，约 47.4 TB；采样率和格式按原上传保留。已登记的 peoples_speech 同样取自
+      Archive.org，是带转写的 3 万小时语料。
+    download_scope: All audio/ and audio2/ tars plus licenses, language-ID and VAD JSONL
+    expected_download_files: 11138
+    expected_download_bytes: 47356012542496

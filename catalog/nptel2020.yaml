@@ -1,0 +1,35 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: nptel2020
+  version: zenodo-2021-03
+  languages:
+    - en
+  tasks:
+    - asr
+  aliases: []
+  artifacts:
+    - name: source
+      kind: source-directory
+      root_alias: nptel2020
+      relative_path: source/zenodo-2021-03
+  splits:
+    all:
+      artifacts:
+        source:
+          - source
+  provenance:
+    summary: 印度英语理工科课程讲课（NPTEL2020）
+    source: Zenodo
+    source_id: AI4Bharat/NPTEL2020-Indian-English-Speech-Dataset
+    url: https://github.com/AI4Bharat/NPTEL2020-Indian-English-Speech-Dataset
+    release_date: '2021-03-10'
+    license:
+      - cc-by-3.0
+    inventory_status: download_planned
+    description: >-
+      AI4Bharat 2020 年 4 月从 NPTEL-HRD YouTube 频道抓取的 19,500 个讲课视频（只取有人工上传字幕的视频）：约 15,700
+      小时印度口音英语，覆盖工程、计算机、数学、自然科学等课程，术语密集。按 LibriSpeech 格式切分，wav + txt + json；文本是视频的人工上传字幕，不是逐字转写，切分对齐质量不一（作者另给出
+      Pure-Set 小样本）。原视频以 YouTube Creative Commons（CC BY）发布，数据仓库没有另附许可。压缩约 1.1 TB（解压 1.7 TB），放在 Zenodo：train 20
+      个分卷、val 3 个、test 3 个。本机访问 Zenodo 返回 403（对方按网络限流），字节数按项目 README 估计，下载前需重新核对。
+    download_scope: Train/val/test split tar parts listed in download_scripts/ (20 + 3 + 3 Zenodo records)
+    expected_download_files: 26
+    expected_download_bytes: 1100000000000

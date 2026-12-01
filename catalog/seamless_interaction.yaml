@@ -1,0 +1,38 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: seamless_interaction
+  version: hf-ba9e212ab927
+  languages:
+    - en
+  tasks:
+    - asr
+    - speaker_diarization
+    - speaker_attributed_asr
+  aliases: []
+  artifacts:
+    - name: source
+      kind: hf-dataset-snapshot
+      root_alias: seamless_interaction
+      relative_path: source/hf-ba9e212ab927
+  splits:
+    all:
+      artifacts:
+        source:
+          - source
+  provenance:
+    summary: 面对面双人对话音视频（Seamless）
+    source: Hugging Face
+    source_id: facebook/seamless-interaction
+    revision: ba9e212ab927ba05bfd80778f53bf9de69f65e3b
+    url: https://huggingface.co/datasets/facebook/seamless-interaction
+    release_date: '2025-06-23'
+    license:
+      - cc-by-nc-4.0
+    inventory_status: download_planned
+    description: >-
+      Meta 的 Seamless Interaction 数据集：4,000 多位参与者、4,000 多小时面对面双人互动，分 naturalistic（自由交谈，16,663 个分卷）和
+      improvised（按情境提示即兴对话，5,301 个分卷），各有 train/dev/test。每个 WebDataset tar按参与者打包：去串音后的单人 wav、HD
+      视频、带时间戳转写、VAD、表情和动作特征等。各采集点录制质量不一。卡片没写语种，情境提示都是英文，按英语登记，下载前抽样核对。全部 21,970 个 tar 共约 25.6
+      TB，大部分是视频；只要音频时需下载后抽取 wav 和 json。CC BY-NC 4.0。
+    download_scope: All naturalistic and improvised WebDataset tars plus interactions/participants/relationships CSV
+    expected_download_files: 21970
+    expected_download_bytes: 25582109182936

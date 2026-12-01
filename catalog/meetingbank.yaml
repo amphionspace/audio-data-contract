@@ -1,0 +1,37 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: meetingbank
+  version: hf-27779a666ff5
+  languages:
+    - en
+  tasks:
+    - asr
+    - speaker_diarization
+  aliases: []
+  artifacts:
+    - name: source
+      kind: hf-dataset-snapshot
+      root_alias: meetingbank
+      relative_path: source/hf-27779a666ff5
+  splits:
+    all:
+      artifacts:
+        source:
+          - source
+  provenance:
+    summary: 美国六城市议会会议录音（MeetingBank）
+    source: Hugging Face
+    source_id: huuuyeah/MeetingBank_Audio
+    revision: 27779a666ff5fd879f4c5567489ff47e82364abd
+    url: https://huggingface.co/datasets/huuuyeah/MeetingBank_Audio
+    paper: https://arxiv.org/abs/2305.17529
+    release_date: '2023-07-09'
+    license:
+      - cc-by-nc-sa-4.0
+    inventory_status: download_planned
+    description: >-
+      MeetingBank（Hu 等，ACL 2023）：美国 6 个城市（Alameda、Boston、Denver、King County、Long Beach、Seattle）市议会的公开会议，1,366
+      场、3,579 小时以上，平均每场 2.6 小时，多人发言、议事规程和公众评论都有。这个仓库只放音频，按城市分 85 个文件；转写、会议纪要和摘要在 Zenodo 主数据里，不在本登记范围内。CC
+      BY-NC-SA 4.0。
+    download_scope: Full MeetingBank_Audio repository (per-city audio archives for the 6 councils)
+    expected_download_files: 85
+    expected_download_bytes: 198428393183

@@ -4,7 +4,7 @@
   "dns5_noise_rir": "/path/to/dns5",
   "open_asr_leaderboard": "/workspace/data/datasets/open_asr_leaderboard",
   "meeting_synth_zh_v1": "/workspace/data/datasets/meeting_synth_zh/versions/v1-20261031",
-  "open_noise": "/path/to/noise_open",
+  "open_noise": "/workspace/data/datasets/noise_open",
   "alimeeting_far_raw": "/data/alimeeting/original/far",
   "audio_data_contract": "/path/to/audio-data-contract",
   "amphion_data": "/path/to/AmphionData",
@@ -59,7 +59,6 @@
   "icsi": "/workspace/data/datasets/icsi",
   "mit_ir_survey": "/workspace/data/datasets/mit_ir_survey",
   "realman": "/workspace/data/datasets/realman",
-  "open_noise": "/workspace/data/datasets/noise_open",
   "ciempiess_test": "/workspace/data/datasets/ciempiess_test",
   "ciempiess_balance": "/workspace/data/datasets/ciempiess_balance",
   "ciempiess_fem": "/workspace/data/datasets/ciempiess_fem",
@@ -166,5 +165,15 @@
   "ntuml2021": "/workspace/data/datasets/ntuml2021",
   "hungyi_lee_lectures": "/workspace/data/datasets/hungyi_lee_lectures",
   "yodas_zh_codeswitch": "/workspace/data/datasets/yodas_zh_codeswitch",
-  "maryland_bill_hearings": "/workspace/data/datasets/maryland_bill_hearings"
+  "maryland_bill_hearings": "/workspace/data/datasets/maryland_bill_hearings",
+  "datahive_en_conversations": "/workspace/data/datasets/datahive_en_conversations",
+  "groundtruth_meetings_en_in": "/workspace/data/datasets/groundtruth_meetings_en_in",
+  "slr162_noisy_conversation": "/workspace/data/datasets/slr162_noisy_conversation",
+  "podcast_fillers": "/workspace/data/datasets/podcast_fillers",
+  "opendialog": "/workspace/data/datasets/opendialog",
+  "voxpopuli_unlabelled_en": "/workspace/data/datasets/voxpopuli_unlabelled_en",
+  "meetingbank": "/workspace/data/datasets/meetingbank",
+  "nptel2020": "/workspace/data/datasets/nptel2020",
+  "seamless_interaction": "/workspace/data/datasets/seamless_interaction",
+  "unsupervised_peoples_speech": "/workspace/data/datasets/unsupervised_peoples_speech"
 }

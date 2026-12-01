@@ -1,0 +1,36 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: slr162_noisy_conversation
+  version: openslr-162
+  languages:
+    - en
+  tasks:
+    - asr
+    - speaker_diarization
+  aliases: []
+  artifacts:
+    - name: source
+      kind: source-archive
+      root_alias: slr162_noisy_conversation
+      relative_path: source/openslr-162/audio-for-forensic-and-multi-speaker-separation.zip
+      metadata:
+        url: https://openslr.trmal.net/resources/162/audio-for-forensic-and-multi-speaker-separation.zip
+  splits:
+    all:
+      artifacts:
+        source:
+          - source
+  provenance:
+    summary: 63 分钟多人嘈杂环境自然对话（OpenSLR 162）
+    source: OpenSLR
+    source_id: SLR162
+    url: https://www.openslr.org/162/
+    release_date: '2026-01-30'
+    license:
+      - mit
+    inventory_status: download_planned
+    description: >-
+      Rasheed Mudasiru 的本科项目录音：真实声学环境下多人自然交谈，背景噪声明显，共 63 分钟，用于音频取证、多说话人分离和语音增强研究。单个 zip（400,168,112 字节，OpenSLR
+      未公布哈希），不含转写。MIT。
+    download_scope: Single corpus archive (OpenSLR 162)
+    expected_download_files: 1
+    expected_download_bytes: 400168112

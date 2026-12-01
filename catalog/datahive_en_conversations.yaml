@@ -1,0 +1,38 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: datahive_en_conversations
+  version: hf-4406150157ea
+  languages:
+    - en
+  tasks:
+    - asr
+    - speaker_diarization
+    - speaker_attributed_asr
+  aliases: []
+  artifacts:
+    - name: source
+      kind: hf-dataset-snapshot
+      root_alias: datahive_en_conversations
+      relative_path: source/hf-4406150157ea
+  splits:
+    all:
+      artifacts:
+        source:
+          - source
+  provenance:
+    summary: 美式英语熟人双声道通话（DataHive 公开样本）
+    source: Hugging Face
+    source_id: datahiveai/en-us-conversations-sample
+    revision: 4406150157ea2de08f0dc1ee19b26aec4f58c85b
+    url: https://huggingface.co/datasets/datahiveai/en-us-conversations-sample
+    release_date: '2026-11-30'
+    license:
+      - cc-by-4.0
+    inventory_status: download_planned
+    description: >-
+      DataHive 用自家 Hive Calls 手机 App 收集的北美英语自然通话：参与者给自己认识的亲友打电话，不给脚本也不指定话题，2026-10-28 至 11-28 录制。公开样本 36 场、5
+      小时 1 分 31 秒、63 位说话人（18–30 岁 17 人、31–45 岁 28 人、46 岁以上 18 人），单场 3–25
+      分钟；每个文件是整通电话，主叫在左声道、被叫在右声道，两路按同一时间轴对齐，Ogg Opus 约 128 kbps，除个人信息打码音外没有降噪或响度处理，适合全双工对话、话轮和重叠研究。每场附 JSONL
+      元数据：话题、年龄段、话轮速率、停顿、重叠比例、带时间戳的机器转写（不是人工转写）和打码位置。完整 100 小时（356 场、399 人）需发邮件申请，不在本登记范围内。样本 CC BY 4.0。
+    download_scope: Full open sample repository (36 stereo Ogg Opus calls, metadata.jsonl, README)
+    expected_download_files: 39
+    expected_download_bytes: 293045277

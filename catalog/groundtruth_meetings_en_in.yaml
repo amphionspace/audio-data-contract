@@ -1,0 +1,37 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: groundtruth_meetings_en_in
+  version: hf-710b148ab41f
+  languages:
+    - en
+  tasks:
+    - asr
+    - speaker_diarization
+    - speaker_attributed_asr
+  aliases: []
+  artifacts:
+    - name: source
+      kind: hf-dataset-snapshot
+      root_alias: groundtruth_meetings_en_in
+      relative_path: source/hf-710b148ab41f
+  splits:
+    all:
+      artifacts:
+        source:
+          - source
+  provenance:
+    summary: 印度英语三人会议，房间麦加领夹麦（GroundTruth）
+    source: Hugging Face
+    source_id: ground-truth/multichannel-meetings-10h
+    revision: 710b148ab41ffdcb709d9cbffe01334c0dadaa10
+    url: https://huggingface.co/datasets/ground-truth/multichannel-meetings-10h
+    release_date: '2026-04-27'
+    license:
+      - cc-by-nc-4.0
+    inventory_status: download_planned
+    description: >-
+      GroundTruth 2026 年 3 月录制的印度英语（en-IN）小型会议：40 场、约 10.08 小时（36,289 秒），12 位说话人轮流组合，每场固定 3
+      人，同处一间小会议室。每场有一路房间内置麦克风的整场录音，另有每位参与者领夹近讲麦的单独音轨，可做远场/近讲对照；附会议领域、说话人和录音环境的 JSON 元数据。音频为 m4a，不含转写。CC BY-NC
+      4.0。
+    download_scope: Full repository (room and per-speaker close-talk m4a files, dataset_index.json, metadata, scripts)
+    expected_download_files: 205
+    expected_download_bytes: 652470968
