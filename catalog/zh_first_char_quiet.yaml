@@ -180,3 +180,61 @@
     method: first-char-gain-v1
     run_dir: /workspace/workspace/mingdong/data/amphiondata/first-char-quiet-20261201
     description: 首字偏轻的中文识别评测集，400 句 × 5 档 = 2,000 条、2.1 小时。MagicData test 里没在训练文本出现过的句子，用强制对齐取第一个汉字，同一句分别降 0/6/12/18/24 dB（0 dB 即原音频），标注不变；每句降 24 dB 后首字仍比底噪高至少 10 dB。按 custom.base_id 配对比较各档首字是否保留。不用于训练。
+# v2（占位，构建中）：v1 评测在 11.06 / 11.17 / 第三轮上各档首字都保留 96–97%，复现不了下游漏字。下游样本是“八，今天……”，单独一个音节后接停顿；
+# MagicData 的首字和后文连读，模型靠上下文能补回。v2 只取首词（1–2 个字）后面有停顿的句子，只压首词。
+- schema_version: dataset-catalog/2.0
+  dataset_id: zh_first_char_quiet
+  version: train-v2-20261201
+  languages:
+  - zh
+  tasks:
+  - asr
+  aliases: []
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/zh_first_char_quiet/versions/train-v2-20261201/state.json
+  splits:
+    train:
+      artifacts:
+        preparation_state:
+        - preparation_state
+      provenance:
+        preparation_status: building
+  provenance:
+    preparation_status: building
+    owner: mingdong
+    description: 首词偏轻的中文识别训练数据 v2，约 2 万条。标注以 1–2 个字的词加逗号开头（不含嗯、啊等纯语气词）、对齐后首词和下一个字之间停顿至少 80 ms 的句子，只把首词降 6–24 dB，标注不变；余量规则同 v1。来源 wenetspeech_clean 终版 v6 和 police_asr_unified 终版 v4。构建中。
+    source: wenetspeech_clean@train-punc-v1-20261102-final-v6-20261201, police_asr_unified@train-punc-v1-20261102-final-v4-20261127
+    method: first-word-pause-gain-v2
+    requested_by: open-audio-llm-71（任务 33）
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/first-char-quiet-20261201
+- schema_version: dataset-catalog/2.0
+  dataset_id: zh_first_char_quiet
+  version: eval-v2-20261201
+  languages:
+  - zh
+  tasks:
+  - asr
+  aliases: []
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/zh_first_char_quiet/versions/eval-v2-20261201/state.json
+  splits:
+    test:
+      artifacts:
+        preparation_state:
+        - preparation_state
+      provenance:
+        preparation_status: building
+  provenance:
+    preparation_status: building
+    owner: mingdong
+    description: 首词偏轻的中文识别评测集 v2，约 400 句 × 0/6/12/18/24 dB：police_asr_unified 测试集和开发集（Qwen3-TTS 合成的警务语音，和下游样本同类）里首词后有停顿、没在训练文本出现过的句子，做法同训练版本 v2。构建中。
+    source: police_asr_unified@v1-20261009 test, dev
+    method: first-word-pause-gain-v2
+    requested_by: open-audio-llm-71（任务 33）
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/first-char-quiet-20261201
