@@ -90,7 +90,6 @@
       integrity: verified
       local_scan_date: '2026-11-16'
 
-  # 占位登记：DuplexConv 按声道核对的中文对话说话人文本，2026-12-01 开始，开源数据打标线（amphiondata-58）。构建中，进度见状态文件。
   - schema_version: dataset-catalog/2.0
     dataset_id: duplexconv
     version: train-label-v1-20261201
@@ -106,18 +105,99 @@
         kind: dataset-state
         root_alias: duplexconv
         relative_path: versions/train-label-v1-20261201/state.json
+      - name: train-audio-index
+        kind: audio-index
+        root_alias: duplexconv
+        relative_path: versions/train-label-v1-20261201/audio-index.jsonl.gz
+        expected_bytes: 1174675
+        sha256: 52dd6ac622b568c09e0ec1189c75496cbc361e74d53b949801080739056ff5cb
+        metadata:
+          record_count: 80127
+          description: cut_id → 版本目录 audio16k_mix/ 下每段的 16 kHz 单声道混音（各声道相加，峰值限幅 0.99）；同目录 audio16k/ 是全部 93,709 段的 16 kHz 多声道 FLAC
+      - name: train-records
+        kind: audio-records
+        root_alias: duplexconv
+        relative_path: versions/train-label-v1-20261201/records/train.jsonl.gz
+        expected_bytes: 65465005
+        sha256: ad36d5a4561c13e70d54844d78246610e0bfe38645b33797222556105ef536ac
+        metadata:
+          record_count: 97677
+      - name: train_unpunctuated
+        kind: jsonl-metadata
+        root_alias: duplexconv
+        relative_path: versions/train-label-v1-20261201/records/train_unpunctuated.jsonl.gz
+        expected_bytes: 63614228
+        sha256: d6c9ad4481a5089336324c4773b598d28526444b5b9a671e3cd6076fb9911dd6
+        metadata:
+          description: 加标点和终版规则之前的同一批记录（上游文本去标记、去语种残留），核对用，不用于训练
+      - name: window_verdicts
+        kind: jsonl-metadata
+        root_alias: duplexconv
+        relative_path: versions/train-label-v1-20261201/window_verdicts.jsonl.gz
+        expected_bytes: 1075199
+        sha256: e5db79523fedc03069ab18cd4013fd7b3359856b092cf80fd0902c29e1482341
+        metadata:
+          description: 每个窗口的不一致率 agg 和去留原因
+      - name: export_stats
+        kind: json-metadata
+        root_alias: duplexconv
+        relative_path: versions/train-label-v1-20261201/stats.json
+        expected_bytes: 290
+        sha256: 00e14b84abe31c85cba0d95e92cf4144ba49bb1ed8b62ffa245205fe26e6665c
+        metadata:
+          description: 导出统计
+      - name: text_stats
+        kind: json-metadata
+        root_alias: duplexconv
+        relative_path: versions/train-label-v1-20261201/text_stats.json
+        expected_bytes: 290
+        sha256: 0067de4861b2faba57d4894cca2a2f820495b63917358ce6a808665d55fe75a8
+        metadata:
+          description: 加标点和终版规则的计数
+      - name: record_index
+        kind: lance-record-index
+        root_alias: duplexconv
+        relative_path: versions/train-label-v1-20261201/record_index/index.json
+        expected_bytes: 743
+        sha256: 6daa4c1ed72385541e9854b9c825a4dcaa7fff6f302c3e80a7505ed39f4fc445
+        metadata:
+          snapshot_version: 13
+          rows: 97677
+          schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+      - name: train_exclude_records
+        kind: record-id-list
+        root_alias: duplexconv
+        relative_path: versions/train-label-v1-20261201/exclude-records-eval-isolation.txt
+        expected_bytes: 916
+        sha256: 5ab697942f2fc931c78f41eb47e776b29f6cbd05b340962ab9e650d4669be8fa
+        metadata:
+          record_count: 24
+          description: 训练时的 exclude_records 名单（24 窗）：窗口文本与 ≥20 字的中文评测句有连续 20 字相同（run_dir scripts/eval_contain_zh.py），见 provenance.eval_isolation
     splits:
       train:
         artifacts:
-          preparation_state:
-            - preparation_state
+          records:
+            - train-records
+          audio_index:
+            - train-audio-index
+          records_lance:
+            - record_index
+        statistics:
+          records: 97677
+          duration_hours: 1590.663
+          duration_basis: sum of record audio_slots durations
+          speaker_count: {'1': 944, '2': 78985, '3': 14592, '4': 3156}
         provenance:
-          preparation_status: building
+          training_use: train
     provenance:
-      preparation_status: building
+      preparation_status: prepared
       owner: mingdong
       summary: DuplexConv 按声道核对的中文对话说话人文本
       description: >-
-        每段 2–4 声道、每声道一人，说话人按声道定。以 120 秒窗口为单位，每个声道整窗用 Qwen3-ASR-1.7B（zh）转写，与上游 LLM 辅助转写统一写法后比对；门槛以同系列人工精标 smoothconv@hf-cd74b4fca285 为参照定。通过的窗口用上游文本按声道时间组成说话人文本，多声道混成 16 kHz 单声道音频，再加标点。 构建中。
+        DuplexConv 2,000.2 h（辅导课 700 h、闲聊 1,300 h，每段 2–4 声道、每声道一人），上游转写由 LLM 辅助流水线生成。说话人按声道定；在各声道都没人说话的停顿（≥0.3 秒）处切 10–120 秒窗口，每个声道整窗用 Qwen3-ASR-1.7B（zh）转写，与上游文本统一写法（zh-cn 规整、无调拼音）后比，窗口内总编辑数 / 参照字数 ≤30% 整窗保留。上游没有语句的声道不计（Qwen 在静音声道会固定写出“我就是想说，你这个东西啊。”等句子，已从核对文本删掉）。门槛以同系列人工精标 smoothconv（312 窗）为参照：人工文本在 30 下保留 92% 时长，DuplexConv 试跑保留 93%。全量保留 97,710 窗 / 1,591.4 h，丢 257.4 h（再去掉含上游残留“《》 Chinese”等的 33 窗）：辅导课 2–5%，闲聊 19%（抽看多是直播间伴奏歌词，上游写了残缺歌词，约一成误杀）。文本：去掉上游的 <清嗓> 等标记和误写进文本的语种标签（“嗯。 Chinese”）；上游没有标点，按训练文本规范规则 1 用 punc-student-v1 逐句加书面化标点（附逐句 Qwen3-ASR 转写作提示），再做规则 7（空格）、5（字母连写）、9（阿拉伯数字）；规则 3（说字写法）没做。空文本语句（多是语气词、笑声）不写进 target。音频是各声道相加的单声道混音。CC BY-NC 4.0，用户 2026-12-01 确认可用于训练。
       source: duplexconv@hf-0bb99da7ab7a
+      method: per-channel Qwen3-ASR window check (agg<=30, empty tracks skipped); punc-student-v1 + rules 7, 5, 9
+      training_exclusions: exclude_records exclude-records-eval-isolation.txt in this version directory (train_exclude_records, 24 windows, eval isolation)
+      eval_isolation: 同句规则（check_text.py，amphion-eval 0b0aa08 内置评测集）0 条；按字包含检查（8–19 字的评测句整句出现，或 ≥20 字的评测句有连续 20 字相同）命中 920 处：≥20 字 24 窗全是巧合（22 窗是数数“一二三……十八”对上 RAMC 一句，另有《大话西游》台词、歌词），按先例登记为排除名单；8–19 字 896 处只涉及 153 种口语套话（嗯嗯嗯…、我也不知道为什么、不好意思不好意思），不排除
       run_dir: /workspace/workspace/mingdong/data/amphiondata/opensource-label-20261201
+      snapshot_date: '2026-12-02'

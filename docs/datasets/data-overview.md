@@ -47,7 +47,7 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [eurospeech](data-versions.md#eurospeech) | en | 语音识别 | 3,788.3 | 英国议会发言语音（EuroSpeech） | 没有 |
 | [fleurs_en](data-versions.md#fleurs_en) | en | 语音识别 | 10.3 | 多语朗读英语部分（FLEURS） | 部分版本：快照 20260914 |
 | [gigaspeech](data-versions.md#gigaspeech) | en | 语音识别、diarization、带说话人标注的语音识别 | 10,050.7 | 有声书、播客和 YouTube 英语（GigaSpeech） | 部分版本：快照 20260914 |
-| [groundtruth_meetings_en_in](data-versions.md#groundtruth_meetings_en_in) | en | 语音识别、带说话人标注的语音识别、说话人分段与归属 | 10.2 | 印度英语三人会议，房间麦加领夹麦（GroundTruth） | 没有 |
+| [groundtruth_meetings_en_in](data-versions.md#groundtruth_meetings_en_in) | en | 语音识别、带说话人标注的语音识别、说话人分段与归属 | 15.0 | 印度英语三人会议，房间麦加领夹麦（GroundTruth） | 没有 |
 | [hifitts](data-versions.md#hifitts) | en | 语音识别、语音合成 | 291.7 | 英文有声书高保真朗读（Hi-Fi TTS） | `TTS 桶:HiFiTTS/`（原始数据） |
 | [hifitts2](data-versions.md#hifitts2) | en | 语音识别、语音合成 | 35,932.7 | 英文有声书高保真朗读（Hi-Fi TTS 2） | 没有 |
 | [icsi](data-versions.md#icsi) | en | 语音识别、说话人分段与归属 | 71.7 | 伯克利 ICSI 英文工作会议（近讲混合音轨） | 没有 |
