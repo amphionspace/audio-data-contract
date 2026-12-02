@@ -14,11 +14,25 @@
       kind: hf-dataset-snapshot
       root_alias: opendialog
       relative_path: source/hf-be9e48fbc34b
+      metadata:
+        file_count: 111
+        expected_bytes: 101493879900
+        tree_sha256: ec1c3d39c78f80843fbf92383bb5910aec78ddbfaf23da162a5991569e90b9e3
+    - name: download_state
+      kind: dataset-state
+      root_alias: opendialog
+      relative_path: versions/hf-be9e48fbc34b/download_state/state.json
+      expected_bytes: 934
+      sha256: 1fe5d99780c1aeccd48d244514693a4ec1009e7652a9478ae9e4eb333a075c29
   splits:
     all:
       artifacts:
         source:
           - source
+      statistics:
+        count: 1045350
+        duration_hours: 6832.5039
+        duration_basis: sum of the duration field in manifest.en.jsonl (766,628 segments, 5,073.9461 h) and manifest.zh.jsonl (278,722 segments, 1,758.5578 h); every manifest path is present in the audio/<lang>/*.tar shards, and 35 English tar members have no manifest row and are not counted
   provenance:
     summary: 网络真实音频中挖出的中英双人对话（OpenDialog）
     source: Hugging Face
@@ -29,11 +43,16 @@
     release_date: '2025-07-09'
     license:
       - cc-by-nc-4.0
-    inventory_status: download_planned
     description: >-
-      小米 k2-fsa 团队（ZipVoice-Dialog 论文）从大规模网络真实音频中挖掘的双人口语对话：经人声检测、转写和多阶段筛选得到对话片段，共约 6,833 小时，其中英语 5,074 小时、中文
-      1,759 小时。manifest.en.jsonl、manifest.zh.jsonl 每行一段 24 kHz mp3 对话，给出带 [S1]/[S2] 说话人标记的自动转写和 DNSMOS 分；按条目
-      id 看，中英文片段都取自 B 站视频（英文抽样里有动画片配音），论文未另写来源。ModelScope 有同名镜像。CC BY-NC 4.0。
-    download_scope: Full repository (107 audio shards, manifest.en.jsonl, manifest.zh.jsonl, README)
+      小米 k2-fsa 团队（ZipVoice-Dialog 论文）从大规模网络真实音频中挖掘的双人口语对话：经人声检测、转写和多阶段筛选得到对话片段，共 1,045,350 段、6,832.5 小时，
+      其中英语 766,628 段 5,073.9 小时、中文 278,722 段 1,758.6 小时，每段 1–30 秒。manifest.en.jsonl、manifest.zh.jsonl 每行一段 24 kHz mp3 对话，给出带 [S1]/[S2]
+      说话人标记的自动转写（不是人工转写）和 DNSMOS 分；音频打包在 audio/en 的 77 个、audio/zh 的 28 个 tar 里。按条目 id 前缀看来源：英语 YouTube 3,873.5 h、
+      B 站 948.5 h、喜马拉雅 251.9 h（抽样里有动画片配音）；中文喜马拉雅 1,450.1 h、B 站 289.7 h、YouTube 18.8 h。论文未另写来源。英语 tar 里另有 35 个文件不在清单中。
+      ModelScope 有同名镜像。CC BY-NC 4.0。
+    download_mirror: https://hf-mirror.com
+    download_scope: Full repository (105 audio tar shards plus two .gitkeep placeholders, manifest.en.jsonl, manifest.zh.jsonl, README)
     expected_download_files: 111
     expected_download_bytes: 101493879900
+    integrity: verified
+    integrity_method: pinned upstream LFS sha256 per file (git blob sha1 for the small non-LFS files)
+    local_scan_date: '2026-12-02'
