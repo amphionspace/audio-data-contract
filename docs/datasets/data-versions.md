@@ -402,10 +402,10 @@ Emilia 英语野外语音（已清洗）
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [groundtruth_meetings_en_in@hf-710b148ab41f](../../catalog/groundtruth_meetings_en_in.yaml#L1) | 10.2 | 已登记 | 没有 |
-| [groundtruth_meetings_en_in@train-label-v1-20261201](../../catalog/groundtruth_meetings_en_in.yaml#L61) | — | 未登记 | 没有 |
+| [groundtruth_meetings_en_in@train-label-v1-20261201](../../catalog/groundtruth_meetings_en_in.yaml#L60) | 15.0 | 已登记 | 没有 |
 
 - `groundtruth_meetings_en_in@hf-710b148ab41f`：GroundTruth 2026 年 3 月录制的印度英语（en-IN）小型会议：40 场、约 10.08 小时（36,289 秒），12 位说话人轮流组合，每场固定 3 人，同处一间小会议室。每场有一路房间内置麦克风的整场录音（48 kHz 双声道 AAC），另有每位参与者领夹近讲麦的单独音轨（48 kHz 单声道 AAC，共 120 条）， 可做远场/近讲对照；会议领域为 NonBusiness 28 场、BusinessTechnical 7 场、BusinessGeneral 5 场，附说话人和录音环境的 JSON 元数据。不含转写。CC BY-NC 4.0
-- `groundtruth_meetings_en_in@train-label-v1-20261201`：上游没有转写。每人的领夹近讲轨切段后用 Qwen3-ASR-1.7B（en）转写、whisper-large-v3 作第二引擎，按各轨能量比较去掉串进来的别人的声音；说话人按领夹轨定，文本配到同场房间麦（远场）和近讲混音两种音频上，以 120 秒窗口导出。 构建中
+- `groundtruth_meetings_en_in@train-label-v1-20261201`：GroundTruth 印度英语三人会议 40 场（10.19 h），上游没有转写。领夹轨做过门限处理（不说话时约 -102 dB），按“本轨 > -70 dB 且不低于最响轨 20 dB”取每人的发言段（合并 0.4 秒内间隙，补 0.15 秒），说话人按领夹轨定；房间麦和领夹轨时间对齐（抽 7 场，包络相关的时差 ≤10 ms）。每段用 Qwen3-ASR-1.7B（en）转写作文本，whisper-large-v3 逐段转写作核对；短于 2 秒的段和 whisper 自身循环输出的段不参与核对（whisper 在短段上会循环输出 Thank you.）。在三轨都没人说话的停顿处切 30–120 秒窗口，按窗口汇总两引擎不一致率，≤15% 保留：316 窗里保留 294 窗，再去掉 Qwen 写出中文等非拉丁字母的 9 窗，剩 285 窗。两个划分是同一批窗口、同一文本的两种音频：train_far 用房间麦（远场），train_near 用三条领夹轨相加（近讲）。文本是机器转写伪标签，Qwen 有时在句中断句；按规则 2 标点集合确定性规整
 - 含派生版本（与源数据可能重叠）
 
 ### hifitts
@@ -1482,10 +1482,10 @@ Common Voice 中文众包朗读；含清洗、热词、加噪版
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [duplexconv@hf-0bb99da7ab7a](../../catalog/duplexconv.yaml#L1) | 2,000.2 | 已登记 | 没有 |
-| [duplexconv@train-label-v1-20261201](../../catalog/duplexconv.yaml#L94) | — | 未登记 | 没有 |
+| [duplexconv@train-label-v1-20261201](../../catalog/duplexconv.yaml#L93) | 1,590.7 | 已登记 | 没有 |
 
 - `duplexconv@hf-0bb99da7ab7a`：西工大 ASLP 与 QualiaLabs 2026-06 开源，93,709 段、2,000.2 小时（每段 8–618 秒，平均 76.8 秒）的中文多人自然对话， 辅导课（Edu、edu，700.0 h）和闲聊（none_Edu，1,300.2 h）两类场景。每段一个 48 kHz 多声道 WAV（2–4 声道，标注按声道 分开），打包在约 8 GB 的 tar 里；标注在各文件夹的 jsons.tar.gz，每段一个同名 JSON，按声道列出语句：起止时间、语种、 LLM 打的性别/年龄/情感/口音/副语言标签和文本、轮次状态（complete、incomplete、backchannel、wait）、语句内的说话人分段、 SNR、MOS 和声音事件。共 1,749,177 条语句、2,486.8 小时（重叠部分按每人分别计时）。转写和各类标签都由 LLM 辅助流水线 生成，不是人工精标：6.6% 的语句没有文本，闲聊场景 41% 的语句没有轮次状态、20% 语种为 unknown；音频与标注一一对应。 团队计划用 AmphionData 重新清洗转写后再用于训练。同系列的 100 小时人工精标版见 smoothconv。按文件大小和前 1 MiB 内容比对，与 smoothconv 的 2,503 段没有完全相同的片段，但切分不同的同源录音无法据此排除。 CC BY-NC 4.0，仅限学术研究
-- `duplexconv@train-label-v1-20261201`：每段 2–4 声道、每声道一人，说话人按声道定。以 120 秒窗口为单位，每个声道整窗用 Qwen3-ASR-1.7B（zh）转写，与上游 LLM 辅助转写统一写法后比对；门槛以同系列人工精标 smoothconv@hf-cd74b4fca285 为参照定。通过的窗口用上游文本按声道时间组成说话人文本，多声道混成 16 kHz 单声道音频，再加标点。 构建中
+- `duplexconv@train-label-v1-20261201`：DuplexConv 2,000.2 h（辅导课 700 h、闲聊 1,300 h，每段 2–4 声道、每声道一人），上游转写由 LLM 辅助流水线生成。说话人按声道定；在各声道都没人说话的停顿（≥0.3 秒）处切 10–120 秒窗口，每个声道整窗用 Qwen3-ASR-1.7B（zh）转写，与上游文本统一写法（zh-cn 规整、无调拼音）后比，窗口内总编辑数 / 参照字数 ≤30% 整窗保留。上游没有语句的声道不计（Qwen 在静音声道会固定写出“我就是想说，你这个东西啊。”等句子，已从核对文本删掉）。门槛以同系列人工精标 smoothconv（312 窗）为参照：人工文本在 30 下保留 92% 时长，DuplexConv 试跑保留 93%。全量保留 97,710 窗 / 1,591.4 h，丢 257.4 h（再去掉含上游残留“《》 Chinese”等的 33 窗）：辅导课 2–5%，闲聊 19%（抽看多是直播间伴奏歌词，上游写了残缺歌词，约一成误杀）。文本：去掉上游的 <清嗓> 等标记和误写进文本的语种标签（“嗯。 Chinese”）；上游没有标点，按训练文本规范规则 1 用 punc-student-v1 逐句加书面化标点（附逐句 Qwen3-ASR 转写作提示），再做规则 7（空格）、5（字母连写）、9（阿拉伯数字）；规则 3（说字写法）没做。空文本语句（多是语气词、笑声）不写进 target。音频是各声道相加的单声道混音。CC BY-NC 4.0，用户 2026-12-01 确认可用于训练
 - 含派生版本（与源数据可能重叠）
 
 ### emilia2_zh_dialogue_diarize

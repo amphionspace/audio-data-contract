@@ -57,7 +57,6 @@
     integrity_method: pinned upstream LFS sha256 per file (git blob sha1 for the small non-LFS files)
     local_scan_date: '2026-12-01'
 
-# 占位登记：GroundTruth 印度英语三人会议的说话人文本（领夹麦转写，配房间麦音频），2026-12-01 开始，开源数据打标线（amphiondata-58）。构建中，进度见状态文件。
 - schema_version: dataset-catalog/2.0
   dataset_id: groundtruth_meetings_en_in
   version: train-label-v1-20261201
@@ -73,18 +72,105 @@
       kind: dataset-state
       root_alias: groundtruth_meetings_en_in
       relative_path: versions/train-label-v1-20261201/state.json
+    - name: train_far-audio-index
+      kind: audio-index
+      root_alias: groundtruth_meetings_en_in
+      relative_path: versions/train-label-v1-20261201/train_far-audio-index.jsonl.gz
+      expected_bytes: 944
+      sha256: 4c4d57a1ad2ae4297b752ff2a1435fc4334926c63454c3e0f530ca201d5550e8
+      metadata:
+        record_count: 39
+        description: cut_id → 版本目录 audio16k_mix/far/ 下房间内置麦整场录音（双声道取平均）的 16 kHz 单声道 FLAC
+    - name: train_far-records
+      kind: audio-records
+      root_alias: groundtruth_meetings_en_in
+      relative_path: versions/train-label-v1-20261201/records/train_far.jsonl.gz
+      expected_bytes: 241008
+      sha256: 19bed77f1742a02debdfb2067614f4cd3fd14dc16ba46e8b37aee51c5957901a
+      metadata:
+        record_count: 285
+    - name: train_near-audio-index
+      kind: audio-index
+      root_alias: groundtruth_meetings_en_in
+      relative_path: versions/train-label-v1-20261201/train_near-audio-index.jsonl.gz
+      expected_bytes: 979
+      sha256: 408723ab29318941026b86af17685b7db634241ac65f63acd20179f936684254
+      metadata:
+        record_count: 39
+        description: cut_id → 版本目录 audio16k_mix/near/ 下三条领夹轨相加（峰值限幅 0.99）的 16 kHz 单声道 FLAC
+    - name: train_near-records
+      kind: audio-records
+      root_alias: groundtruth_meetings_en_in
+      relative_path: versions/train-label-v1-20261201/records/train_near.jsonl.gz
+      expected_bytes: 241218
+      sha256: 51d06147173c64874788d9cbcebc430fd1bad1f1741f9d90c74a98b77e5f04e3
+      metadata:
+        record_count: 285
+    - name: train_far_window_verdicts
+      kind: jsonl-metadata
+      root_alias: groundtruth_meetings_en_in
+      relative_path: versions/train-label-v1-20261201/train_far-window_verdicts.jsonl.gz
+      expected_bytes: 3192
+      sha256: 53a76013b46cda3f9247c7f9d42868c64b1938558ac1ed0702df17a12dcabf15
+      metadata:
+        description: 每个窗口的双引擎不一致率 agg 和去留原因（两个视图相同）
+    - name: train_far_stats
+      kind: json-metadata
+      root_alias: groundtruth_meetings_en_in
+      relative_path: versions/train-label-v1-20261201/train_far-stats.json
+      expected_bytes: 221
+      sha256: 30296ac575fcfacbc8e5efd14b263528128bbcf0623478a49db44d30e8111667
+      metadata:
+        description: 导出统计
+    - name: record_index
+      kind: lance-record-index
+      root_alias: groundtruth_meetings_en_in
+      relative_path: versions/train-label-v1-20261201/record_index/index.json
+      expected_bytes: 1118
+      sha256: 35422750d88957570ddec74e09446d48c92993cde1780d3bafd3d07e26373002
+      metadata:
+        snapshot_version: 13
+        rows: 570
+        schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
   splits:
-    train:
+    train_far:
       artifacts:
-        preparation_state:
-          - preparation_state
+        records:
+          - train_far-records
+        audio_index:
+          - train_far-audio-index
+        records_lance:
+          - record_index
+      statistics:
+        records: 285
+        duration_hours: 7.51
+        duration_basis: sum of record audio_slots durations
+        speaker_count: {'1': 119, '2': 98, '3': 68}
       provenance:
-        preparation_status: building
+        training_use: train
+    train_near:
+      artifacts:
+        records:
+          - train_near-records
+        audio_index:
+          - train_near-audio-index
+        records_lance:
+          - record_index
+      statistics:
+        records: 285
+        duration_hours: 7.51
+        duration_basis: sum of record audio_slots durations
+        speaker_count: {'1': 119, '2': 98, '3': 68}
+      provenance:
+        training_use: train
   provenance:
-    preparation_status: building
+    preparation_status: prepared
     owner: mingdong
     summary: 印度英语三人会议说话人文本（领夹麦转写）
     description: >-
-      上游没有转写。每人的领夹近讲轨切段后用 Qwen3-ASR-1.7B（en）转写、whisper-large-v3 作第二引擎，按各轨能量比较去掉串进来的别人的声音；说话人按领夹轨定，文本配到同场房间麦（远场）和近讲混音两种音频上，以 120 秒窗口导出。 构建中。
+      GroundTruth 印度英语三人会议 40 场（10.19 h），上游没有转写。领夹轨做过门限处理（不说话时约 -102 dB），按“本轨 > -70 dB 且不低于最响轨 20 dB”取每人的发言段（合并 0.4 秒内间隙，补 0.15 秒），说话人按领夹轨定；房间麦和领夹轨时间对齐（抽 7 场，包络相关的时差 ≤10 ms）。每段用 Qwen3-ASR-1.7B（en）转写作文本，whisper-large-v3 逐段转写作核对；短于 2 秒的段和 whisper 自身循环输出的段不参与核对（whisper 在短段上会循环输出 Thank you.）。在三轨都没人说话的停顿处切 30–120 秒窗口，按窗口汇总两引擎不一致率，≤15% 保留：316 窗里保留 294 窗，再去掉 Qwen 写出中文等非拉丁字母的 9 窗，剩 285 窗。两个划分是同一批窗口、同一文本的两种音频：train_far 用房间麦（远场），train_near 用三条领夹轨相加（近讲）。文本是机器转写伪标签，Qwen 有时在句中断句；按规则 2 标点集合确定性规整。
     source: groundtruth_meetings_en_in@hf-710b148ab41f
+    method: lapel-gated segments; Qwen3-ASR text, whisper check (window agg<=15, segments >=2 s); en-v1 marks
+    eval_isolation: 同句规则（check_text.py，amphion-eval 0b0aa08 内置评测集）两个划分 0 条；长窗口包含检查 ≥13 词 0 条，6–12 词短句 1 处（口语短句），不排除
     run_dir: /workspace/workspace/mingdong/data/amphiondata/opensource-label-20261201
+    snapshot_date: '2026-12-02'
