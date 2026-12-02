@@ -1,6 +1,6 @@
 # 数据总览
 
-当前登记 **292 个数据集**；另有 **38 个下载来源声明**和 **1 个训练混合配方**。登记不代表本机文件已齐备。
+当前登记 **294 个数据集**；另有 **36 个下载来源声明**和 **1 个训练混合配方**。登记不代表本机文件已齐备。
 
 时长取单个版本的最大值，不跨版本相加；≈ 为参考表或估算值，— 为暂无完整时长。各版本的时长、说明、COS 地址和质量证据见[版本明细](data-versions.md)。
 
@@ -64,6 +64,7 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [ljspeech](data-versions.md#ljspeech) | en | 语音识别、语音合成 | 23.9 | 单人英文朗读（LJSpeech） | `TTS 桶:LJSpeech/`（原始数据） |
 | [magicdata_multistream_en](data-versions.md#magicdata_multistream_en) | en | 语音识别、带说话人标注的语音识别 | 2.8 | 英文双人自然对话分轨录音（MagicData 样本） | 没有 |
 | [maryland_bill_hearings](data-versions.md#maryland_bill_hearings) | en | 语音识别 | 95.7 | 马里兰州议会委员会听证英语 | 没有 |
+| [meetingbank](data-versions.md#meetingbank) | en | 语音识别、说话人分段与归属 | 3,416.7 | 美国六城市议会会议录音（MeetingBank） | 没有 |
 | [meld_ser](data-versions.md#meld_ser) | en | 语音情感识别 | 2.3 | 美剧《老友记》对话情感识别评测（MELD） | 快照 20260914 |
 | [mls](data-versions.md#mls) | en | 语音识别 | 44,691.0 | 英文有声书朗读（MLS 英语） | 部分版本：快照 20260914 |
 | [msp_podcast_ser](data-versions.md#msp_podcast_ser) | en | 语音情感识别 | — | 英文播客情感识别评测（MSP-Podcast） | 快照 20260914 |
@@ -85,6 +86,7 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [voicebank_demand](data-versions.md#voicebank_demand) | en | speech_enhancement | 10.0 | 语音增强标准集（VoiceBank-DEMAND） | 没有 |
 | [voices](data-versions.md#voices) | en | 语音识别 | 27.9 | 真实房间外放的英文远场评测（VOiCES） | 没有 |
 | [voxpopuli_en](data-versions.md#voxpopuli_en) | en | 语音识别 | 532.5 | VoxPopuli 英语欧洲议会发言 | 没有 |
+| [voxpopuli_unlabelled_en](data-versions.md#voxpopuli_unlabelled_en) | en | 语音识别 | 28,127.5 | 欧洲议会英语会议录音无标注（VoxPopuli） | 没有 |
 
 ## 中文及粤语数据
 
@@ -359,7 +361,6 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [kasaspeech](../../catalog/kasaspeech.yaml#L1) | hf-4bbaf47a5a46 | en、tw | 语音识别、语码转换语音识别 |
 | [lemas](../../catalog/download_queue.yaml#L250) | hf-91f0c1b9a29f | multi | 语音识别 |
 | [loquacious_set](../../catalog/loquacious_set.yaml#L1) | hf-0e84cdb9e4b8 | en | 语音识别 |
-| [meetingbank](../../catalog/meetingbank.yaml#L1) | hf-27779a666ff5 | en | 语音识别、说话人分段与归属 |
 | [multitalk_ft](../../catalog/multitalk.yaml#L38) | hf-18038b5d4cdd | zh、en | 带说话人标注的语音识别 |
 | [multitalk_pt](../../catalog/multitalk.yaml#L1) | hf-8196ea3cadda | zh、en | 带说话人标注的语音识别 |
 | [nptel2020](../../catalog/nptel2020.yaml#L1) | zenodo-2021-03 | en | 语音识别 |
@@ -372,7 +373,6 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [svq](../../catalog/svq.yaml#L1) | hf-74f17ec92f06 | ar、bn、en、fi、gu、hi、id、ja、kn、ko、ml、mr、ru、sw、ta、te、ur | 语音识别 |
 | [tagarela](../../catalog/tagarela.yaml#L1) | hf-a66648fc4938 | pt | 语音识别、语音合成 |
 | [unsupervised_peoples_speech](../../catalog/unsupervised_peoples_speech.yaml#L1) | hf-d917e17e86f6 | en | 语音识别 |
-| [voxpopuli_unlabelled_en](../../catalog/voxpopuli_unlabelled_en.yaml#L1) | fair-v1 | en | 语音识别 |
 | [waxal_tts](../../catalog/waxal_tts.yaml#L1) | hf-5f4d8ca24f2b | ach、bau、ewe、fat、ful、hau、ibo、kik、lug、luo、nyn、pcm、swa、twi、yor | 语音合成 |
 | [yo_cpt_kk](../../catalog/yo_cpt.yaml#L41) | hf-a8c2d1a23de4 | kk | 语音合成、语音识别 |
 | [yo_cpt_ru](../../catalog/yo_cpt.yaml#L1) | hf-f2f92c5ecf6b | ru | 语音合成、语音识别 |

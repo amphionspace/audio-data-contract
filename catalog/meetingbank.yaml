@@ -12,11 +12,29 @@
       kind: hf-dataset-snapshot
       root_alias: meetingbank
       relative_path: source/hf-27779a666ff5
+      metadata:
+        file_count: 85
+        expected_bytes: 198428393183
+        tree_sha256: f6b60cf2da9c3ff5e3ba543d33ebff11154a228e7b0396ab9e53bee2f24fa98f
+    - name: download_state
+      kind: dataset-state
+      root_alias: meetingbank
+      relative_path: versions/hf-27779a666ff5/download_state/state.json
+      expected_bytes: 945
+      sha256: 7ed7d5e8507e541a4da2f9ffc36af1282b58c17e4839564724f57435479181b6
   splits:
     all:
       artifacts:
         source:
           - source
+      statistics:
+        count: 1335
+        duration_hours: 3416.6841
+        duration_basis: soundfile header duration of every mp3 member of <city>/mp3/*.zip (1,338 members; longbeach_b7facf9c-efe9-4fcb-9ee2-db2df7f71dcb.mp3 is byte-identical in LongBeach-mp3-16.zip and -17.zip and counted once, 2.297 h; denver_72c1ed29-dd86-4dc2-8bb4-b160409faaac.mp3 and mp3s/king_2cfac572-506b-44db-96d8-f10ba0c2bde2.mp3 are 0 bytes upstream and not counted)
+        sample_formats:
+          2ch/44100Hz/MPEG_LAYER_III: 1159
+          2ch/48000Hz/MPEG_LAYER_III: 172
+          1ch/32000Hz/MPEG_LAYER_III: 4
   provenance:
     summary: 美国六城市议会会议录音（MeetingBank）
     source: Hugging Face
@@ -27,11 +45,16 @@
     release_date: '2023-07-09'
     license:
       - cc-by-nc-sa-4.0
-    inventory_status: download_planned
     description: >-
-      MeetingBank（Hu 等，ACL 2023）：美国 6 个城市（Alameda、Boston、Denver、King County、Long Beach、Seattle）市议会的公开会议，1,366
-      场、3,579 小时以上，平均每场 2.6 小时，多人发言、议事规程和公众评论都有。这个仓库只放音频，按城市分 85 个文件；转写、会议纪要和摘要在 Zenodo 主数据里，不在本登记范围内。CC
-      BY-NC-SA 4.0。
-    download_scope: Full MeetingBank_Audio repository (per-city audio archives for the 6 councils)
+      MeetingBank（Hu 等，ACL 2023）：美国 6 个城市市议会的公开会议录音（视频来自 Granicus 存档），多人发言、议事规程和公众评论都有。论文称 1,366 场、3,579 小时以上；本仓库实有
+      1,335 个非空 mp3、3,416.7 小时：Alameda 126 个 538.7 h、Boston 32 个 72.6 h、Denver 404 个 998.2 h、King County 131 个 242.0 h、Long Beach 312 个
+      1,111.2 h、Seattle 330 个 453.9 h，多为 44.1 kHz 双声道。另有一个 Long Beach 文件在两个 zip 里重复，Denver 和 King County 各有一个 0 字节文件。
+      音频按城市打成不压缩的 zip（<城市>/mp3/*.zip）；每个城市另有转写 zip，每场一个 <音频名>.mp3.transcript.json，是机器转写（分段带说话人编号、逐词置信度和时间，
+      单位 100 纳秒），不是人工转写，1,322 个非空音频有对应转写；还有视频地址列表。会议纪要和摘要在 Zenodo 主数据里，不在本登记范围内。CC BY-NC-SA 4.0。
+    download_mirror: https://hf-mirror.com
+    download_scope: Full MeetingBank_Audio repository (per-city mp3 zips, transcript zips and video lists; three .DS_Store files fetched from huggingface.co because the mirror refuses dotfiles)
     expected_download_files: 85
     expected_download_bytes: 198428393183
+    integrity: verified
+    integrity_method: pinned upstream LFS sha256 per file (git blob sha1 for the small non-LFS files)
+    local_scan_date: '2026-12-02'
