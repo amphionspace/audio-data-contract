@@ -77,7 +77,6 @@
       integrity: verified
       local_scan_date: '2026-11-16'
 
-  # 占位登记：EuroSpeech 英国议会按音频核对的训练文本，2026-12-01 开始，开源数据打标线（amphiondata-58）。构建中，进度见状态文件。
   - schema_version: dataset-catalog/2.0
     dataset_id: eurospeech
     version: train-label-v1-20261202
@@ -92,18 +91,74 @@
         kind: dataset-state
         root_alias: eurospeech
         relative_path: versions/train-label-v1-20261202/state.json
+      - name: train-audio-index
+        kind: audio-index
+        root_alias: eurospeech
+        relative_path: versions/train-label-v1-20261202/train-audio-index.jsonl.gz
+        expected_bytes: 16437775
+        sha256: b0f5c23ce8467028ea021bb9cda538bba50bc5f3dbb458938f81162c19a59766
+        metadata:
+          record_count: 754898
+          description: cut_id → 版本目录 audio/uk/ 下每段 16 kHz 单声道 FLAC（由原 WAV 无损转存）
+      - name: train-records
+        kind: audio-records
+        root_alias: eurospeech
+        relative_path: versions/train-label-v1-20261202/records/train.jsonl.gz
+        expected_bytes: 128170667
+        sha256: 3d4f6e47604584f2cecd0077f8dbe033dbe91a94fa1793d0192dc2425170a1e9
+        metadata:
+          record_count: 754898
+      - name: train_stats
+        kind: json-metadata
+        root_alias: eurospeech
+        relative_path: versions/train-label-v1-20261202/train-stats.json
+        expected_bytes: 202
+        sha256: d55a743523e85fe7af7aa9eeeec37f4fccfa5746f1f97458243e5ec1aee59805
+        metadata:
+          description: 各文本来源的段数和小时数
+      - name: record_index
+        kind: lance-record-index
+        root_alias: eurospeech
+        relative_path: versions/train-label-v1-20261202/record_index/index.json
+        expected_bytes: 745
+        sha256: abf6b5f2c931951a09f12f167178e80e9673b6abc36f620bb3e38b8fbcd0ecac
+        metadata:
+          snapshot_version: 13
+          rows: 754898
+          schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+      - name: train_exclude_records
+        kind: record-id-list
+        root_alias: eurospeech
+        relative_path: versions/train-label-v1-20261202/exclude-records-eval-isolation.txt
+        expected_bytes: 240
+        sha256: 853765955d73e033691c2d8f88a84d4271586616e760a55f092c775bbface34f
+        metadata:
+          record_count: 5
+          description: 训练时的 exclude_records 名单（5 段）：同句规则 2 段（Order! Order. 对上 TALCS 一句）+ 与 ≥13 词评测句有连续 13 词相同 3 段（run_dir scripts/eval_contain.py），见 provenance.eval_isolation
     splits:
       train:
         artifacts:
-          preparation_state:
-            - preparation_state
+          records:
+            - train-records
+          audio_index:
+            - train-audio-index
+          records_lance:
+            - record_index
+        statistics:
+          records: 754898
+          duration_hours: 3159.707
+          duration_basis: sum of record audio_slots durations
         provenance:
-          preparation_status: building
+          training_use: train
     provenance:
-      preparation_status: building
+      preparation_status: prepared
       owner: mingdong
       summary: EuroSpeech 英国议会按音频核对的训练文本
       description: >-
-        英国议会（Hansard 编辑稿，与 ASR 的 WER 中位约 0.29）。每段用 Qwen3-ASR-1.7B 转写，与 Hansard 和数据集自带 ASR 转写比：Hansard 与 Qwen 一致的用 Hansard；Hansard 对不上、但 Qwen 与自带 ASR 一致的改用 Qwen 文本（标明来源）；都对不上的丢。门槛先在有人工参照的数据上试跑定。 构建中。
+        EuroSpeech uk train（英国议会，888,252 段 / 3,711.5 h）逐段重新定文本，规则同 worldspeech@train-label-v1-20261202：官方 Hansard（编辑稿）与 Qwen3-ASR-1.7B 转写按 whisper 规整器统一写法后 WER ≤10% 用 Hansard（metadata.text_source official）；否则 Qwen 与数据集自带 ASR 转写 ≤10% 改用 Qwen 文本（qwen3-asr，metadata.official_text 留原文）；都不过的丢。试跑 1,500 段：Hansard vs Qwen 中位 22.1%，Qwen vs 自带 ASR 中位 2.4%；抽看改用 Qwen 的 20 条都更贴近实际说的话（Hansard 删改口语、偶有词粘连），丢弃多是 Hansard 只覆盖音频的一部分或 Qwen 听错。保留 754,898 段 / 3,159.7 h（Hansard 678.8 h，Qwen 2,480.9 h）；丢 551.8 h（文本对不上 550.8 h、Qwen 循环 0.9 h、含非拉丁字母 0.07 h）。按段长各档保留 80–86%，按数据集 CER 各档保留 82–88%，没有偏向某类段。文本按规则 2 标点集合确定性规整，词不改（去掉 Hansard 里的 HH:MM:SS 时间戳）。音频是版本目录 audio/uk/ 下 16 kHz 单声道 FLAC（由原 WAV 无损转存）。validation、test 按场次划分、与 train 没有共用录音，没有动，留作评测候选。音频按英国议会 PRU 条款、文本 OGL v3，用户 2026-12-01 确认所有授权都可用于训练。
       source: eurospeech@hf-7a55bbcee393
+      method: official vs Qwen3-ASR <= 10 keeps Hansard; else Qwen3-ASR vs dataset ASR <= 10 uses Qwen3-ASR; else drop
+      training_exclusions: exclude_records exclude-records-eval-isolation.txt in this version directory (train_exclude_records, 5 segments, eval isolation)
+      eval_isolation: 同句规则（check_text.py，amphion-eval 0b0aa08 内置评测集）2 条：议长喊“Order! Order.”与 TALCS 测试集一句相同；按词包含检查（6–12 词整句出现，或 ≥13 词有连续 13 词相同；参照另加 TED-LIUM、Earnings-21/22）命中 231 处：≥13 词 4 处 / 3 段（里根演讲引文对上 GigaSpeech、达尔文式名言对上 TED-LIUM、“what we don't want to do is we don't want to”对上 SPGISpeech），与同句规则的 2 段一起登记为排除名单；6–12 词 227 处是口语套话，不排除。
       run_dir: /workspace/workspace/mingdong/data/amphiondata/opensource-label-20261201
+      snapshot_date: '2026-12-02'

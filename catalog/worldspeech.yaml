@@ -235,7 +235,6 @@
       integrity: verified
       local_scan_date: '2026-11-16'
 
-  # 占位登记：WorldSpeech 议会发言按音频核对的训练文本，2026-12-01 开始，开源数据打标线（amphiondata-58）。构建中，进度见状态文件。
   - schema_version: dataset-catalog/2.0
     dataset_id: worldspeech
     version: train-label-v1-20261202
@@ -251,18 +250,347 @@
         kind: dataset-state
         root_alias: worldspeech
         relative_path: versions/train-label-v1-20261202/state.json
+      - name: train_en_us-audio-index
+        kind: audio-index
+        root_alias: worldspeech
+        relative_path: versions/train-label-v1-20261202/train_en_us-audio-index.jsonl.gz
+        expected_bytes: 5820129
+        sha256: 937c2de76ef73846c80f188f1e4499c6991844caa982e038b72e1c1942a971ae
+        metadata:
+          record_count: 526552
+          description: cut_id → 版本目录 audio/en_us/ 下每段原始 24 kHz Ogg Opus（美国众议院）
+      - name: train_en_us-records
+        kind: audio-records
+        root_alias: worldspeech
+        relative_path: versions/train-label-v1-20261202/records/train_en_us.jsonl.gz
+        expected_bytes: 77979166
+        sha256: 1a107d3dcff4c6adb2eb9fa53f481d353b09032d588961e36ddd11dc3a8d1c02
+        metadata:
+          record_count: 526552
+      - name: train_en_au-audio-index
+        kind: audio-index
+        root_alias: worldspeech
+        relative_path: versions/train-label-v1-20261202/train_en_au-audio-index.jsonl.gz
+        expected_bytes: 1029894
+        sha256: 1b36c383b64d284fb0ca94b98f3565f8e5c6a02dc235357ba5a6aeeba0e2f534
+        metadata:
+          record_count: 67065
+          description: cut_id → 版本目录 audio/en_au/ 下每段原始 24 kHz Ogg Opus（澳大利亚议会）
+      - name: train_en_au-records
+        kind: audio-records
+        root_alias: worldspeech
+        relative_path: versions/train-label-v1-20261202/records/train_en_au.jsonl.gz
+        expected_bytes: 14337444
+        sha256: 6a4e12ff55f5aede94b7b3a3df8c86bb4d2ebbdaadb4b4e42acc4861d14712e4
+        metadata:
+          record_count: 67065
+      - name: train_en_nz-audio-index
+        kind: audio-index
+        root_alias: worldspeech
+        relative_path: versions/train-label-v1-20261202/train_en_nz-audio-index.jsonl.gz
+        expected_bytes: 812957
+        sha256: 0a948f9da18219347a1a61b8db720d36aa35f924448907386843b1a8c7e86334
+        metadata:
+          record_count: 52605
+          description: cut_id → 版本目录 audio/en_nz/ 下每段原始 24 kHz Ogg Opus（新西兰议会）
+      - name: train_en_nz-records
+        kind: audio-records
+        root_alias: worldspeech
+        relative_path: versions/train-label-v1-20261202/records/train_en_nz.jsonl.gz
+        expected_bytes: 10715563
+        sha256: c2fc2760a3ab9a1c0970dafa0a5e18be929c11c51dcfe5029ea772e6265e2739
+        metadata:
+          record_count: 52605
+      - name: train_en_zm-audio-index
+        kind: audio-index
+        root_alias: worldspeech
+        relative_path: versions/train-label-v1-20261202/train_en_zm-audio-index.jsonl.gz
+        expected_bytes: 1066263
+        sha256: 26766b027bd8ea5df12b141ab254b58d23119c7df10a05f1c208bd48af223406
+        metadata:
+          record_count: 55290
+          description: cut_id → 版本目录 audio/en_zm/ 下每段原始 24 kHz Ogg Opus（赞比亚议会）
+      - name: train_en_zm-records
+        kind: audio-records
+        root_alias: worldspeech
+        relative_path: versions/train-label-v1-20261202/records/train_en_zm.jsonl.gz
+        expected_bytes: 8006004
+        sha256: 480b9568a13a697f213a2947b686ce69d2eee94aed19a58f39ba88afa7c8f2e9
+        metadata:
+          record_count: 55290
+      - name: train_en_ke-audio-index
+        kind: audio-index
+        root_alias: worldspeech
+        relative_path: versions/train-label-v1-20261202/train_en_ke-audio-index.jsonl.gz
+        expected_bytes: 586008
+        sha256: bfe1ae502f691fc33b4436c0c64849094132f0499edb5083bb5b5b393001eb35
+        metadata:
+          record_count: 31335
+          description: cut_id → 版本目录 audio/en_ke/ 下每段原始 24 kHz Ogg Opus（肯尼亚议会）
+      - name: train_en_ke-records
+        kind: audio-records
+        root_alias: worldspeech
+        relative_path: versions/train-label-v1-20261202/records/train_en_ke.jsonl.gz
+        expected_bytes: 4810758
+        sha256: 355708a76d0607c9434fc1bdc95f221b5ee9ee225dc3cfb4f0af69db030ee9d6
+        metadata:
+          record_count: 31335
+      - name: train_en_sl-audio-index
+        kind: audio-index
+        root_alias: worldspeech
+        relative_path: versions/train-label-v1-20261202/train_en_sl-audio-index.jsonl.gz
+        expected_bytes: 321628
+        sha256: 7353422eca36beb5bde6caa649cbf25dbd7f238cd549f61c0fee28409711f2a1
+        metadata:
+          record_count: 17561
+          description: cut_id → 版本目录 audio/en_sl/ 下每段原始 24 kHz Ogg Opus（塞拉利昂议会）
+      - name: train_en_sl-records
+        kind: audio-records
+        root_alias: worldspeech
+        relative_path: versions/train-label-v1-20261202/records/train_en_sl.jsonl.gz
+        expected_bytes: 2288246
+        sha256: e5d30de7794e3df8141da2f7d40bf0d3a946c6bbf0c276a9f721d5c37a029498
+        metadata:
+          record_count: 17561
+      - name: train_en_jm-audio-index
+        kind: audio-index
+        root_alias: worldspeech
+        relative_path: versions/train-label-v1-20261202/train_en_jm-audio-index.jsonl.gz
+        expected_bytes: 32848
+        sha256: 0a62a88b43d1117e38867b68780df4735d6f5f2c909b1377a9b7f578abb88e15
+        metadata:
+          record_count: 1943
+          description: cut_id → 版本目录 audio/en_jm/ 下每段原始 24 kHz Ogg Opus（牙买加议会）
+      - name: train_en_jm-records
+        kind: audio-records
+        root_alias: worldspeech
+        relative_path: versions/train-label-v1-20261202/records/train_en_jm.jsonl.gz
+        expected_bytes: 239933
+        sha256: 2194cd97099ab039842033980b1ebe450d802e06b532231e3ab4f7095c24e836
+        metadata:
+          record_count: 1943
+      - name: train_zh_tw-audio-index
+        kind: audio-index
+        root_alias: worldspeech
+        relative_path: versions/train-label-v1-20261202/train_zh_tw-audio-index.jsonl.gz
+        expected_bytes: 3567681
+        sha256: ef5158256fc2eceebf05b78b0ad30c598315cdf49a2847654e34ce52459c1617
+        metadata:
+          record_count: 215497
+          description: cut_id → 版本目录 audio/zh_tw/ 下每段原始 24 kHz Ogg Opus（台湾立法院）
+      - name: train_zh_tw-records
+        kind: audio-records
+        root_alias: worldspeech
+        relative_path: versions/train-label-v1-20261202/records/train_zh_tw.jsonl.gz
+        expected_bytes: 46421846
+        sha256: cdbf07a85c01de7247d1eac10d497c0708478bd6802f15bb25e97ff9c6a0acf8
+        metadata:
+          record_count: 215497
+      - name: train_en_us_stats
+        kind: json-metadata
+        root_alias: worldspeech
+        relative_path: versions/train-label-v1-20261202/train_en_us-stats.json
+        expected_bytes: 202
+        sha256: 2b0391aaa28728154cff4d5415c8056bd2df56986329735eb603c0b254529bf6
+        metadata:
+          description: 各文本来源的段数和小时数
+      - name: train_en_au_stats
+        kind: json-metadata
+        root_alias: worldspeech
+        relative_path: versions/train-label-v1-20261202/train_en_au-stats.json
+        expected_bytes: 124
+        sha256: 4a83953f52e932a21655e1b21396d72c4e2e4094bfb6efff2b3c8b79b2eebac8
+        metadata:
+          description: 各文本来源的段数和小时数
+      - name: train_en_nz_stats
+        kind: json-metadata
+        root_alias: worldspeech
+        relative_path: versions/train-label-v1-20261202/train_en_nz-stats.json
+        expected_bytes: 198
+        sha256: ddb1878dee553abe78de350401a5acf5b8f589f0ec8c60016fab6db97e248b0c
+        metadata:
+          description: 各文本来源的段数和小时数
+      - name: train_en_zm_stats
+        kind: json-metadata
+        root_alias: worldspeech
+        relative_path: versions/train-label-v1-20261202/train_en_zm-stats.json
+        expected_bytes: 198
+        sha256: 5c2a6de0383a541c202f332a413e9442359721db70c5cc910420bcd13464f2d7
+        metadata:
+          description: 各文本来源的段数和小时数
+      - name: train_en_ke_stats
+        kind: json-metadata
+        root_alias: worldspeech
+        relative_path: versions/train-label-v1-20261202/train_en_ke-stats.json
+        expected_bytes: 123
+        sha256: d11a2c0f2e6577aac67bf9de903097997ba1199b99bb0515a92f10153e145617
+        metadata:
+          description: 各文本来源的段数和小时数
+      - name: train_en_sl_stats
+        kind: json-metadata
+        root_alias: worldspeech
+        relative_path: versions/train-label-v1-20261202/train_en_sl-stats.json
+        expected_bytes: 195
+        sha256: 82d4658c1d493684ef926ec93dac79f2e562f97225e123ac4019e57de85b1fb0
+        metadata:
+          description: 各文本来源的段数和小时数
+      - name: train_en_jm_stats
+        kind: json-metadata
+        root_alias: worldspeech
+        relative_path: versions/train-label-v1-20261202/train_en_jm-stats.json
+        expected_bytes: 117
+        sha256: c6e18a3d79d398b52af1b1d608fc008d5dc8eed898dc176afd0638eb5ac24597
+        metadata:
+          description: 各文本来源的段数和小时数
+      - name: train_zh_tw_stats
+        kind: json-metadata
+        root_alias: worldspeech
+        relative_path: versions/train-label-v1-20261202/train_zh_tw-stats.json
+        expected_bytes: 125
+        sha256: c64521c99fc034c248f5d72b52c546b0ded3b25f47de656b2b0d7e3f919940b3
+        metadata:
+          description: 各文本来源的段数和小时数
+      - name: record_index
+        kind: lance-record-index
+        root_alias: worldspeech
+        relative_path: versions/train-label-v1-20261202/record_index/index.json
+        expected_bytes: 3256
+        sha256: 818bd83e817c8ee11ba8c01c7c5c19e732749eb32006f671bbe1952b1a758c02
+        metadata:
+          snapshot_version: 13
+          rows: 967848
+          schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+      - name: train_exclude_records
+        kind: record-id-list
+        root_alias: worldspeech
+        relative_path: versions/train-label-v1-20261202/exclude-records-eval-isolation.txt
+        expected_bytes: 539
+        sha256: 98f7d24f44d8c8514c4e91270767043a1d168446fcc6163a60687af84c44cd3b
+        metadata:
+          record_count: 11
+          description: 训练时的 exclude_records 名单（11 段）：英文段文本与 ≥13 词的评测句有连续 13 词相同（run_dir scripts/eval_contain.py），见 provenance.eval_isolation
     splits:
-      train:
+      train_en_us:
         artifacts:
-          preparation_state:
-            - preparation_state
+          records:
+            - train_en_us-records
+          audio_index:
+            - train_en_us-audio-index
+          records_lance:
+            - record_index
+        statistics:
+          records: 526552
+          duration_hours: 2779.133
+          duration_basis: sum of record audio_slots durations
         provenance:
-          preparation_status: building
+          training_use: train
+      train_en_au:
+        artifacts:
+          records:
+            - train_en_au-records
+          audio_index:
+            - train_en_au-audio-index
+          records_lance:
+            - record_index
+        statistics:
+          records: 67065
+          duration_hours: 491.595
+          duration_basis: sum of record audio_slots durations
+        provenance:
+          training_use: train
+      train_en_nz:
+        artifacts:
+          records:
+            - train_en_nz-records
+          audio_index:
+            - train_en_nz-audio-index
+          records_lance:
+            - record_index
+        statistics:
+          records: 52605
+          duration_hours: 376.16
+          duration_basis: sum of record audio_slots durations
+        provenance:
+          training_use: train
+      train_en_zm:
+        artifacts:
+          records:
+            - train_en_zm-records
+          audio_index:
+            - train_en_zm-audio-index
+          records_lance:
+            - record_index
+        statistics:
+          records: 55290
+          duration_hours: 228.838
+          duration_basis: sum of record audio_slots durations
+        provenance:
+          training_use: train
+      train_en_ke:
+        artifacts:
+          records:
+            - train_en_ke-records
+          audio_index:
+            - train_en_ke-audio-index
+          records_lance:
+            - record_index
+        statistics:
+          records: 31335
+          duration_hours: 129.533
+          duration_basis: sum of record audio_slots durations
+        provenance:
+          training_use: train
+      train_en_sl:
+        artifacts:
+          records:
+            - train_en_sl-records
+          audio_index:
+            - train_en_sl-audio-index
+          records_lance:
+            - record_index
+        statistics:
+          records: 17561
+          duration_hours: 72.57
+          duration_basis: sum of record audio_slots durations
+        provenance:
+          training_use: train
+      train_en_jm:
+        artifacts:
+          records:
+            - train_en_jm-records
+          audio_index:
+            - train_en_jm-audio-index
+          records_lance:
+            - record_index
+        statistics:
+          records: 1943
+          duration_hours: 8.017
+          duration_basis: sum of record audio_slots durations
+        provenance:
+          training_use: train
+      train_zh_tw:
+        artifacts:
+          records:
+            - train_zh_tw-records
+          audio_index:
+            - train_zh_tw-audio-index
+          records_lance:
+            - record_index
+        statistics:
+          records: 215497
+          duration_hours: 897.962
+          duration_basis: sum of record audio_slots durations
+        provenance:
+          training_use: train
     provenance:
-      preparation_status: building
+      preparation_status: prepared
       owner: mingdong
       summary: WorldSpeech 议会发言按音频核对的训练文本
       description: >-
-        台湾立法院中文（zh_tw）和 8 个英语议会。文本是官方会议记录（编辑稿，不是逐字稿）。每段用 Qwen3-ASR-1.7B 转写，与官方文本和数据集自带 ASR 转写比：官方文本与 Qwen 一致的用官方文本；官方文本对不上、但 Qwen 与自带 ASR 一致的改用 Qwen 文本（标明来源）；都对不上的丢。门槛先在有人工参照的数据上试跑定。中文繁转简、去分词空格，按训练文本规范终版规则处理。test 与 train 共用源录音，只用 train。 构建中。
+        WorldSpeech train 的 zh_tw 和 7 个英语议会逐段重新定文本（en_pk 不用：Qwen 与数据集自带 ASR 之间也对不上，多数不是英语）。官方文本是会议记录（编辑稿，不是逐字稿）。每段用 Qwen3-ASR-1.7B（英文 en、中文 zh）转写，两边统一写法后比（英文用 whisper 规整器后的 WER；中文繁转简、阿拉伯数字、去单字语气词、无调拼音后的 CER）：官方与 Qwen ≤10% 用官方文本（metadata.text_source official）；否则 Qwen 与数据集自带 ASR 转写 ≤10% 改用 Qwen 文本（qwen3-asr，metadata.official_text 留官方原文）；都不过的丢。门槛在每配置 1,000–2,000 段的试跑上定：官方 vs Qwen 中位 7–23%，Qwen vs 自带 ASR 中位 0–6%。抽看各 20 条：改用 Qwen 的都更贴近实际说的话（专名偶尔听错）；丢弃多是官方文本只覆盖音频的一部分或 Qwen 听错，zh_tw 丢弃里约三分之一其实 Qwen 是对的（照实写出“这个、就是”等口头词，官方和自带 ASR 都删了）。另丢解码失败、Qwen 循环输出和 zh_tw 完全重复的音频（87.5 h）。保留 / train 总时长（h）：en_us 2,779.2 / 3,525.5（其中官方文本 2,171.1），en_au 491.6 / 540.0，en_nz 376.2 / 413.7，en_zm 228.8 / 276.8，en_ke 129.5 / 162.4，en_sl 72.6 / 97.2，en_jm 8.0 / 9.1，zh_tw 898.0 / 1,370.2（其中官方文本 224.7）。按段长各档保留比例相近；丢弃集中在数据集 CER 高的段（en_us CER <0.1 保留 88%，0.2–0.3 保留 44%）。文本：英文按规则 2 标点集合确定性规整，词不改（去掉会议记录里的 HH:MM:SS 时间戳、国会记录的 `` '' 引号和分数里的反斜杠、Qwen 的星号斜体；含非拉丁字母的段丢）；中文繁转简，规则 7（空格）、5（字母连写，A.P.P. 写作 APP）、9（阿拉伯数字，Qwen 写的“四十percent”记作 40%），句末补句号。音频是版本目录 audio/<cfg>/ 下每段原始 Ogg Opus（24 kHz，单声道或双声道，见音频索引 channels）。test 与 train 共用源录音，不用 test。CC BY-NC 4.0，用户 2026-12-01 确认可用于训练。
       source: worldspeech@hf-b76b85395039
+      method: official vs Qwen3-ASR <= 10 keeps the official record; else Qwen3-ASR vs dataset ASR <= 10 uses Qwen3-ASR; else drop
+      training_exclusions: exclude_records exclude-records-eval-isolation.txt in this version directory (train_exclude_records, 11 segments, eval isolation)
+      eval_isolation: 同句规则（check_text.py，amphion-eval 0b0aa08 内置评测集）8 个划分都是 0 条；按词包含检查（英文 6–12 词的评测句整句出现，或 ≥13 词的评测句有连续 13 词相同；参照另加 TED-LIUM、Earnings-21/22 整通文本）英文 7 个划分命中 480 处：≥13 词 12 处 / 11 段都是议员引用名言（里根、杰斐逊、James Baldwin、“sticks and stones”）或在会上朗读穆勒报告（MLS 测试集有该报告的有声书），登记为排除名单；6–12 词 468 处是口语套话（that is why I am here、what are we going to do），不排除。zh_tw 按字包含检查（8–19 字整句出现，或 ≥20 字有连续 20 字相同）命中 159 处，全部 8–19 字（好那我们来看一下、所以这就是为什么、我也不知道为什么等套话，其中 96 处对上 ntuml2021），不排除。
       run_dir: /workspace/workspace/mingdong/data/amphiondata/opensource-label-20261201
+      snapshot_date: '2026-12-02'
