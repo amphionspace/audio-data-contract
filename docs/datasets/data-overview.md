@@ -70,12 +70,12 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [notsofar](data-versions.md#notsofar) | en | 语音识别、连续语音分离、diarization、重叠语音检测、带说话人标注的语音识别、说话人分段与归属 | ≈200.0 | 微软英文远场会议，真实录制与模拟（NOTSOFAR） | 快照 20260914、`备份桶:audio-data-contract/datasets/notsofar_sdm/` |
 | [open_clinical_conversations](data-versions.md#open_clinical_conversations) | en | 语音识别 | 51.9 | 英文模拟问诊录音合集（含 OSCE 272 场） | 没有 |
 | [open_yap](data-versions.md#open_yap) | en | 语音识别、带说话人标注的语音识别 | 8.9 | 熟人之间的英文双声道自然对话样本（Open Yap 1K） | 没有 |
-| [podcast_fillers](data-versions.md#podcast_fillers) | en | 语音识别 | 145.2 | 英语播客整集（PodcastFillers 音频） | 没有 |
+| [podcast_fillers](data-versions.md#podcast_fillers) | en | 语音识别、带说话人标注的语音识别 | 145.2 | 英语播客整集（PodcastFillers 音频） | 没有 |
 | [primock57](data-versions.md#primock57) | en | 语音识别、带说话人标注的语音识别 | 8.6 | 英文全科医生模拟问诊分轨录音（PriMock57） | 没有 |
 | [sbcsae](data-versions.md#sbcsae) | en | 语音识别、带说话人标注的语音识别 | 23.3 | 美式英语自然口语对话（SBCSAE） | 没有 |
 | [singapore_english](data-versions.md#singapore_english) | en | 语音识别 | 3.9 | 新加坡口音英语（Hugging Face 来源） | 快照 20260914 |
 | [singaporean](data-versions.md#singaporean) | en | 语音识别 | ≈0.2 | 新加坡口音英语小样本 | 快照 20260914、`备份桶:audio-data-contract/datasets/singaporean/` |
-| [slr162_noisy_conversation](data-versions.md#slr162_noisy_conversation) | en | 语音识别、说话人分段与归属 | 1.0 | 约 1 小时多人嘈杂环境英语对话（OpenSLR 162） | 没有 |
+| [slr162_noisy_conversation](data-versions.md#slr162_noisy_conversation) | en | 语音识别、带说话人标注的语音识别、说话人分段与归属 | 1.0 | 约 1 小时多人嘈杂环境英语对话（OpenSLR 162） | 没有 |
 | [spgispeech](data-versions.md#spgispeech) | en | 语音识别 | — | SPGISpeech 1.0 开发集（dev 三分之一） | 没有 |
 | [spgispeech2](data-versions.md#spgispeech2) | en | 语音识别、带说话人标注的语音识别 | 3,649.2 | 财报电话会议多说话人英语（SPGISpeech 2.0） | 没有 |
 | [tal100_en](data-versions.md#tal100_en) | en | 语音识别 | 4.8 | TAL 英语语音识别数据 | 快照 20260914、`备份桶:audio-data-contract/datasets/tal100_en/` |

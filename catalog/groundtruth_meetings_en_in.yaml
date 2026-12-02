@@ -56,3 +56,35 @@
     integrity: verified
     integrity_method: pinned upstream LFS sha256 per file (git blob sha1 for the small non-LFS files)
     local_scan_date: '2026-12-01'
+
+# 占位登记：GroundTruth 印度英语三人会议的说话人文本（领夹麦转写，配房间麦音频），2026-12-01 开始，开源数据打标线（amphiondata-58）。构建中，进度见状态文件。
+- schema_version: dataset-catalog/2.0
+  dataset_id: groundtruth_meetings_en_in
+  version: train-label-v1-20261201
+  languages:
+    - en
+  tasks:
+    - asr
+    - speaker_attributed_asr
+  aliases: []
+  derived_from: groundtruth_meetings_en_in@hf-710b148ab41f
+  artifacts:
+    - name: preparation_state
+      kind: dataset-state
+      root_alias: groundtruth_meetings_en_in
+      relative_path: versions/train-label-v1-20261201/state.json
+  splits:
+    train:
+      artifacts:
+        preparation_state:
+          - preparation_state
+      provenance:
+        preparation_status: building
+  provenance:
+    preparation_status: building
+    owner: mingdong
+    summary: GroundTruth 印度英语三人会议的说话人文本（领夹麦转写，配房间麦音频）
+    description: >-
+      上游没有转写。每人的领夹近讲轨切段后用 Qwen3-ASR-1.7B（en）转写、whisper-large-v3 作第二引擎，按各轨能量比较去掉串进来的别人的声音；说话人按领夹轨定，文本配到同场房间麦（远场）和近讲混音两种音频上，以 120 秒窗口导出。 构建中。
+    source: groundtruth_meetings_en_in@hf-710b148ab41f
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/opensource-label-20261201
