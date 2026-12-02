@@ -386,6 +386,23 @@
         sha256: cdbf07a85c01de7247d1eac10d497c0708478bd6802f15bb25e97ff9c6a0acf8
         metadata:
           record_count: 215497
+      - name: train_zh_tw_rescue-audio-index
+        kind: audio-index
+        root_alias: worldspeech
+        relative_path: versions/train-label-v1-20261202/train_zh_tw_rescue-audio-index.jsonl.gz
+        expected_bytes: 1149830
+        sha256: bfc1f0d1b538500416056b4a500ebfc9706acf572a67676cd4780d08adfed3e7
+        metadata:
+          record_count: 66863
+          description: cut_id → 版本目录 audio/zh_tw/ 下每段原始 24 kHz Ogg Opus（台湾立法院，原先因文本对不上丢掉、经 FireRedASR2-AED 核对救回的段）
+      - name: train_zh_tw_rescue-records
+        kind: audio-records
+        root_alias: worldspeech
+        relative_path: versions/train-label-v1-20261202/records/train_zh_tw_rescue.jsonl.gz
+        expected_bytes: 17673373
+        sha256: 473938eeb877ab624e7c36d10c9478722b309c0d1fa213bb3273467b49f34e3b
+        metadata:
+          record_count: 66863
       - name: train_en_us_stats
         kind: json-metadata
         root_alias: worldspeech
@@ -450,15 +467,23 @@
         sha256: c64521c99fc034c248f5d72b52c546b0ded3b25f47de656b2b0d7e3f919940b3
         metadata:
           description: 各文本来源的段数和小时数
+      - name: train_zh_tw_rescue_stats
+        kind: json-metadata
+        root_alias: worldspeech
+        relative_path: versions/train-label-v1-20261202/train_zh_tw_rescue-stats.json
+        expected_bytes: 81
+        sha256: b9b300fc7388638656be65675e69c6f8561ac2940fc7a1e1c64ae4aaf9a3a50e
+        metadata:
+          description: 各文本来源的段数和小时数
       - name: record_index
         kind: lance-record-index
         root_alias: worldspeech
-        relative_path: versions/train-label-v1-20261202/record_index/index.json
-        expected_bytes: 3256
-        sha256: 818bd83e817c8ee11ba8c01c7c5c19e732749eb32006f671bbe1952b1a758c02
+        relative_path: versions/train-label-v1-20261202/record_index-v2/index.json
+        expected_bytes: 3634
+        sha256: d31eba11f5748825e03e526f2e2e7a3f8c5ca04e06b0b7a6f9164b3bb9c963ff
         metadata:
           snapshot_version: 13
-          rows: 967848
+          rows: 1034711
           schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
       - name: train_exclude_records
         kind: record-id-list
@@ -582,15 +607,29 @@
           duration_basis: sum of record audio_slots durations
         provenance:
           training_use: train
+      train_zh_tw_rescue:
+        artifacts:
+          records:
+            - train_zh_tw_rescue-records
+          audio_index:
+            - train_zh_tw_rescue-audio-index
+          records_lance:
+            - record_index
+        statistics:
+          records: 66863
+          duration_hours: 276.592
+          duration_basis: sum of record audio_slots durations
+        provenance:
+          training_use: train
     provenance:
       preparation_status: prepared
       owner: mingdong
       summary: WorldSpeech 议会发言按音频核对的训练文本
       description: >-
-        WorldSpeech train 的 zh_tw 和 7 个英语议会逐段重新定文本（en_pk 不用：Qwen 与数据集自带 ASR 之间也对不上，多数不是英语）。官方文本是会议记录（编辑稿，不是逐字稿）。每段用 Qwen3-ASR-1.7B（英文 en、中文 zh）转写，两边统一写法后比（英文用 whisper 规整器后的 WER；中文繁转简、阿拉伯数字、去单字语气词、无调拼音后的 CER）：官方与 Qwen ≤10% 用官方文本（metadata.text_source official）；否则 Qwen 与数据集自带 ASR 转写 ≤10% 改用 Qwen 文本（qwen3-asr，metadata.official_text 留官方原文）；都不过的丢。门槛在每配置 1,000–2,000 段的试跑上定：官方 vs Qwen 中位 7–23%，Qwen vs 自带 ASR 中位 0–6%。抽看各 20 条：改用 Qwen 的都更贴近实际说的话（专名偶尔听错）；丢弃多是官方文本只覆盖音频的一部分或 Qwen 听错，zh_tw 丢弃里约三分之一其实 Qwen 是对的（照实写出“这个、就是”等口头词，官方和自带 ASR 都删了）。另丢解码失败、Qwen 循环输出和 zh_tw 完全重复的音频（87.5 h）。保留 / train 总时长（h）：en_us 2,779.2 / 3,525.5（其中官方文本 2,171.1），en_au 491.6 / 540.0，en_nz 376.2 / 413.7，en_zm 228.8 / 276.8，en_ke 129.5 / 162.4，en_sl 72.6 / 97.2，en_jm 8.0 / 9.1，zh_tw 898.0 / 1,370.2（其中官方文本 224.7）。按段长各档保留比例相近；丢弃集中在数据集 CER 高的段（en_us CER <0.1 保留 88%，0.2–0.3 保留 44%）。文本：英文按规则 2 标点集合确定性规整，词不改（去掉会议记录里的 HH:MM:SS 时间戳、国会记录的 `` '' 引号和分数里的反斜杠、Qwen 的星号斜体；含非拉丁字母的段丢）；中文繁转简，规则 7（空格）、5（字母连写，A.P.P. 写作 APP）、9（阿拉伯数字，Qwen 写的“四十percent”记作 40%），句末补句号。音频是版本目录 audio/<cfg>/ 下每段原始 Ogg Opus（24 kHz，单声道或双声道，见音频索引 channels）。test 与 train 共用源录音，不用 test。CC BY-NC 4.0，用户 2026-12-01 确认可用于训练。
+        WorldSpeech train 的 zh_tw 和 7 个英语议会逐段重新定文本（en_pk 不用：Qwen 与数据集自带 ASR 之间也对不上，多数不是英语）。官方文本是会议记录（编辑稿，不是逐字稿）。每段用 Qwen3-ASR-1.7B（英文 en、中文 zh）转写，两边统一写法后比（英文用 whisper 规整器后的 WER；中文繁转简、阿拉伯数字、去单字语气词、无调拼音后的 CER）：官方与 Qwen ≤10% 用官方文本（metadata.text_source official）；否则 Qwen 与数据集自带 ASR 转写 ≤10% 改用 Qwen 文本（qwen3-asr，metadata.official_text 留官方原文）；都不过的丢。门槛在每配置 1,000–2,000 段的试跑上定：官方 vs Qwen 中位 7–23%，Qwen vs 自带 ASR 中位 0–6%。抽看各 20 条：改用 Qwen 的都更贴近实际说的话（专名偶尔听错）；丢弃多是官方文本只覆盖音频的一部分或 Qwen 听错，zh_tw 的丢弃 12-02 另用 FireRedASR2-AED 整段照实转写核对：数据集自带 ASR 只转写官方文本覆盖的部分，并且也删口头词，所以官方文本只覆盖音频一部分、或 Qwen 照实写出“这个、就是”等口头词时，Qwen 无从确认。Qwen 与 FireRed ≤10% 的改用 Qwen 文本，单列为划分 train_zh_tw_rescue（metadata.firered_vs_qwen、firered_text）。试跑 2,000 段上 FireRed 与 Qwen ≤10% 的比例：官方文本段 95%，改用 Qwen 段 98%，丢弃段 81%。抽看救回的 20 条（差 5–10%）：约一半一字不差，其余有 1–5 字同音字或称谓错，和改用 Qwen 段相当。仍丢的 64.5 h 抽看 20 条，约 6 条其实可用。另丢解码失败、Qwen 循环输出和 zh_tw 完全重复的音频（87.5 h）。保留 / train 总时长（h）：en_us 2,779.2 / 3,525.5（其中官方文本 2,171.1），en_au 491.6 / 540.0，en_nz 376.2 / 413.7，en_zm 228.8 / 276.8，en_ke 129.5 / 162.4，en_sl 72.6 / 97.2，en_jm 8.0 / 9.1，zh_tw 898.0 / 1,370.2（其中官方文本 224.7），另救回 276.6（train_zh_tw_rescue 66,863 段，其中 FireRed 与 Qwen ≤5% 的 181.5 h）。按段长各档保留比例相近；丢弃集中在数据集 CER 高的段（en_us CER <0.1 保留 88%，0.2–0.3 保留 44%）。文本：英文按规则 2 标点集合确定性规整，词不改（去掉会议记录里的 HH:MM:SS 时间戳、国会记录的 `` '' 引号和分数里的反斜杠、Qwen 的星号斜体；含非拉丁字母的段丢）；中文繁转简，规则 7（空格）、5（字母连写，A.P.P. 写作 APP）、9（阿拉伯数字，Qwen 写的“四十percent”记作 40%），句末补句号。音频是版本目录 audio/<cfg>/ 下每段原始 Ogg Opus（24 kHz，单声道或双声道，见音频索引 channels）。test 与 train 共用源录音，不用 test。CC BY-NC 4.0，用户 2026-12-01 确认可用于训练。
       source: worldspeech@hf-b76b85395039
-      method: official vs Qwen3-ASR <= 10 keeps the official record; else Qwen3-ASR vs dataset ASR <= 10 uses Qwen3-ASR; else drop
+      method: official vs Qwen3-ASR <= 10 keeps the official record; else Qwen3-ASR vs dataset ASR <= 10 uses Qwen3-ASR; else drop; for zh_tw drops, Qwen3-ASR vs FireRedASR2-AED <= 10 uses Qwen3-ASR (split train_zh_tw_rescue)
       training_exclusions: exclude_records exclude-records-eval-isolation.txt in this version directory (train_exclude_records, 11 segments, eval isolation)
-      eval_isolation: 同句规则（check_text.py，amphion-eval 0b0aa08 内置评测集）8 个划分都是 0 条；按词包含检查（英文 6–12 词的评测句整句出现，或 ≥13 词的评测句有连续 13 词相同；参照另加 TED-LIUM、Earnings-21/22 整通文本）英文 7 个划分命中 480 处：≥13 词 12 处 / 11 段都是议员引用名言（里根、杰斐逊、James Baldwin、“sticks and stones”）或在会上朗读穆勒报告（MLS 测试集有该报告的有声书），登记为排除名单；6–12 词 468 处是口语套话（that is why I am here、what are we going to do），不排除。zh_tw 按字包含检查（8–19 字整句出现，或 ≥20 字有连续 20 字相同）命中 159 处，全部 8–19 字（好那我们来看一下、所以这就是为什么、我也不知道为什么等套话，其中 96 处对上 ntuml2021），不排除。
+      eval_isolation: 同句规则（check_text.py，amphion-eval 0b0aa08 内置评测集）8 个划分都是 0 条；按词包含检查（英文 6–12 词的评测句整句出现，或 ≥13 词的评测句有连续 13 词相同；参照另加 TED-LIUM、Earnings-21/22 整通文本）英文 7 个划分命中 480 处：≥13 词 12 处 / 11 段都是议员引用名言（里根、杰斐逊、James Baldwin、“sticks and stones”）或在会上朗读穆勒报告（MLS 测试集有该报告的有声书），登记为排除名单；6–12 词 468 处是口语套话（that is why I am here、what are we going to do），不排除。zh_tw 按字包含检查（8–19 字整句出现，或 ≥20 字有连续 20 字相同）命中 159 处，全部 8–19 字（好那我们来看一下、所以这就是为什么、我也不知道为什么等套话，其中 96 处对上 ntuml2021），不排除。train_zh_tw_rescue：同句规则 0 条；按字包含命中 51 处，全部 8–19 字套话（好那我们来看一下 15 处），不排除。
       run_dir: /workspace/workspace/mingdong/data/amphiondata/opensource-label-20261201
       snapshot_date: '2026-12-02'
