@@ -341,8 +341,11 @@ Emilia 英语野外语音（已清洗）
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [eurospeech@hf-7a55bbcee393](../../catalog/eurospeech.yaml#L1) | 3,788.3 | 已登记 | 没有 |
+| [eurospeech@train-label-v1-20261202](../../catalog/eurospeech.yaml#L81) | — | 未登记 | 没有 |
 
 - `eurospeech@hf-7a55bbcee393`：ETH Zurich 发布（NeurIPS 2025 数据集），22 个欧洲国家议会的发言录音，VAD 切成 3–20 秒，再用 ASR 把官方会议记录对齐到 语音段。本地只下了英国议会（uk 配置，英语）：train 888,252 段 3,711.5 h（1,130 场会议）、validation 9,181 段 38.1 h （15 场）、test 9,268 段 38.7 h（12 场），共 3,788.3 h，16 kHz 单声道 WAV。按整场会议划分，三份之间没有共用的源录音。 HF 版实际滤到 CER ≤ 0.30（数据卡写的是 CER < 20%）。文本是 Hansard 编辑过的官方记录，不是逐字转写：human_transcript 与 ASR 结果（asr_transcript）的 CER 中位数约 0.15、WER 中位数约 0.29，训练前建议按 cer 字段再筛或重新清洗。没有说话人 标签。音频按英国议会 PRU 下载与分享条款使用（不是开放许可，使用前核对），文本为 Open Government Licence v3。 其余 21 国没有下载：葡萄牙语由另一条工作线处理，其他语种不在本项目范围内
+- `eurospeech@train-label-v1-20261202`：英国议会（Hansard 编辑稿，与 ASR 的 WER 中位约 0.29）。每段用 Qwen3-ASR-1.7B 转写，与 Hansard 和数据集自带 ASR 转写比：Hansard 与 Qwen 一致的用 Hansard；Hansard 对不上、但 Qwen 与自带 ASR 一致的改用 Qwen 文本（标明来源）；都对不上的丢。门槛先在有人工参照的数据上试跑定。 构建中
+- 含派生版本（与源数据可能重叠）
 
 ### fleurs_en
 
@@ -3828,8 +3831,11 @@ Open ASR 榜公开测试集的 HF 快照
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [worldspeech@hf-b76b85395039](../../catalog/worldspeech.yaml#L1) | 6,741.7 | 已登记 | 没有 |
+| [worldspeech@train-label-v1-20261202](../../catalog/worldspeech.yaml#L239) | — | 未登记 | 没有 |
 
 - `worldspeech@hf-b76b85395039`：ETH Zurich 2026 年发布（NeurIPS 2026），全集 65,072 小时、88 种语言，来自各国议会、公共广播等机构的正式讲话；文本取自 人工转写的会议记录，用 ASR 对齐切段，每段带 CER（对 ASR 结果）、WADA-SNR、DNSMOS，发布时已滤到 CER ≤ 0.30。本地只下了 与本项目相关的 9 个配置，共 6,741.7 小时：zh_tw 台湾立法院 IVOD 1,443.9 h；英语 8 个议会 5,297.7 h，即美国众议院 3,712.1 h、澳大利亚 568.4 h、新西兰 435.7 h、赞比亚 291.3 h、肯尼亚 169.9 h、塞拉利昂 102.3 h、牙买加 9.6 h、 巴基斯坦旁遮普省 8.4 h。24 kHz Ogg Opus，en_us 和 en_pk 为单声道，其余英语为双声道，zh_tw 两者约各半。没有说话人标签。 CER 中位数：美澳新牙约 0.06–0.07，塞拉利昂、赞比亚、肯尼亚 0.14–0.18，巴基斯坦 0.21，zh_tw 0.22，后几者文本与语音 出入较大。已知问题：zh_tw 有完全重复的行（音频和文本都相同），train 31,791 行（135.1 h）、test 1,674 行（7.1 h）， language 字段混用 zh 和 Mandarin Chinese (Taiwan) 两种写法；zh_tw 367 行、英语 7 行音频被截断（标称 20 s，实际只有 1–8 KB，无法解码），统计时长时不计；en_au、en_nz 的 segment_id 不唯一（不同音频共用编号）。各配置 test 的源录音 几乎都也出现在 train 中（zh_tw 9,406 个中有 9,196 个），是按片段而不是按会话划分，不能当独立评测集。yue_hk 与已登记的 legco_speech 同源，没有下载；es、pt 由另一条工作线处理，其余语种不在范围内。CC BY-NC 4.0，不能商用，各来源条款更严时 以来源为准
+- `worldspeech@train-label-v1-20261202`：台湾立法院中文（zh_tw）和 8 个英语议会。文本是官方会议记录（编辑稿，不是逐字稿）。每段用 Qwen3-ASR-1.7B 转写，与官方文本和数据集自带 ASR 转写比：官方文本与 Qwen 一致的用官方文本；官方文本对不上、但 Qwen 与自带 ASR 一致的改用 Qwen 文本（标明来源）；都对不上的丢。门槛先在有人工参照的数据上试跑定。中文繁转简、去分词空格，按训练文本规范终版规则处理。test 与 train 共用源录音，只用 train。 构建中
+- 含派生版本（与源数据可能重叠）
 
 ### wutheringwaves
 
