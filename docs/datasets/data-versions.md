@@ -3011,6 +3011,18 @@ Open ASR 榜公开测试集的 HF 快照
 - `opendatalab_multilingual@computer-2-20261009`：OpenDataLab 多语言语音识别数据，8 个语种（ar 阿拉伯语、cs 捷克语、hu 匈牙利语、ko 韩语、ru 俄语、sr 塞尔维亚语、th 泰语、vi 越南语），每语种约 1000 小时。16 kHz 单声道 WAV 切片，每个语种一份 JSONL 清单（id、audio.path/duration/snr、text.content/lang、pjwk_cates 内容分类）。清单中 audio.path 相对于本版本目录。不分 train/dev/test
 - 含派生版本（与源数据可能重叠）
 
+### opendialog
+
+网络真实音频中挖出的中英双人对话（OpenDialog）
+
+语言：en、zh · 任务：语音识别、带说话人标注的语音识别、说话人分段与归属
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [opendialog@hf-be9e48fbc34b](../../catalog/opendialog.yaml#L1) | 6,832.5 | 已登记 | 没有 |
+
+- `opendialog@hf-be9e48fbc34b`：小米 k2-fsa 团队（ZipVoice-Dialog 论文）从大规模网络真实音频中挖掘的双人口语对话：经人声检测、转写和多阶段筛选得到对话片段，共 1,045,350 段、6,832.5 小时， 其中英语 766,628 段 5,073.9 小时、中文 278,722 段 1,758.6 小时，每段 1–30 秒。manifest.en.jsonl、manifest.zh.jsonl 每行一段 24 kHz mp3 对话，给出带 [S1]/[S2] 说话人标记的自动转写（不是人工转写）和 DNSMOS 分；音频打包在 audio/en 的 77 个、audio/zh 的 28 个 tar 里。按条目 id 前缀看来源：英语 YouTube 3,873.5 h、 B 站 948.5 h、喜马拉雅 251.9 h（抽样里有动画片配音）；中文喜马拉雅 1,450.1 h、B 站 289.7 h、YouTube 18.8 h。论文未另写来源。英语 tar 里另有 35 个文件不在清单中。 ModelScope 有同名镜像。CC BY-NC 4.0
+
 ### real_t
 
 真实会议目标说话人提取评测（REAL-T）

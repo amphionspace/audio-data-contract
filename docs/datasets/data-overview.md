@@ -1,6 +1,6 @@
 # 数据总览
 
-当前登记 **291 个数据集**；另有 **39 个下载来源声明**和 **1 个训练混合配方**。登记不代表本机文件已齐备。
+当前登记 **292 个数据集**；另有 **38 个下载来源声明**和 **1 个训练混合配方**。登记不代表本机文件已齐备。
 
 时长取单个版本的最大值，不跨版本相加；≈ 为参考表或估算值，— 为暂无完整时长。各版本的时长、说明、COS 地址和质量证据见[版本明细](data-versions.md)。
 
@@ -213,6 +213,7 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [ntuml2021](data-versions.md#ntuml2021) | en、zh | 语音识别、语码转换语音识别、speech_translation | 21.5 | 台大机器学习课中英混说讲课（ML2021） | 没有 |
 | [open_asr_leaderboard](data-versions.md#open_asr_leaderboard) | de、en、es、fr、it、nl、pt、zh | 语音识别 | — | Open ASR 榜公开测试集的 HF 快照 | 部分版本：`备份桶:audio-data-contract/datasets/open_asr_leaderboard/` |
 | [opendatalab_multilingual](data-versions.md#opendatalab_multilingual) | ar、cs、hu、ko、ru、sr、th、vi | 语音识别 | 8,588.2 | 8 个语种的语音识别数据（OpenDataLab） | 部分版本：`备份桶:computer-2/audio/`（原始数据）、`备份桶:opendatalab-multilingual/`（原始数据） |
+| [opendialog](data-versions.md#opendialog) | en、zh | 语音识别、带说话人标注的语音识别、说话人分段与归属 | 6,832.5 | 网络真实音频中挖出的中英双人对话（OpenDialog） | 没有 |
 | [real_t](data-versions.md#real_t) | en、zh | 目标说话人语音识别 | 11.3 | 真实会议目标说话人提取评测（REAL-T） | 没有 |
 | [retention_replay](data-versions.md#retention_replay) | ar、de、fr、it、ja、ko、nl、pt、ru | 语音识别 | — | 原版 Qwen3-ASR 标注的多语种保持数据 | 没有 |
 | [sot_many_speaker_word_zh_en](data-versions.md#sot_many_speaker_word_zh_en) | en、zh | 带说话人标注的语音识别 | 2,128.0 | — | 没有 |
@@ -363,7 +364,6 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [multitalk_pt](../../catalog/multitalk.yaml#L1) | hf-8196ea3cadda | zh、en | 带说话人标注的语音识别 |
 | [nptel2020](../../catalog/nptel2020.yaml#L1) | zenodo-2021-03 | en | 语音识别 |
 | [omnilingual-asr-corpus](../../catalog/download_queue.yaml#L225) | hf-8648ba894637 | multi | 语音识别 |
-| [opendialog](../../catalog/opendialog.yaml#L1) | hf-be9e48fbc34b | en、zh | 语音识别、说话人分段与归属、带说话人标注的语音识别 |
 | [peoples_speech](../../catalog/peoples_speech.yaml#L1) | hf-f10597c5d3d3 | en | 语音识别 |
 | [reazonspeech](../../catalog/download_queue.yaml#L274) | hf-0df78f991f6a | ja | 语音识别 |
 | [sada](../../catalog/sada.yaml#L1) | hf-094fe2c0fe4b | ar | 语音识别 |
