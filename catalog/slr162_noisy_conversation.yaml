@@ -56,7 +56,6 @@
     integrity_method: zip CRC test of all 192 members and full WAV header read; sha256 computed locally because OpenSLR publishes no checksum
     local_scan_date: '2026-12-01'
 
-# 占位登记：嘈杂多人英文对话的说话人日志伪标签，2026-12-01 开始，开源数据打标线（amphiondata-58）。构建中，进度见状态文件。
 - schema_version: dataset-catalog/2.0
   dataset_id: slr162_noisy_conversation
   version: train-label-v1-20261201
@@ -72,18 +71,65 @@
       kind: dataset-state
       root_alias: slr162_noisy_conversation
       relative_path: versions/train-label-v1-20261201/state.json
+    - name: train_120s-audio-index
+      kind: audio-index
+      root_alias: slr162_noisy_conversation
+      relative_path: versions/train-label-v1-20261201/slr162_noisy_conversation-train-audio-index.jsonl.gz
+      expected_bytes: 1371
+      sha256: 3578373896afaabc78cbc88691f60d7fadb3f974ffa4fdbb6f61b0ab5844e148
+      metadata:
+        record_count: 176
+        description: cut_id → 版本目录 audio16k/ 下每段 16 kHz 单声道 FLAC
+    - name: train_120s-records
+      kind: audio-records
+      root_alias: slr162_noisy_conversation
+      relative_path: versions/train-label-v1-20261201/slr162_noisy_conversation-train_120s.jsonl.gz
+      expected_bytes: 45397
+      sha256: 3b3c1035df2f2428a563de9d2531fcec15927f4a07d9a60f3fcc34477d9a00c5
+      metadata:
+        record_count: 176
+    - name: audit
+      kind: json-metadata
+      root_alias: slr162_noisy_conversation
+      relative_path: versions/train-label-v1-20261201/audit.json
+      expected_bytes: 985
+      sha256: 760855733a3b813b90d0894bcdc17da71eab5ed504104039fc7b4eb739b7f587
+      metadata:
+        description: window-export 统计
+    - name: record_index
+      kind: lance-record-index
+      root_alias: slr162_noisy_conversation
+      relative_path: versions/train-label-v1-20261201/record_index/index.json
+      expected_bytes: 769
+      sha256: ac5793faa1f5589b2455343e7c03a4b23c520d2e34a0dccc1dcdc43d191faaf5
+      metadata:
+        snapshot_version: 13
+        rows: 176
+        schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
   splits:
-    train:
+    train_120s:
       artifacts:
-        preparation_state:
-          - preparation_state
+        records:
+          - train_120s-records
+        audio_index:
+          - train_120s-audio-index
+        records_lance:
+          - record_index
+      statistics:
+        records: 176
+        duration_hours: 0.939
+        duration_basis: sum of record audio_slots durations
+        speaker_count: {'1': 20, '2': 151, '3': 5}
       provenance:
-        preparation_status: building
+        training_use: train
   provenance:
-    preparation_status: building
+    preparation_status: prepared
     owner: mingdong
     summary: 嘈杂多人英文对话的说话人日志伪标签
     description: >-
-      上游没有转写。本地 MOSS-Transcribe-Diarize 0.9B 打说话人和文本，Qwen3-ASR-1.7B 英文整窗核对；噪声和重叠重，可能大部分不能用，按核对结果决定是否转正。 构建中。
+      OpenSLR 162（本科生项目录制的嘈杂多人英文对话，189 段、每段约 20 秒，audio_189.wav 只有文件头，已跳过）。MOSS-Transcribe-Diarize 0.9B 打说话人和文本，每段整段作为一个窗口用 Qwen3-ASR-1.7B 核对（WER ≤15）：保留 176 段 / 0.94 h。说话人没有独立核对。文本按规则 2 标点集合确定性规整。
     source: slr162_noisy_conversation@openslr-162
+    method: moss-0.9b + qwen3-asr window check (wer<=15); en-v1 marks
+    eval_isolation: 同句规则（scripts/eval_overlap/check_text.py，amphion-eval 0b0aa08 内置评测集 353,097 条参考）0 条；长窗口包含检查（≥13 词连续相同，另加榜单 TED-LIUM 和 Earnings-21/22 整场参考）0 条；6–12 词短句命中 0 处，都是口语套话，不排除
     run_dir: /workspace/workspace/mingdong/data/amphiondata/opensource-label-20261201
+    snapshot_date: '2026-12-02'

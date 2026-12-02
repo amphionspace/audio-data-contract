@@ -59,7 +59,6 @@
       integrity: verified
       local_scan_date: '2026-11-13'
 
-  # 占位登记：Open Yap 按音轨核对的英文对话说话人文本，2026-12-01 开始，开源数据打标线（amphiondata-58）。构建中，进度见状态文件。
   - schema_version: dataset-catalog/2.0
     dataset_id: open_yap
     version: train-label-v1-20261201
@@ -75,18 +74,73 @@
         kind: dataset-state
         root_alias: open_yap
         relative_path: versions/train-label-v1-20261201/state.json
+      - name: train-audio-index
+        kind: audio-index
+        root_alias: open_yap
+        relative_path: versions/train-label-v1-20261201/audio-index.jsonl.gz
+        expected_bytes: 631
+        sha256: 197622c8344f46ced41c1ff745ad2978ad281d9052ee5e9b1ce372eca3230259
+        metadata:
+          record_count: 16
+          description: cut_id → 版本目录 audio16k_mix/ 下的 16 kHz 单声道混音（两条音轨相加，峰值限幅 0.99）
+      - name: train-records
+        kind: audio-records
+        root_alias: open_yap
+        relative_path: versions/train-label-v1-20261201/records/train.jsonl.gz
+        expected_bytes: 374803
+        sha256: 24809d34d1ebfa02b8707a869b5734b5ff8e26f03597a41c3dc07f730a5532f0
+        metadata:
+          record_count: 300
+      - name: window_verdicts
+        kind: jsonl-metadata
+        root_alias: open_yap
+        relative_path: versions/train-label-v1-20261201/window_verdicts.jsonl.gz
+        expected_bytes: 2999
+        sha256: defaa15df4b23448e2029ca7dd2259ff8ce55eff9300f12b2293f8d8733b3236
+        metadata:
+          description: 每个检查窗口的不一致率 agg 和去留原因
+      - name: export_stats
+        kind: json-metadata
+        root_alias: open_yap
+        relative_path: versions/train-label-v1-20261201/stats.json
+        expected_bytes: 165
+        sha256: 5b3987984f8f60cb0ffdebb1706186d1bc1f60792b79d261aaa5536f1321ca74
+        metadata:
+          description: 导出统计
+      - name: record_index
+        kind: lance-record-index
+        root_alias: open_yap
+        relative_path: versions/train-label-v1-20261201/record_index/index.json
+        expected_bytes: 737
+        sha256: 66c3e9d3e0c639a761f3d822b05f0362a833763a85698d8839cb0f3e5d6a2e04
+        metadata:
+          snapshot_version: 13
+          rows: 300
+          schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
     splits:
       train:
         artifacts:
-          preparation_state:
-            - preparation_state
+          records:
+            - train-records
+          audio_index:
+            - train-audio-index
+          records_lance:
+            - record_index
+        statistics:
+          records: 300
+          duration_hours: 8.769
+          duration_basis: sum of record audio_slots durations
+          speaker_count: {'1': 2, '2': 298}
         provenance:
-          preparation_status: building
+          training_use: train
     provenance:
-      preparation_status: building
+      preparation_status: prepared
       owner: mingdong
       summary: Open Yap 按音轨核对的英文对话说话人文本
       description: >-
-        每人一条音轨，说话人按音轨定。以 120 秒窗口为单位，每条音轨整窗用 Qwen3-ASR-1.7B（en）转写，与上游 Deepgram Nova-3 词级转写统一写法（whisper 规整器）后比对，门槛先在有人工参照的数据上定。通过的窗口两轨混成 16 kHz 单声道。 构建中。
+        Open Yap 1K 公开样本（16 段、8.92 h，每人一条音轨）。说话人按音轨定；上游 Deepgram Nova-3 词级转写按 0.6 秒间隔拼成语句，在两轨都没人说话的停顿处切 30–120 秒窗口，每条音轨只取本人发言片段拼起来用 Qwen3-ASR-1.7B 转写比对，窗口内总编辑数 / 参照词数 ≤30% 保留：300 窗全部通过（中位 5%，p99 15%）。文本按规则 2 标点集合确定性规整。整窗用长静音时 Qwen 会编句子，所以核对用裁剪拼接的音频。样本附带请求：不要识别说话人、不要克隆具体某人的声音。
       source: open_yap@hf-a08b1c80e501
+      method: per-track own-span Qwen3-ASR check, agg<=30; en-v1 marks
+      eval_isolation: 同句规则（scripts/eval_overlap/check_text.py，amphion-eval 0b0aa08 内置评测集 353,097 条参考）0 条；长窗口包含检查（≥13 词连续相同，另加榜单 TED-LIUM 和 Earnings-21/22 整场参考）0 条；6–12 词短句命中 16 处，都是口语套话，不排除
       run_dir: /workspace/workspace/mingdong/data/amphiondata/opensource-label-20261201
+      snapshot_date: '2026-12-02'
