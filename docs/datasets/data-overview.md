@@ -1,6 +1,6 @@
 # 数据总览
 
-当前登记 **293 个数据集**；另有 **37 个下载来源声明**和 **1 个训练混合配方**。登记不代表本机文件已齐备。
+当前登记 **294 个数据集**；另有 **36 个下载来源声明**和 **1 个训练混合配方**。登记不代表本机文件已齐备。
 
 时长取单个版本的最大值，不跨版本相加；≈ 为参考表或估算值，— 为暂无完整时长。各版本的时长、说明、COS 地址和质量证据见[版本明细](data-versions.md)。
 
@@ -86,6 +86,7 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [voicebank_demand](data-versions.md#voicebank_demand) | en | speech_enhancement | 10.0 | 语音增强标准集（VoiceBank-DEMAND） | 没有 |
 | [voices](data-versions.md#voices) | en | 语音识别 | 27.9 | 真实房间外放的英文远场评测（VOiCES） | 没有 |
 | [voxpopuli_en](data-versions.md#voxpopuli_en) | en | 语音识别 | 532.5 | VoxPopuli 英语欧洲议会发言 | 没有 |
+| [voxpopuli_unlabelled_en](data-versions.md#voxpopuli_unlabelled_en) | en | 语音识别 | 28,127.5 | 欧洲议会英语会议录音无标注（VoxPopuli） | 没有 |
 
 ## 中文及粤语数据
 
@@ -372,7 +373,6 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [svq](../../catalog/svq.yaml#L1) | hf-74f17ec92f06 | ar、bn、en、fi、gu、hi、id、ja、kn、ko、ml、mr、ru、sw、ta、te、ur | 语音识别 |
 | [tagarela](../../catalog/tagarela.yaml#L1) | hf-a66648fc4938 | pt | 语音识别、语音合成 |
 | [unsupervised_peoples_speech](../../catalog/unsupervised_peoples_speech.yaml#L1) | hf-d917e17e86f6 | en | 语音识别 |
-| [voxpopuli_unlabelled_en](../../catalog/voxpopuli_unlabelled_en.yaml#L1) | fair-v1 | en | 语音识别 |
 | [waxal_tts](../../catalog/waxal_tts.yaml#L1) | hf-5f4d8ca24f2b | ach、bau、ewe、fat、ful、hau、ibo、kik、lug、luo、nyn、pcm、swa、twi、yor | 语音合成 |
 | [yo_cpt_kk](../../catalog/yo_cpt.yaml#L41) | hf-a8c2d1a23de4 | kk | 语音合成、语音识别 |
 | [yo_cpt_ru](../../catalog/yo_cpt.yaml#L1) | hf-f2f92c5ecf6b | ru | 语音合成、语音识别 |

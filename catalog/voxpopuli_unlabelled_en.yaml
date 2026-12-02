@@ -1,6 +1,6 @@
 - schema_version: dataset-catalog/2.0
   dataset_id: voxpopuli_unlabelled_en
-  version: fair-v1
+  version: fair-v2
   languages:
     - en
   tasks:
@@ -10,14 +10,30 @@
     - name: source
       kind: source-directory
       root_alias: voxpopuli_unlabelled_en
-      relative_path: source/fair-v1
+      relative_path: source/fair-v2
+      metadata:
+        file_count: 24
+        expected_bytes: 409806438400
+        tree_sha256: 9b99a1dd28bf5fec83d0d8989a5f575ec8ce8a4a089d88ba7dace04967cf4371
+    - name: download_state
+      kind: dataset-state
+      root_alias: voxpopuli_unlabelled_en
+      relative_path: versions/fair-v2/download_state/state.json
+      expected_bytes: 980
+      sha256: c99849202cb2bb5fb76e8bbd17e6514d9ca2fd545b3a8e547c048540e3e39498
   splits:
     all:
       artifacts:
         source:
           - source
+      statistics:
+        count: 22107
+        duration_hours: 28127.4683
+        duration_basis: soundfile header duration of every .ogg member of the 24 tars (en_<year>.tar 9,865 files / 5,248.0439 h, en_<year>_2.tar 12,242 files / 22,879.4244 h); member names are unique across tars; these are unsegmented session recordings, so the total is above the 24.1K h VAD-segmented figure in the VoxPopuli README
+        sample_formats:
+          1ch/16000Hz/OGG_VORBIS: 22107
   provenance:
-    summary: 欧洲议会英语原声无标注（VoxPopuli）
+    summary: 欧洲议会英语会议录音无标注（VoxPopuli）
     source: Meta FAIR download server
     source_id: facebookresearch/voxpopuli
     url: https://github.com/facebookresearch/voxpopuli
@@ -25,11 +41,14 @@
     release_date: '2021-01-02'
     license:
       - cc0-1.0
-    inventory_status: download_planned
     description: >-
-      VoxPopuli 的无标注部分中英语子集：2009–2020 年欧洲议会全体会议的英语原声发言，约 24,100 小时，按年份分为 12 个
-      tar（dl.fbaipublicfiles.com/voxpopuli/audios/en_<年>.tar，每个 5.1–8.5 GB，合计 77,853,030,400 字节，服务器未公布哈希）。已登记的
-      voxpopuli_en 是同一来源有官方转写对齐的 train 部分（522.6 小时）；这部分没有转写，是同一来源的更大量真实会场语音。CC0。
-    download_scope: 12 per-year English unlabelled audio tars en_2009.tar to en_2020.tar
-    expected_download_files: 12
-    expected_download_bytes: 77853030400
+      VoxPopuli 无标注部分的英语 en_v2 子集：2009–2020 年欧洲议会会议的英语音轨，整场录音、未切分，16 kHz 单声道 ogg。共 22,107 个文件、28,127.5 小时：en_<年>.tar
+      12 个，全是全体会议（PLENARY），9,865 个 5,248.0 小时；en_<年>_2.tar 12 个，以委员会会议（COMMITTEE 8,619 个）和特别会议（SPECIAL 3,618 个）为主，12,242 个
+      22,879.4 小时，两组之间没有重名文件。VoxPopuli README 给的 en_v2 24.1K 小时是按 VAD 切分后的时长。没有转写。已登记的 voxpopuli_en 是同一来源有官方转写对齐的
+      train 部分（522.6 小时）。CC0。
+    download_scope: VoxPopuli en_v2 unlabelled subset, 24 per-year tars en_2009.tar..en_2020.tar and en_2009_2.tar..en_2020_2.tar from dl.fbaipublicfiles.com/voxpopuli/audios/
+    expected_download_files: 24
+    expected_download_bytes: 409806438400
+    integrity: verified
+    integrity_method: md5 per tar from the server's x-amz-meta-s3cmd-attrs upload metadata (the server publishes no checksum file)
+    local_scan_date: '2026-12-02'

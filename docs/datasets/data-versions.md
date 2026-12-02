@@ -961,6 +961,18 @@ VoxPopuli 英语欧洲议会发言
 - `voxpopuli_en@hf-42f01879c780-final-v3-20261125-kd-pool-v2-20261130-musci-kd-v2-20261130`：A 线序列级蒸馏第二批：voxpopuli_en@hf-42f01879c780-final-v3-20261125-kd-pool-v2-20261130 标注池，目标换成 Musci 的贪心解码（与参考的榜单归一化 WER > 0.3 的丢弃，按 A 线去重清单排除），音频不变
 - 含派生版本（与源数据可能重叠）
 
+### voxpopuli_unlabelled_en
+
+欧洲议会英语会议录音无标注（VoxPopuli）
+
+语言：en · 任务：语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [voxpopuli_unlabelled_en@fair-v2](../../catalog/voxpopuli_unlabelled_en.yaml#L1) | 28,127.5 | 已登记 | 没有 |
+
+- `voxpopuli_unlabelled_en@fair-v2`：VoxPopuli 无标注部分的英语 en_v2 子集：2009–2020 年欧洲议会会议的英语音轨，整场录音、未切分，16 kHz 单声道 ogg。共 22,107 个文件、28,127.5 小时：en_<年>.tar 12 个，全是全体会议（PLENARY），9,865 个 5,248.0 小时；en_<年>_2.tar 12 个，以委员会会议（COMMITTEE 8,619 个）和特别会议（SPECIAL 3,618 个）为主，12,242 个 22,879.4 小时，两组之间没有重名文件。VoxPopuli README 给的 en_v2 24.1K 小时是按 VAD 切分后的时长。没有转写。已登记的 voxpopuli_en 是同一来源有官方转写对齐的 train 部分（522.6 小时）。CC0
+
 ## 中文及粤语数据
 
 ### 3dspeaker
