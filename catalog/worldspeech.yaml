@@ -234,3 +234,35 @@
       expected_download_bytes: 195607375777
       integrity: verified
       local_scan_date: '2026-11-16'
+
+  # 占位登记：WorldSpeech 议会发言按音频核对的训练文本，2026-12-01 开始，开源数据打标线（amphiondata-58）。构建中，进度见状态文件。
+  - schema_version: dataset-catalog/2.0
+    dataset_id: worldspeech
+    version: train-label-v1-20261202
+    languages:
+      - zh
+      - en
+    tasks:
+      - asr
+    aliases: []
+    derived_from: worldspeech@hf-b76b85395039
+    artifacts:
+      - name: preparation_state
+        kind: dataset-state
+        root_alias: worldspeech
+        relative_path: versions/train-label-v1-20261202/state.json
+    splits:
+      train:
+        artifacts:
+          preparation_state:
+            - preparation_state
+        provenance:
+          preparation_status: building
+    provenance:
+      preparation_status: building
+      owner: mingdong
+      summary: WorldSpeech 议会发言按音频核对的训练文本
+      description: >-
+        台湾立法院中文（zh_tw）和 8 个英语议会。文本是官方会议记录（编辑稿，不是逐字稿）。每段用 Qwen3-ASR-1.7B 转写，与官方文本和数据集自带 ASR 转写比：官方文本与 Qwen 一致的用官方文本；官方文本对不上、但 Qwen 与自带 ASR 一致的改用 Qwen 文本（标明来源）；都对不上的丢。门槛先在有人工参照的数据上试跑定。中文繁转简、去分词空格，按训练文本规范终版规则处理。test 与 train 共用源录音，只用 train。 构建中。
+      source: worldspeech@hf-b76b85395039
+      run_dir: /workspace/workspace/mingdong/data/amphiondata/opensource-label-20261201
