@@ -57,7 +57,6 @@
     integrity_method: pinned upstream LFS sha256 per file (git blob sha1 for the small non-LFS files)
     local_scan_date: '2026-12-01'
 
-# 占位登记：DataHive 按声道核对的英文通话说话人文本，2026-12-01 开始，开源数据打标线（amphiondata-58）。构建中，进度见状态文件。
 - schema_version: dataset-catalog/2.0
   dataset_id: datahive_en_conversations
   version: train-label-v1-20261201
@@ -73,18 +72,73 @@
       kind: dataset-state
       root_alias: datahive_en_conversations
       relative_path: versions/train-label-v1-20261201/state.json
+    - name: train-audio-index
+      kind: audio-index
+      root_alias: datahive_en_conversations
+      relative_path: versions/train-label-v1-20261201/audio-index.jsonl.gz
+      expected_bytes: 833
+      sha256: 7d939ade3c35f47b5846447622b69780d4b303ba5b12082d9b11d6000cdd8b4e
+      metadata:
+        record_count: 34
+        description: cut_id → 版本目录 audio16k_mix/ 下的 16 kHz 单声道混音（主叫、被叫两声道相加，峰值限幅 0.99）
+    - name: train-records
+      kind: audio-records
+      root_alias: datahive_en_conversations
+      relative_path: versions/train-label-v1-20261201/records/train.jsonl.gz
+      expected_bytes: 90272
+      sha256: 970ec2e5d709971292eeeb3da094e2457f4b23c3dd910c6467120e406c4b507b
+      metadata:
+        record_count: 108
+    - name: window_verdicts
+      kind: jsonl-metadata
+      root_alias: datahive_en_conversations
+      relative_path: versions/train-label-v1-20261201/window_verdicts.jsonl.gz
+      expected_bytes: 1453
+      sha256: f4d69b679f9809a775490a1767efd859c140ba757ceab1a0eacfa546fcf8013e
+      metadata:
+        description: 每个检查窗口的不一致率 agg 和去留原因
+    - name: export_stats
+      kind: json-metadata
+      root_alias: datahive_en_conversations
+      relative_path: versions/train-label-v1-20261201/stats.json
+      expected_bytes: 197
+      sha256: cee1ebfdeed05172af1591996e6df1067cbe4e208fe1a216f6e2a5406a67af97
+      metadata:
+        description: 导出统计
+    - name: record_index
+      kind: lance-record-index
+      root_alias: datahive_en_conversations
+      relative_path: versions/train-label-v1-20261201/record_index/index.json
+      expected_bytes: 754
+      sha256: ff3f56b261622da122f4cb4828017edcb7095adf6c194e7e16e5329cc0a68407
+      metadata:
+        snapshot_version: 13
+        rows: 108
+        schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
   splits:
     train:
       artifacts:
-        preparation_state:
-          - preparation_state
+        records:
+          - train-records
+        audio_index:
+          - train-audio-index
+        records_lance:
+          - record_index
+      statistics:
+        records: 108
+        duration_hours: 2.707
+        duration_basis: sum of record audio_slots durations
+        speaker_count: {'2': 108}
       provenance:
-        preparation_status: building
+        training_use: train
   provenance:
-    preparation_status: building
+    preparation_status: prepared
     owner: mingdong
     summary: DataHive 按声道核对的英文通话说话人文本
     description: >-
-      主叫左声道、被叫右声道，说话人按声道定。以 120 秒窗口为单位，每个声道整窗用 Qwen3-ASR-1.7B（en）转写，与上游带时间的机器转写统一写法后比对，门槛先在有人工参照的数据上定。通过的窗口两声道混成 16 kHz 单声道。 构建中。
+      DataHive 英文熟人通话公开样本（36 通、5.03 h，主叫左声道、被叫右声道）。说话人按声道定；在两声道都没人说话的停顿（≥0.3 秒）处切 30–120 秒窗口，每个声道只取本人发言片段（上游时间前后各留 0.2 秒）拼起来用 Qwen3-ASR-1.7B 转写，与上游机器转写按 whisper 规整器统一写法后比，窗口内总编辑数 / 参照词数 ≤30% 的整窗保留。被拒 6 窗多为上游漏句或写错（抽看 6 条约 4 条）。上游把短附和语认成俄语、印地语、日语、中文等写法的 20 窗整窗去掉。文本按训练文本规范规则 2 的标点集合做确定性规整，词不改。停顿太少切不出窗口的约 1.6 h 没有用上。音频为两声道相加的单声道混音。
     source: datahive_en_conversations@hf-4406150157ea
+    method: per-channel own-span Qwen3-ASR check, agg<=30; en-v1 marks
+    eval_isolation: 同句规则（scripts/eval_overlap/check_text.py，amphion-eval 0b0aa08 内置评测集 353,097 条参考）0 条；长窗口包含检查（≥13 词连续相同，另加榜单 TED-LIUM 和 Earnings-21/22 整场参考）0 条；6–12 词短句命中 5 处，都是口语套话，不排除
     run_dir: /workspace/workspace/mingdong/data/amphiondata/opensource-label-20261201
+    snapshot_date: '2026-12-02'

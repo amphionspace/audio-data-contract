@@ -61,7 +61,6 @@
     integrity_method: pinned upstream LFS sha256 per file
     local_scan_date: '2026-11-27'
 
-# 占位登记：马里兰议会听证 ROVER 伪标签清洗版，2026-12-01 开始，开源数据打标线（amphiondata-58）。构建中，进度见状态文件。
 - schema_version: dataset-catalog/2.0
   dataset_id: maryland_bill_hearings
   version: train-label-v1-20261201
@@ -76,18 +75,64 @@
       kind: dataset-state
       root_alias: maryland_bill_hearings
       relative_path: versions/train-label-v1-20261201/state.json
+    - name: train-audio-index
+      kind: audio-index
+      root_alias: maryland_bill_hearings
+      relative_path: versions/train-label-v1-20261201/audio-index.jsonl.gz
+      expected_bytes: 33291
+      sha256: ed4432b3cfc2a4a71457084c7a1115bb88e638bcd155ba2419a107cb7aeb358f
+      metadata:
+        record_count: 2531
+        description: cut_id → 版本目录 audio/ 下每段的 16 kHz 单声道 FLAC（从 parquet 取出，含 human 段）
+    - name: train-records
+      kind: audio-records
+      root_alias: maryland_bill_hearings
+      relative_path: versions/train-label-v1-20261201/records/train.jsonl.gz
+      expected_bytes: 1677407
+      sha256: 87476e52f27968a62e8f4de3fcbec55b0ddf1a47087fc7221cf47163b0bfea1e
+      metadata:
+        record_count: 2531
+    - name: export_stats
+      kind: json-metadata
+      root_alias: maryland_bill_hearings
+      relative_path: versions/train-label-v1-20261201/stats.json
+      expected_bytes: 350
+      sha256: 9a984c9313ea041dc19993f82872281b1f0b999c55c506ab9ba7e584012e11d2
+      metadata:
+        description: 导出统计和丢弃的 3 段（两个引擎的 WER）
+    - name: record_index
+      kind: lance-record-index
+      root_alias: maryland_bill_hearings
+      relative_path: versions/train-label-v1-20261201/record_index/index.json
+      expected_bytes: 753
+      sha256: e7ddb5d326e769e9d405ad50691328ef9c4688cbc80d4d36af79b1153905d15a
+      metadata:
+        snapshot_version: 13
+        rows: 2531
+        schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
   splits:
     train:
       artifacts:
-        preparation_state:
-          - preparation_state
+        records:
+          - train-records
+        audio_index:
+          - train-audio-index
+        records_lance:
+          - record_index
+      statistics:
+        records: 2531
+        duration_hours: 85.344
+        duration_basis: sum of record audio_slots durations
       provenance:
-        preparation_status: building
+        training_use: train
   provenance:
-    preparation_status: building
+    preparation_status: prepared
     owner: mingdong
     summary: 马里兰议会听证 ROVER 伪标签清洗版
     description: >-
-      只用 auto_3model_rover 的 2,534 段（85.45 h，三家商用模型 ROVER 共识，未经人工核对）。每段（约 2 分钟）整段用 Qwen3-ASR-1.7B 和 whisper-large-v3（en）转写，统一写法（whisper 规整器）后与 ROVER 文本比对；门槛以 human 300 段（10.20 h，人工核对）为参照定。human 300 段不进训练，留作参照。 构建中。
+      只用 auto_3model_rover 的 2,534 段（三家商用模型 ROVER 共识，未经人工核对）。每段约 2 分钟整段用 Qwen3-ASR-1.7B 转写；与 ROVER 差 >10% 的段再用 whisper-large-v3 转写。两个引擎都与 ROVER 差 >15% WER 才丢：丢 3 段。Qwen 在 2 分钟长段上会编出整句（差异最大的 25 段 whisper 几乎都和 ROVER 一致），不能单独作丢弃依据。human 300 段（10 场听证，与 auto 段不同场）不进训练，作参照：Qwen 对人工 WER 中位 3.3%，ROVER 对 Qwen 中位 2.9%。文本按规则 2 标点集合确定性规整。原数据集是评测集，这里只取伪标签部分做训练。
     source: maryland_bill_hearings@hf-0083f57f7d5d
+    method: two-engine check (Qwen3-ASR + whisper both > 15% WER drops); en-v1 marks
+    eval_isolation: 同句规则（scripts/eval_overlap/check_text.py，amphion-eval 0b0aa08 内置评测集 353,097 条参考）0 条；长窗口包含检查（≥13 词连续相同，另加榜单 TED-LIUM 和 Earnings-21/22 整场参考）0 条；6–12 词短句命中 11 处，都是口语套话，不排除
     run_dir: /workspace/workspace/mingdong/data/amphiondata/opensource-label-20261201
+    snapshot_date: '2026-12-02'

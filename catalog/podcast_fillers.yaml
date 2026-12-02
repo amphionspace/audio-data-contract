@@ -57,7 +57,6 @@
     integrity_method: pinned upstream LFS sha256 per file (git blob sha1 for the small non-LFS files)
     local_scan_date: '2026-12-01'
 
-# 占位登记：英语播客整集的说话人日志伪标签，2026-12-01 开始，开源数据打标线（amphiondata-58）。构建中，进度见状态文件。
 - schema_version: dataset-catalog/2.0
   dataset_id: podcast_fillers
   version: train-label-v1-20261201
@@ -73,18 +72,73 @@
       kind: dataset-state
       root_alias: podcast_fillers
       relative_path: versions/train-label-v1-20261201/state.json
+    - name: train_120s-audio-index
+      kind: audio-index
+      root_alias: podcast_fillers
+      relative_path: versions/train-label-v1-20261201/podcast_fillers-train-audio-index.jsonl.gz
+      expected_bytes: 3950
+      sha256: f0bd45671f4a35419395d28bc1fc561739b4ac94cb42dadf62c3acd2aba2ef2d
+      metadata:
+        record_count: 199
+        description: cut_id → 版本目录 audio16k/ 下整集 16 kHz 单声道 FLAC（mp3 双声道下混）
+    - name: train_120s-records
+      kind: audio-records
+      root_alias: podcast_fillers
+      relative_path: versions/train-label-v1-20261201/podcast_fillers-train_120s.jsonl.gz
+      expected_bytes: 6855058
+      sha256: 8630df4dd7bd55ed11c43bab8fbc1ffdd13290d59c32801f8a4b6a28ecb3c83c
+      metadata:
+        record_count: 4901
+    - name: audit
+      kind: json-metadata
+      root_alias: podcast_fillers
+      relative_path: versions/train-label-v1-20261201/audit.json
+      expected_bytes: 1102
+      sha256: 13aaca9c844957810d03492f8ee266294ad6c4aed278e773ee94f7578cb93922
+      metadata:
+        description: window-export 统计
+    - name: excluded_windows
+      kind: jsonl-metadata
+      root_alias: podcast_fillers
+      relative_path: versions/train-label-v1-20261201/excluded-train-windows.jsonl.gz
+      expected_bytes: 54
+      sha256: 72c10a64a188226f08b37f6b44846db655a896bc050658625094836abc8ebdba
+      metadata:
+        description: window-export 排除的窗口
+    - name: record_index
+      kind: lance-record-index
+      root_alias: podcast_fillers
+      relative_path: versions/train-label-v1-20261201/record_index/index.json
+      expected_bytes: 761
+      sha256: a43e02fdf080224f45eb8967015f9d4b75a02b0e081e1a2970cc96b15941e309
+      metadata:
+        snapshot_version: 13
+        rows: 4901
+        schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
   splits:
-    train:
+    train_120s:
       artifacts:
-        preparation_state:
-          - preparation_state
+        records:
+          - train_120s-records
+        audio_index:
+          - train_120s-audio-index
+        records_lance:
+          - record_index
+      statistics:
+        records: 4901
+        duration_hours: 140.848
+        duration_basis: sum of record audio_slots durations
+        speaker_count: {'1': 795, '2': 2839, '3': 1033, '4': 186, '5': 33, '6': 11, '7': 1, '8': 2, '12': 1}
       provenance:
-        preparation_status: building
+        training_use: train
   provenance:
-    preparation_status: building
+    preparation_status: prepared
     owner: mingdong
     summary: 英语播客整集的说话人日志伪标签
     description: >-
-      上游没有转写。流程同 emilia2_en_dialogue_diarize@moss-transcribe-diarize-0.9B：本地 MOSS-Transcribe-Diarize 0.9B 整集打说话人和文本，30–120 秒窗口用 Qwen3-ASR-1.7B 英文整窗核对，整窗保留或丢弃；音频转 16 kHz 单声道。 构建中。
+      PodcastFillers 199 集英语播客（145.17 h）。流程同 emilia2_en_dialogue_diarize@moss-transcribe-diarize-0.9B：本地 MOSS-Transcribe-Diarize 0.9B 整集打说话人和文本，在停顿处切 30–120 秒窗口，Qwen3-ASR-1.7B 英文整窗核对（WER ≤15），整窗保留或丢弃。保留 4,902 窗 / 140.9 h；文字不过 130 窗 / 3.3 h（抽 20 条：约一半是 MOSS 把英文写成德语、漏句，约一半是 Qwen 把片尾音乐写成歌词或幻觉），循环输出 9 窗。没有上游说话人参照，说话人只来自 MOSS，没有独立核对（有窗口被分成 8 人以上）。含非拉丁字母的 1 窗去掉。文本按规则 2 标点集合确定性规整。逐集许可见源 metadata.csv（CC BY / BY-SA / BY-ND 3.0），用户 2026-12-01 确认都可用于训练。
     source: podcast_fillers@hf-5fa6e462b3d3
+    method: moss-0.9b + qwen3-asr window check (wer<=15); en-v1 marks
+    eval_isolation: 同句规则（scripts/eval_overlap/check_text.py，amphion-eval 0b0aa08 内置评测集 353,097 条参考）0 条；长窗口包含检查（≥13 词连续相同，另加榜单 TED-LIUM 和 Earnings-21/22 整场参考）0 条；6–12 词短句命中 64 处，都是口语套话，不排除
     run_dir: /workspace/workspace/mingdong/data/amphiondata/opensource-label-20261201
+    snapshot_date: '2026-12-02'
