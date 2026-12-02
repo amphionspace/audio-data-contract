@@ -649,6 +649,18 @@ LibriSpeech 混合的目标说话人数据
 - `maryland_bill_hearings@train-label-v1-20261201`：只用 auto_3model_rover 的 2,534 段（三家商用模型 ROVER 共识，未经人工核对）。每段约 2 分钟整段用 Qwen3-ASR-1.7B 转写；与 ROVER 差 >10% 的段再用 whisper-large-v3 转写。两个引擎都与 ROVER 差 >15% WER 才丢：丢 3 段。Qwen 在 2 分钟长段上会编出整句（差异最大的 25 段 whisper 几乎都和 ROVER 一致），不能单独作丢弃依据。human 300 段（10 场听证，与 auto 段不同场）不进训练，作参照：Qwen 对人工 WER 中位 3.3%，ROVER 对 Qwen 中位 2.9%。文本按规则 2 标点集合确定性规整。原数据集是评测集，这里只取伪标签部分做训练
 - 含派生版本（与源数据可能重叠）
 
+### meetingbank
+
+美国六城市议会会议录音（MeetingBank）
+
+语言：en · 任务：语音识别、说话人分段与归属
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [meetingbank@hf-27779a666ff5](../../catalog/meetingbank.yaml#L1) | 3,416.7 | 已登记 | 没有 |
+
+- `meetingbank@hf-27779a666ff5`：MeetingBank（Hu 等，ACL 2023）：美国 6 个城市市议会的公开会议录音（视频来自 Granicus 存档），多人发言、议事规程和公众评论都有。论文称 1,366 场、3,579 小时以上；本仓库实有 1,335 个非空 mp3、3,416.7 小时：Alameda 126 个 538.7 h、Boston 32 个 72.6 h、Denver 404 个 998.2 h、King County 131 个 242.0 h、Long Beach 312 个 1,111.2 h、Seattle 330 个 453.9 h，多为 44.1 kHz 双声道。另有一个 Long Beach 文件在两个 zip 里重复，Denver 和 King County 各有一个 0 字节文件。 音频按城市打成不压缩的 zip（<城市>/mp3/*.zip）；每个城市另有转写 zip，每场一个 <音频名>.mp3.transcript.json，是机器转写（分段带说话人编号、逐词置信度和时间， 单位 100 纳秒），不是人工转写，1,322 个非空音频有对应转写；还有视频地址列表。会议纪要和摘要在 Zenodo 主数据里，不在本登记范围内。CC BY-NC-SA 4.0
+
 ### meld_ser
 
 美剧《老友记》对话情感识别评测（MELD）
@@ -3848,10 +3860,10 @@ Open ASR 榜公开测试集的 HF 快照
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [worldspeech@hf-b76b85395039](../../catalog/worldspeech.yaml#L1) | 6,741.7 | 已登记 | 没有 |
-| [worldspeech@train-label-v1-20261202](../../catalog/worldspeech.yaml#L238) | 4,983.8 | 已登记 | 没有 |
+| [worldspeech@train-label-v1-20261202](../../catalog/worldspeech.yaml#L238) | 5,260.4 | 已登记 | 没有 |
 
 - `worldspeech@hf-b76b85395039`：ETH Zurich 2026 年发布（NeurIPS 2026），全集 65,072 小时、88 种语言，来自各国议会、公共广播等机构的正式讲话；文本取自 人工转写的会议记录，用 ASR 对齐切段，每段带 CER（对 ASR 结果）、WADA-SNR、DNSMOS，发布时已滤到 CER ≤ 0.30。本地只下了 与本项目相关的 9 个配置，共 6,741.7 小时：zh_tw 台湾立法院 IVOD 1,443.9 h；英语 8 个议会 5,297.7 h，即美国众议院 3,712.1 h、澳大利亚 568.4 h、新西兰 435.7 h、赞比亚 291.3 h、肯尼亚 169.9 h、塞拉利昂 102.3 h、牙买加 9.6 h、 巴基斯坦旁遮普省 8.4 h。24 kHz Ogg Opus，en_us 和 en_pk 为单声道，其余英语为双声道，zh_tw 两者约各半。没有说话人标签。 CER 中位数：美澳新牙约 0.06–0.07，塞拉利昂、赞比亚、肯尼亚 0.14–0.18，巴基斯坦 0.21，zh_tw 0.22，后几者文本与语音 出入较大。已知问题：zh_tw 有完全重复的行（音频和文本都相同），train 31,791 行（135.1 h）、test 1,674 行（7.1 h）， language 字段混用 zh 和 Mandarin Chinese (Taiwan) 两种写法；zh_tw 367 行、英语 7 行音频被截断（标称 20 s，实际只有 1–8 KB，无法解码），统计时长时不计；en_au、en_nz 的 segment_id 不唯一（不同音频共用编号）。各配置 test 的源录音 几乎都也出现在 train 中（zh_tw 9,406 个中有 9,196 个），是按片段而不是按会话划分，不能当独立评测集。yue_hk 与已登记的 legco_speech 同源，没有下载；es、pt 由另一条工作线处理，其余语种不在范围内。CC BY-NC 4.0，不能商用，各来源条款更严时 以来源为准
-- `worldspeech@train-label-v1-20261202`：WorldSpeech train 的 zh_tw 和 7 个英语议会逐段重新定文本（en_pk 不用：Qwen 与数据集自带 ASR 之间也对不上，多数不是英语）。官方文本是会议记录（编辑稿，不是逐字稿）。每段用 Qwen3-ASR-1.7B（英文 en、中文 zh）转写，两边统一写法后比（英文用 whisper 规整器后的 WER；中文繁转简、阿拉伯数字、去单字语气词、无调拼音后的 CER）：官方与 Qwen ≤10% 用官方文本（metadata.text_source official）；否则 Qwen 与数据集自带 ASR 转写 ≤10% 改用 Qwen 文本（qwen3-asr，metadata.official_text 留官方原文）；都不过的丢。门槛在每配置 1,000–2,000 段的试跑上定：官方 vs Qwen 中位 7–23%，Qwen vs 自带 ASR 中位 0–6%。抽看各 20 条：改用 Qwen 的都更贴近实际说的话（专名偶尔听错）；丢弃多是官方文本只覆盖音频的一部分或 Qwen 听错，zh_tw 丢弃里约三分之一其实 Qwen 是对的（照实写出“这个、就是”等口头词，官方和自带 ASR 都删了）。另丢解码失败、Qwen 循环输出和 zh_tw 完全重复的音频（87.5 h）。保留 / train 总时长（h）：en_us 2,779.2 / 3,525.5（其中官方文本 2,171.1），en_au 491.6 / 540.0，en_nz 376.2 / 413.7，en_zm 228.8 / 276.8，en_ke 129.5 / 162.4，en_sl 72.6 / 97.2，en_jm 8.0 / 9.1，zh_tw 898.0 / 1,370.2（其中官方文本 224.7）。按段长各档保留比例相近；丢弃集中在数据集 CER 高的段（en_us CER <0.1 保留 88%，0.2–0.3 保留 44%）。文本：英文按规则 2 标点集合确定性规整，词不改（去掉会议记录里的 HH:MM:SS 时间戳、国会记录的 `` '' 引号和分数里的反斜杠、Qwen 的星号斜体；含非拉丁字母的段丢）；中文繁转简，规则 7（空格）、5（字母连写，A.P.P. 写作 APP）、9（阿拉伯数字，Qwen 写的“四十percent”记作 40%），句末补句号。音频是版本目录 audio/<cfg>/ 下每段原始 Ogg Opus（24 kHz，单声道或双声道，见音频索引 channels）。test 与 train 共用源录音，不用 test。CC BY-NC 4.0，用户 2026-12-01 确认可用于训练
+- `worldspeech@train-label-v1-20261202`：WorldSpeech train 的 zh_tw 和 7 个英语议会逐段重新定文本（en_pk 不用：Qwen 与数据集自带 ASR 之间也对不上，多数不是英语）。官方文本是会议记录（编辑稿，不是逐字稿）。每段用 Qwen3-ASR-1.7B（英文 en、中文 zh）转写，两边统一写法后比（英文用 whisper 规整器后的 WER；中文繁转简、阿拉伯数字、去单字语气词、无调拼音后的 CER）：官方与 Qwen ≤10% 用官方文本（metadata.text_source official）；否则 Qwen 与数据集自带 ASR 转写 ≤10% 改用 Qwen 文本（qwen3-asr，metadata.official_text 留官方原文）；都不过的丢。门槛在每配置 1,000–2,000 段的试跑上定：官方 vs Qwen 中位 7–23%，Qwen vs 自带 ASR 中位 0–6%。抽看各 20 条：改用 Qwen 的都更贴近实际说的话（专名偶尔听错）；丢弃多是官方文本只覆盖音频的一部分或 Qwen 听错，zh_tw 的丢弃 12-02 另用 FireRedASR2-AED 整段照实转写核对：数据集自带 ASR 只转写官方文本覆盖的部分，并且也删口头词，所以官方文本只覆盖音频一部分、或 Qwen 照实写出“这个、就是”等口头词时，Qwen 无从确认。Qwen 与 FireRed ≤10% 的改用 Qwen 文本，单列为划分 train_zh_tw_rescue（metadata.firered_vs_qwen、firered_text）。试跑 2,000 段上 FireRed 与 Qwen ≤10% 的比例：官方文本段 95%，改用 Qwen 段 98%，丢弃段 81%。抽看救回的 20 条（差 5–10%）：约一半一字不差，其余有 1–5 字同音字或称谓错，和改用 Qwen 段相当。仍丢的 64.5 h 抽看 20 条，约 6 条其实可用。另丢解码失败、Qwen 循环输出和 zh_tw 完全重复的音频（87.5 h）。保留 / train 总时长（h）：en_us 2,779.2 / 3,525.5（其中官方文本 2,171.1），en_au 491.6 / 540.0，en_nz 376.2 / 413.7，en_zm 228.8 / 276.8，en_ke 129.5 / 162.4，en_sl 72.6 / 97.2，en_jm 8.0 / 9.1，zh_tw 898.0 / 1,370.2（其中官方文本 224.7），另救回 276.6（train_zh_tw_rescue 66,863 段，其中 FireRed 与 Qwen ≤5% 的 181.5 h）。按段长各档保留比例相近；丢弃集中在数据集 CER 高的段（en_us CER <0.1 保留 88%，0.2–0.3 保留 44%）。文本：英文按规则 2 标点集合确定性规整，词不改（去掉会议记录里的 HH:MM:SS 时间戳、国会记录的 `` '' 引号和分数里的反斜杠、Qwen 的星号斜体；含非拉丁字母的段丢）；中文繁转简，规则 7（空格）、5（字母连写，A.P.P. 写作 APP）、9（阿拉伯数字，Qwen 写的“四十percent”记作 40%），句末补句号。音频是版本目录 audio/<cfg>/ 下每段原始 Ogg Opus（24 kHz，单声道或双声道，见音频索引 channels）。test 与 train 共用源录音，不用 test。CC BY-NC 4.0，用户 2026-12-01 确认可用于训练
 - 含派生版本（与源数据可能重叠）
 
 ### wutheringwaves
