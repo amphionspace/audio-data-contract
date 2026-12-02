@@ -56,3 +56,35 @@
     integrity: verified
     integrity_method: pinned upstream LFS sha256 per file (git blob sha1 for the small non-LFS files)
     local_scan_date: '2026-12-01'
+
+# 占位登记：英语播客整集的说话人日志伪标签，2026-12-01 开始，开源数据打标线（amphiondata-58）。构建中，进度见状态文件。
+- schema_version: dataset-catalog/2.0
+  dataset_id: podcast_fillers
+  version: train-label-v1-20261201
+  languages:
+    - en
+  tasks:
+    - asr
+    - speaker_attributed_asr
+  aliases: []
+  derived_from: podcast_fillers@hf-5fa6e462b3d3
+  artifacts:
+    - name: preparation_state
+      kind: dataset-state
+      root_alias: podcast_fillers
+      relative_path: versions/train-label-v1-20261201/state.json
+  splits:
+    train:
+      artifacts:
+        preparation_state:
+          - preparation_state
+      provenance:
+        preparation_status: building
+  provenance:
+    preparation_status: building
+    owner: mingdong
+    summary: 英语播客整集的说话人日志伪标签
+    description: >-
+      上游没有转写。流程同 emilia2_en_dialogue_diarize@moss-transcribe-diarize-0.9B：本地 MOSS-Transcribe-Diarize 0.9B 整集打说话人和文本，30–120 秒窗口用 Qwen3-ASR-1.7B 英文整窗核对，整窗保留或丢弃；音频转 16 kHz 单声道。 构建中。
+    source: podcast_fillers@hf-5fa6e462b3d3
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/opensource-label-20261201

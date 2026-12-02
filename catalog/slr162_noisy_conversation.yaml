@@ -55,3 +55,35 @@
     integrity: verified
     integrity_method: zip CRC test of all 192 members and full WAV header read; sha256 computed locally because OpenSLR publishes no checksum
     local_scan_date: '2026-12-01'
+
+# 占位登记：嘈杂多人英文对话的说话人日志伪标签，2026-12-01 开始，开源数据打标线（amphiondata-58）。构建中，进度见状态文件。
+- schema_version: dataset-catalog/2.0
+  dataset_id: slr162_noisy_conversation
+  version: train-label-v1-20261201
+  languages:
+    - en
+  tasks:
+    - asr
+    - speaker_attributed_asr
+  aliases: []
+  derived_from: slr162_noisy_conversation@openslr-162
+  artifacts:
+    - name: preparation_state
+      kind: dataset-state
+      root_alias: slr162_noisy_conversation
+      relative_path: versions/train-label-v1-20261201/state.json
+  splits:
+    train:
+      artifacts:
+        preparation_state:
+          - preparation_state
+      provenance:
+        preparation_status: building
+  provenance:
+    preparation_status: building
+    owner: mingdong
+    summary: 嘈杂多人英文对话的说话人日志伪标签
+    description: >-
+      上游没有转写。本地 MOSS-Transcribe-Diarize 0.9B 打说话人和文本，Qwen3-ASR-1.7B 英文整窗核对；噪声和重叠重，可能大部分不能用，按核对结果决定是否转正。 构建中。
+    source: slr162_noisy_conversation@openslr-162
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/opensource-label-20261201

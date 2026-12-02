@@ -89,3 +89,35 @@
       expected_download_bytes: 1640733137836
       integrity: verified
       local_scan_date: '2026-11-16'
+
+  # 占位登记：DuplexConv 按声道核对的中文对话说话人文本，2026-12-01 开始，开源数据打标线（amphiondata-58）。构建中，进度见状态文件。
+  - schema_version: dataset-catalog/2.0
+    dataset_id: duplexconv
+    version: train-label-v1-20261201
+    languages:
+      - zh
+    tasks:
+      - asr
+      - speaker_attributed_asr
+    aliases: []
+    derived_from: duplexconv@hf-0bb99da7ab7a
+    artifacts:
+      - name: preparation_state
+        kind: dataset-state
+        root_alias: duplexconv
+        relative_path: versions/train-label-v1-20261201/state.json
+    splits:
+      train:
+        artifacts:
+          preparation_state:
+            - preparation_state
+        provenance:
+          preparation_status: building
+    provenance:
+      preparation_status: building
+      owner: mingdong
+      summary: DuplexConv 按声道核对的中文对话说话人文本
+      description: >-
+        每段 2–4 声道、每声道一人，说话人按声道定。以 120 秒窗口为单位，每个声道整窗用 Qwen3-ASR-1.7B（zh）转写，与上游 LLM 辅助转写统一写法后比对；门槛以同系列人工精标 smoothconv@hf-cd74b4fca285 为参照定。通过的窗口用上游文本按声道时间组成说话人文本，多声道混成 16 kHz 单声道音频，再加标点。 构建中。
+      source: duplexconv@hf-0bb99da7ab7a
+      run_dir: /workspace/workspace/mingdong/data/amphiondata/opensource-label-20261201

@@ -56,3 +56,35 @@
     integrity: verified
     integrity_method: pinned upstream LFS sha256 per file (git blob sha1 for the small non-LFS files)
     local_scan_date: '2026-12-01'
+
+# 占位登记：DataHive 按声道核对的英文通话说话人文本，2026-12-01 开始，开源数据打标线（amphiondata-58）。构建中，进度见状态文件。
+- schema_version: dataset-catalog/2.0
+  dataset_id: datahive_en_conversations
+  version: train-label-v1-20261201
+  languages:
+    - en
+  tasks:
+    - asr
+    - speaker_attributed_asr
+  aliases: []
+  derived_from: datahive_en_conversations@hf-4406150157ea
+  artifacts:
+    - name: preparation_state
+      kind: dataset-state
+      root_alias: datahive_en_conversations
+      relative_path: versions/train-label-v1-20261201/state.json
+  splits:
+    train:
+      artifacts:
+        preparation_state:
+          - preparation_state
+      provenance:
+        preparation_status: building
+  provenance:
+    preparation_status: building
+    owner: mingdong
+    summary: DataHive 按声道核对的英文通话说话人文本
+    description: >-
+      主叫左声道、被叫右声道，说话人按声道定。以 120 秒窗口为单位，每个声道整窗用 Qwen3-ASR-1.7B（en）转写，与上游带时间的机器转写统一写法后比对，门槛先在有人工参照的数据上定。通过的窗口两声道混成 16 kHz 单声道。 构建中。
+    source: datahive_en_conversations@hf-4406150157ea
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/opensource-label-20261201

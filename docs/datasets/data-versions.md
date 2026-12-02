@@ -200,8 +200,11 @@ CS-Dialogue 对话中的纯英文语句
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [datahive_en_conversations@hf-4406150157ea](../../catalog/datahive_en_conversations.yaml#L1) | 5.0 | 已登记 | 没有 |
+| [datahive_en_conversations@train-label-v1-20261201](../../catalog/datahive_en_conversations.yaml#L61) | — | 未登记 | 没有 |
 
 - `datahive_en_conversations@hf-4406150157ea`：DataHive 用自家 Hive Calls 手机 App 收集的北美英语自然通话：参与者给自己认识的亲友打电话，不给脚本也不指定话题，2026-10-28 至 11-28 录制。公开样本 36 场、5 小时 1 分 31 秒、63 位说话人（18–30 岁 17 人、31–45 岁 28 人、46 岁以上 18 人），单场 3–25 分钟；每个文件是整通电话，主叫在左声道、被叫在右声道，两路按同一时间轴对齐，Ogg Opus 约 128 kbps，除个人信息打码音外没有降噪或响度处理，适合全双工对话、话轮和重叠研究。每场附 JSONL 元数据：话题、年龄段、话轮速率、停顿、重叠比例、带时间戳的机器转写（不是人工转写）和打码位置。完整 100 小时（356 场、399 人）需发邮件申请，不在本登记范围内。样本 CC BY 4.0
+- `datahive_en_conversations@train-label-v1-20261201`：主叫左声道、被叫右声道，说话人按声道定。以 120 秒窗口为单位，每个声道整窗用 Qwen3-ASR-1.7B（en）转写，与上游带时间的机器转写统一写法后比对，门槛先在有人工参照的数据上定。通过的窗口两声道混成 16 kHz 单声道。 构建中
+- 含派生版本（与源数据可能重叠）
 
 ### dipco
 
@@ -399,8 +402,11 @@ Emilia 英语野外语音（已清洗）
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [groundtruth_meetings_en_in@hf-710b148ab41f](../../catalog/groundtruth_meetings_en_in.yaml#L1) | 10.2 | 已登记 | 没有 |
+| [groundtruth_meetings_en_in@train-label-v1-20261201](../../catalog/groundtruth_meetings_en_in.yaml#L61) | — | 未登记 | 没有 |
 
 - `groundtruth_meetings_en_in@hf-710b148ab41f`：GroundTruth 2026 年 3 月录制的印度英语（en-IN）小型会议：40 场、约 10.08 小时（36,289 秒），12 位说话人轮流组合，每场固定 3 人，同处一间小会议室。每场有一路房间内置麦克风的整场录音（48 kHz 双声道 AAC），另有每位参与者领夹近讲麦的单独音轨（48 kHz 单声道 AAC，共 120 条）， 可做远场/近讲对照；会议领域为 NonBusiness 28 场、BusinessTechnical 7 场、BusinessGeneral 5 场，附说话人和录音环境的 JSON 元数据。不含转写。CC BY-NC 4.0
+- `groundtruth_meetings_en_in@train-label-v1-20261201`：上游没有转写。每人的领夹近讲轨切段后用 Qwen3-ASR-1.7B（en）转写、whisper-large-v3 作第二引擎，按各轨能量比较去掉串进来的别人的声音；说话人按领夹轨定，文本配到同场房间麦（远场）和近讲混音两种音频上，以 120 秒窗口导出。 构建中
+- 含派生版本（与源数据可能重叠）
 
 ### hifitts
 
@@ -634,8 +640,11 @@ LibriSpeech 混合的目标说话人数据
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [maryland_bill_hearings@hf-0083f57f7d5d](../../catalog/maryland_bill_hearings.yaml#L1) | 95.7 | 已登记 | 没有 |
+| [maryland_bill_hearings@train-label-v1-20261201](../../catalog/maryland_bill_hearings.yaml#L65) | — | 未登记 | 没有 |
 
 - `maryland_bill_hearings@hf-0083f57f7d5d`：马里兰州议会（Maryland General Assembly）委员会法案听证的转写评测集，音频取自议会官方 YouTube 频道的听证录像： 71 场听证、19 个委员会，按停顿切成约 2 分钟的片段，共 2,834 段、95.65 小时，16 kHz 单声道 FLAC（与 MP4 视频片段同存于 parquet）。 真实会议场景：议员、证人、工作人员轮流发言，有专名（议员姓名、法案编号）与数字，803 段标为多人重叠说话。 只下载 100h 配置（它包含 10h、1h 两个配置的全部样本），不下载 96 GB 的原始整场视频。 转写分两类，用 label_source 区分：human 300 段（10.20 小时，即 10h 配置）由两三个商用模型初稿、按分歧逐处人工听音核对改写，可作人工转写； auto_3model_rover 2,534 段（85.45 小时）是 mai-transcribe-2、gemini-3.5-transcribe、Nemotron-3.5-Transcribe 三模型 ROVER 共识， 未经人工核对（agreement_score ≥ 0.85），相当于模型伪标签，用作训练前须按 AmphionData 规则另行清洗。 CC0（州政府发布）
+- `maryland_bill_hearings@train-label-v1-20261201`：只用 auto_3model_rover 的 2,534 段（85.45 h，三家商用模型 ROVER 共识，未经人工核对）。每段（约 2 分钟）整段用 Qwen3-ASR-1.7B 和 whisper-large-v3（en）转写，统一写法（whisper 规整器）后与 ROVER 文本比对；门槛以 human 300 段（10.20 h，人工核对）为参照定。human 300 段不进训练，留作参照。 构建中
+- 含派生版本（与源数据可能重叠）
 
 ### meld_ser
 
@@ -717,20 +726,26 @@ LibriSpeech 混合的目标说话人数据
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [open_yap@hf-a08b1c80e501](../../catalog/open_yap.yaml#L1) | 8.9 | 已登记 | 没有 |
+| [open_yap@train-label-v1-20261201](../../catalog/open_yap.yaml#L63) | — | 未登记 | 没有 |
 
 - `open_yap@hf-a08b1c80e501`：The Agentic Data Company 2026-09 发布的 Open Yap 1K 的公开样本：16 段、8.92 小时、8 位说话人的英文自然对话， 双方是朋友或家人，用自己的设备在真实环境里通话，每人一条 48 kHz 单声道 FLAC 音轨，保留重叠、附和、笑声。 每段一个 JSON：两侧词级时间戳转写、话题、轮次统计、说话人自报的年龄段/性别/口音、响度和底噪等测量值。 转写是 Deepgram Nova-3 自动生成，未经人工核对。仓库里 open-yap-1k-sample.tar 与 shard-00000/00001.tar 是同样的 16 段， 不要重复计数。样本为 CC BY 4.0（可商用），附带请求：不要识别说话人、不要克隆具体某人的声音。完整 1,000 小时语料需按 Open Yap 1K 数据使用协议向发布方申请，不在 Hugging Face 上
+- `open_yap@train-label-v1-20261201`：每人一条音轨，说话人按音轨定。以 120 秒窗口为单位，每条音轨整窗用 Qwen3-ASR-1.7B（en）转写，与上游 Deepgram Nova-3 词级转写统一写法（whisper 规整器）后比对，门槛先在有人工参照的数据上定。通过的窗口两轨混成 16 kHz 单声道。 构建中
+- 含派生版本（与源数据可能重叠）
 
 ### podcast_fillers
 
 英语播客整集（PodcastFillers 音频）
 
-语言：en · 任务：语音识别
+语言：en · 任务：语音识别、带说话人标注的语音识别
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [podcast_fillers@hf-5fa6e462b3d3](../../catalog/podcast_fillers.yaml#L1) | 145.2 | 已登记 | 没有 |
+| [podcast_fillers@train-label-v1-20261201](../../catalog/podcast_fillers.yaml#L61) | — | 未登记 | 没有 |
 
 - `podcast_fillers@hf-5fa6e462b3d3`：Adobe Research（Zhu、Caceres、Salamon，Interspeech 2022）的 PodcastFillers：199 集完整英语播客、145 小时、350 多位说话人，男女均衡，音频取自 SoundCloud 上按 CC 许可发布的节目，逐集许可见 metadata.csv：CC BY 3.0 100 集、CC BY-SA 3.0 79 集、CC BY-ND 3.0 20 集。原版另附 85,803 个人工标注的音频事件（约 3.5 万个 uh/um 填充词，其余是呼吸、笑声、音乐等）和自动转写，标注为非商用许可，不在这个副本里。原版放在 Zenodo（本机访问被拒），这里登记 Hugging Face 上 ylacombe 按集整理的 mp3 副本：按原划分放在 data/train、validation、test 下（173、6、20 集，44.1 kHz 双声道 mp3），另有 metadata.csv；data/.DS_Store 是上传者的 macOS 目录缓存，无用
+- `podcast_fillers@train-label-v1-20261201`：上游没有转写。流程同 emilia2_en_dialogue_diarize@moss-transcribe-diarize-0.9B：本地 MOSS-Transcribe-Diarize 0.9B 整集打说话人和文本，30–120 秒窗口用 Qwen3-ASR-1.7B 英文整窗核对，整窗保留或丢弃；音频转 16 kHz 单声道。 构建中
+- 含派生版本（与源数据可能重叠）
 
 ### primock57
 
@@ -790,13 +805,16 @@ LibriSpeech 混合的目标说话人数据
 
 约 1 小时多人嘈杂环境英语对话（OpenSLR 162）
 
-语言：en · 任务：语音识别、说话人分段与归属
+语言：en · 任务：语音识别、带说话人标注的语音识别、说话人分段与归属
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [slr162_noisy_conversation@openslr-162](../../catalog/slr162_noisy_conversation.yaml#L1) | 1.0 | 已登记 | 没有 |
+| [slr162_noisy_conversation@train-label-v1-20261201](../../catalog/slr162_noisy_conversation.yaml#L60) | — | 未登记 | 没有 |
 
 - `slr162_noisy_conversation@openslr-162`：尼日利亚明纳联邦理工大学 Rasheed Mudasiru 的本科项目录音（2025）：真实声学环境下多人英语自然交谈，有重叠说话和明显背景噪声，用于音频取证、多说话人分离和语音增强研究。 页面写 63 分钟；实际 zip 内 190 个 WAV，其中 189 个可读、共 59.05 分钟，audio_189.wav 只有 44 字节文件头。片段多为 15–25 秒（20 秒的 110 个），格式不统一： 48 kHz 双声道 126 个、44.1 kHz 单声道 45 个、48 kHz 单声道 18 个，均为 16 位 PCM。另有 info.txt、about.html。不含转写和说话人标注。单个 zip，OpenSLR 未公布哈希，sha256 为本地计算。MIT
+- `slr162_noisy_conversation@train-label-v1-20261201`：上游没有转写。本地 MOSS-Transcribe-Diarize 0.9B 打说话人和文本，Qwen3-ASR-1.7B 英文整窗核对；噪声和重叠重，可能大部分不能用，按核对结果决定是否转正。 构建中
+- 含派生版本（与源数据可能重叠）
 
 ### spgispeech
 
@@ -1464,8 +1482,11 @@ Common Voice 中文众包朗读；含清洗、热词、加噪版
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [duplexconv@hf-0bb99da7ab7a](../../catalog/duplexconv.yaml#L1) | 2,000.2 | 已登记 | 没有 |
+| [duplexconv@train-label-v1-20261201](../../catalog/duplexconv.yaml#L94) | — | 未登记 | 没有 |
 
 - `duplexconv@hf-0bb99da7ab7a`：西工大 ASLP 与 QualiaLabs 2026-06 开源，93,709 段、2,000.2 小时（每段 8–618 秒，平均 76.8 秒）的中文多人自然对话， 辅导课（Edu、edu，700.0 h）和闲聊（none_Edu，1,300.2 h）两类场景。每段一个 48 kHz 多声道 WAV（2–4 声道，标注按声道 分开），打包在约 8 GB 的 tar 里；标注在各文件夹的 jsons.tar.gz，每段一个同名 JSON，按声道列出语句：起止时间、语种、 LLM 打的性别/年龄/情感/口音/副语言标签和文本、轮次状态（complete、incomplete、backchannel、wait）、语句内的说话人分段、 SNR、MOS 和声音事件。共 1,749,177 条语句、2,486.8 小时（重叠部分按每人分别计时）。转写和各类标签都由 LLM 辅助流水线 生成，不是人工精标：6.6% 的语句没有文本，闲聊场景 41% 的语句没有轮次状态、20% 语种为 unknown；音频与标注一一对应。 团队计划用 AmphionData 重新清洗转写后再用于训练。同系列的 100 小时人工精标版见 smoothconv。按文件大小和前 1 MiB 内容比对，与 smoothconv 的 2,503 段没有完全相同的片段，但切分不同的同源录音无法据此排除。 CC BY-NC 4.0，仅限学术研究
+- `duplexconv@train-label-v1-20261201`：每段 2–4 声道、每声道一人，说话人按声道定。以 120 秒窗口为单位，每个声道整窗用 Qwen3-ASR-1.7B（zh）转写，与上游 LLM 辅助转写统一写法后比对；门槛以同系列人工精标 smoothconv@hf-cd74b4fca285 为参照定。通过的窗口用上游文本按声道时间组成说话人文本，多声道混成 16 kHz 单声道音频，再加标点。 构建中
+- 含派生版本（与源数据可能重叠）
 
 ### emilia2_zh_dialogue_diarize
 

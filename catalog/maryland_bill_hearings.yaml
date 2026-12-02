@@ -60,3 +60,34 @@
     integrity: verified
     integrity_method: pinned upstream LFS sha256 per file
     local_scan_date: '2026-11-27'
+
+# 占位登记：马里兰议会听证 ROVER 伪标签清洗版，2026-12-01 开始，开源数据打标线（amphiondata-58）。构建中，进度见状态文件。
+- schema_version: dataset-catalog/2.0
+  dataset_id: maryland_bill_hearings
+  version: train-label-v1-20261201
+  languages:
+    - en
+  tasks:
+    - asr
+  aliases: []
+  derived_from: maryland_bill_hearings@hf-0083f57f7d5d
+  artifacts:
+    - name: preparation_state
+      kind: dataset-state
+      root_alias: maryland_bill_hearings
+      relative_path: versions/train-label-v1-20261201/state.json
+  splits:
+    train:
+      artifacts:
+        preparation_state:
+          - preparation_state
+      provenance:
+        preparation_status: building
+  provenance:
+    preparation_status: building
+    owner: mingdong
+    summary: 马里兰议会听证 ROVER 伪标签清洗版
+    description: >-
+      只用 auto_3model_rover 的 2,534 段（85.45 h，三家商用模型 ROVER 共识，未经人工核对）。每段（约 2 分钟）整段用 Qwen3-ASR-1.7B 和 whisper-large-v3（en）转写，统一写法（whisper 规整器）后与 ROVER 文本比对；门槛以 human 300 段（10.20 h，人工核对）为参照定。human 300 段不进训练，留作参照。 构建中。
+    source: maryland_bill_hearings@hf-0083f57f7d5d
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/opensource-label-20261201
