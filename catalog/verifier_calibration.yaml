@@ -639,3 +639,100 @@
     description: 会议评测的 190 段注册（aishell4-pos 116、ramc-pos 74），failing 标出哪 10 段注册让下游 TS-ASR 漏识增加。每段附注册质量特征：enroll_own_sim（ECAPA 注册对本人平均声纹）、SNR、电平、削波、VAD、串音、语速、是否取自录音开头。用来检验注册质检规则能不能预测失败：enroll_own_sim 秩相关只有 −0.12，真正区分的是注册取自录音开头（71 的因果实验已证实）。用途：检验核对模型（ASR、说话人日志、声纹、大模型判官等）在某种条件下能不能判对，结论汇总在 amphiondata docs/verifier-capabilities.md。不用于训练，也不是评测集。
     run_dir: /workspace/workspace/mingdong/data/amphiondata/ownsim-20261128
     owner: mingdong
+- schema_version: dataset-catalog/2.0
+  dataset_id: verifier_calibration
+  version: smoothconv-channel-window-v1-20261202
+  languages:
+  - zh
+  tasks:
+  - verifier-calibration
+  artifacts:
+  - name: windows
+    kind: jsonl-metadata
+    root_alias: aidc_data
+    relative_path: datasets/verifier_calibration/versions/smoothconv-channel-window-v1-20261202/windows.jsonl
+    expected_bytes: 427740
+    sha256: c2340e813ac6ee3b87e711b3f013a41397a486c98f018f4f6471346dbc4d13ed
+    metadata:
+      record_count: 312
+      description: 312 个按声道窗口：smoothconv 源 WAV 路径、窗口起止、每个声道的人工转写（含 <unclear> 等标记）
+  - name: qwen3-asr
+    kind: jsonl-metadata
+    root_alias: aidc_data
+    relative_path: datasets/verifier_calibration/versions/smoothconv-channel-window-v1-20261202/qwen3-asr.jsonl
+    expected_bytes: 1557743
+    sha256: 27aa607a7c48478c307a6eb0d0b2816fc0b606e59662b1b00bbc1be45cf66189
+    metadata:
+      record_count: 1662
+      description: Qwen3-ASR-1.7B（zh）每个窗口每个声道的转写，id 后缀 |masked 是别人时段置零的版本
+  - name: scores
+    kind: jsonl-metadata
+    root_alias: aidc_data
+    relative_path: datasets/verifier_calibration/versions/smoothconv-channel-window-v1-20261202/scores.jsonl
+    expected_bytes: 80609
+    sha256: 9d0294e6cc1d42bc7ee2fde8c6d4601ef0d370b4ff0b8edba52d4530a20879d6
+    metadata:
+      record_count: 312
+      description: 每窗、每声道“人工 vs Qwen”的不一致率（zh-cn 规整、无调拼音；上游为空的声道不计，删掉 Qwen 静音幻觉句）
+  splits: {}
+  provenance:
+    preparation_status: prepared
+    status: complete
+    synthetic: none
+    source: smoothconv@hf-cd74b4fca285（每个文件夹按种子 20261201 取 30 段）
+    description: 多声道中文对话按声道整窗核对的人工参照：smoothconv 是 DuplexConv 同系列的人工精标版，每声道一人。用来定 Qwen3-ASR 按声道整窗核对的门槛：人工文本在窗口不一致率 ≤30 时保留 92% 时长（duplexconv@train-label-v1-20261201 的门槛依据）。差异的主要来源是直播间伴奏歌词（人工不转、Qwen 会写）和人名同音字；别人时段置零对结果没有改善。用途：检验核对模型，不用于训练，也不是评测集。
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/opensource-label-20261201
+    owner: mingdong
+- schema_version: dataset-catalog/2.0
+  dataset_id: verifier_calibration
+  version: speaker-split-en-v1-20261202
+  languages:
+  - en
+  tasks:
+  - verifier-calibration
+  artifacts:
+  - name: calib_open_yap
+    kind: jsonl-metadata
+    root_alias: aidc_data
+    relative_path: datasets/verifier_calibration/versions/speaker-split-en-v1-20261202/calib_open_yap.jsonl
+    expected_bytes: 69924
+    sha256: 127c3ef5507f80164f7a67b6b1de5e5e4097679eb471953d5effd0cfd0af8aa6
+    metadata:
+      record_count: 300
+      description: open_yap@train-label-v1-20261201 每窗：每个说话人（音轨即真值）不重叠发言的时长、不同人两两余弦（diff）、同一人轮次奇偶拆两半的余弦（split）
+  - name: calib_datahive
+    kind: jsonl-metadata
+    root_alias: aidc_data
+    relative_path: datasets/verifier_calibration/versions/speaker-split-en-v1-20261202/calib_datahive_en_conversations.jsonl
+    expected_bytes: 24906
+    sha256: 24578774a67e2ea101ccf79b6e6f9025136cbbe8d35b137c5433c51998487c95
+    metadata:
+      record_count: 108
+      description: 同上，datahive_en_conversations（声道即真值）
+  - name: calib_gt_far
+    kind: jsonl-metadata
+    root_alias: aidc_data
+    relative_path: datasets/verifier_calibration/versions/speaker-split-en-v1-20261202/calib_gt_far.jsonl
+    expected_bytes: 65858
+    sha256: 834f871d2d19b6c3198c9c1f39f33f5750afa608d8ec7508043c95207119106e
+    metadata:
+      record_count: 285
+      description: 同上，groundtruth_meetings_en_in train_far（房间麦，领夹轨即真值）
+  - name: calib_gt_near
+    kind: jsonl-metadata
+    root_alias: aidc_data
+    relative_path: datasets/verifier_calibration/versions/speaker-split-en-v1-20261202/calib_gt_near.jsonl
+    expected_bytes: 68704
+    sha256: 0fce96cde3f567eb6df8c0a671a9f9bcdf078bc973f524dc4e073518bfbde1b9
+    metadata:
+      record_count: 285
+      description: 同上，train_near（领夹混音）
+  splits: {}
+  provenance:
+    preparation_status: prepared
+    status: complete
+    synthetic: none
+    source: open_yap、datahive_en_conversations、groundtruth_meetings_en_in 的 train-label-v1-20261201 记录（说话人来自声道或领夹轨）
+    description: 英文“一人被拆成两个标签”的声纹校准：ERes2NetV2（中文模型，每人最多 30 秒不重叠发言）。各自设备的通话里不同人余弦最高 0.59–0.67；同一房间（groundtruth）不同人余弦中位 0.60–0.68、p99 约 0.90，模型会被房间和麦克风带偏。门槛 0.90 时同室不同人误报 0.8%、拆错检出 84%，用于 podcast_fillers@train-label-v1-20261201 的说话人核对。用途：检验核对模型，不用于训练，也不是评测集。
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/opensource-label-20261201
+    owner: mingdong

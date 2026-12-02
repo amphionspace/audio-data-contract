@@ -115,6 +115,15 @@
         snapshot_version: 13
         rows: 4901
         schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+    - name: train_120s_exclude_records
+      kind: record-id-list
+      root_alias: podcast_fillers
+      relative_path: versions/train-label-v1-20261201/exclude-records-speaker-check.txt
+      expected_bytes: 138
+      sha256: aaf3246ad9cd1dcc54d5d8ec0cc2cbd8fa2da878a08fd3b39ebbd7551380f01b
+      metadata:
+        record_count: 3
+        description: 训练时的 exclude_records 名单（3 窗 / 0.1 h）：两个 MOSS 说话人的 ERes2NetV2 余弦 ≥0.90，像是一人被拆成两个标签，见 provenance.speaker_check
   splits:
     train_120s:
       artifacts:
@@ -140,5 +149,7 @@
     source: podcast_fillers@hf-5fa6e462b3d3
     method: moss-0.9b + qwen3-asr window check (wer<=15); en-v1 marks
     eval_isolation: 同句规则（scripts/eval_overlap/check_text.py，amphion-eval 0b0aa08 内置评测集 353,097 条参考）0 条；长窗口包含检查（≥13 词连续相同，另加榜单 TED-LIUM 和 Earnings-21/22 整场参考）0 条；6–12 词短句命中 64 处，都是口语套话，不排除
+    training_exclusions: exclude_records exclude-records-speaker-check.txt in this version directory (train_120s_exclude_records, 3 windows, speaker check)
+    speaker_check: ERes2NetV2 声纹（每人最多 30 秒不和别人重叠的发言），窗口内两个 MOSS 说话人余弦 ≥0.90 判为一人被拆开；门槛在已知说话人的英文数据上校准（verifier_calibration@speaker-split-en-v1-20261202：同室不同人误报 0.8%，拆错检出 84%）。4,901 窗 5,853 对，余弦中位 0.455、p99 0.749，只有 3 窗超过 0.90（都是 MOSS 分出 4–5 人的窗口），登记为排除名单。把两个人并成一个标签的情况查不出。
     run_dir: /workspace/workspace/mingdong/data/amphiondata/opensource-label-20261201
     snapshot_date: '2026-12-02'
