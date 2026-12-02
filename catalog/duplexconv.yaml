@@ -191,6 +191,7 @@
           training_use: train
     provenance:
       preparation_status: prepared
+      superseded_by: duplexconv@train-label-v1-20261201-ctxclean-20261202
       owner: mingdong
       summary: DuplexConv 按声道核对的中文对话说话人文本
       description: >-
@@ -200,4 +201,81 @@
       training_exclusions: exclude_records exclude-records-eval-isolation.txt in this version directory (train_exclude_records, 24 windows, eval isolation)
       eval_isolation: 同句规则（check_text.py，amphion-eval 0b0aa08 内置评测集）0 条；按字包含检查（8–19 字的评测句整句出现，或 ≥20 字的评测句有连续 20 字相同）命中 920 处：≥20 字 24 窗全是巧合（22 窗是数数“一二三……十八”对上 RAMC 一句，另有《大话西游》台词、歌词），按先例登记为排除名单；8–19 字 896 处只涉及 153 种口语套话（嗯嗯嗯…、我也不知道为什么、不好意思不好意思），不排除
       run_dir: /workspace/workspace/mingdong/data/amphiondata/opensource-label-20261201
+      snapshot_date: '2026-12-02'
+
+  - schema_version: dataset-catalog/2.0
+    dataset_id: duplexconv
+    version: train-label-v1-20261201-ctxclean-20261202
+    languages:
+      - zh
+    tasks:
+      - asr
+      - speaker_attributed_asr
+    aliases: []
+    derived_from: duplexconv@train-label-v1-20261201
+    artifacts:
+      - name: preparation_state
+        kind: dataset-state
+        root_alias: duplexconv
+        relative_path: versions/train-label-v1-20261201-ctxclean-20261202/state.json
+      - name: train-audio-index
+        kind: audio-index
+        root_alias: duplexconv
+        relative_path: versions/train-label-v1-20261201-ctxclean-20261202/audio_index/audio-index.jsonl.gz
+        expected_bytes: 1174675
+        sha256: 52dd6ac622b568c09e0ec1189c75496cbc361e74d53b949801080739056ff5cb
+        metadata:
+          record_count: 80127
+          description: 与 train-label-v1-20261201 相同的混音（引用原版本目录 audio16k_mix/）
+      - name: train-records
+        kind: audio-records
+        root_alias: duplexconv
+        relative_path: versions/train-label-v1-20261201-ctxclean-20261202/records/train.jsonl.gz
+        expected_bytes: 66454027
+        sha256: 6bdfb1c266a597225d70906940d04f6cc2a9d824908d28b4fe5f9e58aa794363
+        metadata:
+          record_count: 97429
+      - name: ctxclean_decisions
+        kind: jsonl-metadata
+        root_alias: duplexconv
+        relative_path: versions/train-label-v1-20261201-ctxclean-20261202/ctxclean-decisions.jsonl
+        expected_bytes: 1554037
+        sha256: 4e26c4cfb684d327e6b8b1529b2d4941058e61dfea1bfc7595e7e819a6b1030b
+        metadata:
+          description: 说字写法逐窗判定（not_hit / unchanged / consistent / corrected / quarantine）及两个判定模型的说明和理由
+      - name: record_index
+        kind: lance-record-index
+        root_alias: duplexconv
+        relative_path: versions/train-label-v1-20261201-ctxclean-20261202/record_index/index.json
+        expected_bytes: 761
+        sha256: b56ec3b0b0b21f36c7f84256c5fedd75c84a4880039d42cbb531c34a1f19895a
+        metadata:
+          snapshot_version: 13
+          rows: 97429
+          schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+    splits:
+      train:
+        artifacts:
+          records:
+            - train-records
+          audio_index:
+            - train-audio-index
+          records_lance:
+            - record_index
+        statistics:
+          records: 97429
+          duration_hours: 1585.842
+          duration_basis: sum of record audio_slots durations
+          speaker_count: {'1': 943, '2': 78768, '3': 14568, '4': 3150}
+        provenance:
+          training_use: train
+    provenance:
+      preparation_status: prepared
+      owner: mingdong
+      summary: DuplexConv 说话人文本（含说字写法修正）
+      description: >-
+        train-label-v1-20261201 补做训练文本规范规则 3（说话人讲字怎么写时，标注按说明写），规则同 context_correction_clean_zh@v1-20261110（audio-data-contract scripts/context_correction/clean.py）：全部 97,406 个不同文本用本地 Qwen3.6-27B 扫描（同百炼 qwen3.6-27b 开源权重，关思考），加规则候选（组词、偏旁、拆字）补扫，共标出 429 窗；qwen3.6-plus 和 deepseek-v4-pro 独立判定，代码做读音和字数校验，拿不准的再捞回一次，改正和正例窗口用 Qwen3-ASR 听音核对说明附近的音节。结果：改正 12 窗（逐条看过都对，如“分元多项式”→“分圆多项式”、“福”按“上面爪子头底下子”→“孚”）、正例 61、不动 83、隔离 224（判定拿不准 105、校验不过 57、两边不一致 26、改法不同 12、说明自相矛盾 10、音频对不上 12 等；抽看 20 条多是说明本身含糊或转写残缺），隔离窗口整窗去掉。原版本的评测隔离名单（24 窗）也一并去掉，所以本版本不需要 exclude_records。改正记录的原文写在 metadata.context_correction.original_target。
+      source: duplexconv@train-label-v1-20261201
+      method: context-correction-clean v1-20261110 rules (local qwen3.6-27b scan; judges qwen3.6-plus + deepseek-v4-pro; Qwen3-ASR audio check)
+      run_dir: /workspace/workspace/mingdong/data/amphiondata/opensource-label-20261201/ctxclean
       snapshot_date: '2026-12-02'
