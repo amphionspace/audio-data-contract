@@ -943,3 +943,620 @@
     sources:
     - common_voice_ar@ar-eval-v1-20261127:dev
     - common_voice_ar@ar-eval-v1-20261127:test
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_asr_handover
+  version: ja-v1-20261203
+  languages:
+  - ja
+  tasks:
+  - ts_asr
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: ts_asr_handover
+    relative_path: versions/ja-v1-20261203/audio-index.jsonl.gz
+    sha256: e528c57c16cba5b097abc2a6a4c35679e4f48da1975a0d133058e64d3ad7df1c
+    metadata:
+      record_count: 1200
+  - name: abs-rand-k1-records
+    kind: audio-records
+    root_alias: ts_asr_handover
+    relative_path: versions/ja-v1-20261203/records/abs-rand-k1.jsonl.gz
+    sha256: c4ea58951de9ee2a56754cf883d2425a3e04e509b8030298ac0b1060e4e50326
+    metadata:
+      record_count: 120
+  - name: abs-hard-k1-records
+    kind: audio-records
+    root_alias: ts_asr_handover
+    relative_path: versions/ja-v1-20261203/records/abs-hard-k1.jsonl.gz
+    sha256: 7754851aa7ec6a0a7d0a001672a9b93fa51b25a628648b3d0b4be8c2b585a86f
+    metadata:
+      record_count: 120
+  - name: handover-same-open-records
+    kind: audio-records
+    root_alias: ts_asr_handover
+    relative_path: versions/ja-v1-20261203/records/handover-same-open.jsonl.gz
+    sha256: 10a9f2eccfcd7d4969b09e4454890c2b80743efc1b0e345d3720ce0cada7ccdc
+    metadata:
+      record_count: 120
+  - name: handover-rand-records
+    kind: audio-records
+    root_alias: ts_asr_handover
+    relative_path: versions/ja-v1-20261203/records/handover-rand.jsonl.gz
+    sha256: 7fe03c50ce81bbd201848e9582b01398a5f64593795f010bc2d23fdd6c9336de
+    metadata:
+      record_count: 120
+  - name: handover-rev-same-open-records
+    kind: audio-records
+    root_alias: ts_asr_handover
+    relative_path: versions/ja-v1-20261203/records/handover-rev-same-open.jsonl.gz
+    sha256: 347e22d35eaa133f62b623e2792bd4ebfcd6a8e4d6921f6dc30138366f698216
+    metadata:
+      record_count: 120
+  splits:
+    abs-rand-k1:
+      artifacts:
+        records:
+        - abs-rand-k1-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.4046
+        duration_basis: Mixture duration
+      provenance:
+        description: 'absent: {"kind": "neg", "k": 1, "duration": [6, 18], "pair": "abs1", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ja"}'
+    abs-hard-k1:
+      artifacts:
+        records:
+        - abs-hard-k1-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.4046
+        duration_basis: Mixture duration
+      provenance:
+        description: 'absent: {"kind": "neg", "k": 1, "duration": [6, 18], "hard": true, "pair": "abs1", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ja"}'
+    handover-same-open:
+      artifacts:
+        records:
+        - handover-same-open-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.2649
+        duration_basis: Mixture duration
+      provenance:
+        description: 'handover: {"kind": "pos", "schedule": "handover", "handover": "same_open", "pair": "handover", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ja"}'
+    handover-rand:
+      artifacts:
+        records:
+        - handover-rand-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.2648
+        duration_basis: Mixture duration
+      provenance:
+        description: 'handover: {"kind": "pos", "schedule": "handover", "handover": "rand", "pair": "handover", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ja"}'
+    handover-rev-same-open:
+      artifacts:
+        records:
+        - handover-rev-same-open-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.2649
+        duration_basis: Mixture duration
+      provenance:
+        description: 'handover: {"kind": "pos", "schedule": "handover", "handover": "rev_same_open", "pair": "handover", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ja"}'
+  provenance:
+    status: complete
+    synthetic: full
+    description: 日语目标说话人 ASR 评测集（ts_asr_handover）：与阿拉伯语版 ar-v1-20261127、葡语版 pt-v1-20261117、西语版、英文版 en-v1-20261031 同一配方与随机种子，说话人换成 Common Voice 24.0 ja dev+test（众包朗读，各自设备）；不含业务真实注册录音条件。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe-handover-ja.yaml。
+    sources:
+    - common_voice_ja@ja-eval-v1-20261203:dev
+    - common_voice_ja@ja-eval-v1-20261203:test
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_asr_handover
+  version: th-v1-20261203
+  languages:
+  - th
+  tasks:
+  - ts_asr
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: ts_asr_handover
+    relative_path: versions/th-v1-20261203/audio-index.jsonl.gz
+    sha256: f1f48c11f153c3a78d8466f96a104312be33d18354e67083debcbdede2b16ce9
+    metadata:
+      record_count: 1200
+  - name: abs-rand-k1-records
+    kind: audio-records
+    root_alias: ts_asr_handover
+    relative_path: versions/th-v1-20261203/records/abs-rand-k1.jsonl.gz
+    sha256: 804759b57b41a1e9f7c1311857d458d2aa68de73b74720faf091d51df6d9c166
+    metadata:
+      record_count: 120
+  - name: abs-hard-k1-records
+    kind: audio-records
+    root_alias: ts_asr_handover
+    relative_path: versions/th-v1-20261203/records/abs-hard-k1.jsonl.gz
+    sha256: 9749c7765482a5a1fcd3671f67d783cd49c7661de702111a78452dfc71d28101
+    metadata:
+      record_count: 120
+  - name: handover-same-open-records
+    kind: audio-records
+    root_alias: ts_asr_handover
+    relative_path: versions/th-v1-20261203/records/handover-same-open.jsonl.gz
+    sha256: e1219b5e8565ce850f205decf18cc8b278f6bb269ca6b86bdff8cabdac3f3496
+    metadata:
+      record_count: 120
+  - name: handover-rand-records
+    kind: audio-records
+    root_alias: ts_asr_handover
+    relative_path: versions/th-v1-20261203/records/handover-rand.jsonl.gz
+    sha256: 422846d852f18afe7d32484604362b1d5be0e5c6186df72c6b5b45758aa8bf1d
+    metadata:
+      record_count: 120
+  - name: handover-rev-same-open-records
+    kind: audio-records
+    root_alias: ts_asr_handover
+    relative_path: versions/th-v1-20261203/records/handover-rev-same-open.jsonl.gz
+    sha256: 3a506b6857ef5bdc322296a95978830bbe303357774ca871b3f9bd459a31062e
+    metadata:
+      record_count: 120
+  splits:
+    abs-rand-k1:
+      artifacts:
+        records:
+        - abs-rand-k1-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.4046
+        duration_basis: Mixture duration
+      provenance:
+        description: 'absent: {"kind": "neg", "k": 1, "duration": [6, 18], "pair": "abs1", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "th"}'
+    abs-hard-k1:
+      artifacts:
+        records:
+        - abs-hard-k1-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.4046
+        duration_basis: Mixture duration
+      provenance:
+        description: 'absent: {"kind": "neg", "k": 1, "duration": [6, 18], "hard": true, "pair": "abs1", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "th"}'
+    handover-same-open:
+      artifacts:
+        records:
+        - handover-same-open-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.2882
+        duration_basis: Mixture duration
+      provenance:
+        description: 'handover: {"kind": "pos", "schedule": "handover", "handover": "same_open", "pair": "handover", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "th"}'
+    handover-rand:
+      artifacts:
+        records:
+        - handover-rand-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.2893
+        duration_basis: Mixture duration
+      provenance:
+        description: 'handover: {"kind": "pos", "schedule": "handover", "handover": "rand", "pair": "handover", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "th"}'
+    handover-rev-same-open:
+      artifacts:
+        records:
+        - handover-rev-same-open-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.2882
+        duration_basis: Mixture duration
+      provenance:
+        description: 'handover: {"kind": "pos", "schedule": "handover", "handover": "rev_same_open", "pair": "handover", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "th"}'
+  provenance:
+    status: complete
+    synthetic: full
+    description: 泰语目标说话人 ASR 评测集（ts_asr_handover）：与阿拉伯语版 ar-v1-20261127、葡语版 pt-v1-20261117、西语版、英文版 en-v1-20261031 同一配方与随机种子，说话人换成 Common Voice 17.0 th dev+test（众包朗读，各自设备）；不含业务真实注册录音条件。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe-handover-th.yaml。
+    sources:
+    - common_voice_th@th-eval-v1-20261203:dev
+    - common_voice_th@th-eval-v1-20261203:test
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_asr_handover
+  version: id-v1-20261203
+  languages:
+  - id
+  tasks:
+  - ts_asr
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: ts_asr_handover
+    relative_path: versions/id-v1-20261203/audio-index.jsonl.gz
+    sha256: 5e26ce46ef0b93d8c13ded5d08e3c085d9fb5271a6c3e9711c25002e19d2f820
+    metadata:
+      record_count: 1200
+  - name: abs-rand-k1-records
+    kind: audio-records
+    root_alias: ts_asr_handover
+    relative_path: versions/id-v1-20261203/records/abs-rand-k1.jsonl.gz
+    sha256: e766bb30b40a5bcadd7aa91be1c7ff6d1b7ec6eac4e7a6a314c0af0433a04d48
+    metadata:
+      record_count: 120
+  - name: abs-hard-k1-records
+    kind: audio-records
+    root_alias: ts_asr_handover
+    relative_path: versions/id-v1-20261203/records/abs-hard-k1.jsonl.gz
+    sha256: 5ed9ad6bc944631b5e68ed71c4bfe2a935a1671e3da042df768cc4750ac5e9f1
+    metadata:
+      record_count: 120
+  - name: handover-same-open-records
+    kind: audio-records
+    root_alias: ts_asr_handover
+    relative_path: versions/id-v1-20261203/records/handover-same-open.jsonl.gz
+    sha256: 6badcda6e98510dec285b03b0b4235e9b63da4d43628c81622b0e145a3b41769
+    metadata:
+      record_count: 120
+  - name: handover-rand-records
+    kind: audio-records
+    root_alias: ts_asr_handover
+    relative_path: versions/id-v1-20261203/records/handover-rand.jsonl.gz
+    sha256: 1a592b82af82ee9161b2fe61a77c47905122d7650a2ffb2674978fed7d4d00ad
+    metadata:
+      record_count: 120
+  - name: handover-rev-same-open-records
+    kind: audio-records
+    root_alias: ts_asr_handover
+    relative_path: versions/id-v1-20261203/records/handover-rev-same-open.jsonl.gz
+    sha256: fc156815feee864813f76d47f2273040f86d538b367729d334b85df5c184c272
+    metadata:
+      record_count: 120
+  splits:
+    abs-rand-k1:
+      artifacts:
+        records:
+        - abs-rand-k1-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.4046
+        duration_basis: Mixture duration
+      provenance:
+        description: 'absent: {"kind": "neg", "k": 1, "duration": [6, 18], "pair": "abs1", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "id"}'
+    abs-hard-k1:
+      artifacts:
+        records:
+        - abs-hard-k1-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.4046
+        duration_basis: Mixture duration
+      provenance:
+        description: 'absent: {"kind": "neg", "k": 1, "duration": [6, 18], "hard": true, "pair": "abs1", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "id"}'
+    handover-same-open:
+      artifacts:
+        records:
+        - handover-same-open-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.2908
+        duration_basis: Mixture duration
+      provenance:
+        description: 'handover: {"kind": "pos", "schedule": "handover", "handover": "same_open", "pair": "handover", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "id"}'
+    handover-rand:
+      artifacts:
+        records:
+        - handover-rand-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.291
+        duration_basis: Mixture duration
+      provenance:
+        description: 'handover: {"kind": "pos", "schedule": "handover", "handover": "rand", "pair": "handover", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "id"}'
+    handover-rev-same-open:
+      artifacts:
+        records:
+        - handover-rev-same-open-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.2908
+        duration_basis: Mixture duration
+      provenance:
+        description: 'handover: {"kind": "pos", "schedule": "handover", "handover": "rev_same_open", "pair": "handover", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "id"}'
+  provenance:
+    status: complete
+    synthetic: full
+    description: 印尼语目标说话人 ASR 评测集（ts_asr_handover）：与阿拉伯语版 ar-v1-20261127、葡语版 pt-v1-20261117、西语版、英文版 en-v1-20261031 同一配方与随机种子，说话人换成 Common Voice 17.0 id dev+test（众包朗读，各自设备）；不含业务真实注册录音条件。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe-handover-id.yaml。
+    sources:
+    - common_voice_id@id-eval-v1-20261203:dev
+    - common_voice_id@id-eval-v1-20261203:test
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_asr_handover
+  version: ko-v1-20261203
+  languages:
+  - ko
+  tasks:
+  - ts_asr
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: ts_asr_handover
+    relative_path: versions/ko-v1-20261203/audio-index.jsonl.gz
+    sha256: 0ec3a442ea761dd79520262783700e20df93a040e7d38e5ff375d67685e6a0e2
+    metadata:
+      record_count: 1200
+  - name: abs-rand-k1-records
+    kind: audio-records
+    root_alias: ts_asr_handover
+    relative_path: versions/ko-v1-20261203/records/abs-rand-k1.jsonl.gz
+    sha256: e6c89062fa35455f7b5fb1b32f202bfe89da97e495f629ba64ed47d271b8c7eb
+    metadata:
+      record_count: 120
+  - name: abs-hard-k1-records
+    kind: audio-records
+    root_alias: ts_asr_handover
+    relative_path: versions/ko-v1-20261203/records/abs-hard-k1.jsonl.gz
+    sha256: a98694c25c64ffb1a347ca8e19a05b52986c7ff98936aaf9c6fec288e3c1d5d6
+    metadata:
+      record_count: 120
+  - name: handover-same-open-records
+    kind: audio-records
+    root_alias: ts_asr_handover
+    relative_path: versions/ko-v1-20261203/records/handover-same-open.jsonl.gz
+    sha256: 61d9c4b330da43bb7f97409169df02002295a23d56e5ea95f3ac954e48384662
+    metadata:
+      record_count: 120
+  - name: handover-rand-records
+    kind: audio-records
+    root_alias: ts_asr_handover
+    relative_path: versions/ko-v1-20261203/records/handover-rand.jsonl.gz
+    sha256: c50dd5ba9fa522405c5ddff012596f85931d02f2a400ee4ead78d6370bb170b5
+    metadata:
+      record_count: 120
+  - name: handover-rev-same-open-records
+    kind: audio-records
+    root_alias: ts_asr_handover
+    relative_path: versions/ko-v1-20261203/records/handover-rev-same-open.jsonl.gz
+    sha256: f2293847b1a1fb42694570401a979a2a9866eb014fb0507b4ca5401f86471d35
+    metadata:
+      record_count: 120
+  splits:
+    abs-rand-k1:
+      artifacts:
+        records:
+        - abs-rand-k1-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.4046
+        duration_basis: Mixture duration
+      provenance:
+        description: 'absent: {"kind": "neg", "k": 1, "duration": [6, 18], "pair": "abs1", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ko"}'
+    abs-hard-k1:
+      artifacts:
+        records:
+        - abs-hard-k1-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.4046
+        duration_basis: Mixture duration
+      provenance:
+        description: 'absent: {"kind": "neg", "k": 1, "duration": [6, 18], "hard": true, "pair": "abs1", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ko"}'
+    handover-same-open:
+      artifacts:
+        records:
+        - handover-same-open-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.3018
+        duration_basis: Mixture duration
+      provenance:
+        description: 'handover: {"kind": "pos", "schedule": "handover", "handover": "same_open", "pair": "handover", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ko"}'
+    handover-rand:
+      artifacts:
+        records:
+        - handover-rand-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.3006
+        duration_basis: Mixture duration
+      provenance:
+        description: 'handover: {"kind": "pos", "schedule": "handover", "handover": "rand", "pair": "handover", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ko"}'
+    handover-rev-same-open:
+      artifacts:
+        records:
+        - handover-rev-same-open-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.3018
+        duration_basis: Mixture duration
+      provenance:
+        description: 'handover: {"kind": "pos", "schedule": "handover", "handover": "rev_same_open", "pair": "handover", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ko"}'
+  provenance:
+    status: complete
+    synthetic: full
+    description: 韩语目标说话人 ASR 评测集（ts_asr_handover）：与阿拉伯语版 ar-v1-20261127、葡语版 pt-v1-20261117、西语版、英文版 en-v1-20261031 同一配方与随机种子，说话人换成 Common Voice 24.0 ko dev+test 与 Zeroth-Korean 全部 115 人（CV 韩语够条件的只有 34 人；Zeroth 为安静环境朗读，句子取自新闻，多人读同一批句子）；不含业务真实注册录音条件。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe-handover-ko.yaml。
+    sources:
+    - common_voice_ko@ko-eval-v1-20261203:dev
+    - common_voice_ko@ko-eval-v1-20261203:test
+    - zeroth_korean@ko-eval-v1-20261203:test
+    - zeroth_korean@ko-eval-v1-20261203:heldout
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_asr_handover
+  version: ru-v1-20261203
+  languages:
+  - ru
+  tasks:
+  - ts_asr
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: ts_asr_handover
+    relative_path: versions/ru-v1-20261203/audio-index.jsonl.gz
+    sha256: f8130271f58c7fc1e020de384e419b2d088b278eec0ccec40781eaaa6d0e65b8
+    metadata:
+      record_count: 1200
+  - name: abs-rand-k1-records
+    kind: audio-records
+    root_alias: ts_asr_handover
+    relative_path: versions/ru-v1-20261203/records/abs-rand-k1.jsonl.gz
+    sha256: 7aee9d7b6bdd6d70d5c76adee75afb923201934296cbb31ed355c748c8131e73
+    metadata:
+      record_count: 120
+  - name: abs-hard-k1-records
+    kind: audio-records
+    root_alias: ts_asr_handover
+    relative_path: versions/ru-v1-20261203/records/abs-hard-k1.jsonl.gz
+    sha256: f3ec293c1db6d7b8742f14056a56657dae5943ebf2e1abea0282bc2cf0083f3c
+    metadata:
+      record_count: 120
+  - name: handover-same-open-records
+    kind: audio-records
+    root_alias: ts_asr_handover
+    relative_path: versions/ru-v1-20261203/records/handover-same-open.jsonl.gz
+    sha256: aee12d59f748062a955aceb4b381818a6f24100504d397592d0c30a3d7dbb606
+    metadata:
+      record_count: 120
+  - name: handover-rand-records
+    kind: audio-records
+    root_alias: ts_asr_handover
+    relative_path: versions/ru-v1-20261203/records/handover-rand.jsonl.gz
+    sha256: f88d8779b73d21afad92c46dad5220e2329ad057da3429a36f626181aef9ceb6
+    metadata:
+      record_count: 120
+  - name: handover-rev-same-open-records
+    kind: audio-records
+    root_alias: ts_asr_handover
+    relative_path: versions/ru-v1-20261203/records/handover-rev-same-open.jsonl.gz
+    sha256: 1f2b1b09e8db16df6d4a8766376f9ab8ea27d8ab0718c28290d59802cc66d2e6
+    metadata:
+      record_count: 120
+  splits:
+    abs-rand-k1:
+      artifacts:
+        records:
+        - abs-rand-k1-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.4046
+        duration_basis: Mixture duration
+      provenance:
+        description: 'absent: {"kind": "neg", "k": 1, "duration": [6, 18], "pair": "abs1", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ru"}'
+    abs-hard-k1:
+      artifacts:
+        records:
+        - abs-hard-k1-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.4046
+        duration_basis: Mixture duration
+      provenance:
+        description: 'absent: {"kind": "neg", "k": 1, "duration": [6, 18], "hard": true, "pair": "abs1", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ru"}'
+    handover-same-open:
+      artifacts:
+        records:
+        - handover-same-open-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.2979
+        duration_basis: Mixture duration
+      provenance:
+        description: 'handover: {"kind": "pos", "schedule": "handover", "handover": "same_open", "pair": "handover", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ru"}'
+    handover-rand:
+      artifacts:
+        records:
+        - handover-rand-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.2987
+        duration_basis: Mixture duration
+      provenance:
+        description: 'handover: {"kind": "pos", "schedule": "handover", "handover": "rand", "pair": "handover", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ru"}'
+    handover-rev-same-open:
+      artifacts:
+        records:
+        - handover-rev-same-open-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.2979
+        duration_basis: Mixture duration
+      provenance:
+        description: 'handover: {"kind": "pos", "schedule": "handover", "handover": "rev_same_open", "pair": "handover", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ru"}'
+  provenance:
+    status: complete
+    synthetic: full
+    description: 俄语目标说话人 ASR 评测集（ts_asr_handover）：与阿拉伯语版 ar-v1-20261127、葡语版 pt-v1-20261117、西语版、英文版 en-v1-20261031 同一配方与随机种子，说话人换成 Common Voice 24.0 ru dev+test（众包朗读，各自设备）；不含业务真实注册录音条件。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe-handover-ru.yaml。
+    sources:
+    - common_voice_ru@ru-eval-v1-20261203:dev
+    - common_voice_ru@ru-eval-v1-20261203:test

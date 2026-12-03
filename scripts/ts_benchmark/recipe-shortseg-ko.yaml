@@ -7,7 +7,7 @@ version: ko-v1-20261203
 enroll_store_seconds: 10
 dataset_id: ts_asr_shortseg
 language: ko
-description: 韩语目标说话人 ASR 评测集（ts_asr_shortseg）：与阿拉伯语版 ar-v1-20261127、葡语版 pt-v1-20261117、西语版、英文版 en-v1-20261031 同一配方与随机种子，说话人换成 Common Voice 24.0 ko dev+test 与 Zeroth-Korean 全部 115 人（CV 韩语够条件的只有 34 人；Zeroth 为安静环境朗读，句子取自新闻，多人读同一批句子）；含英文版的对照 solo-mid（西语版没有）；不含业务真实注册录音条件。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe-shortseg-ko.yaml。
+description: 韩语目标说话人 ASR 评测集（ts_asr_shortseg）：与阿拉伯语版 ar-v1-20261127、葡语版 pt-v1-20261117、西语版、英文版 en-v1-20261031 同一配方与随机种子，说话人换成 Common Voice 24.0 ko dev+test 与 Zeroth-Korean 全部 115 人（CV 韩语够条件的只有 34 人；Zeroth 为安静环境朗读，句子取自新闻，多人读同一批句子）；没有英文版的对照 solo-mid（≤3.6 秒的句子太少，排不出 2–6 秒的单句片段，同西语版）；不含业务真实注册录音条件。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe-shortseg-ko.yaml。
 seed: 20261017
 sample_rate: 16000
 
@@ -48,6 +48,6 @@ splits:
   - {group: shortseg, name: abs-mid1-k2, kind: neg, k: 2, duration: [1.2, 3.0], interferer_start: [0.0, 0.3]}
   - {group: shortseg, name: abs-mid2-k1, kind: neg, k: 1, duration: [3.0, 6.0], interferer_start: [0.0, 0.3]}
   - {group: shortseg, name: abs-mid2-k2, kind: neg, k: 2, duration: [3.0, 6.0], interferer_start: [0.0, 0.3]}
-  # 对照：目标单独说一句短话（2–6 秒），检查压低误输出时没有漏掉注册人的短句。西语版没有这一列（CV es dev 句子太长）；
-  # 够条件说话人的句子里有 149 句不长于 3.6 秒（29 人），与英文版、葡语版、阿拉伯语版相同地建。
-  - {group: shortseg, name: solo-mid, kind: pos, schedule: full, k: 0, duration: [2.0, 6.0]}
+  # 英文版的对照 solo-mid（目标单独说一句短话，2–6 秒片段）不建，与西语版相同：目标句须不长于片段的 60%（≤3.6 秒），
+  # 够条件说话人的句子里只有 149 句（29 人；Zeroth 新闻句都较长），按同一种子 40 次重抽，第 41 个样本排不出。
+  # 注册人在场的召回对照看 ts_asr_benchmark@ko-v1-20261203 的 dyn-solo。
