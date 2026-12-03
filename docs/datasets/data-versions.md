@@ -1554,14 +1554,12 @@ Common Voice 中文众包朗读；含清洗、热词、加噪版
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [duplexconv@hf-0bb99da7ab7a](../../catalog/duplexconv.yaml#L1) | 2,000.2 | 已登记 | 没有 |
-| [duplexconv@train-label-v1-20261201-ctxclean-20261202](../../catalog/duplexconv.yaml#L206) | 1,585.8 | 已登记 | 没有 |
-| [duplexconv@train-label-v1-20261201-ctxclean-20261202-nolyrics-20261203](../../catalog/duplexconv.yaml#L284) | — | 未登记 | 没有 |
+| [duplexconv@train-label-v1-20261201-ctxclean-20261202-nolyrics-20261203](../../catalog/duplexconv.yaml#L284) | 1,556.3 | 已登记 | 没有 |
 
 - `duplexconv@hf-0bb99da7ab7a`：西工大 ASLP 与 QualiaLabs 2026-06 开源，93,709 段、2,000.2 小时（每段 8–618 秒，平均 76.8 秒）的中文多人自然对话， 辅导课（Edu、edu，700.0 h）和闲聊（none_Edu，1,300.2 h）两类场景。每段一个 48 kHz 多声道 WAV（2–4 声道，标注按声道 分开），打包在约 8 GB 的 tar 里；标注在各文件夹的 jsons.tar.gz，每段一个同名 JSON，按声道列出语句：起止时间、语种、 LLM 打的性别/年龄/情感/口音/副语言标签和文本、轮次状态（complete、incomplete、backchannel、wait）、语句内的说话人分段、 SNR、MOS 和声音事件。共 1,749,177 条语句、2,486.8 小时（重叠部分按每人分别计时）。转写和各类标签都由 LLM 辅助流水线 生成，不是人工精标：6.6% 的语句没有文本，闲聊场景 41% 的语句没有轮次状态、20% 语种为 unknown；音频与标注一一对应。 团队计划用 AmphionData 重新清洗转写后再用于训练。同系列的 100 小时人工精标版见 smoothconv。按文件大小和前 1 MiB 内容比对，与 smoothconv 的 2,503 段没有完全相同的片段，但切分不同的同源录音无法据此排除。 CC BY-NC 4.0，仅限学术研究
-- `duplexconv@train-label-v1-20261201-ctxclean-20261202`：train-label-v1-20261201 补做训练文本规范规则 3（说话人讲字怎么写时，标注按说明写），规则同 context_correction_clean_zh@v1-20261110（audio-data-contract scripts/context_correction/clean.py）：全部 97,406 个不同文本用本地 Qwen3.6-27B 扫描（同百炼 qwen3.6-27b 开源权重，关思考），加规则候选（组词、偏旁、拆字）补扫，共标出 429 窗；qwen3.6-plus 和 deepseek-v4-pro 独立判定，代码做读音和字数校验，拿不准的再捞回一次，改正和正例窗口用 Qwen3-ASR 听音核对说明附近的音节。结果：改正 12 窗（逐条看过都对，如“分元多项式”→“分圆多项式”、“福”按“上面爪子头底下子”→“孚”）、正例 61、不动 83、隔离 224（判定拿不准 105、校验不过 57、两边不一致 26、改法不同 12、说明自相矛盾 10、音频对不上 12 等；抽看 20 条多是说明本身含糊或转写残缺），隔离窗口整窗去掉。原版本的评测隔离名单（24 窗）也一并去掉，所以本版本不需要 exclude_records。改正记录的原文写在 metadata.context_correction.original_target
-- `duplexconv@train-label-v1-20261201-ctxclean-20261202-nolyrics-20261203`：在 train-label-v1-20261201-ctxclean-20261202 上，闲聊类（none_Edu）窗口里训练文本写着伴奏歌词的声道整窗去掉：该声道的语句从 target 和 metadata.turns 删除，音频用剩下声道重新相加混音；辅导课窗口不动。用户 2026-12-03 定的处理单位是声道。判定规则先在按声道人工核对的抽样上校准。构建中
+- `duplexconv@train-label-v1-20261201-ctxclean-20261202-nolyrics-20261203`：在 train-label-v1-20261201-ctxclean-20261202 上，闲聊（none_Edu）窗口里训练文本写着歌词（直播背景音乐的唱词，或本人唱歌）的声道整声道去掉：该声道的语句从 target 和 metadata.turns 删除；音频用其余声道按原录音的混音增益重新相加，写成本版本目录 audio16k_mix/ 下的窗级单声道混音；说话人按出现顺序重新编号，labels 和 check_agg 重算，剩余声道核对误差 >30 或没有文本的窗整窗去掉。辅导课（Edu、edu）不动。用户 2026-12-03 定的处理单位是声道（只删歌词句会让伴奏留在音频里却没有文本）。判定：两个本地开源模型 Qwen3.6-27B、Qwen3.8-27B（关思考，提示词 lyrics-v1）逐窗逐声道判断，任一判为歌词即删；第二轮（lyrics-read-v1）两者都判为“念出来的文案”（语音房试音文案、语录等）则保留，救回 831 个声道。以 180 窗 409 个声道的人工判读（参考 qwen-audio-3.1-captioner 给出的唱歌段和背景音乐描述）为准：歌词声道召回 82%，干净声道误删 0.6%；漏掉的多是夹在聊天里的一两句歌词片段，只看文本判不出。结果：闲聊 60,053 窗中 15,634 窗去掉 16,953 个声道；其中 695 窗删完没有文本、776 窗剩余声道核对不过，整窗去掉；闲聊余 58,582 窗 / 915.95 h（原 945.53 h），训练文本字数减少 17.7%（被删声道里也有大量普通聊天）。全版本 1/2/3/4 人窗口由 943/78,768/14,568/3,150 变为 9,133/74,630/10,371/1,824。改动窗的 metadata.lyrics_removal 写明删掉的声道、原文本、父版本 check_agg 和音频位置
 - 含派生版本（与源数据可能重叠）
-- 已并入的旧版本：`duplexconv@train-label-v1-20261201`（COS：没有）
+- 已并入的旧版本：`duplexconv@train-label-v1-20261201-ctxclean-20261202`（COS：没有）
 
 ### emilia2_zh_dialogue_diarize
 
