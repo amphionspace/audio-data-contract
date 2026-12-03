@@ -670,10 +670,10 @@ LibriSpeech 混合的目标说话人数据
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [meetingbank@hf-27779a666ff5](../../catalog/meetingbank.yaml#L1) | 3,416.7 | 已登记 | 没有 |
-| [meetingbank@train-label-v1-20261203](../../catalog/meetingbank.yaml#L63) | — | 未登记 | 没有 |
+| [meetingbank@train-label-v1-20261203](../../catalog/meetingbank.yaml#L62) | 2,867.8 | 已登记 | 没有 |
 
 - `meetingbank@hf-27779a666ff5`：MeetingBank（Hu 等，ACL 2023）：美国 6 个城市市议会的公开会议录音（视频来自 Granicus 存档），多人发言、议事规程和公众评论都有。论文称 1,366 场、3,579 小时以上；本仓库实有 1,335 个非空 mp3、3,416.7 小时：Alameda 126 个 538.7 h、Boston 32 个 72.6 h、Denver 404 个 998.2 h、King County 131 个 242.0 h、Long Beach 312 个 1,111.2 h、Seattle 330 个 453.9 h，多为 44.1 kHz 双声道。另有一个 Long Beach 文件在两个 zip 里重复，Denver 和 King County 各有一个 0 字节文件。 音频按城市打成不压缩的 zip（<城市>/mp3/*.zip）；每个城市另有转写 zip，每场一个 <音频名>.mp3.transcript.json，是机器转写（分段带说话人编号、逐词置信度和时间， 单位 100 纳秒），不是人工转写，1,322 个非空音频有对应转写；还有视频地址列表。会议纪要和摘要在 Zenodo 主数据里，不在本登记范围内。CC BY-NC-SA 4.0
-- `meetingbank@train-label-v1-20261203`：美国 6 个城市议会的整场会议录音，上游是机器转写（分段带说话人编号和逐词时间）。按上游时间切成训练窗口，每窗用 Qwen3-ASR-1.7B 转写核对，必要时加第二个 ASR；说话人编号另行核对。门槛在试跑集上定。 构建中
+- `meetingbank@train-label-v1-20261203`：MeetingBank 美国 6 个城市议会（Alameda、Boston、Denver、KingCounty、LongBeach、Seattle）1,322 场整场会议录音，上游是机器转写（按说话人分段，不是人工）。在上游分段的停顿处切 30–120 秒窗口，共 113,146 窗 / 3,154.8 h。标签用 Qwen3-ASR-1.7B 整窗转写，task asr，不分说话人；上游说话人分段只作未核对的元数据（metadata.upstream_speakers）。规则在两轮试跑（379 窗）上定：Qwen 与上游统一写法后 WER ≤10，且 Qwen 没有上游缺的连续 ≥12 词，直接保留（2,413.3 h）；否则用 whisper-large-v3 顺序长音频解码（带温度回退）再转一遍，Qwen 与 whisper ≤10，且 Qwen 没有上游和 whisper 都缺的连续 ≥12 词，保留（454.6 h）；其余丢弃。连续独有词这一条用来拦 Qwen 编出的整句、循环输出和歌词。保留 102,873 窗 / 2,867.8 h（90.9%）。丢弃 286.9 h：不一致 185.0 h，抽 20 条约四成是误杀，多在门槛边上，差在人名写法和口头词，其余是西语公众发言、点名表决段、whisper 幻觉等；连续独有词 101.5 h，抽 20 条约 18 条该丢（Qwen 循环、编句、歌词、把西语译成英语）；含非拉丁字母 0.5 h。保留比例按城市 90–95%，Boston 78.7%（点名和议案编号段多）；按窗长各档相近。文本：Boston 窗口里 Qwen 写的 document(s) 改成 docket(s)（526 处），“the eyes have it” 改成 ayes（43 处），补回 Qwen 拼接长音频时粘连的标点后空格；按规则 2 标点集合确定性规整，词不改。音频是版本目录 audio/ 下每场原始 mp3（从上游 zip 原样取出），按偏移读取已核对（6 个城市各一场，soundfile 与整段顺序解码逐样本一致）。CC BY-NC-SA 4.0，用户 2026-12-01 确认所有授权都可用于训练
 - 含派生版本（与源数据可能重叠）
 
 ### meld_ser
