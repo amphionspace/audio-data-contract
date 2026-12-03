@@ -279,3 +279,35 @@
       method: context-correction-clean v1-20261110 rules (local qwen3.6-27b scan; judges qwen3.6-plus + deepseek-v4-pro; Qwen3-ASR audio check)
       run_dir: /workspace/workspace/mingdong/data/amphiondata/opensource-label-20261201/ctxclean
       snapshot_date: '2026-12-02'
+
+  # 占位登记：DuplexConv 闲聊窗口去掉写着伴奏歌词的声道，2026-12-03 开始（amphiondata-db）。构建中，进度见状态文件。
+  - schema_version: dataset-catalog/2.0
+    dataset_id: duplexconv
+    version: train-label-v1-20261201-ctxclean-20261202-nolyrics-20261203
+    languages:
+      - zh
+    tasks:
+      - asr
+      - speaker_attributed_asr
+    aliases: []
+    derived_from: duplexconv@train-label-v1-20261201-ctxclean-20261202
+    artifacts:
+      - name: preparation_state
+        kind: dataset-state
+        root_alias: duplexconv
+        relative_path: versions/train-label-v1-20261201-ctxclean-20261202-nolyrics-20261203/state.json
+    splits:
+      train:
+        artifacts:
+          preparation_state:
+            - preparation_state
+        provenance:
+          preparation_status: building
+    provenance:
+      preparation_status: building
+      owner: mingdong
+      summary: DuplexConv 闲聊去掉伴奏歌词声道
+      description: >-
+        在 train-label-v1-20261201-ctxclean-20261202 上，闲聊类（none_Edu）窗口里训练文本写着伴奏歌词的声道整窗去掉：该声道的语句从 target 和 metadata.turns 删除，音频用剩下声道重新相加混音；辅导课窗口不动。用户 2026-12-03 定的处理单位是声道。判定规则先在按声道人工核对的抽样上校准。构建中。
+      source: duplexconv@train-label-v1-20261201-ctxclean-20261202
+      run_dir: /workspace/workspace/mingdong/data/amphiondata/duplexconv-nolyrics-20261203

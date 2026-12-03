@@ -1555,9 +1555,11 @@ Common Voice 中文众包朗读；含清洗、热词、加噪版
 |---|---:|---|---|
 | [duplexconv@hf-0bb99da7ab7a](../../catalog/duplexconv.yaml#L1) | 2,000.2 | 已登记 | 没有 |
 | [duplexconv@train-label-v1-20261201-ctxclean-20261202](../../catalog/duplexconv.yaml#L206) | 1,585.8 | 已登记 | 没有 |
+| [duplexconv@train-label-v1-20261201-ctxclean-20261202-nolyrics-20261203](../../catalog/duplexconv.yaml#L284) | — | 未登记 | 没有 |
 
 - `duplexconv@hf-0bb99da7ab7a`：西工大 ASLP 与 QualiaLabs 2026-06 开源，93,709 段、2,000.2 小时（每段 8–618 秒，平均 76.8 秒）的中文多人自然对话， 辅导课（Edu、edu，700.0 h）和闲聊（none_Edu，1,300.2 h）两类场景。每段一个 48 kHz 多声道 WAV（2–4 声道，标注按声道 分开），打包在约 8 GB 的 tar 里；标注在各文件夹的 jsons.tar.gz，每段一个同名 JSON，按声道列出语句：起止时间、语种、 LLM 打的性别/年龄/情感/口音/副语言标签和文本、轮次状态（complete、incomplete、backchannel、wait）、语句内的说话人分段、 SNR、MOS 和声音事件。共 1,749,177 条语句、2,486.8 小时（重叠部分按每人分别计时）。转写和各类标签都由 LLM 辅助流水线 生成，不是人工精标：6.6% 的语句没有文本，闲聊场景 41% 的语句没有轮次状态、20% 语种为 unknown；音频与标注一一对应。 团队计划用 AmphionData 重新清洗转写后再用于训练。同系列的 100 小时人工精标版见 smoothconv。按文件大小和前 1 MiB 内容比对，与 smoothconv 的 2,503 段没有完全相同的片段，但切分不同的同源录音无法据此排除。 CC BY-NC 4.0，仅限学术研究
 - `duplexconv@train-label-v1-20261201-ctxclean-20261202`：train-label-v1-20261201 补做训练文本规范规则 3（说话人讲字怎么写时，标注按说明写），规则同 context_correction_clean_zh@v1-20261110（audio-data-contract scripts/context_correction/clean.py）：全部 97,406 个不同文本用本地 Qwen3.6-27B 扫描（同百炼 qwen3.6-27b 开源权重，关思考），加规则候选（组词、偏旁、拆字）补扫，共标出 429 窗；qwen3.6-plus 和 deepseek-v4-pro 独立判定，代码做读音和字数校验，拿不准的再捞回一次，改正和正例窗口用 Qwen3-ASR 听音核对说明附近的音节。结果：改正 12 窗（逐条看过都对，如“分元多项式”→“分圆多项式”、“福”按“上面爪子头底下子”→“孚”）、正例 61、不动 83、隔离 224（判定拿不准 105、校验不过 57、两边不一致 26、改法不同 12、说明自相矛盾 10、音频对不上 12 等；抽看 20 条多是说明本身含糊或转写残缺），隔离窗口整窗去掉。原版本的评测隔离名单（24 窗）也一并去掉，所以本版本不需要 exclude_records。改正记录的原文写在 metadata.context_correction.original_target
+- `duplexconv@train-label-v1-20261201-ctxclean-20261202-nolyrics-20261203`：在 train-label-v1-20261201-ctxclean-20261202 上，闲聊类（none_Edu）窗口里训练文本写着伴奏歌词的声道整窗去掉：该声道的语句从 target 和 metadata.turns 删除，音频用剩下声道重新相加混音；辅导课窗口不动。用户 2026-12-03 定的处理单位是声道。判定规则先在按声道人工核对的抽样上校准。构建中
 - 含派生版本（与源数据可能重叠）
 - 已并入的旧版本：`duplexconv@train-label-v1-20261201`（COS：没有）
 
