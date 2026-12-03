@@ -59,12 +59,26 @@ common_voice_pt:<client_id>, eval speakers <dataset>_eval_<split>:<speaker>; nei
 they were embedded here (pt: the 71 Common Voice pt train IDs of eval_overlap@pt-voice-v1-20261129, whose check
 averaged more utterances per speaker; 29 of them reach EVAL_SAME here too, 35 have too few utterances to be embedded);
 the builders then keep them out of the targets, the other speakers, the interferers and the babble talkers.
+
+``--language ru|ja|ko|id|th`` (ml-ts-train-20261203, the same rules): plan and embed read the extraction manifests of
+the ml-train-20261203 run (before its clean, so the GPU step can run early), decide keeps the rows of its finals
+(finals/<lang>/<source>.jsonl.gz, the clean-pass rows). The main corpus is Emilia2 <lang> (labels as for ar), for id
+GigaSpeech 2 id, which has no speaker labels: a label is one source video (gigaspeech2_id:<archive>-<video>, the ID read
+off <archive>-<video>-<segment>), up to VIDEO_UTTERANCES of its 1-8 s segments are embedded, and the voice of the label
+is its dominant one: leader clustering of the segments at VIDEO_SAME (largest cluster first), the segments at cosine
+>= PURITY to that cluster's mean, then the purity filter as for Emilia2. Common Voice <lang> train speakers (the ml-train
+inputs; clean-pass counts from its finals) are split in half as for ar, except where ``cv_targets`` is False (ko and id:
+4 speakers each), whose Common Voice voices are all on the other side. Eval speakers: Common Voice dev / test of
+<lang>-eval-v1-20261203 (CV 24.0 ru / ja / ko, CV 17.0 id / th) and for ko the Zeroth-Korean test and held-out
+speakers (zeroth_korean@ko-eval-v1-20261203, up to 20 s: half of its utterances run over 8 s). ``--sources FILE``
+replaces the language's entry of LANGUAGES with a JSON object of the same keys (a dry run on subset manifests).
 """
 
 import argparse
 import gzip
 import hashlib
 import json
+import os
 import random
 from collections import Counter, defaultdict
 from glob import glob
@@ -103,8 +117,44 @@ LANGUAGES = {
            "finals": "/workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/finals/emilia2.jsonl.gz",
            "split_seed": "pt-targets-20261129", "seed": 20261129},
 }
+# ru / ja / ko / id / th (ml-ts-train-20261203): the ml-train-20261203 run's extraction manifests and inputs, its finals,
+# and the eval sources of ml-benchmarks-20261203 (registered in catalog/ml_eval_v1.yaml).
+ML_RUN = "/workspace/workspace/mingdong/data/amphiondata/ml-train-20261203"
+ML_TRAIN = "{}-train-v1-20261203"
+ML_EVAL = DATA / "datasets/{0}/versions/{1}-eval-v1-20261203/manifests/{2}_{3}_{4}.jsonl.gz"
+
+
+def _ml(language, main="emilia2", cv_targets=True, video=False):
+    """The LANGUAGES entry of a ml-ts-train-20261203 language."""
+    version = ML_TRAIN.format(language)
+    if main == "emilia2":
+        prefix = DATA / f"datasets/emilia2/versions/{version}/manifests/emilia2-{language}"
+        files = (f"{prefix}_recordings_train.jsonl.gz", f"{prefix}_supervisions_train.jsonl.gz")
+    else:
+        files = tuple(f"{ML_RUN}/inputs/{language}/{main}_{kind}.jsonl.gz" for kind in ("recordings", "supervisions"))
+    cv = f"common_voice_{language}"
+    evals = [(f"{cv}_eval_{split}", *(str(ML_EVAL).format(cv, language, f"cv-{language}", kind, split)
+                                     for kind in ("recordings", "supervisions")), SECONDS[1]) for split in ("dev", "test")]
+    if language == "ko":
+        evals += [(f"zeroth_korean_eval_{split}", *(str(ML_EVAL).format("zeroth_korean", language, "zeroth-ko", kind, split)
+                                                   for kind in ("recordings", "supervisions")), 20.0) for split in ("test", "heldout")]
+    return {"main": main, "emilia2": files, "cv": cv,
+            "cv_train": tuple(f"{ML_RUN}/inputs/{language}/{cv}_{kind}.jsonl.gz" for kind in ("recordings", "supervisions")),
+            "eval": evals, "finals": f"{ML_RUN}/finals/{language}/{main}*.jsonl.gz", "cv_finals": f"{ML_RUN}/finals/{language}/{cv}*.jsonl.gz",
+            "cv_targets": cv_targets, "video": video, "split_seed": f"{language}-targets-20261203", "seed": 20261203}
+
+
+LANGUAGES.update({"ru": _ml("ru"), "ja": _ml("ja"), "ko": _ml("ko", cv_targets=False),
+                  "id": _ml("id", main="gigaspeech2_id", cv_targets=False, video=True), "th": _ml("th")})
 MIN_SPEAKER_UTTERANCES = 6
 UNIT_UTTERANCES = 10
+# video labels (GigaSpeech 2 id): segments embedded per video, and the cosine at which leader clustering of one video's
+# segments puts two of them in one voice. VIDEO_SAME from 80 GigaSpeech 2 id videos x 16 segments (2026-12-03, CPU):
+# segment pairs of different videos have cosine 0.47 / 0.57 at the 95th / 99th percentile, pairs within a video are
+# bimodal (median 0.60, 75th percentile 0.78); at 0.6 the dominant voice holds a median 62% of a video's segments and
+# 77 of 80 videos keep 6 or more (0.7: 50%, 67 of 80).
+VIDEO_UTTERANCES = 16
+VIDEO_SAME = 0.6
 EVAL_UTTERANCES = 4
 PURITY = 0.45
 SAME_VOICE = 0.7
@@ -130,19 +180,27 @@ def candidates():
     config = LANGUAGES[LANGUAGE]
     paths = {r["id"]: r["sources"][0]["source"] for r in jsonl(config["emilia2"][0])}
     by_label = defaultdict(list)
+    video, unit = config.get("video"), VIDEO_UTTERANCES if config.get("video") else UNIT_UTTERANCES
     for r in jsonl(config["emilia2"][1]):
-        if r.get("speaker") and SECONDS[0] <= r["duration"] <= SECONDS[1]:
-            by_label[r["speaker"]].append(r["id"])
+        # a video corpus (GigaSpeech 2 id) has no speaker label: the label is the video, <archive>-<video>-<segment>
+        label = f"{config['main']}:{r['id'].rsplit('-', 1)[0]}" if video else r.get("speaker")
+        if label and SECONDS[0] <= r["duration"] <= SECONDS[1]:
+            by_label[label].append(r["id"])
     for label in sorted(by_label):
         ids = by_label[label]
         if len(ids) >= MIN_SPEAKER_UTTERANCES:
-            out += [(i, label, paths[i]) for i in sorted(rng.sample(ids, min(UNIT_UTTERANCES, len(ids))))]
+            out += [(i, label, paths[i]) for i in sorted(rng.sample(ids, min(unit, len(ids))))]
+    # the ml-ts languages read the Common Voice inputs before the clean (its finals count at decide)
+    cv_clean = "cv_finals" not in config
     for tag, recordings, supervisions, count, everyone, high in (
             (config["cv"], *config["cv_train"], UNIT_UTTERANCES, False, SECONDS[1]),
             *((t, rec, sup, EVAL_UTTERANCES, True, h) for t, rec, sup, h in config["eval"])):
+        if not everyone and not Path(supervisions).exists():  # Common Voice id has no Lhotse manifests before its version
+            print(f"warning: {supervisions} missing, {tag} train speakers not embedded", flush=True)
+            continue
         by_label = defaultdict(list)
         for r in jsonl(supervisions):
-            passed = everyone or ((r.get("custom") or {}).get("clean") or {}).get("pass") is True
+            passed = everyone or not cv_clean or ((r.get("custom") or {}).get("clean") or {}).get("pass") is True
             if r.get("speaker") and passed and SECONDS[0] <= r["duration"] <= high:
                 by_label[r["speaker"]].append(r["id"])
         wanted = {i for ids in by_label.values() for i in ids}
@@ -171,7 +229,7 @@ def embed(args):
         todo = [r for r in (json.loads(line) for line in stream) if r[1].startswith(args.only or "")][args.shard::args.shards]
     out = args.output_dir / f"embeddings-{args.only + '-' if args.only else ''}{args.shard}.npz"
     print(f"shard {args.shard}/{args.shards}: {len(todo)} utterances", flush=True)
-    model = pipeline(task="speaker-verification", model=MODEL, device="cuda:0")
+    model = pipeline(task="speaker-verification", model=MODEL, device=args.device)
 
     def read(item):
         try:
@@ -199,7 +257,9 @@ def embed(args):
             vectors.append(vector / np.linalg.norm(vector))
             if number % 10000 == 0:
                 print(f"  {number}/{len(todo)}", flush=True)
-    np.savez(out, ids=np.array(ids), labels=np.array(labels), vectors=np.array(vectors, dtype=np.float32))
+    with open(f"{out}.tmp", "wb") as stream:  # renamed when complete: a shard file on disk is a finished shard
+        np.savez(stream, ids=np.array(ids), labels=np.array(labels), vectors=np.array(vectors, dtype=np.float32))
+    os.replace(f"{out}.tmp", out)
     print(f"shard {args.shard} done: {len(ids)}", flush=True)
 
 
@@ -215,9 +275,9 @@ def leave_one_out(vectors):
     return (vectors * others).sum(axis=1)
 
 
-def leaders(names, matrix, weight):
-    """Leader clustering: in order of weight (largest first), a label joins the closest leader at cosine >= SAME_VOICE,
-    else it leads a new voice. {label: leader}."""
+def leaders(names, matrix, weight, threshold=SAME_VOICE):
+    """Leader clustering: in order of weight (largest first), a label joins the closest leader at cosine >= threshold
+    (SAME_VOICE), else it leads a new voice. {label: leader}."""
     order = sorted(range(len(names)), key=lambda i: (-weight(names[i]), names[i]))
     lead = np.zeros((len(names), matrix.shape[1]), dtype=np.float32)
     lead_names, voice = [], {}
@@ -225,7 +285,7 @@ def leaders(names, matrix, weight):
         if lead_names:
             scores = lead[: len(lead_names)] @ matrix[i]
             j = int(np.argmax(scores))
-            if scores[j] >= SAME_VOICE:
+            if scores[j] >= threshold:
                 voice[names[i]] = lead_names[j]
                 continue
         lead[len(lead_names)] = matrix[i]
@@ -245,13 +305,28 @@ def split_halves(groups, weight):
 
 
 def cv_counts():
-    """Clean-pass 1-8 s utterances per Common Voice train speaker (Corpus name)."""
+    """Clean-pass 1-8 s utterances per Common Voice train speaker (Corpus name); the ml-ts languages take the clean-pass
+    rows from the finals of their Common Voice inputs."""
+    config = LANGUAGES[LANGUAGE]
+    finals = {r["id"] for path in sorted(glob(config["cv_finals"])) for r in jsonl(path)} if "cv_finals" in config else None
     counts = Counter()
-    for r in jsonl(LANGUAGES[LANGUAGE]["cv_train"][1]):
-        if r.get("speaker") and ((r.get("custom") or {}).get("clean") or {}).get("pass") is True \
-                and SECONDS[0] <= r["duration"] <= SECONDS[1]:
-            counts[f"{LANGUAGES[LANGUAGE]['cv']}:{r['speaker']}"] += 1
+    for r in jsonl(config["cv_train"][1]):
+        passed = r["id"] in finals if finals is not None else ((r.get("custom") or {}).get("clean") or {}).get("pass") is True
+        if r.get("speaker") and passed and SECONDS[0] <= r["duration"] <= SECONDS[1]:
+            counts[f"{config['cv']}:{r['speaker']}"] += 1
     return counts
+
+
+def dominant(vectors):
+    """Rows of a video label's dominant voice: the largest leader cluster at VIDEO_SAME (most rows; ties by order), then
+    every row at cosine >= PURITY to that cluster's mean. A video often holds more than one person."""
+    names = list(range(len(vectors)))
+    voice = leaders(names, vectors, lambda n: 0, threshold=VIDEO_SAME)
+    sizes = Counter(voice.values())
+    seed = [n for n in names if voice[n] == max(sizes, key=lambda k: (sizes[k], -k))]
+    mean = vectors[seed].mean(axis=0)
+    mean /= np.linalg.norm(mean)
+    return [n for n in names if float(vectors[n] @ mean) >= PURITY]
 
 
 def decide(args):
@@ -265,14 +340,15 @@ def decide(args):
         vectors.append(z["vectors"])
     vectors = np.concatenate(vectors)
     passed = set()
-    cv_prefix = f"{LANGUAGES[LANGUAGE]['cv']}:"
-    for path in sorted(glob(LANGUAGES[LANGUAGE]["finals"])):
+    config = LANGUAGES[LANGUAGE]
+    main, cv_prefix = config.get("main", "emilia2"), f"{config['cv']}:"
+    for path in sorted(glob(config["finals"])):
         passed.update(r["id"] for r in jsonl(path))
     out = args.output_dir / "dry-run" if args.skip_clean else args.output_dir  # --skip-clean: a look before the clean
     out.mkdir(exist_ok=True)
     if args.skip_clean:
         passed = set(ids)
-    print(f"{len(ids)} embeddings from {len(shards)} shards, {len(passed)} Emilia2 clean-pass rows", flush=True)
+    print(f"{len(ids)} embeddings from {len(shards)} shards, {len(passed)} {main} clean-pass rows", flush=True)
     rows = defaultdict(list)
     for n, label in enumerate(labels):
         rows[label].append(n)
@@ -284,9 +360,13 @@ def decide(args):
             v = vectors[members].mean(axis=0)
             eval_centroids[label] = v / np.linalg.norm(v)
             continue
-        if corpus == "emilia2":
+        if corpus == main:
             members = [n for n in members if ids[n] in passed]
-            report["emilia2 utterances not clean-pass"] += len(rows[label]) - len(members)
+            report[f"{main} utterances not clean-pass"] += len(rows[label]) - len(members)
+            if config.get("video") and len(members) >= 2:  # a video label: its dominant voice
+                kept = dominant(vectors[members])
+                report[f"{main} utterances not of the video's dominant voice"] += len(members) - len(kept)
+                members = [members[n] for n in kept]
             clean = len(members)
             if len(members) >= 2:
                 scores = leave_one_out(vectors[members])
@@ -296,9 +376,9 @@ def decide(args):
                     if len(members) < 2:
                         break
                     scores = leave_one_out(vectors[members])
-                report["emilia2 utterances below purity"] += clean - len(members)
+                report[f"{main} utterances below purity"] += clean - len(members)
             if len(members) < MIN_SPEAKER_UTTERANCES:
-                report["emilia2 labels dropped: too few clean-pass, pure utterances"] += 1
+                report[f"{main} labels dropped: too few clean-pass, pure utterances"] += 1
                 continue
             kept_scores += leave_one_out(vectors[members]).tolist()
             utterances[label] = [ids[n] for n in members]
@@ -327,6 +407,8 @@ def decide(args):
     emilia2_only = [(k, m) for k, m in members.items() if not any(x.startswith(cv_prefix) for x in m)]
     if args.cv_all_targets:
         targets = {x for _, m in with_cv for x in m}
+    elif not config.get("cv_targets", True):  # ko, id: 4 Common Voice speakers, all on the other side
+        targets = set()
     else:
         targets = split_halves(with_cv, lambda m: sum(cv[x] for x in m if x.startswith(cv_prefix)))
     targets |= split_halves(emilia2_only, lambda m: sum(weight[x] for x in m))
@@ -349,7 +431,8 @@ def decide(args):
     result = {"utterances": utterances, "voices": voice, "drop": drop, "targets": sorted(targets), "others": others,
               "parameters": {"purity": PURITY, "same_voice": SAME_VOICE, "eval_same": EVAL_SAME, "near_max": NEAR_MAX, "min_speaker_utterances": MIN_SPEAKER_UTTERANCES,
                              "unit_utterances": UNIT_UTTERANCES, "split_seed": SPLIT_SEED, "model": MODEL,
-                             "cv_all_targets": args.cv_all_targets,
+                             "cv_all_targets": args.cv_all_targets, "cv_targets": config.get("cv_targets", True),
+                             **({"video_same": VIDEO_SAME, "video_utterances": VIDEO_UTTERANCES} if config.get("video") else {}),
                              **({"also_drop": str(args.also_drop)} if args.also_drop else {})}}
     (out / "identities.json").write_text(json.dumps(result, ensure_ascii=False))
     held_names = sorted(eval_centroids)
@@ -364,8 +447,8 @@ def decide(args):
                "voices": len(members), "voices with a Common Voice speaker": len(with_cv),
                "labels per voice (size: voices), largest": dict(sorted(voice_sizes.items())[-12:]),
                "largest voices": sorted((len(m) for m in members.values()), reverse=True)[:10],
-               "emilia2 targets": sum(1 for n in targets if n.startswith("emilia2:")),
-               "emilia2 others": sum(1 for n in others if n.startswith("emilia2:")),
+               f"{main} targets": sum(1 for n in targets if n.startswith(f"{main}:")),
+               f"{main} others": sum(1 for n in others if n.startswith(f"{main}:")),
                "common voice targets": len(cv_t), "common voice others": len(cv_o),
                "common voice target utterances": sum(cv[n] for n in cv_t), "common voice other utterances": sum(cv[n] for n in cv_o),
                "purity: utterance to rest-of-label cosine, percentiles 1 5 10 25 50 75 90": percentiles(purity_scores),
@@ -388,7 +471,11 @@ def main():
     parser.add_argument("--skip-clean", action="store_true", help="decide: without the clean-pass filter, into DIR/dry-run")
     parser.add_argument("--cv-all-targets", action="store_true", help="decide: every Common Voice speaker is a target (no split)")
     parser.add_argument("--also-drop", type=Path, help="decide: JSON {label: [eval speaker, cosine]} of labels to drop as well")
+    parser.add_argument("--device", default="cuda:0", help="embed: torch device (cpu for a dry run)")
+    parser.add_argument("--sources", type=Path, help="JSON replacing the language's LANGUAGES entry (a dry run on subset manifests)")
     args = parser.parse_args()
+    if args.sources:
+        LANGUAGES[args.language] = json.loads(args.sources.read_text())
     global LANGUAGE, SPLIT_SEED, SEED
     LANGUAGE, SPLIT_SEED, SEED = args.language, LANGUAGES[args.language]["split_seed"], LANGUAGES[args.language]["seed"]
     args.output_dir.mkdir(parents=True, exist_ok=True)
