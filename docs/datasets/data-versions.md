@@ -4252,8 +4252,10 @@ Common Voice 17 印尼语朗读
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [common_voice_id@hf-8262c16bf297](../../catalog/multilingual_asr_sources.yaml#L1554) | 8.0 | 已登记 | 没有 |
+| [common_voice_id@hf-8262c16bf297-train](../../catalog/multilingual_asr_sources.yaml#L2473) | 7.7 | 已登记 | 没有 |
 
 - `common_voice_id@hf-8262c16bf297`：Common Voice 17.0 id 的非官方 HF 镜像（官方 Mozilla 仓库需要授权），只下载了 dev/test，与 common_voice_pt@hf-8262c16bf297 同一修订
+- `common_voice_id@hf-8262c16bf297-train`：Common Voice 17.0 id 的非官方 HF 镜像（官方 Mozilla 仓库需要授权）的 train 部分：train 音频和转写、validated.tsv 与 clip_durations.tsv。dev/test 已在 common_voice_id@hf-8262c16bf297 登记，这里是同一修订的 train，供印尼语训练和 TS 目标说话人使用（训练前要去掉 dev/test 的说话人和句子）
 
 ### common_voice_ja
 
@@ -4537,8 +4539,10 @@ FLEURS 印尼语朗读
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [fleurs_id@hf-70bb2e84b976](../../catalog/multilingual_asr_sources.yaml#L1466) | 3.5 | 已登记 | 没有 |
+| [fleurs_id@hf-70bb2e84b976-train](../../catalog/multilingual_asr_sources.yaml#L2410) | 9.1 | 已登记 | 没有 |
 
 - `fleurs_id@hf-70bb2e84b976`：Google FLEURS 的 id_id 子集（音频归档和 TSV 转写），只下载了 dev/test，与 fleurs_pt 同一修订
+- `fleurs_id@hf-70bb2e84b976-train`：Google FLEURS 的 id_id 训练集（音频归档和 TSV 转写）。dev/test 已在 fleurs_id@hf-70bb2e84b976 登记，这里是同一修订的 train，供印尼语训练和 TS 目标说话人使用（训练前要去掉 dev/test 的句子）
 
 ### fleurs_ja
 
