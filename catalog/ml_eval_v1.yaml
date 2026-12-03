@@ -1,0 +1,1268 @@
+# 俄 / 日 / 韩 / 印尼 / 泰语评测源（<lang>-eval-v1-20261203）：Common Voice dev/test、FLEURS test、Golos、GigaSpeech 2、GigaSpeechBench、Zeroth-Korean 的 Lhotse 清单（ml-benchmarks-20261203）。
+- schema_version: dataset-catalog/2.0
+  dataset_id: zeroth_korean
+  version: hf-1fe937899f82
+  languages:
+  - ko
+  tasks:
+  - asr
+  aliases: []
+  artifacts:
+  - name: source
+    kind: hf-dataset-snapshot
+    root_alias: aidc_data
+    relative_path: datasets/zeroth_korean/source/hf-1fe937899f82
+    metadata:
+      file_count: 8
+      expected_bytes: 2877018965
+      tree_sha256: 4479cfc8030d3d585d35de1e93eee02583b6273057f2b6068315b6c7c4cafe7a
+  - name: test_00000_of_00001
+    kind: source-archive
+    root_alias: aidc_data
+    relative_path: datasets/zeroth_korean/source/hf-1fe937899f82/data/test-00000-of-00001.parquet
+    expected_bytes: 59847930
+    sha256: 2f6382b902622ede1bf35e5a167a9b06b0f1b8c896e1947324b8b5180fca7502
+  - name: train_00000_of_00006
+    kind: source-archive
+    root_alias: aidc_data
+    relative_path: datasets/zeroth_korean/source/hf-1fe937899f82/data/train-00000-of-00006.parquet
+    expected_bytes: 499070876
+    sha256: 6801a64e3f5c9b49bedfffc41733dfceffbf822237ac9cd70c9687944a685943
+  - name: train_00001_of_00006
+    kind: source-archive
+    root_alias: aidc_data
+    relative_path: datasets/zeroth_korean/source/hf-1fe937899f82/data/train-00001-of-00006.parquet
+    expected_bytes: 470691683
+    sha256: 5f189248aed0befdecea9fb3cd843d18819419acfbe2be32fcc61af94360b64b
+  - name: train_00002_of_00006
+    kind: source-archive
+    root_alias: aidc_data
+    relative_path: datasets/zeroth_korean/source/hf-1fe937899f82/data/train-00002-of-00006.parquet
+    expected_bytes: 444033028
+    sha256: b7f7b4cdd57af262313485bd41c454f575509ef4eba17240f2078033693b2069
+  - name: train_00003_of_00006
+    kind: source-archive
+    root_alias: aidc_data
+    relative_path: datasets/zeroth_korean/source/hf-1fe937899f82/data/train-00003-of-00006.parquet
+    expected_bytes: 481254881
+    sha256: 7b1cc68d924b52d9f7ea938fa3d65ba3d8e7bb81d0149b10f06f89e8d39261a5
+  - name: train_00004_of_00006
+    kind: source-archive
+    root_alias: aidc_data
+    relative_path: datasets/zeroth_korean/source/hf-1fe937899f82/data/train-00004-of-00006.parquet
+    expected_bytes: 459642792
+    sha256: f679e7f963e6cf4911c45ac68c4e67be12df73b63d889ebd9373d4af18fcbe91
+  - name: train_00005_of_00006
+    kind: source-archive
+    root_alias: aidc_data
+    relative_path: datasets/zeroth_korean/source/hf-1fe937899f82/data/train-00005-of-00006.parquet
+    expected_bytes: 462471629
+    sha256: 7c31d0628a6bd0d6624d4bd1505052579a72eec99842e9e526fe1b1c89f6c1ec
+  - name: download_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/zeroth_korean/versions/hf-1fe937899f82/download_state/state.json
+    expected_bytes: 987
+    sha256: dbae4c23fe5162f2e0104c7bc733cd2b711440ec42d0762a140df2bc0d640acb
+  splits:
+    train:
+      artifacts:
+        source:
+        - source
+        audio_archive:
+        - train_00000_of_00006
+        - train_00001_of_00006
+        - train_00002_of_00006
+        - train_00003_of_00006
+        - train_00004_of_00006
+        - train_00005_of_00006
+      statistics:
+        count: 22263
+        speakers: 105
+        duration_hours: 51.6797
+        duration_basis: decoded frames of every audio cell
+    test:
+      artifacts:
+        source:
+        - source
+        audio_archive:
+        - test_00000_of_00001
+      statistics:
+        count: 457
+        speakers: 10
+        duration_hours: 1.1909
+        duration_basis: decoded frames of every audio cell
+  provenance:
+    summary: Zeroth-Korean 韩语朗读（评测留出）
+    dataset_family: zeroth_korean
+    description: Zeroth-Korean（OpenSLR 40）的 HF parquet 版：train 105 人 22,263 句约 51.6 小时、test 10 人 457 句约 1.2 小时，16 kHz，安静环境朗读新闻句子（train 的 3,000 句由多人重复朗读），每行带 speaker_id。韩语 CV 够 TS 条件的只有 34 人，所以整份留作评测说话人（zeroth_korean@ko-eval-v1-20261203），韩语训练不得使用。
+    source: Hugging Face
+    source_id: kresnik/zeroth_korean
+    revision: 1fe937899f828af822293d05e086200946088bdf
+    url: https://huggingface.co/datasets/kresnik/zeroth_korean
+    download_mirror: https://hf-mirror.com
+    license: cc-by-4.0
+    download_scope: Zeroth-Korean train/test parquet (audio + speaker_id + text), for the Korean TS-ASR eval speakers
+    expected_download_files: 8
+    expected_download_bytes: 2877018965
+    integrity: verified
+    usage: evaluation_only
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-benchmarks-20261203
+- schema_version: dataset-catalog/2.0
+  dataset_id: common_voice_ru
+  version: ru-eval-v1-20261203
+  languages:
+  - ru
+  tasks:
+  - asr
+  aliases: []
+  derived_from: common_voice_ru@legacy
+  artifacts:
+  - name: dev_recordings
+    kind: lhotse-recordings
+    root_alias: aidc_data
+    relative_path: datasets/common_voice_ru/versions/ru-eval-v1-20261203/manifests/cv-ru_recordings_dev.jsonl.gz
+    sha256: 9c67783c666c5dff401830ca44b629df3699728fc849b368696f5a85d1702abd
+    metadata:
+      record_count: 10260
+  - name: dev_supervisions
+    kind: lhotse-supervisions
+    root_alias: aidc_data
+    relative_path: datasets/common_voice_ru/versions/ru-eval-v1-20261203/manifests/cv-ru_supervisions_dev.jsonl.gz
+    sha256: 573857bb97c768284aeaaec89a59b908b2f5718e58408ae1d0ab412d6315645b
+    metadata:
+      record_count: 10260
+  - name: test_recordings
+    kind: lhotse-recordings
+    root_alias: aidc_data
+    relative_path: datasets/common_voice_ru/versions/ru-eval-v1-20261203/manifests/cv-ru_recordings_test.jsonl.gz
+    sha256: 62e9198fe737c228e680760bf7aa98a35efec581e8d6f310bac35e8a8d1d9222
+    metadata:
+      record_count: 10261
+  - name: test_supervisions
+    kind: lhotse-supervisions
+    root_alias: aidc_data
+    relative_path: datasets/common_voice_ru/versions/ru-eval-v1-20261203/manifests/cv-ru_supervisions_test.jsonl.gz
+    sha256: e0425bb365311b838de8e2e0167c90d9e8d4e54196030c667469fb4409a6e721
+    metadata:
+      record_count: 10261
+  splits:
+    dev:
+      artifacts:
+        recordings:
+        - dev_recordings
+        supervisions:
+        - dev_supervisions
+      group: validation
+      task: asr
+      statistics:
+        records: 10260
+        duration_hours: 15.6092
+        duration_basis: sum of supervision durations
+        speakers: 499
+        training_overlap:
+          sentence_rows:
+            common_voice_ru@legacy:train: 65
+          note: training versions drop these sentences (ml-train-20261203/eval-text)
+    test:
+      artifacts:
+        recordings:
+        - test_recordings
+        supervisions:
+        - test_supervisions
+      group: test
+      task: asr
+      statistics:
+        records: 10261
+        duration_hours: 16.0092
+        duration_basis: sum of supervision durations
+        speakers: 2075
+        training_overlap:
+          sentence_rows:
+            common_voice_ru@legacy:train: 74
+          note: training versions drop these sentences (ml-train-20261203/eval-text)
+  provenance:
+    summary: CV 24.0 俄语 dev/test
+    dataset_family: common_voice_ru
+    preparation_status: prepared
+    owner: mingdong
+    usage: evaluation_only
+    license: cc0-1.0
+    description: 俄语评测用的 Common Voice 24.0 官方 dev / test 划分的 Lhotse 清单（common_voice_ru@legacy，音频为 mp3 原件，文本为原句，未清洗、未改写；dev 499 人、test 2,075 人）。dev 与 test 一起供 TS-ASR、跨语言注册与背景人声评测集取说话人，test 供普通 ASR 与热词评测集取目标句。说话人与同一版本的 train 零重叠，dev 与 test 说话人不重叠；与训练候选文本相同的句子数记在版本目录 overlap.json，俄语训练版本须去掉这些说话人（ml-benchmarks-20261203/eval-speakers/ru.txt）和句子。只用于评测，不进训练。
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-benchmarks-20261203
+    scripts:
+    - /workspace/workspace/mingdong/data/amphiondata/ml-benchmarks-20261203/scripts/extract_audio.py
+    - /workspace/workspace/mingdong/data/amphiondata/ml-benchmarks-20261203/scripts/build_eval_sources.py
+- schema_version: dataset-catalog/2.0
+  dataset_id: fleurs_ru
+  version: ru-eval-v1-20261203
+  languages:
+  - ru
+  tasks:
+  - asr
+  aliases: []
+  derived_from: multilingual_asr_bench@v2-20261110
+  artifacts:
+  - name: test_recordings
+    kind: lhotse-recordings
+    root_alias: aidc_data
+    relative_path: datasets/fleurs_ru/versions/ru-eval-v1-20261203/manifests/fleurs-ru_recordings_test.jsonl.gz
+    sha256: a780e1c73cd5527ac31c9ad8d6a5b102de9b44a8d2154a1894d47536cf00f4a1
+    metadata:
+      record_count: 775
+  - name: test_supervisions
+    kind: lhotse-supervisions
+    root_alias: aidc_data
+    relative_path: datasets/fleurs_ru/versions/ru-eval-v1-20261203/manifests/fleurs-ru_supervisions_test.jsonl.gz
+    sha256: 7736b8d86a9c7e5c8c5fd8225ed779d7da7a216d2012f5720e51402725012972
+    metadata:
+      record_count: 775
+  splits:
+    test:
+      artifacts:
+        recordings:
+        - test_recordings
+        supervisions:
+        - test_supervisions
+      group: test
+      task: asr
+      statistics:
+        records: 775
+        duration_hours: 2.4983
+        duration_basis: sum of supervision durations
+        training_overlap:
+          sentence_rows:
+            fleurs_ru@legacy:train: 0
+          note: training versions drop these sentences (ml-train-20261203/eval-text)
+  provenance:
+    summary: FLEURS 俄语 test
+    dataset_family: fleurs_ru
+    preparation_status: prepared
+    owner: mingdong
+    usage: evaluation_only
+    license: cc-by-4.0
+    description: FLEURS ru 官方 test 划分的 Lhotse 清单（multilingual_asr_bench@v2-20261110，16 kHz wav，raw transcription 原文）。朗读维基句子，没有说话人编号，同一句话有多个说话人。与 FLEURS train 相同的句子数记在版本目录 overlap.json。只用于评测，不进训练。
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-benchmarks-20261203
+    scripts:
+    - /workspace/workspace/mingdong/data/amphiondata/ml-benchmarks-20261203/scripts/extract_audio.py
+    - /workspace/workspace/mingdong/data/amphiondata/ml-benchmarks-20261203/scripts/build_eval_sources.py
+- schema_version: dataset-catalog/2.0
+  dataset_id: golos
+  version: ru-eval-v1-20261203
+  languages:
+  - ru
+  tasks:
+  - asr
+  aliases: []
+  derived_from: multilingual_asr_bench@v2-20261110
+  artifacts:
+  - name: crowd_recordings
+    kind: lhotse-recordings
+    root_alias: aidc_data
+    relative_path: datasets/golos/versions/ru-eval-v1-20261203/manifests/golos-ru_recordings_crowd.jsonl.gz
+    sha256: 289c8a261ed15dcf3a8d82353a3c85d74c366a5e3c43ff4d059a453d90d24c60
+    metadata:
+      record_count: 9896
+  - name: crowd_supervisions
+    kind: lhotse-supervisions
+    root_alias: aidc_data
+    relative_path: datasets/golos/versions/ru-eval-v1-20261203/manifests/golos-ru_supervisions_crowd.jsonl.gz
+    sha256: 9c6ac49d91d346c11cf11fefe5f9cf239559b0a95bb72721d36e991e89869d21
+    metadata:
+      record_count: 9896
+  - name: farfield_recordings
+    kind: lhotse-recordings
+    root_alias: aidc_data
+    relative_path: datasets/golos/versions/ru-eval-v1-20261203/manifests/golos-ru_recordings_farfield.jsonl.gz
+    sha256: 3c63abc38a1ae0dae7aef174414123083de32173b84638ab34a7a54cf8c0aa08
+    metadata:
+      record_count: 1915
+  - name: farfield_supervisions
+    kind: lhotse-supervisions
+    root_alias: aidc_data
+    relative_path: datasets/golos/versions/ru-eval-v1-20261203/manifests/golos-ru_supervisions_farfield.jsonl.gz
+    sha256: 61dec0a64865ea3617cfbb70c2c9fc9c9ec8a300a5c381bbaf8bc0c2cb59a7ab
+    metadata:
+      record_count: 1915
+  splits:
+    crowd:
+      artifacts:
+        recordings:
+        - crowd_recordings
+        supervisions:
+        - crowd_supervisions
+      group: test
+      task: asr
+      statistics:
+        records: 9896
+        duration_hours: 11.1139
+        duration_basis: sum of supervision durations
+    farfield:
+      artifacts:
+        recordings:
+        - farfield_recordings
+        supervisions:
+        - farfield_supervisions
+      group: test
+      task: asr
+      statistics:
+        records: 1915
+        duration_hours: 1.408
+        duration_basis: sum of supervision durations
+  provenance:
+    summary: Golos 俄语 crowd/farfield test
+    dataset_family: golos
+    preparation_status: prepared
+    owner: mingdong
+    usage: evaluation_only
+    license: SberDevices public license with attribution (see golos@sberdevices-20250324)
+    description: Golos 官方 test 的 Lhotse 清单（multilingual_asr_bench@v2-20261110:golos-crowd / golos-farfield，音频原样）：crowd 为众包用户在手机上念语音助手指令，farfield 为在房间里对智能音箱念指令的远场录音；转写小写、无标点，没有说话人编号。只用于评测，不进训练。
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-benchmarks-20261203
+    scripts:
+    - /workspace/workspace/mingdong/data/amphiondata/ml-benchmarks-20261203/scripts/extract_audio.py
+    - /workspace/workspace/mingdong/data/amphiondata/ml-benchmarks-20261203/scripts/build_eval_sources.py
+- schema_version: dataset-catalog/2.0
+  dataset_id: common_voice_ja
+  version: ja-eval-v1-20261203
+  languages:
+  - ja
+  tasks:
+  - asr
+  aliases: []
+  derived_from: common_voice_ja@legacy
+  artifacts:
+  - name: dev_recordings
+    kind: lhotse-recordings
+    root_alias: aidc_data
+    relative_path: datasets/common_voice_ja/versions/ja-eval-v1-20261203/manifests/cv-ja_recordings_dev.jsonl.gz
+    sha256: f935da5f2414f44a8825f8345a9c256bbc18a9d7405bcdb04e4e8724abed8081
+    metadata:
+      record_count: 9019
+  - name: dev_supervisions
+    kind: lhotse-supervisions
+    root_alias: aidc_data
+    relative_path: datasets/common_voice_ja/versions/ja-eval-v1-20261203/manifests/cv-ja_supervisions_dev.jsonl.gz
+    sha256: 14dd0e513fffa3bc02afb3778a581dea6d2e88e963767074c8584d6514faa28b
+    metadata:
+      record_count: 9019
+  - name: test_recordings
+    kind: lhotse-recordings
+    root_alias: aidc_data
+    relative_path: datasets/common_voice_ja/versions/ja-eval-v1-20261203/manifests/cv-ja_recordings_test.jsonl.gz
+    sha256: 4a92e9ec5c326336bfdf15644ce4d44a4a67a218b4747eda50a10625c516e892
+    metadata:
+      record_count: 9019
+  - name: test_supervisions
+    kind: lhotse-supervisions
+    root_alias: aidc_data
+    relative_path: datasets/common_voice_ja/versions/ja-eval-v1-20261203/manifests/cv-ja_supervisions_test.jsonl.gz
+    sha256: c7d9dec50e6916c9d35c22968dd846566702c18db4340d49c508ccff8b9f6f3e
+    metadata:
+      record_count: 9019
+  splits:
+    dev:
+      artifacts:
+        recordings:
+        - dev_recordings
+        supervisions:
+        - dev_supervisions
+      group: validation
+      task: asr
+      statistics:
+        records: 9019
+        duration_hours: 11.2727
+        duration_basis: sum of supervision durations
+        speakers: 1137
+        training_overlap:
+          sentence_rows:
+            common_voice_ja@legacy:train: 69
+          note: training versions drop these sentences (ml-train-20261203/eval-text)
+    test:
+      artifacts:
+        recordings:
+        - test_recordings
+        supervisions:
+        - test_supervisions
+      group: test
+      task: asr
+      statistics:
+        records: 9019
+        duration_hours: 11.7913
+        duration_basis: sum of supervision durations
+        speakers: 2316
+        training_overlap:
+          sentence_rows:
+            common_voice_ja@legacy:train: 58
+          note: training versions drop these sentences (ml-train-20261203/eval-text)
+  provenance:
+    summary: CV 24.0 日语 dev/test
+    dataset_family: common_voice_ja
+    preparation_status: prepared
+    owner: mingdong
+    usage: evaluation_only
+    license: cc0-1.0
+    description: 日语评测用的 Common Voice 24.0 官方 dev / test 划分的 Lhotse 清单（common_voice_ja@legacy，音频为 mp3 原件，文本为原句，未清洗、未改写；dev 1,137 人、test 2,316 人）。dev 与 test 一起供 TS-ASR、跨语言注册与背景人声评测集取说话人，test 供普通 ASR 与热词评测集取目标句。说话人与同一版本的 train 零重叠，dev 与 test 说话人不重叠；与训练候选文本相同的句子数记在版本目录 overlap.json，日语训练版本须去掉这些说话人（ml-benchmarks-20261203/eval-speakers/ja.txt）和句子。只用于评测，不进训练。
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-benchmarks-20261203
+    scripts:
+    - /workspace/workspace/mingdong/data/amphiondata/ml-benchmarks-20261203/scripts/extract_audio.py
+    - /workspace/workspace/mingdong/data/amphiondata/ml-benchmarks-20261203/scripts/build_eval_sources.py
+- schema_version: dataset-catalog/2.0
+  dataset_id: fleurs_ja
+  version: ja-eval-v1-20261203
+  languages:
+  - ja
+  tasks:
+  - asr
+  aliases: []
+  derived_from: multilingual_asr_bench@v2-20261110
+  artifacts:
+  - name: test_recordings
+    kind: lhotse-recordings
+    root_alias: aidc_data
+    relative_path: datasets/fleurs_ja/versions/ja-eval-v1-20261203/manifests/fleurs-ja_recordings_test.jsonl.gz
+    sha256: b7d992b68103dabaa67ef45bb032a3ecc309a0b5bd40a8c21d1400fefeb48331
+    metadata:
+      record_count: 650
+  - name: test_supervisions
+    kind: lhotse-supervisions
+    root_alias: aidc_data
+    relative_path: datasets/fleurs_ja/versions/ja-eval-v1-20261203/manifests/fleurs-ja_supervisions_test.jsonl.gz
+    sha256: a21d325019640e6383d7869f0919a41ddf76fe493455313a99a85070a64a5ac4
+    metadata:
+      record_count: 650
+  splits:
+    test:
+      artifacts:
+        recordings:
+        - test_recordings
+        supervisions:
+        - test_supervisions
+      group: test
+      task: asr
+      statistics:
+        records: 650
+        duration_hours: 2.3642
+        duration_basis: sum of supervision durations
+        training_overlap:
+          sentence_rows:
+            fleurs_ja@legacy:train: 0
+          note: training versions drop these sentences (ml-train-20261203/eval-text)
+  provenance:
+    summary: FLEURS 日语 test
+    dataset_family: fleurs_ja
+    preparation_status: prepared
+    owner: mingdong
+    usage: evaluation_only
+    license: cc-by-4.0
+    description: FLEURS ja 官方 test 划分的 Lhotse 清单（multilingual_asr_bench@v2-20261110，16 kHz wav，raw transcription 原文）。朗读维基句子，没有说话人编号，同一句话有多个说话人。与 FLEURS train 相同的句子数记在版本目录 overlap.json。只用于评测，不进训练。
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-benchmarks-20261203
+    scripts:
+    - /workspace/workspace/mingdong/data/amphiondata/ml-benchmarks-20261203/scripts/extract_audio.py
+    - /workspace/workspace/mingdong/data/amphiondata/ml-benchmarks-20261203/scripts/build_eval_sources.py
+- schema_version: dataset-catalog/2.0
+  dataset_id: gigaspeech_bench
+  version: ja-eval-v1-20261203
+  languages:
+  - ja
+  tasks:
+  - asr
+  aliases: []
+  derived_from: gigaspeech_bench@hf-55ce5222f21f
+  artifacts:
+  - name: test_recordings
+    kind: lhotse-recordings
+    root_alias: aidc_data
+    relative_path: datasets/gigaspeech_bench/versions/ja-eval-v1-20261203/manifests/gsb-ja_recordings_test.jsonl.gz
+    sha256: 43ffd3201d4b4ecd751cda8c7a14eec00c1eb10a04f4f2afa9340f64414bdc59
+    metadata:
+      record_count: 133
+  - name: test_supervisions
+    kind: lhotse-supervisions
+    root_alias: aidc_data
+    relative_path: datasets/gigaspeech_bench/versions/ja-eval-v1-20261203/manifests/gsb-ja_supervisions_test.jsonl.gz
+    sha256: d0e4d122a1a657b1ee0c274af126af5ad919b5abb528a183e92786f30b9e0869
+    metadata:
+      record_count: 14410
+  splits:
+    test:
+      artifacts:
+        recordings:
+        - test_recordings
+        supervisions:
+        - test_supervisions
+      group: test
+      task: asr
+      statistics:
+        records: 14410
+        duration_hours: 20.0012
+        duration_basis: sum of supervision durations
+  provenance:
+    summary: GigaSpeechBench 日语 test
+    dataset_family: gigaspeech_bench
+    preparation_status: prepared
+    owner: mingdong
+    usage: evaluation_only
+    license: cc-by-4.0
+    description: GigaSpeechBench Low-Resource-Languages/JPN test 的 Lhotse 清单（gigaspeech_bench@hf-55ce5222f21f 的 WebDataset 分片原样取出长录音 wav，分段按 json 的 begin/end 时间给 start/duration）：真实视频与播客，人工转写；说话人只在一条录音内编号（录音 id:SpeakerN）。只用于评测，不进训练。
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-benchmarks-20261203
+    scripts:
+    - /workspace/workspace/mingdong/data/amphiondata/ml-benchmarks-20261203/scripts/extract_audio.py
+    - /workspace/workspace/mingdong/data/amphiondata/ml-benchmarks-20261203/scripts/build_eval_sources.py
+- schema_version: dataset-catalog/2.0
+  dataset_id: common_voice_id
+  version: id-eval-v1-20261203
+  languages:
+  - id
+  tasks:
+  - asr
+  aliases: []
+  derived_from: common_voice_id@hf-8262c16bf297
+  artifacts:
+  - name: dev_recordings
+    kind: lhotse-recordings
+    root_alias: aidc_data
+    relative_path: datasets/common_voice_id/versions/id-eval-v1-20261203/manifests/cv-id_recordings_dev.jsonl.gz
+    sha256: 750123dd001f4ed708947a77c296b86fd932d8c56f06b5890b2863f8beed3de2
+    metadata:
+      record_count: 3349
+  - name: dev_supervisions
+    kind: lhotse-supervisions
+    root_alias: aidc_data
+    relative_path: datasets/common_voice_id/versions/id-eval-v1-20261203/manifests/cv-id_supervisions_dev.jsonl.gz
+    sha256: 46e4fb2ee10cffdfe2b278458bf45b9f3dce66358f8a60f9f859bac571e61a80
+    metadata:
+      record_count: 3349
+  - name: test_recordings
+    kind: lhotse-recordings
+    root_alias: aidc_data
+    relative_path: datasets/common_voice_id/versions/id-eval-v1-20261203/manifests/cv-id_recordings_test.jsonl.gz
+    sha256: 934826c5280fac4a66adabf05507e1187a0d7912076333fd324c039bdea36405
+    metadata:
+      record_count: 3641
+  - name: test_supervisions
+    kind: lhotse-supervisions
+    root_alias: aidc_data
+    relative_path: datasets/common_voice_id/versions/id-eval-v1-20261203/manifests/cv-id_supervisions_test.jsonl.gz
+    sha256: 1584c7533f8842213effbc89d4d8df81d84a6f8ce53f889e47020ae8b6a8d052
+    metadata:
+      record_count: 3641
+  splits:
+    dev:
+      artifacts:
+        recordings:
+        - dev_recordings
+        supervisions:
+        - dev_supervisions
+      group: validation
+      task: asr
+      statistics:
+        records: 3349
+        duration_hours: 3.8721
+        duration_basis: sum of supervision durations
+        speakers: 31
+        training_overlap:
+          sentence_rows:
+            common_voice_id@hf-8262c16bf297:train: 0
+          note: training versions drop these sentences (ml-train-20261203/eval-text)
+    test:
+      artifacts:
+        recordings:
+        - test_recordings
+        supervisions:
+        - test_supervisions
+      group: test
+      task: asr
+      statistics:
+        records: 3641
+        duration_hours: 4.1616
+        duration_basis: sum of supervision durations
+        speakers: 335
+        training_overlap:
+          sentence_rows:
+            common_voice_id@hf-8262c16bf297:train: 0
+          note: training versions drop these sentences (ml-train-20261203/eval-text)
+  provenance:
+    summary: CV 17.0 印尼语 dev/test
+    dataset_family: common_voice_id
+    preparation_status: prepared
+    owner: mingdong
+    usage: evaluation_only
+    license: cc0-1.0
+    description: 印尼语评测用的 Common Voice 17.0 官方 dev / test 划分的 Lhotse 清单（common_voice_id@hf-8262c16bf297，音频为 mp3 原件，文本为原句，未清洗、未改写；dev 31 人、test 335 人）。dev 与 test 一起供 TS-ASR、跨语言注册与背景人声评测集取说话人，test 供普通 ASR 与热词评测集取目标句。说话人与同一版本的 train 零重叠，dev 与 test 说话人不重叠（validated.tsv 里另有这些说话人的 11,482 条不在 dev/test 的录音，训练若用 validated 须按说话人去掉）；与训练候选文本相同的句子数记在版本目录 overlap.json，印尼语训练版本须去掉这些说话人（ml-benchmarks-20261203/eval-speakers/id.txt）和句子。只用于评测，不进训练。
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-benchmarks-20261203
+    scripts:
+    - /workspace/workspace/mingdong/data/amphiondata/ml-benchmarks-20261203/scripts/extract_audio.py
+    - /workspace/workspace/mingdong/data/amphiondata/ml-benchmarks-20261203/scripts/build_eval_sources.py
+- schema_version: dataset-catalog/2.0
+  dataset_id: fleurs_id
+  version: id-eval-v1-20261203
+  languages:
+  - id
+  tasks:
+  - asr
+  aliases: []
+  derived_from: multilingual_asr_bench@v2-20261110
+  artifacts:
+  - name: test_recordings
+    kind: lhotse-recordings
+    root_alias: aidc_data
+    relative_path: datasets/fleurs_id/versions/id-eval-v1-20261203/manifests/fleurs-id_recordings_test.jsonl.gz
+    sha256: 7859124a7fd56fb218892da1449a108c82d9831c65dc3ea3155b92aa925a2094
+    metadata:
+      record_count: 687
+  - name: test_supervisions
+    kind: lhotse-supervisions
+    root_alias: aidc_data
+    relative_path: datasets/fleurs_id/versions/id-eval-v1-20261203/manifests/fleurs-id_supervisions_test.jsonl.gz
+    sha256: b46c7f9e843114371801db907b102626bb89c207683a2e9c013326b8ec3d99e7
+    metadata:
+      record_count: 687
+  splits:
+    test:
+      artifacts:
+        recordings:
+        - test_recordings
+        supervisions:
+        - test_supervisions
+      group: test
+      task: asr
+      statistics:
+        records: 687
+        duration_hours: 2.3654
+        duration_basis: sum of supervision durations
+  provenance:
+    summary: FLEURS 印尼语 test
+    dataset_family: fleurs_id
+    preparation_status: prepared
+    owner: mingdong
+    usage: evaluation_only
+    license: cc-by-4.0
+    description: FLEURS id 官方 test 划分的 Lhotse 清单（multilingual_asr_bench@v2-20261110，16 kHz wav，raw transcription 原文）。朗读维基句子，没有说话人编号，同一句话有多个说话人。与 FLEURS train 相同的句子数记在版本目录 overlap.json。只用于评测，不进训练。
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-benchmarks-20261203
+    scripts:
+    - /workspace/workspace/mingdong/data/amphiondata/ml-benchmarks-20261203/scripts/extract_audio.py
+    - /workspace/workspace/mingdong/data/amphiondata/ml-benchmarks-20261203/scripts/build_eval_sources.py
+- schema_version: dataset-catalog/2.0
+  dataset_id: gigaspeech2_id
+  version: id-eval-v1-20261203
+  languages:
+  - id
+  tasks:
+  - asr
+  aliases: []
+  derived_from: multilingual_asr_bench@v2-20261110
+  artifacts:
+  - name: test_recordings
+    kind: lhotse-recordings
+    root_alias: aidc_data
+    relative_path: datasets/gigaspeech2_id/versions/id-eval-v1-20261203/manifests/gigaspeech2-id-id_recordings_test.jsonl.gz
+    sha256: fc702e72ae7e32bfc07f5a4bf86acac0bc4a9561164688c8894c9663064d5b57
+    metadata:
+      record_count: 17271
+  - name: test_supervisions
+    kind: lhotse-supervisions
+    root_alias: aidc_data
+    relative_path: datasets/gigaspeech2_id/versions/id-eval-v1-20261203/manifests/gigaspeech2-id-id_supervisions_test.jsonl.gz
+    sha256: 4f1141752e6b23400ba95e06d38321fe2f489c002dd6ae4fa358644a8c2f9e4f
+    metadata:
+      record_count: 17271
+  splits:
+    test:
+      artifacts:
+        recordings:
+        - test_recordings
+        supervisions:
+        - test_supervisions
+      group: test
+      task: asr
+      statistics:
+        records: 17271
+        duration_hours: 24.2086
+        duration_basis: sum of supervision durations
+  provenance:
+    summary: GigaSpeech 2 印尼语 test
+    dataset_family: gigaspeech2_id
+    preparation_status: prepared
+    owner: mingdong
+    usage: evaluation_only
+    license: apache-2.0
+    description: GigaSpeech 2 印尼语 test 的 Lhotse 清单（multilingual_asr_bench@v2-20261110:gigaspeech2-id，音频原样）：YouTube 真实视频（访谈、vlog 等），人工标注，大写无标点，数字写成词。与训练用的 gigaspeech2_id train 是不同视频。只用于评测，不进训练。
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-benchmarks-20261203
+    scripts:
+    - /workspace/workspace/mingdong/data/amphiondata/ml-benchmarks-20261203/scripts/extract_audio.py
+    - /workspace/workspace/mingdong/data/amphiondata/ml-benchmarks-20261203/scripts/build_eval_sources.py
+- schema_version: dataset-catalog/2.0
+  dataset_id: gigaspeech_bench
+  version: id-eval-v1-20261203
+  languages:
+  - id
+  tasks:
+  - asr
+  aliases: []
+  derived_from: gigaspeech_bench@hf-55ce5222f21f
+  artifacts:
+  - name: test_recordings
+    kind: lhotse-recordings
+    root_alias: aidc_data
+    relative_path: datasets/gigaspeech_bench/versions/id-eval-v1-20261203/manifests/gsb-id_recordings_test.jsonl.gz
+    sha256: 2ca6ec179cb5abef3e67fd8c5960715bc973f813897a9d033eab8b2845d6d31a
+    metadata:
+      record_count: 122
+  - name: test_supervisions
+    kind: lhotse-supervisions
+    root_alias: aidc_data
+    relative_path: datasets/gigaspeech_bench/versions/id-eval-v1-20261203/manifests/gsb-id_supervisions_test.jsonl.gz
+    sha256: 5e56361b40b9d8095273cfe7089cb6c71fbb7ae88c3c7a46c7c656d5b36e0d62
+    metadata:
+      record_count: 24177
+  splits:
+    test:
+      artifacts:
+        recordings:
+        - test_recordings
+        supervisions:
+        - test_supervisions
+      group: test
+      task: asr
+      statistics:
+        records: 24177
+        duration_hours: 21.1764
+        duration_basis: sum of supervision durations
+  provenance:
+    summary: GigaSpeechBench 印尼语 test
+    dataset_family: gigaspeech_bench
+    preparation_status: prepared
+    owner: mingdong
+    usage: evaluation_only
+    license: cc-by-4.0
+    description: GigaSpeechBench Low-Resource-Languages/IDN test 的 Lhotse 清单（gigaspeech_bench@hf-55ce5222f21f 的 WebDataset 分片原样取出长录音 wav，分段按 json 的 begin/end 时间给 start/duration）：真实视频与播客，人工转写；说话人只在一条录音内编号（录音 id:SpeakerN）。只用于评测，不进训练。
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-benchmarks-20261203
+    scripts:
+    - /workspace/workspace/mingdong/data/amphiondata/ml-benchmarks-20261203/scripts/extract_audio.py
+    - /workspace/workspace/mingdong/data/amphiondata/ml-benchmarks-20261203/scripts/build_eval_sources.py
+- schema_version: dataset-catalog/2.0
+  dataset_id: common_voice_th
+  version: th-eval-v1-20261203
+  languages:
+  - th
+  tasks:
+  - asr
+  aliases: []
+  derived_from: common_voice_th@hf-8262c16bf297
+  artifacts:
+  - name: dev_recordings
+    kind: lhotse-recordings
+    root_alias: aidc_data
+    relative_path: datasets/common_voice_th/versions/th-eval-v1-20261203/manifests/cv-th_recordings_dev.jsonl.gz
+    sha256: 9db278588288c825df80ef5c90b329302f3753f7c691f09d5320b700412d531d
+    metadata:
+      record_count: 11042
+  - name: dev_supervisions
+    kind: lhotse-supervisions
+    root_alias: aidc_data
+    relative_path: datasets/common_voice_th/versions/th-eval-v1-20261203/manifests/cv-th_supervisions_dev.jsonl.gz
+    sha256: 6399276cec193167c61d19ab377864a7dd6e438d892d57cd912f398ee6af77e1
+    metadata:
+      record_count: 11042
+  - name: test_recordings
+    kind: lhotse-recordings
+    root_alias: aidc_data
+    relative_path: datasets/common_voice_th/versions/th-eval-v1-20261203/manifests/cv-th_recordings_test.jsonl.gz
+    sha256: d1c4790b6e26cdb66431bf94bb1818160d50c7bc18d037ecbd80f0422b5eb8eb
+    metadata:
+      record_count: 11042
+  - name: test_supervisions
+    kind: lhotse-supervisions
+    root_alias: aidc_data
+    relative_path: datasets/common_voice_th/versions/th-eval-v1-20261203/manifests/cv-th_supervisions_test.jsonl.gz
+    sha256: 37f82c6f2923500421e28402e9364a30120de62be9243e4111c01bbf76694544
+    metadata:
+      record_count: 11042
+  splits:
+    dev:
+      artifacts:
+        recordings:
+        - dev_recordings
+        supervisions:
+        - dev_supervisions
+      group: validation
+      task: asr
+      statistics:
+        records: 11042
+        duration_hours: 14.4307
+        duration_basis: sum of supervision durations
+        speakers: 1754
+        training_overlap:
+          sentence_rows:
+            common_voice_th@hf-8262c16bf297:train: 94
+          note: training versions drop these sentences (ml-train-20261203/eval-text)
+    test:
+      artifacts:
+        recordings:
+        - test_recordings
+        supervisions:
+        - test_supervisions
+      group: test
+      task: asr
+      statistics:
+        records: 11042
+        duration_hours: 15.0757
+        duration_basis: sum of supervision durations
+        speakers: 4416
+        training_overlap:
+          sentence_rows:
+            common_voice_th@hf-8262c16bf297:train: 119
+          note: training versions drop these sentences (ml-train-20261203/eval-text)
+  provenance:
+    summary: CV 17.0 泰语 dev/test
+    dataset_family: common_voice_th
+    preparation_status: prepared
+    owner: mingdong
+    usage: evaluation_only
+    license: cc0-1.0
+    description: 泰语评测用的 Common Voice 17.0 官方 dev / test 划分的 Lhotse 清单（common_voice_th@hf-8262c16bf297，音频为 mp3 原件，文本为原句，未清洗、未改写；dev 1,754 人、test 4,416 人）。dev 与 test 一起供 TS-ASR、跨语言注册与背景人声评测集取说话人，test 供普通 ASR 与热词评测集取目标句。说话人与同一版本的 train 零重叠，dev 与 test 说话人不重叠（validated.tsv 里另有这些说话人的 25,067 条不在 dev/test 的录音，训练若用 validated 须按说话人去掉）；与训练候选文本相同的句子数记在版本目录 overlap.json，泰语训练版本须去掉这些说话人（ml-benchmarks-20261203/eval-speakers/th.txt）和句子。只用于评测，不进训练。
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-benchmarks-20261203
+    scripts:
+    - /workspace/workspace/mingdong/data/amphiondata/ml-benchmarks-20261203/scripts/extract_audio.py
+    - /workspace/workspace/mingdong/data/amphiondata/ml-benchmarks-20261203/scripts/build_eval_sources.py
+- schema_version: dataset-catalog/2.0
+  dataset_id: fleurs_th
+  version: th-eval-v1-20261203
+  languages:
+  - th
+  tasks:
+  - asr
+  aliases: []
+  derived_from: fleurs_th@hf-70bb2e84b976
+  artifacts:
+  - name: test_recordings
+    kind: lhotse-recordings
+    root_alias: aidc_data
+    relative_path: datasets/fleurs_th/versions/th-eval-v1-20261203/manifests/fleurs-th_recordings_test.jsonl.gz
+    sha256: 068825725e15bdcd43d1f27eacf6d4867a6cc413c34781a0c13f671b7efba527
+    metadata:
+      record_count: 1021
+  - name: test_supervisions
+    kind: lhotse-supervisions
+    root_alias: aidc_data
+    relative_path: datasets/fleurs_th/versions/th-eval-v1-20261203/manifests/fleurs-th_supervisions_test.jsonl.gz
+    sha256: f2b490d76b8eaf852373ee4b7f57b47100a6a3e5bd227146fa7d73a27b7198d4
+    metadata:
+      record_count: 1021
+  splits:
+    test:
+      artifacts:
+        recordings:
+        - test_recordings
+        supervisions:
+        - test_supervisions
+      group: test
+      task: asr
+      statistics:
+        records: 1021
+        duration_hours: 3.4218
+        duration_basis: sum of supervision durations
+        training_overlap:
+          sentence_rows:
+            fleurs_th@hf-70bb2e84b976:train: 0
+          note: training versions drop these sentences (ml-train-20261203/eval-text)
+  provenance:
+    summary: FLEURS 泰语 test
+    dataset_family: fleurs_th
+    preparation_status: prepared
+    owner: mingdong
+    usage: evaluation_only
+    license: cc-by-4.0
+    description: FLEURS th 官方 test 划分的 Lhotse 清单（fleurs_th@hf-70bb2e84b976，16 kHz wav，raw transcription 原文）。朗读维基句子，没有说话人编号，同一句话有多个说话人。与 FLEURS train 相同的句子数记在版本目录 overlap.json。只用于评测，不进训练。
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-benchmarks-20261203
+    scripts:
+    - /workspace/workspace/mingdong/data/amphiondata/ml-benchmarks-20261203/scripts/extract_audio.py
+    - /workspace/workspace/mingdong/data/amphiondata/ml-benchmarks-20261203/scripts/build_eval_sources.py
+- schema_version: dataset-catalog/2.0
+  dataset_id: gigaspeech2_th
+  version: th-eval-v1-20261203
+  languages:
+  - th
+  tasks:
+  - asr
+  aliases: []
+  derived_from: gigaspeech2_th@hf-8dc0d0e502b7
+  artifacts:
+  - name: dev_recordings
+    kind: lhotse-recordings
+    root_alias: aidc_data
+    relative_path: datasets/gigaspeech2_th/versions/th-eval-v1-20261203/manifests/gigaspeech2-th-th_recordings_dev.jsonl.gz
+    sha256: e6a50b1a4a1b7b46b49f6d6b046fa9bf83e9ab728e3d530da8015dd4257d9851
+    metadata:
+      record_count: 8105
+  - name: dev_supervisions
+    kind: lhotse-supervisions
+    root_alias: aidc_data
+    relative_path: datasets/gigaspeech2_th/versions/th-eval-v1-20261203/manifests/gigaspeech2-th-th_supervisions_dev.jsonl.gz
+    sha256: 4df1e6e91406bf4bdf1a7d94c08162ff298849ff884160b7e2982c77e5ac6f85
+    metadata:
+      record_count: 8105
+  - name: test_recordings
+    kind: lhotse-recordings
+    root_alias: aidc_data
+    relative_path: datasets/gigaspeech2_th/versions/th-eval-v1-20261203/manifests/gigaspeech2-th-th_recordings_test.jsonl.gz
+    sha256: b5001d38c04716e7b4253368acb9210361e5c3b3e3fd8fbe0f9d5d5dc4daafbe
+    metadata:
+      record_count: 8823
+  - name: test_supervisions
+    kind: lhotse-supervisions
+    root_alias: aidc_data
+    relative_path: datasets/gigaspeech2_th/versions/th-eval-v1-20261203/manifests/gigaspeech2-th-th_supervisions_test.jsonl.gz
+    sha256: 8b4ed755b24cbd800197e213e15ff312e6484fc1a184747eac8180d4f92f7850
+    metadata:
+      record_count: 8823
+  splits:
+    dev:
+      artifacts:
+        recordings:
+        - dev_recordings
+        supervisions:
+        - dev_supervisions
+      group: validation
+      task: asr
+      statistics:
+        records: 8105
+        duration_hours: 9.3733
+        duration_basis: sum of supervision durations
+    test:
+      artifacts:
+        recordings:
+        - test_recordings
+        supervisions:
+        - test_supervisions
+      group: test
+      task: asr
+      statistics:
+        records: 8823
+        duration_hours: 10.0006
+        duration_basis: sum of supervision durations
+  provenance:
+    summary: GigaSpeech 2 泰语 dev/test
+    dataset_family: gigaspeech2_th
+    preparation_status: prepared
+    owner: mingdong
+    usage: evaluation_only
+    license: apache-2.0
+    description: GigaSpeech 2 泰语官方 dev / test 的 Lhotse 清单（gigaspeech2_th@hf-8dc0d0e502b7 的 dev.tar.gz / test.tar.gz 与 tsv，wav 原样取出）：YouTube 真实视频，人工标注，不分词、无标点（ำ 写成 ํ + า，评测按 NFKC 规整后相同）。与 GigaSpeech 2 th train 是不同视频。只用于评测，不进训练。
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-benchmarks-20261203
+    scripts:
+    - /workspace/workspace/mingdong/data/amphiondata/ml-benchmarks-20261203/scripts/extract_audio.py
+    - /workspace/workspace/mingdong/data/amphiondata/ml-benchmarks-20261203/scripts/build_eval_sources.py
+- schema_version: dataset-catalog/2.0
+  dataset_id: gigaspeech_bench
+  version: th-eval-v1-20261203
+  languages:
+  - th
+  tasks:
+  - asr
+  aliases: []
+  derived_from: gigaspeech_bench@hf-55ce5222f21f
+  artifacts:
+  - name: test_recordings
+    kind: lhotse-recordings
+    root_alias: aidc_data
+    relative_path: datasets/gigaspeech_bench/versions/th-eval-v1-20261203/manifests/gsb-th_recordings_test.jsonl.gz
+    sha256: c7f85857e12e3cf9999c9ac6aa13bf822bf26457bd0b28655d3c1429137812b0
+    metadata:
+      record_count: 65
+  - name: test_supervisions
+    kind: lhotse-supervisions
+    root_alias: aidc_data
+    relative_path: datasets/gigaspeech_bench/versions/th-eval-v1-20261203/manifests/gsb-th_supervisions_test.jsonl.gz
+    sha256: e7d3d7f4ab154750dbb687a79acc2152c3f75a1e656dbebf65bde2b17e280236
+    metadata:
+      record_count: 19426
+  splits:
+    test:
+      artifacts:
+        recordings:
+        - test_recordings
+        supervisions:
+        - test_supervisions
+      group: test
+      task: asr
+      statistics:
+        records: 19426
+        duration_hours: 20.8853
+        duration_basis: sum of supervision durations
+  provenance:
+    summary: GigaSpeechBench 泰语 test
+    dataset_family: gigaspeech_bench
+    preparation_status: prepared
+    owner: mingdong
+    usage: evaluation_only
+    license: cc-by-4.0
+    description: GigaSpeechBench Low-Resource-Languages/THA test 的 Lhotse 清单（gigaspeech_bench@hf-55ce5222f21f 的 WebDataset 分片原样取出长录音 wav，分段按 json 的 begin/end 时间给 start/duration）：真实视频与播客，人工转写；说话人只在一条录音内编号（录音 id:SpeakerN）。只用于评测，不进训练。
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-benchmarks-20261203
+    scripts:
+    - /workspace/workspace/mingdong/data/amphiondata/ml-benchmarks-20261203/scripts/extract_audio.py
+    - /workspace/workspace/mingdong/data/amphiondata/ml-benchmarks-20261203/scripts/build_eval_sources.py
+- schema_version: dataset-catalog/2.0
+  dataset_id: common_voice_ko
+  version: ko-eval-v1-20261203
+  languages:
+  - ko
+  tasks:
+  - asr
+  aliases: []
+  derived_from: common_voice_ko@legacy
+  artifacts:
+  - name: dev_recordings
+    kind: lhotse-recordings
+    root_alias: aidc_data
+    relative_path: datasets/common_voice_ko/versions/ko-eval-v1-20261203/manifests/cv-ko_recordings_dev.jsonl.gz
+    sha256: 125ed6678ae970b98e9d7c506664b44ca64fd68e1f9844d593a4b4c02a9718d5
+    metadata:
+      record_count: 504
+  - name: dev_supervisions
+    kind: lhotse-supervisions
+    root_alias: aidc_data
+    relative_path: datasets/common_voice_ko/versions/ko-eval-v1-20261203/manifests/cv-ko_supervisions_dev.jsonl.gz
+    sha256: a4dd7c5ecf523561028abd47e3ec40e948278741a77c6389fa2617d8226ee959
+    metadata:
+      record_count: 504
+  - name: test_recordings
+    kind: lhotse-recordings
+    root_alias: aidc_data
+    relative_path: datasets/common_voice_ko/versions/ko-eval-v1-20261203/manifests/cv-ko_recordings_test.jsonl.gz
+    sha256: dcbb335d6248548bd630dac374e5b5a48e3600a6fb8a0add895bab7f9135c892
+    metadata:
+      record_count: 523
+  - name: test_supervisions
+    kind: lhotse-supervisions
+    root_alias: aidc_data
+    relative_path: datasets/common_voice_ko/versions/ko-eval-v1-20261203/manifests/cv-ko_supervisions_test.jsonl.gz
+    sha256: 8a3ccb283c91a548102887b492c36eef9c6a95dd987abcb40dc4eb5573f975f7
+    metadata:
+      record_count: 523
+  splits:
+    dev:
+      artifacts:
+        recordings:
+        - dev_recordings
+        supervisions:
+        - dev_supervisions
+      group: validation
+      task: asr
+      statistics:
+        records: 504
+        duration_hours: 0.7297
+        duration_basis: sum of supervision durations
+        speakers: 9
+        training_overlap:
+          sentence_rows:
+            common_voice_ko@legacy:train: 1
+          note: training versions drop these sentences (ml-train-20261203/eval-text)
+    test:
+      artifacts:
+        recordings:
+        - test_recordings
+        supervisions:
+        - test_supervisions
+      group: test
+      task: asr
+      statistics:
+        records: 523
+        duration_hours: 0.7278
+        duration_basis: sum of supervision durations
+        speakers: 94
+        training_overlap:
+          sentence_rows:
+            common_voice_ko@legacy:train: 0
+          note: training versions drop these sentences (ml-train-20261203/eval-text)
+  provenance:
+    summary: CV 24.0 韩语 dev/test
+    dataset_family: common_voice_ko
+    preparation_status: prepared
+    owner: mingdong
+    usage: evaluation_only
+    license: cc0-1.0
+    description: 韩语评测用的 Common Voice 24.0 官方 dev / test 划分的 Lhotse 清单（common_voice_ko@legacy，音频为 mp3 原件，文本为原句，未清洗、未改写；dev 9 人、test 94 人）。dev 与 test 一起供 TS-ASR、跨语言注册与背景人声评测集取说话人，test 供普通 ASR 与热词评测集取目标句。说话人与同一版本的 train 零重叠，dev 与 test 说话人不重叠；与训练候选文本相同的句子数记在版本目录 overlap.json，韩语训练版本须去掉这些说话人（ml-benchmarks-20261203/eval-speakers/ko.txt）和句子。只用于评测，不进训练。
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-benchmarks-20261203
+    scripts:
+    - /workspace/workspace/mingdong/data/amphiondata/ml-benchmarks-20261203/scripts/extract_audio.py
+    - /workspace/workspace/mingdong/data/amphiondata/ml-benchmarks-20261203/scripts/build_eval_sources.py
+- schema_version: dataset-catalog/2.0
+  dataset_id: fleurs_ko
+  version: ko-eval-v1-20261203
+  languages:
+  - ko
+  tasks:
+  - asr
+  aliases: []
+  derived_from: multilingual_asr_bench@v2-20261110
+  artifacts:
+  - name: test_recordings
+    kind: lhotse-recordings
+    root_alias: aidc_data
+    relative_path: datasets/fleurs_ko/versions/ko-eval-v1-20261203/manifests/fleurs-ko_recordings_test.jsonl.gz
+    sha256: 0aa9fdaf8f0b7ce539ab4a4329eac86692ebf0424e37c79573c2af2e488d0467
+    metadata:
+      record_count: 382
+  - name: test_supervisions
+    kind: lhotse-supervisions
+    root_alias: aidc_data
+    relative_path: datasets/fleurs_ko/versions/ko-eval-v1-20261203/manifests/fleurs-ko_supervisions_test.jsonl.gz
+    sha256: 1eedb5d1633af3e58c93137786ebd4df937f209d03404df4675eb292666d9d77
+    metadata:
+      record_count: 382
+  splits:
+    test:
+      artifacts:
+        recordings:
+        - test_recordings
+        supervisions:
+        - test_supervisions
+      group: test
+      task: asr
+      statistics:
+        records: 382
+        duration_hours: 1.3347
+        duration_basis: sum of supervision durations
+        training_overlap:
+          sentence_rows:
+            fleurs_ko@legacy:train: 0
+          note: training versions drop these sentences (ml-train-20261203/eval-text)
+  provenance:
+    summary: FLEURS 韩语 test
+    dataset_family: fleurs_ko
+    preparation_status: prepared
+    owner: mingdong
+    usage: evaluation_only
+    license: cc-by-4.0
+    description: FLEURS ko 官方 test 划分的 Lhotse 清单（multilingual_asr_bench@v2-20261110，16 kHz wav，raw transcription 原文）。朗读维基句子，没有说话人编号，同一句话有多个说话人。与 FLEURS train 相同的句子数记在版本目录 overlap.json。只用于评测，不进训练。
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-benchmarks-20261203
+    scripts:
+    - /workspace/workspace/mingdong/data/amphiondata/ml-benchmarks-20261203/scripts/extract_audio.py
+    - /workspace/workspace/mingdong/data/amphiondata/ml-benchmarks-20261203/scripts/build_eval_sources.py
+- schema_version: dataset-catalog/2.0
+  dataset_id: gigaspeech_bench
+  version: ko-eval-v1-20261203
+  languages:
+  - ko
+  tasks:
+  - asr
+  aliases: []
+  derived_from: gigaspeech_bench@hf-55ce5222f21f
+  artifacts:
+  - name: test_recordings
+    kind: lhotse-recordings
+    root_alias: aidc_data
+    relative_path: datasets/gigaspeech_bench/versions/ko-eval-v1-20261203/manifests/gsb-ko_recordings_test.jsonl.gz
+    sha256: 5dbfbd7422d517757b0e09746d7b2a53b3aaa8d488906d6f92ce78772e8edfdc
+    metadata:
+      record_count: 257
+  - name: test_supervisions
+    kind: lhotse-supervisions
+    root_alias: aidc_data
+    relative_path: datasets/gigaspeech_bench/versions/ko-eval-v1-20261203/manifests/gsb-ko_supervisions_test.jsonl.gz
+    sha256: 3e223c1d16a9871113b62140363d5f495fab8b6f525567230350df8a16aefa34
+    metadata:
+      record_count: 11880
+  splits:
+    test:
+      artifacts:
+        recordings:
+        - test_recordings
+        supervisions:
+        - test_supervisions
+      group: test
+      task: asr
+      statistics:
+        records: 11880
+        duration_hours: 20.0005
+        duration_basis: sum of supervision durations
+  provenance:
+    summary: GigaSpeechBench 韩语 test
+    dataset_family: gigaspeech_bench
+    preparation_status: prepared
+    owner: mingdong
+    usage: evaluation_only
+    license: cc-by-4.0
+    description: GigaSpeechBench Low-Resource-Languages/KOR test 的 Lhotse 清单（gigaspeech_bench@hf-55ce5222f21f 的 WebDataset 分片原样取出长录音 wav，分段按 json 的 begin/end 时间给 start/duration）：真实视频与播客，人工转写；说话人只在一条录音内编号（录音 id:SpeakerN）。只用于评测，不进训练。
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-benchmarks-20261203
+    scripts:
+    - /workspace/workspace/mingdong/data/amphiondata/ml-benchmarks-20261203/scripts/extract_audio.py
+    - /workspace/workspace/mingdong/data/amphiondata/ml-benchmarks-20261203/scripts/build_eval_sources.py
+- schema_version: dataset-catalog/2.0
+  dataset_id: zeroth_korean
+  version: ko-eval-v1-20261203
+  languages:
+  - ko
+  tasks:
+  - asr
+  aliases: []
+  derived_from: zeroth_korean@hf-1fe937899f82
+  artifacts:
+  - name: test_recordings
+    kind: lhotse-recordings
+    root_alias: aidc_data
+    relative_path: datasets/zeroth_korean/versions/ko-eval-v1-20261203/manifests/zeroth-ko_recordings_test.jsonl.gz
+    sha256: 646fa3d750b2cc6538e9aca86bd8d941e2acf90599bc5f302fabfb498546bfaa
+    metadata:
+      record_count: 457
+  - name: test_supervisions
+    kind: lhotse-supervisions
+    root_alias: aidc_data
+    relative_path: datasets/zeroth_korean/versions/ko-eval-v1-20261203/manifests/zeroth-ko_supervisions_test.jsonl.gz
+    sha256: c5917998a11f36015e34f17b028c7af7d30c09e9aa82073b8755309a6c5735b9
+    metadata:
+      record_count: 457
+  - name: heldout_recordings
+    kind: lhotse-recordings
+    root_alias: aidc_data
+    relative_path: datasets/zeroth_korean/versions/ko-eval-v1-20261203/manifests/zeroth-ko_recordings_heldout.jsonl.gz
+    sha256: 5ea26e5476ca2ec08a70c40f8021e29516596bafe23ba1931d5ab25b3fe715ee
+    metadata:
+      record_count: 22263
+  - name: heldout_supervisions
+    kind: lhotse-supervisions
+    root_alias: aidc_data
+    relative_path: datasets/zeroth_korean/versions/ko-eval-v1-20261203/manifests/zeroth-ko_supervisions_heldout.jsonl.gz
+    sha256: 9d95e2feab323dc32ea3943212f76de0f5ec41cebd70188abc56f9b194a527af
+    metadata:
+      record_count: 22263
+  splits:
+    test:
+      artifacts:
+        recordings:
+        - test_recordings
+        supervisions:
+        - test_supervisions
+      group: test
+      task: asr
+      statistics:
+        records: 457
+        duration_hours: 1.1909
+        duration_basis: sum of supervision durations
+        speakers: 10
+    heldout:
+      artifacts:
+        recordings:
+        - heldout_recordings
+        supervisions:
+        - heldout_supervisions
+      group: test
+      task: asr
+      statistics:
+        records: 22263
+        duration_hours: 51.6797
+        duration_basis: sum of supervision durations
+        speakers: 105
+  provenance:
+    summary: Zeroth-Korean 全部说话人（评测留出）
+    dataset_family: zeroth_korean
+    preparation_status: prepared
+    owner: mingdong
+    usage: evaluation_only
+    license: cc-by-4.0
+    description: Zeroth-Korean（kresnik/zeroth_korean，CC BY 4.0，OpenSLR 40 的 parquet 版）全部 115 个说话人的 Lhotse 清单：test 为官方 test（10 人 457 句），heldout 为官方 train 的 105 人（22,263 句，同一批 3,000 句文本由多人朗读）。韩语 CV 只有 34 人够 TS 用，所以整份 Zeroth 留作评测：供韩语 TS-ASR、背景人声取说话人，test 另作普通 ASR 切片。韩语训练不得使用 Zeroth-Korean（说话人见 eval-speakers/ko.txt；heldout 与 test 文本也大量相同）。只用于评测，不进训练。
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-benchmarks-20261203
+    scripts:
+    - /workspace/workspace/mingdong/data/amphiondata/ml-benchmarks-20261203/scripts/extract_audio.py
+    - /workspace/workspace/mingdong/data/amphiondata/ml-benchmarks-20261203/scripts/build_eval_sources.py

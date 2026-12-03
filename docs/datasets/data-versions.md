@@ -2828,8 +2828,17 @@ Emilia-YODAS 多语种 YouTube 语音
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [gigaspeech_bench@hf-55ce5222f21f](../../catalog/gigaspeech_bench.yaml#L1) | 903.6 | 已登记 | 没有 |
+| [gigaspeech_bench@id-eval-v1-20261203](../../catalog/ml_eval_v1.yaml#L694) | — | 未登记 | 没有 |
+| [gigaspeech_bench@ja-eval-v1-20261203](../../catalog/ml_eval_v1.yaml#L462) | — | 未登记 | 没有 |
+| [gigaspeech_bench@ko-eval-v1-20261203](../../catalog/ml_eval_v1.yaml#L1143) | — | 未登记 | 没有 |
+| [gigaspeech_bench@th-eval-v1-20261203](../../catalog/ml_eval_v1.yaml#L956) | — | 未登记 | 没有 |
 
 - `gigaspeech_bench@hf-55ce5222f21f`：SpeechColab 2026 年发布、2026-11-12 改为 WebDataset 打包的 ASR 评测集，只有 test，54 个配置、36,340 条录音、903.6 小时录音， 其中有标注的语音段 498,442 段、691.6 小时。四个模块：汉语方言与口音英语（12 组）、低资源语种（14 组）、老人与儿童（4 组）、 垂直领域（24 组，中英各 12 个领域）。录音保持原样不切分（16 kHz 单声道 WAV），同名 JSON 里给出整段的分段转写、起止时间， 多数配置还有说话人、性别、年龄段、情感；低资源语种每段另附英文和中文译文；部分英文转写用 (overlap) 标出重叠。 GigaSpeech 3 的数据卡称阿拉伯语方言部分为人工转写评测。与本项目已有评测的重叠：WU 配置的 4,851 段即 wenetspeech_wu_bench 的 ASR 子集（文本全部一致），YUE 配置的 8,807 段即 WSYue-ASR-eval（wenetspeech_yue 的 test_short/test_long，时长逐段对上 8,805 段， 文本转成了简体），横评时不要重复计入。各配置另附 Azure、Qwen3-ASR、Gemini 等十余个系统的转写结果（results/*.json）。 镜像对部分 JSON 返回了不实的 gzip 压缩头，这些文件用 curl 下载并按上游 git 哈希校验。CC BY 4.0
+- `gigaspeech_bench@id-eval-v1-20261203`：GigaSpeechBench Low-Resource-Languages/IDN test 的 Lhotse 清单（gigaspeech_bench@hf-55ce5222f21f 的 WebDataset 分片原样取出长录音 wav，分段按 json 的 begin/end 时间给 start/duration）：真实视频与播客，人工转写；说话人只在一条录音内编号（录音 id:SpeakerN）。只用于评测，不进训练
+- `gigaspeech_bench@ja-eval-v1-20261203`：GigaSpeechBench Low-Resource-Languages/JPN test 的 Lhotse 清单（gigaspeech_bench@hf-55ce5222f21f 的 WebDataset 分片原样取出长录音 wav，分段按 json 的 begin/end 时间给 start/duration）：真实视频与播客，人工转写；说话人只在一条录音内编号（录音 id:SpeakerN）。只用于评测，不进训练
+- `gigaspeech_bench@ko-eval-v1-20261203`：GigaSpeechBench Low-Resource-Languages/KOR test 的 Lhotse 清单（gigaspeech_bench@hf-55ce5222f21f 的 WebDataset 分片原样取出长录音 wav，分段按 json 的 begin/end 时间给 start/duration）：真实视频与播客，人工转写；说话人只在一条录音内编号（录音 id:SpeakerN）。只用于评测，不进训练
+- `gigaspeech_bench@th-eval-v1-20261203`：GigaSpeechBench Low-Resource-Languages/THA test 的 Lhotse 清单（gigaspeech_bench@hf-55ce5222f21f 的 WebDataset 分片原样取出长录音 wav，分段按 json 的 begin/end 时间给 start/duration）：真实视频与播客，人工转写；说话人只在一条录音内编号（录音 id:SpeakerN）。只用于评测，不进训练
+- 含派生版本（与源数据可能重叠）
 
 ### hard_hw_sft
 
@@ -4168,36 +4177,45 @@ Common Voice 17 印尼语朗读
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [common_voice_id@hf-8262c16bf297](../../catalog/multilingual_asr_sources.yaml#L1554) | 8.0 | 已登记 | 没有 |
+| [common_voice_id@id-eval-v1-20261203](../../catalog/ml_eval_v1.yaml#L511) | — | 未登记 | 没有 |
 
 - `common_voice_id@hf-8262c16bf297`：Common Voice 17.0 id 的非官方 HF 镜像（官方 Mozilla 仓库需要授权），只下载了 dev/test，与 common_voice_pt@hf-8262c16bf297 同一修订
+- `common_voice_id@id-eval-v1-20261203`：印尼语评测用的 Common Voice 17.0 官方 dev / test 划分的 Lhotse 清单（common_voice_id@hf-8262c16bf297，音频为 mp3 原件，文本为原句，未清洗、未改写；dev 31 人、test 335 人）。dev 与 test 一起供 TS-ASR、跨语言注册与背景人声评测集取说话人，test 供普通 ASR 与热词评测集取目标句。说话人与同一版本的 train 零重叠，dev 与 test 说话人不重叠（validated.tsv 里另有这些说话人的 11,482 条不在 dev/test 的录音，训练若用 validated 须按说话人去掉）；与训练候选文本相同的句子数记在版本目录 overlap.json，印尼语训练版本须去掉这些说话人（ml-benchmarks-20261203/eval-speakers/id.txt）和句子。只用于评测，不进训练
+- 含派生版本（与源数据可能重叠）
 
 ### common_voice_ja
 
-众包朗读日语（Common Voice）
+CV 24.0 日语 dev/test
 
 语言：ja · 任务：语音识别
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [common_voice_ja@hf-8262c16bf297](../../catalog/multilingual_asr_sources.yaml#L932) | 8.9 | 已登记 | 没有 |
+| [common_voice_ja@ja-eval-v1-20261203](../../catalog/ml_eval_v1.yaml#L324) | — | 未登记 | 没有 |
 | [common_voice_ja@legacy](../../catalog/legacy_multilingual.yaml#L1605) | 48.2 | 已登记 | 快照 20260914 |
 
 - `common_voice_ja@hf-8262c16bf297`：Common Voice 17.0 ja 的非官方 HF 镜像（官方 Mozilla 仓库需要授权），只下载了 test，与 common_voice_pt@hf-8262c16bf297 同一修订
+- `common_voice_ja@ja-eval-v1-20261203`：日语评测用的 Common Voice 24.0 官方 dev / test 划分的 Lhotse 清单（common_voice_ja@legacy，音频为 mp3 原件，文本为原句，未清洗、未改写；dev 1,137 人、test 2,316 人）。dev 与 test 一起供 TS-ASR、跨语言注册与背景人声评测集取说话人，test 供普通 ASR 与热词评测集取目标句。说话人与同一版本的 train 零重叠，dev 与 test 说话人不重叠；与训练候选文本相同的句子数记在版本目录 overlap.json，日语训练版本须去掉这些说话人（ml-benchmarks-20261203/eval-speakers/ja.txt）和句子。只用于评测，不进训练
 - 有含标点版本
+- 含派生版本（与源数据可能重叠）
 
 ### common_voice_ko
 
-众包朗读韩语（Common Voice）
+CV 24.0 韩语 dev/test
 
 语言：ko · 任务：语音识别
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [common_voice_ko@hf-8262c16bf297](../../catalog/multilingual_asr_sources.yaml#L1068) | 0.5 | 已登记 | 没有 |
+| [common_voice_ko@ko-eval-v1-20261203](../../catalog/ml_eval_v1.yaml#L1005) | — | 未登记 | 没有 |
 | [common_voice_ko@legacy](../../catalog/legacy_multilingual.yaml#L1813) | 2.6 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_ko/` |
 
 - `common_voice_ko@hf-8262c16bf297`：Common Voice 17.0 ko 的非官方 HF 镜像（官方 Mozilla 仓库需要授权），只下载了 test，与 common_voice_pt@hf-8262c16bf297 同一修订
+- `common_voice_ko@ko-eval-v1-20261203`：韩语评测用的 Common Voice 24.0 官方 dev / test 划分的 Lhotse 清单（common_voice_ko@legacy，音频为 mp3 原件，文本为原句，未清洗、未改写；dev 9 人、test 94 人）。dev 与 test 一起供 TS-ASR、跨语言注册与背景人声评测集取说话人，test 供普通 ASR 与热词评测集取目标句。说话人与同一版本的 train 零重叠，dev 与 test 说话人不重叠；与训练候选文本相同的句子数记在版本目录 overlap.json，韩语训练版本须去掉这些说话人（ml-benchmarks-20261203/eval-speakers/ko.txt）和句子。只用于评测，不进训练
 - 有含标点版本
+- 含派生版本（与源数据可能重叠）
 
 ### common_voice_pt
 
@@ -4228,9 +4246,12 @@ Common Voice 17 葡语朗读
 |---|---:|---|---|
 | [common_voice_ru@hf-8262c16bf297](../../catalog/multilingual_asr_sources.yaml#L1393) | 15.9 | 已登记 | 没有 |
 | [common_voice_ru@legacy](../../catalog/legacy_multilingual.yaml#L2079) | 69.9 | 已登记 | 快照 20260914 |
+| [common_voice_ru@ru-eval-v1-20261203](../../catalog/ml_eval_v1.yaml#L111) | — | 未登记 | 没有 |
 
 - `common_voice_ru@hf-8262c16bf297`：Common Voice 17.0 ru 的非官方 HF 镜像（官方 Mozilla 仓库需要授权），只下载了 test，与 common_voice_pt@hf-8262c16bf297 同一修订
+- `common_voice_ru@ru-eval-v1-20261203`：俄语评测用的 Common Voice 24.0 官方 dev / test 划分的 Lhotse 清单（common_voice_ru@legacy，音频为 mp3 原件，文本为原句，未清洗、未改写；dev 499 人、test 2,075 人）。dev 与 test 一起供 TS-ASR、跨语言注册与背景人声评测集取说话人，test 供普通 ASR 与热词评测集取目标句。说话人与同一版本的 train 零重叠，dev 与 test 说话人不重叠；与训练候选文本相同的句子数记在版本目录 overlap.json，俄语训练版本须去掉这些说话人（ml-benchmarks-20261203/eval-speakers/ru.txt）和句子。只用于评测，不进训练
 - 有含标点版本
+- 含派生版本（与源数据可能重叠）
 
 ### common_voice_th
 
@@ -4241,8 +4262,11 @@ Common Voice 17 泰语朗读
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [common_voice_th@hf-8262c16bf297](../../catalog/multilingual_asr_sources.yaml#L2277) | 66.9 | 已登记 | 没有 |
+| [common_voice_th@th-eval-v1-20261203](../../catalog/ml_eval_v1.yaml#L743) | — | 未登记 | 没有 |
 
 - `common_voice_th@hf-8262c16bf297`：Common Voice 17.0 th 的非官方 HF 镜像（官方 Mozilla 仓库需要授权），下载了 train/dev/test 的音频和转写、validated.tsv 与 clip_durations.tsv，未下载 other/invalidated 音频；与 common_voice_id@hf-8262c16bf297 同一修订。dev/test 用于评测，train 可作训练（训练前要去掉 dev/test 的说话人和句子）
+- `common_voice_th@th-eval-v1-20261203`：泰语评测用的 Common Voice 17.0 官方 dev / test 划分的 Lhotse 清单（common_voice_th@hf-8262c16bf297，音频为 mp3 原件，文本为原句，未清洗、未改写；dev 1,754 人、test 4,416 人）。dev 与 test 一起供 TS-ASR、跨语言注册与背景人声评测集取说话人，test 供普通 ASR 与热词评测集取目标句。说话人与同一版本的 train 零重叠，dev 与 test 说话人不重叠（validated.tsv 里另有这些说话人的 25,067 条不在 dev/test 的录音，训练若用 validated 须按说话人去掉）；与训练候选文本相同的句子数记在版本目录 overlap.json，泰语训练版本须去掉这些说话人（ml-benchmarks-20261203/eval-speakers/th.txt）和句子。只用于评测，不进训练
+- 含派生版本（与源数据可能重叠）
 
 ### coraa
 
@@ -4453,36 +4477,45 @@ FLEURS 印尼语朗读
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [fleurs_id@hf-70bb2e84b976](../../catalog/multilingual_asr_sources.yaml#L1466) | 3.5 | 已登记 | 没有 |
+| [fleurs_id@id-eval-v1-20261203](../../catalog/ml_eval_v1.yaml#L596) | — | 未登记 | 没有 |
 
 - `fleurs_id@hf-70bb2e84b976`：Google FLEURS 的 id_id 子集（音频归档和 TSV 转写），只下载了 dev/test，与 fleurs_pt 同一修订
+- `fleurs_id@id-eval-v1-20261203`：FLEURS id 官方 test 划分的 Lhotse 清单（multilingual_asr_bench@v2-20261110，16 kHz wav，raw transcription 原文）。朗读维基句子，没有说话人编号，同一句话有多个说话人。与 FLEURS train 相同的句子数记在版本目录 overlap.json。只用于评测，不进训练
+- 含派生版本（与源数据可能重叠）
 
 ### fleurs_ja
 
-多语朗读日语部分（FLEURS）
+FLEURS 日语 test
 
 语言：ja · 任务：语音识别
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [fleurs_ja@hf-70bb2e84b976](../../catalog/multilingual_asr_sources.yaml#L869) | 2.4 | 已登记 | 没有 |
+| [fleurs_ja@ja-eval-v1-20261203](../../catalog/ml_eval_v1.yaml#L409) | — | 未登记 | 没有 |
 | [fleurs_ja@legacy](../../catalog/legacy_multilingual.yaml#L1709) | 10.7 | 已登记 | 快照 20260914 |
 
 - `fleurs_ja@hf-70bb2e84b976`：Google FLEURS 的 ja_jp 子集（音频归档和 TSV 转写），只下载了 test，与 fleurs_pt 同一修订
+- `fleurs_ja@ja-eval-v1-20261203`：FLEURS ja 官方 test 划分的 Lhotse 清单（multilingual_asr_bench@v2-20261110，16 kHz wav，raw transcription 原文）。朗读维基句子，没有说话人编号，同一句话有多个说话人。与 FLEURS train 相同的句子数记在版本目录 overlap.json。只用于评测，不进训练
 - 有含标点版本
+- 含派生版本（与源数据可能重叠）
 
 ### fleurs_ko
 
-多语朗读韩语部分（FLEURS）
+FLEURS 韩语 test
 
 语言：ko · 任务：语音识别
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [fleurs_ko@hf-70bb2e84b976](../../catalog/multilingual_asr_sources.yaml#L1005) | 1.3 | 已登记 | 没有 |
+| [fleurs_ko@ko-eval-v1-20261203](../../catalog/ml_eval_v1.yaml#L1090) | — | 未登记 | 没有 |
 | [fleurs_ko@legacy](../../catalog/legacy_multilingual.yaml#L1917) | 10.1 | 已登记 | 快照 20260914 |
 
 - `fleurs_ko@hf-70bb2e84b976`：Google FLEURS 的 ko_kr 子集（音频归档和 TSV 转写），只下载了 test，与 fleurs_pt 同一修订
+- `fleurs_ko@ko-eval-v1-20261203`：FLEURS ko 官方 test 划分的 Lhotse 清单（multilingual_asr_bench@v2-20261110，16 kHz wav，raw transcription 原文）。朗读维基句子，没有说话人编号，同一句话有多个说话人。与 FLEURS train 相同的句子数记在版本目录 overlap.json。只用于评测，不进训练
 - 有含标点版本
+- 含派生版本（与源数据可能重叠）
 
 ### fleurs_pt
 
@@ -4511,9 +4544,12 @@ FLEURS 巴西葡语朗读
 |---|---:|---|---|
 | [fleurs_ru@hf-70bb2e84b976](../../catalog/multilingual_asr_sources.yaml#L1330) | 2.5 | 已登记 | 没有 |
 | [fleurs_ru@legacy](../../catalog/legacy_multilingual.yaml#L2149) | 11.6 | 已登记 | 快照 20260914 |
+| [fleurs_ru@ru-eval-v1-20261203](../../catalog/ml_eval_v1.yaml#L196) | — | 未登记 | 没有 |
 
 - `fleurs_ru@hf-70bb2e84b976`：Google FLEURS 的 ru_ru 子集（音频归档和 TSV 转写），只下载了 test，与 fleurs_pt 同一修订
+- `fleurs_ru@ru-eval-v1-20261203`：FLEURS ru 官方 test 划分的 Lhotse 清单（multilingual_asr_bench@v2-20261110，16 kHz wav，raw transcription 原文）。朗读维基句子，没有说话人编号，同一句话有多个说话人。与 FLEURS train 相同的句子数记在版本目录 overlap.json。只用于评测，不进训练
 - 有含标点版本
+- 含派生版本（与源数据可能重叠）
 
 ### fleurs_th
 
@@ -4524,8 +4560,11 @@ FLEURS 泰语朗读
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [fleurs_th@hf-70bb2e84b976](../../catalog/multilingual_asr_sources.yaml#L2166) | 13.3 | 已登记 | 没有 |
+| [fleurs_th@th-eval-v1-20261203](../../catalog/ml_eval_v1.yaml#L828) | — | 未登记 | 没有 |
 
 - `fleurs_th@hf-70bb2e84b976`：Google FLEURS 的 th_th 子集（音频归档和 TSV 转写），train/dev/test 全部下载，与 fleurs_id 同一修订。dev/test 用于评测，train 可作训练
+- `fleurs_th@th-eval-v1-20261203`：FLEURS th 官方 test 划分的 Lhotse 清单（fleurs_th@hf-70bb2e84b976，16 kHz wav，raw transcription 原文）。朗读维基句子，没有说话人编号，同一句话有多个说话人。与 FLEURS train 相同的句子数记在版本目录 overlap.json。只用于评测，不进训练
+- 含派生版本（与源数据可能重叠）
 
 ### fsd50k
 
@@ -4553,30 +4592,48 @@ FLEURS 泰语朗读
 
 ### gigaspeech2_id
 
-印尼语网络语音（GigaSpeech 2）；含热词版
+GigaSpeech 2 印尼语 test
 
 语言：id · 任务：语音识别、热词增强语音识别
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [gigaspeech2_id@hf-8dc0d0e502b7](../../catalog/multilingual_asr_sources.yaml#L1655) | — | 未登记 | 没有 |
+| [gigaspeech2_id@id-eval-v1-20261203](../../catalog/ml_eval_v1.yaml#L645) | — | 未登记 | 没有 |
 | [gigaspeech2_id@local-20260805](../../catalog/local_lhotse_derived.yaml#L1) | 1,980.1 | 已登记 | 快照 20260914 |
 | [gigaspeech2_id_hotwords@hotwords-v1-20260805](../../catalog/local_lhotse_derived.yaml#L41) | 214.9 | 已登记 | 快照 20260914 |
 
 - `gigaspeech2_id@hf-8dc0d0e502b7`：GigaSpeech 2 印尼语 dev/test（YouTube 音频，人工标注，大写无标点）。HF 仓库需同意条款，用团队已获授权的令牌下载；train 见 gigaspeech2_id@local-20260805
+- `gigaspeech2_id@id-eval-v1-20261203`：GigaSpeech 2 印尼语 test 的 Lhotse 清单（multilingual_asr_bench@v2-20261110:gigaspeech2-id，音频原样）：YouTube 真实视频（访谈、vlog 等），人工标注，大写无标点，数字写成词。与训练用的 gigaspeech2_id train 是不同视频。只用于评测，不进训练
+- 含派生版本（与源数据可能重叠）
+
+### gigaspeech2_th
+
+GigaSpeech 2 泰语 dev/test
+
+语言：th · 任务：语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [gigaspeech2_th@th-eval-v1-20261203](../../catalog/ml_eval_v1.yaml#L881) | — | 未登记 | 没有 |
+
+- `gigaspeech2_th@th-eval-v1-20261203`：GigaSpeech 2 泰语官方 dev / test 的 Lhotse 清单（gigaspeech2_th@hf-8dc0d0e502b7 的 dev.tar.gz / test.tar.gz 与 tsv，wav 原样取出）：YouTube 真实视频，人工标注，不分词、无标点（ำ 写成 ํ + า，评测按 NFKC 规整后相同）。与 GigaSpeech 2 th train 是不同视频。只用于评测，不进训练
 - 含派生版本（与源数据可能重叠）
 
 ### golos
 
-Golos 俄语语音助手指令评测划分
+Golos 俄语 crowd/farfield test
 
 语言：ru · 任务：语音识别
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
+| [golos@ru-eval-v1-20261203](../../catalog/ml_eval_v1.yaml#L249) | — | 未登记 | 没有 |
 | [golos@sberdevices-20250324](../../catalog/multilingual_asr_sources.yaml#L2101) | — | 未登记 | 没有 |
 
+- `golos@ru-eval-v1-20261203`：Golos 官方 test 的 Lhotse 清单（multilingual_asr_bench@v2-20261110:golos-crowd / golos-farfield，音频原样）：crowd 为众包用户在手机上念语音助手指令，farfield 为在房间里对智能音箱念指令的远场录音；转写小写、无标点，没有说话人编号。只用于评测，不进训练
 - `golos@sberdevices-20250324`：SberDevices Golos 的 test.tar（WAV，16 kHz 单声道），含 crowd 和 farfield 两个测试集。CDN 的 HTTPS 证书已过期，用 HTTP 下载，按 salute-developers/golos 仓库 golos/md5sum.txt 公布的 md5 校验
+- 含派生版本（与源数据可能重叠）
 
 ### google_latam
 
@@ -5115,6 +5172,21 @@ YouTube 多语语音俄语部分（YODAS）
 | [yodas_ru@legacy](../../catalog/legacy_multilingual.yaml#L2289) | 5,596.0 | 已登记 | 快照 20260914 |
 
 - 有含标点版本
+
+### zeroth_korean
+
+Zeroth-Korean 韩语朗读（评测留出）
+
+语言：ko · 任务：语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [zeroth_korean@hf-1fe937899f82](../../catalog/ml_eval_v1.yaml#L2) | 52.9 | 已登记 | 没有 |
+| [zeroth_korean@ko-eval-v1-20261203](../../catalog/ml_eval_v1.yaml#L1192) | — | 未登记 | 没有 |
+
+- `zeroth_korean@hf-1fe937899f82`：Zeroth-Korean（OpenSLR 40）的 HF parquet 版：train 105 人 22,263 句约 51.6 小时、test 10 人 457 句约 1.2 小时，16 kHz，安静环境朗读新闻句子（train 的 3,000 句由多人重复朗读），每行带 speaker_id。韩语 CV 够 TS 条件的只有 34 人，所以整份留作评测说话人（zeroth_korean@ko-eval-v1-20261203），韩语训练不得使用
+- `zeroth_korean@ko-eval-v1-20261203`：Zeroth-Korean（kresnik/zeroth_korean，CC BY 4.0，OpenSLR 40 的 parquet 版）全部 115 个说话人的 Lhotse 清单：test 为官方 test（10 人 457 句），heldout 为官方 train 的 105 人（22,263 句，同一批 3,000 句文本由多人朗读）。韩语 CV 只有 34 人够 TS 用，所以整份 Zeroth 留作评测：供韩语 TS-ASR、背景人声取说话人，test 另作普通 ASR 切片。韩语训练不得使用 Zeroth-Korean（说话人见 eval-speakers/ko.txt；heldout 与 test 文本也大量相同）。只用于评测，不进训练
+- 含派生版本（与源数据可能重叠）
 
 ## 已记录的质量证据
 
