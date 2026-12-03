@@ -198,10 +198,18 @@ def _alternate(rng, target_utts, interferer_utts, total):
     return target, others
 
 
+# Japanese and Thai are written without spaces between words: compared by character like Chinese. A Thai
+# character keeps its vowel and tone marks (combining, so not \w), which ``\W`` alone would strip.
+CHARACTER_LANGUAGES = {"zh", "ja", "th"}
+_CHARACTER = re.compile(r"[^\W_][\u0E31\u0E34-\u0E3A\u0E47-\u0E4E\u3099\u309A]*")
+
+
 def _plain(text, language="zh"):
-    """Units the handover rules compare: characters without punctuation for Chinese, lower-cased words otherwise."""
+    """Units the handover rules compare: characters without punctuation for zh / ja / th, lower-cased words otherwise."""
     if language == "zh":
         return re.sub(r"\W", "", text)
+    if language in CHARACTER_LANGUAGES:
+        return _CHARACTER.findall(text.lower())
     return re.findall(r"[^\W_]+(?:'[^\W_]+)*", text.lower())
 
 

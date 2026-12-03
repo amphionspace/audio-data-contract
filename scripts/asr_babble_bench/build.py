@@ -29,6 +29,7 @@ import json
 import multiprocessing
 import random
 import re
+import unicodedata
 import shutil
 import sys
 from collections import Counter, defaultdict
@@ -61,10 +62,22 @@ TEXT = {"zh": re.compile(r"^[一-鿿]+$"), "en": re.compile(r"^[a-z']+( [a-z']+)
         # Portuguese keeps hyphenated clitics (dá-me, disse-lhe) as one word
         "pt": re.compile(r"^[a-záàâãéêíóôõúüç]+(-[a-záàâãéêíóôõúüç]+)*( [a-záàâãéêíóôõúüç]+(-[a-záàâãéêíóôõúüç]+)*)*$"),
         # Arabic letters (no tatweel, no Persian letters) with their diacritics
-        "ar": re.compile(r"^[\u0621-\u063a\u0641-\u064a\u064b-\u0652\u0670]+( [\u0621-\u063a\u0641-\u064a\u064b-\u0652\u0670]+)*$")}
+        "ar": re.compile(r"^[\u0621-\u063a\u0641-\u064a\u064b-\u0652\u0670]+( [\u0621-\u063a\u0641-\u064a\u064b-\u0652\u0670]+)*$"),
+        # Russian and Indonesian keep hyphenated words (кто-то, anak-anak) as one word
+        "ru": re.compile(r"^[а-яё]+(-[а-яё]+)*( [а-яё]+(-[а-яё]+)*)*$"),
+        "id": re.compile(r"^[a-z']+(-[a-z']+)*( [a-z']+(-[a-z']+)*)*$"),
+        # Japanese: kana, the long-vowel mark, kanji and 々, no spaces (like Chinese)
+        "ja": re.compile(r"^[\u3041-\u3096\u30a1-\u30fa\u30fc\u3005\u3400-\u4dbf\u4e00-\u9fff]+$"),
+        "ko": re.compile(r"^[\uac00-\ud7a3]+( [\uac00-\ud7a3]+)*$"),
+        # Thai letters, vowels and marks (no Thai digits); spaces separate phrases
+        "th": re.compile(r"^[\u0e01-\u0e3a\u0e40-\u0e4e]+( [\u0e01-\u0e3a\u0e40-\u0e4e]+)*$")}
 # Spanish, Portuguese and Arabic sources (Common Voice) are written sentences: marks are dropped before the plain-words check.
 ES_MARKS = re.compile(r"[¿¡.,;:!?\"«»()]")
 AR_MARKS = re.compile(r"[.,;:!?\"«»()،؛؟…\-–—']")
+# The same for the other Common Voice languages (a hyphen inside a word stays for ru / id)
+MARKS = {"ru": re.compile(r"[.,;:!?\"«»„“”()…–—]|(?<!\w)-|-(?!\w)"), "id": re.compile(r"[.,;:!?\"“”()…–—]|(?<!\w)-|-(?!\w)"),
+         "ja": re.compile(r"[。、，．！？!?「」『』（）()・…‥〜～\"'“”,.:;：；\s]"), "ko": re.compile(r"[.,;:!?\"'“”‘’()…·~\-–—]"),
+         "th": re.compile(r"[.,;:!?\"'“”()…\-–—]")}
 G = {}  # worker-global state, set before the pool forks
 FORK = multiprocessing.get_context("fork")  # Python 3.14 defaults to forkserver, which would not see G
 
@@ -85,6 +98,9 @@ def load_utterances(source, language, catalog, roots):
             text = " ".join(ES_MARKS.sub(" ", text).split())
         elif language == "ar":
             text = " ".join(AR_MARKS.sub(" ", text).split())
+        elif language in MARKS:
+            text = MARKS[language].sub(" ", unicodedata.normalize("NFKC", text) if language == "ja" else text)
+            text = "".join(text.split()) if language == "ja" else " ".join(text.split())
         if not TEXT[language].match(text) or row.get("start", 0) != 0 or row["recording_id"] not in audio:
             continue
         speaker = f"{source['dataset']}:{row['speaker']}"

@@ -1,0 +1,62 @@
+# 印尼语热词评测集 id-v1：与西语 es-v1、葡语 pt-v1、阿拉伯语 ar-v1（recipe-ar-v1.yaml）同一做法。脚本 build_ml.py --language id，只用 CPU。
+# 列表条件 gold / k50 / k50_no_gold 与 none 同阿拉伯语；近音词在测试集正确词 + 训练候选转写的热词标注里按印尼语读音键检索（build_ml.py 文件头）。
+# labels.sha256 与各 split 的 min_records 由 ml-benchmarks-20261203/scripts/hotword_recipes.py fill 在标注完成后填写（GPU 阶段见该目录 README）。
+version: id-v1-20261203
+dataset_id: hotword_bench
+seed: 20261203
+sample_rate: 16000
+list_size: 50
+confusables_per_word: 3
+local_positive_cap: 2000
+min_seconds: 0.1
+max_seconds: 120.0
+
+# 热词标注（Qwen3.8-27B 抽取 + 复核，scripts/ts_hotwords/label_hotwords.py；同西语、葡语、阿拉伯语设置）。每行 {id, text, source, source_id, hotwords, ...}；
+# FLEURS、Golos 按文本去重后标注，按 supervision id 找不到时按完全相同的文本取。同一文件也含 ts_asr_benchmark@id-v1-20261203 记录里的目标与干扰人文本（source tsbench）。
+labels:
+  path: ts_asr_hotwords/versions/id-v1-20261203/hotword-labels.jsonl
+  sha256: PENDING
+
+# 路径相对 /workspace/data/datasets（id-eval-v1-20261203，catalog/ml_eval_v1.yaml）
+sources:
+  cv_id:
+    # Common Voice 17.0 id test，全部标注
+    label_source: common_voice_id
+    dataset: common_voice_id@id-eval-v1-20261203:test
+    recordings: common_voice_id/versions/id-eval-v1-20261203/manifests/cv-id_recordings_test.jsonl.gz
+    supervisions: common_voice_id/versions/id-eval-v1-20261203/manifests/cv-id_supervisions_test.jsonl.gz
+    min_records: 1  # fill: 85% of the labelled supervisions with a gold word
+  fleurs_id:
+    # FLEURS test（按文本去重后标注，同一句话多个说话人）
+    label_source: fleurs_id
+    dataset: fleurs_id@id-eval-v1-20261203:test
+    recordings: fleurs_id/versions/id-eval-v1-20261203/manifests/fleurs-id_recordings_test.jsonl.gz
+    supervisions: fleurs_id/versions/id-eval-v1-20261203/manifests/fleurs-id_supervisions_test.jsonl.gz
+    min_records: 1  # fill: 85% of the labelled supervisions with a gold word
+  gsb_id:
+    # GigaSpeechBench test：按 sha256(seed, split, id) 取前 8,000 段标注（真实视频与播客）
+    label_source: gigaspeech_bench_id
+    dataset: gigaspeech_bench@id-eval-v1-20261203:test
+    recordings: gigaspeech_bench/versions/id-eval-v1-20261203/manifests/gsb-id_recordings_test.jsonl.gz
+    supervisions: gigaspeech_bench/versions/id-eval-v1-20261203/manifests/gsb-id_supervisions_test.jsonl.gz
+    sample: 8000
+    min_records: 1  # fill: 85% of the labelled supervisions with a gold word
+
+# 近音词：候选词表 = 测试集正确词 + 训练候选转写（CV / FLEURS train 与 Emilia 系列等，按 sha256 抽样）的热词标注（只当干扰词用，不改训练数据），
+# 12 句一请求、不复核（同阿拉伯语、葡语补标）；词表只收出现至少 min_count 次的词（俄语、印尼语另收首字母大写的专名）。
+confusables:
+  vocabulary:
+    - hotword_bench/source/id-v1-20261203-vocabulary/id-train-hotwords.jsonl.gz
+  min_count: 2
+  min_key_length: 4
+  max_distance: [[6, 1], [10, 2], [999, 3]]
+
+# 训练重叠：规范化文本与这些训练转写完全相同的条目在 labels.train_text_overlap 标出来源（不隔离；训练版本按 ml-train-20261203/eval-text 去掉评测句）
+overlap:
+  supervisions: []
+
+# 质检门槛（按 split，同西语、葡语、阿拉伯语）：不满足时非零退出、不登记
+qc:
+  max_quarantine_fraction: 0.02
+  min_gold_with_confusable: 0.3
+  max_duration_drift: 0.1

@@ -172,8 +172,9 @@ CROSSLINGUAL_SCENES = {"solo": "单人", "k1": "1 个干扰人", "k2": "2 个干
 CROSSLINGUAL_ENROLL = {"same": "同语言注册", "cross": "跨语言注册"}
 # Mixture language -> (its name, the cross enrollment's language).
 CROSSLINGUAL_LANGUAGES = {"zh": ("中文", "英文"), "en": ("英文", "中文"), "es": ("西班牙语", "英文"), "pt": ("葡萄牙语", "英文"),
-                          "ar": ("阿拉伯语", "英文")}
-# Tags an eval set may carry; Spanish, Portuguese and Arabic have none, so es, pt and ar sets are tagged by task only.
+                          "ar": ("阿拉伯语", "英文"), "ru": ("俄语", "英文"), "ja": ("日语", "英文"), "ko": ("韩语", "英文"),
+                          "id": ("印尼语", "英文"), "th": ("泰语", "英文")}
+# Tags an eval set may carry; the other languages have none, so their sets are tagged by task only.
 LANGUAGE_TAGS = {"zh", "en"}
 
 
