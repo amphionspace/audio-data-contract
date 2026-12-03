@@ -2549,3 +2549,122 @@
     expected_download_files: 4
     expected_download_bytes: 181354765
     integrity: verified
+- schema_version: dataset-catalog/2.0
+  dataset_id: gigaspeech2_th
+  version: hf-8dc0d0e502b7
+  languages:
+  - th
+  tasks:
+  - asr
+  aliases: []
+  artifacts:
+  - name: source
+    kind: hf-dataset-snapshot
+    root_alias: gigaspeech2_th
+    relative_path: source/hf-8dc0d0e502b7
+    metadata:
+      file_count: 203
+      expected_bytes: 1278013684854
+      tree_sha256: 0d011f2afca34e0e61091a92c02a59884b8007c9fe9f1e09418b889faeeae5ac
+  - name: data_th_train
+    kind: source-directory
+    root_alias: gigaspeech2_th
+    relative_path: source/hf-8dc0d0e502b7/data/th/train
+    metadata:
+      file_count: 193
+      expected_bytes: 1272756633575
+      tree_sha256: 02e8a1b633d6725fd3c2db1b90deaa000f93b4fc8960739e939e3d7d5aa6533a
+  - name: data_th_dev_tar_gz
+    kind: source-archive
+    root_alias: gigaspeech2_th
+    relative_path: source/hf-8dc0d0e502b7/data/th/dev.tar.gz
+    expected_bytes: 966357590
+    sha256: df9ef24e0c757b72761dedf61bd30aeb7f2ba38bac2f9c26a920e57341d18a6e
+  - name: data_th_dev_tsv
+    kind: transcript-table
+    root_alias: gigaspeech2_th
+    relative_path: source/hf-8dc0d0e502b7/data/th/dev.tsv
+    expected_bytes: 1477626
+    sha256: 073a2cbea4dd58c1be872c5b35ad8500963c6131749a4287a6dcc8c5de39fe7c
+  - name: data_th_test_tar_gz
+    kind: source-archive
+    root_alias: gigaspeech2_th
+    relative_path: source/hf-8dc0d0e502b7/data/th/test.tar.gz
+    expected_bytes: 1022258882
+    sha256: cf524aee36863c4ea7d912f098dcee0940bdd40b5eafe6538a022cbd0718466d
+  - name: data_th_test_tsv
+    kind: transcript-table
+    root_alias: gigaspeech2_th
+    relative_path: source/hf-8dc0d0e502b7/data/th/test.tsv
+    expected_bytes: 1496701
+    sha256: e78df88b9879115644c3969c289d0f1078ddddbc16359c44f75a76f92b2746e8
+  - name: data_th_train_refined_tsv
+    kind: transcript-table
+    root_alias: gigaspeech2_th
+    relative_path: source/hf-8dc0d0e502b7/data/th/train_refined.tsv
+    expected_bytes: 1504000254
+    sha256: fd0e7ea4044cd6f06ae581336ad492edf46c72d06872421bbc417420b2c2a2d0
+  - name: data_th_train_raw_tsv
+    kind: transcript-table
+    root_alias: gigaspeech2_th
+    relative_path: source/hf-8dc0d0e502b7/data/th/train_raw.tsv
+    expected_bytes: 1760931626
+    sha256: e44ac92f291d46331608a32d212556152c3ebacafff4e7c1e8200cfa6af03649
+  - name: download_state
+    kind: dataset-state
+    root_alias: gigaspeech2_th
+    relative_path: versions/hf-8dc0d0e502b7/download_state/state.json
+    expected_bytes: 1027
+    sha256: 0b64078f7c821bcd1ecf782cd0858a07d87f00dba2827a17f53e384c7954b8ee
+  splits:
+    dev:
+      artifacts:
+        source:
+        - source
+        audio_archive:
+        - data_th_dev_tar_gz
+        transcripts:
+        - data_th_dev_tsv
+      statistics:
+        count: 8105
+        empty_transcripts: 0
+    test:
+      artifacts:
+        source:
+        - source
+        audio_archive:
+        - data_th_test_tar_gz
+        transcripts:
+        - data_th_test_tsv
+      statistics:
+        count: 8823
+        empty_transcripts: 0
+    train:
+      artifacts:
+        source:
+        - source
+        audio_archives:
+        - data_th_train
+        transcripts:
+        - data_th_train_refined_tsv
+        raw_transcripts:
+        - data_th_train_raw_tsv
+      statistics:
+        count: 9904271
+        raw_count: 11783643
+        archives: 193
+        count_basis: rows of train_refined.tsv (refined labels); train_raw.tsv rows as raw_count
+  provenance:
+    dataset_family: gigaspeech2_th
+    description: GigaSpeech 2 泰语全量：train 193 个音频包（YouTube 音频，按段切好），附两份自动生成的转写 train_refined.tsv（精修后，9,904,271 段）和 train_raw.tsv（精修前，11,783,643 段）；dev/test 音频包和 TSV 为人工标注、无标点。HF 仓库需同意条款，用团队已获授权的令牌下载；与 gigaspeech2_id@hf-8dc0d0e502b7 同一修订。dev/test 用于评测，train 供泰语训练（训练前要去掉 dev/test 的句子）。
+    source: Hugging Face
+    source_id: speechcolab/gigaspeech2
+    revision: 8dc0d0e502b7e6d5649a13cd4b677cf10c0b21e3
+    url: https://huggingface.co/datasets/speechcolab/gigaspeech2
+    download_mirror: https://hf-mirror.com
+    license: apache-2.0
+    download_scope: 'GigaSpeech 2 Thai: train audio archives, refined and raw train TSV, dev/test audio archives and TSV, md5 list, plus README.md and metadata.json'
+    expected_download_files: 203
+    expected_download_bytes: 1278013684854
+    integrity: verified
+    integrity_method: pinned upstream LFS sha256 per file
