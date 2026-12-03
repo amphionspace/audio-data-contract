@@ -658,8 +658,11 @@ LibriSpeech 混合的目标说话人数据
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [meetingbank@hf-27779a666ff5](../../catalog/meetingbank.yaml#L1) | 3,416.7 | 已登记 | 没有 |
+| [meetingbank@train-label-v1-20261203](../../catalog/meetingbank.yaml#L63) | — | 未登记 | 没有 |
 
 - `meetingbank@hf-27779a666ff5`：MeetingBank（Hu 等，ACL 2023）：美国 6 个城市市议会的公开会议录音（视频来自 Granicus 存档），多人发言、议事规程和公众评论都有。论文称 1,366 场、3,579 小时以上；本仓库实有 1,335 个非空 mp3、3,416.7 小时：Alameda 126 个 538.7 h、Boston 32 个 72.6 h、Denver 404 个 998.2 h、King County 131 个 242.0 h、Long Beach 312 个 1,111.2 h、Seattle 330 个 453.9 h，多为 44.1 kHz 双声道。另有一个 Long Beach 文件在两个 zip 里重复，Denver 和 King County 各有一个 0 字节文件。 音频按城市打成不压缩的 zip（<城市>/mp3/*.zip）；每个城市另有转写 zip，每场一个 <音频名>.mp3.transcript.json，是机器转写（分段带说话人编号、逐词置信度和时间， 单位 100 纳秒），不是人工转写，1,322 个非空音频有对应转写；还有视频地址列表。会议纪要和摘要在 Zenodo 主数据里，不在本登记范围内。CC BY-NC-SA 4.0
+- `meetingbank@train-label-v1-20261203`：美国 6 个城市议会的整场会议录音，上游是机器转写（分段带说话人编号和逐词时间）。按上游时间切成训练窗口，每窗用 Qwen3-ASR-1.7B 转写核对，必要时加第二个 ASR；说话人编号另行核对。门槛在试跑集上定。 构建中
+- 含派生版本（与源数据可能重叠）
 
 ### meld_ser
 
@@ -795,8 +798,11 @@ LibriSpeech 混合的目标说话人数据
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [seamless_interaction@hf-ba9e212ab927](../../catalog/seamless_interaction.yaml#L1) | 250.8 | 已登记 | 没有 |
+| [seamless_interaction@train-label-v1-20261203](../../catalog/seamless_interaction.yaml#L62) | — | 未登记 | 没有 |
 
 - `seamless_interaction@hf-ba9e212ab927`：Meta 的 Seamless Interaction 数据集（4,000 多小时面对面双人互动），这里只下载了 dev 和 test，train 约 27 TB 没下。包括 naturalistic（自由交谈）和 improvised（按情境提示即兴对话）两类，共 719 个 WebDataset tar、808.1 GB，体积大部分是视频。每个 tar 按参与者打包：去串音后的单人 wav（48 kHz 单声道 float）、HD 视频、动作特征 npz，以及 json 里的转写和 VAD；extras/ 下另有单独打包的音频、转写、VAD、动作和视频。共 4,641 个 wav，按文件名去重后 4,439 个、250.8 小时，每个是一位参与者的单独音轨，对应 2,219 段对话（2,190 段两人都有）、289 位参与者。上游有重复：201 个 wav 在多个 tar 里出现且内容完全相同，其中 129 个同时在 dev 和 test 里，155 个同时在 improvised 和 naturalistic 里，拿来做评测要先去重。转写是自动生成的逐词对齐结果（带置信分），不是人工转写，约 95% 的 wav 有转写；抽样文本是英语。CC BY-NC 4.0
+- `seamless_interaction@train-label-v1-20261203`：Seamless Interaction dev/test 的面对面双人对话，每位参与者一条去串音音轨，上游是自动逐词转写。同名音轨去重后按对话把两条音轨对齐切窗，每人的文本用 Qwen3-ASR-1.7B 只取本人发言片段核对。门槛在试跑集上定。 构建中
+- 含派生版本（与源数据可能重叠）
 
 ### singapore_english
 
@@ -982,8 +988,11 @@ VoxPopuli 英语欧洲议会发言
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [voxpopuli_unlabelled_en@fair-v2](../../catalog/voxpopuli_unlabelled_en.yaml#L1) | 28,127.5 | 已登记 | 没有 |
+| [voxpopuli_unlabelled_en@train-label-v1-20261203](../../catalog/voxpopuli_unlabelled_en.yaml#L57) | — | 未登记 | 没有 |
 
 - `voxpopuli_unlabelled_en@fair-v2`：VoxPopuli 无标注部分的英语 en_v2 子集：2009–2020 年欧洲议会会议的英语音轨，整场录音、未切分，16 kHz 单声道 ogg。共 22,107 个文件、28,127.5 小时：en_<年>.tar 12 个，全是全体会议（PLENARY），9,865 个 5,248.0 小时；en_<年>_2.tar 12 个，以委员会会议（COMMITTEE 8,619 个）和特别会议（SPECIAL 3,618 个）为主，12,242 个 22,879.4 小时，两组之间没有重名文件。VoxPopuli README 给的 en_v2 24.1K 小时是按 VAD 切分后的时长。没有转写。已登记的 voxpopuli_en 是同一来源有官方转写对齐的 train 部分（522.6 小时）。CC0
+- `voxpopuli_unlabelled_en@train-label-v1-20261203`：欧洲议会英语整场录音，没有转写。先抽查语种（英语音轨里是否混有原声外语），再切成 30 秒以内的语音段，用 Qwen3-ASR-1.7B 和 whisper-large-v3 双引擎转写，两者一致的段采用 Qwen 文本，其余丢弃。门槛在试跑集上定，先做全体会议部分。 构建中
+- 含派生版本（与源数据可能重叠）
 
 ## 中文及粤语数据
 
@@ -3056,8 +3065,11 @@ Open ASR 榜公开测试集的 HF 快照
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [opendialog@hf-be9e48fbc34b](../../catalog/opendialog.yaml#L1) | 6,832.5 | 已登记 | 没有 |
+| [opendialog@train-label-v1-20261203](../../catalog/opendialog.yaml#L61) | — | 未登记 | 没有 |
 
 - `opendialog@hf-be9e48fbc34b`：小米 k2-fsa 团队（ZipVoice-Dialog 论文）从大规模网络真实音频中挖掘的双人口语对话：经人声检测、转写和多阶段筛选得到对话片段，共 1,045,350 段、6,832.5 小时， 其中英语 766,628 段 5,073.9 小时、中文 278,722 段 1,758.6 小时，每段 1–30 秒。manifest.en.jsonl、manifest.zh.jsonl 每行一段 24 kHz mp3 对话，给出带 [S1]/[S2] 说话人标记的自动转写（不是人工转写）和 DNSMOS 分；音频打包在 audio/en 的 77 个、audio/zh 的 28 个 tar 里。按条目 id 前缀看来源：英语 YouTube 3,873.5 h、 B 站 948.5 h、喜马拉雅 251.9 h（抽样里有动画片配音）；中文喜马拉雅 1,450.1 h、B 站 289.7 h、YouTube 18.8 h。论文未另写来源。英语 tar 里另有 35 个文件不在清单中。 ModelScope 有同名镜像。CC BY-NC 4.0
+- `opendialog@train-label-v1-20261203`：OpenDialog 是 1–30 秒的中英双人对话片段，上游文本是 WhisperD（Whisper 微调）机器转写，带 [S1]/[S2] 换人标记。每段用 Qwen3-ASR-1.7B 整段转写，和上游文本比；对不上的再用第二个 ASR（中文 FireRedASR2-AED）判断改用 Qwen 文本还是丢弃。门槛在试跑集上定，被拒样本抽查后写进运行目录 README。 构建中
+- 含派生版本（与源数据可能重叠）
 
 ### real_t
 

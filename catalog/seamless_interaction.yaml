@@ -57,3 +57,35 @@
     integrity: verified
     integrity_method: pinned upstream LFS sha256 per file (git blob sha1 for the small non-LFS files)
     local_scan_date: '2026-12-02'
+
+# 占位登记：Seamless 双人对话按音频核对的训练窗口，2026-12-03 开始，开源数据打标线（amphiondata-58）。构建中，进度见状态文件。
+- schema_version: dataset-catalog/2.0
+  dataset_id: seamless_interaction
+  version: train-label-v1-20261203
+  languages:
+    - en
+  tasks:
+    - asr
+    - speaker_attributed_asr
+  aliases: []
+  derived_from: seamless_interaction@hf-ba9e212ab927
+  artifacts:
+    - name: preparation_state
+      kind: dataset-state
+      root_alias: seamless_interaction
+      relative_path: versions/train-label-v1-20261203/state.json
+  splits:
+    train:
+      artifacts:
+        preparation_state:
+          - preparation_state
+      provenance:
+        preparation_status: building
+  provenance:
+    preparation_status: building
+    owner: mingdong
+    summary: Seamless 双人对话按音频核对的训练窗口
+    description: >-
+      Seamless Interaction dev/test 的面对面双人对话，每位参与者一条去串音音轨，上游是自动逐词转写。同名音轨去重后按对话把两条音轨对齐切窗，每人的文本用 Qwen3-ASR-1.7B 只取本人发言片段核对。门槛在试跑集上定。 构建中。
+    source: seamless_interaction@hf-ba9e212ab927
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/opensource-label-20261201
