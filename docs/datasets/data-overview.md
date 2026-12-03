@@ -1,6 +1,6 @@
 # 数据总览
 
-当前登记 **304 个数据集**；另有 **35 个下载来源声明**和 **1 个训练混合配方**。登记不代表本机文件已齐备。
+当前登记 **305 个数据集**；另有 **34 个下载来源声明**和 **1 个训练混合配方**。登记不代表本机文件已齐备。
 
 时长取单个版本的最大值，不跨版本相加；≈ 为参考表或估算值，— 为暂无完整时长。各版本的时长、说明、COS 地址和质量证据见[版本明细](data-versions.md)。
 
@@ -83,6 +83,7 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [spgispeech](data-versions.md#spgispeech) | en | 语音识别 | — | SPGISpeech 1.0 开发集（dev 三分之一） | 没有 |
 | [spgispeech2](data-versions.md#spgispeech2) | en | 语音识别、带说话人标注的语音识别 | 3,649.2 | 财报电话会议多说话人英语（SPGISpeech 2.0） | 没有 |
 | [tal100_en](data-versions.md#tal100_en) | en | 语音识别 | 4.8 | TAL 英语语音识别数据 | 快照 20260914、`备份桶:audio-data-contract/datasets/tal100_en/` |
+| [unsupervised_peoples_speech](data-versions.md#unsupervised_peoples_speech) | en | 语音识别 | 32,287.2 | Archive.org 无标注英语音频（UPS），英语人声最多的 300 个 tar | 没有 |
 | [urgent2024](data-versions.md#urgent2024) | en | 语音识别 | — | URGENT 2024 官方验证集（加噪与干净） | 没有 |
 | [uwb_atcc](data-versions.md#uwb_atcc) | en | 语音识别 | 13.0 | 捷克空域真实空管通话英语（UWB-ATCC） | 没有 |
 | [vctk](data-versions.md#vctk) | en | 语音识别、语音合成 | 82.7 | 多口音英语朗读（VCTK） | `TTS 桶:VCTK/`（原始数据） |
@@ -381,7 +382,6 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [smiip_tv](../../catalog/smiip_tv.yaml#L1) | openslr-156 | zh | 声纹验证 |
 | [svq](../../catalog/svq.yaml#L1) | hf-74f17ec92f06 | ar、bn、en、fi、gu、hi、id、ja、kn、ko、ml、mr、ru、sw、ta、te、ur | 语音识别 |
 | [tagarela](../../catalog/tagarela.yaml#L1) | hf-a66648fc4938 | pt | 语音识别、语音合成 |
-| [unsupervised_peoples_speech](../../catalog/unsupervised_peoples_speech.yaml#L1) | hf-d917e17e86f6 | en | 语音识别 |
 | [waxal_tts](../../catalog/waxal_tts.yaml#L1) | hf-5f4d8ca24f2b | ach、bau、ewe、fat、ful、hau、ibo、kik、lug、luo、nyn、pcm、swa、twi、yor | 语音合成 |
 | [yo_cpt_kk](../../catalog/yo_cpt.yaml#L41) | hf-a8c2d1a23de4 | kk | 语音合成、语音识别 |
 | [yo_cpt_ru](../../catalog/yo_cpt.yaml#L1) | hf-f2f92c5ecf6b | ru | 语音合成、语音识别 |
