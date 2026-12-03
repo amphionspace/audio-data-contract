@@ -3149,10 +3149,10 @@ Open ASR 榜公开测试集的 HF 快照
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [opendialog@hf-be9e48fbc34b](../../catalog/opendialog.yaml#L1) | 6,832.5 | 已登记 | 没有 |
-| [opendialog@train-label-v1-20261203](../../catalog/opendialog.yaml#L61) | — | 未登记 | 没有 |
+| [opendialog@train-label-v1-20261203](../../catalog/opendialog.yaml#L60) | 6,705.0 | 已登记 | 没有 |
 
 - `opendialog@hf-be9e48fbc34b`：小米 k2-fsa 团队（ZipVoice-Dialog 论文）从大规模网络真实音频中挖掘的双人口语对话：经人声检测、转写和多阶段筛选得到对话片段，共 1,045,350 段、6,832.5 小时， 其中英语 766,628 段 5,073.9 小时、中文 278,722 段 1,758.6 小时，每段 1–30 秒。manifest.en.jsonl、manifest.zh.jsonl 每行一段 24 kHz mp3 对话，给出带 [S1]/[S2] 说话人标记的自动转写（不是人工转写）和 DNSMOS 分；音频打包在 audio/en 的 77 个、audio/zh 的 28 个 tar 里。按条目 id 前缀看来源：英语 YouTube 3,873.5 h、 B 站 948.5 h、喜马拉雅 251.9 h（抽样里有动画片配音）；中文喜马拉雅 1,450.1 h、B 站 289.7 h、YouTube 18.8 h。论文未另写来源。英语 tar 里另有 35 个文件不在清单中。 ModelScope 有同名镜像。CC BY-NC 4.0
-- `opendialog@train-label-v1-20261203`：OpenDialog 是 1–30 秒的中英双人对话片段，上游文本是 WhisperD（Whisper 微调）机器转写，带 [S1]/[S2] 换人标记。每段用 Qwen3-ASR-1.7B 整段转写，和上游文本比；对不上的再用第二个 ASR（中文 FireRedASR2-AED）判断改用 Qwen 文本还是丢弃。门槛在试跑集上定，被拒样本抽查后写进运行目录 README。 构建中
+- `opendialog@train-label-v1-20261203`：OpenDialog（ZipVoice-Dialog 的双人对话片段，每段不超过 30 秒，共 1,045,350 段 / 6,832.5 h：en 5,073.9 h、zh 1,758.6 h）逐段按音频核对上游文本。上游是 WhisperD 模型转写（不是人工），带 [S1]/[S2] 说话人轮次。每段用 Qwen3-ASR-1.7B（en/zh）转写。zh：上游与 Qwen 统一写法后比无调拼音，CER ≤15 保留上游。en：上游是逐字转写（重复、截断词、叠说附和），先去掉不流畅成分（丢截断词、合并重复、whisper 规整器），替换加插入 ≤10% 且总编辑 ≤30% 保留上游；试跑 1,000 段直接按 WER 比，被拒的约七成是误杀。没过的段跑第二引擎（en whisper-large-v3，zh FireRedASR2-AED）：en 上游与 whisper 通过同一检验仍保留上游；否则 Qwen 与第二引擎 ≤10 改用 Qwen 文本（train_en_qwen、train_zh_qwen，不分说话人，metadata 留上游原文和第二引擎文本）；都不过的丢。保留：train_en 751,484 段 / 4,986.7 h，train_en_qwen 3,480 / 18.6 h，train_zh 250,245 / 1,584.2 h，train_zh_qwen 19,008 / 115.5 h。丢弃 en 68.6 h、zh 58.8 h。各抽 20 条：en 约 8 条是上游真错，约 7 条误杀（人名列表、’em/them 等口语缩写、叠说顺序）；zh 多是上游漏写半段、方言听错，或外语教学片段把外语写成中文音译，约 4 条误杀。说话人轮次在 metadata.turns，未核对。自动语种抽查保留段各 2,000 段：zh 有 20 段判英语，都是中英夹杂的英语教学；en 有 1 段法语。en 文本约 0.02% 是法语、德语教学对话，照写外语原文，未处理。文本：去掉 [LAUGHS] 等事件标记。英文截断连字符改逗号，按规则 2 标点集合确定性规整，词不改，含非拉丁字母的段丢。中文繁转简，做规则 7（空格）、5（字母连写）、9（阿拉伯数字），句末补句号。音频是版本目录 audio/ 下从上游 tar 原样取出的 24 kHz 单声道 mp3。CC BY-NC 4.0，用户 2026-12-01 确认所有授权都可用于训练
 - 含派生版本（与源数据可能重叠）
 
 ### real_t
