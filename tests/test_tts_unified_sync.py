@@ -137,6 +137,23 @@ def test_sync_registers_listed_runs_and_drops_removed_ones(data_root, catalog_di
     assert [a.name for a in spec.artifacts] == ["samples"]
 
 
+def test_sync_retires_releases_removed_locally(data_root, catalog_dir, monkeypatch):
+    from audio_data_contract import tts_unified_sync
+    from audio_data_contract.catalog import retirement
+
+    publish(data_root)
+    sync(data_root, catalog_dir)
+    assert (
+        retirement(load_catalog(catalog_dir).get("emilia", "tts-unified-v0.1")) is None
+    )
+
+    monkeypatch.setattr(tts_unified_sync, "REMOVED_LOCALLY", {"emilia"})
+    assert sync(data_root, catalog_dir)["changed"]
+    retired = retirement(load_catalog(catalog_dir).get("emilia", "tts-unified-v0.1"))
+    assert retired["date"] == tts_unified_sync.REMOVED_DATE
+    assert "DATA-TTS-UNIFIED/datasets/emilia/v0.1/" in retired["reason"]
+
+
 def test_sync_leaves_the_catalog_alone_when_publications_are_unusable(
     data_root, catalog_dir
 ):

@@ -142,6 +142,18 @@ COS_SOURCES = {
 }
 
 
+# Releases whose Lance data was deleted from aidc to free space for ASR (user decision
+# 2026-12-03: no ASR version reads them and TTS no longer does). Only manifest.json stays
+# on disk; the full release is in the COS mirror (docs/guides/cos-mirror.md).
+REMOVED_LOCALLY = {
+    "emilia_nv", "flexivoice", "galgame", "genshin_voice", "hifitts", "hifitts2",
+    "libriheavy", "libritts_r", "mls_sidon", "nonverbalspeech38k", "smiip_nv",
+    "starrail_voice", "wenetspeech4tts", "wutheringwaves", "zenless_voice",
+}
+REMOVED_DATE = "2026-12-03"
+MIRROR = "amphion-audio-backup-1373259071:audio-data-contract"
+
+
 def _sha256(path: Path) -> str:
     digest = hashlib.sha256()
     with path.open("rb") as stream:
@@ -220,6 +232,15 @@ def release_entry(data_root: Path, dataset_id: str, release_id: str) -> dict:
     if dataset_id in KNOWN_ISSUES:
         provenance["known_issues"] = KNOWN_ISSUES[dataset_id]
     provenance.update(NOTES.get(dataset_id, {}))
+    if dataset_id in REMOVED_LOCALLY:
+        provenance["retired"] = {
+            "date": REMOVED_DATE,
+            "reason": (
+                "本地 Lance 数据已删除（给 ASR 腾空间），只留 manifest.json；完整发布在 COS "
+                f"{MIRROR}/{UNIFIED}/datasets/{dataset_id}/{release_id}/，"
+                "按 docs/guides/cos-mirror.md 用 ab pull 和 cos_mirror.py unpack 恢复后才能读取"
+            ),
+        }
     return {
         "schema_version": "dataset-catalog/2.0",
         "dataset_id": dataset_id,

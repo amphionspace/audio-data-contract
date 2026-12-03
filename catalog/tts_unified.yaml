@@ -84,6 +84,65 @@
         - uri: cos://amphion-tts-data-1373259071/CSEMOTIONS/
           content: source
   - schema_version: dataset-catalog/2.0
+    dataset_id: disfluencyspeech
+    version: tts-unified-v0.1
+    languages:
+      - en
+    tasks:
+      - tts
+    artifacts:
+      - name: samples
+        kind: tts-lance-release
+        root_alias: aidc_data
+        relative_path: DATA-TTS-UNIFIED/datasets/disfluencyspeech/v0.1/manifest.json
+        expected_bytes: 30031
+        sha256: b4cca0ca06bf4380ad7714756a87524f6b99d12c9d606e12eab9b3dd34969828
+        metadata:
+          lance_version: 2
+          rows: 5000
+          schema_sha256: bf5bc8ca20bd9b2087554249b521534e0324a1d5578dbe77f0f8cbe92cfa54fa
+          storage_version: '2.2'
+      - name: tts-ann-nv_tag_text-20261103T171702bjt-01
+        kind: tts-lance-annotation
+        root_alias: aidc_data
+        relative_path: DATA-TTS-UNIFIED/annotations/nv_tag_text/tts-ann-nv_tag_text-20261103T171702bjt-01/manifest.json
+        expected_bytes: 26348
+        sha256: a5c100f9dd6876cbd95241217968d6b73b7469c95c13c5415dd12f7cc60f22e9
+        metadata:
+          task: nv_tag_text
+          schema_version: nv-tag-text-v1
+          profile: nv-canonical-v1
+          table_path: DATA-TTS-UNIFIED/datasets/disfluencyspeech/v0.1/annotations/nv_tag_text/tts-ann-nv_tag_text-20261103T171702bjt-01/results.lance
+          lance_version: 2
+          rows: 5000
+          coverage:
+            total_targets: 5000
+            missing: 0
+            ok: 5000
+            failed: 0
+            unsupported: 0
+            skipped: 0
+    splits:
+      train:
+        artifacts:
+          samples:
+            - samples
+          nv_tag_text:
+            - tts-ann-nv_tag_text-20261103T171702bjt-01
+        statistics:
+          rows: 5000
+          duration_hours: 9.5
+    provenance:
+      source: DATA-TTS-UNIFIED
+      contract: DATA-TTS-UNIFIED/CONTRACT.md
+      contract_version: v0.1
+      release_id: v0.1
+      release_digest: 0cf06d0524af16cb010deb0c22e72c401a8ff35271c87eec9522d08b35c12bb8
+      source_files: 5
+      excluded_source_files: []
+      finished_at: '2026-11-03T06:52:11.489163+00:00'
+      description: 音频编码字节存放在 Lance 表内；原始划分在 metadata_json.original_split，统一输出全部为 train。ASR 用 tts_lance.iter_asr_samples（tts-asr-rules/v1）读取，会排除原始 dev/test 等。
+  - schema_version: dataset-catalog/2.0
     dataset_id: emilia
     version: tts-unified-v0.1
     languages:
@@ -108,6 +167,46 @@
           rows: 40264231
           schema_sha256: bf5bc8ca20bd9b2087554249b521534e0324a1d5578dbe77f0f8cbe92cfa54fa
           storage_version: '2.2'
+      - name: tts-ann-effective_bandwidth-20261020T153104bjt-01
+        kind: tts-lance-annotation
+        root_alias: aidc_data
+        relative_path: DATA-TTS-UNIFIED/annotations/effective_bandwidth/tts-ann-effective_bandwidth-20261020T153104bjt-01/manifest.json
+        expected_bytes: 7977
+        sha256: 12e5abdbf3bf79557ee3fea21c686793b895bcd23e47c37f2629aec964de6ce2
+        metadata:
+          task: effective_bandwidth
+          schema_version: effective-bandwidth-v1
+          profile: welch-band-edge-v1
+          table_path: DATA-TTS-UNIFIED/datasets/emilia/v0.1/annotations/effective_bandwidth/tts-ann-effective_bandwidth-20261020T153104bjt-01/results.lance
+          lance_version: 2
+          rows: 40264231
+          coverage:
+            total_targets: 40264231
+            missing: 0
+            ok: 40264231
+            failed: 0
+            unsupported: 0
+            skipped: 0
+      - name: tts-ann-speaker_structure-20261019T093525bjt-01
+        kind: tts-lance-annotation
+        root_alias: aidc_data
+        relative_path: DATA-TTS-UNIFIED/annotations/speaker_structure/tts-ann-speaker_structure-20261019T093525bjt-01/manifest.json
+        expected_bytes: 10613
+        sha256: c6b1ed50a0f527e3bcb2578617ff8ea69d01df1570fcfab937264b5bf82e44e4
+        metadata:
+          task: speaker_structure
+          schema_version: speaker-structure-moss-v1
+          profile: moss-transcribe-diarize-v1
+          table_path: DATA-TTS-UNIFIED/datasets/emilia/v0.1/annotations/speaker_structure/tts-ann-speaker_structure-20261019T093525bjt-01/results.lance
+          lance_version: 2
+          rows: 40264231
+          coverage:
+            total_targets: 40264231
+            missing: 0
+            ok: 40220982
+            failed: 43249
+            unsupported: 0
+            skipped: 0
       - name: tts-ann-transcription-20261012T092945bjt-01
         kind: tts-lance-annotation
         root_alias: aidc_data
@@ -153,6 +252,10 @@
         artifacts:
           samples:
             - samples
+          effective_bandwidth:
+            - tts-ann-effective_bandwidth-20261020T153104bjt-01
+          speaker_structure:
+            - tts-ann-speaker_structure-20261019T093525bjt-01
           transcription:
             - tts-ann-transcription-20261012T092945bjt-01
           upstream_quality:
@@ -294,6 +397,68 @@
           content: source
       manifest_correction: 2026-10-12 发布方修正 manifest，只补 spec-10 字段（finished_at、code_sha256、speakers 等），Lance 表与快照版本 3 不变；原 manifest sha256 24779fb04467d1926d5ed7e90b310cffd1101059de6406c9eb6fbe424a1102c7（7,290,534 字节）记录在 manifest 的 manifest_correction 字段。登记于 2026-10-18 改为修正后的 sha256，此前按旧值无法打开本版本。
   - schema_version: dataset-catalog/2.0
+    dataset_id: emilia_nv
+    version: tts-unified-v0.1
+    languages:
+      - zh
+    tasks:
+      - tts
+    artifacts:
+      - name: samples
+        kind: tts-lance-release
+        root_alias: aidc_data
+        relative_path: DATA-TTS-UNIFIED/datasets/emilia_nv/v0.1/manifest.json
+        expected_bytes: 44875
+        sha256: b0eecbf677507ad4e60674ff7ef2421dcccda74655c8db8e56b7f6476efe6be8
+        metadata:
+          lance_version: 2
+          rows: 174179
+          schema_sha256: bf5bc8ca20bd9b2087554249b521534e0324a1d5578dbe77f0f8cbe92cfa54fa
+          storage_version: '2.2'
+      - name: tts-ann-nv_tag_text-20261103T171702bjt-01
+        kind: tts-lance-annotation
+        root_alias: aidc_data
+        relative_path: DATA-TTS-UNIFIED/annotations/nv_tag_text/tts-ann-nv_tag_text-20261103T171702bjt-01/manifest.json
+        expected_bytes: 26348
+        sha256: a5c100f9dd6876cbd95241217968d6b73b7469c95c13c5415dd12f7cc60f22e9
+        metadata:
+          task: nv_tag_text
+          schema_version: nv-tag-text-v1
+          profile: nv-canonical-v1
+          table_path: DATA-TTS-UNIFIED/datasets/emilia_nv/v0.1/annotations/nv_tag_text/tts-ann-nv_tag_text-20261103T171702bjt-01/results.lance
+          lance_version: 2
+          rows: 174179
+          coverage:
+            total_targets: 174179
+            missing: 0
+            ok: 174179
+            failed: 0
+            unsupported: 0
+            skipped: 0
+    splits:
+      train:
+        artifacts:
+          samples:
+            - samples
+          nv_tag_text:
+            - tts-ann-nv_tag_text-20261103T171702bjt-01
+        statistics:
+          rows: 174179
+          duration_hours: 573.4
+    provenance:
+      source: DATA-TTS-UNIFIED
+      contract: DATA-TTS-UNIFIED/CONTRACT.md
+      contract_version: v0.1
+      release_id: v0.1
+      release_digest: d5a03bc1a87601d548bb6f2942f6f3c800384beefa66ccb79a6e42593bc884c3
+      source_files: 18
+      excluded_source_files: []
+      finished_at: '2026-11-02T08:04:11.788468+00:00'
+      description: 音频编码字节存放在 Lance 表内；原始划分在 metadata_json.original_split，统一输出全部为 train。ASR 用 tts_lance.iter_asr_samples（tts-asr-rules/v1）读取，会排除原始 dev/test 等。
+      retired:
+        date: '2026-12-03'
+        reason: 本地 Lance 数据已删除（给 ASR 腾空间），只留 manifest.json；完整发布在 COS amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/emilia_nv/v0.1/，按 docs/guides/cos-mirror.md 用 ab pull 和 cos_mirror.py unpack 恢复后才能读取
+  - schema_version: dataset-catalog/2.0
     dataset_id: emilia_yodas
     version: tts-unified-v0.1
     languages:
@@ -318,6 +483,66 @@
           rows: 43964905
           schema_sha256: bf5bc8ca20bd9b2087554249b521534e0324a1d5578dbe77f0f8cbe92cfa54fa
           storage_version: '2.2'
+      - name: tts-ann-effective_bandwidth-20261020T155412bjt-01
+        kind: tts-lance-annotation
+        root_alias: aidc_data
+        relative_path: DATA-TTS-UNIFIED/annotations/effective_bandwidth/tts-ann-effective_bandwidth-20261020T155412bjt-01/manifest.json
+        expected_bytes: 8019
+        sha256: 702996529c4eaf0a06d310665db50d699bd910b2d16007464e1cfb8dbaea6e02
+        metadata:
+          task: effective_bandwidth
+          schema_version: effective-bandwidth-v1
+          profile: welch-band-edge-v1
+          table_path: DATA-TTS-UNIFIED/datasets/emilia_yodas/v0.1/annotations/effective_bandwidth/tts-ann-effective_bandwidth-20261020T155412bjt-01/results.lance
+          lance_version: 2
+          rows: 43964905
+          coverage:
+            total_targets: 43964905
+            missing: 0
+            ok: 43964905
+            failed: 0
+            unsupported: 0
+            skipped: 0
+      - name: tts-ann-speaker_structure-20261019T093525bjt-02
+        kind: tts-lance-annotation
+        root_alias: aidc_data
+        relative_path: DATA-TTS-UNIFIED/annotations/speaker_structure/tts-ann-speaker_structure-20261019T093525bjt-02/manifest.json
+        expected_bytes: 11782
+        sha256: e19431d9c3f0668252c42bd1501a50ebd6854317c372442646b2dd8aaa35d9bf
+        metadata:
+          task: speaker_structure
+          schema_version: speaker-structure-moss-v1
+          profile: moss-transcribe-diarize-v1
+          table_path: DATA-TTS-UNIFIED/datasets/emilia_yodas/v0.1/annotations/speaker_structure/tts-ann-speaker_structure-20261019T093525bjt-02/results.lance
+          lance_version: 2
+          rows: 43964905
+          coverage:
+            total_targets: 43964905
+            missing: 0
+            ok: 43930224
+            failed: 34681
+            unsupported: 0
+            skipped: 0
+      - name: tts-ann-transcription-20261010T161238bjt-01
+        kind: tts-lance-annotation
+        root_alias: aidc_data
+        relative_path: DATA-TTS-UNIFIED/annotations/transcription/tts-ann-transcription-20261010T161238bjt-01/manifest.json
+        expected_bytes: 26065
+        sha256: ec10994951af78b6a39fb52254cea2d0eb1bf99ea177c967d39dd08edd825172
+        metadata:
+          task: transcription
+          schema_version: qwen-asr-transcription-v2
+          profile: qwen3-asr-1.7b-base-v2-sglang
+          table_path: DATA-TTS-UNIFIED/datasets/emilia_yodas/v0.1/annotations/transcription/tts-ann-transcription-20261010T161238bjt-01/results.lance
+          lance_version: 2
+          rows: 43964905
+          coverage:
+            total_targets: 43964905
+            missing: 0
+            ok: 43964455
+            failed: 450
+            unsupported: 0
+            skipped: 0
       - name: tts-ann-upstream_quality-20261013T143341bjt-01
         kind: tts-lance-annotation
         root_alias: aidc_data
@@ -343,6 +568,12 @@
         artifacts:
           samples:
             - samples
+          effective_bandwidth:
+            - tts-ann-effective_bandwidth-20261020T155412bjt-01
+          speaker_structure:
+            - tts-ann-speaker_structure-20261019T093525bjt-02
+          transcription:
+            - tts-ann-transcription-20261010T161238bjt-01
           upstream_quality:
             - tts-ann-upstream_quality-20261013T143341bjt-01
         statistics:
@@ -365,6 +596,93 @@
         - uri: cos://amphion-tts-data-1373259071/Emilia-YODAS/
           content: source
       asr_notes: 机器转写，须做质量过滤；文本开头带空格
+  - schema_version: dataset-catalog/2.0
+    dataset_id: flexivoice
+    version: tts-unified-v0.1
+    languages:
+      - en
+      - ja
+      - ko
+      - zh
+    tasks:
+      - tts
+    artifacts:
+      - name: samples
+        kind: tts-lance-release
+        root_alias: aidc_data
+        relative_path: DATA-TTS-UNIFIED/datasets/flexivoice/v0.1/manifest.json
+        expected_bytes: 988501408
+        sha256: d219662106ca73308c11d016dbe305c199422923c39c9d58515f583601669cd6
+        metadata:
+          lance_version: 2
+          rows: 4199042
+          schema_sha256: bf5bc8ca20bd9b2087554249b521534e0324a1d5578dbe77f0f8cbe92cfa54fa
+          storage_version: '2.2'
+      - name: tts-ann-flexivoice_instruction-20261116T142927bjt-01
+        kind: tts-lance-annotation
+        root_alias: aidc_data
+        relative_path: DATA-TTS-UNIFIED/annotations/flexivoice_instruction/tts-ann-flexivoice_instruction-20261116T142927bjt-01/manifest.json
+        expected_bytes: 11392
+        sha256: ae7f2652583351a270d556d4df605846cb9b0098794d6631df08a0d15c98f051
+        metadata:
+          task: flexivoice_instruction
+          schema_version: flexivoice-instruction-v1
+          profile: flexivoice-style-instruction-v1
+          table_path: DATA-TTS-UNIFIED/datasets/flexivoice/v0.1/annotations/flexivoice_instruction/tts-ann-flexivoice_instruction-20261116T142927bjt-01/results.lance
+          lance_version: 2
+          rows: 4199042
+          coverage:
+            total_targets: 4199042
+            missing: 0
+            ok: 56353
+            failed: 103
+            unsupported: 0
+            skipped: 4142586
+      - name: tts-ann-flexivoice_text-20261110T091454bjt-01
+        kind: tts-lance-annotation
+        root_alias: aidc_data
+        relative_path: DATA-TTS-UNIFIED/annotations/flexivoice_text/tts-ann-flexivoice_text-20261110T091454bjt-01/manifest.json
+        expected_bytes: 6996
+        sha256: 6d136833c89dd3e95cdd116bc8945f89c40d2b0623b40ad0a24b5c872372f0e5
+        metadata:
+          task: flexivoice_text
+          schema_version: nv-tag-text-v1
+          profile: flexivoice-text-v1
+          table_path: DATA-TTS-UNIFIED/datasets/flexivoice/v0.1/annotations/flexivoice_text/tts-ann-flexivoice_text-20261110T091454bjt-01/results.lance
+          lance_version: 2
+          rows: 4199042
+          coverage:
+            total_targets: 4199042
+            missing: 0
+            ok: 4199029
+            failed: 0
+            unsupported: 0
+            skipped: 13
+    splits:
+      train:
+        artifacts:
+          samples:
+            - samples
+          flexivoice_instruction:
+            - tts-ann-flexivoice_instruction-20261116T142927bjt-01
+          flexivoice_text:
+            - tts-ann-flexivoice_text-20261110T091454bjt-01
+        statistics:
+          rows: 4199042
+          duration_hours: 9752.2
+    provenance:
+      source: DATA-TTS-UNIFIED
+      contract: DATA-TTS-UNIFIED/CONTRACT.md
+      contract_version: v0.1
+      release_id: v0.1
+      release_digest: 5754f0a5c74212dddc9be41da38206f7cf2906ddcbe9521fbd1e9241bcad049a
+      source_files: 15
+      excluded_source_files: []
+      finished_at: '2026-11-09T04:54:59.169790+00:00'
+      description: 音频编码字节存放在 Lance 表内；原始划分在 metadata_json.original_split，统一输出全部为 train。ASR 用 tts_lance.iter_asr_samples（tts-asr-rules/v1）读取，会排除原始 dev/test 等。
+      retired:
+        date: '2026-12-03'
+        reason: 本地 Lance 数据已删除（给 ASR 腾空间），只留 manifest.json；完整发布在 COS amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/flexivoice/v0.1/，按 docs/guides/cos-mirror.md 用 ab pull 和 cos_mirror.py unpack 恢复后才能读取
   - schema_version: dataset-catalog/2.0
     dataset_id: galgame
     version: tts-unified-v0.1
@@ -407,6 +725,9 @@
       cos_locations:
         - uri: cos://amphion-tts-data-1373259071/Galgame-VisualNovel-Reupload/
           content: source
+      retired:
+        date: '2026-12-03'
+        reason: 本地 Lance 数据已删除（给 ASR 腾空间），只留 manifest.json；完整发布在 COS amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/galgame/v0.1/，按 docs/guides/cos-mirror.md 用 ab pull 和 cos_mirror.py unpack 恢复后才能读取
   - schema_version: dataset-catalog/2.0
     dataset_id: genshin_voice
     version: tts-unified-v0.1
@@ -429,6 +750,26 @@
           rows: 654252
           schema_sha256: bf5bc8ca20bd9b2087554249b521534e0324a1d5578dbe77f0f8cbe92cfa54fa
           storage_version: '2.2'
+      - name: tts-ann-speaker_structure-20261021T124643bjt-01
+        kind: tts-lance-annotation
+        root_alias: aidc_data
+        relative_path: DATA-TTS-UNIFIED/annotations/speaker_structure/tts-ann-speaker_structure-20261021T124643bjt-01/manifest.json
+        expected_bytes: 25405
+        sha256: 75bd3456822b060fd10fe02d98e42c11b320c624df07cac2b58ad0291b269b21
+        metadata:
+          task: speaker_structure
+          schema_version: speaker-structure-moss-v1
+          profile: moss-transcribe-diarize-v1
+          table_path: DATA-TTS-UNIFIED/datasets/genshin_voice/v0.1/annotations/speaker_structure/tts-ann-speaker_structure-20261021T124643bjt-01/results.lance
+          lance_version: 2
+          rows: 654252
+          coverage:
+            total_targets: 654252
+            missing: 0
+            ok: 653149
+            failed: 1103
+            unsupported: 0
+            skipped: 0
       - name: tts-ann-transcription-20261010T111659bjt-01
         kind: tts-lance-annotation
         root_alias: aidc_data
@@ -454,6 +795,8 @@
         artifacts:
           samples:
             - samples
+          speaker_structure:
+            - tts-ann-speaker_structure-20261021T124643bjt-01
           transcription:
             - tts-ann-transcription-20261010T111659bjt-01
         statistics:
@@ -474,6 +817,9 @@
       cos_locations:
         - uri: cos://amphion-tts-data-1373259071/genshin-voice/
           content: source
+      retired:
+        date: '2026-12-03'
+        reason: 本地 Lance 数据已删除（给 ASR 腾空间），只留 manifest.json；完整发布在 COS amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/genshin_voice/v0.1/，按 docs/guides/cos-mirror.md 用 ab pull 和 cos_mirror.py unpack 恢复后才能读取
   - schema_version: dataset-catalog/2.0
     dataset_id: hifitts
     version: tts-unified-v0.1
@@ -518,6 +864,9 @@
         - uri: cos://amphion-tts-data-1373259071/HiFiTTS/
           content: source
       asr_notes: 有声书原文；须排除 original_split=dev/test
+      retired:
+        date: '2026-12-03'
+        reason: 本地 Lance 数据已删除（给 ASR 腾空间），只留 manifest.json；完整发布在 COS amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/hifitts/v0.1/，按 docs/guides/cos-mirror.md 用 ab pull 和 cos_mirror.py unpack 恢复后才能读取
   - schema_version: dataset-catalog/2.0
     dataset_id: hifitts2
     version: tts-unified-v0.1
@@ -538,11 +887,33 @@
           rows: 12809875
           schema_sha256: bf5bc8ca20bd9b2087554249b521534e0324a1d5578dbe77f0f8cbe92cfa54fa
           storage_version: '2.2'
+      - name: tts-ann-transcription-20261019T143130bjt-01
+        kind: tts-lance-annotation
+        root_alias: aidc_data
+        relative_path: DATA-TTS-UNIFIED/annotations/transcription/tts-ann-transcription-20261019T143130bjt-01/manifest.json
+        expected_bytes: 17822
+        sha256: 702fc9212103e3d0387c86cc50a96f43f945b7cad45531ec5c2ec4acfbc8b6d1
+        metadata:
+          task: transcription
+          schema_version: qwen-asr-transcription-v2
+          profile: qwen3-asr-1.7b-base-v2-sglang
+          table_path: DATA-TTS-UNIFIED/datasets/hifitts2/v0.1/annotations/transcription/tts-ann-transcription-20261019T143130bjt-01/results.lance
+          lance_version: 2
+          rows: 12809875
+          coverage:
+            total_targets: 12809875
+            missing: 0
+            ok: 12809875
+            failed: 0
+            unsupported: 0
+            skipped: 0
     splits:
       train:
         artifacts:
           samples:
             - samples
+          transcription:
+            - tts-ann-transcription-20261019T143130bjt-01
         statistics:
           rows: 12809875
           duration_hours: 35932.7
@@ -559,6 +930,9 @@
       description: 音频编码字节存放在 Lance 表内；原始划分在 metadata_json.original_split，统一输出全部为 train。ASR 用 tts_lance.iter_asr_samples（tts-asr-rules/v1）读取，会排除原始 dev/test 等。
       summary: 英文有声书高保真朗读（Hi-Fi TTS 2）
       asr_notes: 有声书原文；须排除 dev_*/test_* 划分
+      retired:
+        date: '2026-12-03'
+        reason: 本地 Lance 数据已删除（给 ASR 腾空间），只留 manifest.json；完整发布在 COS amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/hifitts2/v0.1/，按 docs/guides/cos-mirror.md 用 ab pull 和 cos_mirror.py unpack 恢复后才能读取
   - schema_version: dataset-catalog/2.0
     dataset_id: libriheavy
     version: tts-unified-v0.1
@@ -600,6 +974,9 @@
       description: 音频编码字节存放在 Lance 表内；原始划分在 metadata_json.original_split，统一输出全部为 train。ASR 用 tts_lance.iter_asr_samples（tts-asr-rules/v1）读取，会排除原始 dev/test 等。
       summary: 英文有声书，带标点和大小写（Libriheavy）
       asr_notes: 书本原文（带大小写和标点），text_variants 另有 source_asr；超过 30 秒的约 44 万条需切分或过滤
+      retired:
+        date: '2026-12-03'
+        reason: 本地 Lance 数据已删除（给 ASR 腾空间），只留 manifest.json；完整发布在 COS amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/libriheavy/v0.1/，按 docs/guides/cos-mirror.md 用 ab pull 和 cos_mirror.py unpack 恢复后才能读取
   - schema_version: dataset-catalog/2.0
     dataset_id: libritts_r
     version: tts-unified-v0.1
@@ -644,6 +1021,9 @@
         - uri: cos://amphion-tts-data-1373259071/LibriTTS-R/
           content: source
       asr_notes: 须排除 dev/test（来自 LibriSpeech dev/test，会污染 LibriSpeech 评测）；音频经修复增强
+      retired:
+        date: '2026-12-03'
+        reason: 本地 Lance 数据已删除（给 ASR 腾空间），只留 manifest.json；完整发布在 COS amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/libritts_r/v0.1/，按 docs/guides/cos-mirror.md 用 ab pull 和 cos_mirror.py unpack 恢复后才能读取
   - schema_version: dataset-catalog/2.0
     dataset_id: ljspeech
     version: tts-unified-v0.1
@@ -737,6 +1117,193 @@
       description: 音频编码字节存放在 Lance 表内；原始划分在 metadata_json.original_split，统一输出全部为 train。ASR 用 tts_lance.iter_asr_samples（tts-asr-rules/v1）读取，会排除原始 dev/test 等。
       summary: 8 种语言有声书，音频经 Sidon 修复（MLS）
       asr_notes: 须排除 valid/test（与 MLS 评测集相同）；音频经 Sidon 修复
+      retired:
+        date: '2026-12-03'
+        reason: 本地 Lance 数据已删除（给 ASR 腾空间），只留 manifest.json；完整发布在 COS amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/mls_sidon/v0.1/，按 docs/guides/cos-mirror.md 用 ab pull 和 cos_mirror.py unpack 恢复后才能读取
+  - schema_version: dataset-catalog/2.0
+    dataset_id: nonverbalspeech38k
+    version: tts-unified-v0.1
+    languages:
+      - en
+      - zh
+    tasks:
+      - tts
+    artifacts:
+      - name: samples
+        kind: tts-lance-release
+        root_alias: aidc_data
+        relative_path: DATA-TTS-UNIFIED/datasets/nonverbalspeech38k/v0.1/manifest.json
+        expected_bytes: 53597
+        sha256: 1c47e099d778ad492b44a2d3185a7788329048001d97a4fe84c2afa884e6e4d0
+        metadata:
+          lance_version: 2
+          rows: 38718
+          schema_sha256: bf5bc8ca20bd9b2087554249b521534e0324a1d5578dbe77f0f8cbe92cfa54fa
+          storage_version: '2.2'
+      - name: tts-ann-nv_tag_text-20261103T171702bjt-01
+        kind: tts-lance-annotation
+        root_alias: aidc_data
+        relative_path: DATA-TTS-UNIFIED/annotations/nv_tag_text/tts-ann-nv_tag_text-20261103T171702bjt-01/manifest.json
+        expected_bytes: 26348
+        sha256: a5c100f9dd6876cbd95241217968d6b73b7469c95c13c5415dd12f7cc60f22e9
+        metadata:
+          task: nv_tag_text
+          schema_version: nv-tag-text-v1
+          profile: nv-canonical-v1
+          table_path: DATA-TTS-UNIFIED/datasets/nonverbalspeech38k/v0.1/annotations/nv_tag_text/tts-ann-nv_tag_text-20261103T171702bjt-01/results.lance
+          lance_version: 2
+          rows: 38718
+          coverage:
+            total_targets: 38718
+            missing: 0
+            ok: 38718
+            failed: 0
+            unsupported: 0
+            skipped: 0
+    splits:
+      train:
+        artifacts:
+          samples:
+            - samples
+          nv_tag_text:
+            - tts-ann-nv_tag_text-20261103T171702bjt-01
+        statistics:
+          rows: 38718
+          duration_hours: 130.6
+    provenance:
+      source: DATA-TTS-UNIFIED
+      contract: DATA-TTS-UNIFIED/CONTRACT.md
+      contract_version: v0.1
+      release_id: v0.1
+      release_digest: cf28248624286fed5db217b061e684af331735635071cb309d9dee76effcf41d
+      source_files: 46
+      excluded_source_files: []
+      finished_at: '2026-11-03T06:59:54.466204+00:00'
+      description: 音频编码字节存放在 Lance 表内；原始划分在 metadata_json.original_split，统一输出全部为 train。ASR 用 tts_lance.iter_asr_samples（tts-asr-rules/v1）读取，会排除原始 dev/test 等。
+      retired:
+        date: '2026-12-03'
+        reason: 本地 Lance 数据已删除（给 ASR 腾空间），只留 manifest.json；完整发布在 COS amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/nonverbalspeech38k/v0.1/，按 docs/guides/cos-mirror.md 用 ab pull 和 cos_mirror.py unpack 恢复后才能读取
+  - schema_version: dataset-catalog/2.0
+    dataset_id: nonverbaltts
+    version: tts-unified-v0.1
+    languages:
+      - en
+    tasks:
+      - tts
+    artifacts:
+      - name: samples
+        kind: tts-lance-release
+        root_alias: aidc_data
+        relative_path: DATA-TTS-UNIFIED/datasets/nonverbaltts/v0.1/manifest.json
+        expected_bytes: 103804
+        sha256: c5061d0ea4f96cafeb9cd7e1b50112da8cddb4e4218ac28e7deaf9e157f3f9fe
+        metadata:
+          lance_version: 2
+          rows: 6256
+          schema_sha256: bf5bc8ca20bd9b2087554249b521534e0324a1d5578dbe77f0f8cbe92cfa54fa
+          storage_version: '2.2'
+      - name: tts-ann-nv_tag_text-20261103T171702bjt-01
+        kind: tts-lance-annotation
+        root_alias: aidc_data
+        relative_path: DATA-TTS-UNIFIED/annotations/nv_tag_text/tts-ann-nv_tag_text-20261103T171702bjt-01/manifest.json
+        expected_bytes: 26348
+        sha256: a5c100f9dd6876cbd95241217968d6b73b7469c95c13c5415dd12f7cc60f22e9
+        metadata:
+          task: nv_tag_text
+          schema_version: nv-tag-text-v1
+          profile: nv-canonical-v1
+          table_path: DATA-TTS-UNIFIED/datasets/nonverbaltts/v0.1/annotations/nv_tag_text/tts-ann-nv_tag_text-20261103T171702bjt-01/results.lance
+          lance_version: 2
+          rows: 6256
+          coverage:
+            total_targets: 6256
+            missing: 0
+            ok: 6251
+            failed: 0
+            unsupported: 0
+            skipped: 5
+    splits:
+      train:
+        artifacts:
+          samples:
+            - samples
+          nv_tag_text:
+            - tts-ann-nv_tag_text-20261103T171702bjt-01
+        statistics:
+          rows: 6256
+          duration_hours: 17.6
+    provenance:
+      source: DATA-TTS-UNIFIED
+      contract: DATA-TTS-UNIFIED/CONTRACT.md
+      contract_version: v0.1
+      release_id: v0.1
+      release_digest: d53931da781e4990f3eb56de5074b5bd59c97ee07486861b09bb936a3382a819
+      source_files: 11
+      excluded_source_files: []
+      finished_at: '2026-11-03T06:57:56.384322+00:00'
+      description: 音频编码字节存放在 Lance 表内；原始划分在 metadata_json.original_split，统一输出全部为 train。ASR 用 tts_lance.iter_asr_samples（tts-asr-rules/v1）读取，会排除原始 dev/test 等。
+  - schema_version: dataset-catalog/2.0
+    dataset_id: smiip_nv
+    version: tts-unified-v0.1
+    languages:
+      - zh
+    tasks:
+      - tts
+    artifacts:
+      - name: samples
+        kind: tts-lance-release
+        root_alias: aidc_data
+        relative_path: DATA-TTS-UNIFIED/datasets/smiip_nv/v0.1/manifest.json
+        expected_bytes: 30941
+        sha256: 0156e010c86961666e9212cd0d829fc2030d2ba2da0f5eca2ceaab497c1bb932
+        metadata:
+          lance_version: 2
+          rows: 17377
+          schema_sha256: bf5bc8ca20bd9b2087554249b521534e0324a1d5578dbe77f0f8cbe92cfa54fa
+          storage_version: '2.2'
+      - name: tts-ann-nv_tag_text-20261103T171702bjt-01
+        kind: tts-lance-annotation
+        root_alias: aidc_data
+        relative_path: DATA-TTS-UNIFIED/annotations/nv_tag_text/tts-ann-nv_tag_text-20261103T171702bjt-01/manifest.json
+        expected_bytes: 26348
+        sha256: a5c100f9dd6876cbd95241217968d6b73b7469c95c13c5415dd12f7cc60f22e9
+        metadata:
+          task: nv_tag_text
+          schema_version: nv-tag-text-v1
+          profile: nv-canonical-v1
+          table_path: DATA-TTS-UNIFIED/datasets/smiip_nv/v0.1/annotations/nv_tag_text/tts-ann-nv_tag_text-20261103T171702bjt-01/results.lance
+          lance_version: 2
+          rows: 17377
+          coverage:
+            total_targets: 17377
+            missing: 0
+            ok: 17087
+            failed: 0
+            unsupported: 0
+            skipped: 290
+    splits:
+      train:
+        artifacts:
+          samples:
+            - samples
+          nv_tag_text:
+            - tts-ann-nv_tag_text-20261103T171702bjt-01
+        statistics:
+          rows: 17377
+          duration_hours: 33.1
+    provenance:
+      source: DATA-TTS-UNIFIED
+      contract: DATA-TTS-UNIFIED/CONTRACT.md
+      contract_version: v0.1
+      release_id: v0.1
+      release_digest: 0a9eab248db803ed7f0beeacb8dda6b03e6bd3521c57ef0b7233e4ed85ccd9aa
+      source_files: 1
+      excluded_source_files: []
+      finished_at: '2026-11-03T07:26:01.159921+00:00'
+      description: 音频编码字节存放在 Lance 表内；原始划分在 metadata_json.original_split，统一输出全部为 train。ASR 用 tts_lance.iter_asr_samples（tts-asr-rules/v1）读取，会排除原始 dev/test 等。
+      retired:
+        date: '2026-12-03'
+        reason: 本地 Lance 数据已删除（给 ASR 腾空间），只留 manifest.json；完整发布在 COS amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/smiip_nv/v0.1/，按 docs/guides/cos-mirror.md 用 ab pull 和 cos_mirror.py unpack 恢复后才能读取
   - schema_version: dataset-catalog/2.0
     dataset_id: starrail_voice
     version: tts-unified-v0.1
@@ -759,6 +1326,26 @@
           rows: 403437
           schema_sha256: bf5bc8ca20bd9b2087554249b521534e0324a1d5578dbe77f0f8cbe92cfa54fa
           storage_version: '2.2'
+      - name: tts-ann-speaker_structure-20261021T124643bjt-01
+        kind: tts-lance-annotation
+        root_alias: aidc_data
+        relative_path: DATA-TTS-UNIFIED/annotations/speaker_structure/tts-ann-speaker_structure-20261021T124643bjt-01/manifest.json
+        expected_bytes: 25405
+        sha256: 75bd3456822b060fd10fe02d98e42c11b320c624df07cac2b58ad0291b269b21
+        metadata:
+          task: speaker_structure
+          schema_version: speaker-structure-moss-v1
+          profile: moss-transcribe-diarize-v1
+          table_path: DATA-TTS-UNIFIED/datasets/starrail_voice/v0.1/annotations/speaker_structure/tts-ann-speaker_structure-20261021T124643bjt-01/results.lance
+          lance_version: 2
+          rows: 403437
+          coverage:
+            total_targets: 403437
+            missing: 0
+            ok: 402242
+            failed: 1195
+            unsupported: 0
+            skipped: 0
       - name: tts-ann-transcription-20261010T111659bjt-01
         kind: tts-lance-annotation
         root_alias: aidc_data
@@ -784,6 +1371,8 @@
         artifacts:
           samples:
             - samples
+          speaker_structure:
+            - tts-ann-speaker_structure-20261021T124643bjt-01
           transcription:
             - tts-ann-transcription-20261010T111659bjt-01
         statistics:
@@ -806,6 +1395,46 @@
           content: source
       known_issues:
         - en/ja/ko 配音约 94% 配的是中文文本（en 中文 78,864 条、英文 4,786 条），疑为接入时各语言共用了中文台词；待 tts-data-pipeline 修复，本仓库不改，ASR 规则按 script_mismatch 排除
+      retired:
+        date: '2026-12-03'
+        reason: 本地 Lance 数据已删除（给 ASR 腾空间），只留 manifest.json；完整发布在 COS amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/starrail_voice/v0.1/，按 docs/guides/cos-mirror.md 用 ab pull 和 cos_mirror.py unpack 恢复后才能读取
+  - schema_version: dataset-catalog/2.0
+    dataset_id: ts004
+    version: tts-unified-v0.1
+    languages:
+      - zh
+    tasks:
+      - tts
+    artifacts:
+      - name: samples
+        kind: tts-lance-release
+        root_alias: aidc_data
+        relative_path: DATA-TTS-UNIFIED/datasets/ts004/v0.1/manifest.json
+        expected_bytes: 240225
+        sha256: 1a266e18b10475d8a58cfe42554568eeef9174a5925dc6217e93425bc914b2f4
+        metadata:
+          lance_version: 2
+          rows: 371
+          schema_sha256: bf5bc8ca20bd9b2087554249b521534e0324a1d5578dbe77f0f8cbe92cfa54fa
+          storage_version: '2.2'
+    splits:
+      train:
+        artifacts:
+          samples:
+            - samples
+        statistics:
+          rows: 371
+          duration_hours: 1.4
+    provenance:
+      source: DATA-TTS-UNIFIED
+      contract: DATA-TTS-UNIFIED/CONTRACT.md
+      contract_version: v0.1
+      release_id: v0.1
+      release_digest: bc96ce18302b8f6fc5ab08146e4b2f4a0a3290770ca54a0936751a22d0b7c632
+      source_files: 371
+      excluded_source_files: []
+      finished_at: '2026-11-23T08:35:34.319844+00:00'
+      description: 音频编码字节存放在 Lance 表内；原始划分在 metadata_json.original_split，统一输出全部为 train。ASR 用 tts_lance.iter_asr_samples（tts-asr-rules/v1）读取，会排除原始 dev/test 等。
   - schema_version: dataset-catalog/2.0
     dataset_id: vctk
     version: tts-unified-v0.1
@@ -893,6 +1522,9 @@
         - uri: cos://amphion-tts-data-1373259071/WenetSpeech4TTS/
           content: source
       asr_notes: 来自 WenetSpeech 的弱标注，建议做置信度或双模型一致性过滤
+      retired:
+        date: '2026-12-03'
+        reason: 本地 Lance 数据已删除（给 ASR 腾空间），只留 manifest.json；完整发布在 COS amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/wenetspeech4tts/v0.1/，按 docs/guides/cos-mirror.md 用 ab pull 和 cos_mirror.py unpack 恢复后才能读取
   - schema_version: dataset-catalog/2.0
     dataset_id: wutheringwaves
     version: tts-unified-v0.1
@@ -915,6 +1547,26 @@
           rows: 78777
           schema_sha256: bf5bc8ca20bd9b2087554249b521534e0324a1d5578dbe77f0f8cbe92cfa54fa
           storage_version: '2.2'
+      - name: tts-ann-speaker_structure-20261021T124643bjt-01
+        kind: tts-lance-annotation
+        root_alias: aidc_data
+        relative_path: DATA-TTS-UNIFIED/annotations/speaker_structure/tts-ann-speaker_structure-20261021T124643bjt-01/manifest.json
+        expected_bytes: 25405
+        sha256: 75bd3456822b060fd10fe02d98e42c11b320c624df07cac2b58ad0291b269b21
+        metadata:
+          task: speaker_structure
+          schema_version: speaker-structure-moss-v1
+          profile: moss-transcribe-diarize-v1
+          table_path: DATA-TTS-UNIFIED/datasets/wutheringwaves/v0.1/annotations/speaker_structure/tts-ann-speaker_structure-20261021T124643bjt-01/results.lance
+          lance_version: 2
+          rows: 78777
+          coverage:
+            total_targets: 78777
+            missing: 0
+            ok: 77973
+            failed: 804
+            unsupported: 0
+            skipped: 0
       - name: tts-ann-transcription-20261010T111659bjt-01
         kind: tts-lance-annotation
         root_alias: aidc_data
@@ -940,6 +1592,8 @@
         artifacts:
           samples:
             - samples
+          speaker_structure:
+            - tts-ann-speaker_structure-20261021T124643bjt-01
           transcription:
             - tts-ann-transcription-20261010T111659bjt-01
         statistics:
@@ -960,6 +1614,9 @@
       cos_locations:
         - uri: cos://amphion-tts-data-1373259071/WutheringWaves-2.2/
           content: source
+      retired:
+        date: '2026-12-03'
+        reason: 本地 Lance 数据已删除（给 ASR 腾空间），只留 manifest.json；完整发布在 COS amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/wutheringwaves/v0.1/，按 docs/guides/cos-mirror.md 用 ab pull 和 cos_mirror.py unpack 恢复后才能读取
   - schema_version: dataset-catalog/2.0
     dataset_id: zenless_voice
     version: tts-unified-v0.1
@@ -982,6 +1639,26 @@
           rows: 406720
           schema_sha256: bf5bc8ca20bd9b2087554249b521534e0324a1d5578dbe77f0f8cbe92cfa54fa
           storage_version: '2.2'
+      - name: tts-ann-speaker_structure-20261021T124643bjt-01
+        kind: tts-lance-annotation
+        root_alias: aidc_data
+        relative_path: DATA-TTS-UNIFIED/annotations/speaker_structure/tts-ann-speaker_structure-20261021T124643bjt-01/manifest.json
+        expected_bytes: 25405
+        sha256: 75bd3456822b060fd10fe02d98e42c11b320c624df07cac2b58ad0291b269b21
+        metadata:
+          task: speaker_structure
+          schema_version: speaker-structure-moss-v1
+          profile: moss-transcribe-diarize-v1
+          table_path: DATA-TTS-UNIFIED/datasets/zenless_voice/v0.1/annotations/speaker_structure/tts-ann-speaker_structure-20261021T124643bjt-01/results.lance
+          lance_version: 2
+          rows: 406720
+          coverage:
+            total_targets: 406720
+            missing: 0
+            ok: 404482
+            failed: 2238
+            unsupported: 0
+            skipped: 0
       - name: tts-ann-transcription-20261010T111659bjt-01
         kind: tts-lance-annotation
         root_alias: aidc_data
@@ -1007,6 +1684,8 @@
         artifacts:
           samples:
             - samples
+          speaker_structure:
+            - tts-ann-speaker_structure-20261021T124643bjt-01
           transcription:
             - tts-ann-transcription-20261010T111659bjt-01
         statistics:
@@ -1027,3 +1706,6 @@
       cos_locations:
         - uri: cos://amphion-tts-data-1373259071/zenless-voice/
           content: source
+      retired:
+        date: '2026-12-03'
+        reason: 本地 Lance 数据已删除（给 ASR 腾空间），只留 manifest.json；完整发布在 COS amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/zenless_voice/v0.1/，按 docs/guides/cos-mirror.md 用 ab pull 和 cos_mirror.py unpack 恢复后才能读取
