@@ -786,6 +786,18 @@ LibriSpeech 混合的目标说话人数据
 
 - `sbcsae@openslr-155`：加州大学圣塔芭芭拉分校语言学系编纂的 Santa Barbara Corpus of Spoken American English（原由 LDC 分四部分发行，2000–2005）， OpenSLR 155 镜像的完整版：60 段各约 20 分钟、共 23.3 小时的自然口语互动，录于美国各地，说话人背景和对话场合多样， 22.05 kHz（56 段立体声、4 段单声道）。每段同时给出 WAV、MP3，以及带时间标记的 TRN 和 CHAT（.cha）两种格式转写，docs/ 下有说话人和片段信息表。只有一个归档文件、上游没有公布哈希，下载时做了完整的 gzip 流校验，sha256 是本地计算值。规模小、录音年代较早，主要用于自然对话 ASR 评测和对话分析。CC BY-ND 3.0 US （禁止演绎：可以使用和原样分发，但不得发布修改后的版本）
 
+### seamless_interaction
+
+面对面双人对话音视频 dev/test（Seamless）
+
+语言：en · 任务：语音识别、带说话人标注的语音识别、说话人分段与归属
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [seamless_interaction@hf-ba9e212ab927](../../catalog/seamless_interaction.yaml#L1) | 250.8 | 已登记 | 没有 |
+
+- `seamless_interaction@hf-ba9e212ab927`：Meta 的 Seamless Interaction 数据集（4,000 多小时面对面双人互动），这里只下载了 dev 和 test，train 约 27 TB 没下。包括 naturalistic（自由交谈）和 improvised（按情境提示即兴对话）两类，共 719 个 WebDataset tar、808.1 GB，体积大部分是视频。每个 tar 按参与者打包：去串音后的单人 wav（48 kHz 单声道 float）、HD 视频、动作特征 npz，以及 json 里的转写和 VAD；extras/ 下另有单独打包的音频、转写、VAD、动作和视频。共 4,641 个 wav，按文件名去重后 4,439 个、250.8 小时，每个是一位参与者的单独音轨，对应 2,219 段对话（2,190 段两人都有）、289 位参与者。上游有重复：201 个 wav 在多个 tar 里出现且内容完全相同，其中 129 个同时在 dev 和 test 里，155 个同时在 improvised 和 naturalistic 里，拿来做评测要先去重。转写是自动生成的逐词对齐结果（带置信分），不是人工转写，约 95% 的 wav 有转写；抽样文本是英语。CC BY-NC 4.0
+
 ### singapore_english
 
 新加坡口音英语（Hugging Face 来源）

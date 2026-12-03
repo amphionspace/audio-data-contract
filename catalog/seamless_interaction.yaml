@@ -13,13 +13,29 @@
       kind: hf-dataset-snapshot
       root_alias: seamless_interaction
       relative_path: source/hf-ba9e212ab927
+      metadata:
+        file_count: 725
+        expected_bytes: 808112374744
+        tree_sha256: e1a2c7abc00c88936f68f9d50c4c2d9325343ec073dd2f722942d97e0edf7229
+    - name: download_state
+      kind: dataset-state
+      root_alias: seamless_interaction
+      relative_path: versions/hf-ba9e212ab927/download_state/state.json
+      expected_bytes: 974
+      sha256: 0ea7badab84ef15e4200a9f6fa4d1552f0d66a5196457483c61f5b002ee20b67
   splits:
     all:
       artifacts:
         source:
           - source
+      statistics:
+        count: 4439
+        duration_hours: 250.7671
+        duration_basis: soundfile header duration of every .wav member of the 719 tars (4,641 members, all 1ch/48 kHz float); 201 file names recur in more than one tar with byte-identical audio (129 across dev and test, 155 across improvised and naturalistic) and are counted once; each wav is one participant's channel of a dyadic conversation
+        sample_formats:
+          1ch/48000Hz/FLOAT: 4439
   provenance:
-    summary: 面对面双人对话音视频（Seamless）
+    summary: 面对面双人对话音视频 dev/test（Seamless）
     source: Hugging Face
     source_id: facebook/seamless-interaction
     revision: ba9e212ab927ba05bfd80778f53bf9de69f65e3b
@@ -27,12 +43,17 @@
     release_date: '2025-06-23'
     license:
       - cc-by-nc-4.0
-    inventory_status: download_planned
     description: >-
-      Meta 的 Seamless Interaction 数据集：4,000 多位参与者、4,000 多小时面对面双人互动，分 naturalistic（自由交谈，16,663 个分卷）和
-      improvised（按情境提示即兴对话，5,301 个分卷），各有 train/dev/test。每个 WebDataset tar按参与者打包：去串音后的单人 wav、HD
-      视频、带时间戳转写、VAD、表情和动作特征等。各采集点录制质量不一。卡片没写语种，情境提示都是英文，按英语登记，下载前抽样核对。全部 21,970 个 tar 共约 25.6
-      TB，大部分是视频；只要音频时需下载后抽取 wav 和 json。CC BY-NC 4.0。
-    download_scope: All naturalistic and improvised WebDataset tars plus interactions/participants/relationships CSV
-    expected_download_files: 21970
-    expected_download_bytes: 25582109182936
+      Meta 的 Seamless Interaction 数据集（4,000 多小时面对面双人互动），这里只下载了 dev 和 test，train 约 27 TB 没下。包括 naturalistic（自由交谈）和
+      improvised（按情境提示即兴对话）两类，共 719 个 WebDataset tar、808.1 GB，体积大部分是视频。每个 tar 按参与者打包：去串音后的单人 wav（48 kHz
+      单声道 float）、HD 视频、动作特征 npz，以及 json 里的转写和 VAD；extras/ 下另有单独打包的音频、转写、VAD、动作和视频。共 4,641 个 wav，按文件名去重后
+      4,439 个、250.8 小时，每个是一位参与者的单独音轨，对应 2,219 段对话（2,190 段两人都有）、289 位参与者。上游有重复：201 个 wav 在多个 tar
+      里出现且内容完全相同，其中 129 个同时在 dev 和 test 里，155 个同时在 improvised 和 naturalistic 里，拿来做评测要先去重。转写是自动生成的逐词对齐结果（带置信分），不是人工转写，约
+      95% 的 wav 有转写；抽样文本是英语。CC BY-NC 4.0。
+    download_mirror: https://hf-mirror.com
+    download_scope: naturalistic and improvised dev/test WebDataset tars (719, including extras/) plus the six root files (interactions/participants/relationships CSV, README, LICENSE, .gitattributes); train not downloaded
+    expected_download_files: 725
+    expected_download_bytes: 808112374744
+    integrity: verified
+    integrity_method: pinned upstream LFS sha256 per file (git blob sha1 for the small non-LFS files)
+    local_scan_date: '2026-12-02'

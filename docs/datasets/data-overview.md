@@ -1,6 +1,6 @@
 # 数据总览
 
-当前登记 **294 个数据集**；另有 **36 个下载来源声明**和 **1 个训练混合配方**。登记不代表本机文件已齐备。
+当前登记 **295 个数据集**；另有 **35 个下载来源声明**和 **1 个训练混合配方**。登记不代表本机文件已齐备。
 
 时长取单个版本的最大值，不跨版本相加；≈ 为参考表或估算值，— 为暂无完整时长。各版本的时长、说明、COS 地址和质量证据见[版本明细](data-versions.md)。
 
@@ -74,6 +74,7 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [podcast_fillers](data-versions.md#podcast_fillers) | en | 语音识别、带说话人标注的语音识别 | 145.2 | 英语播客整集（PodcastFillers 音频） | 没有 |
 | [primock57](data-versions.md#primock57) | en | 语音识别、带说话人标注的语音识别 | 8.6 | 英文全科医生模拟问诊分轨录音（PriMock57） | 没有 |
 | [sbcsae](data-versions.md#sbcsae) | en | 语音识别、带说话人标注的语音识别 | 23.3 | 美式英语自然口语对话（SBCSAE） | 没有 |
+| [seamless_interaction](data-versions.md#seamless_interaction) | en | 语音识别、带说话人标注的语音识别、说话人分段与归属 | 250.8 | 面对面双人对话音视频 dev/test（Seamless） | 没有 |
 | [singapore_english](data-versions.md#singapore_english) | en | 语音识别 | 3.9 | 新加坡口音英语（Hugging Face 来源） | 快照 20260914 |
 | [singaporean](data-versions.md#singaporean) | en | 语音识别 | ≈0.2 | 新加坡口音英语小样本 | 快照 20260914、`备份桶:audio-data-contract/datasets/singaporean/` |
 | [slr162_noisy_conversation](data-versions.md#slr162_noisy_conversation) | en | 语音识别、带说话人标注的语音识别、说话人分段与归属 | 1.0 | 约 1 小时多人嘈杂环境英语对话（OpenSLR 162） | 没有 |
@@ -368,7 +369,6 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [peoples_speech](../../catalog/peoples_speech.yaml#L1) | hf-f10597c5d3d3 | en | 语音识别 |
 | [reazonspeech](../../catalog/download_queue.yaml#L274) | hf-0df78f991f6a | ja | 语音识别 |
 | [sada](../../catalog/sada.yaml#L1) | hf-094fe2c0fe4b | ar | 语音识别 |
-| [seamless_interaction](../../catalog/seamless_interaction.yaml#L1) | hf-ba9e212ab927 | en | 语音识别、说话人分段与归属、带说话人标注的语音识别 |
 | [smiip_tv](../../catalog/smiip_tv.yaml#L1) | openslr-156 | zh | 声纹验证 |
 | [svq](../../catalog/svq.yaml#L1) | hf-74f17ec92f06 | ar、bn、en、fi、gu、hi、id、ja、kn、ko、ml、mr、ru、sw、ta、te、ur | 语音识别 |
 | [tagarela](../../catalog/tagarela.yaml#L1) | hf-a66648fc4938 | pt | 语音识别、语音合成 |
