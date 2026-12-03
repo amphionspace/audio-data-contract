@@ -57,7 +57,6 @@
     integrity_method: pinned upstream LFS sha256 per file (git blob sha1 for the small non-LFS files)
     local_scan_date: '2026-12-02'
 
-# 占位登记：OpenDialog 中英双人对话按音频核对的训练文本，2026-12-03 开始，开源数据打标线（amphiondata-58）。构建中，进度见状态文件。
 - schema_version: dataset-catalog/2.0
   dataset_id: opendialog
   version: train-label-v1-20261203
@@ -66,7 +65,6 @@
     - zh
   tasks:
     - asr
-    - speaker_attributed_asr
   aliases: []
   derived_from: opendialog@hf-be9e48fbc34b
   artifacts:
@@ -74,18 +72,207 @@
       kind: dataset-state
       root_alias: opendialog
       relative_path: versions/train-label-v1-20261203/state.json
+    - name: train_en-audio-index
+      kind: audio-index
+      root_alias: opendialog
+      relative_path: versions/train-label-v1-20261203/train_en-audio-index.jsonl.gz
+      expected_bytes: 10687091
+      sha256: a170473faaaec7bcbbe972c05f5b10d3fcc6378f4d47d3079d95643543591bb1
+      metadata:
+        record_count: 751484
+        description: cut_id → 版本目录 audio/en/ 下每段从上游 tar 原样取出的 24 kHz 单声道 mp3
+    - name: train_en-records
+      kind: audio-records
+      root_alias: opendialog
+      relative_path: versions/train-label-v1-20261203/records/train_en.jsonl.gz
+      expected_bytes: 172669769
+      sha256: 86aa7a0aef57f78ca2c5dded2ab728b5cb589e5c6c420f03d99bb2abab4c160d
+      metadata:
+        record_count: 751484
+    - name: train_en_qwen-audio-index
+      kind: audio-index
+      root_alias: opendialog
+      relative_path: versions/train-label-v1-20261203/train_en_qwen-audio-index.jsonl.gz
+      expected_bytes: 99381
+      sha256: 876ddb6b98e68041d320bbae12327942a12d41a34fdcd704c342ae043b989002
+      metadata:
+        record_count: 3480
+        description: cut_id → 版本目录 audio/en/ 下每段从上游 tar 原样取出的 24 kHz 单声道 mp3
+    - name: train_en_qwen-records
+      kind: audio-records
+      root_alias: opendialog
+      relative_path: versions/train-label-v1-20261203/records/train_en_qwen.jsonl.gz
+      expected_bytes: 993910
+      sha256: 2138a1e15826352e1692bb760a7823262cc97c3652a3cbe7e0ce6253e2f76181
+      metadata:
+        record_count: 3480
+    - name: train_zh-audio-index
+      kind: audio-index
+      root_alias: opendialog
+      relative_path: versions/train-label-v1-20261203/train_zh-audio-index.jsonl.gz
+      expected_bytes: 3657785
+      sha256: 8f3d1151839306c82a865c27b0e07aa69f80341e3daa0d09722b835265c994ac
+      metadata:
+        record_count: 250245
+        description: cut_id → 版本目录 audio/zh/ 下每段从上游 tar 原样取出的 24 kHz 单声道 mp3
+    - name: train_zh-records
+      kind: audio-records
+      root_alias: opendialog
+      relative_path: versions/train-label-v1-20261203/records/train_zh.jsonl.gz
+      expected_bytes: 54110117
+      sha256: 7545717f4bcbe313c050d9cb7f62c94a180183e264ebd9199a12970527547ce2
+      metadata:
+        record_count: 250245
+    - name: train_zh_qwen-audio-index
+      kind: audio-index
+      root_alias: opendialog
+      relative_path: versions/train-label-v1-20261203/train_zh_qwen-audio-index.jsonl.gz
+      expected_bytes: 359317
+      sha256: 0dad71e8b66256b94f68e6c985e55964b057513dd58c834e8a9a1f7dc3402870
+      metadata:
+        record_count: 19008
+        description: cut_id → 版本目录 audio/zh/ 下每段从上游 tar 原样取出的 24 kHz 单声道 mp3
+    - name: train_zh_qwen-records
+      kind: audio-records
+      root_alias: opendialog
+      relative_path: versions/train-label-v1-20261203/records/train_zh_qwen.jsonl.gz
+      expected_bytes: 5706089
+      sha256: 267609315b47e39536c93a236e5cf859c1298d864eb86b8baa1facb51b9409ac
+      metadata:
+        record_count: 19008
+    - name: train_en_stats
+      kind: json-metadata
+      root_alias: opendialog
+      relative_path: versions/train-label-v1-20261203/train_en-stats.json
+      expected_bytes: 101
+      sha256: a01cf43ae677eea74cc0b7995487ac51ac4bc53bc1ddbc927be8a8c2013623bf
+      metadata:
+        description: 导出时保留和丢弃的段数、小时数
+    - name: train_en_qwen_stats
+      kind: json-metadata
+      root_alias: opendialog
+      relative_path: versions/train-label-v1-20261203/train_en_qwen-stats.json
+      expected_bytes: 142
+      sha256: d0aa5bf8ec376b957e016ee86d18e5c62203ae6178e0360df8eeba7caa2d611a
+      metadata:
+        description: 导出时保留和丢弃的段数、小时数
+    - name: train_zh_stats
+      kind: json-metadata
+      root_alias: opendialog
+      relative_path: versions/train-label-v1-20261203/train_zh-stats.json
+      expected_bytes: 73
+      sha256: 456c4c36204be81afc5c8a30edf306cdbd4fd46982d375f076ef602bb4799d9a
+      metadata:
+        description: 导出时保留和丢弃的段数、小时数
+    - name: train_zh_qwen_stats
+      kind: json-metadata
+      root_alias: opendialog
+      relative_path: versions/train-label-v1-20261203/train_zh_qwen-stats.json
+      expected_bytes: 71
+      sha256: be846b8ab07677655c925c6a02c71329922ca9dd4fc19667ed5b72d03eb2c988
+      metadata:
+        description: 导出时保留和丢弃的段数、小时数
+    - name: clip_verdicts
+      kind: jsonl-metadata
+      root_alias: opendialog
+      relative_path: versions/train-label-v1-20261203/clip_verdicts.jsonl.gz
+      expected_bytes: 11826038
+      sha256: b6c9bfe43791eb9113fb283e9fe25b2beb0ccaff9c6c20e39869e59ea1e1b683
+      metadata:
+        description: 全部 1,045,350 段的去留（keep 上游 / qwen / drop）、原因和各项不一致率
+    - name: select_stats
+      kind: json-metadata
+      root_alias: opendialog
+      relative_path: versions/train-label-v1-20261203/select_stats.json
+      expected_bytes: 325
+      sha256: 961366c17eb21a867871f21797cc390fcadec0b72eab30964a508b233ccdf574
+      metadata:
+        description: 按语种和去留分类的段数、小时数
+    - name: record_index
+      kind: lance-record-index
+      root_alias: opendialog
+      relative_path: versions/train-label-v1-20261203/record_index/index.json
+      expected_bytes: 1826
+      sha256: 25f91be8b48db795a32c7f89dc9210042e5d9e94e9f2b896d5b010fce6ad47b6
+      metadata:
+        snapshot_version: 13
+        rows: 1024217
+        schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+    - name: train_exclude_records
+      kind: record-id-list
+      root_alias: opendialog
+      relative_path: versions/train-label-v1-20261203/exclude-records-eval-isolation.txt
+      expected_bytes: 6793
+      sha256: 8227de5b6c70cdc2ca7bbc2e38ca5d1e10c1aeaa00e9c08726b6f201bb49c407
+      metadata:
+        record_count: 77
+        description: 训练时的 exclude_records 名单（77 段）：英文段与 ≥13 词的评测句有连续 13 词相同（34 段），中文段与 ≥20 字的评测句有连续 20 字相同（43 段），见 provenance.eval_isolation
   splits:
-    train:
+    train_en:
       artifacts:
-        preparation_state:
-          - preparation_state
+        records:
+          - train_en-records
+        audio_index:
+          - train_en-audio-index
+        records_lance:
+          - record_index
+      statistics:
+        records: 751484
+        duration_hours: 4986.703
+        duration_basis: sum of record audio_slots durations
       provenance:
-        preparation_status: building
+        training_use: train
+    train_en_qwen:
+      artifacts:
+        records:
+          - train_en_qwen-records
+        audio_index:
+          - train_en_qwen-audio-index
+        records_lance:
+          - record_index
+      statistics:
+        records: 3480
+        duration_hours: 18.591
+        duration_basis: sum of record audio_slots durations
+      provenance:
+        training_use: train
+    train_zh:
+      artifacts:
+        records:
+          - train_zh-records
+        audio_index:
+          - train_zh-audio-index
+        records_lance:
+          - record_index
+      statistics:
+        records: 250245
+        duration_hours: 1584.212
+        duration_basis: sum of record audio_slots durations
+      provenance:
+        training_use: train
+    train_zh_qwen:
+      artifacts:
+        records:
+          - train_zh_qwen-records
+        audio_index:
+          - train_zh_qwen-audio-index
+        records_lance:
+          - record_index
+      statistics:
+        records: 19008
+        duration_hours: 115.515
+        duration_basis: sum of record audio_slots durations
+      provenance:
+        training_use: train
   provenance:
-    preparation_status: building
+    preparation_status: prepared
     owner: mingdong
     summary: OpenDialog 中英双人对话按音频核对的训练文本
     description: >-
-      OpenDialog 是 1–30 秒的中英双人对话片段，上游文本是 WhisperD（Whisper 微调）机器转写，带 [S1]/[S2] 换人标记。每段用 Qwen3-ASR-1.7B 整段转写，和上游文本比；对不上的再用第二个 ASR（中文 FireRedASR2-AED）判断改用 Qwen 文本还是丢弃。门槛在试跑集上定，被拒样本抽查后写进运行目录 README。 构建中。
+      OpenDialog（ZipVoice-Dialog 的双人对话片段，每段不超过 30 秒，共 1,045,350 段 / 6,832.5 h：en 5,073.9 h、zh 1,758.6 h）逐段按音频核对上游文本。上游是 WhisperD 模型转写（不是人工），带 [S1]/[S2] 说话人轮次。每段用 Qwen3-ASR-1.7B（en/zh）转写。zh：上游与 Qwen 统一写法后比无调拼音，CER ≤15 保留上游。en：上游是逐字转写（重复、截断词、叠说附和），先去掉不流畅成分（丢截断词、合并重复、whisper 规整器），替换加插入 ≤10% 且总编辑 ≤30% 保留上游；试跑 1,000 段直接按 WER 比，被拒的约七成是误杀。没过的段跑第二引擎（en whisper-large-v3，zh FireRedASR2-AED）：en 上游与 whisper 通过同一检验仍保留上游；否则 Qwen 与第二引擎 ≤10 改用 Qwen 文本（train_en_qwen、train_zh_qwen，不分说话人，metadata 留上游原文和第二引擎文本）；都不过的丢。保留：train_en 751,484 段 / 4,986.7 h，train_en_qwen 3,480 / 18.6 h，train_zh 250,245 / 1,584.2 h，train_zh_qwen 19,008 / 115.5 h。丢弃 en 68.6 h、zh 58.8 h。各抽 20 条：en 约 8 条是上游真错，约 7 条误杀（人名列表、’em/them 等口语缩写、叠说顺序）；zh 多是上游漏写半段、方言听错，或外语教学片段把外语写成中文音译，约 4 条误杀。说话人轮次在 metadata.turns，未核对。自动语种抽查保留段各 2,000 段：zh 有 20 段判英语，都是中英夹杂的英语教学；en 有 1 段法语。en 文本约 0.02% 是法语、德语教学对话，照写外语原文，未处理。文本：去掉 [LAUGHS] 等事件标记。英文截断连字符改逗号，按规则 2 标点集合确定性规整，词不改，含非拉丁字母的段丢。中文繁转简，做规则 7（空格）、5（字母连写）、9（阿拉伯数字），句末补句号。音频是版本目录 audio/ 下从上游 tar 原样取出的 24 kHz 单声道 mp3。CC BY-NC 4.0，用户 2026-12-01 确认所有授权都可用于训练。
     source: opendialog@hf-be9e48fbc34b
+    method: upstream vs Qwen3-ASR (en disfluency-normalised sub+ins<=10 and all<=30; zh pinyin CER<=15) keeps upstream; else Qwen3-ASR vs second engine (whisper-large-v3 / FireRedASR2-AED) <=10 uses Qwen3-ASR; else drop
+    training_exclusions: exclude_records exclude-records-eval-isolation.txt in this version directory (train_exclude_records, 77 records, eval isolation)
+    eval_isolation: 同句规则（check_text.py，amphion-eval 内置评测集）4 个划分都是 0 条。按词包含检查：英文看 6–12 词的评测句整句出现，或 ≥13 词的评测句有连续 13 词相同，参照另加 TED-LIUM、Earnings-21/22 整通文本。train_en 命中 5,032 处，其中 ≥13 词 41 处 / 34 段，多是同源音频：GigaSpeech test 的同一批 YouTube 视频和播客（广告口播、访谈）、Earnings-21/22 电话会开场、TED 演讲，另有 Common Voice 朗读过的名言；train_en_qwen 只有 6–12 词的常用短句 16 处。中文看 8–19 字整句出现，或 ≥20 字连续相同。train_zh 命中 943 处，其中 ≥20 字 50 处 / 43 段：hotword_bench real_zh 是同一档播客（创业内幕）的开场白，context_correction_zh mined_real 是同一批播客的长段原文，WenetSpeech test_net 2 段；train_zh_qwen 只有 8–19 字的短句 40 处。≥13 词、≥20 字的 77 段列入 exclude_records，不删记录；更短的多是常用短句，不排除。
     run_dir: /workspace/workspace/mingdong/data/amphiondata/opensource-label-20261201
+    snapshot_date: '2026-12-03'
