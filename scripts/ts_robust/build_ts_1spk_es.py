@@ -32,6 +32,11 @@ build_ts_scene_pool.PT_V2_TARGET_WEIGHTS), as the pt-v2 scene pools; only Common
 pt_test_sentences() (the Emilia2 pt version holds no test sentence of 3 words or more). Its Emilia2 target labels hold
 fewer kept utterances than the quota, so Common Voice pt is cut to the Emilia2 supply times (1 - share) / share instead,
 spread evenly over the Common Voice targets (a seeded subset one more); the enrollment is still any other utterance.
+ru / ja / ko / id / th (``--language <lang> --identities FILE``, ts_scene_pool@<lang>-1spk-v1-20261203) are the Arabic
+layout on the language's main corpus and Common Voice <lang> train @ <lang>-train-v1-20261203
+(build_ts_scene_pool.ML_LANGUAGES, target shares from its Common Voice share). ko and id take no Common Voice target, so
+their main-corpus target labels get ML_NO_CV_RECORDS records between them, spread evenly (about the ar / ru size).
+GigaSpeech 2 id's speaker is the video (build_ts_scene_pool.SPEAKER_FROM_ID) when the version has none.
 
     python scripts/ts_robust/register_records_pool.py --catalog catalog --yaml ts_scene_pool_es.yaml \
         --dataset-id ts_scene_pool --version es-1spk-v2-20261110 --task ts_asr --splits es --languages es ...
@@ -40,6 +45,7 @@ spread evenly over the Common Voice targets (a seeded subset one more); the enro
 import argparse
 import gzip
 import json
+import os
 import random
 from collections import defaultdict
 from pathlib import Path
@@ -48,9 +54,13 @@ import build_ts_scene_pool
 from build_ts_scene_pool import (
     AR_TARGET_WEIGHTS,
     AR_TRAIN,
+    IDENTITY_MAIN,
+    ML_LANGUAGES,
+    ML_TRAIN,
     PT_TRAIN,
     PT_V2_TARGET_WEIGHTS,
     PT_V2_TRAIN,
+    SPEAKER_FROM_ID,
     _plain,
     accent_group,
     ar_identities,
@@ -61,14 +71,19 @@ from build_ts_scene_pool import (
 from audio_data_contract import load_catalog, resolve_split
 from audio_data_contract.roots import load_roots
 
-CATALOG = "/workspace/data/registry/catalog"
+CATALOG = os.environ.get("ADC_CATALOG", "/workspace/data/registry/catalog")
 ROOTS = "/workspace/data/registry/roots.json"
 ROOT_ALIAS = "aidc_data"
 DATASET_ID = "ts_scene_pool"
 # language: ((source dataset, version, split), ...), version, seed
 LANGUAGES = {"es": ((("common_voice_es", "es-train-v1-20261108", "train"),), "es-1spk-v2-20261110", 20261110),
              "pt": ((("common_voice_pt", "pt-train-v1-20261117", "train"),), "pt-1spk-v1-20261117", 20261117),
-             "ar": ((("emilia2", AR_TRAIN, "train"), ("common_voice_ar", AR_TRAIN, "train")), "ar-1spk-v1-20261129", 20261129)}
+             "ar": ((("emilia2", AR_TRAIN, "train"), ("common_voice_ar", AR_TRAIN, "train")), "ar-1spk-v1-20261129", 20261129),
+             **{language: (tuple((d, ML_TRAIN.format(language), "train") for d in ((main, cv) if share else (main,))),
+                           f"{language}-1spk-v1-20261203", 20261203)
+                for language, (main, cv, share, _) in ML_LANGUAGES.items()}}
+# ko / id (no Common Voice target): records of the main corpus's target labels, about the ar (48,867) / ru size
+ML_NO_CV_RECORDS = 40000
 # --language pt --identities: the second Portuguese version (pt-v2, as build_ts_scene_pool.py --pt --same-voice)
 PT_V2 = ((("emilia2", PT_V2_TRAIN, "train"), ("common_voice_pt", PT_TRAIN, "train")), "pt-1spk-v2-20261129", 20261129)
 AR_EMILIA2_SHARE = AR_TARGET_WEIGHTS["emilia2"]
@@ -91,15 +106,18 @@ def main():
     parser.add_argument("--identities", type=Path, help="identities.json of ar_voice_identities.py (required with --language ar; "
                         "with --language pt, the pt-v2 version)")
     args = parser.parse_args()
-    if args.language == "ar" and not args.identities or args.identities and args.language not in ("ar", "pt"):
-        parser.error("--language ar needs --identities, and --identities is for --language ar or pt")
+    ml = args.language in ML_LANGUAGES
+    if (args.language == "ar" or ml) and not args.identities or args.identities and args.language not in ("ar", "pt", *ML_LANGUAGES):
+        parser.error("--language ar / ru / ja / ko / id / th needs --identities, and --identities is for them or pt")
     SOURCES, VERSION, SEED = PT_V2 if args.language == "pt" and args.identities else LANGUAGES[args.language]
     SPLIT = args.language
     if args.identities:
         build_ts_scene_pool.AR_IDENTITIES = str(args.identities)
     identities = ar_identities() if args.identities else None
     chosen = pt_target_speakers() if args.language == "pt" and identities is None else None
-    share = PT_V2_TARGET_WEIGHTS["emilia2"] if args.language == "pt" else AR_EMILIA2_SHARE
+    share = PT_V2_TARGET_WEIGHTS["emilia2"] if args.language == "pt" else 1 - ML_LANGUAGES[args.language][2] if ml \
+        else AR_EMILIA2_SHARE
+    main = SOURCES[0][0]  # the corpus whose labels are used through the kept utterances (emilia2, gigaspeech2_id)
     test = pt_test_sentences() if args.language == "pt" else frozenset()
     catalog, roots = load_catalog(CATALOG), load_roots(ROOTS)
     root = Path(roots[ROOT_ALIAS])
@@ -107,7 +125,7 @@ def main():
     by_speaker, labelled = defaultdict(list), set()
     for SOURCE in SOURCES:
         keep = None
-        if identities and SOURCE[0] == "emilia2":  # the kept utterances of the target labels only (of 10.4M rows)
+        if identities and SOURCE[0] in IDENTITY_MAIN:  # the kept utterances of the target labels only (of 10.4M rows)
             keep = frozenset().union(*(v for k, v in identities["utterances"].items() if k in identities["targets"]))
         for path in resolve_split(catalog, *SOURCE, "recordings", roots):
             for rec in lines(path, keep):
@@ -115,7 +133,8 @@ def main():
         for path in resolve_split(catalog, *SOURCE, "supervisions", roots):
             for sup in lines(path, keep):
                 custom = sup.get("custom") or {}
-                name = f"{SOURCE[0]}:{sup['speaker']}"
+                speaker = sup.get("speaker") or (SPEAKER_FROM_ID[SOURCE[0]](sup["id"]) if SOURCE[0] in SPEAKER_FROM_ID else None)
+                name = f"{SOURCE[0]}:{speaker}"
                 if identities is not None:
                     target = name in identities["targets"]
                 else:
@@ -123,7 +142,7 @@ def main():
                 if target:
                     labelled.add(name)
                 if custom.get("clean", {}).get("pass") and (SOURCE[0], sup["recording_id"]) in recordings \
-                        and (SOURCE[0] == "emilia2" or _plain(sup["text"]) not in test):
+                        and (SOURCE[0] in IDENTITY_MAIN or _plain(sup["text"]) not in test):
                     by_speaker[name].append((SOURCE, sup))
     unlabelled = set(by_speaker) - labelled
     for speaker in unlabelled:
@@ -132,16 +151,17 @@ def main():
     quota = None
     if identities is not None:
         # Emilia2 labels: an even share of a budget of share (AR_EMILIA2_SHARE) : the rest of the Common Voice records
-        cv = sum(len(v) for k, v in by_speaker.items() if not k.startswith("emilia2:") and len(v) >= 2)
-        labels = sorted(k for k, v in by_speaker.items() if k.startswith("emilia2:") and len(v) >= 2)
-        base, extra = divmod(round(share / (1 - share) * cv), max(len(labels), 1))
+        cv = sum(len(v) for k, v in by_speaker.items() if not k.startswith(f"{main}:") and len(v) >= 2)
+        labels = sorted(k for k, v in by_speaker.items() if k.startswith(f"{main}:") and len(v) >= 2)
+        budget = ML_NO_CV_RECORDS if share >= 1 else round(share / (1 - share) * cv)
+        base, extra = divmod(budget, max(len(labels), 1))
         bonus = set(rng.sample(labels, extra))
         quota = {k: base + (k in bonus) for k in labels}
         supply = sum(min(len(by_speaker[k]), quota[k]) for k in labels)
-        if supply < base * len(labels) + extra:
+        if supply < base * len(labels) + extra and share < 1:
             # the Emilia2 labels hold fewer kept utterances than their quota (pt-v2: about 9 a label): Common Voice gets
             # (1 - share) / share times the Emilia2 supply instead, spread evenly over its speakers, a seeded subset one more
-            speakers = sorted(k for k, v in by_speaker.items() if not k.startswith("emilia2:") and len(v) >= 2)
+            speakers = sorted(k for k, v in by_speaker.items() if not k.startswith(f"{main}:") and len(v) >= 2)
             budget, cap, most = round((1 - share) / share * supply), 0, max(len(by_speaker[k]) for k in speakers)
             while cap < most and sum(min(len(by_speaker[k]), cap + 1) for k in speakers) <= budget:
                 cap += 1
@@ -192,7 +212,7 @@ def main():
                 stream.write(json.dumps(item, ensure_ascii=False) + "\n")
     hours = sum(index[r["audio_slots"][1]["ref"]["cut_id"]]["duration"] for r in records) / 3600
     report = {"records": len(records), "speakers": len({r["metadata"]["target_speaker"] for r in records}),
-              **({"emilia2_records_per_label": sorted({v for k, v in quota.items() if k.startswith("emilia2:")}), "by_source": {
+              **({"emilia2_records_per_label": sorted({v for k, v in quota.items() if k.startswith(f"{main}:")}), "by_source": {
                   d: sum(r["labels"]["target_source"] == d for r in records) for d, _, _ in SOURCES}} if quota is not None else {}),
               "target_hours": round(hours, 1), "files": len(index),
               "with_hotwords": sum(bool(r["hotwords"]) for r in records), "skipped": skipped}

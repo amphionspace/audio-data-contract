@@ -41,6 +41,14 @@ a clip whose ERes2NetV2 embedding has cosine >= VOICE_MAX with a target's mean e
 in the report), since a YouTube video or a broadcast can hold an Emilia2 speaker, and so is one with cosine >= EVAL_MAX
 with a Common Voice ar dev / test speaker's (``eval_voice``; ar_voice_identities.EVAL_SAME).
 
+ru / ja / ko / id / th (``--languages <lang> --version <lang>-v1-20261203 --voice-check DIR``, DIR from
+ar_voice_identities.py --language <lang>), the Arabic layout on the <lang>-train-v1-20261203 versions, about the Arabic size
+where the sources allow (ML_SOURCES): the non-target half of the main corpus's labels (Emilia2; id: GigaSpeech 2 id videos),
+the Common Voice <lang> speakers that are not targets (ko / id: all 4, none is a target), and the sources that are never
+targets: ru RuLibriSpeech (grouped by book chapter) and FLEURS ru (no speaker label: one group a sentence file), ja
+Emilia / Emilia-YODAS (their speaker labels) and YODAS ja (by video), ko Emilia-YODAS / Emilia, id FLEURS id, th
+GigaSpeech 2 th (by video). Every clip is voice-checked as for ar.
+
 ``--version es-v2-20261110`` adds the Common Voice es train speakers without an accent answer. The Spanish TS-ASR
 targets are the accent-labelled speakers (the es scene pools; ts_scene_pool@es-1spk-v2-20261110), so these share no
 speaker with a target, and without them a Common Voice voice was only ever the target: v70 (es-v1) tripled the false
@@ -50,7 +58,9 @@ alarms of ts-asr-benchmark-es, whose other speakers are Common Voice es dev spea
 import argparse
 import gzip
 import json
+import os
 import random
+import re
 from collections import defaultdict
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -59,6 +69,7 @@ import build_ts_scene_pool
 import numpy as np
 from build_ts_scene_pool import (
     AR_TRAIN,
+    ML_TRAIN,
     _plain,
     _row_id,
     accent_group,
@@ -70,7 +81,7 @@ from build_ts_scene_pool import (
 from audio_data_contract import load_catalog, resolve_split
 from audio_data_contract.roots import load_roots
 
-CATALOG = "/workspace/data/registry/catalog"
+CATALOG = os.environ.get("ADC_CATALOG", "/workspace/data/registry/catalog")
 ROOTS = "/workspace/data/registry/roots.json"
 ROOT_ALIAS = "aidc_data"
 HELD_OUT_MEDIA = "/workspace/data/datasets/ts_asr_real/source/v2-20261013/excluded-media-emilia2_short.txt"
@@ -149,6 +160,42 @@ SOURCES = [
     {"language": "ar", "kind": "identities", "dataset": "emilia2", "version": AR_TRAIN, "split": "train", "count": 8000, "cap": 10, "speaker": True, "measure": True, "voice_check": True, "overdraw": 2.4},
     {"language": "ar", "kind": "recordings", "dataset": "common_voice_ar", "version": AR_TRAIN, "split": "train", "count": 6500, "cap": 800, "speaker": True, "measure": True, "non_target": True, "overdraw": 1.5, "voice_check": True},
 ]
+# ru / ja / ko / id / th (<lang>-v1-20261203): counts from the candidates of the extraction manifests / inputs of
+# ml-train-20261203 on 2026-12-03 (see ml-ts-train-20261203/README.md); overdraws above the Arabic ones (measuring is
+# CPU only): of 300 random Common Voice train clips 9% (ru), 18% (ja), 5% (ko) fail the sparse gate (voiced ratio < 0.5),
+# and half the Common Voice speakers are targets (ja: about 6.7k non-target clips of 1-15 s). "group_re": the group of
+# a "videos" source is the first group of this pattern on the file ID (default YODAS <video>-<n>-<start>-<end>).
+GS2_VIDEO = r"^(.*)-\d+$"  # GigaSpeech 2 <archive>-<video>-<segment>
+
+
+def _ml(language, dataset, kind, count, cap, overdraw, **extra):
+    return {"language": language, "kind": kind, "dataset": dataset, "version": ML_TRAIN.format(language), "split": "train",
+            "count": count, "cap": cap, "speaker": kind in ("recordings", "identities"), "measure": True, "voice_check": True,
+            "overdraw": overdraw, **extra}
+
+
+ML_SOURCES = [
+    _ml("ru", "emilia2", "identities", 16000, 10, 2.4),
+    _ml("ru", "common_voice_ru", "recordings", 6500, 800, 2.5, non_target=True),
+    _ml("ru", "rulibrispeech_ru", "videos", 12000, 60, 2.0, group_re=r"^train_\d+_(.*)_\d+$"),
+    _ml("ru", "fleurs_ru", "videos", 1500, 1, 2.0, group_re=r"^(.*)$"),
+    _ml("ja", "emilia2", "identities", 8000, 10, 2.4),
+    _ml("ja", "common_voice_ja", "recordings", 4500, 800, 2.5, non_target=True),
+    _ml("ja", "emilia", "recordings", 8000, 10, 2.0),
+    _ml("ja", "emilia_yodas", "recordings", 8000, 10, 2.0),
+    _ml("ja", "yodas_ja", "videos", 8000, 10, 2.0),
+    _ml("ko", "emilia2", "identities", 14000, 10, 2.4),
+    _ml("ko", "common_voice_ko", "recordings", 300, 800, 2.5, non_target=True),
+    _ml("ko", "emilia_yodas", "recordings", 14000, 10, 2.0),
+    _ml("ko", "emilia", "recordings", 5000, 10, 2.0),
+    _ml("id", "gigaspeech2_id", "identities", 24000, 10, 2.4),
+    _ml("id", "common_voice_id", "recordings", 2000, 800, 2.5, non_target=True),
+    _ml("id", "fleurs_id", "videos", 1500, 1, 2.0, group_re=r"^(.*)$"),
+    _ml("th", "emilia2", "identities", 8000, 10, 2.4),
+    _ml("th", "common_voice_th", "recordings", 6500, 800, 2.5, non_target=True),
+    _ml("th", "gigaspeech2_th", "videos", 12000, 10, 2.0, group_re=GS2_VIDEO),
+]
+SOURCES += ML_SOURCES
 
 
 def lines(path):
@@ -225,7 +272,8 @@ def utterance_candidates(catalog, roots, source):
 
 
 def video_candidates(catalog, roots, source):
-    """Sentence files cut from videos (YODAS ids ``<video>-<n>-<start>-<end>``), grouped by video, transcript non-empty."""
+    """Sentence files cut from videos (YODAS ids ``<video>-<n>-<start>-<end>``), grouped by video (or by the source's
+    ``group_re``), transcript non-empty."""
     texted = set()
     for path in resolve_split(catalog, source["dataset"], source["version"], source["split"], "supervisions", roots):
         texted.update(sup["recording_id"] for sup in lines(path) if (sup.get("text") or "").strip())
@@ -234,9 +282,9 @@ def video_candidates(catalog, roots, source):
         for rec in lines(path):
             if rec["id"] not in texted or not MIN_SECONDS <= rec["duration"] <= MAX_SECONDS:
                 continue
+            group = re.sub(source["group_re"], r"\1", rec["id"]) if "group_re" in source else rec["id"].rsplit("-", 3)[0]
             rows.append(candidate(source, rec["id"], rec["id"], rec["sources"][0]["source"], rec["sampling_rate"],
-                                  rec["num_samples"], rec["duration"], len(rec["channel_ids"]),
-                                  f"{source['dataset']}:{rec['id'].rsplit('-', 3)[0]}"))
+                                  rec["num_samples"], rec["duration"], len(rec["channel_ids"]), f"{source['dataset']}:{group}"))
     return rows
 
 
@@ -512,7 +560,7 @@ def main():
             print(f"{name}: {len(rows)} candidates, taking {len(drawn)} unmeasured", flush=True)
             dropped, passed = {}, [(row, {}) for row in drawn]
         if len(passed) < count:
-            raise ValueError(f"{name}: wanted {count}, only {len(passed)} passed the gates")
+            raise ValueError(f"{name}: wanted {count}, only {len(passed)} passed the gates (dropped {dropped})")
         language = source["language"]
         for row, quality_columns in passed:
             ref = {"dataset_id": DATASET_ID, "version": args.version, "split": language, "cut_id": row["file"]}
