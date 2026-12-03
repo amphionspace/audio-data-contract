@@ -58,3 +58,35 @@
     integrity: verified
     integrity_method: pinned upstream LFS sha256 per file (git blob sha1 for the small non-LFS files)
     local_scan_date: '2026-12-02'
+
+# 占位登记：MeetingBank 美国市议会会议按音频核对的训练窗口，2026-12-03 开始，开源数据打标线（amphiondata-58）。构建中，进度见状态文件。
+- schema_version: dataset-catalog/2.0
+  dataset_id: meetingbank
+  version: train-label-v1-20261203
+  languages:
+    - en
+  tasks:
+    - asr
+    - speaker_diarization
+  aliases: []
+  derived_from: meetingbank@hf-27779a666ff5
+  artifacts:
+    - name: preparation_state
+      kind: dataset-state
+      root_alias: meetingbank
+      relative_path: versions/train-label-v1-20261203/state.json
+  splits:
+    train:
+      artifacts:
+        preparation_state:
+          - preparation_state
+      provenance:
+        preparation_status: building
+  provenance:
+    preparation_status: building
+    owner: mingdong
+    summary: MeetingBank 美国市议会会议按音频核对的训练窗口
+    description: >-
+      美国 6 个城市议会的整场会议录音，上游是机器转写（分段带说话人编号和逐词时间）。按上游时间切成训练窗口，每窗用 Qwen3-ASR-1.7B 转写核对，必要时加第二个 ASR；说话人编号另行核对。门槛在试跑集上定。 构建中。
+    source: meetingbank@hf-27779a666ff5
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/opensource-label-20261201

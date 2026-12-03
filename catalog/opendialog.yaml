@@ -56,3 +56,36 @@
     integrity: verified
     integrity_method: pinned upstream LFS sha256 per file (git blob sha1 for the small non-LFS files)
     local_scan_date: '2026-12-02'
+
+# 占位登记：OpenDialog 中英双人对话按音频核对的训练文本，2026-12-03 开始，开源数据打标线（amphiondata-58）。构建中，进度见状态文件。
+- schema_version: dataset-catalog/2.0
+  dataset_id: opendialog
+  version: train-label-v1-20261203
+  languages:
+    - en
+    - zh
+  tasks:
+    - asr
+    - speaker_attributed_asr
+  aliases: []
+  derived_from: opendialog@hf-be9e48fbc34b
+  artifacts:
+    - name: preparation_state
+      kind: dataset-state
+      root_alias: opendialog
+      relative_path: versions/train-label-v1-20261203/state.json
+  splits:
+    train:
+      artifacts:
+        preparation_state:
+          - preparation_state
+      provenance:
+        preparation_status: building
+  provenance:
+    preparation_status: building
+    owner: mingdong
+    summary: OpenDialog 中英双人对话按音频核对的训练文本
+    description: >-
+      OpenDialog 是 1–30 秒的中英双人对话片段，上游文本是 WhisperD（Whisper 微调）机器转写，带 [S1]/[S2] 换人标记。每段用 Qwen3-ASR-1.7B 整段转写，和上游文本比；对不上的再用第二个 ASR（中文 FireRedASR2-AED）判断改用 Qwen 文本还是丢弃。门槛在试跑集上定，被拒样本抽查后写进运行目录 README。 构建中。
+    source: opendialog@hf-be9e48fbc34b
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/opensource-label-20261201

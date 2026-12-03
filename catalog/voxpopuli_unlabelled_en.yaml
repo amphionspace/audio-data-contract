@@ -52,3 +52,34 @@
     integrity: verified
     integrity_method: md5 per tar from the server's x-amz-meta-s3cmd-attrs upload metadata (the server publishes no checksum file)
     local_scan_date: '2026-12-02'
+
+# 占位登记：VoxPopuli 欧洲议会英语无标注录音的伪标签，2026-12-03 开始，开源数据打标线（amphiondata-58）。构建中，进度见状态文件。
+- schema_version: dataset-catalog/2.0
+  dataset_id: voxpopuli_unlabelled_en
+  version: train-label-v1-20261203
+  languages:
+    - en
+  tasks:
+    - asr
+  aliases: []
+  derived_from: voxpopuli_unlabelled_en@fair-v2
+  artifacts:
+    - name: preparation_state
+      kind: dataset-state
+      root_alias: voxpopuli_unlabelled_en
+      relative_path: versions/train-label-v1-20261203/state.json
+  splits:
+    train:
+      artifacts:
+        preparation_state:
+          - preparation_state
+      provenance:
+        preparation_status: building
+  provenance:
+    preparation_status: building
+    owner: mingdong
+    summary: VoxPopuli 欧洲议会英语无标注录音的伪标签
+    description: >-
+      欧洲议会英语整场录音，没有转写。先抽查语种（英语音轨里是否混有原声外语），再切成 30 秒以内的语音段，用 Qwen3-ASR-1.7B 和 whisper-large-v3 双引擎转写，两者一致的段采用 Qwen 文本，其余丢弃。门槛在试跑集上定，先做全体会议部分。 构建中。
+    source: voxpopuli_unlabelled_en@fair-v2
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/opensource-label-20261201
