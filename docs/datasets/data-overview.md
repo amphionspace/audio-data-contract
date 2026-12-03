@@ -293,7 +293,7 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [fleurs_es](data-versions.md#fleurs_es) | es | 语音识别 | 13.2 | 多语朗读西班牙语部分（FLEURS） | 部分版本：快照 20260914 |
 | [fleurs_fr](data-versions.md#fleurs_fr) | fr | 语音识别 | 13.1 | 多语朗读法语部分（FLEURS） | 部分版本：快照 20260914 |
 | [fleurs_hi](data-versions.md#fleurs_hi) | hi | 语音识别 | 2.1 | FLEURS 印地语朗读 | 没有 |
-| [fleurs_id](data-versions.md#fleurs_id) | id | 语音识别 | 3.5 | FLEURS 印尼语朗读 | 没有 |
+| [fleurs_id](data-versions.md#fleurs_id) | id | 语音识别 | 9.1 | FLEURS 印尼语朗读 | 没有 |
 | [fleurs_ja](data-versions.md#fleurs_ja) | ja | 语音识别 | 10.7 | 多语朗读日语部分（FLEURS） | 部分版本：快照 20260914 |
 | [fleurs_ko](data-versions.md#fleurs_ko) | ko | 语音识别 | 10.1 | 多语朗读韩语部分（FLEURS） | 部分版本：快照 20260914 |
 | [fleurs_pt](data-versions.md#fleurs_pt) | pt | 语音识别 | 14.7 | FLEURS 巴西葡语朗读 | 没有 |
