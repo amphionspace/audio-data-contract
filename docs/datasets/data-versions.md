@@ -4654,6 +4654,18 @@ FLEURS 泰语朗读
 - `gigaspeech2_id@hf-8dc0d0e502b7`：GigaSpeech 2 印尼语 dev/test（YouTube 音频，人工标注，大写无标点）。HF 仓库需同意条款，用团队已获授权的令牌下载；train 见 gigaspeech2_id@local-20260805
 - 含派生版本（与源数据可能重叠）
 
+### gigaspeech2_th
+
+—
+
+语言：th · 任务：语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [gigaspeech2_th@hf-8dc0d0e502b7](../../catalog/multilingual_asr_sources.yaml#L2552) | — | 未登记 | 没有 |
+
+- `gigaspeech2_th@hf-8dc0d0e502b7`：GigaSpeech 2 泰语全量：train 193 个音频包（YouTube 音频，按段切好），附两份自动生成的转写 train_refined.tsv（精修后，9,904,271 段）和 train_raw.tsv（精修前，11,783,643 段）；dev/test 音频包和 TSV 为人工标注、无标点。HF 仓库需同意条款，用团队已获授权的令牌下载；与 gigaspeech2_id@hf-8dc0d0e502b7 同一修订。dev/test 用于评测，train 供泰语训练（训练前要去掉 dev/test 的句子）
+
 ### golos
 
 Golos 俄语语音助手指令评测划分
