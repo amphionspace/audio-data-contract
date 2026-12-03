@@ -32,7 +32,7 @@
         english_speech_hours: 31426.7302
         duration_basis: Silero VAD speech hours of the 300 downloaded tars from the upstream vad_results.jsonl (not decoded file length); english_speech_hours counts only files that the upstream Whisper large-v3 language ID marks en; count is the .mp3 members of the 300 tars (50,644 members, 47,331 with a language-ID row)
   provenance:
-    summary: Archive.org 无标注英语音频（UPS），英语人声最多的 300 个 tar
+    summary: UPS 无标注英语音频（前 300 包）
     source: Hugging Face
     source_id: MLCommons/unsupervised_peoples_speech
     revision: d917e17e86f6abc4fa4d83e958c8f4173f45f0e7

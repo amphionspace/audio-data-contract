@@ -924,7 +924,7 @@ TAL 英语语音识别数据
 
 ### unsupervised_peoples_speech
 
-Archive.org 无标注英语音频（UPS），英语人声最多的 300 个 tar
+UPS 无标注英语音频（前 300 包）
 
 语言：en · 任务：语音识别
 
