@@ -8,7 +8,7 @@ candidate is folded before comparison (``strip_accents``), which candidates are 
 
 - ru: ё = е, stress marks dropped; a case / number ending on the same stem is a variant (Москва / Москве,
   Путин / Путина); the key devoices (б/п, в/ф, г/к, д/т, ж/ш, з/с), reduces unstressed-prone vowels (о→а, е/э/и/ы→и),
-  drops ъ / ь, тся / ться → ца.
+  drops ъ / ь, тся / ться → ца, and merges doubled letters.
 - ja: NFKC (full / half width), katakana = hiragana; the key is the UniDic pronunciation (fugashi + unidic-lite, the
   katakana ``pron``: 東京 → トーキョー) with the long-vowel mark and small っ dropped and ヅ / ヂ / ヲ folded. The same
   reading in another script (東京 / とうきょう) or with the same kanji is a variant; another kanji spelling of the same
@@ -19,7 +19,7 @@ candidate is folded before comparison (``strip_accents``), which candidates are 
 - id: accents dropped, old spelling folded (oe → u, dj → j, tj → c); an enclitic or particle (-nya, -lah, -kah,
   -pun, -ku, -mu) is a variant; the key merges f / v / p, z / j, q / k, kh / k, sy / s and doubled letters.
 - th: NFKC (ำ = ํ + า), spaces and Thai digits folded; the key maps consonants to their initial sounds (ข ฃ ค ฅ ฆ → kh,
-  ฐ ฑ ฒ ถ ท ธ → th, ซ ศ ษ ส → s, ร / ล / ฬ → l ...), drops tone marks, ็ and a consonant silenced by ์, and maps
+  ฐ ฑ ฒ ถ ท ธ → th, ซ ศ ษ ส → s, ร / ล / ฬ → l ...), drops tone marks, ็, a consonant silenced by ์ and the tone-only ห before a sonorant, and maps
   vowels to their quality (short = long, ใ = ไ).
 
 ja / ko / th are compared without spaces, as substrings (common.CHARACTER_LANGUAGES), so a candidate holding the
@@ -240,6 +240,7 @@ def strip_th(text):
 
 def key_th(token):
     token = re.sub(r".์", "", token)  # thanthakhat silences the letter before it
+    token = re.sub(r"ห(?=[งญนมยรลว])", "", token)  # leading ห only sets the tone of a sonorant (หมู, หนู, หลาย)
     out = []
     for c in token:
         if c in TH_DROP:
@@ -258,7 +259,7 @@ RULES = {"ru": (strip_ru, variant_ru, key_ru), "ja": (strip_ja, variant_ja, key_
          "id": (strip_id, variant_id, key_id), "th": (strip_th, variant_th, key_th)}
 KEYS = {
     "ru": "去掉重音符号、ё 并入 е 后相同的词，以及同一词干换格尾（Москва / Москве）算同一个词；读音键清浊音合并（б/п、в/ф、г/к、д/т、ж/ш、з/с）、"
-          "易弱化的元音合并（о→а，е/э/и/ы→и）、去掉 ъ/ь、тся/ться→ца",
+          "易弱化的元音合并（о→а，е/э/и/ы→и）、去掉 ъ/ь、тся/ться→ца、重复字母合并",
     "ja": "全角半角、平假名片假名统一后相同的词，同一读音换写法（東京 / とうきょう、送り仮名不同）以及互相包含的词（大阪 / 大阪府）算同一个词；"
           "读音键为 UniDic 的发音（fugashi + unidic-lite，東京→トーキョー），去长音符和促音、ヅ/ヂ/ヲ 并入 ズ/ジ/オ；读音相同而汉字不同的词（橋 / 箸）是同音词，留作近音词",
     "ko": "去掉空格后相同（서울 대학교 / 서울대학교）、只差词尾助词（서울 / 서울에서）或互相包含的词算同一个词；读音键把每个音节拆成字母，"
@@ -266,7 +267,7 @@ KEYS = {
     "id": "去掉附加符号、旧拼写（oe→u、dj→j、tj→c）统一后相同的词，以及只差附着词尾（-nya、-lah、-kah、-pun、-ku、-mu）的词算同一个词；"
           "读音键合并 f/v/p、z/j、q/k、kh/k、sy/s 与重复字母",
     "th": "NFKC（ำ = ํ + า）、去空格、泰文数字转阿拉伯数字后相同的词，以及互相包含的词算同一个词；读音键把辅音换成初声音类"
-          "（ข ฃ ค ฅ ฆ→kh、ฐ ฑ ฒ ถ ท ธ→th、ซ ศ ษ ส→s、ร/ล/ฬ 合并等），去掉声调符号、็ 与 ์ 及其不发音的字母，元音按音质（长短合并、ใ = ไ）",
+          "（ข ฃ ค ฅ ฆ→kh、ฐ ฑ ฒ ถ ท ธ→th、ซ ศ ษ ส→s、ร/ล/ฬ 合并等），去掉声调符号、็ 与 ์ 及其不发音的字母、响音前只管声调的 ห（หมู、หนู），元音按音质（长短合并、ใ = ไ）",
 }
 LANGUAGE = None
 
@@ -279,7 +280,11 @@ def reading_key(word):
     words = []
     for token in tokens:
         token = key("".join(c for c in token if c.isalnum() or unicodedata.category(c).startswith("M")))
-        collapsed = "".join(c for i, c in enumerate(token) if i == 0 or c != token[i - 1])
+        # doubled letters are one sound only in the alphabetic spellings (Анна / Ана, Allah / Alah); kana, jamo and
+        # Thai keys keep them (ササキ is not サキ)
+        if LANGUAGE in ("ru", "id"):
+            token = "".join(c for i, c in enumerate(token) if i == 0 or c != token[i - 1])
+        collapsed = token
         if collapsed:
             words.append(collapsed)
     return " ".join(words)
