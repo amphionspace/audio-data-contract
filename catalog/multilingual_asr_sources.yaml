@@ -2163,3 +2163,247 @@
     expected_download_bytes: 1632092160
     integrity: verified
     used_by: multilingual_asr_bench@v2-20261110
+- schema_version: dataset-catalog/2.0
+  dataset_id: fleurs_th
+  version: hf-70bb2e84b976
+  languages:
+  - th
+  tasks:
+  - asr
+  aliases: []
+  artifacts:
+  - name: source
+    kind: hf-dataset-snapshot
+    root_alias: fleurs_th
+    relative_path: source/hf-70bb2e84b976
+    metadata:
+      file_count: 6
+      expected_bytes: 2401989439
+      tree_sha256: bffcd481c7353fbd5e8caea5ab47c39dbe8983f94bb672f6cf35a6ce4324395f
+  - name: data_th_th_audio_train_tar_gz
+    kind: source-archive
+    root_alias: fleurs_th
+    relative_path: source/hf-70bb2e84b976/data/th_th/audio/train.tar.gz
+    expected_bytes: 1556370935
+    sha256: 6235988c35d446462659168aa8695b52ae99f3024ba6c5534fd8b6df82521628
+  - name: data_th_th_train_tsv
+    kind: transcript-table
+    root_alias: fleurs_th
+    relative_path: source/hf-70bb2e84b976/data/th_th/train.tsv
+    expected_bytes: 3081988
+    sha256: cc10925ee1c45521ce8289cadb340329945b4580fdf020b747b78697877d0b43
+  - name: data_th_th_audio_dev_tar_gz
+    kind: source-archive
+    root_alias: fleurs_th
+    relative_path: source/hf-70bb2e84b976/data/th_th/audio/dev.tar.gz
+    expected_bytes: 247248092
+    sha256: 505c9e40878df8690a4b20ecb8cd630aec7951259c51c007ac8df2fe78377685
+  - name: data_th_th_dev_tsv
+    kind: transcript-table
+    root_alias: fleurs_th
+    relative_path: source/hf-70bb2e84b976/data/th_th/dev.tsv
+    expected_bytes: 540430
+    sha256: 214f74aa346dd643390e1a629e647d662697c542bff1a318c78d3274e2662be2
+  - name: data_th_th_audio_test_tar_gz
+    kind: source-archive
+    root_alias: fleurs_th
+    relative_path: source/hf-70bb2e84b976/data/th_th/audio/test.tar.gz
+    expected_bytes: 593463305
+    sha256: a3c8bbfab5a124fb6b6475c238a9ec09957be5727aeacefe00eddbcf4bc0a82e
+  - name: data_th_th_test_tsv
+    kind: transcript-table
+    root_alias: fleurs_th
+    relative_path: source/hf-70bb2e84b976/data/th_th/test.tsv
+    expected_bytes: 1284689
+    sha256: 8db09d12ac384654f6677e141f6e55bf5bc42028160cbc0d2d9f7fac4fe25271
+  - name: download_state
+    kind: dataset-state
+    root_alias: fleurs_th
+    relative_path: versions/hf-70bb2e84b976/download_state/state.json
+    expected_bytes: 900
+    sha256: 6aa0c7a857b77304baf4bb60d90ddc24ff79fbc28271f952623fa5143bb5a25a
+  splits:
+    train:
+      artifacts:
+        source:
+        - source
+        audio_archive:
+        - data_th_th_audio_train_tar_gz
+        transcripts:
+        - data_th_th_train_tsv
+      statistics:
+        count: 2602
+        duration_hours: 8.4909
+        duration_basis: sum of TSV num_samples / 16000; pinned upstream file hashes verified
+    dev:
+      artifacts:
+        source:
+        - source
+        audio_archive:
+        - data_th_th_audio_dev_tar_gz
+        transcripts:
+        - data_th_th_dev_tsv
+      statistics:
+        count: 439
+        duration_hours: 1.4277
+        duration_basis: sum of TSV num_samples / 16000; pinned upstream file hashes verified
+    test:
+      artifacts:
+        source:
+        - source
+        audio_archive:
+        - data_th_th_audio_test_tar_gz
+        transcripts:
+        - data_th_th_test_tsv
+      statistics:
+        count: 1021
+        duration_hours: 3.4218
+        duration_basis: sum of TSV num_samples / 16000; pinned upstream file hashes verified
+  provenance:
+    summary: FLEURS 泰语朗读
+    locale: th_th
+    dataset_family: fleurs_th
+    description: Google FLEURS 的 th_th 子集（音频归档和 TSV 转写），train/dev/test 全部下载，与 fleurs_id 同一修订。dev/test 用于评测，train 可作训练。
+    source: Hugging Face
+    source_id: google/fleurs
+    revision: 70bb2e84b976b7e960aa89f1c648e09c59f894dd
+    url: https://huggingface.co/datasets/google/fleurs
+    download_mirror: https://hf-mirror.com
+    license: cc-by-4.0
+    download_scope: FLEURS th_th train/dev/test audio archives and TSV transcripts
+    expected_download_files: 6
+    expected_download_bytes: 2401989439
+    integrity: verified
+- schema_version: dataset-catalog/2.0
+  dataset_id: common_voice_th
+  version: hf-8262c16bf297
+  languages:
+  - th
+  tasks:
+  - asr
+  aliases: []
+  artifacts:
+  - name: source
+    kind: hf-dataset-snapshot
+    root_alias: common_voice_th
+    relative_path: source/hf-8262c16bf297
+    metadata:
+      file_count: 8
+      expected_bytes: 1579164339
+      tree_sha256: cbe94e995b58b7d0fe83ee0ec7057db7cbf72328ed6e7c832a9ee92c51156171
+  - name: audio_th_train_th_train_0_tar
+    kind: source-archive
+    root_alias: common_voice_th
+    relative_path: source/hf-8262c16bf297/audio/th/train/th_train_0.tar
+    expected_bytes: 838076928
+    sha256: d3c75279fa09fbec52b5676a3add994e67f35d566e51dedb1cde6f6088352daf
+  - name: transcript_th_train_tsv
+    kind: transcript-table
+    root_alias: common_voice_th
+    relative_path: source/hf-8262c16bf297/transcript/th/train.tsv
+    expected_bytes: 11337047
+    sha256: f346ff39ced51343fe60417296be84ef9c866d599eab2a0c926773fae01d9ee6
+  - name: audio_th_dev_th_dev_0_tar
+    kind: source-archive
+    root_alias: common_voice_th
+    relative_path: source/hf-8262c16bf297/audio/th/dev/th_dev_0.tar
+    expected_bytes: 323390464
+    sha256: 9b120883c6198790078565e79f081d06d7c6b9aa54270cfa6204fd60765817df
+  - name: transcript_th_dev_tsv
+    kind: transcript-table
+    root_alias: common_voice_th
+    relative_path: source/hf-8262c16bf297/transcript/th/dev.tsv
+    expected_bytes: 3803758
+    sha256: 7ae027839efb20ef1f82de1eef09fc9ad3852ca5ee52786bb32774ca98dbb14a
+  - name: audio_th_test_th_test_0_tar
+    kind: source-archive
+    root_alias: common_voice_th
+    relative_path: source/hf-8262c16bf297/audio/th/test/th_test_0.tar
+    expected_bytes: 335848960
+    sha256: cfc329be78981fc181990132f453768a2cd134d5b6e2589f916b07d872d2a1c6
+  - name: transcript_th_test_tsv
+    kind: transcript-table
+    root_alias: common_voice_th
+    relative_path: source/hf-8262c16bf297/transcript/th/test.tsv
+    expected_bytes: 3702050
+    sha256: 5494315bda16b0de020e9d40f7295f9efb7f22adf28447ca1f6b14ce9816cac9
+  - name: transcript_th_clip_durations_tsv
+    kind: transcript-table
+    root_alias: common_voice_th
+    relative_path: source/hf-8262c16bf297/transcript/th/clip_durations.tsv
+    expected_bytes: 12355514
+    sha256: 028a63223af4b42a4a53ffc3cff5f3351197d0a9ce6ae802664838a9048fe9f5
+  - name: transcript_th_validated_tsv
+    kind: transcript-table
+    root_alias: common_voice_th
+    relative_path: source/hf-8262c16bf297/transcript/th/validated.tsv
+    expected_bytes: 50649618
+    sha256: 52e00dd42de91850341c7435e3185430218f6393ed6ce4e466e0c9b99a7ee9e3
+  - name: download_state
+    kind: dataset-state
+    root_alias: common_voice_th
+    relative_path: versions/hf-8262c16bf297/download_state/state.json
+    expected_bytes: 1020
+    sha256: fe2612d981b2037662bba241d87628448c9ac5f716aad563cdae14629ee2cc93
+  splits:
+    train:
+      artifacts:
+        source:
+        - source
+        audio_archive:
+        - audio_th_train_th_train_0_tar
+        transcripts:
+        - transcript_th_train_tsv
+        clip_durations:
+        - transcript_th_clip_durations_tsv
+      statistics:
+        count: 32823
+        speakers: 205
+        duration_hours: 37.4643
+        duration_basis: sum of clip_durations.tsv for the split TSV rows; every row has its clip in the split tar
+    dev:
+      artifacts:
+        source:
+        - source
+        audio_archive:
+        - audio_th_dev_th_dev_0_tar
+        transcripts:
+        - transcript_th_dev_tsv
+        clip_durations:
+        - transcript_th_clip_durations_tsv
+      statistics:
+        count: 11042
+        speakers: 1754
+        duration_hours: 14.3846
+        duration_basis: sum of clip_durations.tsv for the split TSV rows; every row has its clip in the split tar
+    test:
+      artifacts:
+        source:
+        - source
+        audio_archive:
+        - audio_th_test_th_test_0_tar
+        transcripts:
+        - transcript_th_test_tsv
+        clip_durations:
+        - transcript_th_clip_durations_tsv
+      statistics:
+        count: 11042
+        speakers: 4416
+        duration_hours: 15.021
+        duration_basis: sum of clip_durations.tsv for the split TSV rows; every row has its clip in the split tar
+  provenance:
+    summary: Common Voice 17 泰语朗读
+    locale: th
+    release: Common Voice 17.0
+    dataset_family: common_voice_th
+    description: Common Voice 17.0 th 的非官方 HF 镜像（官方 Mozilla 仓库需要授权），下载了 train/dev/test 的音频和转写、validated.tsv 与 clip_durations.tsv，未下载 other/invalidated 音频；与 common_voice_id@hf-8262c16bf297 同一修订。dev/test 用于评测，train 可作训练（训练前要去掉 dev/test 的说话人和句子）。
+    source: Hugging Face
+    source_id: fsicoli/common_voice_17_0
+    revision: 8262c16bf297c87a9cd88c51997c4758ed7a8ba2
+    url: https://huggingface.co/datasets/fsicoli/common_voice_17_0
+    download_mirror: https://hf-mirror.com
+    license: cc0-1.0
+    download_scope: 'Unofficial Common Voice 17.0 Thai mirror: train/dev/test audio and transcripts, validated.tsv and clip_durations.tsv (other/invalidated audio not downloaded)'
+    expected_download_files: 8
+    expected_download_bytes: 1579164339
+    integrity: verified

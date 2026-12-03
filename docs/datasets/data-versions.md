@@ -4220,6 +4220,18 @@ Common Voice 17 葡语朗读
 - `common_voice_ru@hf-8262c16bf297`：Common Voice 17.0 ru 的非官方 HF 镜像（官方 Mozilla 仓库需要授权），只下载了 test，与 common_voice_pt@hf-8262c16bf297 同一修订
 - 有含标点版本
 
+### common_voice_th
+
+Common Voice 17 泰语朗读
+
+语言：th · 任务：语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [common_voice_th@hf-8262c16bf297](../../catalog/multilingual_asr_sources.yaml#L2277) | 66.9 | 已登记 | 没有 |
+
+- `common_voice_th@hf-8262c16bf297`：Common Voice 17.0 th 的非官方 HF 镜像（官方 Mozilla 仓库需要授权），下载了 train/dev/test 的音频和转写、validated.tsv 与 clip_durations.tsv，未下载 other/invalidated 音频；与 common_voice_id@hf-8262c16bf297 同一修订。dev/test 用于评测，train 可作训练（训练前要去掉 dev/test 的说话人和句子）
+
 ### coraa
 
 巴西葡语多来源语音（CORAA v1.1）
@@ -4490,6 +4502,18 @@ FLEURS 巴西葡语朗读
 
 - `fleurs_ru@hf-70bb2e84b976`：Google FLEURS 的 ru_ru 子集（音频归档和 TSV 转写），只下载了 test，与 fleurs_pt 同一修订
 - 有含标点版本
+
+### fleurs_th
+
+FLEURS 泰语朗读
+
+语言：th · 任务：语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [fleurs_th@hf-70bb2e84b976](../../catalog/multilingual_asr_sources.yaml#L2166) | 13.3 | 已登记 | 没有 |
+
+- `fleurs_th@hf-70bb2e84b976`：Google FLEURS 的 th_th 子集（音频归档和 TSV 转写），train/dev/test 全部下载，与 fleurs_id 同一修订。dev/test 用于评测，train 可作训练
 
 ### fsd50k
 
