@@ -271,6 +271,7 @@
           training_use: train
     provenance:
       preparation_status: prepared
+      superseded_by: duplexconv@train-label-v1-20261201-ctxclean-20261202-nolyrics-20261203
       owner: mingdong
       summary: DuplexConv 说话人文本（含说字写法修正）
       description: >-
@@ -280,7 +281,6 @@
       run_dir: /workspace/workspace/mingdong/data/amphiondata/opensource-label-20261201/ctxclean
       snapshot_date: '2026-12-02'
 
-  # 占位登记：DuplexConv 闲聊窗口去掉写着伴奏歌词的声道，2026-12-03 开始（amphiondata-db）。构建中，进度见状态文件。
   - schema_version: dataset-catalog/2.0
     dataset_id: duplexconv
     version: train-label-v1-20261201-ctxclean-20261202-nolyrics-20261203
@@ -296,18 +296,73 @@
         kind: dataset-state
         root_alias: duplexconv
         relative_path: versions/train-label-v1-20261201-ctxclean-20261202-nolyrics-20261203/state.json
+      - name: train-audio-index
+        kind: audio-index
+        root_alias: duplexconv
+        relative_path: versions/train-label-v1-20261201-ctxclean-20261202-nolyrics-20261203/audio_index/audio-index.jsonl.gz
+        expected_bytes: 1235518
+        sha256: 8937c1f43999c841dbff2e52e090b89cac9490bbade8b920239f3d950263d198
+        metadata:
+          record_count: 83363
+          description: 未改动的窗口沿用 train-label-v1-20261201 的录音级混音（69,200 条，引用原版本目录 audio16k_mix/）；改动的窗口是本版本目录 audio16k_mix/none_Edu/ 下的窗级混音（14,163 条，cut_id 为 <window_id>-nolyrics）
+      - name: train-records
+        kind: audio-records
+        root_alias: duplexconv
+        relative_path: versions/train-label-v1-20261201-ctxclean-20261202-nolyrics-20261203/records/train.jsonl.gz
+        expected_bytes: 63229375
+        sha256: 6fe781ba886abca941cd32e11183fce7c1e049e4e5153d62db6e8e3955ce4373
+        metadata:
+          record_count: 95958
+      - name: lyrics_decisions
+        kind: jsonl-metadata
+        root_alias: duplexconv
+        relative_path: versions/train-label-v1-20261201-ctxclean-20261202-nolyrics-20261203/lyrics-decisions.jsonl
+        expected_bytes: 5903508
+        sha256: 2e06fd3c4a621da2b7da296c2142d2f0c6b132a8c4accce01fded5ad042da9a2
+        metadata:
+          description: 判出歌词的 16,281 个闲聊窗：要删的声道（drop）、两个判定模型引用的歌词原句（evidence）、第二轮判为“念的文案”而保留的声道（read_kept）
+      - name: lyrics_removal
+        kind: jsonl-metadata
+        root_alias: duplexconv
+        relative_path: versions/train-label-v1-20261201-ctxclean-20261202-nolyrics-20261203/lyrics-removal.jsonl
+        expected_bytes: 9863467
+        sha256: b06b37436da83763edb0683f71d2c0d976b50e0b6e8ec5025994e91804cbea5f
+        metadata:
+          description: 改动的 15,634 窗逐窗处理结果：删掉的声道和原文本、父版本与重算的 check_agg、结果（kept / no_text_left / text_check）、混音增益和是否压峰
+      - name: record_index
+        kind: lance-record-index
+        root_alias: duplexconv
+        relative_path: versions/train-label-v1-20261201-ctxclean-20261202-nolyrics-20261203/record_index/index.json
+        expected_bytes: 779
+        sha256: 475ee749b46e1fe8d876d7c8fcc7792a2b325be4df6940d9341c9e58c1039b75
+        metadata:
+          snapshot_version: 13
+          rows: 95958
+          schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
     splits:
       train:
         artifacts:
-          preparation_state:
-            - preparation_state
+          records:
+            - train-records
+          audio_index:
+            - train-audio-index
+          records_lance:
+            - record_index
+        statistics:
+          records: 95958
+          duration_hours: 1556.262
+          duration_basis: sum of record audio_slots durations
+          speaker_count: {'1': 9133, '2': 74630, '3': 10371, '4': 1824}
         provenance:
-          preparation_status: building
+          training_use: train
     provenance:
-      preparation_status: building
+      preparation_status: prepared
       owner: mingdong
-      summary: DuplexConv 闲聊去掉伴奏歌词声道
+      summary: DuplexConv 说话人文本（闲聊去掉歌词声道）
       description: >-
-        在 train-label-v1-20261201-ctxclean-20261202 上，闲聊类（none_Edu）窗口里训练文本写着伴奏歌词的声道整窗去掉：该声道的语句从 target 和 metadata.turns 删除，音频用剩下声道重新相加混音；辅导课窗口不动。用户 2026-12-03 定的处理单位是声道。判定规则先在按声道人工核对的抽样上校准。构建中。
+        在 train-label-v1-20261201-ctxclean-20261202 上，闲聊（none_Edu）窗口里训练文本写着歌词（直播背景音乐的唱词，或本人唱歌）的声道整声道去掉：该声道的语句从 target 和 metadata.turns 删除；音频用其余声道按原录音的混音增益重新相加，写成本版本目录 audio16k_mix/ 下的窗级单声道混音；说话人按出现顺序重新编号，labels 和 check_agg 重算，剩余声道核对误差 >30 或没有文本的窗整窗去掉。辅导课（Edu、edu）不动。用户 2026-12-03 定的处理单位是声道（只删歌词句会让伴奏留在音频里却没有文本）。判定：两个本地开源模型 Qwen3.6-27B、Qwen3.8-27B（关思考，提示词 lyrics-v1）逐窗逐声道判断，任一判为歌词即删；第二轮（lyrics-read-v1）两者都判为“念出来的文案”（语音房试音文案、语录等）则保留，救回 831 个声道。以 180 窗 409 个声道的人工判读（参考 qwen-audio-3.1-captioner 给出的唱歌段和背景音乐描述）为准：歌词声道召回 82%，干净声道误删 0.6%；漏掉的多是夹在聊天里的一两句歌词片段，只看文本判不出。结果：闲聊 60,053 窗中 15,634 窗去掉 16,953 个声道；其中 695 窗删完没有文本、776 窗剩余声道核对不过，整窗去掉；闲聊余 58,582 窗 / 915.95 h（原 945.53 h），训练文本字数减少 17.7%（被删声道里也有大量普通聊天）。全版本 1/2/3/4 人窗口由 943/78,768/14,568/3,150 变为 9,133/74,630/10,371/1,824。改动窗的 metadata.lyrics_removal 写明删掉的声道、原文本、父版本 check_agg 和音频位置。
       source: duplexconv@train-label-v1-20261201-ctxclean-20261202
+      method: per-channel lyrics text judge (local qwen3.6-27b OR qwen3.8-27b, lyrics-v1; kept back when both say read-aloud, lyrics-read-v1), drop channel text and audio, remix remaining channels, recheck agg<=30
+      eval_isolation: 同句规则（check_text.py，amphion-eval 5829fca 内置评测集）0 条；文本是父版本的子集，父版本已去掉按字包含检查命中的 24 窗，不需要 exclude_records
       run_dir: /workspace/workspace/mingdong/data/amphiondata/duplexconv-nolyrics-20261203
+      snapshot_date: '2026-12-03'
