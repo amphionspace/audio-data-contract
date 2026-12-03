@@ -59,7 +59,8 @@ splits:
   # same_open：干扰人那句去标点后，前 4 个字里包含目标那句的前 2 个字（覆盖「现在我」/「我现在」）。
   # rand：同一个干扰人换一句前 4 个字与目标前 4 个字没有共同字的话（对照）。
   # 英文版（language: en）按词比较：前 4 个词里包含目标那句的前 2 个词；对照句前 4 个词与目标前 4 个词没有共同词。
-  # 韩语按词比较（同英文）；韩语的词是空格分开的语节，带助词。
+  # 韩语与中文一样按字（音节）比较：池里的 Zeroth 新闻句由多人朗读同一批句子，按空格分开的语节比较时，1.5–4 秒的
+  # 句子有 28 句能找到别人开头相同的句子，但 40 句里 38 句就是同一句（不可区分），只有 2 句可用、排不出场景；按音节 85 句可用。
   # rev_same_open：先干扰人后目标，文本同 same_open（第 39 行「先干扰人后机主就正确」的对照）。
   - {group: handover, name: handover-same-open, kind: pos, schedule: handover, handover: same_open, pair: handover}
   - {group: handover, name: handover-rand, kind: pos, schedule: handover, handover: rand, pair: handover}
