@@ -58,7 +58,6 @@
     integrity_method: pinned upstream LFS sha256 per file (git blob sha1 for the small non-LFS files)
     local_scan_date: '2026-12-02'
 
-# 占位登记：Seamless 双人对话按音频核对的训练窗口，2026-12-03 开始，开源数据打标线（amphiondata-58）。构建中，进度见状态文件。
 - schema_version: dataset-catalog/2.0
   dataset_id: seamless_interaction
   version: train-label-v1-20261203
@@ -74,18 +73,72 @@
       kind: dataset-state
       root_alias: seamless_interaction
       relative_path: versions/train-label-v1-20261203/state.json
+    - name: train-audio-index
+      kind: audio-index
+      root_alias: seamless_interaction
+      relative_path: versions/train-label-v1-20261203/audio-index.jsonl.gz
+      expected_bytes: 20284
+      sha256: 52a5441711e483580b50afb999cd86c55e72718c66f08daaf0f4c7f8360072d8
+      metadata:
+        record_count: 1910
+        description: cut_id → 版本目录 audio16k_mix/ 下的 16 kHz 单声道混音（两位参与者音轨相加，峰值限幅 0.99）
+    - name: train-records
+      kind: audio-records
+      root_alias: seamless_interaction
+      relative_path: versions/train-label-v1-20261203/records/train.jsonl.gz
+      expected_bytes: 5311001
+      sha256: 8dbe473bcfb432dca4185b3d6a9ffa37f73b3d3beb2e918da00579681cc2a934
+      metadata:
+        record_count: 3881
+    - name: window_verdicts
+      kind: jsonl-metadata
+      root_alias: seamless_interaction
+      relative_path: versions/train-label-v1-20261203/window_verdicts.jsonl.gz
+      expected_bytes: 39339
+      sha256: e8fd626360b0833be9850c879494a9758e152c737e41a89907c719dc58ef2111
+      metadata:
+        description: 每个检查窗口的不一致率 agg 和去留原因
+    - name: export_stats
+      kind: json-metadata
+      root_alias: seamless_interaction
+      relative_path: versions/train-label-v1-20261203/stats.json
+      expected_bytes: 217
+      sha256: c63a8c0158678cb0e50f600e58d8c3dd8f2e2a47555e9a0c5f283d00acc07178
+      metadata:
+        description: 导出统计
+    - name: record_index
+      kind: lance-record-index
+      root_alias: seamless_interaction
+      relative_path: versions/train-label-v1-20261203/record_index/index.json
+      expected_bytes: 751
+      sha256: f11b67700cba272100729f2638a883e6a89480f320002761fa8c5c3e46b86285
+      metadata:
+        snapshot_version: 13
+        rows: 3881
+        schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
   splits:
     train:
       artifacts:
-        preparation_state:
-          - preparation_state
+        records:
+          - train-records
+        audio_index:
+          - train-audio-index
+        records_lance:
+          - record_index
+      statistics:
+        records: 3881
+        duration_hours: 104.842
+        duration_basis: sum of record audio_slots durations
+        speaker_count: {'1': 36, '2': 3845}
       provenance:
-        preparation_status: building
+        training_use: train
   provenance:
-    preparation_status: building
+    preparation_status: prepared
     owner: mingdong
-    summary: Seamless 双人对话按音频核对的训练窗口
+    summary: Seamless 面对面双人对话说话人文本
     description: >-
-      Seamless Interaction dev/test 的面对面双人对话，每位参与者一条去串音音轨，上游是自动逐词转写。同名音轨去重后按对话把两条音轨对齐切窗，每人的文本用 Qwen3-ASR-1.7B 只取本人发言片段核对。门槛在试跑集上定。 构建中。
+      Seamless Interaction 的 dev/test（naturalistic、improvised）面对面英语双人对话，每位参与者一条已去串音的音轨，上游是自动逐词转写（不是人工）。同名音轨去重后转成 16 kHz FLAC（版本目录 audio16k/，4,290 条）。7 段对话两条音轨都是空文件；136 段有一方没有任何上游转写，其中不少音轨明显有人声，整段跳过。其余 2,002 段在两人都不说话的停顿处切 30–120 秒窗口，每条音轨只取本人发言片段拼接后用 Qwen3-ASR-1.7B 转写比对，窗口内总编辑数 / 参照词数 ≤30% 保留：3,881 窗 / 104.84 h；拒 192 窗 / 4.89 h，抽 20 条看约 13 条是两轨互相串音、上游把对方的话写进本人轨，约 4 条整窗只有零星附和，约 2 条误杀。说话人按音轨定。664 条源音轨本身有削波（峰值 1.0，削波样本中位 0.005%），未处理。文本按规则 2 标点集合确定性规整。
     source: seamless_interaction@hf-ba9e212ab927
+    method: per-track own-span Qwen3-ASR check, agg<=30; en-v1 marks
     run_dir: /workspace/workspace/mingdong/data/amphiondata/opensource-label-20261201
+    snapshot_date: '2026-12-03'

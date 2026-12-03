@@ -822,10 +822,10 @@ LibriSpeech 混合的目标说话人数据
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [seamless_interaction@hf-ba9e212ab927](../../catalog/seamless_interaction.yaml#L1) | 250.8 | 已登记 | 没有 |
-| [seamless_interaction@train-label-v1-20261203](../../catalog/seamless_interaction.yaml#L62) | — | 未登记 | 没有 |
+| [seamless_interaction@train-label-v1-20261203](../../catalog/seamless_interaction.yaml#L61) | 104.8 | 已登记 | 没有 |
 
 - `seamless_interaction@hf-ba9e212ab927`：Meta 的 Seamless Interaction 数据集（4,000 多小时面对面双人互动），这里只下载了 dev 和 test，train 约 27 TB 没下。包括 naturalistic（自由交谈）和 improvised（按情境提示即兴对话）两类，共 719 个 WebDataset tar、808.1 GB，体积大部分是视频。每个 tar 按参与者打包：去串音后的单人 wav（48 kHz 单声道 float）、HD 视频、动作特征 npz，以及 json 里的转写和 VAD；extras/ 下另有单独打包的音频、转写、VAD、动作和视频。共 4,641 个 wav，按文件名去重后 4,439 个、250.8 小时，每个是一位参与者的单独音轨，对应 2,219 段对话（2,190 段两人都有）、289 位参与者。上游有重复：201 个 wav 在多个 tar 里出现且内容完全相同，其中 129 个同时在 dev 和 test 里，155 个同时在 improvised 和 naturalistic 里，拿来做评测要先去重。转写是自动生成的逐词对齐结果（带置信分），不是人工转写，约 95% 的 wav 有转写；抽样文本是英语。CC BY-NC 4.0
-- `seamless_interaction@train-label-v1-20261203`：Seamless Interaction dev/test 的面对面双人对话，每位参与者一条去串音音轨，上游是自动逐词转写。同名音轨去重后按对话把两条音轨对齐切窗，每人的文本用 Qwen3-ASR-1.7B 只取本人发言片段核对。门槛在试跑集上定。 构建中
+- `seamless_interaction@train-label-v1-20261203`：Seamless Interaction 的 dev/test（naturalistic、improvised）面对面英语双人对话，每位参与者一条已去串音的音轨，上游是自动逐词转写（不是人工）。同名音轨去重后转成 16 kHz FLAC（版本目录 audio16k/，4,290 条）。7 段对话两条音轨都是空文件；136 段有一方没有任何上游转写，其中不少音轨明显有人声，整段跳过。其余 2,002 段在两人都不说话的停顿处切 30–120 秒窗口，每条音轨只取本人发言片段拼接后用 Qwen3-ASR-1.7B 转写比对，窗口内总编辑数 / 参照词数 ≤30% 保留：3,881 窗 / 104.84 h；拒 192 窗 / 4.89 h，抽 20 条看约 13 条是两轨互相串音、上游把对方的话写进本人轨，约 4 条整窗只有零星附和，约 2 条误杀。说话人按音轨定。664 条源音轨本身有削波（峰值 1.0，削波样本中位 0.005%），未处理。文本按规则 2 标点集合确定性规整
 - 含派生版本（与源数据可能重叠）
 
 ### singapore_english
