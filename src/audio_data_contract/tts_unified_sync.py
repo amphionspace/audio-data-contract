@@ -237,8 +237,8 @@ def release_entry(data_root: Path, dataset_id: str, release_id: str) -> dict:
             "date": REMOVED_DATE,
             "reason": (
                 "本地 Lance 数据已删除（给 ASR 腾空间），只留 manifest.json；完整发布在 COS "
-                f"{MIRROR}/{UNIFIED}/datasets/{dataset_id}/{release_id}/，"
-                "按 docs/guides/cos-mirror.md 用 ab pull 和 cos_mirror.py unpack 恢复后才能读取"
+                f"{MIRROR}/{UNIFIED}/datasets/{dataset_id}/{release_id}/（归档存储，先解冻），"
+                "按 docs/guides/cos-mirror.md 恢复后才能读取"
             ),
         }
     return {

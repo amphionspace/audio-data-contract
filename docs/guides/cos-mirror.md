@@ -85,4 +85,15 @@ $AB_PY scripts/cos_mirror.py unpack datasets/emilia2 --target /data/datasets/emi
 
 一个目录里可能两种都有，两条命令都要跑。完整规则和命令见 [skills/cos-pack-sync/SKILL.md](../../skills/cos-pack-sync/SKILL.md)。
 
+### DATA-TTS-UNIFIED 是归档存储
+
+桶的生命周期规则把 `audio-data-contract/DATA-TTS-UNIFIED/datasets/` 下的对象（包括 `.packed/` 的分片和索引）在上传 7 天后转为归档存储（ARCHIVE）。直接读取会报 `InvalidObjectState`，`ab pull`、`unpack` 和 `push` 核对打包目录都会失败。先逐个对象解冻，解冻期内再拉取：
+
+```python
+client.restore_object(Bucket=bucket, Key=key,
+                      RestoreRequest={"Days": 3, "CASJobParameters": {"Tier": "Standard"}})
+```
+
+`client` 取法同 `cos_mirror.py` 的 `connect()`。`Expedited` 1–5 分钟，`Standard` 3–5 小时，`Bulk` 5–12 小时，越快越贵；`head_object` 的 `x-cos-restore` 显示 `ongoing-request="false"` 即可读。2026-12-03 起有 15 个 TTS 发布的本地 Lance 数据已删除，只在这里有副本，即 catalog 里带 `retired` 的 `tts-unified-v0.1` 版本。
+
 拉到 `<目标>/` 下保持同样的相对路径后，目录结构和本机 `/workspace/data/` 一致。Lhotse 清单和音频索引里写的是本机绝对路径（`/workspace/data/...`），换机器使用时把这个前缀换成 `<目标>/`；`roots.json` 中的根目录同样替换。

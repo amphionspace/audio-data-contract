@@ -457,7 +457,7 @@
       description: 音频编码字节存放在 Lance 表内；原始划分在 metadata_json.original_split，统一输出全部为 train。ASR 用 tts_lance.iter_asr_samples（tts-asr-rules/v1）读取，会排除原始 dev/test 等。
       retired:
         date: '2026-12-03'
-        reason: 本地 Lance 数据已删除（给 ASR 腾空间），只留 manifest.json；完整发布在 COS amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/emilia_nv/v0.1/，按 docs/guides/cos-mirror.md 用 ab pull 和 cos_mirror.py unpack 恢复后才能读取
+        reason: 本地 Lance 数据已删除（给 ASR 腾空间），只留 manifest.json；完整发布在 COS amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/emilia_nv/v0.1/（归档存储，先解冻），按 docs/guides/cos-mirror.md 恢复后才能读取
   - schema_version: dataset-catalog/2.0
     dataset_id: emilia_yodas
     version: tts-unified-v0.1
@@ -682,7 +682,7 @@
       description: 音频编码字节存放在 Lance 表内；原始划分在 metadata_json.original_split，统一输出全部为 train。ASR 用 tts_lance.iter_asr_samples（tts-asr-rules/v1）读取，会排除原始 dev/test 等。
       retired:
         date: '2026-12-03'
-        reason: 本地 Lance 数据已删除（给 ASR 腾空间），只留 manifest.json；完整发布在 COS amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/flexivoice/v0.1/，按 docs/guides/cos-mirror.md 用 ab pull 和 cos_mirror.py unpack 恢复后才能读取
+        reason: 本地 Lance 数据已删除（给 ASR 腾空间），只留 manifest.json；完整发布在 COS amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/flexivoice/v0.1/（归档存储，先解冻），按 docs/guides/cos-mirror.md 恢复后才能读取
   - schema_version: dataset-catalog/2.0
     dataset_id: galgame
     version: tts-unified-v0.1
@@ -727,7 +727,7 @@
           content: source
       retired:
         date: '2026-12-03'
-        reason: 本地 Lance 数据已删除（给 ASR 腾空间），只留 manifest.json；完整发布在 COS amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/galgame/v0.1/，按 docs/guides/cos-mirror.md 用 ab pull 和 cos_mirror.py unpack 恢复后才能读取
+        reason: 本地 Lance 数据已删除（给 ASR 腾空间），只留 manifest.json；完整发布在 COS amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/galgame/v0.1/（归档存储，先解冻），按 docs/guides/cos-mirror.md 恢复后才能读取
   - schema_version: dataset-catalog/2.0
     dataset_id: genshin_voice
     version: tts-unified-v0.1
@@ -819,7 +819,7 @@
           content: source
       retired:
         date: '2026-12-03'
-        reason: 本地 Lance 数据已删除（给 ASR 腾空间），只留 manifest.json；完整发布在 COS amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/genshin_voice/v0.1/，按 docs/guides/cos-mirror.md 用 ab pull 和 cos_mirror.py unpack 恢复后才能读取
+        reason: 本地 Lance 数据已删除（给 ASR 腾空间），只留 manifest.json；完整发布在 COS amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/genshin_voice/v0.1/（归档存储，先解冻），按 docs/guides/cos-mirror.md 恢复后才能读取
   - schema_version: dataset-catalog/2.0
     dataset_id: hifitts
     version: tts-unified-v0.1
@@ -866,7 +866,7 @@
       asr_notes: 有声书原文；须排除 original_split=dev/test
       retired:
         date: '2026-12-03'
-        reason: 本地 Lance 数据已删除（给 ASR 腾空间），只留 manifest.json；完整发布在 COS amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/hifitts/v0.1/，按 docs/guides/cos-mirror.md 用 ab pull 和 cos_mirror.py unpack 恢复后才能读取
+        reason: 本地 Lance 数据已删除（给 ASR 腾空间），只留 manifest.json；完整发布在 COS amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/hifitts/v0.1/（归档存储，先解冻），按 docs/guides/cos-mirror.md 恢复后才能读取
   - schema_version: dataset-catalog/2.0
     dataset_id: hifitts2
     version: tts-unified-v0.1
@@ -932,7 +932,7 @@
       asr_notes: 有声书原文；须排除 dev_*/test_* 划分
       retired:
         date: '2026-12-03'
-        reason: 本地 Lance 数据已删除（给 ASR 腾空间），只留 manifest.json；完整发布在 COS amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/hifitts2/v0.1/，按 docs/guides/cos-mirror.md 用 ab pull 和 cos_mirror.py unpack 恢复后才能读取
+        reason: 本地 Lance 数据已删除（给 ASR 腾空间），只留 manifest.json；完整发布在 COS amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/hifitts2/v0.1/（归档存储，先解冻），按 docs/guides/cos-mirror.md 恢复后才能读取
   - schema_version: dataset-catalog/2.0
     dataset_id: libriheavy
     version: tts-unified-v0.1
@@ -976,7 +976,7 @@
       asr_notes: 书本原文（带大小写和标点），text_variants 另有 source_asr；超过 30 秒的约 44 万条需切分或过滤
       retired:
         date: '2026-12-03'
-        reason: 本地 Lance 数据已删除（给 ASR 腾空间），只留 manifest.json；完整发布在 COS amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/libriheavy/v0.1/，按 docs/guides/cos-mirror.md 用 ab pull 和 cos_mirror.py unpack 恢复后才能读取
+        reason: 本地 Lance 数据已删除（给 ASR 腾空间），只留 manifest.json；完整发布在 COS amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/libriheavy/v0.1/（归档存储，先解冻），按 docs/guides/cos-mirror.md 恢复后才能读取
   - schema_version: dataset-catalog/2.0
     dataset_id: libritts_r
     version: tts-unified-v0.1
@@ -1023,7 +1023,7 @@
       asr_notes: 须排除 dev/test（来自 LibriSpeech dev/test，会污染 LibriSpeech 评测）；音频经修复增强
       retired:
         date: '2026-12-03'
-        reason: 本地 Lance 数据已删除（给 ASR 腾空间），只留 manifest.json；完整发布在 COS amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/libritts_r/v0.1/，按 docs/guides/cos-mirror.md 用 ab pull 和 cos_mirror.py unpack 恢复后才能读取
+        reason: 本地 Lance 数据已删除（给 ASR 腾空间），只留 manifest.json；完整发布在 COS amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/libritts_r/v0.1/（归档存储，先解冻），按 docs/guides/cos-mirror.md 恢复后才能读取
   - schema_version: dataset-catalog/2.0
     dataset_id: ljspeech
     version: tts-unified-v0.1
@@ -1119,7 +1119,7 @@
       asr_notes: 须排除 valid/test（与 MLS 评测集相同）；音频经 Sidon 修复
       retired:
         date: '2026-12-03'
-        reason: 本地 Lance 数据已删除（给 ASR 腾空间），只留 manifest.json；完整发布在 COS amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/mls_sidon/v0.1/，按 docs/guides/cos-mirror.md 用 ab pull 和 cos_mirror.py unpack 恢复后才能读取
+        reason: 本地 Lance 数据已删除（给 ASR 腾空间），只留 manifest.json；完整发布在 COS amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/mls_sidon/v0.1/（归档存储，先解冻），按 docs/guides/cos-mirror.md 恢复后才能读取
   - schema_version: dataset-catalog/2.0
     dataset_id: nonverbalspeech38k
     version: tts-unified-v0.1
@@ -1182,7 +1182,7 @@
       description: 音频编码字节存放在 Lance 表内；原始划分在 metadata_json.original_split，统一输出全部为 train。ASR 用 tts_lance.iter_asr_samples（tts-asr-rules/v1）读取，会排除原始 dev/test 等。
       retired:
         date: '2026-12-03'
-        reason: 本地 Lance 数据已删除（给 ASR 腾空间），只留 manifest.json；完整发布在 COS amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/nonverbalspeech38k/v0.1/，按 docs/guides/cos-mirror.md 用 ab pull 和 cos_mirror.py unpack 恢复后才能读取
+        reason: 本地 Lance 数据已删除（给 ASR 腾空间），只留 manifest.json；完整发布在 COS amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/nonverbalspeech38k/v0.1/（归档存储，先解冻），按 docs/guides/cos-mirror.md 恢复后才能读取
   - schema_version: dataset-catalog/2.0
     dataset_id: nonverbaltts
     version: tts-unified-v0.1
@@ -1303,7 +1303,7 @@
       description: 音频编码字节存放在 Lance 表内；原始划分在 metadata_json.original_split，统一输出全部为 train。ASR 用 tts_lance.iter_asr_samples（tts-asr-rules/v1）读取，会排除原始 dev/test 等。
       retired:
         date: '2026-12-03'
-        reason: 本地 Lance 数据已删除（给 ASR 腾空间），只留 manifest.json；完整发布在 COS amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/smiip_nv/v0.1/，按 docs/guides/cos-mirror.md 用 ab pull 和 cos_mirror.py unpack 恢复后才能读取
+        reason: 本地 Lance 数据已删除（给 ASR 腾空间），只留 manifest.json；完整发布在 COS amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/smiip_nv/v0.1/（归档存储，先解冻），按 docs/guides/cos-mirror.md 恢复后才能读取
   - schema_version: dataset-catalog/2.0
     dataset_id: starrail_voice
     version: tts-unified-v0.1
@@ -1397,7 +1397,7 @@
         - en/ja/ko 配音约 94% 配的是中文文本（en 中文 78,864 条、英文 4,786 条），疑为接入时各语言共用了中文台词；待 tts-data-pipeline 修复，本仓库不改，ASR 规则按 script_mismatch 排除
       retired:
         date: '2026-12-03'
-        reason: 本地 Lance 数据已删除（给 ASR 腾空间），只留 manifest.json；完整发布在 COS amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/starrail_voice/v0.1/，按 docs/guides/cos-mirror.md 用 ab pull 和 cos_mirror.py unpack 恢复后才能读取
+        reason: 本地 Lance 数据已删除（给 ASR 腾空间），只留 manifest.json；完整发布在 COS amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/starrail_voice/v0.1/（归档存储，先解冻），按 docs/guides/cos-mirror.md 恢复后才能读取
   - schema_version: dataset-catalog/2.0
     dataset_id: ts004
     version: tts-unified-v0.1
@@ -1524,7 +1524,7 @@
       asr_notes: 来自 WenetSpeech 的弱标注，建议做置信度或双模型一致性过滤
       retired:
         date: '2026-12-03'
-        reason: 本地 Lance 数据已删除（给 ASR 腾空间），只留 manifest.json；完整发布在 COS amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/wenetspeech4tts/v0.1/，按 docs/guides/cos-mirror.md 用 ab pull 和 cos_mirror.py unpack 恢复后才能读取
+        reason: 本地 Lance 数据已删除（给 ASR 腾空间），只留 manifest.json；完整发布在 COS amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/wenetspeech4tts/v0.1/（归档存储，先解冻），按 docs/guides/cos-mirror.md 恢复后才能读取
   - schema_version: dataset-catalog/2.0
     dataset_id: wutheringwaves
     version: tts-unified-v0.1
@@ -1616,7 +1616,7 @@
           content: source
       retired:
         date: '2026-12-03'
-        reason: 本地 Lance 数据已删除（给 ASR 腾空间），只留 manifest.json；完整发布在 COS amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/wutheringwaves/v0.1/，按 docs/guides/cos-mirror.md 用 ab pull 和 cos_mirror.py unpack 恢复后才能读取
+        reason: 本地 Lance 数据已删除（给 ASR 腾空间），只留 manifest.json；完整发布在 COS amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/wutheringwaves/v0.1/（归档存储，先解冻），按 docs/guides/cos-mirror.md 恢复后才能读取
   - schema_version: dataset-catalog/2.0
     dataset_id: zenless_voice
     version: tts-unified-v0.1
@@ -1708,4 +1708,4 @@
           content: source
       retired:
         date: '2026-12-03'
-        reason: 本地 Lance 数据已删除（给 ASR 腾空间），只留 manifest.json；完整发布在 COS amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/zenless_voice/v0.1/，按 docs/guides/cos-mirror.md 用 ab pull 和 cos_mirror.py unpack 恢复后才能读取
+        reason: 本地 Lance 数据已删除（给 ASR 腾空间），只留 manifest.json；完整发布在 COS amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/zenless_voice/v0.1/（归档存储，先解冻），按 docs/guides/cos-mirror.md 恢复后才能读取
