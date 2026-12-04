@@ -76,6 +76,7 @@
     filter_rules: consensus-v8 (clean-v1-20261114)
     text: pt-v1 punctuation teacher (written_punctuation_pt, amphiondata-pt 7fef8b8), words unchanged
   provenance:
+    superseded_by: coraa@pt-train-v3-20261204
     preparation_status: prepared
     owner: mingdong
     description: 'CORAA ASR v1.1 训练版本（巴西葡语口语：ALIP、C-ORAL-BRASIL、NURC-Recife、SP2010、TEDx）。原转写全小写、没有标点，由 pt-v1 的标点老师（Qwen3.8-27B，amphiondata
@@ -170,6 +171,7 @@
     filter_rules: consensus-v8 (clean-v1-20261114)
     text: clean input text, prepare_text.tidy
   provenance:
+    superseded_by: coraa_mupe@pt-train-v3-20261204
     preparation_status: prepared
     owner: mingdong
     description: 'CORAA-MUPE 训练版本（巴西葡语口述史访谈，自带标点和大小写）。Qwen3-ASR-1.7B + whisper-large-v3 双引擎清洗沿用 2026-11-14 的 clean-v1-20261114（consensus-v8，Qwen
@@ -261,6 +263,7 @@
     filter_rules: consensus-v8 (clean-v1-20261114)
     text: clean input text, prepare_text.tidy
   provenance:
+    superseded_by: coraa_nurc_sp@pt-train-v3-20261204
     preparation_status: prepared
     owner: mingdong
     description: 'CORAA NURC-SP 训练版本（圣保罗城市口语档案，1970–90 年代录音，自带标点和大小写）。Qwen3-ASR-1.7B + whisper-large-v3 双引擎清洗沿用 2026-11-14
@@ -365,6 +368,7 @@
     filter_rules: consensus-v8 (clean-v1-20261114)
     text: clean input text, prepare_text.tidy
   provenance:
+    superseded_by: mtedx@pt-train-v3-20261204
     preparation_status: prepared
     owner: mingdong
     description: 'mTEDx pt 训练版本（TEDx 演讲，自带标点和大小写）。CORAA v1.1 的 TEDx 部分与 mTEDx pt 有 60 个演讲重合（同一音频两份转写），两者同用时这部分会重复。Qwen3-ASR-1.7B
@@ -457,6 +461,7 @@
     filter_rules: consensus-v8 (clean-v1-20261114)
     text: clean input text, prepare_text.tidy
   provenance:
+    superseded_by: yodas_granary_es_pt@pt-train-v3-20261204
     preparation_status: prepared
     owner: mingdong
     description: 'YODAS-Granary pt000 训练版本（YouTube 字幕句，自带标点和大小写）。Qwen3-ASR-1.7B + whisper-large-v3 双引擎清洗沿用 2026-11-14 的 clean-v1-20261114（consensus-v8，Qwen
@@ -568,6 +573,7 @@
     text: Emilia2 transcript, prepare_text.tidy
     audio: 44.1 kHz -> 16 kHz FLAC PCM_16
   provenance:
+    superseded_by: emilia2@pt-train-v3-20261204
     preparation_status: prepared
     owner: mingdong
     description: Emilia2 葡萄牙语训练版本：emilia2@tts-unified-v0.1 中 language = 'pt' 的行，44.1 kHz 重采样为 16 kHz FLAC（scripts/build_emilia2_pt.py）。文本是
