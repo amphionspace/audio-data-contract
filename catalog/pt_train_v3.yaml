@@ -1,5 +1,5 @@
 # Portuguese round-3 training versions (pt-train-v3-20261204): pt-train-v2 / CV pt-train-v1 with unverified short rows and event annotations removed
-# 2026-12-04 登记（amphiondata-db）：占位 #390 转正式。
+# 2026-12-04 登记（amphiondata-db）：占位 #390 转正式（#392），同日修订补删单独成句的事件词。
 - schema_version: dataset-catalog/2.0
   dataset_id: emilia2
   version: pt-train-v3-20261204
@@ -23,19 +23,19 @@
     kind: lhotse-supervisions
     root_alias: aidc_data
     relative_path: datasets/emilia2/versions/pt-train-v3-20261204/emilia2-pt_supervisions_train.jsonl.gz
-    expected_bytes: 41459560
-    sha256: dc0ae6594b3095d2103001fa66b8a0d4bca844df7db4984d883ead51a0904490
+    expected_bytes: 41459436
+    sha256: 9d117d6e98a505e2f88e85bb508c7282f80aa9f7b74790841ee67f1c7565f59a
     metadata:
-      record_count: 404807
-      pass_count: 404807
+      record_count: 404804
+      pass_count: 404804
       rows_with_hotwords: 79360
-      rows_revised: 0
+      rows_revised: 1
   - name: revision_log
     kind: jsonl-metadata
     root_alias: aidc_data
     relative_path: datasets/emilia2/versions/pt-train-v3-20261204/revision-log.jsonl
-    expected_bytes: 3356247
-    sha256: 734068473467354d9e8f7dd4d30b535ad9a7e812ef1fa7c083dcb6827c0322ed
+    expected_bytes: 3359249
+    sha256: a72fa63686c29163911226a223f9872398f7c56b9f49b873d31d39ea1a18adce
     metadata:
       description: 每条被删或被改的行：id、action（drop / revise）、reason 或 removed、原文与新文
   - name: train_exclude_records
@@ -65,16 +65,18 @@
         exclude_records:
         - train_exclude_records
       statistics:
-        records: 404807
-        duration_hours: 467.98
+        records: 404804
+        duration_hours: 467.97
         duration_basis: sum of supervision durations of the kept rows
         source_records: 423513
         source_hours: 471.93
         dropped_records:
           too_short, no engine reads the label: 18438
           too_short, no engine reads the label (no engine result): 201
-          annotation only: 67
-        rows_revised: 0
+          annotation only after cuts: 29
+          annotation only: 38
+          too_short after cuts, no engine reads the new text: 3
+        rows_revised: 1
         rows_with_hotwords: 79360
         hotwords: 116226
         speakers: 70884
@@ -101,10 +103,14 @@
     preparation_status: prepared
     owner: mingdong
     summary: 葡语训练第三轮：去掉未核验超短句和事件标注
-    description: Emilia2 机器转写。在 emilia2@pt-train-v2-20261129 上删去 18,706 条、3.96 h，改写 0 条，保留 404,807 条 / 467.98 h。删去：清洗时因太短直接放行、没有引擎与标注完全一致的行；只剩事件标注的行；删完标注后不到
-      2 个词、又没有引擎读对的行；删完标注后与葡语评测句（≥3 词）相同的行。没有需要改写的行。评测隔离名单沿用 v2（v2 的 2 条里 1 条已被本版本删去，余 1 条，ID 已改写为本版本），训练时作 exclude_records。起因：open-audio-llm-23
-      12-04 反馈葡语第一轮训练后，模型在没有人声的片段上输出 aham、não、Riso.、(Risos) (Aplausos) 等，和这两类训练行的文本一致。录音清单沿用上一版。被删、被改的每一行见 revision_log；抽检与误杀估计见运行目录
-      README。
+    description: Emilia2 机器转写。在 emilia2@pt-train-v2-20261129 上删去 18,709 条、3.96 h，改写 1 条，保留 404,804 条 / 467.97 h。删去：清洗时因太短直接放行、没有引擎与标注完全一致的行；只剩事件标注的行；删完标注后不到
+      2 个词、又没有引擎读对的行；删完标注后与葡语评测句（≥3 词）相同的行。改写：删去括号里的事件标注（(Risos)、(Aplausos)、(Música) 等）。改过的行在 custom.text_revision 里保留原文和删掉的内容。评测隔离名单沿用
+      v2（v2 的 2 条里 1 条已被本版本删去，余 1 条，ID 已改写为本版本），训练时作 exclude_records。起因：open-audio-llm-23 12-04 反馈葡语第一轮训练后，模型在没有人声的片段上输出 aham、não、Riso.、(Risos)
+      (Aplausos) 等，和这两类训练行的文本一致。录音清单沿用上一版。被删、被改的每一行见 revision_log；抽检与误杀估计见运行目录 README。
+    revision_history:
+    - '2026-12-04 首次登记（adc #392）'
+    - 2026-12-04 同日修订，版本号不变，文件与校验值更新：补删句子中间、句首单独成句的事件词（coraa TEDx 部分的 "Obrigado. Aplausos. Música."、句首 "Música."，NURC-SP 句末
+      "ruído."，yodas 句末 "Música." 等），以及引擎也写了的单独成句的 Música / Aplausos / Risos（whisper 在音乐、掌声上会写这些词）
     source: emilia2@pt-train-v2-20261129
     run_dir: /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129
     scripts:
@@ -112,6 +118,7 @@
     - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/check_v3_1204.py
     - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/register_v3_1204.py
     - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/v3-1204/eval_v2_rule.py
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/scan_events_v3_1204.py
     eval_isolation: '改写后的文本按 v2 的规则（葡语评测句 ≥3 词）复查，相同的行已删（0 条）；check_text.py（open-audio-llm PR #175 规则，amphion-eval 内置评测集）命中
       1 条，即 train_exclude_records，见 run_dir v3-1204/eval-overlap'
 - schema_version: dataset-catalog/2.0
@@ -137,19 +144,19 @@
     kind: lhotse-supervisions
     root_alias: aidc_data
     relative_path: datasets/coraa/versions/pt-train-v3-20261204/coraa_supervisions_train.jsonl.gz
-    expected_bytes: 19269790
-    sha256: 07ddbba46776d79307e935b4fdae9d20e1acde3198a56c058698dafb0770e606
+    expected_bytes: 19275065
+    sha256: 65960fa6435ceddcc770fcf2d861dc23b504754b6b98b2e2fbfcf2e73f6e9085
     metadata:
       record_count: 356423
       pass_count: 356423
-      rows_with_hotwords: 28240
-      rows_revised: 22
+      rows_with_hotwords: 28238
+      rows_revised: 97
   - name: revision_log
     kind: jsonl-metadata
     root_alias: aidc_data
     relative_path: datasets/coraa/versions/pt-train-v3-20261204/revision-log.jsonl
-    expected_bytes: 2292340
-    sha256: 03026b1f5500987c475ca9880ee2dc906386f6532543f4381470001bb0e78336
+    expected_bytes: 2314666
+    sha256: 8c6e670159cdb6fc4a6d2c7f01f033a428ab70384b5e5df297ae52fe5d94c72c
     metadata:
       description: 每条被删或被改的行：id、action（drop / revise）、reason 或 removed、原文与新文
   - name: preparation_state
@@ -174,11 +181,12 @@
         dropped_records:
           too_short, no engine reads the label: 11351
           too_short, no engine reads the label (no engine result): 71
-          annotation only: 9
+          annotation only: 5
+          annotation only after cuts: 4
           registered v2 list (TEDx talk duplicated in mTEDx): 1827
-        rows_revised: 22
-        rows_with_hotwords: 28240
-        hotwords: 32254
+        rows_revised: 97
+        rows_with_hotwords: 28238
+        hotwords: 32252
   recipe_parameters:
     engines:
     - Qwen3-ASR-1.7B
@@ -202,10 +210,14 @@
     owner: mingdong
     summary: 葡语训练第三轮：去掉未核验超短句和事件标注
     description: CORAA v1.1（ALIP / C-ORAL / NURC-Recife / SP2010 / TEDx）人工转写。在 coraa@pt-train-v2-20261129 上删去 13,258 条、6.45
-      h，改写 22 条，保留 356,423 条 / 261.07 h。删去：清洗时因太短直接放行、没有引擎与标注完全一致的行；只剩事件标注的行；v2 已登记的与 mTEDx 重复的 TEDx 演讲 1,827 条；删完标注后不到 2
+      h，改写 97 条，保留 356,423 条 / 261.07 h。删去：清洗时因太短直接放行、没有引擎与标注完全一致的行；只剩事件标注的行；v2 已登记的与 mTEDx 重复的 TEDx 演讲 1,827 条；删完标注后不到 2
       个词、又没有引擎读对的行；删完标注后与葡语评测句（≥3 词）相同的行。改写：删去括号里的事件标注（(Risos)、(Aplausos)、(Música) 等），以及句末单独成句、引擎都没听到的标注词（如演讲结尾的 "Aplausos."）。改过的行在
       custom.text_revision 里保留原文和删掉的内容。起因：open-audio-llm-23 12-04 反馈葡语第一轮训练后，模型在没有人声的片段上输出 aham、não、Riso.、(Risos) (Aplausos)
       等，和这两类训练行的文本一致。录音清单沿用上一版。被删、被改的每一行见 revision_log；抽检与误杀估计见运行目录 README。
+    revision_history:
+    - '2026-12-04 首次登记（adc #392）'
+    - 2026-12-04 同日修订，版本号不变，文件与校验值更新：补删句子中间、句首单独成句的事件词（coraa TEDx 部分的 "Obrigado. Aplausos. Música."、句首 "Música."，NURC-SP 句末
+      "ruído."，yodas 句末 "Música." 等），以及引擎也写了的单独成句的 Música / Aplausos / Risos（whisper 在音乐、掌声上会写这些词）
     source: coraa@pt-train-v2-20261129
     run_dir: /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129
     scripts:
@@ -213,6 +225,7 @@
     - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/check_v3_1204.py
     - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/register_v3_1204.py
     - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/v3-1204/eval_v2_rule.py
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/scan_events_v3_1204.py
     eval_isolation: '改写后的文本按 v2 的规则（葡语评测句 ≥3 词）复查，相同的行已删（0 条）；check_text.py（open-audio-llm PR #175 规则，amphion-eval 内置评测集）命中
       0 条，见 run_dir v3-1204/eval-overlap'
 - schema_version: dataset-catalog/2.0
@@ -238,8 +251,8 @@
     kind: lhotse-supervisions
     root_alias: aidc_data
     relative_path: datasets/coraa_mupe/versions/pt-train-v3-20261204/coraa_mupe_supervisions_train.jsonl.gz
-    expected_bytes: 19508986
-    sha256: 970129a49e6a1864174e2d22053a123560a6a3509d7aac617b919a627d371c93
+    expected_bytes: 19508987
+    sha256: 44d82253ab7d447fcafc1e3d7b48af9ed1ae37263ac3ea14f4b89f88cab94f9f
     metadata:
       record_count: 269238
       pass_count: 269238
@@ -249,8 +262,8 @@
     kind: jsonl-metadata
     root_alias: aidc_data
     relative_path: datasets/coraa_mupe/versions/pt-train-v3-20261204/revision-log.jsonl
-    expected_bytes: 393774
-    sha256: d7e11b09a0fe6ee5e2f62ea24c9b2ac6e0c8cd58a17ea589492f3edb25fd51e0
+    expected_bytes: 393871
+    sha256: 6dc96ec0fe2ffa976ee8f95214f6d4fdf0e6c160ecaec9f36daaa6ace4ddd5d6
     metadata:
       description: 每条被删或被改的行：id、action（drop / revise）、reason 或 removed、原文与新文
   - name: preparation_state
@@ -275,7 +288,8 @@
         dropped_records:
           too_short, no engine reads the label: 2107
           too_short, no engine reads the label (no engine result): 110
-          annotation only: 5
+          annotation only: 3
+          annotation only after cuts: 2
         rows_revised: 2
         rows_with_hotwords: 38938
         hotwords: 50481
@@ -306,6 +320,10 @@
       2 个词、又没有引擎读对的行；删完标注后与葡语评测句（≥3 词）相同的行。改写：删去括号里的事件标注（(Risos)、(Aplausos)、(Música) 等），以及句末单独成句、引擎都没听到的标注词（如演讲结尾的 "Aplausos."）。改过的行在
       custom.text_revision 里保留原文和删掉的内容。起因：open-audio-llm-23 12-04 反馈葡语第一轮训练后，模型在没有人声的片段上输出 aham、não、Riso.、(Risos) (Aplausos)
       等，和这两类训练行的文本一致。录音清单沿用上一版。被删、被改的每一行见 revision_log；抽检与误杀估计见运行目录 README。
+    revision_history:
+    - '2026-12-04 首次登记（adc #392）'
+    - 2026-12-04 同日修订，版本号不变，文件与校验值更新：补删句子中间、句首单独成句的事件词（coraa TEDx 部分的 "Obrigado. Aplausos. Música."、句首 "Música."，NURC-SP 句末
+      "ruído."，yodas 句末 "Música." 等），以及引擎也写了的单独成句的 Música / Aplausos / Risos（whisper 在音乐、掌声上会写这些词）
     source: coraa_mupe@pt-train-v2-20261129
     run_dir: /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129
     scripts:
@@ -313,6 +331,7 @@
     - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/check_v3_1204.py
     - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/register_v3_1204.py
     - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/v3-1204/eval_v2_rule.py
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/scan_events_v3_1204.py
     eval_isolation: '改写后的文本按 v2 的规则（葡语评测句 ≥3 词）复查，相同的行已删（0 条）；check_text.py（open-audio-llm PR #175 规则，amphion-eval 内置评测集）命中
       0 条，见 run_dir v3-1204/eval-overlap'
 - schema_version: dataset-catalog/2.0
@@ -338,19 +357,19 @@
     kind: lhotse-supervisions
     root_alias: aidc_data
     relative_path: datasets/coraa_nurc_sp/versions/pt-train-v3-20261204/coraa_nurc_sp_supervisions_train.jsonl.gz
-    expected_bytes: 13336656
-    sha256: 0e8a798c4de35088447c4d4b1b638add91c0a8d003cf6db7f3d52adc4fca8ff5
+    expected_bytes: 13337675
+    sha256: 949cb1a0299eab9dac0b8652c178a71fc895117df68a7831e293f1a588f3d9ac
     metadata:
       record_count: 158299
       pass_count: 158299
       rows_with_hotwords: 21756
-      rows_revised: 2538
+      rows_revised: 2553
   - name: revision_log
     kind: jsonl-metadata
     root_alias: aidc_data
     relative_path: datasets/coraa_nurc_sp/versions/pt-train-v3-20261204/revision-log.jsonl
-    expected_bytes: 1303348
-    sha256: c0479ceff411ea351d756e92ef4290e623a2ec21feb7444a8653ef653b32967c
+    expected_bytes: 1307165
+    sha256: cabf2bf724b94662377fc134256efde170ced6d3f2c931c4d5a8b65bd361b5b6
     metadata:
       description: 每条被删或被改的行：id、action（drop / revise）、reason 或 removed、原文与新文
   - name: preparation_state
@@ -378,7 +397,7 @@
           revised text equals a Portuguese eval sentence (v2 eval exclusion): 5
           too_short after cuts, no engine reads the new text: 49
           annotation only: 5
-        rows_revised: 2538
+        rows_revised: 2553
         rows_with_hotwords: 21756
         hotwords: 27934
   recipe_parameters:
@@ -404,10 +423,14 @@
     owner: mingdong
     summary: 葡语训练第三轮：去掉未核验超短句和事件标注
     description: NURC-SP 人工转写（标注词不带括号：tosse、pausa、riso 等直接写在句中）。在 coraa_nurc_sp@pt-train-v2-20261129 上删去 2,758 条、0.83 h，改写
-      2,538 条，保留 158,299 条 / 218.73 h。删去：清洗时因太短直接放行、没有引擎与标注完全一致的行；只剩事件标注的行；删完标注后不到 2 个词、又没有引擎读对的行；删完标注后与葡语评测句（≥3 词）相同的行。改写：删去括号里的事件标注（(Risos)、(Aplausos)、(Música)
+      2,553 条，保留 158,299 条 / 218.73 h。删去：清洗时因太短直接放行、没有引擎与标注完全一致的行；只剩事件标注的行；删完标注后不到 2 个词、又没有引擎读对的行；删完标注后与葡语评测句（≥3 词）相同的行。改写：删去括号里的事件标注（(Risos)、(Aplausos)、(Música)
       等），以及句中引擎都没听到的不带括号标注词（tosse、pausa、riso、risada、gargalhada、suspiro 等，按引擎听到的次数删多出来的）。改过的行在 custom.text_revision 里保留原文和删掉的内容。起因：open-audio-llm-23
       12-04 反馈葡语第一轮训练后，模型在没有人声的片段上输出 aham、não、Riso.、(Risos) (Aplausos) 等，和这两类训练行的文本一致。录音清单沿用上一版。被删、被改的每一行见 revision_log；抽检与误杀估计见运行目录
       README。
+    revision_history:
+    - '2026-12-04 首次登记（adc #392）'
+    - 2026-12-04 同日修订，版本号不变，文件与校验值更新：补删句子中间、句首单独成句的事件词（coraa TEDx 部分的 "Obrigado. Aplausos. Música."、句首 "Música."，NURC-SP 句末
+      "ruído."，yodas 句末 "Música." 等），以及引擎也写了的单独成句的 Música / Aplausos / Risos（whisper 在音乐、掌声上会写这些词）
     source: coraa_nurc_sp@pt-train-v2-20261129
     run_dir: /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129
     scripts:
@@ -415,6 +438,7 @@
     - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/check_v3_1204.py
     - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/register_v3_1204.py
     - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/v3-1204/eval_v2_rule.py
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/scan_events_v3_1204.py
     eval_isolation: '改写后的文本按 v2 的规则（葡语评测句 ≥3 词）复查，相同的行已删（5 条）；check_text.py（open-audio-llm PR #175 规则，amphion-eval 内置评测集）命中
       0 条，见 run_dir v3-1204/eval-overlap'
 - schema_version: dataset-catalog/2.0
@@ -441,7 +465,7 @@
     root_alias: aidc_data
     relative_path: datasets/mtedx/versions/pt-train-v3-20261204/mtedx_pt_supervisions_train.jsonl.gz
     expected_bytes: 6458970
-    sha256: 7e34f6883e5119369495ab7712cf0ef03f17cd05aca8a055aa688ba4d75e0ebc
+    sha256: edfaac5b082c4add227dc30ae464f8d1fbc84edb180efffa28f53ca49a3a9eab
     metadata:
       record_count: 84741
       pass_count: 84741
@@ -451,8 +475,8 @@
     kind: jsonl-metadata
     root_alias: aidc_data
     relative_path: datasets/mtedx/versions/pt-train-v3-20261204/revision-log.jsonl
-    expected_bytes: 1047200
-    sha256: f6c99599e7638aeab05cbfbb86416eed9fee1200d036cd8dd59a1798f758bb9a
+    expected_bytes: 1047236
+    sha256: 50eac34f0ab3c7e9579421903272b091725ec55ee190392237f58192eca4b6d0
     metadata:
       description: 每条被删或被改的行：id、action（drop / revise）、reason 或 removed、原文与新文
   - name: preparation_state
@@ -482,7 +506,8 @@
           too_short after cuts, no engine reads the new text: 21
           too_short, no engine reads the label (no engine result): 3
           revised text equals a Portuguese eval sentence (v2 eval exclusion): 6
-          annotation only: 4
+          annotation only after cuts: 1
+          annotation only: 3
         rows_revised: 1951
         rows_with_hotwords: 15928
         hotwords: 22333
@@ -513,6 +538,10 @@
       条；删完标注后不到 2 个词、又没有引擎读对的行；删完标注后与葡语评测句（≥3 词）相同的行。改写：删去括号里的事件标注（(Risos)、(Aplausos)、(Música) 等；mTEDx 的圆括号都是标注，全部删去），以及句末单独成句、引擎都没听到的标注词（如演讲结尾的
       "Aplausos."）。改过的行在 custom.text_revision 里保留原文和删掉的内容。起因：open-audio-llm-23 12-04 反馈葡语第一轮训练后，模型在没有人声的片段上输出 aham、não、Riso.、(Risos)
       (Aplausos) 等，和这两类训练行的文本一致。录音清单沿用上一版。被删、被改的每一行见 revision_log；抽检与误杀估计见运行目录 README。
+    revision_history:
+    - '2026-12-04 首次登记（adc #392）'
+    - 2026-12-04 同日修订，版本号不变，文件与校验值更新：补删句子中间、句首单独成句的事件词（coraa TEDx 部分的 "Obrigado. Aplausos. Música."、句首 "Música."，NURC-SP 句末
+      "ruído."，yodas 句末 "Música." 等），以及引擎也写了的单独成句的 Música / Aplausos / Risos（whisper 在音乐、掌声上会写这些词）
     source: mtedx@pt-train-v2-20261129
     run_dir: /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129
     scripts:
@@ -520,6 +549,7 @@
     - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/check_v3_1204.py
     - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/register_v3_1204.py
     - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/v3-1204/eval_v2_rule.py
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/scan_events_v3_1204.py
     eval_isolation: '改写后的文本按 v2 的规则（葡语评测句 ≥3 词）复查，相同的行已删（6 条）；check_text.py（open-audio-llm PR #175 规则，amphion-eval 内置评测集）命中
       0 条，见 run_dir v3-1204/eval-overlap'
 - schema_version: dataset-catalog/2.0
@@ -545,19 +575,19 @@
     kind: lhotse-supervisions
     root_alias: aidc_data
     relative_path: datasets/yodas_granary_es_pt/versions/pt-train-v3-20261204/yodas-granary-pt_supervisions_train.jsonl.gz
-    expected_bytes: 79767039
-    sha256: 06efb1450eebde1515e2cf329cc09c04b14fb47584e236872fb9f7eef71aef87
+    expected_bytes: 79768254
+    sha256: 8a97c9182f6fafdf079e5a46212a5054658d635405b1261aafda3dc50a802310
     metadata:
       record_count: 540442
       pass_count: 540442
       rows_with_hotwords: 153437
-      rows_revised: 1
+      rows_revised: 14
   - name: revision_log
     kind: jsonl-metadata
     root_alias: aidc_data
     relative_path: datasets/yodas_granary_es_pt/versions/pt-train-v3-20261204/revision-log.jsonl
-    expected_bytes: 332620
-    sha256: 261c7a7f146d1eee73b3956b013ffbfa97b6964f51bca37b4f31fdba54ff2399
+    expected_bytes: 340552
+    sha256: dc555539612d67c4e5958dab88323fc43f2f5970993038350864f9ac80cb3623
     metadata:
       description: 每条被删或被改的行：id、action（drop / revise）、reason 或 removed、原文与新文
   - name: preparation_state
@@ -582,10 +612,11 @@
         dropped_records:
           too_short, no engine reads the label: 2102
           too_short, no engine reads the label (no engine result): 32
-          annotation only: 15
-        rows_revised: 1
+          annotation only after cuts: 13
+          annotation only: 2
+        rows_revised: 14
         rows_with_hotwords: 153437
-        hotwords: 252748
+        hotwords: 252747
   recipe_parameters:
     engines:
     - Qwen3-ASR-1.7B
@@ -608,10 +639,14 @@
     preparation_status: prepared
     owner: mingdong
     summary: 葡语训练第三轮：去掉未核验超短句和事件标注
-    description: YODAS-Granary 葡语字幕。在 yodas_granary_es_pt@pt-train-v2-20261129 上删去 2,149 条、0.45 h，改写 1 条，保留 540,442 条 / 1201.44
+    description: YODAS-Granary 葡语字幕。在 yodas_granary_es_pt@pt-train-v2-20261129 上删去 2,149 条、0.45 h，改写 14 条，保留 540,442 条 / 1201.44
       h。删去：清洗时因太短直接放行、没有引擎与标注完全一致的行；只剩事件标注的行；删完标注后不到 2 个词、又没有引擎读对的行；删完标注后与葡语评测句（≥3 词）相同的行。改写：删去括号里的事件标注（(Risos)、(Aplausos)、(Música)
       等），以及句末单独成句、引擎都没听到的标注词（如演讲结尾的 "Aplausos."）。改过的行在 custom.text_revision 里保留原文和删掉的内容。起因：open-audio-llm-23 12-04 反馈葡语第一轮训练后，模型在没有人声的片段上输出
       aham、não、Riso.、(Risos) (Aplausos) 等，和这两类训练行的文本一致。录音清单沿用上一版。被删、被改的每一行见 revision_log；抽检与误杀估计见运行目录 README。
+    revision_history:
+    - '2026-12-04 首次登记（adc #392）'
+    - 2026-12-04 同日修订，版本号不变，文件与校验值更新：补删句子中间、句首单独成句的事件词（coraa TEDx 部分的 "Obrigado. Aplausos. Música."、句首 "Música."，NURC-SP 句末
+      "ruído."，yodas 句末 "Música." 等），以及引擎也写了的单独成句的 Música / Aplausos / Risos（whisper 在音乐、掌声上会写这些词）
     source: yodas_granary_es_pt@pt-train-v2-20261129
     run_dir: /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129
     scripts:
@@ -619,6 +654,7 @@
     - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/check_v3_1204.py
     - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/register_v3_1204.py
     - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/v3-1204/eval_v2_rule.py
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/scan_events_v3_1204.py
     eval_isolation: '改写后的文本按 v2 的规则（葡语评测句 ≥3 词）复查，相同的行已删（0 条）；check_text.py（open-audio-llm PR #175 规则，amphion-eval 内置评测集）命中
       0 条，见 run_dir v3-1204/eval-overlap'
 - schema_version: dataset-catalog/2.0
@@ -644,7 +680,7 @@
     root_alias: aidc_data
     relative_path: datasets/common_voice_pt/versions/pt-train-v3-20261204/cv27-pt_supervisions_train.jsonl.gz
     expected_bytes: 4431340
-    sha256: 1a9e39086f4c78b425b29ad78da59ad35a38d246315c819b3d343c21788d0462
+    sha256: 2ae2b960659cc8b48bc13a82b6741e89081132899fa0f589b26855149e09c605
     metadata:
       record_count: 81960
       pass_count: 81960
@@ -707,6 +743,10 @@
     description: Common Voice 朗读提示句。文本和行数与 common_voice_pt@pt-train-v1-20261117 相同，只给 2,459 条清洗时因太短直接放行、没有引擎读对的行标上 custom.short_unverified
       = true（朗读提示句，读不对的多是地名，如 Bertolínia、Xambioá；训练配方可按标记排除）。括号是朗读原文，不动。起因：open-audio-llm-23 12-04 反馈葡语第一轮训练后，模型在没有人声的片段上输出
       aham、não、Riso.、(Risos) (Aplausos) 等，和这两类训练行的文本一致。录音清单沿用上一版。被删、被改的每一行见 revision_log；抽检与误杀估计见运行目录 README。
+    revision_history:
+    - '2026-12-04 首次登记（adc #392）'
+    - 2026-12-04 同日修订，版本号不变，文件与校验值更新：补删句子中间、句首单独成句的事件词（coraa TEDx 部分的 "Obrigado. Aplausos. Música."、句首 "Música."，NURC-SP 句末
+      "ruído."，yodas 句末 "Música." 等），以及引擎也写了的单独成句的 Música / Aplausos / Risos（whisper 在音乐、掌声上会写这些词）
     source: common_voice_pt@pt-train-v1-20261117
     run_dir: /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129
     scripts:
@@ -714,5 +754,6 @@
     - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/check_v3_1204.py
     - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/register_v3_1204.py
     - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/v3-1204/eval_v2_rule.py
+    - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/scan_events_v3_1204.py
     eval_isolation: '文本未改，沿用 pt-train-v1 的隔离（已去掉 CV 27.0 与 17.0 dev/test 的说话人和句子）；按 v2 的 ≥3 词规则另有 74 条与葡语评测句相同，多是常用短句（Foi
       muito legal.、Pelo amor de Deus!），v1 起就在，未处理；check_text.py（open-audio-llm PR #175 规则，≥6 词）命中 0 条，见 run_dir v3-1204/eval-overlap'
