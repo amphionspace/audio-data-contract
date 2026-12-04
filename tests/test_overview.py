@@ -272,7 +272,9 @@ def test_cos_column_reads_backups_and_declared_copies():
     def row(family):
         return next(line for line in rendered.splitlines() if line.startswith(f"| [{family}]("))
 
-    assert row("3dspeaker").endswith("| 快照 20260914 |")
+    assert row("3dspeaker").endswith(
+        "| 快照 20260914、`备份桶:audio-data-contract/datasets/3dspeaker/` |"
+    )
     assert "`TTS 桶:HiFiTTS/`（原始数据）" in row("hifitts")
     assert row("fsd50k").endswith("| `备份桶:audio-data-contract/datasets/noise_open/` |")
     versions = render_data_versions(ROOT / "catalog", ROOT / "views")
