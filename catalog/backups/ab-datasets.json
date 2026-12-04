@@ -5,9 +5,29 @@
       "alias": "asr_babble_bench",
       "synced": "2026-11-27"
     },
+    "asr_babble_bench@id-v1-20261203": {
+      "alias": "asr_babble_bench",
+      "synced": "2026-12-04"
+    },
+    "asr_babble_bench@ja-v1-20261203": {
+      "alias": "asr_babble_bench",
+      "synced": "2026-12-04"
+    },
+    "asr_babble_bench@ko-v1-20261203": {
+      "alias": "asr_babble_bench",
+      "synced": "2026-12-04"
+    },
     "asr_babble_bench@pt-v1-20261117": {
       "alias": "asr_babble_bench",
       "synced": "2026-11-18"
+    },
+    "asr_babble_bench@ru-v1-20261203": {
+      "alias": "asr_babble_bench",
+      "synced": "2026-12-04"
+    },
+    "asr_babble_bench@th-v1-20261203": {
+      "alias": "asr_babble_bench",
+      "synced": "2026-12-04"
     },
     "asr_babble_bench@v1-20261023": {
       "alias": "asr_babble_bench",
@@ -125,9 +145,29 @@
       "alias": "ts_asr_benchmark",
       "synced": "2026-11-01"
     },
+    "ts_asr_benchmark@id-v1-20261203": {
+      "alias": "ts_asr_benchmark",
+      "synced": "2026-12-04"
+    },
+    "ts_asr_benchmark@ja-v1-20261203": {
+      "alias": "ts_asr_benchmark",
+      "synced": "2026-12-04"
+    },
+    "ts_asr_benchmark@ko-v1-20261203": {
+      "alias": "ts_asr_benchmark",
+      "synced": "2026-12-04"
+    },
     "ts_asr_benchmark@pt-v1-20261117": {
       "alias": "ts_asr_benchmark",
       "synced": "2026-11-18"
+    },
+    "ts_asr_benchmark@ru-v1-20261203": {
+      "alias": "ts_asr_benchmark",
+      "synced": "2026-12-04"
+    },
+    "ts_asr_benchmark@th-v1-20261203": {
+      "alias": "ts_asr_benchmark",
+      "synced": "2026-12-04"
     },
     "ts_asr_benchmark@v1-20261013": {
       "alias": "ts_asr_benchmark",
@@ -149,9 +189,25 @@
       "alias": "ts_asr_crosslingual",
       "synced": "2026-11-27"
     },
+    "ts_asr_crosslingual@id-v1-20261203": {
+      "alias": "ts_asr_crosslingual",
+      "synced": "2026-12-04"
+    },
+    "ts_asr_crosslingual@ja-v1-20261203": {
+      "alias": "ts_asr_crosslingual",
+      "synced": "2026-12-04"
+    },
     "ts_asr_crosslingual@pt-v1-20261117": {
       "alias": "ts_asr_crosslingual",
       "synced": "2026-11-18"
+    },
+    "ts_asr_crosslingual@ru-v1-20261203": {
+      "alias": "ts_asr_crosslingual",
+      "synced": "2026-12-04"
+    },
+    "ts_asr_crosslingual@th-v1-20261203": {
+      "alias": "ts_asr_crosslingual",
+      "synced": "2026-12-04"
     },
     "ts_asr_dev@v1-20261017": {
       "alias": "ts_asr_dev",
@@ -165,9 +221,29 @@
       "alias": "ts_asr_farfield",
       "synced": "2026-11-01"
     },
+    "ts_asr_farfield@id-v1-20261203": {
+      "alias": "ts_asr_farfield",
+      "synced": "2026-12-04"
+    },
+    "ts_asr_farfield@ja-v1-20261203": {
+      "alias": "ts_asr_farfield",
+      "synced": "2026-12-04"
+    },
+    "ts_asr_farfield@ko-v1-20261203": {
+      "alias": "ts_asr_farfield",
+      "synced": "2026-12-04"
+    },
     "ts_asr_farfield@pt-v1-20261117": {
       "alias": "ts_asr_farfield",
       "synced": "2026-11-18"
+    },
+    "ts_asr_farfield@ru-v1-20261203": {
+      "alias": "ts_asr_farfield",
+      "synced": "2026-12-04"
+    },
+    "ts_asr_farfield@th-v1-20261203": {
+      "alias": "ts_asr_farfield",
+      "synced": "2026-12-04"
     },
     "ts_asr_farfield@v1-20261014": {
       "alias": "ts_asr_farfield",
@@ -185,9 +261,29 @@
       "alias": "ts_asr_handover",
       "synced": "2026-11-01"
     },
+    "ts_asr_handover@id-v1-20261203": {
+      "alias": "ts_asr_handover",
+      "synced": "2026-12-04"
+    },
+    "ts_asr_handover@ja-v1-20261203": {
+      "alias": "ts_asr_handover",
+      "synced": "2026-12-04"
+    },
+    "ts_asr_handover@ko-v1-20261203": {
+      "alias": "ts_asr_handover",
+      "synced": "2026-12-04"
+    },
     "ts_asr_handover@pt-v1-20261117": {
       "alias": "ts_asr_handover",
       "synced": "2026-11-18"
+    },
+    "ts_asr_handover@ru-v1-20261203": {
+      "alias": "ts_asr_handover",
+      "synced": "2026-12-04"
+    },
+    "ts_asr_handover@th-v1-20261203": {
+      "alias": "ts_asr_handover",
+      "synced": "2026-12-04"
     },
     "ts_asr_handover@v1-20261020": {
       "alias": "ts_asr_handover",
@@ -237,9 +333,29 @@
       "alias": "ts_asr_noise",
       "synced": "2026-11-01"
     },
+    "ts_asr_noise@id-v1-20261203": {
+      "alias": "ts_asr_noise",
+      "synced": "2026-12-04"
+    },
+    "ts_asr_noise@ja-v1-20261203": {
+      "alias": "ts_asr_noise",
+      "synced": "2026-12-04"
+    },
+    "ts_asr_noise@ko-v1-20261203": {
+      "alias": "ts_asr_noise",
+      "synced": "2026-12-04"
+    },
     "ts_asr_noise@pt-v1-20261117": {
       "alias": "ts_asr_noise",
       "synced": "2026-11-18"
+    },
+    "ts_asr_noise@ru-v1-20261203": {
+      "alias": "ts_asr_noise",
+      "synced": "2026-12-04"
+    },
+    "ts_asr_noise@th-v1-20261203": {
+      "alias": "ts_asr_noise",
+      "synced": "2026-12-04"
     },
     "ts_asr_noise@v1-20261013": {
       "alias": "ts_asr_noise",
@@ -301,9 +417,29 @@
       "alias": "ts_asr_shortseg",
       "synced": "2026-11-01"
     },
+    "ts_asr_shortseg@id-v1-20261203": {
+      "alias": "ts_asr_shortseg",
+      "synced": "2026-12-04"
+    },
+    "ts_asr_shortseg@ja-v1-20261203": {
+      "alias": "ts_asr_shortseg",
+      "synced": "2026-12-04"
+    },
+    "ts_asr_shortseg@ko-v1-20261203": {
+      "alias": "ts_asr_shortseg",
+      "synced": "2026-12-04"
+    },
     "ts_asr_shortseg@pt-v1-20261117": {
       "alias": "ts_asr_shortseg",
       "synced": "2026-11-18"
+    },
+    "ts_asr_shortseg@ru-v1-20261203": {
+      "alias": "ts_asr_shortseg",
+      "synced": "2026-12-04"
+    },
+    "ts_asr_shortseg@th-v1-20261203": {
+      "alias": "ts_asr_shortseg",
+      "synced": "2026-12-04"
     },
     "ts_asr_shortseg@v1-20261017": {
       "alias": "ts_asr_shortseg",
@@ -321,9 +457,29 @@
       "alias": "ts_asr_singing",
       "synced": "2026-11-01"
     },
+    "ts_asr_singing@id-v1-20261203": {
+      "alias": "ts_asr_singing",
+      "synced": "2026-12-04"
+    },
+    "ts_asr_singing@ja-v1-20261203": {
+      "alias": "ts_asr_singing",
+      "synced": "2026-12-04"
+    },
+    "ts_asr_singing@ko-v1-20261203": {
+      "alias": "ts_asr_singing",
+      "synced": "2026-12-04"
+    },
     "ts_asr_singing@pt-v1-20261117": {
       "alias": "ts_asr_singing",
       "synced": "2026-11-18"
+    },
+    "ts_asr_singing@ru-v1-20261203": {
+      "alias": "ts_asr_singing",
+      "synced": "2026-12-04"
+    },
+    "ts_asr_singing@th-v1-20261203": {
+      "alias": "ts_asr_singing",
+      "synced": "2026-12-04"
     },
     "ts_asr_singing@v1-20261017": {
       "alias": "ts_asr_singing",
