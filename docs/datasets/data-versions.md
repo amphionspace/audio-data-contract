@@ -2785,7 +2785,7 @@ CS-Dialogue 对话中的中英混说语句
 
 - `emilia2@ar-train-v1-20261128`：Emilia2 阿拉伯语训练版本：emilia2@tts-unified-v0.1 中 language = 'ar' 的行（tts-asr-rules/v1 读取，排除原始 dev/test 等），44.1 kHz 重采样为 16 kHz FLAC。文本是 Emilia2 自带的机器转写，与 Qwen3-ASR-1.7B 的输出高度一致（试跑 3,000 条规整后完全相同 77%，whisper-large-v3 41%），实质是 Qwen3-ASR 的伪标签，宜单独定权重。去掉阿拉伯语评测集（ar-eval-v1-20261127）的 Common Voice 24.0 / 17.0 dev+test 说话人（1,081 人），以及去元音符号、统一 alef / ya / ta marbuta、去标点后与评测句相同的句子（37,204 句：CV 24.0 dev/test、MGB-2 dev/test、FLEURS test、Casablanca、CV 17.0 test）；时长 0.3–30 秒。Qwen3-ASR-1.7B + whisper-large-v3 双引擎清洗（consensus-v9：阿拉伯语按 AmphionEval 原生打分口径统一写法后再比较），先抽样试跑、看过被拒样本；双引擎里只有 whisper 是独立的校验。训练文本 ar-v1：去元音符号与延长符、东阿拉伯数字改西式、阿拉伯标点（، ؛ ؟）且句末有标点，与 AmphionEval 原生打分口径一致；含波斯 / 乌尔都字母的行（ar-4）和含阿拉伯、拉丁以外文字的行（ar-5）去掉。保留 10,366,492 句 / 8333.71 h（源 10,412,946 句 / 8376.18 h）。许可：发布方没有写明（emilia2@tts-unified-v0.1 未登记许可）；用户 2026-11-28 决定使用，风险自担。只含清洗通过的行；custom.hotwords 是 Qwen3.8-27B 标的热词（1,942,171 句有），custom.source_text 是规整前的原文。规则、试跑与质检见 run_dir README 和 finalize-v2.json
 - `emilia2@extracted-enzh-flac16k-20261012`：基于 extracted-enzh-20261012 的 dialog 和 long（standalone short 已在 emilia2@tts-unified-v0.1 中，不转）：每个 m4a 用与 DATA-TTS-UNIFIED Emilia2 接入相同的 FFmpeg 7.0.2 静态版完整解码（应用 edit list）， soxr 重采样到 16 kHz 单声道，按 round(gain*x*32768) 量化为 FLAC PCM16，峰值超出时整条降增益、不削波，写后逐样本回读核对。 目的：训练读取可随机跳转、不依赖 ffmpeg（原 m4a 读一个 120 秒窗口需 1–5 秒，16 kHz FLAC 约 0.03–0.3 秒）。 这份解包数据不用于 TTS（TTS 用 emilia2@tts-unified-v0.1）。 2026-10-17 转码完成：2,101,933 个文件、112,444 h 全部成功，FLAC 共 7.29 TB，20,240 个降了增益（最小 0.64）。 2026-10-18 删除原 m4a：逐个核对 FLAC 字节数与帧数后删除，保留 23 个仍被训练读取的 m4a（见 extracted-enzh-20261012 的 m4a_removed）。 emilia2_mix、emilia2_dialog、emilia2_zh_dialogue_diarize 的音频索引仍写 .m4a 路径，open-audio-llm（#63 起）读取时自动改读同名 .flac； 其他读取方需要自行把路径换成 .flac
-- `emilia2@pt-train-v3-20261204`：Emilia2 机器转写。在 emilia2@pt-train-v2-20261129 上删去 18,706 条、3.96 h，改写 0 条，保留 404,807 条 / 467.98 h。删去：清洗时因太短直接放行、没有引擎与标注完全一致的行；只剩事件标注的行；删完标注后不到 2 个词、又没有引擎读对的行；删完标注后与葡语评测句（≥3 词）相同的行。没有需要改写的行。评测隔离名单沿用 v2（v2 的 2 条里 1 条已被本版本删去，余 1 条，ID 已改写为本版本），训练时作 exclude_records。起因：open-audio-llm-23 12-04 反馈葡语第一轮训练后，模型在没有人声的片段上输出 aham、não、Riso.、(Risos) (Aplausos) 等，和这两类训练行的文本一致。录音清单沿用上一版。被删、被改的每一行见 revision_log；抽检与误杀估计见运行目录 README
+- `emilia2@pt-train-v3-20261204`：Emilia2 机器转写。在 emilia2@pt-train-v2-20261129 上删去 18,709 条、3.96 h，改写 1 条，保留 404,804 条 / 467.97 h。删去：清洗时因太短直接放行、没有引擎与标注完全一致的行；只剩事件标注的行；删完标注后不到 2 个词、又没有引擎读对的行；删完标注后与葡语评测句（≥3 词）相同的行。改写：删去括号里的事件标注（(Risos)、(Aplausos)、(Música) 等）。改过的行在 custom.text_revision 里保留原文和删掉的内容。评测隔离名单沿用 v2（v2 的 2 条里 1 条已被本版本删去，余 1 条，ID 已改写为本版本），训练时作 exclude_records。起因：open-audio-llm-23 12-04 反馈葡语第一轮训练后，模型在没有人声的片段上输出 aham、não、Riso.、(Risos) (Aplausos) 等，和这两类训练行的文本一致。录音清单沿用上一版。被删、被改的每一行见 revision_log；抽检与误杀估计见运行目录 README
 - `emilia2@tts-unified-v0.1`：音频编码字节存放在 Lance 表内；原始划分在 metadata_json.original_split，统一输出全部为 train。ASR 用 tts_lance.iter_asr_samples（tts-asr-rules/v1）读取，会排除原始 dev/test 等
 - `emilia2_zhen@clean-zhen-v1-20261117`：emilia2@tts-unified-v0.1 里上游 languages 恰为 zh+en 的录音（2026-10-12 解包只取纯中文、纯英文，这部分不在 v4 训练配方里）中带英文单词的中文短句，内容多是科技、编程、产品、教学类视频。音频从 Lance 解成 16 kHz 单声道 PCM16 WAV 放本版本目录 audio/，lhotse 清单在 manifests/；转写是 Emilia 上游的机器转写，统一为 zhen-norm-v1 写法（原文存 custom.original_text）。试跑 1,500 句显示这份文本基本就是 Qwen3-ASR 的输出（与 Qwen3-ASR-1.7B 的 CER 中位数 0、逐字相同 71%），双引擎一致性清洗近乎自证，所以没有跑全量清洗，按 Qwen3-ASR 蒸馏数据处理。依据：在 asr/zh-en-codeswitch@v1-20261117 上，Qwen3-ASR-1.7B 的英文术语命中率五个切片都高于 AmphionASR 11.06 包，合计 77.3% 对 73.9%（ae run run-20261118T111724Z-4c81add0 / run-20261118T111724Z-30d70a52，配对 bootstrap 95% 区间 +2.9～+4.0 点）。zhen-distill-v1 只去掉没有汉字的句子（424 句，含漏出的 `language Chinese<asr_text>` 标记和听成其他语种的乱码），读取时按 custom.clean.pass 过滤：429,298 句中 pass 428,874（1282.3065 h）。已知风险：Qwen3-ASR 判错语种时会把中文翻成英文；本数据按 language=zh 选取，抽看没有发现这类句子，但没有逐条核对。试跑抽检和对比见 run_dir 的 README
 - 含派生版本（与源数据可能重叠）
@@ -3090,7 +3090,7 @@ TEDx 西语/葡语演讲（mTEDx，非商用）
 |---|---:|---|---|
 | [mtedx@clean-v1-20261114](../../catalog/es_pt_spont_clean.yaml#L264) | 320.0 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/mtedx/` |
 | [mtedx@hf-0b97ef40298d](../../catalog/mtedx.yaml#L1) | 334.1 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/mtedx/` |
-| [mtedx@pt-train-v3-20261204](../../catalog/pt_train_v3.yaml#L420) | 146.1 | 已登记 | 没有 |
+| [mtedx@pt-train-v3-20261204](../../catalog/pt_train_v3.yaml#L444) | 146.1 | 已登记 | 没有 |
 | [mtedx@test-v1-20261114](../../catalog/mtedx_test.yaml#L2) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/mtedx/` |
 
 - `mtedx@clean-v1-20261114`：mTEDx 西语、葡语 train 划分（清单 mtedx_es、mtedx_pt）。标注是字幕，丢弃以字幕式缩写改写、错位到邻句、掌声音乐标签为主；保留部分仍可能有轻度改写。mtedx_pt 有 60 个演讲也在 coraa@clean-v1-20261114 的 TEDx 子集里，两者不要重复累计。188,996 句 / 327.49 h 经 Qwen3-ASR-1.7B + whisper-large-v3 双引擎清洗（consensus-v8：西/葡数字拼写、por que/porque 统一后比较）保留 184,453 句 / 319.98 h，丢弃 4,543 句 / 7.51 h（2.3% 时长）。首轮 Qwen 未固定语言，被拒句子用固定语言的 Qwen 复核后按同一规则重判。试跑、抽检和误杀估计见 run_dir README
@@ -4128,12 +4128,12 @@ YouTube 西语/葡语人工字幕语音（YODAS）
 |---|---:|---|---|
 | [yodas_granary_es_pt@es000-clean-v1-20261111](../../catalog/yodas_granary_es_clean.yaml#L2) | 2,442.9 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/yodas_granary_es_pt/` |
 | [yodas_granary_es_pt@hf-969944574ea3](../../catalog/yodas_granary_es_pt.yaml#L1) | 3,658.5 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/yodas_granary_es_pt/` |
-| [yodas_granary_es_pt@pt-train-v3-20261204](../../catalog/pt_train_v3.yaml#L525) | 1,201.4 | 已登记 | 没有 |
+| [yodas_granary_es_pt@pt-train-v3-20261204](../../catalog/pt_train_v3.yaml#L555) | 1,201.4 | 已登记 | 没有 |
 | [yodas_granary_es_pt@pt000-clean-v1-20261114](../../catalog/yodas_granary_pt_clean.yaml#L2) | 1,202.3 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/yodas_granary_es_pt/` |
 
 - `yodas_granary_es_pt@es000-clean-v1-20261111`：YODAS-Granary 西语人工字幕分区 es000 的清洗版本：Parquet 里嵌的 16 kHz WAV 解成 FLAC 放在本版本目录（约 157 GB）， 731,196 句 / 2,452.45 h 经 Qwen3-ASR-1.7B + whisper-large-v3 双引擎清洗（consensus-v7）保留 726,015 句 / 2,442.89 h （asr_only 75.91 h、ast 2,366.98 h；≥30 s 的长段 938.37 h）。丢弃 0.39% 时长，不集中在某类时长或某些视频； 试跑、被拒样本和误杀率见 run_dir README。es000 的视频 99% 也在 yodas_es@legacy 里，不要两者叠加
 - `yodas_granary_es_pt@hf-969944574ea3`：YODAS-Granary 里西语、葡语的人工字幕分区（es000、pt000），音频已切成句子；asr_only 与 ast 两个划分都带原文转写，ast 另有英文翻译。自动字幕分区（es100–108、pt100–103，约 4 TB）未下载。地区未区分。es000 的视频 99%（23,976/24,208 个）也在 yodas_es 里，是同一批 YouTube 音频、切分和转写不同，西语部分不要与 yodas_es 一起累计；葡语此前没有登记 YODAS
-- `yodas_granary_es_pt@pt-train-v3-20261204`：YODAS-Granary 葡语字幕。在 yodas_granary_es_pt@pt-train-v2-20261129 上删去 2,149 条、0.45 h，改写 1 条，保留 540,442 条 / 1201.44 h。删去：清洗时因太短直接放行、没有引擎与标注完全一致的行；只剩事件标注的行；删完标注后不到 2 个词、又没有引擎读对的行；删完标注后与葡语评测句（≥3 词）相同的行。改写：删去括号里的事件标注（(Risos)、(Aplausos)、(Música) 等），以及句末单独成句、引擎都没听到的标注词（如演讲结尾的 "Aplausos."）。改过的行在 custom.text_revision 里保留原文和删掉的内容。起因：open-audio-llm-23 12-04 反馈葡语第一轮训练后，模型在没有人声的片段上输出 aham、não、Riso.、(Risos) (Aplausos) 等，和这两类训练行的文本一致。录音清单沿用上一版。被删、被改的每一行见 revision_log；抽检与误杀估计见运行目录 README
+- `yodas_granary_es_pt@pt-train-v3-20261204`：YODAS-Granary 葡语字幕。在 yodas_granary_es_pt@pt-train-v2-20261129 上删去 2,149 条、0.45 h，改写 14 条，保留 540,442 条 / 1201.44 h。删去：清洗时因太短直接放行、没有引擎与标注完全一致的行；只剩事件标注的行；删完标注后不到 2 个词、又没有引擎读对的行；删完标注后与葡语评测句（≥3 词）相同的行。改写：删去括号里的事件标注（(Risos)、(Aplausos)、(Música) 等），以及句末单独成句、引擎都没听到的标注词（如演讲结尾的 "Aplausos."）。改过的行在 custom.text_revision 里保留原文和删掉的内容。起因：open-audio-llm-23 12-04 反馈葡语第一轮训练后，模型在没有人声的片段上输出 aham、não、Riso.、(Risos) (Aplausos) 等，和这两类训练行的文本一致。录音清单沿用上一版。被删、被改的每一行见 revision_log；抽检与误杀估计见运行目录 README
 - `yodas_granary_es_pt@pt000-clean-v1-20261114`：YODAS-Granary 葡语人工字幕分区 pt000 的清洗版本：Parquet 里嵌的 16 kHz WAV 解成 FLAC 放在本版本目录（约 79 GB）， 547,603 句 / 1,205.96 h 经 Qwen3-ASR-1.7B + whisper-large-v3 双引擎清洗（consensus-v7）保留 544,192 句 / 1,202.34 h （asr_only 18.29 h、ast 1,184.05 h；≥30 s 的长段 241.50 h）。丢弃 0.30% 时长， 主要是字幕只写了音频一部分或与音频不符；不集中在某类时长或某些视频（11,951 个视频里 8 个整段丢弃，丢弃最多的 20 个视频占全部丢弃 8.9%）
 - 含派生版本（与源数据可能重叠）
 - 已并入的旧版本：`yodas_granary_es_pt@pt-train-v2-20261129`（COS：没有）
@@ -4426,7 +4426,7 @@ Common Voice 17 葡语朗读
 | [common_voice_pt@hf-8262c16bf297](../../catalog/common_voice_pt.yaml#L35) | 184.3 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_pt/` |
 | [common_voice_pt@mdc-27.0](../../catalog/common_voice_27.yaml#L83) | 93.8 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_pt/` |
 | [common_voice_pt@pt-eval-v1-20261117](../../catalog/pt_eval_v1.yaml#L2) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_pt/` |
-| [common_voice_pt@pt-train-v3-20261204](../../catalog/pt_train_v3.yaml#L624) | 93.8 | 已登记 | 没有 |
+| [common_voice_pt@pt-train-v3-20261204](../../catalog/pt_train_v3.yaml#L660) | 93.8 | 已登记 | 没有 |
 
 - `common_voice_pt@hf-8262c16bf297`：Common Voice 17.0 葡语的非官方 HF 镜像（官方 Mozilla 仓库需要授权）。口音字段大多为空，填写的几乎都是巴西口音。镜像另含 validated / other / invalidated（172.6 / 29.0 / 9.4 h），未登记为划分
 - `common_voice_pt@mdc-27.0`：Common Voice Scripted Speech 27.0 葡语（Mozilla Data Collective cmu5wui2w00e8nq07idithpm6）训练版本：validated + other（未投票够的录音）， 去掉 27.0 与 CV 17.0 dev/test 的说话人和句子后 82,417 句 / 94.34 h，经 Qwen3-ASR-1.7B + whisper-large-v3 双引擎清洗（consensus-v7）保留 81,960 句 / 93.82 h（validated 78.10 h、other 15.72 h）。包含 CV 17.0 镜像的全部 train 内容，可替代它用于训练。 试跑、被拒样本和误杀率见 run_dir README
@@ -4477,11 +4477,11 @@ Common Voice 17 泰语朗读
 |---|---:|---|---|
 | [coraa@clean-v1-20261114](../../catalog/es_pt_spont_clean.yaml#L512) | 268.5 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/coraa/` |
 | [coraa@hf-719c91226a79](../../catalog/coraa.yaml#L1) | 290.5 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/coraa/` |
-| [coraa@pt-train-v3-20261204](../../catalog/pt_train_v3.yaml#L117) | 261.1 | 已登记 | 没有 |
+| [coraa@pt-train-v3-20261204](../../catalog/pt_train_v3.yaml#L124) | 261.1 | 已登记 | 没有 |
 
 - `coraa@clean-v1-20261114`：CORAA v1.1 巴西葡语 train（ALIP、C-ORAL-BRASIL I、NURC-Recife、SP2010、TEDx）。源音频为 32 位浮点 WAV，已转 16 位 PCM。与 mTEDx pt 测试集重叠的演讲 h5mWwJJ2drU（2 句）已去掉；TEDx 子集有 60 个演讲也在 mtedx@clean-v1-20261114 的 pt 部分，不要重复累计。382,258 句 / 273.38 h 经 Qwen3-ASR-1.7B + whisper-large-v3 双引擎清洗（consensus-v8：西/葡数字拼写、por que/porque 统一后比较）保留 371,998 句 / 268.52 h，丢弃 10,260 句 / 4.86 h（1.8% 时长）。首轮 Qwen 未固定语言，被拒句子用固定语言的 Qwen 复核后按同一规则重判。试跑、抽检和误杀估计见 run_dir README
 - `coraa@hf-719c91226a79`：CORAA v1.1：NURC-Recife、ALIP、SP2010、C-ORAL-BRASIL、TEDx 葡语五个来源的人工校对语音，绝大多数为巴西葡语，少量葡萄牙葡语（metadata 的 variety=pt_pt）。train 是 5 个分卷 rar，需整体解压。CC BY-NC-ND，仅限非商用
-- `coraa@pt-train-v3-20261204`：CORAA v1.1（ALIP / C-ORAL / NURC-Recife / SP2010 / TEDx）人工转写。在 coraa@pt-train-v2-20261129 上删去 13,258 条、6.45 h，改写 22 条，保留 356,423 条 / 261.07 h。删去：清洗时因太短直接放行、没有引擎与标注完全一致的行；只剩事件标注的行；v2 已登记的与 mTEDx 重复的 TEDx 演讲 1,827 条；删完标注后不到 2 个词、又没有引擎读对的行；删完标注后与葡语评测句（≥3 词）相同的行。改写：删去括号里的事件标注（(Risos)、(Aplausos)、(Música) 等），以及句末单独成句、引擎都没听到的标注词（如演讲结尾的 "Aplausos."）。改过的行在 custom.text_revision 里保留原文和删掉的内容。起因：open-audio-llm-23 12-04 反馈葡语第一轮训练后，模型在没有人声的片段上输出 aham、não、Riso.、(Risos) (Aplausos) 等，和这两类训练行的文本一致。录音清单沿用上一版。被删、被改的每一行见 revision_log；抽检与误杀估计见运行目录 README
+- `coraa@pt-train-v3-20261204`：CORAA v1.1（ALIP / C-ORAL / NURC-Recife / SP2010 / TEDx）人工转写。在 coraa@pt-train-v2-20261129 上删去 13,258 条、6.45 h，改写 97 条，保留 356,423 条 / 261.07 h。删去：清洗时因太短直接放行、没有引擎与标注完全一致的行；只剩事件标注的行；v2 已登记的与 mTEDx 重复的 TEDx 演讲 1,827 条；删完标注后不到 2 个词、又没有引擎读对的行；删完标注后与葡语评测句（≥3 词）相同的行。改写：删去括号里的事件标注（(Risos)、(Aplausos)、(Música) 等），以及句末单独成句、引擎都没听到的标注词（如演讲结尾的 "Aplausos."）。改过的行在 custom.text_revision 里保留原文和删掉的内容。起因：open-audio-llm-23 12-04 反馈葡语第一轮训练后，模型在没有人声的片段上输出 aham、não、Riso.、(Risos) (Aplausos) 等，和这两类训练行的文本一致。录音清单沿用上一版。被删、被改的每一行见 revision_log；抽检与误杀估计见运行目录 README
 - 含派生版本（与源数据可能重叠）
 - 已并入的旧版本：`coraa@pt-train-v2-20261129`（COS：没有）
 
@@ -4495,7 +4495,7 @@ Common Voice 17 泰语朗读
 |---|---:|---|---|
 | [coraa_mupe@clean-v1-20261114](../../catalog/es_pt_spont_clean.yaml#L442) | 317.7 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/coraa_mupe/` |
 | [coraa_mupe@hf-437966f103b3](../../catalog/coraa_mupe.yaml#L1) | 365.2 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/coraa_mupe/` |
-| [coraa_mupe@pt-train-v3-20261204](../../catalog/pt_train_v3.yaml#L218) | 316.7 | 已登记 | 没有 |
+| [coraa_mupe@pt-train-v3-20261204](../../catalog/pt_train_v3.yaml#L231) | 316.7 | 已登记 | 没有 |
 
 - `coraa_mupe@clean-v1-20261114`：CORAA-MUPE 博物馆口述史访谈 train。文本用 original_text 并删掉转写标记（括号里的停顿、笑声等，带 < > 的截断词）；34 句源文本残缺丢弃。276,861 句 / 319.98 h 经 Qwen3-ASR-1.7B + whisper-large-v3 双引擎清洗（consensus-v8：西/葡数字拼写、por que/porque 统一后比较）保留 273,080 句 / 317.73 h，丢弃 3,781 句 / 2.25 h（0.7% 时长）。首轮 Qwen 未固定语言，被拒句子用固定语言的 Qwen 复核后按同一规则重判。试跑、抽检和误杀估计见 run_dir README
 - `coraa_mupe@hf-437966f103b3`：巴西葡语人生经历访谈（Museu da Pessoa），官方 train/validation/test 三个划分完整下载
@@ -4513,11 +4513,11 @@ Common Voice 17 泰语朗读
 |---|---:|---|---|
 | [coraa_nurc_sp@clean-v1-20261114](../../catalog/es_pt_spont_clean.yaml#L373) | 219.8 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/coraa_nurc_sp/` |
 | [coraa_nurc_sp@hf-c02be121ec19](../../catalog/coraa_nurc_sp.yaml#L1) | 239.3 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/coraa_nurc_sp/` |
-| [coraa_nurc_sp@pt-train-v3-20261204](../../catalog/pt_train_v3.yaml#L318) | 218.7 | 已登记 | 没有 |
+| [coraa_nurc_sp@pt-train-v3-20261204](../../catalog/pt_train_v3.yaml#L337) | 218.7 | 已登记 | 没有 |
 
 - `coraa_nurc_sp@clean-v1-20261114`：CORAA NURC-SP 圣保罗老录音（filtered train）。丢弃以老录音上两引擎都识别不出（ambiguous）为主。166,971 句 / 224.47 h 经 Qwen3-ASR-1.7B + whisper-large-v3 双引擎清洗（consensus-v8：西/葡数字拼写、por que/porque 统一后比较）保留 161,652 句 / 219.78 h，丢弃 5,319 句 / 4.69 h（2.1% 时长）。首轮 Qwen 未固定语言，被拒句子用固定语言的 Qwen 复核后按同一规则重判。试跑、抽检和误杀估计见 run_dir README
 - `coraa_nurc_sp@hf-c02be121ec19`：CORAA NURC-SP：圣保罗城市口音的巴西葡语自发语音（对话、访谈、讲座），人工校对转写。只下了 filtered 这套 Parquet（已去掉空转写）和全部 CSV 元数据；original 这套 Parquet（同样的句子外加空转写行）和旧版 WAV tar.gz（与 Parquet 同一批音频）内容重复，到 HF 的链路只有约 2 MB/s，没有下载。speaker_id、num_speakers 由 WhisperX 自动生成，不一定准。test 就是 tarsila_asr 里的 NURC-SP 部分（10.23 h），不要一起累计；与 nurc_sp_corpus_minimo 的 21 段录音按录音编号核对没有重合。CC BY-NC-ND，仅限非商用
-- `coraa_nurc_sp@pt-train-v3-20261204`：NURC-SP 人工转写（标注词不带括号：tosse、pausa、riso 等直接写在句中）。在 coraa_nurc_sp@pt-train-v2-20261129 上删去 2,758 条、0.83 h，改写 2,538 条，保留 158,299 条 / 218.73 h。删去：清洗时因太短直接放行、没有引擎与标注完全一致的行；只剩事件标注的行；删完标注后不到 2 个词、又没有引擎读对的行；删完标注后与葡语评测句（≥3 词）相同的行。改写：删去括号里的事件标注（(Risos)、(Aplausos)、(Música) 等），以及句中引擎都没听到的不带括号标注词（tosse、pausa、riso、risada、gargalhada、suspiro 等，按引擎听到的次数删多出来的）。改过的行在 custom.text_revision 里保留原文和删掉的内容。起因：open-audio-llm-23 12-04 反馈葡语第一轮训练后，模型在没有人声的片段上输出 aham、não、Riso.、(Risos) (Aplausos) 等，和这两类训练行的文本一致。录音清单沿用上一版。被删、被改的每一行见 revision_log；抽检与误杀估计见运行目录 README
+- `coraa_nurc_sp@pt-train-v3-20261204`：NURC-SP 人工转写（标注词不带括号：tosse、pausa、riso 等直接写在句中）。在 coraa_nurc_sp@pt-train-v2-20261129 上删去 2,758 条、0.83 h，改写 2,553 条，保留 158,299 条 / 218.73 h。删去：清洗时因太短直接放行、没有引擎与标注完全一致的行；只剩事件标注的行；删完标注后不到 2 个词、又没有引擎读对的行；删完标注后与葡语评测句（≥3 词）相同的行。改写：删去括号里的事件标注（(Risos)、(Aplausos)、(Música) 等），以及句中引擎都没听到的不带括号标注词（tosse、pausa、riso、risada、gargalhada、suspiro 等，按引擎听到的次数删多出来的）。改过的行在 custom.text_revision 里保留原文和删掉的内容。起因：open-audio-llm-23 12-04 反馈葡语第一轮训练后，模型在没有人声的片段上输出 aham、não、Riso.、(Risos) (Aplausos) 等，和这两类训练行的文本一致。录音清单沿用上一版。被删、被改的每一行见 revision_log；抽检与误杀估计见运行目录 README
 - 含派生版本（与源数据可能重叠）
 - 已并入的旧版本：`coraa_nurc_sp@pt-train-v2-20261129`（COS：没有）
 
