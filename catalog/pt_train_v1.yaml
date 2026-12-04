@@ -66,6 +66,7 @@
       in the text as a whole word (case-insensitive); custom.hotwords
     text: original Common Voice sentence; spacing before marks, first letter and final mark tidied (finalize.py tidy_cv)
   provenance:
+    superseded_by: common_voice_pt@pt-train-v3-20261204
     preparation_status: prepared
     owner: mingdong
     description: Common Voice 葡语训练版本，同 common_voice_es@es-train-v1-20261108：取 common_voice_pt@mdc-27.0 的清洗结果（CV 27.0 validated
