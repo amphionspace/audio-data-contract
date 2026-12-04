@@ -29,9 +29,9 @@ import json
 import multiprocessing
 import random
 import re
-import unicodedata
 import shutil
 import sys
+import unicodedata
 from collections import Counter, defaultdict
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path

@@ -34,7 +34,7 @@ from __future__ import annotations
 import re
 import sys
 import unicodedata
-from functools import lru_cache
+from functools import cache, lru_cache
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -109,7 +109,7 @@ def strip_ja(text):
     return _hiragana(unicodedata.normalize("NFKC", text)).replace(" ", "")
 
 
-@lru_cache(maxsize=None)
+@cache
 def _tagger():
     import fugashi
     import unidic_lite
@@ -233,7 +233,7 @@ TH_DROP = set("่้๊๋็ฯๆ")  # tone marks, maitaikhu, abbreviation an
 
 
 def strip_th(text):
-    text = unicodedata.normalize("NFKC", text).replace("​", "")
+    text = unicodedata.normalize("NFKC", text).replace("\u200b", "")
     text = "".join(str(ord(c) - 0x0E50) if "๐" <= c <= "๙" else c for c in text)
     return text.replace(" ", "")
 
