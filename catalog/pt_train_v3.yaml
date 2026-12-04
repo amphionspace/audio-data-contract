@@ -1,0 +1,205 @@
+# Portuguese round-3 training versions (pt-train-v3-20261204): pt-train-v2 / CV pt-train-v1 with unverified short rows and event annotations removed
+# 占位登记：2026-12-04 开始（amphiondata-db），构建中，进度见各版本状态文件。
+- schema_version: dataset-catalog/2.0
+  dataset_id: emilia2
+  version: pt-train-v3-20261204
+  languages:
+  - pt
+  tasks:
+  - asr
+  aliases: []
+  derived_from: emilia2@pt-train-v2-20261129
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/emilia2/versions/pt-train-v3-20261204/state.json
+  splits:
+    train:
+      artifacts:
+        preparation_state:
+        - preparation_state
+      provenance:
+        preparation_status: building
+  provenance:
+    preparation_status: building
+    owner: mingdong
+    summary: 葡语训练第三轮（去掉未核验超短句和事件标注）
+    description: >-
+      在 emilia2@pt-train-v2-20261129 上修订：清洗时因太短直接放行（too_short）、没有任何引擎与标注完全一致的行去掉（Common Voice 是朗读提示句，保留并标 custom.short_unverified）；正文里的笑声、掌声、音乐等事件标注删掉（括号里的，以及 CORAA 系列不带括号、两个引擎都没听出的 tosse、pausa、risada 等），只剩事件标注的行去掉。起因是 open-audio-llm-23 12-04 反馈葡语第一轮后模型在无语音片段上输出 aham、não、Riso 等。规则同新语种 ml-train-v1（finalize_ml.py）。构建中。
+    source: emilia2@pt-train-v2-20261129
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129
+- schema_version: dataset-catalog/2.0
+  dataset_id: coraa
+  version: pt-train-v3-20261204
+  languages:
+  - pt
+  tasks:
+  - asr
+  aliases: []
+  derived_from: coraa@pt-train-v2-20261129
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/coraa/versions/pt-train-v3-20261204/state.json
+  splits:
+    train:
+      artifacts:
+        preparation_state:
+        - preparation_state
+      provenance:
+        preparation_status: building
+  provenance:
+    preparation_status: building
+    owner: mingdong
+    summary: 葡语训练第三轮（去掉未核验超短句和事件标注）
+    description: >-
+      在 coraa@pt-train-v2-20261129 上修订：清洗时因太短直接放行（too_short）、没有任何引擎与标注完全一致的行去掉（Common Voice 是朗读提示句，保留并标 custom.short_unverified）；正文里的笑声、掌声、音乐等事件标注删掉（括号里的，以及 CORAA 系列不带括号、两个引擎都没听出的 tosse、pausa、risada 等），只剩事件标注的行去掉。起因是 open-audio-llm-23 12-04 反馈葡语第一轮后模型在无语音片段上输出 aham、não、Riso 等。规则同新语种 ml-train-v1（finalize_ml.py）。构建中。
+    source: coraa@pt-train-v2-20261129
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129
+- schema_version: dataset-catalog/2.0
+  dataset_id: coraa_mupe
+  version: pt-train-v3-20261204
+  languages:
+  - pt
+  tasks:
+  - asr
+  aliases: []
+  derived_from: coraa_mupe@pt-train-v2-20261129
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/coraa_mupe/versions/pt-train-v3-20261204/state.json
+  splits:
+    train:
+      artifacts:
+        preparation_state:
+        - preparation_state
+      provenance:
+        preparation_status: building
+  provenance:
+    preparation_status: building
+    owner: mingdong
+    summary: 葡语训练第三轮（去掉未核验超短句和事件标注）
+    description: >-
+      在 coraa_mupe@pt-train-v2-20261129 上修订：清洗时因太短直接放行（too_short）、没有任何引擎与标注完全一致的行去掉（Common Voice 是朗读提示句，保留并标 custom.short_unverified）；正文里的笑声、掌声、音乐等事件标注删掉（括号里的，以及 CORAA 系列不带括号、两个引擎都没听出的 tosse、pausa、risada 等），只剩事件标注的行去掉。起因是 open-audio-llm-23 12-04 反馈葡语第一轮后模型在无语音片段上输出 aham、não、Riso 等。规则同新语种 ml-train-v1（finalize_ml.py）。构建中。
+    source: coraa_mupe@pt-train-v2-20261129
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129
+- schema_version: dataset-catalog/2.0
+  dataset_id: coraa_nurc_sp
+  version: pt-train-v3-20261204
+  languages:
+  - pt
+  tasks:
+  - asr
+  aliases: []
+  derived_from: coraa_nurc_sp@pt-train-v2-20261129
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/coraa_nurc_sp/versions/pt-train-v3-20261204/state.json
+  splits:
+    train:
+      artifacts:
+        preparation_state:
+        - preparation_state
+      provenance:
+        preparation_status: building
+  provenance:
+    preparation_status: building
+    owner: mingdong
+    summary: 葡语训练第三轮（去掉未核验超短句和事件标注）
+    description: >-
+      在 coraa_nurc_sp@pt-train-v2-20261129 上修订：清洗时因太短直接放行（too_short）、没有任何引擎与标注完全一致的行去掉（Common Voice 是朗读提示句，保留并标 custom.short_unverified）；正文里的笑声、掌声、音乐等事件标注删掉（括号里的，以及 CORAA 系列不带括号、两个引擎都没听出的 tosse、pausa、risada 等），只剩事件标注的行去掉。起因是 open-audio-llm-23 12-04 反馈葡语第一轮后模型在无语音片段上输出 aham、não、Riso 等。规则同新语种 ml-train-v1（finalize_ml.py）。构建中。
+    source: coraa_nurc_sp@pt-train-v2-20261129
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129
+- schema_version: dataset-catalog/2.0
+  dataset_id: mtedx
+  version: pt-train-v3-20261204
+  languages:
+  - pt
+  tasks:
+  - asr
+  aliases: []
+  derived_from: mtedx@pt-train-v2-20261129
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/mtedx/versions/pt-train-v3-20261204/state.json
+  splits:
+    train:
+      artifacts:
+        preparation_state:
+        - preparation_state
+      provenance:
+        preparation_status: building
+  provenance:
+    preparation_status: building
+    owner: mingdong
+    summary: 葡语训练第三轮（去掉未核验超短句和事件标注）
+    description: >-
+      在 mtedx@pt-train-v2-20261129 上修订：清洗时因太短直接放行（too_short）、没有任何引擎与标注完全一致的行去掉（Common Voice 是朗读提示句，保留并标 custom.short_unverified）；正文里的笑声、掌声、音乐等事件标注删掉（括号里的，以及 CORAA 系列不带括号、两个引擎都没听出的 tosse、pausa、risada 等），只剩事件标注的行去掉。起因是 open-audio-llm-23 12-04 反馈葡语第一轮后模型在无语音片段上输出 aham、não、Riso 等。规则同新语种 ml-train-v1（finalize_ml.py）。构建中。
+    source: mtedx@pt-train-v2-20261129
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129
+- schema_version: dataset-catalog/2.0
+  dataset_id: yodas_granary_es_pt
+  version: pt-train-v3-20261204
+  languages:
+  - pt
+  tasks:
+  - asr
+  aliases: []
+  derived_from: yodas_granary_es_pt@pt-train-v2-20261129
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/yodas_granary_es_pt/versions/pt-train-v3-20261204/state.json
+  splits:
+    train:
+      artifacts:
+        preparation_state:
+        - preparation_state
+      provenance:
+        preparation_status: building
+  provenance:
+    preparation_status: building
+    owner: mingdong
+    summary: 葡语训练第三轮（去掉未核验超短句和事件标注）
+    description: >-
+      在 yodas_granary_es_pt@pt-train-v2-20261129 上修订：清洗时因太短直接放行（too_short）、没有任何引擎与标注完全一致的行去掉（Common Voice 是朗读提示句，保留并标 custom.short_unverified）；正文里的笑声、掌声、音乐等事件标注删掉（括号里的，以及 CORAA 系列不带括号、两个引擎都没听出的 tosse、pausa、risada 等），只剩事件标注的行去掉。起因是 open-audio-llm-23 12-04 反馈葡语第一轮后模型在无语音片段上输出 aham、não、Riso 等。规则同新语种 ml-train-v1（finalize_ml.py）。构建中。
+    source: yodas_granary_es_pt@pt-train-v2-20261129
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129
+- schema_version: dataset-catalog/2.0
+  dataset_id: common_voice_pt
+  version: pt-train-v3-20261204
+  languages:
+  - pt
+  tasks:
+  - asr
+  aliases: []
+  derived_from: common_voice_pt@pt-train-v1-20261117
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/common_voice_pt/versions/pt-train-v3-20261204/state.json
+  splits:
+    train:
+      artifacts:
+        preparation_state:
+        - preparation_state
+      provenance:
+        preparation_status: building
+  provenance:
+    preparation_status: building
+    owner: mingdong
+    summary: 葡语训练第三轮（去掉未核验超短句和事件标注）
+    description: >-
+      在 common_voice_pt@pt-train-v1-20261117 上修订：清洗时因太短直接放行（too_short）、没有任何引擎与标注完全一致的行去掉（Common Voice 是朗读提示句，保留并标 custom.short_unverified）；正文里的笑声、掌声、音乐等事件标注删掉（括号里的，以及 CORAA 系列不带括号、两个引擎都没听出的 tosse、pausa、risada 等），只剩事件标注的行去掉。起因是 open-audio-llm-23 12-04 反馈葡语第一轮后模型在无语音片段上输出 aham、não、Riso 等。规则同新语种 ml-train-v1（finalize_ml.py）。构建中。
+    source: common_voice_pt@pt-train-v1-20261117
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129

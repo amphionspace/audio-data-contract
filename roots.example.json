@@ -106,6 +106,7 @@
   "common_voice_id": "/workspace/data/datasets/common_voice_id",
   "common_voice_th": "/workspace/data/datasets/common_voice_th",
   "gigaspeech2_id": "/workspace/data/datasets/gigaspeech2_id",
+  "gigaspeech2_th": "/workspace/data/datasets/gigaspeech2_th",
   "casablanca": "/workspace/data/datasets/casablanca",
   "kathbath": "/workspace/data/datasets/kathbath",
   "multilingual_asr_bench": "/workspace/data/datasets/multilingual_asr_bench",

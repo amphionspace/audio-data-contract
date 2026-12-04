@@ -2407,3 +2407,264 @@
     expected_download_files: 8
     expected_download_bytes: 1579164339
     integrity: verified
+- schema_version: dataset-catalog/2.0
+  dataset_id: fleurs_id
+  version: hf-70bb2e84b976-train
+  languages:
+  - id
+  tasks:
+  - asr
+  aliases: []
+  artifacts:
+  - name: source
+    kind: hf-dataset-snapshot
+    root_alias: fleurs_id
+    relative_path: source/hf-70bb2e84b976-train
+    metadata:
+      file_count: 2
+      expected_bytes: 1699022840
+      tree_sha256: 8de246d0f204945feb536c071496d81c6626ec5fe0205b1f62c7c01f6c25ded1
+  - name: data_id_id_audio_train_tar_gz
+    kind: source-archive
+    root_alias: fleurs_id
+    relative_path: source/hf-70bb2e84b976-train/data/id_id/audio/train.tar.gz
+    expected_bytes: 1697523639
+    sha256: 44983febf5a3d9670352f9765d05b9238056bf6ab64ee1479af198670597c11d
+  - name: data_id_id_train_tsv
+    kind: transcript-table
+    root_alias: fleurs_id
+    relative_path: source/hf-70bb2e84b976-train/data/id_id/train.tsv
+    expected_bytes: 1499201
+    sha256: 5a4285ed00caff57f9dce155c7c1f636cfb9c322a795d55e04d98d4b7696fcec
+  - name: download_state
+    kind: dataset-state
+    root_alias: fleurs_id
+    relative_path: versions/hf-70bb2e84b976-train/download_state/state.json
+    expected_bytes: 935
+    sha256: bb21b5af22a3f4d338f12ce1b6caf5b5c95afada9ba96e17b42d8583c11ee256
+  splits:
+    train:
+      artifacts:
+        source:
+        - source
+        audio_archive:
+        - data_id_id_audio_train_tar_gz
+        transcripts:
+        - data_id_id_train_tsv
+      statistics:
+        count: 2579
+        duration_hours: 9.0936
+        duration_basis: sum of TSV num_samples / 16000; pinned upstream file hashes verified
+  provenance:
+    summary: FLEURS 印尼语朗读（训练集）
+    locale: id_id
+    dataset_family: fleurs_id
+    description: Google FLEURS 的 id_id 训练集（音频归档和 TSV 转写）。dev/test 已在 fleurs_id@hf-70bb2e84b976 登记，这里是同一修订的 train，供印尼语训练和 TS 目标说话人使用（训练前要去掉 dev/test 的句子）。
+    source: Hugging Face
+    source_id: google/fleurs
+    revision: 70bb2e84b976b7e960aa89f1c648e09c59f894dd
+    url: https://huggingface.co/datasets/google/fleurs
+    download_mirror: https://hf-mirror.com
+    license: cc-by-4.0
+    download_scope: FLEURS id_id train audio archive and TSV transcript
+    expected_download_files: 2
+    expected_download_bytes: 1699022840
+    integrity: verified
+- schema_version: dataset-catalog/2.0
+  dataset_id: common_voice_id
+  version: hf-8262c16bf297-train
+  languages:
+  - id
+  tasks:
+  - asr
+  aliases: []
+  artifacts:
+  - name: source
+    kind: hf-dataset-snapshot
+    root_alias: common_voice_id
+    relative_path: source/hf-8262c16bf297-train
+    metadata:
+      file_count: 4
+      expected_bytes: 181354765
+      tree_sha256: a3a589d93267efd8596abf2d992c3c7a3c441b52f6f6cc925caf83d5b3c2f7f8
+  - name: audio_id_train_id_train_0_tar
+    kind: source-archive
+    root_alias: common_voice_id
+    relative_path: source/hf-8262c16bf297-train/audio/id/train/id_train_0.tar
+    expected_bytes: 170031616
+    sha256: c79550cd50f218d19bf5642dba066d698e810bec6e4bc6d6a9d7c347ac04d81e
+  - name: transcript_id_train_tsv
+    kind: transcript-table
+    root_alias: common_voice_id
+    relative_path: source/hf-8262c16bf297-train/transcript/id/train.tsv
+    expected_bytes: 1571021
+    sha256: 7188ac9edc468006f4a9f3a82066dd79b88da087449d58929de790c2400f0c21
+  - name: transcript_id_clip_durations_tsv
+    kind: transcript-table
+    root_alias: common_voice_id
+    relative_path: source/hf-8262c16bf297-train/transcript/id/clip_durations.tsv
+    expected_bytes: 1979580
+    sha256: 167d7dfae0ae25e9592097cd059acb6acc7af5a10d55501736c1328ec983e972
+  - name: transcript_id_validated_tsv
+    kind: transcript-table
+    root_alias: common_voice_id
+    relative_path: source/hf-8262c16bf297-train/transcript/id/validated.tsv
+    expected_bytes: 7772548
+    sha256: 09ecbf5a270ffd116a1d51cba3e761ef0340eb0b90ed4d15b331b6827781eaa9
+  - name: download_state
+    kind: dataset-state
+    root_alias: common_voice_id
+    relative_path: versions/hf-8262c16bf297-train/download_state/state.json
+    expected_bytes: 1016
+    sha256: 408db66f2615a2b369853ad4a2f0db59ea4622440c2e9964e8a5d22d93ed2832
+  splits:
+    train:
+      artifacts:
+        source:
+        - source
+        audio_archive:
+        - audio_id_train_id_train_0_tar
+        transcripts:
+        - transcript_id_train_tsv
+        clip_durations:
+        - transcript_id_clip_durations_tsv
+      statistics:
+        count: 4970
+        speakers: 4
+        duration_hours: 7.6841
+        duration_basis: sum of clip_durations.tsv for the split TSV rows; every row has its clip in the split tar
+  provenance:
+    summary: Common Voice 17 印尼语朗读（训练集）
+    locale: id
+    release: Common Voice 17.0
+    dataset_family: common_voice_id
+    description: Common Voice 17.0 id 的非官方 HF 镜像（官方 Mozilla 仓库需要授权）的 train 部分：train 音频和转写、validated.tsv 与 clip_durations.tsv。dev/test 已在 common_voice_id@hf-8262c16bf297 登记，这里是同一修订的 train，供印尼语训练和 TS 目标说话人使用（训练前要去掉 dev/test 的说话人和句子）。
+    source: Hugging Face
+    source_id: fsicoli/common_voice_17_0
+    revision: 8262c16bf297c87a9cd88c51997c4758ed7a8ba2
+    url: https://huggingface.co/datasets/fsicoli/common_voice_17_0
+    download_mirror: https://hf-mirror.com
+    license: cc0-1.0
+    download_scope: 'Unofficial Common Voice 17.0 Indonesian mirror: train audio and transcript, validated.tsv and clip_durations.tsv'
+    expected_download_files: 4
+    expected_download_bytes: 181354765
+    integrity: verified
+- schema_version: dataset-catalog/2.0
+  dataset_id: gigaspeech2_th
+  version: hf-8dc0d0e502b7
+  languages:
+  - th
+  tasks:
+  - asr
+  aliases: []
+  artifacts:
+  - name: source
+    kind: hf-dataset-snapshot
+    root_alias: gigaspeech2_th
+    relative_path: source/hf-8dc0d0e502b7
+    metadata:
+      file_count: 203
+      expected_bytes: 1278013684854
+      tree_sha256: 0d011f2afca34e0e61091a92c02a59884b8007c9fe9f1e09418b889faeeae5ac
+  - name: data_th_train
+    kind: source-directory
+    root_alias: gigaspeech2_th
+    relative_path: source/hf-8dc0d0e502b7/data/th/train
+    metadata:
+      file_count: 193
+      expected_bytes: 1272756633575
+      tree_sha256: 02e8a1b633d6725fd3c2db1b90deaa000f93b4fc8960739e939e3d7d5aa6533a
+  - name: data_th_dev_tar_gz
+    kind: source-archive
+    root_alias: gigaspeech2_th
+    relative_path: source/hf-8dc0d0e502b7/data/th/dev.tar.gz
+    expected_bytes: 966357590
+    sha256: df9ef24e0c757b72761dedf61bd30aeb7f2ba38bac2f9c26a920e57341d18a6e
+  - name: data_th_dev_tsv
+    kind: transcript-table
+    root_alias: gigaspeech2_th
+    relative_path: source/hf-8dc0d0e502b7/data/th/dev.tsv
+    expected_bytes: 1477626
+    sha256: 073a2cbea4dd58c1be872c5b35ad8500963c6131749a4287a6dcc8c5de39fe7c
+  - name: data_th_test_tar_gz
+    kind: source-archive
+    root_alias: gigaspeech2_th
+    relative_path: source/hf-8dc0d0e502b7/data/th/test.tar.gz
+    expected_bytes: 1022258882
+    sha256: cf524aee36863c4ea7d912f098dcee0940bdd40b5eafe6538a022cbd0718466d
+  - name: data_th_test_tsv
+    kind: transcript-table
+    root_alias: gigaspeech2_th
+    relative_path: source/hf-8dc0d0e502b7/data/th/test.tsv
+    expected_bytes: 1496701
+    sha256: e78df88b9879115644c3969c289d0f1078ddddbc16359c44f75a76f92b2746e8
+  - name: data_th_train_refined_tsv
+    kind: transcript-table
+    root_alias: gigaspeech2_th
+    relative_path: source/hf-8dc0d0e502b7/data/th/train_refined.tsv
+    expected_bytes: 1504000254
+    sha256: fd0e7ea4044cd6f06ae581336ad492edf46c72d06872421bbc417420b2c2a2d0
+  - name: data_th_train_raw_tsv
+    kind: transcript-table
+    root_alias: gigaspeech2_th
+    relative_path: source/hf-8dc0d0e502b7/data/th/train_raw.tsv
+    expected_bytes: 1760931626
+    sha256: e44ac92f291d46331608a32d212556152c3ebacafff4e7c1e8200cfa6af03649
+  - name: download_state
+    kind: dataset-state
+    root_alias: gigaspeech2_th
+    relative_path: versions/hf-8dc0d0e502b7/download_state/state.json
+    expected_bytes: 1027
+    sha256: 0b64078f7c821bcd1ecf782cd0858a07d87f00dba2827a17f53e384c7954b8ee
+  splits:
+    dev:
+      artifacts:
+        source:
+        - source
+        audio_archive:
+        - data_th_dev_tar_gz
+        transcripts:
+        - data_th_dev_tsv
+      statistics:
+        count: 8105
+        empty_transcripts: 0
+    test:
+      artifacts:
+        source:
+        - source
+        audio_archive:
+        - data_th_test_tar_gz
+        transcripts:
+        - data_th_test_tsv
+      statistics:
+        count: 8823
+        empty_transcripts: 0
+    train:
+      artifacts:
+        source:
+        - source
+        audio_archives:
+        - data_th_train
+        transcripts:
+        - data_th_train_refined_tsv
+        raw_transcripts:
+        - data_th_train_raw_tsv
+      statistics:
+        count: 9904271
+        raw_count: 11783643
+        archives: 193
+        count_basis: rows of train_refined.tsv (refined labels); train_raw.tsv rows as raw_count
+  provenance:
+    dataset_family: gigaspeech2_th
+    description: GigaSpeech 2 泰语全量：train 193 个音频包（YouTube 音频，按段切好），附两份自动生成的转写 train_refined.tsv（精修后，9,904,271 段）和 train_raw.tsv（精修前，11,783,643 段）；dev/test 音频包和 TSV 为人工标注、无标点。HF 仓库需同意条款，用团队已获授权的令牌下载；与 gigaspeech2_id@hf-8dc0d0e502b7 同一修订。dev/test 用于评测，train 供泰语训练（训练前要去掉 dev/test 的句子）。
+    source: Hugging Face
+    source_id: speechcolab/gigaspeech2
+    revision: 8dc0d0e502b7e6d5649a13cd4b677cf10c0b21e3
+    url: https://huggingface.co/datasets/speechcolab/gigaspeech2
+    download_mirror: https://hf-mirror.com
+    license: apache-2.0
+    download_scope: 'GigaSpeech 2 Thai: train audio archives, refined and raw train TSV, dev/test audio archives and TSV, md5 list, plus README.md and metadata.json'
+    expected_download_files: 203
+    expected_download_bytes: 1278013684854
+    integrity: verified
+    integrity_method: pinned upstream LFS sha256 per file
