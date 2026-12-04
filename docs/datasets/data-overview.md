@@ -197,7 +197,7 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [cs_dialogue_mix](data-versions.md#cs_dialogue_mix) | en、zh | 语音识别 | 31.0 | CS-Dialogue 对话中的中英混说语句 | 快照 20260914、`备份桶:audio-data-contract/datasets/cs_dialogue_mix/` |
 | [cumix2017](data-versions.md#cumix2017) | en、yue | 语音识别 | 10.9 | 粤英语码转换语音（CUMIX2017） | 快照 20260914、`备份桶:audio-data-contract/datasets/cumix2017/` |
 | [emilia](data-versions.md#emilia) | de、en、fr、ja、ko、zh | 语音识别、语音合成 | 101,655.6 | 多语种视频野外语音（Emilia）；含精修文本版 | `备份桶:audio-data-contract/DATA-TTS-UNIFIED/datasets/emilia/`、`备份桶:audio-data-contract/datasets/emilia/`、`TTS 桶:Emilia/`（原始数据） |
-| [emilia2](data-versions.md#emilia2) | ar、as、bn、cs、da、de、el、en、es、fa、fi、fil、fr、gu、hi、hu、it、ja、kn、ko、mk、ml、mr、ne、nl、pa、pl、pt、ro、ru、sa、sd、sv、ta、te、th、tr、ur、vi、yue、zh | 语音识别、语码转换语音识别、diarization、语音合成 | 146,325.0 | 多语种视频野外语音（Emilia2）；含中英解包版 | `备份桶:audio-data-contract/` 下 3 个目录、`TTS 桶:Emilia2/`（原始数据） |
+| [emilia2](data-versions.md#emilia2) | ar、as、bn、cs、da、de、el、en、es、fa、fi、fil、fr、gu、hi、hu、it、ja、kn、ko、mk、ml、mr、ne、nl、pa、pl、pt、ro、ru、sa、sd、sv、ta、te、th、tr、ur、vi、yue、zh | 语音识别、语码转换语音识别、diarization、语音合成 | 146,325.0 | 多语种视频野外语音（Emilia2）；含中英解包版 | 部分版本：`备份桶:audio-data-contract/` 下 3 个目录、`TTS 桶:Emilia2/`（原始数据） |
 | [emilia2_dialog](data-versions.md#emilia2_dialog) | en、zh | 目标说话人语音识别 | 15,031.0 | Emilia2 中英对话的轮流说话目标说话人数据 | 部分版本：`备份桶:audio-data-contract/datasets/emilia2_dialog/` |
 | [emilia2_mix](data-versions.md#emilia2_mix) | en、zh | 目标说话人语音识别 | 35,744.6 | Emilia2 长音频合成的 2/3 人目标说话人混合 | 部分版本：`备份桶:audio-data-contract/datasets/emilia2-mix/`、`备份桶:audio-data-contract/datasets/emilia2_mix/` |
 | [emilia2_short](data-versions.md#emilia2_short) | en、zh | 语音识别 | 5,102.9 | A 线英文合成对话（Emilia2 短句拼接） | 部分版本：`备份桶:audio-data-contract/datasets/emilia2_short/` |
@@ -277,7 +277,7 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [common_voice_id](data-versions.md#common_voice_id) | id | 语音识别 | 8.0 | Common Voice 17 印尼语朗读 | 部分版本：`备份桶:audio-data-contract/datasets/common_voice_id/` |
 | [common_voice_ja](data-versions.md#common_voice_ja) | ja | 语音识别 | 48.2 | 众包朗读日语（Common Voice） | 快照 20260914、`备份桶:audio-data-contract/datasets/common_voice_ja/` |
 | [common_voice_ko](data-versions.md#common_voice_ko) | ko | 语音识别 | 2.6 | 众包朗读韩语（Common Voice） | 快照 20260914、`备份桶:audio-data-contract/datasets/common_voice_ko/` |
-| [common_voice_pt](data-versions.md#common_voice_pt) | pt | 语音识别 | 184.3 | Common Voice 17 葡语朗读 | `备份桶:audio-data-contract/datasets/common_voice_pt/` |
+| [common_voice_pt](data-versions.md#common_voice_pt) | pt | 语音识别 | 184.3 | Common Voice 17 葡语朗读 | 部分版本：`备份桶:audio-data-contract/datasets/common_voice_pt/` |
 | [common_voice_ru](data-versions.md#common_voice_ru) | ru | 语音识别 | 69.9 | 众包朗读俄语（Common Voice） | 快照 20260914、`备份桶:audio-data-contract/datasets/common_voice_ru/` |
 | [common_voice_th](data-versions.md#common_voice_th) | th | 语音识别 | 66.9 | Common Voice 17 泰语朗读 | 没有 |
 | [coraa](data-versions.md#coraa) | pt | 语音识别 | 290.5 | 巴西葡语多来源语音（CORAA v1.1） | 部分版本：`备份桶:audio-data-contract/datasets/coraa/` |
