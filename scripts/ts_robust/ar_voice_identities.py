@@ -80,6 +80,7 @@ import hashlib
 import json
 import os
 import random
+import sys
 from collections import Counter, defaultdict
 from glob import glob
 from pathlib import Path
@@ -196,7 +197,9 @@ def candidates():
             (config["cv"], *config["cv_train"], UNIT_UTTERANCES, False, SECONDS[1]),
             *((t, rec, sup, EVAL_UTTERANCES, True, h) for t, rec, sup, h in config["eval"])):
         if not everyone and not Path(supervisions).exists():  # Common Voice id has no Lhotse manifests before its version
-            print(f"warning: {supervisions} missing, {tag} train speakers not embedded", flush=True)
+            if config.get("cv_targets", True):  # its speakers are targets: a split without them would be wrong
+                sys.exit(f"{supervisions} missing: {tag} train speakers are targets of --language {LANGUAGE}")
+            print(f"warning: {supervisions} missing, {tag} train speakers (no targets) not embedded", flush=True)
             continue
         by_label = defaultdict(list)
         for r in jsonl(supervisions):
@@ -339,6 +342,10 @@ def decide(args):
         labels += [f"emilia2:{x}" if x.startswith("emilia2:") else x for x in z["labels"].tolist()]
         vectors.append(z["vectors"])
     vectors = np.concatenate(vectors)
+    with open(args.output_dir / "candidates.jsonl", encoding="utf-8") as stream:  # a partial embed must not pass
+        missing = {json.loads(line)[0] for line in stream} - set(ids)
+    if len(missing) > 0.01 * len(ids):  # unreadable clips are left out by embed; more than 1% is shards still to come
+        sys.exit(f"{len(missing)} candidates have no embedding ({len(shards)} shard files): finish embed first")
     passed = set()
     config = LANGUAGES[LANGUAGE]
     main, cv_prefix = config.get("main", "emilia2"), f"{config['cv']}:"
@@ -348,6 +355,8 @@ def decide(args):
     out.mkdir(exist_ok=True)
     if args.skip_clean:
         passed = set(ids)
+    elif not passed:  # no finals yet: every main-corpus label would be dropped
+        sys.exit(f"no {main} clean-pass rows in {config['finals']}: run decide after the clean (or --skip-clean)")
     print(f"{len(ids)} embeddings from {len(shards)} shards, {len(passed)} {main} clean-pass rows", flush=True)
     rows = defaultdict(list)
     for n, label in enumerate(labels):
