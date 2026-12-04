@@ -15,7 +15,7 @@ max_seconds: 120.0
 # FLEURS、Golos 按文本去重后标注，按 supervision id 找不到时按完全相同的文本取。同一文件也含 ts_asr_benchmark@ko-v1-20261203 记录里的目标与干扰人文本（source tsbench）。
 labels:
   path: ts_asr_hotwords/versions/ko-v1-20261203/hotword-labels.jsonl
-  sha256: PENDING
+  sha256: f75154009bb160fb3c6a4452e381dd5e4f024ceda7c78fd3b91bcb83324946a8
 
 # 路径相对 /workspace/data/datasets（ko-eval-v1-20261203，catalog/ml_eval_v1.yaml）
 sources:
@@ -25,21 +25,21 @@ sources:
     dataset: common_voice_ko@ko-eval-v1-20261203:test
     recordings: common_voice_ko/versions/ko-eval-v1-20261203/manifests/cv-ko_recordings_test.jsonl.gz
     supervisions: common_voice_ko/versions/ko-eval-v1-20261203/manifests/cv-ko_supervisions_test.jsonl.gz
-    min_records: 1  # fill: 85% of the labelled supervisions with a gold word
+    min_records: 100  # 118 labelled supervisions with a gold word in the text; 85%
   fleurs_ko:
     # FLEURS test（按文本去重后标注，同一句话多个说话人）
     label_source: fleurs_ko
     dataset: fleurs_ko@ko-eval-v1-20261203:test
     recordings: fleurs_ko/versions/ko-eval-v1-20261203/manifests/fleurs-ko_recordings_test.jsonl.gz
     supervisions: fleurs_ko/versions/ko-eval-v1-20261203/manifests/fleurs-ko_supervisions_test.jsonl.gz
-    min_records: 1  # fill: 85% of the labelled supervisions with a gold word
+    min_records: 133  # 157 labelled supervisions with a gold word in the text; 85%
   zeroth_ko:
     # Zeroth-Korean test（10 人朗读新闻句子）
     label_source: zeroth_korean
     dataset: zeroth_korean@ko-eval-v1-20261203:test
     recordings: zeroth_korean/versions/ko-eval-v1-20261203/manifests/zeroth-ko_recordings_test.jsonl.gz
     supervisions: zeroth_korean/versions/ko-eval-v1-20261203/manifests/zeroth-ko_supervisions_test.jsonl.gz
-    min_records: 1  # fill: 85% of the labelled supervisions with a gold word
+    min_records: 165  # 195 labelled supervisions with a gold word in the text; 85%
   gsb_ko:
     # GigaSpeechBench test：按 sha256(seed, split, id) 取前 8,000 段标注（真实视频与播客）
     label_source: gigaspeech_bench_ko
@@ -47,14 +47,15 @@ sources:
     recordings: gigaspeech_bench/versions/ko-eval-v1-20261203/manifests/gsb-ko_recordings_test.jsonl.gz
     supervisions: gigaspeech_bench/versions/ko-eval-v1-20261203/manifests/gsb-ko_supervisions_test.jsonl.gz
     sample: 8000
-    min_records: 1  # fill: 85% of the labelled supervisions with a gold word
+    min_records: 2000  # 2,738 labelled supervisions with a gold word in the text; 85%, capped at local_positive_cap 2000
 
 # 近音词：候选词表 = 测试集正确词 + 训练候选转写（CV / FLEURS train 与 Emilia 系列等，按 sha256 抽样）的热词标注（只当干扰词用，不改训练数据），
-# 12 句一请求、不复核（同阿拉伯语、葡语补标）；词表只收出现至少 min_count 次的词（俄语、印尼语另收首字母大写的专名）。
+# 12 句一请求、不复核（同阿拉伯语、葡语补标）；词表只收出现至少 min_count 次的词（俄语、印尼语另收首字母大写的专名；本语种 min_count 见下）。
 confusables:
   vocabulary:
     - hotword_bench/source/ko-v1-20261203-vocabulary/ko-train-hotwords.jsonl.gz
-  min_count: 2
+  # 出现一次的词也收（es / pt / ar 为 2，靠大写开头保留罕见人名；韩文没有大小写，那条例外用不上，FLEURS 切片近音词比例过不了 0.3；12-04 用户决定，门槛不变）
+  min_count: 1
   min_key_length: 4
   max_distance: [[6, 1], [12, 2], [999, 3]]
 

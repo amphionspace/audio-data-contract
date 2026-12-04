@@ -15,7 +15,7 @@ max_seconds: 120.0
 # FLEURS、Golos 按文本去重后标注，按 supervision id 找不到时按完全相同的文本取。同一文件也含 ts_asr_benchmark@ru-v1-20261203 记录里的目标与干扰人文本（source tsbench）。
 labels:
   path: ts_asr_hotwords/versions/ru-v1-20261203/hotword-labels.jsonl
-  sha256: PENDING
+  sha256: b9e3dac02103886371dec2662e1d40743dcda4a8ed4e05b485f2b2f48e23decf
 
 # 路径相对 /workspace/data/datasets（ru-eval-v1-20261203，catalog/ml_eval_v1.yaml）
 sources:
@@ -25,21 +25,21 @@ sources:
     dataset: common_voice_ru@ru-eval-v1-20261203:test
     recordings: common_voice_ru/versions/ru-eval-v1-20261203/manifests/cv-ru_recordings_test.jsonl.gz
     supervisions: common_voice_ru/versions/ru-eval-v1-20261203/manifests/cv-ru_supervisions_test.jsonl.gz
-    min_records: 1  # fill: 85% of the labelled supervisions with a gold word
+    min_records: 1198  # 1,410 labelled supervisions with a gold word in the text; 85%
   fleurs_ru:
     # FLEURS test（按文本去重后标注，同一句话多个说话人）
     label_source: fleurs_ru
     dataset: fleurs_ru@ru-eval-v1-20261203:test
     recordings: fleurs_ru/versions/ru-eval-v1-20261203/manifests/fleurs-ru_recordings_test.jsonl.gz
     supervisions: fleurs_ru/versions/ru-eval-v1-20261203/manifests/fleurs-ru_supervisions_test.jsonl.gz
-    min_records: 1  # fill: 85% of the labelled supervisions with a gold word
+    min_records: 260  # 307 labelled supervisions with a gold word in the text; 85%
   golos_ru:
     # Golos crowd test（语音助手指令，按文本去重后标注）
     label_source: golos
     dataset: golos@ru-eval-v1-20261203:crowd
     recordings: golos/versions/ru-eval-v1-20261203/manifests/golos-ru_recordings_crowd.jsonl.gz
     supervisions: golos/versions/ru-eval-v1-20261203/manifests/golos-ru_supervisions_crowd.jsonl.gz
-    min_records: 1  # fill: 85% of the labelled supervisions with a gold word
+    min_records: 2000  # 4,548 labelled supervisions with a gold word in the text; 85%, capped at local_positive_cap 2000
 
 # 近音词：候选词表 = 测试集正确词 + 训练候选转写（CV / FLEURS train 与 Emilia 系列等，按 sha256 抽样）的热词标注（只当干扰词用，不改训练数据），
 # 12 句一请求、不复核（同阿拉伯语、葡语补标）；词表只收出现至少 min_count 次的词（俄语、印尼语另收首字母大写的专名）。

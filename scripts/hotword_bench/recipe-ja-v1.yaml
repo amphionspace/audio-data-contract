@@ -15,7 +15,7 @@ max_seconds: 120.0
 # FLEURS、Golos 按文本去重后标注，按 supervision id 找不到时按完全相同的文本取。同一文件也含 ts_asr_benchmark@ja-v1-20261203 记录里的目标与干扰人文本（source tsbench）。
 labels:
   path: ts_asr_hotwords/versions/ja-v1-20261203/hotword-labels.jsonl
-  sha256: PENDING
+  sha256: d007d6caeae26e342e54b9564634f4edeba42419c07cfc5bdc9f691d6db1f34a
 
 # 路径相对 /workspace/data/datasets（ja-eval-v1-20261203，catalog/ml_eval_v1.yaml）
 sources:
@@ -25,14 +25,14 @@ sources:
     dataset: common_voice_ja@ja-eval-v1-20261203:test
     recordings: common_voice_ja/versions/ja-eval-v1-20261203/manifests/cv-ja_recordings_test.jsonl.gz
     supervisions: common_voice_ja/versions/ja-eval-v1-20261203/manifests/cv-ja_supervisions_test.jsonl.gz
-    min_records: 1  # fill: 85% of the labelled supervisions with a gold word
+    min_records: 1286  # 1,514 labelled supervisions with a gold word in the text; 85%
   fleurs_ja:
     # FLEURS test（按文本去重后标注，同一句话多个说话人）
     label_source: fleurs_ja
     dataset: fleurs_ja@ja-eval-v1-20261203:test
     recordings: fleurs_ja/versions/ja-eval-v1-20261203/manifests/fleurs-ja_recordings_test.jsonl.gz
     supervisions: fleurs_ja/versions/ja-eval-v1-20261203/manifests/fleurs-ja_supervisions_test.jsonl.gz
-    min_records: 1  # fill: 85% of the labelled supervisions with a gold word
+    min_records: 226  # 267 labelled supervisions with a gold word in the text; 85%
   gsb_ja:
     # GigaSpeechBench test：按 sha256(seed, split, id) 取前 8,000 段标注（真实视频与播客）
     label_source: gigaspeech_bench_ja
@@ -40,7 +40,7 @@ sources:
     recordings: gigaspeech_bench/versions/ja-eval-v1-20261203/manifests/gsb-ja_recordings_test.jsonl.gz
     supervisions: gigaspeech_bench/versions/ja-eval-v1-20261203/manifests/gsb-ja_supervisions_test.jsonl.gz
     sample: 8000
-    min_records: 1  # fill: 85% of the labelled supervisions with a gold word
+    min_records: 1461  # 1,719 labelled supervisions with a gold word in the text; 85%
 
 # 近音词：候选词表 = 测试集正确词 + 训练候选转写（CV / FLEURS train 与 Emilia 系列等，按 sha256 抽样）的热词标注（只当干扰词用，不改训练数据），
 # 12 句一请求、不复核（同阿拉伯语、葡语补标）；词表只收出现至少 min_count 次的词（俄语、印尼语另收首字母大写的专名）。
