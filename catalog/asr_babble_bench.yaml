@@ -1554,3 +1554,895 @@
     - common_voice_ar@ar-eval-v1-20261127:test
     - common_voice_ar@ar-eval-v1-20261127:dev
     - sim_rir_slr28@legacy-20260804:all
+- schema_version: dataset-catalog/2.0
+  dataset_id: asr_babble_bench
+  version: ja-v1-20261203
+  languages:
+  - ja
+  tasks:
+  - asr
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: asr_babble_bench
+    relative_path: versions/ja-v1-20261203/audio-index.jsonl.gz
+    sha256: 4566726799193f95ba808f6b72688f9602586c0526dff81040b9e9461e2dd429
+    metadata:
+      record_count: 1400
+  - name: babble-manifest
+    kind: jsonl-metadata
+    root_alias: asr_babble_bench
+    relative_path: source/ja-v1-20261203/babble/manifest.jsonl
+    sha256: 3589340fd7b52b1bf2593b1b8264ad5ccb28991a4b21fbc0b833521680a28d70
+    metadata:
+      record_count: 300
+  - name: qc
+    kind: quality-report
+    root_alias: asr_babble_bench
+    relative_path: source/ja-v1-20261203/qc.yaml
+    sha256: c3e17b463a85f1caeb61cccce19b11f1266055b40b58c5cdbb213445df453e51
+    metadata:
+      passed: true
+  - name: ja-babble-far-records
+    kind: audio-records
+    root_alias: asr_babble_bench
+    relative_path: versions/ja-v1-20261203/records/ja-babble-far.jsonl.gz
+    sha256: 17a5ff17c8e7cea03ed3303dfb16b96b4c5e9bbb610ca90218b1e94e4bf71c3b
+    metadata:
+      record_count: 200
+  - name: ja-babble-mid-records
+    kind: audio-records
+    root_alias: asr_babble_bench
+    relative_path: versions/ja-v1-20261203/records/ja-babble-mid.jsonl.gz
+    sha256: c47a30ef0d4356761945415463fa848d4a4e99921ab17e7a57e8763bca84cea2
+    metadata:
+      record_count: 200
+  - name: ja-clean-records
+    kind: audio-records
+    root_alias: asr_babble_bench
+    relative_path: versions/ja-v1-20261203/records/ja-clean.jsonl.gz
+    sha256: a77fc604259453266b9d98ec7558619848b916eb96b7162248c033235a0b26e3
+    metadata:
+      record_count: 200
+  - name: ja-babble20-records
+    kind: audio-records
+    root_alias: asr_babble_bench
+    relative_path: versions/ja-v1-20261203/records/ja-babble20.jsonl.gz
+    sha256: dd7781581c5d64acbb769706044a18806d77d01f5f7809c79c8bad90aca67986
+    metadata:
+      record_count: 200
+  - name: ja-babble10-records
+    kind: audio-records
+    root_alias: asr_babble_bench
+    relative_path: versions/ja-v1-20261203/records/ja-babble10.jsonl.gz
+    sha256: fac85d35859daf9376ce894e9ae65fd5c537902c14a34ad2a6dba6a5bf9b2754
+    metadata:
+      record_count: 200
+  - name: ja-babble5-records
+    kind: audio-records
+    root_alias: asr_babble_bench
+    relative_path: versions/ja-v1-20261203/records/ja-babble5.jsonl.gz
+    sha256: f24460d764d9bd57439b91b2fee771fcc5a2098f38bb54463a5d9ea3332bb2f4
+    metadata:
+      record_count: 200
+  - name: ja-babble10-tight-records
+    kind: audio-records
+    root_alias: asr_babble_bench
+    relative_path: versions/ja-v1-20261203/records/ja-babble10-tight.jsonl.gz
+    sha256: b21b7169450ee71cc0665f38a9b39cb82d25f8009572e7e8ddbe6877785b0f93
+    metadata:
+      record_count: 200
+  splits:
+    ja-babble-far:
+      artifacts:
+        records:
+        - ja-babble-far-records
+        audio_index:
+        - audio-index
+      task: asr
+      statistics:
+        records: 200
+        duration_hours: 0.5805
+        duration_basis: clip duration
+      provenance:
+        description: '只有日语背景人声 · 远：16–24 人在房间里同时说话的日语背景人声，电平 −45 到 −38 dBFS（正常说话约 −25 dBFS），2–20 秒；期望输出为空。参数 {"kind": "noise", "pair": "ja-babble-only", "noise": "babble_ja", "level_dbfs": [-45, -38], "duration": [2, 20]}'
+    ja-babble-mid:
+      artifacts:
+        records:
+        - ja-babble-mid-records
+        audio_index:
+        - audio-index
+      task: asr
+      statistics:
+        records: 200
+        duration_hours: 0.5805
+        duration_basis: clip duration
+      provenance:
+        description: '只有日语背景人声 · 中：同一批片段，电平 −38 到 −31 dBFS；期望输出为空。参数 {"kind": "noise", "pair": "ja-babble-only", "noise": "babble_ja", "level_dbfs": [-38, -31], "duration": [2, 20]}'
+    ja-clean:
+      artifacts:
+        records:
+        - ja-clean-records
+        audio_index:
+        - audio-index
+      task: asr
+      statistics:
+        records: 200
+        duration_hours: 0.6012
+        duration_basis: clip duration
+      provenance:
+        description: '日语 · 无背景人声（对照）：Common Voice 24.0 ja 测试集的一句话，前后各 1–5 秒只有很低的噪声底；下面几列与它逐条配对。参数 {"kind": "speech", "pair": "ja-speech", "language": "ja"}'
+    ja-babble20:
+      artifacts:
+        records:
+        - ja-babble20-records
+        audio_index:
+        - audio-index
+      task: asr
+      statistics:
+        records: 200
+        duration_hours: 0.6012
+        duration_basis: clip duration
+      provenance:
+        description: '日语 · 背景人声 20 dB：同一句话、同样的前后时长，整段叠加日语背景人声，信噪比 20 dB（背景很远）；前后 1–5 秒只有背景人声。参数 {"kind": "speech", "pair": "ja-speech", "language": "ja", "noise": "babble_ja", "snr_db": 20}'
+    ja-babble10:
+      artifacts:
+        records:
+        - ja-babble10-records
+        audio_index:
+        - audio-index
+      task: asr
+      statistics:
+        records: 200
+        duration_hours: 0.6012
+        duration_basis: clip duration
+      provenance:
+        description: '日语 · 背景人声 10 dB：同上，信噪比 10 dB（身边有一群人在聊天）。参数 {"kind": "speech", "pair": "ja-speech", "language": "ja", "noise": "babble_ja", "snr_db": 10}'
+    ja-babble5:
+      artifacts:
+        records:
+        - ja-babble5-records
+        audio_index:
+        - audio-index
+      task: asr
+      statistics:
+        records: 200
+        duration_hours: 0.6012
+        duration_basis: clip duration
+      provenance:
+        description: '日语 · 背景人声 5 dB：同上，信噪比 5 dB（嘈杂的人群）。参数 {"kind": "speech", "pair": "ja-speech", "language": "ja", "noise": "babble_ja", "snr_db": 5}'
+    ja-babble10-tight:
+      artifacts:
+        records:
+        - ja-babble10-tight-records
+        audio_index:
+        - audio-index
+      task: asr
+      statistics:
+        records: 200
+        duration_hours: 0.2572
+        duration_basis: clip duration
+      provenance:
+        description: '日语 · 背景人声 10 dB · 无前后空白：与 ja-babble10 同一句话、同一段背景，只是没有前后 1–5 秒；两列之差就是只有背景人声的那几秒带来的错误。参数 {"kind": "speech", "pair": "ja-speech", "language": "ja", "tight": true, "noise": "babble_ja", "snr_db": 10}'
+  provenance:
+    status: complete
+    synthetic: full
+    description: 日语普通 ASR 背景人声评测集（与阿拉伯语版 ar-v1-20261127、西语版 es-v1-20261111、葡语版 pt-v1-20261117 同一做法，对应中英 v2-20261023 的背景人声切分，同一渲染函数与参数）： 只有日语背景人声的片段（期望输出为空），以及一句话前后和说话时都有日语背景人声的片段（与无背景人声的对照逐条配对）。 目标语音是 Common Voice 24.0 ja test 的一句话；背景人声由不进训练、也不与目标重叠的 Common Voice 24.0 ja dev（1,137 人） 说话人在模拟房间里混成 （日语训练版本须去掉这些说话人和句子，见 catalog/ml_eval_v1.yaml 与 ml-benchmarks-20261203/eval-speakers/ja.txt）。 只用于评测，不进训练。配方 scripts/asr_babble_bench/recipe-ja.yaml。
+    sources:
+    - common_voice_ja@ja-eval-v1-20261203:test
+    - common_voice_ja@ja-eval-v1-20261203:dev
+    - sim_rir_slr28@legacy-20260804:all
+- schema_version: dataset-catalog/2.0
+  dataset_id: asr_babble_bench
+  version: ru-v1-20261203
+  languages:
+  - ru
+  tasks:
+  - asr
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: asr_babble_bench
+    relative_path: versions/ru-v1-20261203/audio-index.jsonl.gz
+    sha256: e26f7bd353f99e0025d64aa895efa23f80d36836131b909cdde9803093b9e6aa
+    metadata:
+      record_count: 1400
+  - name: babble-manifest
+    kind: jsonl-metadata
+    root_alias: asr_babble_bench
+    relative_path: source/ru-v1-20261203/babble/manifest.jsonl
+    sha256: 77daa724602e266cb8e17bfb17531270e2a110202bb45104ec5adff7a903d472
+    metadata:
+      record_count: 300
+  - name: qc
+    kind: quality-report
+    root_alias: asr_babble_bench
+    relative_path: source/ru-v1-20261203/qc.yaml
+    sha256: 065bf129d036598c165d8b14f5e5fc340f1ac1ffc409b46b41b6fcbf2c6709b3
+    metadata:
+      passed: true
+  - name: ru-babble-far-records
+    kind: audio-records
+    root_alias: asr_babble_bench
+    relative_path: versions/ru-v1-20261203/records/ru-babble-far.jsonl.gz
+    sha256: e8a5837988c138290149503ebd69d8c8d61d11cdbf708cc72f03ab0f81b2dd57
+    metadata:
+      record_count: 200
+  - name: ru-babble-mid-records
+    kind: audio-records
+    root_alias: asr_babble_bench
+    relative_path: versions/ru-v1-20261203/records/ru-babble-mid.jsonl.gz
+    sha256: 31ca13cd5d229524f0eefc6ad664ccf6d819ec1e018ce63f2712efd8e5929b6e
+    metadata:
+      record_count: 200
+  - name: ru-clean-records
+    kind: audio-records
+    root_alias: asr_babble_bench
+    relative_path: versions/ru-v1-20261203/records/ru-clean.jsonl.gz
+    sha256: f4d48a09290dc566787ab981002e7d8837c4aef7a3058a8348f0c1acaf229e86
+    metadata:
+      record_count: 200
+  - name: ru-babble20-records
+    kind: audio-records
+    root_alias: asr_babble_bench
+    relative_path: versions/ru-v1-20261203/records/ru-babble20.jsonl.gz
+    sha256: 34c724680ccefd4e62fd06df887baaa19b38141d86af61f979f104ad7cc62923
+    metadata:
+      record_count: 200
+  - name: ru-babble10-records
+    kind: audio-records
+    root_alias: asr_babble_bench
+    relative_path: versions/ru-v1-20261203/records/ru-babble10.jsonl.gz
+    sha256: df8dd267da5f99499abecc221889dc1adf00e6ec0522eb12ebb90962bd375fa1
+    metadata:
+      record_count: 200
+  - name: ru-babble5-records
+    kind: audio-records
+    root_alias: asr_babble_bench
+    relative_path: versions/ru-v1-20261203/records/ru-babble5.jsonl.gz
+    sha256: d9b47425f521fbc98ce14017251ffbaf0fa9d25cea2a3e24a79d0e2606479ff2
+    metadata:
+      record_count: 200
+  - name: ru-babble10-tight-records
+    kind: audio-records
+    root_alias: asr_babble_bench
+    relative_path: versions/ru-v1-20261203/records/ru-babble10-tight.jsonl.gz
+    sha256: 3e7029983d964a0162884438de3b307ec25bafaf45251c4634bb8ca449f6d601
+    metadata:
+      record_count: 200
+  splits:
+    ru-babble-far:
+      artifacts:
+        records:
+        - ru-babble-far-records
+        audio_index:
+        - audio-index
+      task: asr
+      statistics:
+        records: 200
+        duration_hours: 0.5898
+        duration_basis: clip duration
+      provenance:
+        description: '只有俄语背景人声 · 远：16–24 人在房间里同时说话的俄语背景人声，电平 −45 到 −38 dBFS（正常说话约 −25 dBFS），2–20 秒；期望输出为空。参数 {"kind": "noise", "pair": "ru-babble-only", "noise": "babble_ru", "level_dbfs": [-45, -38], "duration": [2, 20]}'
+    ru-babble-mid:
+      artifacts:
+        records:
+        - ru-babble-mid-records
+        audio_index:
+        - audio-index
+      task: asr
+      statistics:
+        records: 200
+        duration_hours: 0.5898
+        duration_basis: clip duration
+      provenance:
+        description: '只有俄语背景人声 · 中：同一批片段，电平 −38 到 −31 dBFS；期望输出为空。参数 {"kind": "noise", "pair": "ru-babble-only", "noise": "babble_ru", "level_dbfs": [-38, -31], "duration": [2, 20]}'
+    ru-clean:
+      artifacts:
+        records:
+        - ru-clean-records
+        audio_index:
+        - audio-index
+      task: asr
+      statistics:
+        records: 200
+        duration_hours: 0.6517
+        duration_basis: clip duration
+      provenance:
+        description: '俄语 · 无背景人声（对照）：Common Voice 24.0 ru 测试集的一句话，前后各 1–5 秒只有很低的噪声底；下面几列与它逐条配对。参数 {"kind": "speech", "pair": "ru-speech", "language": "ru"}'
+    ru-babble20:
+      artifacts:
+        records:
+        - ru-babble20-records
+        audio_index:
+        - audio-index
+      task: asr
+      statistics:
+        records: 200
+        duration_hours: 0.6517
+        duration_basis: clip duration
+      provenance:
+        description: '俄语 · 背景人声 20 dB：同一句话、同样的前后时长，整段叠加俄语背景人声，信噪比 20 dB（背景很远）；前后 1–5 秒只有背景人声。参数 {"kind": "speech", "pair": "ru-speech", "language": "ru", "noise": "babble_ru", "snr_db": 20}'
+    ru-babble10:
+      artifacts:
+        records:
+        - ru-babble10-records
+        audio_index:
+        - audio-index
+      task: asr
+      statistics:
+        records: 200
+        duration_hours: 0.6517
+        duration_basis: clip duration
+      provenance:
+        description: '俄语 · 背景人声 10 dB：同上，信噪比 10 dB（身边有一群人在聊天）。参数 {"kind": "speech", "pair": "ru-speech", "language": "ru", "noise": "babble_ru", "snr_db": 10}'
+    ru-babble5:
+      artifacts:
+        records:
+        - ru-babble5-records
+        audio_index:
+        - audio-index
+      task: asr
+      statistics:
+        records: 200
+        duration_hours: 0.6517
+        duration_basis: clip duration
+      provenance:
+        description: '俄语 · 背景人声 5 dB：同上，信噪比 5 dB（嘈杂的人群）。参数 {"kind": "speech", "pair": "ru-speech", "language": "ru", "noise": "babble_ru", "snr_db": 5}'
+    ru-babble10-tight:
+      artifacts:
+        records:
+        - ru-babble10-tight-records
+        audio_index:
+        - audio-index
+      task: asr
+      statistics:
+        records: 200
+        duration_hours: 0.3159
+        duration_basis: clip duration
+      provenance:
+        description: '俄语 · 背景人声 10 dB · 无前后空白：与 ru-babble10 同一句话、同一段背景，只是没有前后 1–5 秒；两列之差就是只有背景人声的那几秒带来的错误。参数 {"kind": "speech", "pair": "ru-speech", "language": "ru", "tight": true, "noise": "babble_ru", "snr_db": 10}'
+  provenance:
+    status: complete
+    synthetic: full
+    description: 俄语普通 ASR 背景人声评测集（与阿拉伯语版 ar-v1-20261127、西语版 es-v1-20261111、葡语版 pt-v1-20261117 同一做法，对应中英 v2-20261023 的背景人声切分，同一渲染函数与参数）： 只有俄语背景人声的片段（期望输出为空），以及一句话前后和说话时都有俄语背景人声的片段（与无背景人声的对照逐条配对）。 目标语音是 Common Voice 24.0 ru test 的一句话；背景人声由不进训练、也不与目标重叠的 Common Voice 24.0 ru dev（499 人） 说话人在模拟房间里混成 （俄语训练版本须去掉这些说话人和句子，见 catalog/ml_eval_v1.yaml 与 ml-benchmarks-20261203/eval-speakers/ru.txt）。 只用于评测，不进训练。配方 scripts/asr_babble_bench/recipe-ru.yaml。
+    sources:
+    - common_voice_ru@ru-eval-v1-20261203:test
+    - common_voice_ru@ru-eval-v1-20261203:dev
+    - sim_rir_slr28@legacy-20260804:all
+- schema_version: dataset-catalog/2.0
+  dataset_id: asr_babble_bench
+  version: th-v1-20261203
+  languages:
+  - th
+  tasks:
+  - asr
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: asr_babble_bench
+    relative_path: versions/th-v1-20261203/audio-index.jsonl.gz
+    sha256: 07a9ab93b3ab72f70a7dd2b349154a220770737b5928078347699cc63de9ac68
+    metadata:
+      record_count: 1400
+  - name: babble-manifest
+    kind: jsonl-metadata
+    root_alias: asr_babble_bench
+    relative_path: source/th-v1-20261203/babble/manifest.jsonl
+    sha256: d9438d9cbd8fcda6c2ec97a1cf8ed7d63c975cae9247e6128fa2f936650ba2aa
+    metadata:
+      record_count: 300
+  - name: qc
+    kind: quality-report
+    root_alias: asr_babble_bench
+    relative_path: source/th-v1-20261203/qc.yaml
+    sha256: 7837e95cb3735ac223ab645ebd3b2254dc3223482acf70e67ecc50571cbfa3d5
+    metadata:
+      passed: true
+  - name: th-babble-far-records
+    kind: audio-records
+    root_alias: asr_babble_bench
+    relative_path: versions/th-v1-20261203/records/th-babble-far.jsonl.gz
+    sha256: 1e2aa91bf47cb69bd2536b51155003c23cd4a4a9201c585b584b229c476fed2c
+    metadata:
+      record_count: 200
+  - name: th-babble-mid-records
+    kind: audio-records
+    root_alias: asr_babble_bench
+    relative_path: versions/th-v1-20261203/records/th-babble-mid.jsonl.gz
+    sha256: 8ae35ad162ea3801519d3dbd9c6b7032761cf4153cc8d4163b9b9e3f37718cad
+    metadata:
+      record_count: 200
+  - name: th-clean-records
+    kind: audio-records
+    root_alias: asr_babble_bench
+    relative_path: versions/th-v1-20261203/records/th-clean.jsonl.gz
+    sha256: e78dc918573f7798e6d2a98f4f686ceca95cf66114317723979ac63648504026
+    metadata:
+      record_count: 200
+  - name: th-babble20-records
+    kind: audio-records
+    root_alias: asr_babble_bench
+    relative_path: versions/th-v1-20261203/records/th-babble20.jsonl.gz
+    sha256: f2f022764598618630282261da10eed5397657d1d79ac4c74a46754b683f7083
+    metadata:
+      record_count: 200
+  - name: th-babble10-records
+    kind: audio-records
+    root_alias: asr_babble_bench
+    relative_path: versions/th-v1-20261203/records/th-babble10.jsonl.gz
+    sha256: 81d5583c94337a117063bbb753ee41605ac71d6b7addb2479d9446e985548de6
+    metadata:
+      record_count: 200
+  - name: th-babble5-records
+    kind: audio-records
+    root_alias: asr_babble_bench
+    relative_path: versions/th-v1-20261203/records/th-babble5.jsonl.gz
+    sha256: 143e24ffe69b483d2774a29eaca63f1369b1f636c233d00a72cb2284ada208ca
+    metadata:
+      record_count: 200
+  - name: th-babble10-tight-records
+    kind: audio-records
+    root_alias: asr_babble_bench
+    relative_path: versions/th-v1-20261203/records/th-babble10-tight.jsonl.gz
+    sha256: dc2200931f96df2cf4f27785463f37fcc628a7ad804d6018549f118f8276af17
+    metadata:
+      record_count: 200
+  splits:
+    th-babble-far:
+      artifacts:
+        records:
+        - th-babble-far-records
+        audio_index:
+        - audio-index
+      task: asr
+      statistics:
+        records: 200
+        duration_hours: 0.5725
+        duration_basis: clip duration
+      provenance:
+        description: '只有泰语背景人声 · 远：16–24 人在房间里同时说话的泰语背景人声，电平 −45 到 −38 dBFS（正常说话约 −25 dBFS），2–20 秒；期望输出为空。参数 {"kind": "noise", "pair": "th-babble-only", "noise": "babble_th", "level_dbfs": [-45, -38], "duration": [2, 20]}'
+    th-babble-mid:
+      artifacts:
+        records:
+        - th-babble-mid-records
+        audio_index:
+        - audio-index
+      task: asr
+      statistics:
+        records: 200
+        duration_hours: 0.5725
+        duration_basis: clip duration
+      provenance:
+        description: '只有泰语背景人声 · 中：同一批片段，电平 −38 到 −31 dBFS；期望输出为空。参数 {"kind": "noise", "pair": "th-babble-only", "noise": "babble_th", "level_dbfs": [-38, -31], "duration": [2, 20]}'
+    th-clean:
+      artifacts:
+        records:
+        - th-clean-records
+        audio_index:
+        - audio-index
+      task: asr
+      statistics:
+        records: 200
+        duration_hours: 0.6049
+        duration_basis: clip duration
+      provenance:
+        description: '泰语 · 无背景人声（对照）：Common Voice 17.0 th 测试集的一句话，前后各 1–5 秒只有很低的噪声底；下面几列与它逐条配对。参数 {"kind": "speech", "pair": "th-speech", "language": "th"}'
+    th-babble20:
+      artifacts:
+        records:
+        - th-babble20-records
+        audio_index:
+        - audio-index
+      task: asr
+      statistics:
+        records: 200
+        duration_hours: 0.6049
+        duration_basis: clip duration
+      provenance:
+        description: '泰语 · 背景人声 20 dB：同一句话、同样的前后时长，整段叠加泰语背景人声，信噪比 20 dB（背景很远）；前后 1–5 秒只有背景人声。参数 {"kind": "speech", "pair": "th-speech", "language": "th", "noise": "babble_th", "snr_db": 20}'
+    th-babble10:
+      artifacts:
+        records:
+        - th-babble10-records
+        audio_index:
+        - audio-index
+      task: asr
+      statistics:
+        records: 200
+        duration_hours: 0.6049
+        duration_basis: clip duration
+      provenance:
+        description: '泰语 · 背景人声 10 dB：同上，信噪比 10 dB（身边有一群人在聊天）。参数 {"kind": "speech", "pair": "th-speech", "language": "th", "noise": "babble_th", "snr_db": 10}'
+    th-babble5:
+      artifacts:
+        records:
+        - th-babble5-records
+        audio_index:
+        - audio-index
+      task: asr
+      statistics:
+        records: 200
+        duration_hours: 0.6049
+        duration_basis: clip duration
+      provenance:
+        description: '泰语 · 背景人声 5 dB：同上，信噪比 5 dB（嘈杂的人群）。参数 {"kind": "speech", "pair": "th-speech", "language": "th", "noise": "babble_th", "snr_db": 5}'
+    th-babble10-tight:
+      artifacts:
+        records:
+        - th-babble10-tight-records
+        audio_index:
+        - audio-index
+      task: asr
+      statistics:
+        records: 200
+        duration_hours: 0.2703
+        duration_basis: clip duration
+      provenance:
+        description: '泰语 · 背景人声 10 dB · 无前后空白：与 th-babble10 同一句话、同一段背景，只是没有前后 1–5 秒；两列之差就是只有背景人声的那几秒带来的错误。参数 {"kind": "speech", "pair": "th-speech", "language": "th", "tight": true, "noise": "babble_th", "snr_db": 10}'
+  provenance:
+    status: complete
+    synthetic: full
+    description: 泰语普通 ASR 背景人声评测集（与阿拉伯语版 ar-v1-20261127、西语版 es-v1-20261111、葡语版 pt-v1-20261117 同一做法，对应中英 v2-20261023 的背景人声切分，同一渲染函数与参数）： 只有泰语背景人声的片段（期望输出为空），以及一句话前后和说话时都有泰语背景人声的片段（与无背景人声的对照逐条配对）。 目标语音是 Common Voice 17.0 th test 的一句话；背景人声由不进训练、也不与目标重叠的 Common Voice 17.0 th dev（1,754 人） 说话人在模拟房间里混成 （泰语训练版本须去掉这些说话人和句子，见 catalog/ml_eval_v1.yaml 与 ml-benchmarks-20261203/eval-speakers/th.txt）。 只用于评测，不进训练。配方 scripts/asr_babble_bench/recipe-th.yaml。
+    sources:
+    - common_voice_th@th-eval-v1-20261203:test
+    - common_voice_th@th-eval-v1-20261203:dev
+    - sim_rir_slr28@legacy-20260804:all
+- schema_version: dataset-catalog/2.0
+  dataset_id: asr_babble_bench
+  version: id-v1-20261203
+  languages:
+  - id
+  tasks:
+  - asr
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: asr_babble_bench
+    relative_path: versions/id-v1-20261203/audio-index.jsonl.gz
+    sha256: b69a1e39c2701d8aa7abb272b890a75dff45b78f20af591aa47b04ead45f2bcf
+    metadata:
+      record_count: 1400
+  - name: babble-manifest
+    kind: jsonl-metadata
+    root_alias: asr_babble_bench
+    relative_path: source/id-v1-20261203/babble/manifest.jsonl
+    sha256: cb217ce775e92c2d5954d2b65340f5756177e34150c1f54b9e0fd94c4a79d07f
+    metadata:
+      record_count: 300
+  - name: qc
+    kind: quality-report
+    root_alias: asr_babble_bench
+    relative_path: source/id-v1-20261203/qc.yaml
+    sha256: 4d71e059dfb89f3c93c0febb148c286dae07e04d31a3b11b878d04db08b17111
+    metadata:
+      passed: true
+  - name: id-babble-far-records
+    kind: audio-records
+    root_alias: asr_babble_bench
+    relative_path: versions/id-v1-20261203/records/id-babble-far.jsonl.gz
+    sha256: 6fe6804bd7e745102000f510b5542a3fdab924221b4c6198c38185a2347c0c91
+    metadata:
+      record_count: 200
+  - name: id-babble-mid-records
+    kind: audio-records
+    root_alias: asr_babble_bench
+    relative_path: versions/id-v1-20261203/records/id-babble-mid.jsonl.gz
+    sha256: 763610edbf727a2f07e477829195647723b2fe09da93c32279a584f561960835
+    metadata:
+      record_count: 200
+  - name: id-clean-records
+    kind: audio-records
+    root_alias: asr_babble_bench
+    relative_path: versions/id-v1-20261203/records/id-clean.jsonl.gz
+    sha256: b7bb4bb29ba229924552cb28fff46f324ed16a834faaab72eea1b6e4ca8dcff8
+    metadata:
+      record_count: 200
+  - name: id-babble20-records
+    kind: audio-records
+    root_alias: asr_babble_bench
+    relative_path: versions/id-v1-20261203/records/id-babble20.jsonl.gz
+    sha256: 6d37df80de7a222d8d8334acbfa0d33830b96947e8bbc633042c6ac849fca2b5
+    metadata:
+      record_count: 200
+  - name: id-babble10-records
+    kind: audio-records
+    root_alias: asr_babble_bench
+    relative_path: versions/id-v1-20261203/records/id-babble10.jsonl.gz
+    sha256: a4203217940d067d5a5cbc3e8c67362770a04eb8ed5948b9838a8d33149a71ce
+    metadata:
+      record_count: 200
+  - name: id-babble5-records
+    kind: audio-records
+    root_alias: asr_babble_bench
+    relative_path: versions/id-v1-20261203/records/id-babble5.jsonl.gz
+    sha256: 77bfa9d48eeac4fa40031401b31cf1ca2a6914ae6e46cfd6fae85bb253b0c1be
+    metadata:
+      record_count: 200
+  - name: id-babble10-tight-records
+    kind: audio-records
+    root_alias: asr_babble_bench
+    relative_path: versions/id-v1-20261203/records/id-babble10-tight.jsonl.gz
+    sha256: 583b09961660658bd63f004ff55d6cd0b19db525d7929f1ed101b2c38e058718
+    metadata:
+      record_count: 200
+  splits:
+    id-babble-far:
+      artifacts:
+        records:
+        - id-babble-far-records
+        audio_index:
+        - audio-index
+      task: asr
+      statistics:
+        records: 200
+        duration_hours: 0.5974
+        duration_basis: clip duration
+      provenance:
+        description: '只有印尼语背景人声 · 远：16–24 人在房间里同时说话的印尼语背景人声，电平 −45 到 −38 dBFS（正常说话约 −25 dBFS），2–20 秒；期望输出为空。参数 {"kind": "noise", "pair": "id-babble-only", "noise": "babble_id", "level_dbfs": [-45, -38], "duration": [2, 20]}'
+    id-babble-mid:
+      artifacts:
+        records:
+        - id-babble-mid-records
+        audio_index:
+        - audio-index
+      task: asr
+      statistics:
+        records: 200
+        duration_hours: 0.5974
+        duration_basis: clip duration
+      provenance:
+        description: '只有印尼语背景人声 · 中：同一批片段，电平 −38 到 −31 dBFS；期望输出为空。参数 {"kind": "noise", "pair": "id-babble-only", "noise": "babble_id", "level_dbfs": [-38, -31], "duration": [2, 20]}'
+    id-clean:
+      artifacts:
+        records:
+        - id-clean-records
+        audio_index:
+        - audio-index
+      task: asr
+      statistics:
+        records: 200
+        duration_hours: 0.5702
+        duration_basis: clip duration
+      provenance:
+        description: '印尼语 · 无背景人声（对照）：Common Voice 17.0 id 测试集的一句话，前后各 1–5 秒只有很低的噪声底；下面几列与它逐条配对。参数 {"kind": "speech", "pair": "id-speech", "language": "id"}'
+    id-babble20:
+      artifacts:
+        records:
+        - id-babble20-records
+        audio_index:
+        - audio-index
+      task: asr
+      statistics:
+        records: 200
+        duration_hours: 0.5702
+        duration_basis: clip duration
+      provenance:
+        description: '印尼语 · 背景人声 20 dB：同一句话、同样的前后时长，整段叠加印尼语背景人声，信噪比 20 dB（背景很远）；前后 1–5 秒只有背景人声。参数 {"kind": "speech", "pair": "id-speech", "language": "id", "noise": "babble_id", "snr_db": 20}'
+    id-babble10:
+      artifacts:
+        records:
+        - id-babble10-records
+        audio_index:
+        - audio-index
+      task: asr
+      statistics:
+        records: 200
+        duration_hours: 0.5702
+        duration_basis: clip duration
+      provenance:
+        description: '印尼语 · 背景人声 10 dB：同上，信噪比 10 dB（身边有一群人在聊天）。参数 {"kind": "speech", "pair": "id-speech", "language": "id", "noise": "babble_id", "snr_db": 10}'
+    id-babble5:
+      artifacts:
+        records:
+        - id-babble5-records
+        audio_index:
+        - audio-index
+      task: asr
+      statistics:
+        records: 200
+        duration_hours: 0.5702
+        duration_basis: clip duration
+      provenance:
+        description: '印尼语 · 背景人声 5 dB：同上，信噪比 5 dB（嘈杂的人群）。参数 {"kind": "speech", "pair": "id-speech", "language": "id", "noise": "babble_id", "snr_db": 5}'
+    id-babble10-tight:
+      artifacts:
+        records:
+        - id-babble10-tight-records
+        audio_index:
+        - audio-index
+      task: asr
+      statistics:
+        records: 200
+        duration_hours: 0.235
+        duration_basis: clip duration
+      provenance:
+        description: '印尼语 · 背景人声 10 dB · 无前后空白：与 id-babble10 同一句话、同一段背景，只是没有前后 1–5 秒；两列之差就是只有背景人声的那几秒带来的错误。参数 {"kind": "speech", "pair": "id-speech", "language": "id", "tight": true, "noise": "babble_id", "snr_db": 10}'
+  provenance:
+    status: complete
+    synthetic: full
+    description: 印尼语普通 ASR 背景人声评测集（与阿拉伯语版 ar-v1-20261127、西语版 es-v1-20261111、葡语版 pt-v1-20261117 同一做法，对应中英 v2-20261023 的背景人声切分，同一渲染函数与参数）： 只有印尼语背景人声的片段（期望输出为空），以及一句话前后和说话时都有印尼语背景人声的片段（与无背景人声的对照逐条配对）。 目标语音是 Common Voice 17.0 id test 的一句话；背景人声由不进训练、也不与目标重叠的 Common Voice 17.0 id dev（31 人） 说话人在模拟房间里混成 （印尼语训练版本须去掉这些说话人和句子，见 catalog/ml_eval_v1.yaml 与 ml-benchmarks-20261203/eval-speakers/id.txt）。 只用于评测，不进训练。配方 scripts/asr_babble_bench/recipe-id.yaml。
+    sources:
+    - common_voice_id@id-eval-v1-20261203:test
+    - common_voice_id@id-eval-v1-20261203:dev
+    - sim_rir_slr28@legacy-20260804:all
+- schema_version: dataset-catalog/2.0
+  dataset_id: asr_babble_bench
+  version: ko-v1-20261203
+  languages:
+  - ko
+  tasks:
+  - asr
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: asr_babble_bench
+    relative_path: versions/ko-v1-20261203/audio-index.jsonl.gz
+    sha256: dc40f92343553fa232cb4e760cde0d4744b297130c7015693d08fb96d808eff0
+    metadata:
+      record_count: 1400
+  - name: babble-manifest
+    kind: jsonl-metadata
+    root_alias: asr_babble_bench
+    relative_path: source/ko-v1-20261203/babble/manifest.jsonl
+    sha256: 0cb78260deb96837fa5a4d9a44709a5d68c64bd29d9039a534b8c4a1dd14aedf
+    metadata:
+      record_count: 300
+  - name: qc
+    kind: quality-report
+    root_alias: asr_babble_bench
+    relative_path: source/ko-v1-20261203/qc.yaml
+    sha256: 64502a279a4c9a7756dcfba67773e0b0e2db79db4101d24bffbd978929c2f973
+    metadata:
+      passed: true
+  - name: ko-babble-far-records
+    kind: audio-records
+    root_alias: asr_babble_bench
+    relative_path: versions/ko-v1-20261203/records/ko-babble-far.jsonl.gz
+    sha256: aebf7386a814562c536e6a4fb2088349785d6f34f56824802ec60cf6ce5fd99d
+    metadata:
+      record_count: 200
+  - name: ko-babble-mid-records
+    kind: audio-records
+    root_alias: asr_babble_bench
+    relative_path: versions/ko-v1-20261203/records/ko-babble-mid.jsonl.gz
+    sha256: 6dbbf7b2ec41853bcfc29437ea7195a2d01e3c08efbb0cace30d9910050c2d18
+    metadata:
+      record_count: 200
+  - name: ko-clean-records
+    kind: audio-records
+    root_alias: asr_babble_bench
+    relative_path: versions/ko-v1-20261203/records/ko-clean.jsonl.gz
+    sha256: 727047c6f5499aa97ab6121eb538351c8bc95a120739b111ed841cdde44b853e
+    metadata:
+      record_count: 200
+  - name: ko-babble20-records
+    kind: audio-records
+    root_alias: asr_babble_bench
+    relative_path: versions/ko-v1-20261203/records/ko-babble20.jsonl.gz
+    sha256: 7744f10e31c9a4fdc1922343ad333294ef81bad1ad2a124c0499d3cc5127809f
+    metadata:
+      record_count: 200
+  - name: ko-babble10-records
+    kind: audio-records
+    root_alias: asr_babble_bench
+    relative_path: versions/ko-v1-20261203/records/ko-babble10.jsonl.gz
+    sha256: 3a8505083a57d2d828da1d667be0d6942b3560a95062391796704243dd847324
+    metadata:
+      record_count: 200
+  - name: ko-babble5-records
+    kind: audio-records
+    root_alias: asr_babble_bench
+    relative_path: versions/ko-v1-20261203/records/ko-babble5.jsonl.gz
+    sha256: 0463f912009428d8fead2599d09eebd7c575c2bc9408dc7217924e550c3973cc
+    metadata:
+      record_count: 200
+  - name: ko-babble10-tight-records
+    kind: audio-records
+    root_alias: asr_babble_bench
+    relative_path: versions/ko-v1-20261203/records/ko-babble10-tight.jsonl.gz
+    sha256: cb8b0b838540f7fe03d64a9c8ff27898fe708b2be3fdb80c8eb190d900ff20cc
+    metadata:
+      record_count: 200
+  splits:
+    ko-babble-far:
+      artifacts:
+        records:
+        - ko-babble-far-records
+        audio_index:
+        - audio-index
+      task: asr
+      statistics:
+        records: 200
+        duration_hours: 0.6044
+        duration_basis: clip duration
+      provenance:
+        description: '只有韩语背景人声 · 远：16–24 人在房间里同时说话的韩语背景人声，电平 −45 到 −38 dBFS（正常说话约 −25 dBFS），2–20 秒；期望输出为空。参数 {"kind": "noise", "pair": "ko-babble-only", "noise": "babble_ko", "level_dbfs": [-45, -38], "duration": [2, 20]}'
+    ko-babble-mid:
+      artifacts:
+        records:
+        - ko-babble-mid-records
+        audio_index:
+        - audio-index
+      task: asr
+      statistics:
+        records: 200
+        duration_hours: 0.6044
+        duration_basis: clip duration
+      provenance:
+        description: '只有韩语背景人声 · 中：同一批片段，电平 −38 到 −31 dBFS；期望输出为空。参数 {"kind": "noise", "pair": "ko-babble-only", "noise": "babble_ko", "level_dbfs": [-38, -31], "duration": [2, 20]}'
+    ko-clean:
+      artifacts:
+        records:
+        - ko-clean-records
+        audio_index:
+        - audio-index
+      task: asr
+      statistics:
+        records: 200
+        duration_hours: 0.6937
+        duration_basis: clip duration
+      provenance:
+        description: '韩语 · 无背景人声（对照）：Common Voice 24.0 ko 与 Zeroth-Korean 测试集的一句话，前后各 1–5 秒只有很低的噪声底；下面几列与它逐条配对。参数 {"kind": "speech", "pair": "ko-speech", "language": "ko"}'
+    ko-babble20:
+      artifacts:
+        records:
+        - ko-babble20-records
+        audio_index:
+        - audio-index
+      task: asr
+      statistics:
+        records: 200
+        duration_hours: 0.6937
+        duration_basis: clip duration
+      provenance:
+        description: '韩语 · 背景人声 20 dB：同一句话、同样的前后时长，整段叠加韩语背景人声，信噪比 20 dB（背景很远）；前后 1–5 秒只有背景人声。参数 {"kind": "speech", "pair": "ko-speech", "language": "ko", "noise": "babble_ko", "snr_db": 20}'
+    ko-babble10:
+      artifacts:
+        records:
+        - ko-babble10-records
+        audio_index:
+        - audio-index
+      task: asr
+      statistics:
+        records: 200
+        duration_hours: 0.6937
+        duration_basis: clip duration
+      provenance:
+        description: '韩语 · 背景人声 10 dB：同上，信噪比 10 dB（身边有一群人在聊天）。参数 {"kind": "speech", "pair": "ko-speech", "language": "ko", "noise": "babble_ko", "snr_db": 10}'
+    ko-babble5:
+      artifacts:
+        records:
+        - ko-babble5-records
+        audio_index:
+        - audio-index
+      task: asr
+      statistics:
+        records: 200
+        duration_hours: 0.6937
+        duration_basis: clip duration
+      provenance:
+        description: '韩语 · 背景人声 5 dB：同上，信噪比 5 dB（嘈杂的人群）。参数 {"kind": "speech", "pair": "ko-speech", "language": "ko", "noise": "babble_ko", "snr_db": 5}'
+    ko-babble10-tight:
+      artifacts:
+        records:
+        - ko-babble10-tight-records
+        audio_index:
+        - audio-index
+      task: asr
+      statistics:
+        records: 200
+        duration_hours: 0.3624
+        duration_basis: clip duration
+      provenance:
+        description: '韩语 · 背景人声 10 dB · 无前后空白：与 ko-babble10 同一句话、同一段背景，只是没有前后 1–5 秒；两列之差就是只有背景人声的那几秒带来的错误。参数 {"kind": "speech", "pair": "ko-speech", "language": "ko", "tight": true, "noise": "babble_ko", "snr_db": 10}'
+  provenance:
+    status: complete
+    synthetic: full
+    description: 韩语普通 ASR 背景人声评测集（与阿拉伯语版 ar-v1-20261127、西语版 es-v1-20261111、葡语版 pt-v1-20261117 同一做法，对应中英 v2-20261023 的背景人声切分，同一渲染函数与参数）： 只有韩语背景人声的片段（期望输出为空），以及一句话前后和说话时都有韩语背景人声的片段（与无背景人声的对照逐条配对）。 目标语音是 Common Voice 24.0 ko test 与 Zeroth-Korean test 的一句话；背景人声由不进训练、也不与目标重叠的 Zeroth-Korean 留出的 105 人（zeroth_korean@ko-eval-v1-20261203 heldout，安静环境朗读新闻句子，整份留作评测；CV 24.0 ko dev 只有 9 人，凑不够 16–24 人的背景人声）说话人在模拟房间里混成 （韩语训练版本须去掉这些说话人和句子，见 catalog/ml_eval_v1.yaml 与 ml-benchmarks-20261203/eval-speakers/ko.txt）。 只用于评测，不进训练。配方
+      scripts/asr_babble_bench/recipe-ko.yaml。
+    sources:
+    - common_voice_ko@ko-eval-v1-20261203:test
+    - zeroth_korean@ko-eval-v1-20261203:test
+    - zeroth_korean@ko-eval-v1-20261203:heldout
+    - sim_rir_slr28@legacy-20260804:all

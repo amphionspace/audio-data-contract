@@ -118,3 +118,56 @@ def test_es_train_confusables_skip_spellings_and_words_in_the_text():
     chosen = pick(["Cataluña", "Cuevas"], "En Cataluña viven los Cuevas y las nuevas.", mined, 2, "es", drops)
     assert chosen == ["catalana", "Catalá", "Cueva", "Cubas"]
     assert (drops["spelling_variant"], drops["in_text"]) == (1, 1)
+
+
+def ml_rules():
+    """build_ml.py patches the build_es module it imports; drop both afterwards so later tests import them afresh."""
+    previous = {name: sys.modules.pop(name, None) for name in ("build", "build_es")}
+    try:
+        return runpy.run_path(str(REPO / "scripts/hotword_bench/build_ml.py"))
+    finally:
+        for name, module in previous.items():
+            sys.modules.pop(name, None)
+            if module is not None:
+                sys.modules[name] = module
+
+
+def same_word(script, language, a, b):
+    script["configure"](language)
+    pa, pb = (script["strip_accents"](common["normalize"](w)) for w in (a, b))
+    return pa == pb or script["is_variant"](pa, pb)
+
+
+def test_ml_variants_are_other_forms_of_the_gold_word():
+    script = ml_rules()
+    assert same_word(script, "ru", "Москва", "Москве") and same_word(script, "ru", "Ёлкин", "Елкин")
+    assert not same_word(script, "ru", "Мария", "Марина")
+    assert same_word(script, "ko", "서울", "서울에서") and same_word(script, "ko", "서울 대학교", "서울대학교")
+    assert not same_word(script, "ko", "삼성전자", "삼성전기")
+    assert same_word(script, "id", "Jakarta", "Jakartanya") and same_word(script, "id", "Soekarno", "Sukarno")
+    assert not same_word(script, "id", "Surabaya", "Surabaja")
+    assert same_word(script, "th", "กรุงเทพ", "กรุงเทพมหานคร")
+    assert not same_word(script, "th", "สมชาย", "สมชัย")
+
+
+def test_ml_reading_keys_merge_sounds_that_are_easy_to_mishear():
+    script = ml_rules()
+    key = script["reading_key"]
+    script["configure"]("ru")
+    assert key("Москва") == "маскфа" and key("Газпром") == "каспрам"
+    script["configure"]("ko")
+    assert key("김철수") == "kiMceoLsu"
+    script["configure"]("id")
+    assert key("Fatimah") == key("Patimah")
+    script["configure"]("th")
+    assert key("สมชาย") == key("สมชัย") and key("ทักษิณ") == key("ทักษิน")
+
+
+def test_ml_japanese_homophones_stay_confusable_but_spellings_do_not():
+    pytest.importorskip("fugashi")
+    pytest.importorskip("unidic_lite")
+    script = ml_rules()
+    assert same_word(script, "ja", "東京", "とうきょう") and same_word(script, "ja", "取り扱い", "取扱い")
+    assert same_word(script, "ja", "大阪", "大阪府")
+    assert not same_word(script, "ja", "橋", "箸")
+    assert script["reading_key"]("橋") == script["reading_key"]("箸")

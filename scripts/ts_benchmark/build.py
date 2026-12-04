@@ -317,7 +317,8 @@ def prepare_rirs(recipe, directory):
 
 
 def _label_text(items, language="zh"):
-    return ("" if language == "zh" else " ").join(u.text for u, _ in sorted(items, key=lambda x: x[1]))
+    # Japanese sentences run on without a space, like Chinese; Thai separates sentences with one
+    return ("" if language in ("zh", "ja") else " ").join(u.text for u, _ in sorted(items, key=lambda x: x[1]))
 
 
 def _utt_json(utt, start):

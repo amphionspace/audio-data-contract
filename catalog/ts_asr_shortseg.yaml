@@ -803,3 +803,600 @@
     sources:
     - common_voice_ar@ar-eval-v1-20261127:dev
     - common_voice_ar@ar-eval-v1-20261127:test
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_asr_shortseg
+  version: ja-v1-20261203
+  languages:
+  - ja
+  tasks:
+  - ts_asr
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: ts_asr_shortseg
+    relative_path: versions/ja-v1-20261203/audio-index.jsonl.gz
+    sha256: 7e8db5d7906566f022dafc5ecf1f1b38735f22894984a4391612c6e81b693d61
+    metadata:
+      record_count: 1200
+  - name: abs-mid1-k1-records
+    kind: audio-records
+    root_alias: ts_asr_shortseg
+    relative_path: versions/ja-v1-20261203/records/abs-mid1-k1.jsonl.gz
+    sha256: 63e4088f491fbdc5a549564c67983a0fc3c1a288a66f7096c761376c738a1316
+    metadata:
+      record_count: 120
+  - name: abs-mid1-k2-records
+    kind: audio-records
+    root_alias: ts_asr_shortseg
+    relative_path: versions/ja-v1-20261203/records/abs-mid1-k2.jsonl.gz
+    sha256: 65041faed62eb119f93a1ec777e311be872e59b0bf19afb8b3f5b9acc277df7b
+    metadata:
+      record_count: 120
+  - name: abs-mid2-k1-records
+    kind: audio-records
+    root_alias: ts_asr_shortseg
+    relative_path: versions/ja-v1-20261203/records/abs-mid2-k1.jsonl.gz
+    sha256: 75862927a71a50eaf6ce37ff0dbeee419697946adcab281083dcefcdf6133fb2
+    metadata:
+      record_count: 120
+  - name: abs-mid2-k2-records
+    kind: audio-records
+    root_alias: ts_asr_shortseg
+    relative_path: versions/ja-v1-20261203/records/abs-mid2-k2.jsonl.gz
+    sha256: 688decd5c2066027d87da9267911a4319ed87c76605271dfadc1d127cce2cad1
+    metadata:
+      record_count: 120
+  - name: solo-mid-records
+    kind: audio-records
+    root_alias: ts_asr_shortseg
+    relative_path: versions/ja-v1-20261203/records/solo-mid.jsonl.gz
+    sha256: 44c915e5565e02c7711915400cc9d90769731245e4fb60cd39b6647710c927ef
+    metadata:
+      record_count: 120
+  splits:
+    abs-mid1-k1:
+      artifacts:
+        records:
+        - abs-mid1-k1-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.0698
+        duration_basis: Mixture duration
+      provenance:
+        description: 'shortseg: {"kind": "neg", "k": 1, "duration": [1.2, 3.0], "interferer_start": [0.0, 0.3], "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ja"}'
+    abs-mid1-k2:
+      artifacts:
+        records:
+        - abs-mid1-k2-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.0687
+        duration_basis: Mixture duration
+      provenance:
+        description: 'shortseg: {"kind": "neg", "k": 2, "duration": [1.2, 3.0], "interferer_start": [0.0, 0.3], "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ja"}'
+    abs-mid2-k1:
+      artifacts:
+        records:
+        - abs-mid2-k1-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.1493
+        duration_basis: Mixture duration
+      provenance:
+        description: 'shortseg: {"kind": "neg", "k": 1, "duration": [3.0, 6.0], "interferer_start": [0.0, 0.3], "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ja"}'
+    abs-mid2-k2:
+      artifacts:
+        records:
+        - abs-mid2-k2-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.148
+        duration_basis: Mixture duration
+      provenance:
+        description: 'shortseg: {"kind": "neg", "k": 2, "duration": [3.0, 6.0], "interferer_start": [0.0, 0.3], "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ja"}'
+    solo-mid:
+      artifacts:
+        records:
+        - solo-mid-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.162
+        duration_basis: Mixture duration
+      provenance:
+        description: 'shortseg: {"kind": "pos", "schedule": "full", "k": 0, "duration": [2.0, 6.0], "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ja"}'
+  provenance:
+    status: complete
+    synthetic: full
+    description: 日语目标说话人 ASR 评测集（ts_asr_shortseg）：与阿拉伯语版 ar-v1-20261127、葡语版 pt-v1-20261117、西语版、英文版 en-v1-20261031 同一配方与随机种子，说话人换成 Common Voice 24.0 ja dev+test（众包朗读，各自设备）；含英文版的对照 solo-mid（西语版没有）；不含业务真实注册录音条件。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe-shortseg-ja.yaml。
+    sources:
+    - common_voice_ja@ja-eval-v1-20261203:dev
+    - common_voice_ja@ja-eval-v1-20261203:test
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_asr_shortseg
+  version: th-v1-20261203
+  languages:
+  - th
+  tasks:
+  - ts_asr
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: ts_asr_shortseg
+    relative_path: versions/th-v1-20261203/audio-index.jsonl.gz
+    sha256: 8acc29ed31973c4cf73ff5dafa3f6875595c53cc8b6f466fa5f1f9bb6cf1af0d
+    metadata:
+      record_count: 1200
+  - name: abs-mid1-k1-records
+    kind: audio-records
+    root_alias: ts_asr_shortseg
+    relative_path: versions/th-v1-20261203/records/abs-mid1-k1.jsonl.gz
+    sha256: eb931e6206b060212c4c7bab3c916c177f4a8d6ac25580ca91e85f25961b8a43
+    metadata:
+      record_count: 120
+  - name: abs-mid1-k2-records
+    kind: audio-records
+    root_alias: ts_asr_shortseg
+    relative_path: versions/th-v1-20261203/records/abs-mid1-k2.jsonl.gz
+    sha256: 67313569841b1ae34b59a25f2ec869c70a31d91e196b7f11d3c3f28bfbec1aee
+    metadata:
+      record_count: 120
+  - name: abs-mid2-k1-records
+    kind: audio-records
+    root_alias: ts_asr_shortseg
+    relative_path: versions/th-v1-20261203/records/abs-mid2-k1.jsonl.gz
+    sha256: f3cf16ed16139dc492f68344a26d28271b1fa3cdb1d95bd48e653213f550e7aa
+    metadata:
+      record_count: 120
+  - name: abs-mid2-k2-records
+    kind: audio-records
+    root_alias: ts_asr_shortseg
+    relative_path: versions/th-v1-20261203/records/abs-mid2-k2.jsonl.gz
+    sha256: 728472f7e26b6fba0c96ecbd8a5fef086869f7abc01a0266e44a11613908f78e
+    metadata:
+      record_count: 120
+  - name: solo-mid-records
+    kind: audio-records
+    root_alias: ts_asr_shortseg
+    relative_path: versions/th-v1-20261203/records/solo-mid.jsonl.gz
+    sha256: f3611e1079e21e7a95b5ee6962a9f3ce99c557c79ce13c9fe0be341748e8efe4
+    metadata:
+      record_count: 120
+  splits:
+    abs-mid1-k1:
+      artifacts:
+        records:
+        - abs-mid1-k1-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.0698
+        duration_basis: Mixture duration
+      provenance:
+        description: 'shortseg: {"kind": "neg", "k": 1, "duration": [1.2, 3.0], "interferer_start": [0.0, 0.3], "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "th"}'
+    abs-mid1-k2:
+      artifacts:
+        records:
+        - abs-mid1-k2-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.0687
+        duration_basis: Mixture duration
+      provenance:
+        description: 'shortseg: {"kind": "neg", "k": 2, "duration": [1.2, 3.0], "interferer_start": [0.0, 0.3], "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "th"}'
+    abs-mid2-k1:
+      artifacts:
+        records:
+        - abs-mid2-k1-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.1493
+        duration_basis: Mixture duration
+      provenance:
+        description: 'shortseg: {"kind": "neg", "k": 1, "duration": [3.0, 6.0], "interferer_start": [0.0, 0.3], "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "th"}'
+    abs-mid2-k2:
+      artifacts:
+        records:
+        - abs-mid2-k2-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.148
+        duration_basis: Mixture duration
+      provenance:
+        description: 'shortseg: {"kind": "neg", "k": 2, "duration": [3.0, 6.0], "interferer_start": [0.0, 0.3], "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "th"}'
+    solo-mid:
+      artifacts:
+        records:
+        - solo-mid-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.1714
+        duration_basis: Mixture duration
+      provenance:
+        description: 'shortseg: {"kind": "pos", "schedule": "full", "k": 0, "duration": [2.0, 6.0], "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "th"}'
+  provenance:
+    status: complete
+    synthetic: full
+    description: 泰语目标说话人 ASR 评测集（ts_asr_shortseg）：与阿拉伯语版 ar-v1-20261127、葡语版 pt-v1-20261117、西语版、英文版 en-v1-20261031 同一配方与随机种子，说话人换成 Common Voice 17.0 th dev+test（众包朗读，各自设备）；含英文版的对照 solo-mid（西语版没有）；不含业务真实注册录音条件。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe-shortseg-th.yaml。
+    sources:
+    - common_voice_th@th-eval-v1-20261203:dev
+    - common_voice_th@th-eval-v1-20261203:test
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_asr_shortseg
+  version: id-v1-20261203
+  languages:
+  - id
+  tasks:
+  - ts_asr
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: ts_asr_shortseg
+    relative_path: versions/id-v1-20261203/audio-index.jsonl.gz
+    sha256: be7392100b7c28466b3e99f4099617235e8d3fb5d4603e9601f96510667fcd69
+    metadata:
+      record_count: 1200
+  - name: abs-mid1-k1-records
+    kind: audio-records
+    root_alias: ts_asr_shortseg
+    relative_path: versions/id-v1-20261203/records/abs-mid1-k1.jsonl.gz
+    sha256: 067ee65d16802483922897b1a0ee92d5c49235eaff7b7c5f556ad24fbb09c96d
+    metadata:
+      record_count: 120
+  - name: abs-mid1-k2-records
+    kind: audio-records
+    root_alias: ts_asr_shortseg
+    relative_path: versions/id-v1-20261203/records/abs-mid1-k2.jsonl.gz
+    sha256: 3abb13bc55ede7f8548fbb326efcf21fb7773fb9ac63b74c5e9382526a1b7585
+    metadata:
+      record_count: 120
+  - name: abs-mid2-k1-records
+    kind: audio-records
+    root_alias: ts_asr_shortseg
+    relative_path: versions/id-v1-20261203/records/abs-mid2-k1.jsonl.gz
+    sha256: 480432b668dc36ea5b20549700856b3d8c1d5de0882f113226178c19d8b03d9e
+    metadata:
+      record_count: 120
+  - name: abs-mid2-k2-records
+    kind: audio-records
+    root_alias: ts_asr_shortseg
+    relative_path: versions/id-v1-20261203/records/abs-mid2-k2.jsonl.gz
+    sha256: a0f97d7c773ba59a847c13f9769dfb79ae6ef35d6b84ec1a9083a5de64dce5c2
+    metadata:
+      record_count: 120
+  - name: solo-mid-records
+    kind: audio-records
+    root_alias: ts_asr_shortseg
+    relative_path: versions/id-v1-20261203/records/solo-mid.jsonl.gz
+    sha256: a32a77d3f61da2ed84a9e87653e9567271c6afc8b14dfa1c160d45557682a1e3
+    metadata:
+      record_count: 120
+  splits:
+    abs-mid1-k1:
+      artifacts:
+        records:
+        - abs-mid1-k1-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.0698
+        duration_basis: Mixture duration
+      provenance:
+        description: 'shortseg: {"kind": "neg", "k": 1, "duration": [1.2, 3.0], "interferer_start": [0.0, 0.3], "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "id"}'
+    abs-mid1-k2:
+      artifacts:
+        records:
+        - abs-mid1-k2-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.0687
+        duration_basis: Mixture duration
+      provenance:
+        description: 'shortseg: {"kind": "neg", "k": 2, "duration": [1.2, 3.0], "interferer_start": [0.0, 0.3], "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "id"}'
+    abs-mid2-k1:
+      artifacts:
+        records:
+        - abs-mid2-k1-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.1493
+        duration_basis: Mixture duration
+      provenance:
+        description: 'shortseg: {"kind": "neg", "k": 1, "duration": [3.0, 6.0], "interferer_start": [0.0, 0.3], "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "id"}'
+    abs-mid2-k2:
+      artifacts:
+        records:
+        - abs-mid2-k2-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.148
+        duration_basis: Mixture duration
+      provenance:
+        description: 'shortseg: {"kind": "neg", "k": 2, "duration": [3.0, 6.0], "interferer_start": [0.0, 0.3], "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "id"}'
+    solo-mid:
+      artifacts:
+        records:
+        - solo-mid-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.1662
+        duration_basis: Mixture duration
+      provenance:
+        description: 'shortseg: {"kind": "pos", "schedule": "full", "k": 0, "duration": [2.0, 6.0], "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "id"}'
+  provenance:
+    status: complete
+    synthetic: full
+    description: 印尼语目标说话人 ASR 评测集（ts_asr_shortseg）：与阿拉伯语版 ar-v1-20261127、葡语版 pt-v1-20261117、西语版、英文版 en-v1-20261031 同一配方与随机种子，说话人换成 Common Voice 17.0 id dev+test（众包朗读，各自设备）；含英文版的对照 solo-mid（西语版没有）；不含业务真实注册录音条件。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe-shortseg-id.yaml。
+    sources:
+    - common_voice_id@id-eval-v1-20261203:dev
+    - common_voice_id@id-eval-v1-20261203:test
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_asr_shortseg
+  version: ko-v1-20261203
+  languages:
+  - ko
+  tasks:
+  - ts_asr
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: ts_asr_shortseg
+    relative_path: versions/ko-v1-20261203/audio-index.jsonl.gz
+    sha256: 0287459bdcddc53959b2705d1406f11246672c470f3e920d6730959cf539620d
+    metadata:
+      record_count: 960
+  - name: abs-mid1-k1-records
+    kind: audio-records
+    root_alias: ts_asr_shortseg
+    relative_path: versions/ko-v1-20261203/records/abs-mid1-k1.jsonl.gz
+    sha256: 444aeacc376936165c8f3e25d864a9bf990f65732b94d4ba917b0812b0fbf211
+    metadata:
+      record_count: 120
+  - name: abs-mid1-k2-records
+    kind: audio-records
+    root_alias: ts_asr_shortseg
+    relative_path: versions/ko-v1-20261203/records/abs-mid1-k2.jsonl.gz
+    sha256: 3f2b9a17ceab92e5a705e286faaa279a29dab42446431e6648a1e994b5b7d3e8
+    metadata:
+      record_count: 120
+  - name: abs-mid2-k1-records
+    kind: audio-records
+    root_alias: ts_asr_shortseg
+    relative_path: versions/ko-v1-20261203/records/abs-mid2-k1.jsonl.gz
+    sha256: 756292f52c9940d8f4d917d8d26332517a458323ff19b73118d4fd369b02964b
+    metadata:
+      record_count: 120
+  - name: abs-mid2-k2-records
+    kind: audio-records
+    root_alias: ts_asr_shortseg
+    relative_path: versions/ko-v1-20261203/records/abs-mid2-k2.jsonl.gz
+    sha256: 812523315e0d847e7a2782fab2d913a936d2891f46796de6b0c01c239183a610
+    metadata:
+      record_count: 120
+  splits:
+    abs-mid1-k1:
+      artifacts:
+        records:
+        - abs-mid1-k1-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.0698
+        duration_basis: Mixture duration
+      provenance:
+        description: 'shortseg: {"kind": "neg", "k": 1, "duration": [1.2, 3.0], "interferer_start": [0.0, 0.3], "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ko"}'
+    abs-mid1-k2:
+      artifacts:
+        records:
+        - abs-mid1-k2-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.0687
+        duration_basis: Mixture duration
+      provenance:
+        description: 'shortseg: {"kind": "neg", "k": 2, "duration": [1.2, 3.0], "interferer_start": [0.0, 0.3], "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ko"}'
+    abs-mid2-k1:
+      artifacts:
+        records:
+        - abs-mid2-k1-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.1493
+        duration_basis: Mixture duration
+      provenance:
+        description: 'shortseg: {"kind": "neg", "k": 1, "duration": [3.0, 6.0], "interferer_start": [0.0, 0.3], "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ko"}'
+    abs-mid2-k2:
+      artifacts:
+        records:
+        - abs-mid2-k2-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.148
+        duration_basis: Mixture duration
+      provenance:
+        description: 'shortseg: {"kind": "neg", "k": 2, "duration": [3.0, 6.0], "interferer_start": [0.0, 0.3], "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ko"}'
+  provenance:
+    status: complete
+    synthetic: full
+    description: 韩语目标说话人 ASR 评测集（ts_asr_shortseg）：与阿拉伯语版 ar-v1-20261127、葡语版 pt-v1-20261117、西语版、英文版 en-v1-20261031 同一配方与随机种子，说话人换成 Common Voice 24.0 ko dev+test 与 Zeroth-Korean 全部 115 人（CV 韩语够条件的只有 34 人；Zeroth 为安静环境朗读，句子取自新闻，多人读同一批句子）；没有英文版的对照 solo-mid（≤3.6 秒的句子太少，排不出 2–6 秒的单句片段，同西语版）；不含业务真实注册录音条件。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe-shortseg-ko.yaml。
+    sources:
+    - common_voice_ko@ko-eval-v1-20261203:dev
+    - common_voice_ko@ko-eval-v1-20261203:test
+    - zeroth_korean@ko-eval-v1-20261203:test
+    - zeroth_korean@ko-eval-v1-20261203:heldout
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_asr_shortseg
+  version: ru-v1-20261203
+  languages:
+  - ru
+  tasks:
+  - ts_asr
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: ts_asr_shortseg
+    relative_path: versions/ru-v1-20261203/audio-index.jsonl.gz
+    sha256: 4197eaeeb85f29287313832260ae79596881e0433c456e35837b8ce4159a67e2
+    metadata:
+      record_count: 1200
+  - name: abs-mid1-k1-records
+    kind: audio-records
+    root_alias: ts_asr_shortseg
+    relative_path: versions/ru-v1-20261203/records/abs-mid1-k1.jsonl.gz
+    sha256: 41b97ed188760d8b38a49b808cbf21036fb182ddd5fa2b4b084b8979e9fa51ea
+    metadata:
+      record_count: 120
+  - name: abs-mid1-k2-records
+    kind: audio-records
+    root_alias: ts_asr_shortseg
+    relative_path: versions/ru-v1-20261203/records/abs-mid1-k2.jsonl.gz
+    sha256: 81317ef89a47c187ac538a8c59e19ab285306c07e4ed730016ec9545712af0cd
+    metadata:
+      record_count: 120
+  - name: abs-mid2-k1-records
+    kind: audio-records
+    root_alias: ts_asr_shortseg
+    relative_path: versions/ru-v1-20261203/records/abs-mid2-k1.jsonl.gz
+    sha256: 3e8d2cc754684cf9ac62afcc759fec285bc4e49924fe25d4f983e90b04d61521
+    metadata:
+      record_count: 120
+  - name: abs-mid2-k2-records
+    kind: audio-records
+    root_alias: ts_asr_shortseg
+    relative_path: versions/ru-v1-20261203/records/abs-mid2-k2.jsonl.gz
+    sha256: 28f37574621e3010526d653c6ab4888960019abfad107fe6e590e1031af3e269
+    metadata:
+      record_count: 120
+  - name: solo-mid-records
+    kind: audio-records
+    root_alias: ts_asr_shortseg
+    relative_path: versions/ru-v1-20261203/records/solo-mid.jsonl.gz
+    sha256: ff26fb93cb90b31b0693b701cf8c0ee4209d59a73ff12a8089e432f20cf1b95e
+    metadata:
+      record_count: 120
+  splits:
+    abs-mid1-k1:
+      artifacts:
+        records:
+        - abs-mid1-k1-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.0698
+        duration_basis: Mixture duration
+      provenance:
+        description: 'shortseg: {"kind": "neg", "k": 1, "duration": [1.2, 3.0], "interferer_start": [0.0, 0.3], "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ru"}'
+    abs-mid1-k2:
+      artifacts:
+        records:
+        - abs-mid1-k2-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.0687
+        duration_basis: Mixture duration
+      provenance:
+        description: 'shortseg: {"kind": "neg", "k": 2, "duration": [1.2, 3.0], "interferer_start": [0.0, 0.3], "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ru"}'
+    abs-mid2-k1:
+      artifacts:
+        records:
+        - abs-mid2-k1-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.1493
+        duration_basis: Mixture duration
+      provenance:
+        description: 'shortseg: {"kind": "neg", "k": 1, "duration": [3.0, 6.0], "interferer_start": [0.0, 0.3], "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ru"}'
+    abs-mid2-k2:
+      artifacts:
+        records:
+        - abs-mid2-k2-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.148
+        duration_basis: Mixture duration
+      provenance:
+        description: 'shortseg: {"kind": "neg", "k": 2, "duration": [3.0, 6.0], "interferer_start": [0.0, 0.3], "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ru"}'
+    solo-mid:
+      artifacts:
+        records:
+        - solo-mid-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.1717
+        duration_basis: Mixture duration
+      provenance:
+        description: 'shortseg: {"kind": "pos", "schedule": "full", "k": 0, "duration": [2.0, 6.0], "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ru"}'
+  provenance:
+    status: complete
+    synthetic: full
+    description: 俄语目标说话人 ASR 评测集（ts_asr_shortseg）：与阿拉伯语版 ar-v1-20261127、葡语版 pt-v1-20261117、西语版、英文版 en-v1-20261031 同一配方与随机种子，说话人换成 Common Voice 24.0 ru dev+test（众包朗读，各自设备）；含英文版的对照 solo-mid（西语版没有）；不含业务真实注册录音条件。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe-shortseg-ru.yaml。
+    sources:
+    - common_voice_ru@ru-eval-v1-20261203:dev
+    - common_voice_ru@ru-eval-v1-20261203:test

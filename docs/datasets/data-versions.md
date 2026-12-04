@@ -2608,20 +2608,30 @@ WenetSpeech L 中的 YouTube 部分
 
 普通 ASR 背景人声评测集（中英），仅评测
 
-语言：ar、en、es、pt、zh · 任务：语音识别
+语言：ar、en、es、id、ja、ko、pt、ru、th、zh · 任务：语音识别
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [asr_babble_bench@ar-v1-20261127](../../catalog/asr_babble_bench.yaml#L1379) | 3.6 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/asr_babble_bench/` |
 | [asr_babble_bench@es-v1-20261111](../../catalog/asr_babble_bench.yaml#L1019) | 4.2 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/asr_babble_bench/` |
+| [asr_babble_bench@id-v1-20261203](../../catalog/asr_babble_bench.yaml#L2091) | 3.7 | 已登记 | 没有 |
+| [asr_babble_bench@ja-v1-20261203](../../catalog/asr_babble_bench.yaml#L1557) | 3.8 | 已登记 | 没有 |
+| [asr_babble_bench@ko-v1-20261203](../../catalog/asr_babble_bench.yaml#L2269) | 4.3 | 已登记 | 没有 |
 | [asr_babble_bench@pt-v1-20261117](../../catalog/asr_babble_bench.yaml#L1199) | 3.9 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/asr_babble_bench/` |
+| [asr_babble_bench@ru-v1-20261203](../../catalog/asr_babble_bench.yaml#L1735) | 4.1 | 已登记 | 没有 |
+| [asr_babble_bench@th-v1-20261203](../../catalog/asr_babble_bench.yaml#L1913) | 3.8 | 已登记 | 没有 |
 | [asr_babble_bench@v1-20261023](../../catalog/asr_babble_bench.yaml#L1) | 10.1 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/asr_babble_bench/` |
 | [asr_babble_bench@v2-20261023](../../catalog/asr_babble_bench.yaml#L399) | 8.8 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/asr_babble_bench/` |
 | [asr_babble_bench@v3-20261104](../../catalog/asr_babble_bench.yaml#L757) | 1.9 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/asr_babble_bench/` |
 
 - `asr_babble_bench@ar-v1-20261127`：阿拉伯语普通 ASR 背景人声评测集（与西语版 es-v1-20261111、葡语版 pt-v1-20261117 同一做法，对应中英 v2-20261023 的背景人声切分，同一渲染函数与参数）： 只有阿拉伯语背景人声的片段（期望输出为空），以及一句话前后和说话时都有阿拉伯语背景人声的片段（与无背景人声的对照逐条配对）。 目标语音是 Common Voice 24.0 ar test 的一句话；背景人声由不进训练、也不与目标重叠的 Common Voice 24.0 ar dev（64 人）说话人在模拟房间里混成 （CV 24.0 ar 各划分说话人不重叠；阿拉伯语训练版本须去掉 dev / test 的说话人和句子，见 catalog/ar_eval_v1.yaml）。 只用于评测，不进训练。配方 scripts/asr_babble_bench/recipe-ar.yaml
 - `asr_babble_bench@es-v1-20261111`：西班牙语普通 ASR 背景人声评测集（对应中英 v2-20261023 的背景人声切分，同一渲染函数与参数）：只有西语背景人声的片段（期望输出为空）， 以及一句话前后和说话时都有西语背景人声的片段（与无背景人声的对照逐条配对）。目标语音是 Common Voice es test 的一句话； 背景人声由不进训练、也不与目标重叠的 Common Voice es dev（约 3,200 人）和 MLS es dev / test（40 人）说话人在模拟房间里混成 （训练用的西语背景人声 babble_noise_train@es-v1-20261110 取自 CV es / MLS es 的 train）。只用于评测，不进训练。 配方 scripts/asr_babble_bench/recipe-es.yaml
+- `asr_babble_bench@id-v1-20261203`：印尼语普通 ASR 背景人声评测集（与阿拉伯语版 ar-v1-20261127、西语版 es-v1-20261111、葡语版 pt-v1-20261117 同一做法，对应中英 v2-20261023 的背景人声切分，同一渲染函数与参数）： 只有印尼语背景人声的片段（期望输出为空），以及一句话前后和说话时都有印尼语背景人声的片段（与无背景人声的对照逐条配对）。 目标语音是 Common Voice 17.0 id test 的一句话；背景人声由不进训练、也不与目标重叠的 Common Voice 17.0 id dev（31 人） 说话人在模拟房间里混成 （印尼语训练版本须去掉这些说话人和句子，见 catalog/ml_eval_v1.yaml 与 ml-benchmarks-20261203/eval-speakers/id.txt）。 只用于评测，不进训练。配方 scripts/asr_babble_bench/recipe-id.yaml
+- `asr_babble_bench@ja-v1-20261203`：日语普通 ASR 背景人声评测集（与阿拉伯语版 ar-v1-20261127、西语版 es-v1-20261111、葡语版 pt-v1-20261117 同一做法，对应中英 v2-20261023 的背景人声切分，同一渲染函数与参数）： 只有日语背景人声的片段（期望输出为空），以及一句话前后和说话时都有日语背景人声的片段（与无背景人声的对照逐条配对）。 目标语音是 Common Voice 24.0 ja test 的一句话；背景人声由不进训练、也不与目标重叠的 Common Voice 24.0 ja dev（1,137 人） 说话人在模拟房间里混成 （日语训练版本须去掉这些说话人和句子，见 catalog/ml_eval_v1.yaml 与 ml-benchmarks-20261203/eval-speakers/ja.txt）。 只用于评测，不进训练。配方 scripts/asr_babble_bench/recipe-ja.yaml
+- `asr_babble_bench@ko-v1-20261203`：韩语普通 ASR 背景人声评测集（与阿拉伯语版 ar-v1-20261127、西语版 es-v1-20261111、葡语版 pt-v1-20261117 同一做法，对应中英 v2-20261023 的背景人声切分，同一渲染函数与参数）： 只有韩语背景人声的片段（期望输出为空），以及一句话前后和说话时都有韩语背景人声的片段（与无背景人声的对照逐条配对）。 目标语音是 Common Voice 24.0 ko test 与 Zeroth-Korean test 的一句话；背景人声由不进训练、也不与目标重叠的 Zeroth-Korean 留出的 105 人（zeroth_korean@ko-eval-v1-20261203 heldout，安静环境朗读新闻句子，整份留作评测；CV 24.0 ko dev 只有 9 人，凑不够 16–24 人的背景人声）说话人在模拟房间里混成 （韩语训练版本须去掉这些说话人和句子，见 catalog/ml_eval_v1.yaml 与 ml-benchmarks-20261203/eval-speakers/ko.txt）。 只用于评测，不进训练。配方 scripts/asr_babble_bench/recipe-ko.yaml
 - `asr_babble_bench@pt-v1-20261117`：葡萄牙语普通 ASR 背景人声评测集（与西语版 es-v1-20261111 同一做法，对应中英 v2-20261023 的背景人声切分，同一渲染函数与参数）： 只有葡语背景人声的片段（期望输出为空），以及一句话前后和说话时都有葡语背景人声的片段（与无背景人声的对照逐条配对）。 目标语音是 Common Voice 27.0 pt test 的一句话；背景人声由不进训练、也不与目标重叠的 Common Voice 27.0 pt dev 和 MLS pt dev / test（20 人） 说话人在模拟房间里混成（葡语训练 common_voice_pt / mls_pt @pt-train-v1-20261117 只用 train，且与这些划分说话人、句子零重叠）。 只用于评测，不进训练。配方 scripts/asr_babble_bench/recipe-pt.yaml
+- `asr_babble_bench@ru-v1-20261203`：俄语普通 ASR 背景人声评测集（与阿拉伯语版 ar-v1-20261127、西语版 es-v1-20261111、葡语版 pt-v1-20261117 同一做法，对应中英 v2-20261023 的背景人声切分，同一渲染函数与参数）： 只有俄语背景人声的片段（期望输出为空），以及一句话前后和说话时都有俄语背景人声的片段（与无背景人声的对照逐条配对）。 目标语音是 Common Voice 24.0 ru test 的一句话；背景人声由不进训练、也不与目标重叠的 Common Voice 24.0 ru dev（499 人） 说话人在模拟房间里混成 （俄语训练版本须去掉这些说话人和句子，见 catalog/ml_eval_v1.yaml 与 ml-benchmarks-20261203/eval-speakers/ru.txt）。 只用于评测，不进训练。配方 scripts/asr_babble_bench/recipe-ru.yaml
+- `asr_babble_bench@th-v1-20261203`：泰语普通 ASR 背景人声评测集（与阿拉伯语版 ar-v1-20261127、西语版 es-v1-20261111、葡语版 pt-v1-20261117 同一做法，对应中英 v2-20261023 的背景人声切分，同一渲染函数与参数）： 只有泰语背景人声的片段（期望输出为空），以及一句话前后和说话时都有泰语背景人声的片段（与无背景人声的对照逐条配对）。 目标语音是 Common Voice 17.0 th test 的一句话；背景人声由不进训练、也不与目标重叠的 Common Voice 17.0 th dev（1,754 人） 说话人在模拟房间里混成 （泰语训练版本须去掉这些说话人和句子，见 catalog/ml_eval_v1.yaml 与 ml-benchmarks-20261203/eval-speakers/th.txt）。 只用于评测，不进训练。配方 scripts/asr_babble_bench/recipe-th.yaml
 - `asr_babble_bench@v1-20261023`：普通 ASR 背景人声评测集：只有背景人声的片段（合成的中文、英文背景人声和真实录音的人群声，期望输出为空），以及一句话前后和说话时都有背景人声的片段（与无背景人声的对照逐条配对）。合成背景人声由不进训练、也不与目标语音重叠的 test/dev 说话人混成。只用于评测，不进训练。配方 scripts/asr_babble_bench/recipe.yaml
 - `asr_babble_bench@v2-20261023`：普通 ASR 背景人声评测集：只有背景人声的片段（合成的中文、英文背景人声和真实录音的人群声，期望输出为空），以及一句话前后和说话时都有背景人声的片段（与无背景人声的对照逐条配对）。合成背景人声由不进训练、也不与目标语音重叠的 test/dev 说话人在模拟房间里混成。只用于评测，不进训练。配方 scripts/asr_babble_bench/recipe.yaml
 - `asr_babble_bench@v3-20261104`：普通 ASR 空白 / 非人声评测切分（参考全部为空，看误输出率）：鼎桥设备真实录音里三个说话人老师（local-moss, moss-pro, ali）都判为无人说话、FSMN-VAD 也未检出语音的区间（按时长分四档，原电平）；合成的近静音、底噪、50 Hz 电流嗡声；FSD50K 评测划分的稳态噪声、突发声、咳嗽呼吸（不含人声和音乐）；0.3–1.5 秒混合短片段。自动质检隔离 301 条（tdtech-quarantine），未发起人工听审。只用于评测，不进训练。配方 scripts/asr_babble_bench/recipe-blank.yaml；原 16 个背景人声切分仍在 v2-20261023
@@ -2914,8 +2924,17 @@ Emilia-YODAS 多语种 YouTube 语音
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [gigaspeech_bench@hf-55ce5222f21f](../../catalog/gigaspeech_bench.yaml#L1) | 903.6 | 已登记 | 没有 |
+| [gigaspeech_bench@id-eval-v1-20261203](../../catalog/ml_eval_v1.yaml#L694) | — | 未登记 | 没有 |
+| [gigaspeech_bench@ja-eval-v1-20261203](../../catalog/ml_eval_v1.yaml#L462) | — | 未登记 | 没有 |
+| [gigaspeech_bench@ko-eval-v1-20261203](../../catalog/ml_eval_v1.yaml#L1143) | — | 未登记 | 没有 |
+| [gigaspeech_bench@th-eval-v1-20261203](../../catalog/ml_eval_v1.yaml#L956) | — | 未登记 | 没有 |
 
 - `gigaspeech_bench@hf-55ce5222f21f`：SpeechColab 2026 年发布、2026-11-12 改为 WebDataset 打包的 ASR 评测集，只有 test，54 个配置、36,340 条录音、903.6 小时录音， 其中有标注的语音段 498,442 段、691.6 小时。四个模块：汉语方言与口音英语（12 组）、低资源语种（14 组）、老人与儿童（4 组）、 垂直领域（24 组，中英各 12 个领域）。录音保持原样不切分（16 kHz 单声道 WAV），同名 JSON 里给出整段的分段转写、起止时间， 多数配置还有说话人、性别、年龄段、情感；低资源语种每段另附英文和中文译文；部分英文转写用 (overlap) 标出重叠。 GigaSpeech 3 的数据卡称阿拉伯语方言部分为人工转写评测。与本项目已有评测的重叠：WU 配置的 4,851 段即 wenetspeech_wu_bench 的 ASR 子集（文本全部一致），YUE 配置的 8,807 段即 WSYue-ASR-eval（wenetspeech_yue 的 test_short/test_long，时长逐段对上 8,805 段， 文本转成了简体），横评时不要重复计入。各配置另附 Azure、Qwen3-ASR、Gemini 等十余个系统的转写结果（results/*.json）。 镜像对部分 JSON 返回了不实的 gzip 压缩头，这些文件用 curl 下载并按上游 git 哈希校验。CC BY 4.0
+- `gigaspeech_bench@id-eval-v1-20261203`：GigaSpeechBench Low-Resource-Languages/IDN test 的 Lhotse 清单（gigaspeech_bench@hf-55ce5222f21f 的 WebDataset 分片原样取出长录音 wav，分段按 json 的 begin/end 时间给 start/duration）：真实视频与播客，人工转写；说话人只在一条录音内编号（录音 id:SpeakerN）。只用于评测，不进训练
+- `gigaspeech_bench@ja-eval-v1-20261203`：GigaSpeechBench Low-Resource-Languages/JPN test 的 Lhotse 清单（gigaspeech_bench@hf-55ce5222f21f 的 WebDataset 分片原样取出长录音 wav，分段按 json 的 begin/end 时间给 start/duration）：真实视频与播客，人工转写；说话人只在一条录音内编号（录音 id:SpeakerN）。只用于评测，不进训练
+- `gigaspeech_bench@ko-eval-v1-20261203`：GigaSpeechBench Low-Resource-Languages/KOR test 的 Lhotse 清单（gigaspeech_bench@hf-55ce5222f21f 的 WebDataset 分片原样取出长录音 wav，分段按 json 的 begin/end 时间给 start/duration）：真实视频与播客，人工转写；说话人只在一条录音内编号（录音 id:SpeakerN）。只用于评测，不进训练
+- `gigaspeech_bench@th-eval-v1-20261203`：GigaSpeechBench Low-Resource-Languages/THA test 的 Lhotse 清单（gigaspeech_bench@hf-55ce5222f21f 的 WebDataset 分片原样取出长录音 wav，分段按 json 的 begin/end 时间给 start/duration）：真实视频与播客，人工转写；说话人只在一条录音内编号（录音 id:SpeakerN）。只用于评测，不进训练
+- 含派生版本（与源数据可能重叠）
 
 ### hard_hw_sft
 
@@ -2937,20 +2956,30 @@ Emilia-YODAS 多语种 YouTube 语音
 
 中英热词评测集，仅评测
 
-语言：ar、en、es、pt、zh · 任务：热词增强语音识别
+语言：ar、en、es、id、ja、ko、pt、ru、th、zh · 任务：热词增强语音识别
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [hotword_bench@ar-v1-20261127](../../catalog/hotword_bench.yaml#L1545) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/hotword_bench/` |
 | [hotword_bench@es-v1-20261111](../../catalog/hotword_bench.yaml#L1284) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/hotword_bench/` |
+| [hotword_bench@id-v1-20261203](../../catalog/hotword_bench.yaml#L2102) | — | 未登记 | 没有 |
+| [hotword_bench@ja-v1-20261203](../../catalog/hotword_bench.yaml#L1808) | — | 未登记 | 没有 |
+| [hotword_bench@ko-v1-20261203](../../catalog/hotword_bench.yaml#L1940) | — | 未登记 | 没有 |
 | [hotword_bench@pt-v1-20261117](../../catalog/hotword_bench.yaml#L1414) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/hotword_bench/` |
+| [hotword_bench@ru-v1-20261203](../../catalog/hotword_bench.yaml#L1676) | — | 未登记 | 没有 |
+| [hotword_bench@th-v1-20261203](../../catalog/hotword_bench.yaml#L2232) | — | 未登记 | 没有 |
 | [hotword_bench@v1-20261018](../../catalog/hotword_bench.yaml#L1) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/hotword_bench/` |
 | [hotword_bench@v2-20261019](../../catalog/hotword_bench.yaml#L386) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/hotword_bench/` |
 | [hotword_bench@v3-20261020](../../catalog/hotword_bench.yaml#L774) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/hotword_bench/` |
 
 - `hotword_bench@ar-v1-20261127`：阿拉伯语热词评测集，与西语 es-v1-20261111、葡语 pt-v1-20261117 同一做法（对应中英 v3-20261020 的 cv_zh / cv_en），只用于评测，不进训练。三个阿拉伯语测试集（Common Voice 24.0 ar、FLEURS ar_eg、MGB-2 广播）里含热词的句子，热词由 Qwen3.8-27B 抽取 + 复核 （label_hotwords.py，与西语、葡语同设置；原始标注 ts_asr_hotwords/versions/ar-v1-20261127/hotword-labels.jsonl）。每条记录存好固定的热词列表（metadata.bias_lists，已打乱顺序），评测器另跑不给列表的 none 条件：gold；k50 = 正确词 + 每个正确词最多 3 个近音词 + 同 split 正确词池随机词，补到 50 个；k50_no_gold 为同一批干扰词去掉正确词再补满。近音词是在 20,185 个阿拉伯语热词（测试集正确词 + MGB-2 train 与 CV 24.0 ar train 转写的热词标注）里按阿拉伯语读音键（强调音与普通音、ث/س、ذ/ز、ح/ه、ق/ك、غ/خ、ع/ا 等归为一类）的编辑距离检索出的真实词（检索只用 CPU）；只差元音符号或 hamza 写法的词算同一个词，不当近音词。原始候选见 source/ar-v1-20261127/mined/confusables.jsonl。生成脚本 scripts/hotword_bench/build_ar.py，配方 recipe-ar-v1.yaml
 - `hotword_bench@es-v1-20261111`：西语热词评测集，对应中英 v3-20261020 的 cv_zh / cv_en，只用于评测，不进训练。三个西语测试集（Common Voice es、FLEURS es、MLS es）里含热词的句子，热词沿用已有标注（ts_asr_hotwords@es-v1-20261111 hotword-labels.jsonl，Qwen3.8-27B 抽取 + 复核）。每条记录存好固定的热词列表（metadata.bias_lists，已打乱顺序），评测器另跑不给列表的 none 条件：gold；k50 = 正确词 + 每个正确词最多 3 个近音词 + 同 split 正确词池随机词，补到 50 个；k50_no_gold 为同一批干扰词去掉正确词再补满。近音词是在 119,323 个西语热词（测试集正确词 + 西语训练集热词标注）里按西语读音键的编辑距离检索出的真实词（只用 CPU，不经 LLM），原始候选见 source/es-v1-20261111/mined/confusables.jsonl。生成脚本 scripts/hotword_bench/build_es.py，配方 recipe-es-v1.yaml
+- `hotword_bench@id-v1-20261203`：印尼语热词评测集，与西语 es-v1-20261111、葡语 pt-v1-20261117、阿拉伯语 ar-v1-20261127 同一做法，只用于评测，不进训练。印尼语测试集（cv_id、fleurs_id、gsb_id）里含热词的句子，热词由 Qwen3.8-27B 抽取 + 复核（label_hotwords.py，同一设置；原始标注 ts_asr_hotwords/versions/id-v1-20261203/hotword-labels.jsonl）。每条记录存好固定的热词列表（metadata.bias_lists，已打乱顺序），评测器另跑不给列表的 none 条件：gold；k50 = 正确词 + 每个正确词最多 3 个近音词 + 同 split 正确词池随机词，补到 50 个；k50_no_gold 为同一批干扰词去掉正确词再补满。近音词是在 65,006 个印尼语热词（测试集正确词 + 训练候选转写的热词标注）里按印尼语读音键的编辑距离检索出的真实词（只用 CPU）。去掉附加符号、旧拼写（oe→u、dj→j、tj→c）统一后相同的词，以及只差附着词尾（-nya、-lah、-kah、-pun、-ku、-mu）的词算同一个词；读音键合并 f/v/p、z/j、q/k、kh/k、sy/s 与重复字母。原始候选见 source/id-v1-20261203/mined/confusables.jsonl。生成脚本 scripts/hotword_bench/build_ml.py，配方 recipe-id-v1.yaml
+- `hotword_bench@ja-v1-20261203`：日语热词评测集，与西语 es-v1-20261111、葡语 pt-v1-20261117、阿拉伯语 ar-v1-20261127 同一做法，只用于评测，不进训练。日语测试集（cv_ja、fleurs_ja、gsb_ja）里含热词的句子，热词由 Qwen3.8-27B 抽取 + 复核（label_hotwords.py，同一设置；原始标注 ts_asr_hotwords/versions/ja-v1-20261203/hotword-labels.jsonl）。每条记录存好固定的热词列表（metadata.bias_lists，已打乱顺序），评测器另跑不给列表的 none 条件：gold；k50 = 正确词 + 每个正确词最多 3 个近音词 + 同 split 正确词池随机词，补到 50 个；k50_no_gold 为同一批干扰词去掉正确词再补满。近音词是在 12,022 个日语热词（测试集正确词 + 训练候选转写的热词标注）里按日语读音键的编辑距离检索出的真实词（只用 CPU）。全角半角、平假名片假名统一后相同的词，同一读音换写法（東京 / とうきょう、送り仮名不同）以及互相包含的词（大阪 / 大阪府）算同一个词；读音键为 UniDic 的发音（fugashi + unidic-lite，東京→トーキョー），去长音符和促音、ヅ/ヂ/ヲ 并入 ズ/ジ/オ；读音相同而汉字不同的词（橋 / 箸）是同音词，留作近音词。原始候选见 source/ja-v1-20261203/mined/confusables.jsonl。生成脚本 scripts/hotword_bench/build_ml.py，配方 recipe-ja-v1.yaml
+- `hotword_bench@ko-v1-20261203`：韩语热词评测集，与西语 es-v1-20261111、葡语 pt-v1-20261117、阿拉伯语 ar-v1-20261127 同一做法，只用于评测，不进训练。韩语测试集（cv_ko、fleurs_ko、zeroth_ko、gsb_ko）里含热词的句子，热词由 Qwen3.8-27B 抽取 + 复核（label_hotwords.py，同一设置；原始标注 ts_asr_hotwords/versions/ko-v1-20261203/hotword-labels.jsonl）。每条记录存好固定的热词列表（metadata.bias_lists，已打乱顺序），评测器另跑不给列表的 none 条件：gold；k50 = 正确词 + 每个正确词最多 3 个近音词 + 同 split 正确词池随机词，补到 50 个；k50_no_gold 为同一批干扰词去掉正确词再补满。近音词是在 134,164 个韩语热词（测试集正确词 + 训练候选转写的热词标注）里按韩语读音键的编辑距离检索出的真实词（只用 CPU）。去掉空格后相同（서울 대학교 / 서울대학교）、只差词尾助词（서울 / 서울에서）或互相包含的词算同一个词；读音键把每个音节拆成字母，松音、紧音、送气音合并（ㄱㄲㅋ、ㄷㄸㅌ、ㅂㅃㅍ、ㅈㅉㅊ、ㅅㅆ），去掉不发音的初声 ㅇ，收音并成七个代表音，ㅐ/ㅔ、ㅒ/ㅖ、ㅙ/ㅚ/ㅞ 合并。原始候选见 source/ko-v1-20261203/mined/confusables.jsonl。生成脚本 scripts/hotword_bench/build_ml.py，配方 recipe-ko-v1.yaml
 - `hotword_bench@pt-v1-20261117`：葡语热词评测集，与西语 es-v1-20261111 同一做法（对应中英 v3-20261020 的 cv_zh / cv_en），只用于评测，不进训练。三个葡语测试集（Common Voice 27.0 pt、FLEURS pt_br、MLS pt）里含热词的句子，热词由 Qwen3.8-27B 抽取 + 复核 （label_hotwords.py，与西语同设置；原始标注 ts_asr_hotwords/versions/pt-v1-20261117/hotword-labels.jsonl）。每条记录存好固定的热词列表（metadata.bias_lists，已打乱顺序），评测器另跑不给列表的 none 条件：gold；k50 = 正确词 + 每个正确词最多 3 个近音词 + 同 split 正确词池随机词，补到 50 个；k50_no_gold 为同一批干扰词去掉正确词再补满。近音词是在 79,894 个葡语热词（测试集正确词 + 葡语训练集热词标注 + YODAS 葡语字幕热词标注）里按葡语（巴西读法）读音键的编辑距离检索出的真实词（检索只用 CPU），原始候选见 source/pt-v1-20261117/mined/confusables.jsonl。生成脚本 scripts/hotword_bench/build_pt.py，配方 recipe-pt-v1.yaml
+- `hotword_bench@ru-v1-20261203`：俄语热词评测集，与西语 es-v1-20261111、葡语 pt-v1-20261117、阿拉伯语 ar-v1-20261127 同一做法，只用于评测，不进训练。俄语测试集（cv_ru、fleurs_ru、golos_ru）里含热词的句子，热词由 Qwen3.8-27B 抽取 + 复核（label_hotwords.py，同一设置；原始标注 ts_asr_hotwords/versions/ru-v1-20261203/hotword-labels.jsonl）。每条记录存好固定的热词列表（metadata.bias_lists，已打乱顺序），评测器另跑不给列表的 none 条件：gold；k50 = 正确词 + 每个正确词最多 3 个近音词 + 同 split 正确词池随机词，补到 50 个；k50_no_gold 为同一批干扰词去掉正确词再补满。近音词是在 26,530 个俄语热词（测试集正确词 + 训练候选转写的热词标注）里按俄语读音键的编辑距离检索出的真实词（只用 CPU）。去掉重音符号、ё 并入 е 后相同的词，以及同一词干换格尾（Москва / Москве）算同一个词；读音键清浊音合并（б/п、в/ф、г/к、д/т、ж/ш、з/с）、易弱化的元音合并（о→а，е/э/и/ы→и）、去掉 ъ/ь、тся/ться→ца、重复字母合并。原始候选见 source/ru-v1-20261203/mined/confusables.jsonl。生成脚本 scripts/hotword_bench/build_ml.py，配方 recipe-ru-v1.yaml
+- `hotword_bench@th-v1-20261203`：泰语热词评测集，与西语 es-v1-20261111、葡语 pt-v1-20261117、阿拉伯语 ar-v1-20261127 同一做法，只用于评测，不进训练。泰语测试集（cv_th、fleurs_th、gsb_th）里含热词的句子，热词由 Qwen3.8-27B 抽取 + 复核（label_hotwords.py，同一设置；原始标注 ts_asr_hotwords/versions/th-v1-20261203/hotword-labels.jsonl）。每条记录存好固定的热词列表（metadata.bias_lists，已打乱顺序），评测器另跑不给列表的 none 条件：gold；k50 = 正确词 + 每个正确词最多 3 个近音词 + 同 split 正确词池随机词，补到 50 个；k50_no_gold 为同一批干扰词去掉正确词再补满。近音词是在 91,173 个泰语热词（测试集正确词 + 训练候选转写的热词标注）里按泰语读音键的编辑距离检索出的真实词（只用 CPU）。NFKC（ำ = ํ + า）、去空格、泰文数字转阿拉伯数字后相同的词，以及互相包含的词算同一个词；读音键把辅音换成初声音类（ข ฃ ค ฅ ฆ→kh、ฐ ฑ ฒ ถ ท ธ→th、ซ ศ ษ ส→s、ร/ล/ฬ 合并等），去掉声调符号、็ 与 ์ 及其不发音的字母、响音前只管声调的 ห（หมู、หนู），元音按音质（长短合并、ใ = ไ）。原始候选见 source/th-v1-20261203/mined/confusables.jsonl。生成脚本 scripts/hotword_bench/build_ml.py，配方 recipe-th-v1.yaml
 - `hotword_bench@v1-20261018`：热词评测集，只用于评测，不进训练。每条记录存好固定的热词列表（metadata.bias_lists，已打乱顺序），评测器另跑不给列表的 none 条件。中文列表 = 正确词 + doubao-seed-2-1-pro-260915 生成、deepseek-v4-pro-ga-260813 复核的易混词 + 同 split 热词池随机词，补到 50 个；*_no_gold 为同一批干扰词去掉正确词。AISHELL1-NE、LibriSpeech 另含官方列表。生成脚本 scripts/hotword_bench/
 - `hotword_bench@v2-20261019`：热词评测集 v2，只用于评测，不进训练。记录、音频、正确词和其余条件与 v1-20261018 相同；中文切片的 k50 / k50_no_gold 换成从热词池检索的 pool50 / pool50_no_gold： 每个租户（约 200 句，按子集 / 领域语料分组）一个池 = 现网中文万词库（由现网 RAG 返回结果还原，8841 词）+ 租户句子的正确词及其复核易混词；以参考文本为查询，按 open-audio-llm 规则召回的打分公式取得分最高的 50 个（不设阈值）。pool50 = 正确词 + 检索出的干扰词，pool50_no_gold = 检索出的前 50 个干扰词；metadata.distractor_kinds 标出 confusable / tenant / base。各租户的池在 hotword-pools.jsonl.gz。生成脚本 scripts/hotword_bench/pool.py
 - `hotword_bench@v3-20261020`：热词评测集 v3，只用于评测，不进训练。记录、音频、正确词和全部列表与 v2-20261019 相同（请求逐条一致，总指标可与 v2-20261019 直接比较），另加两种标签： metadata.hotword_types 为每个正确词按所在句子的意思标的类型（person / place / organization / product / work / term / other / common），contextasr_speech_zh 的 labels.domain_group 把 ContextASR 自带的自由文本领域归到 13 个大类，自由文本领域本身从 labels.domain 移到 metadata.domain （评测器按每个字符串标签分项，3,957 种取值会让 summary 超过 W&B 的 10 MB 上限）。doubao-seed-2-0-lite-260215 标注，deepseek-v4-pro-ga-260813 看着标注复核并以复核为准（类型复核后不变的占 98.5%）。生成脚本 scripts/hotword_bench/annotate.py，类型定义见 prompts.py
@@ -3283,7 +3312,7 @@ Open ASR 榜公开测试集的 HF 快照
 
 合成的中文目标说话人 ASR 评测集
 
-语言：ar、en、es、pt、zh · 任务：目标说话人语音识别
+语言：ar、en、es、id、ja、ko、pt、ru、th、zh · 任务：目标说话人语音识别
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
@@ -3291,8 +3320,13 @@ Open ASR 榜公开测试集的 HF 快照
 | [ts_asr_benchmark@en-v1-20261031](../../catalog/ts_asr_benchmark.yaml#L7106) | 44.4 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_benchmark/` |
 | [ts_asr_benchmark@en-v1-hotword-labels-20261102](../../catalog/ts_benchmark_hotword_labels.yaml#L5793) | 44.4 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_benchmark/` |
 | [ts_asr_benchmark@es-v1-20261110](../../catalog/ts_asr_benchmark.yaml#L9371) | 43.2 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_benchmark/` |
+| [ts_asr_benchmark@id-v1-20261203](../../catalog/ts_asr_benchmark.yaml#L20084) | 42.3 | 已登记 | 没有 |
+| [ts_asr_benchmark@ja-v1-20261203](../../catalog/ts_asr_benchmark.yaml#L15798) | 42.3 | 已登记 | 没有 |
+| [ts_asr_benchmark@ko-v1-20261203](../../catalog/ts_asr_benchmark.yaml#L22227) | 43.4 | 已登记 | 没有 |
 | [ts_asr_benchmark@listening-review-v1-20261026](../../catalog/listening_review.yaml#L303) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_benchmark/` |
 | [ts_asr_benchmark@pt-v1-20261117](../../catalog/ts_asr_benchmark.yaml#L11513) | 42.4 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_benchmark/` |
+| [ts_asr_benchmark@ru-v1-20261203](../../catalog/ts_asr_benchmark.yaml#L24372) | 42.5 | 已登记 | 没有 |
+| [ts_asr_benchmark@th-v1-20261203](../../catalog/ts_asr_benchmark.yaml#L17941) | 42.5 | 已登记 | 没有 |
 | [ts_asr_benchmark@v1-20261013](../../catalog/ts_asr_benchmark.yaml#L1) | 25.0 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_benchmark/` |
 | [ts_asr_benchmark@v2-20261013](../../catalog/ts_asr_benchmark.yaml#L1228) | 26.9 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_benchmark/` |
 | [ts_asr_benchmark@v3-20261013](../../catalog/ts_asr_benchmark.yaml#L2534) | 43.9 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_benchmark/` |
@@ -3303,8 +3337,13 @@ Open ASR 榜公开测试集的 HF 快照
 - `ts_asr_benchmark@en-v1-20261031`：英文目标说话人 ASR 评测集（ts_asr_benchmark）：与中文版同一配方与随机种子，说话人换成 VCTK、CS-Dialogue 英文 test、LibriSpeech test-clean/test-other；不含业务真实注册录音条件。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe-en.yaml
 - `ts_asr_benchmark@en-v1-hotword-labels-20261102`：ts_asr_benchmark@en-v1-20261031 的全部记录，附目标转写和其他说话人转写的热词标注（metadata.hotword_labels：target 为目标转写的标注，others 按顺序对应合成记录的 metadata.interferers[*].utts[*] 或真实记录 metadata.window_utts 里非目标说话人的段落；每条含文本、最终热词、模型抽取、复核结果）。这些标注是评测集 ts_asr_hotwords@v1-20261102 的来源。只是标注载体：除 metadata.hotword_labels 外记录不变，音频索引沿用源版本；评测集仍固定引用源版本。脚本 scripts/ts_hotwords/register_eval_hotword_labels.py
 - `ts_asr_benchmark@es-v1-20261110`：西班牙语目标说话人 ASR 评测集（ts_asr_benchmark）：与英文版 en-v1-20261031 同一配方与随机种子，说话人换成 Common Voice es dev（众包朗读、多口音、各自设备）；没有英文版的手机对话（CS-Dialogue）与录音棚（VCTK）两组设备场景，西语没有对应语料。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe-es.yaml
+- `ts_asr_benchmark@id-v1-20261203`：印尼语目标说话人 ASR 评测集（ts_asr_benchmark）：与阿拉伯语版 ar-v1-20261127、葡语版 pt-v1-20261117、西语版、英文版 en-v1-20261031 同一配方与随机种子，说话人换成 Common Voice 17.0 id dev+test（众包朗读，各自设备）；与西语版一样没有英文版的手机对话（CS-Dialogue）与录音棚（VCTK）两组设备场景和 dyn-short。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe-id.yaml
+- `ts_asr_benchmark@ja-v1-20261203`：日语目标说话人 ASR 评测集（ts_asr_benchmark）：与阿拉伯语版 ar-v1-20261127、葡语版 pt-v1-20261117、西语版、英文版 en-v1-20261031 同一配方与随机种子，说话人换成 Common Voice 24.0 ja dev+test（众包朗读，各自设备）；与西语版一样没有英文版的手机对话（CS-Dialogue）与录音棚（VCTK）两组设备场景和 dyn-short。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe-ja.yaml
+- `ts_asr_benchmark@ko-v1-20261203`：韩语目标说话人 ASR 评测集（ts_asr_benchmark）：与阿拉伯语版 ar-v1-20261127、葡语版 pt-v1-20261117、西语版、英文版 en-v1-20261031 同一配方与随机种子，说话人换成 Common Voice 24.0 ko dev+test 与 Zeroth-Korean 全部 115 人（CV 韩语够条件的只有 34 人；Zeroth 为安静环境朗读，句子取自新闻，多人读同一批句子）；与西语版一样没有英文版的手机对话（CS-Dialogue）与录音棚（VCTK）两组设备场景和 dyn-short。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe-ko.yaml
 - `ts_asr_benchmark@listening-review-v1-20261026`：ts_asr_benchmark@v4-20261022 中被人工听审过的 9 条数据行（父版本数据行原样照抄，录音和音频索引沿用父版本），每行的 metadata.listening_review（Lhotse custom.listening_review）是关于这条记录的听审答案列表：问题、选项、回答、备注、回答日期、听审名称、片段起止和选项含义（resolved_to）。共 9 条答案（ts-asr-hard-cases-20261026 9 条），9 条已挂到数据行。证据文件 listening_review.jsonl.gz 含该版本全部答案。只含被听过的记录，不是完整数据版本，不用于训练。脚本 scripts/label_registration/register_listening_review.py
 - `ts_asr_benchmark@pt-v1-20261117`：葡萄牙语目标说话人 ASR 评测集（ts_asr_benchmark）：与西语版 es-v1-20261110、英文版 en-v1-20261031 同一配方与随机种子，说话人换成 Common Voice 27.0 pt dev（众包朗读，多为巴西口音，各自设备）；与西语版一样没有英文版的手机对话（CS-Dialogue）与录音棚（VCTK）两组设备场景和 dyn-short。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe-pt.yaml
+- `ts_asr_benchmark@ru-v1-20261203`：俄语目标说话人 ASR 评测集（ts_asr_benchmark）：与阿拉伯语版 ar-v1-20261127、葡语版 pt-v1-20261117、西语版、英文版 en-v1-20261031 同一配方与随机种子，说话人换成 Common Voice 24.0 ru dev+test（众包朗读，各自设备）；与西语版一样没有英文版的手机对话（CS-Dialogue）与录音棚（VCTK）两组设备场景和 dyn-short。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe-ru.yaml
+- `ts_asr_benchmark@th-v1-20261203`：泰语目标说话人 ASR 评测集（ts_asr_benchmark）：与阿拉伯语版 ar-v1-20261127、葡语版 pt-v1-20261117、西语版、英文版 en-v1-20261031 同一配方与随机种子，说话人换成 Common Voice 17.0 th dev+test（众包朗读，各自设备）；与西语版一样没有英文版的手机对话（CS-Dialogue）与录音棚（VCTK）两组设备场景和 dyn-short。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe-th.yaml
 - `ts_asr_benchmark@v1-20261013`、`ts_asr_benchmark@v2-20261013`、`ts_asr_benchmark@v3-20261013`、`ts_asr_benchmark@v4-20261022`：目标说话人 ASR 评测集：由 AISHELL-3、KeSpeech、MagicData、AISHELL-2、AISHELL-1 的官方 test 划分合成，覆盖注册音频劣化、目标说话人进场离场与缺席、纯噪声、环境与设备。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe.yaml
 - `ts_asr_benchmark@v4-hotword-labels-20261102`：ts_asr_benchmark@v4-20261022 的全部记录，附目标转写和其他说话人转写的热词标注（metadata.hotword_labels：target 为目标转写的标注，others 按顺序对应合成记录的 metadata.interferers[*].utts[*] 或真实记录 metadata.window_utts 里非目标说话人的段落；每条含文本、最终热词、模型抽取、复核结果）。这些标注是评测集 ts_asr_hotwords@v1-20261102 的来源。只是标注载体：除 metadata.hotword_labels 外记录不变，音频索引沿用源版本；评测集仍固定引用源版本。脚本 scripts/ts_hotwords/register_eval_hotword_labels.py
 
@@ -3312,27 +3351,35 @@ Open ASR 榜公开测试集的 HF 快照
 
 —
 
-语言：ar、en、es、pt、zh · 任务：目标说话人语音识别
+语言：ar、en、es、id、ja、pt、ru、th、zh · 任务：目标说话人语音识别
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [ts_asr_crosslingual@ar-v1-20261127](../../catalog/ts_asr_crosslingual.yaml#L1312) | 3.4 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_crosslingual/` |
 | [ts_asr_crosslingual@en-v1-20261109](../../catalog/ts_asr_crosslingual.yaml#L427) | 6.2 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_crosslingual/` |
 | [ts_asr_crosslingual@es-v1-20261111](../../catalog/ts_asr_crosslingual.yaml#L853) | 3.5 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_crosslingual/` |
+| [ts_asr_crosslingual@id-v1-20261203](../../catalog/ts_asr_crosslingual.yaml#L1984) | 3.4 | 已登记 | 没有 |
+| [ts_asr_crosslingual@ja-v1-20261203](../../catalog/ts_asr_crosslingual.yaml#L1760) | 3.5 | 已登记 | 没有 |
 | [ts_asr_crosslingual@pt-v1-20261117](../../catalog/ts_asr_crosslingual.yaml#L1088) | 3.4 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_crosslingual/` |
+| [ts_asr_crosslingual@ru-v1-20261203](../../catalog/ts_asr_crosslingual.yaml#L1536) | 3.5 | 已登记 | 没有 |
+| [ts_asr_crosslingual@th-v1-20261203](../../catalog/ts_asr_crosslingual.yaml#L2208) | 3.4 | 已登记 | 没有 |
 | [ts_asr_crosslingual@zh-v1-20261109](../../catalog/ts_asr_crosslingual.yaml#L1) | 6.2 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_crosslingual/` |
 
 - `ts_asr_crosslingual@ar-v1-20261127`：跨语言注册 TS-ASR 评测集（混合段阿拉伯语）：Common Voice 同一账号既录阿拉伯语（24.0 dev/test）又录英文、从未作为 TS 训练目标、两种语言都核对过是同一人声（ECAPA，每种语言至少 5 句）的 32 人；每个场景配同语言（阿拉伯语）与跨语言（英文）两种注册。没有合成音色部分（Common Voice 里没有同时录阿拉伯语和中文的说话人）。与西语版 es-v1-20261111、葡语版 pt-v1-20261117 同一配方与随机种子。只用于评测，不进训练。配方见 scripts/ts_benchmark/recipe-crosslingual-ar.yaml
 - `ts_asr_crosslingual@en-v1-20261109`：跨语言注册 TS-ASR 评测集（混合段英文）：Common Voice 同一账号既录中文又录英文、从未作为 TS 训练目标的 78 人，以及 Qwen3-TTS-12Hz-1.7B-Base 跨语言克隆的 50 个合成音色（注册与混合段都是合成音）；每个场景配同语言与跨语言两种注册。只用于评测，不进训练。配方见 scripts/ts_benchmark/recipe-crosslingual-en.yaml
 - `ts_asr_crosslingual@es-v1-20261111`：跨语言注册 TS-ASR 评测集（混合段西班牙语）：Common Voice 同一账号既录西语（dev/test）又录英文、从未作为 TS 训练目标、两种语言都核对过是同一人声（ECAPA，每种语言至少 5 句）的 35 人；每个场景配同语言（西语）与跨语言（英文）两种注册。没有合成音色部分（Common Voice 里没有同时录西语和中文的说话人）。只用于评测，不进训练。配方见 scripts/ts_benchmark/recipe-crosslingual-es.yaml
+- `ts_asr_crosslingual@id-v1-20261203`：跨语言注册 TS-ASR 评测集（混合段印尼语）：Common Voice 同一账号既录印尼语（17.0 dev/test）又录英文、从未作为 TS 训练目标、两种语言都核对过是同一人声（ECAPA，每种语言至少 5 句）的 31 人；每个场景配同语言（印尼语）与跨语言（英文）两种注册。没有合成音色部分。与阿拉伯语版 ar-v1-20261127、西语版 es-v1-20261111、葡语版 pt-v1-20261117 同一配方与随机种子。只用于评测，不进训练。配方见 scripts/ts_benchmark/recipe-crosslingual-id.yaml
+- `ts_asr_crosslingual@ja-v1-20261203`：跨语言注册 TS-ASR 评测集（混合段日语）：Common Voice 同一账号既录日语（24.0 dev/test）又录英文、从未作为 TS 训练目标、两种语言都核对过是同一人声（ECAPA，每种语言至少 5 句）的 17 人；每个场景配同语言（日语）与跨语言（英文）两种注册。没有合成音色部分。与阿拉伯语版 ar-v1-20261127、西语版 es-v1-20261111、葡语版 pt-v1-20261117 同一配方与随机种子。只用于评测，不进训练。配方见 scripts/ts_benchmark/recipe-crosslingual-ja.yaml
 - `ts_asr_crosslingual@pt-v1-20261117`：跨语言注册 TS-ASR 评测集（混合段葡萄牙语）：Common Voice 同一账号既录葡语（27.0 dev/test）又录英文、从未作为 TS 训练目标、两种语言都核对过是同一人声（ECAPA，每种语言至少 5 句）的 44 人；每个场景配同语言（葡语）与跨语言（英文）两种注册。没有合成音色部分（Common Voice 里没有同时录葡语和中文的说话人）。与西语版 es-v1-20261111 同一配方与随机种子。只用于评测，不进训练。配方见 scripts/ts_benchmark/recipe-crosslingual-pt.yaml
+- `ts_asr_crosslingual@ru-v1-20261203`：跨语言注册 TS-ASR 评测集（混合段俄语）：Common Voice 同一账号既录俄语（24.0 dev/test）又录英文、从未作为 TS 训练目标、两种语言都核对过是同一人声（ECAPA，每种语言至少 5 句）的 87 人；每个场景配同语言（俄语）与跨语言（英文）两种注册。没有合成音色部分。与阿拉伯语版 ar-v1-20261127、西语版 es-v1-20261111、葡语版 pt-v1-20261117 同一配方与随机种子。只用于评测，不进训练。配方见 scripts/ts_benchmark/recipe-crosslingual-ru.yaml
+- `ts_asr_crosslingual@th-v1-20261203`：跨语言注册 TS-ASR 评测集（混合段泰语）：Common Voice 同一账号既录泰语（17.0 dev/test）又录英文、从未作为 TS 训练目标、两种语言都核对过是同一人声（ECAPA，每种语言至少 5 句）的 18 人；每个场景配同语言（泰语）与跨语言（英文）两种注册。没有合成音色部分。与阿拉伯语版 ar-v1-20261127、西语版 es-v1-20261111、葡语版 pt-v1-20261117 同一配方与随机种子。只用于评测，不进训练。配方见 scripts/ts_benchmark/recipe-crosslingual-th.yaml
 - `ts_asr_crosslingual@zh-v1-20261109`：跨语言注册 TS-ASR 评测集（混合段中文）：Common Voice 同一账号既录中文又录英文、从未作为 TS 训练目标的 78 人，以及 Qwen3-TTS-12Hz-1.7B-Base 跨语言克隆的 50 个合成音色（注册与混合段都是合成音）；每个场景配同语言与跨语言两种注册。只用于评测，不进训练。配方见 scripts/ts_benchmark/recipe-crosslingual-zh.yaml
 
 ### ts_asr_farfield
 
 目标说话人评测：远场与混响
 
-语言：ar、en、es、pt、zh · 任务：目标说话人语音识别
+语言：ar、en、es、id、ja、ko、pt、ru、th、zh · 任务：目标说话人语音识别
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
@@ -3340,7 +3387,12 @@ Open ASR 榜公开测试集的 HF 快照
 | [ts_asr_farfield@en-v1-20261031](../../catalog/ts_asr_farfield.yaml#L614) | 5.0 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_farfield/` |
 | [ts_asr_farfield@en-v1-hotword-labels-20261102](../../catalog/ts_benchmark_hotword_labels.yaml#L8176) | 5.0 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_farfield/` |
 | [ts_asr_farfield@es-v1-20261111](../../catalog/ts_asr_farfield.yaml#L919) | 5.1 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_farfield/` |
+| [ts_asr_farfield@id-v1-20261203](../../catalog/ts_asr_farfield.yaml#L2432) | 5.0 | 已登记 | 没有 |
+| [ts_asr_farfield@ja-v1-20261203](../../catalog/ts_asr_farfield.yaml#L1826) | 5.0 | 已登记 | 没有 |
+| [ts_asr_farfield@ko-v1-20261203](../../catalog/ts_asr_farfield.yaml#L2735) | 5.2 | 已登记 | 没有 |
 | [ts_asr_farfield@pt-v1-20261117](../../catalog/ts_asr_farfield.yaml#L1221) | 5.0 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_farfield/` |
+| [ts_asr_farfield@ru-v1-20261203](../../catalog/ts_asr_farfield.yaml#L3040) | 5.0 | 已登记 | 没有 |
+| [ts_asr_farfield@th-v1-20261203](../../catalog/ts_asr_farfield.yaml#L2129) | 5.0 | 已登记 | 没有 |
 | [ts_asr_farfield@v1-20261014](../../catalog/ts_asr_farfield.yaml#L1) | 5.1 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_farfield/` |
 | [ts_asr_farfield@v2-20261022](../../catalog/ts_asr_farfield.yaml#L308) | 5.1 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_farfield/` |
 | [ts_asr_farfield@v2-hotword-labels-20261102](../../catalog/ts_benchmark_hotword_labels.yaml#L2468) | 5.1 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_farfield/` |
@@ -3349,7 +3401,12 @@ Open ASR 榜公开测试集的 HF 快照
 - `ts_asr_farfield@en-v1-20261031`：英文目标说话人 ASR 评测集（ts_asr_farfield）：与中文版同一配方与随机种子，说话人换成 VCTK、CS-Dialogue 英文 test、LibriSpeech test-clean/test-other；不含业务真实注册录音条件。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe-farfield-en.yaml
 - `ts_asr_farfield@en-v1-hotword-labels-20261102`：ts_asr_farfield@en-v1-20261031 的全部记录，附目标转写和其他说话人转写的热词标注（metadata.hotword_labels：target 为目标转写的标注，others 按顺序对应合成记录的 metadata.interferers[*].utts[*] 或真实记录 metadata.window_utts 里非目标说话人的段落；每条含文本、最终热词、模型抽取、复核结果）。这些标注是评测集 ts_asr_hotwords@v1-20261102 的来源。只是标注载体：除 metadata.hotword_labels 外记录不变，音频索引沿用源版本；评测集仍固定引用源版本。脚本 scripts/ts_hotwords/register_eval_hotword_labels.py
 - `ts_asr_farfield@es-v1-20261111`：西班牙语目标说话人 ASR 评测集（ts_asr_farfield）：与英文版 en-v1-20261031 同一配方与随机种子，说话人换成 Common Voice es dev（众包朗读、多口音、各自设备）；不含业务真实注册录音条件。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe-farfield-es.yaml
+- `ts_asr_farfield@id-v1-20261203`：印尼语目标说话人 ASR 评测集（ts_asr_farfield）：与阿拉伯语版 ar-v1-20261127、葡语版 pt-v1-20261117、西语版、英文版 en-v1-20261031 同一配方与随机种子，说话人换成 Common Voice 17.0 id dev+test（众包朗读，各自设备）；不含业务真实注册录音条件。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe-farfield-id.yaml
+- `ts_asr_farfield@ja-v1-20261203`：日语目标说话人 ASR 评测集（ts_asr_farfield）：与阿拉伯语版 ar-v1-20261127、葡语版 pt-v1-20261117、西语版、英文版 en-v1-20261031 同一配方与随机种子，说话人换成 Common Voice 24.0 ja dev+test（众包朗读，各自设备）；不含业务真实注册录音条件。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe-farfield-ja.yaml
+- `ts_asr_farfield@ko-v1-20261203`：韩语目标说话人 ASR 评测集（ts_asr_farfield）：与阿拉伯语版 ar-v1-20261127、葡语版 pt-v1-20261117、西语版、英文版 en-v1-20261031 同一配方与随机种子，说话人换成 Common Voice 24.0 ko dev+test 与 Zeroth-Korean 全部 115 人（CV 韩语够条件的只有 34 人；Zeroth 为安静环境朗读，句子取自新闻，多人读同一批句子）；不含业务真实注册录音条件。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe-farfield-ko.yaml
 - `ts_asr_farfield@pt-v1-20261117`：葡萄牙语目标说话人 ASR 评测集（ts_asr_farfield）：与西语版 es-v1-20261111、英文版 en-v1-20261031 同一配方与随机种子，说话人换成 Common Voice 27.0 pt dev（众包朗读，多为巴西口音，各自设备）；不含业务真实注册录音条件。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe-farfield-pt.yaml
+- `ts_asr_farfield@ru-v1-20261203`：俄语目标说话人 ASR 评测集（ts_asr_farfield）：与阿拉伯语版 ar-v1-20261127、葡语版 pt-v1-20261117、西语版、英文版 en-v1-20261031 同一配方与随机种子，说话人换成 Common Voice 24.0 ru dev+test（众包朗读，各自设备）；不含业务真实注册录音条件。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe-farfield-ru.yaml
+- `ts_asr_farfield@th-v1-20261203`：泰语目标说话人 ASR 评测集（ts_asr_farfield）：与阿拉伯语版 ar-v1-20261127、葡语版 pt-v1-20261117、西语版、英文版 en-v1-20261031 同一配方与随机种子，说话人换成 Common Voice 17.0 th dev+test（众包朗读，各自设备）；不含业务真实注册录音条件。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe-farfield-th.yaml
 - `ts_asr_farfield@v1-20261014`、`ts_asr_farfield@v2-20261022`：目标说话人 ASR 评测集：由 AISHELL-3、KeSpeech、MagicData、AISHELL-2、AISHELL-1 的官方 test 划分合成，覆盖注册音频劣化、目标说话人进场离场与缺席、纯噪声、环境与设备。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe.yaml
 - `ts_asr_farfield@v2-hotword-labels-20261102`：ts_asr_farfield@v2-20261022 的全部记录，附目标转写和其他说话人转写的热词标注（metadata.hotword_labels：target 为目标转写的标注，others 按顺序对应合成记录的 metadata.interferers[*].utts[*] 或真实记录 metadata.window_utts 里非目标说话人的段落；每条含文本、最终热词、模型抽取、复核结果）。这些标注是评测集 ts_asr_hotwords@v1-20261102 的来源。只是标注载体：除 metadata.hotword_labels 外记录不变，音频索引沿用源版本；评测集仍固定引用源版本。脚本 scripts/ts_hotwords/register_eval_hotword_labels.py
 
@@ -3357,7 +3414,7 @@ Open ASR 榜公开测试集的 HF 快照
 
 目标说话人评测：与他人交替说话
 
-语言：ar、en、es、pt、zh · 任务：目标说话人语音识别
+语言：ar、en、es、id、ja、ko、pt、ru、th、zh · 任务：目标说话人语音识别
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
@@ -3365,7 +3422,12 @@ Open ASR 榜公开测试集的 HF 快照
 | [ts_asr_handover@en-v1-20261031](../../catalog/ts_asr_handover.yaml#L454) | 1.6 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_handover/` |
 | [ts_asr_handover@en-v1-hotword-labels-20261102](../../catalog/ts_benchmark_hotword_labels.yaml#L8501) | 1.6 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_handover/` |
 | [ts_asr_handover@es-v1-20261111](../../catalog/ts_asr_handover.yaml#L579) | 1.7 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_handover/` |
+| [ts_asr_handover@id-v1-20261203](../../catalog/ts_asr_handover.yaml#L1192) | 1.7 | 已登记 | 没有 |
+| [ts_asr_handover@ja-v1-20261203](../../catalog/ts_asr_handover.yaml#L946) | 1.6 | 已登记 | 没有 |
+| [ts_asr_handover@ko-v1-20261203](../../catalog/ts_asr_handover.yaml#L1315) | 1.7 | 已登记 | 没有 |
 | [ts_asr_handover@pt-v1-20261117](../../catalog/ts_asr_handover.yaml#L701) | 1.7 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_handover/` |
+| [ts_asr_handover@ru-v1-20261203](../../catalog/ts_asr_handover.yaml#L1440) | 1.7 | 已登记 | 没有 |
+| [ts_asr_handover@th-v1-20261203](../../catalog/ts_asr_handover.yaml#L1069) | 1.7 | 已登记 | 没有 |
 | [ts_asr_handover@v1-20261020](../../catalog/ts_asr_handover.yaml#L1) | 3.8 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_handover/` |
 | [ts_asr_handover@v2-20261022](../../catalog/ts_asr_handover.yaml#L228) | 3.8 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_handover/` |
 | [ts_asr_handover@v2-hotword-labels-20261102](../../catalog/ts_benchmark_hotword_labels.yaml#L2793) | 3.8 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_handover/` |
@@ -3374,7 +3436,12 @@ Open ASR 榜公开测试集的 HF 快照
 - `ts_asr_handover@en-v1-20261031`：英文目标说话人 ASR 评测集（ts_asr_handover）：与中文版同一配方与随机种子，说话人换成 VCTK、CS-Dialogue 英文 test、LibriSpeech test-clean/test-other；不含业务真实注册录音条件。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe-handover-en.yaml
 - `ts_asr_handover@en-v1-hotword-labels-20261102`：ts_asr_handover@en-v1-20261031 的全部记录，附目标转写和其他说话人转写的热词标注（metadata.hotword_labels：target 为目标转写的标注，others 按顺序对应合成记录的 metadata.interferers[*].utts[*] 或真实记录 metadata.window_utts 里非目标说话人的段落；每条含文本、最终热词、模型抽取、复核结果）。这些标注是评测集 ts_asr_hotwords@v1-20261102 的来源。只是标注载体：除 metadata.hotword_labels 外记录不变，音频索引沿用源版本；评测集仍固定引用源版本。脚本 scripts/ts_hotwords/register_eval_hotword_labels.py
 - `ts_asr_handover@es-v1-20261111`：西班牙语目标说话人 ASR 评测集（ts_asr_handover）：与英文版 en-v1-20261031 同一配方与随机种子，说话人换成 Common Voice es dev（众包朗读、多口音、各自设备）；不含业务真实注册录音条件。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe-handover-es.yaml
+- `ts_asr_handover@id-v1-20261203`：印尼语目标说话人 ASR 评测集（ts_asr_handover）：与阿拉伯语版 ar-v1-20261127、葡语版 pt-v1-20261117、西语版、英文版 en-v1-20261031 同一配方与随机种子，说话人换成 Common Voice 17.0 id dev+test（众包朗读，各自设备）；不含业务真实注册录音条件。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe-handover-id.yaml
+- `ts_asr_handover@ja-v1-20261203`：日语目标说话人 ASR 评测集（ts_asr_handover）：与阿拉伯语版 ar-v1-20261127、葡语版 pt-v1-20261117、西语版、英文版 en-v1-20261031 同一配方与随机种子，说话人换成 Common Voice 24.0 ja dev+test（众包朗读，各自设备）；不含业务真实注册录音条件。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe-handover-ja.yaml
+- `ts_asr_handover@ko-v1-20261203`：韩语目标说话人 ASR 评测集（ts_asr_handover）：与阿拉伯语版 ar-v1-20261127、葡语版 pt-v1-20261117、西语版、英文版 en-v1-20261031 同一配方与随机种子，说话人换成 Common Voice 24.0 ko dev+test 与 Zeroth-Korean 全部 115 人（CV 韩语够条件的只有 34 人；Zeroth 为安静环境朗读，句子取自新闻，多人读同一批句子）；不含业务真实注册录音条件。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe-handover-ko.yaml
 - `ts_asr_handover@pt-v1-20261117`：葡萄牙语目标说话人 ASR 评测集（ts_asr_handover）：与西语版 es-v1-20261111、英文版 en-v1-20261031 同一配方与随机种子，说话人换成 Common Voice 27.0 pt dev（众包朗读，多为巴西口音，各自设备）；不含业务真实注册录音条件。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe-handover-pt.yaml
+- `ts_asr_handover@ru-v1-20261203`：俄语目标说话人 ASR 评测集（ts_asr_handover）：与阿拉伯语版 ar-v1-20261127、葡语版 pt-v1-20261117、西语版、英文版 en-v1-20261031 同一配方与随机种子，说话人换成 Common Voice 24.0 ru dev+test（众包朗读，各自设备）；不含业务真实注册录音条件。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe-handover-ru.yaml
+- `ts_asr_handover@th-v1-20261203`：泰语目标说话人 ASR 评测集（ts_asr_handover）：与阿拉伯语版 ar-v1-20261127、葡语版 pt-v1-20261117、西语版、英文版 en-v1-20261031 同一配方与随机种子，说话人换成 Common Voice 17.0 th dev+test（众包朗读，各自设备）；不含业务真实注册录音条件。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe-handover-th.yaml
 - `ts_asr_handover@v1-20261020`、`ts_asr_handover@v2-20261022`：目标说话人 ASR 评测集：由 AISHELL-3、KeSpeech、MagicData、AISHELL-2、AISHELL-1 的官方 test 划分合成，覆盖注册音频劣化、目标说话人进场离场与缺席、纯噪声、环境与设备。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe.yaml
 - `ts_asr_handover@v2-hotword-labels-20261102`：ts_asr_handover@v2-20261022 的全部记录，附目标转写和其他说话人转写的热词标注（metadata.hotword_labels：target 为目标转写的标注，others 按顺序对应合成记录的 metadata.interferers[*].utts[*] 或真实记录 metadata.window_utts 里非目标说话人的段落；每条含文本、最终热词、模型抽取、复核结果）。这些标注是评测集 ts_asr_hotwords@v1-20261102 的来源。只是标注载体：除 metadata.hotword_labels 外记录不变，音频索引沿用源版本；评测集仍固定引用源版本。脚本 scripts/ts_hotwords/register_eval_hotword_labels.py
 
@@ -3382,18 +3449,28 @@ Open ASR 榜公开测试集的 HF 快照
 
 —
 
-语言：ar、en、es、pt、zh · 任务：目标说话人语音识别
+语言：ar、en、es、id、ja、ko、pt、ru、th、zh · 任务：目标说话人语音识别
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [ts_asr_hotwords@ar-v1-20261127](../../catalog/ts_asr_hotwords.yaml#L278) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_hotwords/` |
 | [ts_asr_hotwords@es-v1-20261111](../../catalog/ts_asr_hotwords.yaml#L145) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_hotwords/` |
+| [ts_asr_hotwords@id-v1-20261203](../../catalog/ts_asr_hotwords.yaml#L534) | — | 未登记 | 没有 |
+| [ts_asr_hotwords@ja-v1-20261203](../../catalog/ts_asr_hotwords.yaml#L406) | — | 未登记 | 没有 |
+| [ts_asr_hotwords@ko-v1-20261203](../../catalog/ts_asr_hotwords.yaml#L470) | — | 未登记 | 没有 |
 | [ts_asr_hotwords@pt-v1-20261117](../../catalog/ts_asr_hotwords.yaml#L208) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_hotwords/` |
+| [ts_asr_hotwords@ru-v1-20261203](../../catalog/ts_asr_hotwords.yaml#L342) | — | 未登记 | 没有 |
+| [ts_asr_hotwords@th-v1-20261203](../../catalog/ts_asr_hotwords.yaml#L598) | — | 未登记 | 没有 |
 | [ts_asr_hotwords@v1-20261102](../../catalog/ts_asr_hotwords.yaml#L2) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_hotwords/` |
 
 - `ts_asr_hotwords@ar-v1-20261127`：阿拉伯语 TS-ASR + 热词评测集：从 ts-asr-benchmark-ar@v1-20261127（ts_asr_benchmark@ar-v1-20261127，Common Voice 24.0 ar dev+test）派生，做法与西语 es-v1-20261111、葡语 pt-v1-20261117 相同：沿用原音频与目标，记录 id 加 ar 前缀；hotwords = 目标说话人转写里的热词；metadata.bias_lists：random = 正确词 + 随机词共 10 个，interferer = 正确词 + 其他说话人说出的热词 + 随机词共 20 个（只在有人说了热词时给）；抽样同 v1。热词由 amphiondata 的热词提取提示词经 Qwen3.8-27B 标注并复核（label_hotwords.py），词必须在原文里出现；原始标注随版本存为 hotword-labels.jsonl（CV 24.0 ar test、FLEURS ar、MGB-2 test 的转写，以及 TS 记录里的目标与干扰人文本，一次标完；hotword_bench@ar-v1-20261127 也用它）。一个 split：ar-synthetic 3,019
 - `ts_asr_hotwords@es-v1-20261111`：西班牙语 TS-ASR + 热词评测集：从 ts-asr-benchmark-es@v1-20261110（ts_asr_benchmark@es-v1-20261110，Common Voice es dev）派生，做法与 v1-20261102（中英）相同：沿用原音频与目标，记录 id 加 es 前缀；hotwords = 目标说话人转写里的热词；metadata.bias_lists：random = 正确词 + 随机词共 10 个，interferer = 正确词 + 其他说话人说出的热词 + 随机词共 20 个（只在有人说了热词时给）；抽样同 v1。热词由 amphiondata 的热词提取提示词经 Qwen3.8-27B 标注并复核（label_hotwords.py），词必须在原文里出现；原始标注随版本存为 hotword-labels.jsonl（另含 CV / FLEURS / MLS es test 的转写标注，供普通 ASR 热词评测）。一个 split：es-synthetic 5,360
+- `ts_asr_hotwords@id-v1-20261203`：印尼语 TS-ASR + 热词评测集：从 ts-asr-benchmark-id@v1-20261203（ts_asr_benchmark@id-v1-20261203，Common Voice 17.0 id dev+test）派生，做法与西语 es-v1-20261111、葡语 pt-v1-20261117、阿拉伯语 ar-v1-20261127 相同：沿用原音频与目标，记录 id 加 id 前缀；hotwords = 目标说话人转写里的热词；metadata.bias_lists：random = 正确词 + 随机词共 10 个，interferer = 正确词 + 其他说话人说出的热词 + 随机词共 20 个（只在有人说了热词时给）；抽样同 v1。热词由 amphiondata 的热词提取提示词经 Qwen3.8-27B 标注并复核（label_hotwords.py），词必须在原文里出现；原始标注随版本存为 hotword-labels.jsonl（印尼语评测源的转写，以及 TS 记录里的目标与干扰人文本，一次标完；hotword_bench@id-v1-20261203 也用它）。一个 split：id-synthetic 3,569
+- `ts_asr_hotwords@ja-v1-20261203`：日语 TS-ASR + 热词评测集：从 ts-asr-benchmark-ja@v1-20261203（ts_asr_benchmark@ja-v1-20261203，Common Voice 24.0 ja dev+test）派生，做法与西语 es-v1-20261111、葡语 pt-v1-20261117、阿拉伯语 ar-v1-20261127 相同：沿用原音频与目标，记录 id 加 ja 前缀；hotwords = 目标说话人转写里的热词；metadata.bias_lists：random = 正确词 + 随机词共 10 个，interferer = 正确词 + 其他说话人说出的热词 + 随机词共 20 个（只在有人说了热词时给）；抽样同 v1。热词由 amphiondata 的热词提取提示词经 Qwen3.8-27B 标注并复核（label_hotwords.py），词必须在原文里出现；原始标注随版本存为 hotword-labels.jsonl（日语评测源的转写，以及 TS 记录里的目标与干扰人文本，一次标完；hotword_bench@ja-v1-20261203 也用它）。一个 split：ja-synthetic 4,108
+- `ts_asr_hotwords@ko-v1-20261203`：韩语 TS-ASR + 热词评测集：从 ts-asr-benchmark-ko@v1-20261203（ts_asr_benchmark@ko-v1-20261203，Common Voice 24.0 ko dev+test 与 Zeroth-Korean）派生，做法与西语 es-v1-20261111、葡语 pt-v1-20261117、阿拉伯语 ar-v1-20261127 相同：沿用原音频与目标，记录 id 加 ko 前缀；hotwords = 目标说话人转写里的热词；metadata.bias_lists：random = 正确词 + 随机词共 10 个，interferer = 正确词 + 其他说话人说出的热词 + 随机词共 20 个（只在有人说了热词时给）；抽样同 v1。热词由 amphiondata 的热词提取提示词经 Qwen3.8-27B 标注并复核（label_hotwords.py），词必须在原文里出现；原始标注随版本存为 hotword-labels.jsonl（韩语评测源的转写，以及 TS 记录里的目标与干扰人文本，一次标完；hotword_bench@ko-v1-20261203 也用它）。一个 split：ko-synthetic 4,299
 - `ts_asr_hotwords@pt-v1-20261117`：葡萄牙语 TS-ASR + 热词评测集：从 ts-asr-benchmark-pt@v1-20261117（ts_asr_benchmark@pt-v1-20261117，Common Voice 27.0 pt dev）派生，做法与西语 es-v1-20261111 相同：沿用原音频与目标，记录 id 加 pt 前缀；hotwords = 目标说话人转写里的热词；metadata.bias_lists：random = 正确词 + 随机词共 10 个，interferer = 正确词 + 其他说话人说出的热词 + 随机词共 20 个（只在有人说了热词时给）；抽样同 v1。热词由 amphiondata 的热词提取提示词经 Qwen3.8-27B 标注并复核（label_hotwords.py），词必须在原文里出现；原始标注随版本存为 hotword-labels.jsonl（CV 27.0 pt test、FLEURS pt、MLS pt test 的转写与 CV pt dev 单句，hotword_bench@pt-v1-20261117 也用它）和 hotword-labels-tsbench.jsonl（TS 记录里拼接后的目标文本与干扰人文本）。一个 split：pt-synthetic 4,260
+- `ts_asr_hotwords@ru-v1-20261203`：俄语 TS-ASR + 热词评测集：从 ts-asr-benchmark-ru@v1-20261203（ts_asr_benchmark@ru-v1-20261203，Common Voice 24.0 ru dev+test）派生，做法与西语 es-v1-20261111、葡语 pt-v1-20261117、阿拉伯语 ar-v1-20261127 相同：沿用原音频与目标，记录 id 加 ru 前缀；hotwords = 目标说话人转写里的热词；metadata.bias_lists：random = 正确词 + 随机词共 10 个，interferer = 正确词 + 其他说话人说出的热词 + 随机词共 20 个（只在有人说了热词时给）；抽样同 v1。热词由 amphiondata 的热词提取提示词经 Qwen3.8-27B 标注并复核（label_hotwords.py），词必须在原文里出现；原始标注随版本存为 hotword-labels.jsonl（俄语评测源的转写，以及 TS 记录里的目标与干扰人文本，一次标完；hotword_bench@ru-v1-20261203 也用它）。一个 split：ru-synthetic 3,066
+- `ts_asr_hotwords@th-v1-20261203`：泰语 TS-ASR + 热词评测集：从 ts-asr-benchmark-th@v1-20261203（ts_asr_benchmark@th-v1-20261203，Common Voice 17.0 th dev+test）派生，做法与西语 es-v1-20261111、葡语 pt-v1-20261117、阿拉伯语 ar-v1-20261127 相同：沿用原音频与目标，记录 id 加 th 前缀；hotwords = 目标说话人转写里的热词；metadata.bias_lists：random = 正确词 + 随机词共 10 个，interferer = 正确词 + 其他说话人说出的热词 + 随机词共 20 个（只在有人说了热词时给）；抽样同 v1。热词由 amphiondata 的热词提取提示词经 Qwen3.8-27B 标注并复核（label_hotwords.py），词必须在原文里出现；原始标注随版本存为 hotword-labels.jsonl（泰语评测源的转写，以及 TS 记录里的目标与干扰人文本，一次标完；hotword_bench@th-v1-20261203 也用它）。一个 split：th-synthetic 3,611
 - `ts_asr_hotwords@v1-20261102`：TS-ASR + 热词评测集：从 ts-asr-benchmark@v12-20261022（中文）与 ts-asr-benchmark-en@v1-20261031（英文）的记录派生，沿用原音频（audio-index 指向源文件）与目标；记录 id 加语言前缀。hotwords = 目标说话人转写里的热词；metadata.bias_lists：random = 正确词 + 随机词共 10 个，interferer = 正确词 + 其他说话人说出的热词 + 随机词共 20 个（只在有人说了热词时给）；metadata.distractor_kinds 标出 interferer / random。抽样：含目标热词的记录全留，只有其他说话人热词的留 1/4，两者都没有的留 1/8。热词由 amphiondata 的热词提取提示词经 Qwen3.8-27B 标注并复核，词必须在原文里出现。四个 split：zh-synthetic 7,794、zh-real 243、en-synthetic 4,126、en-real 220
 
 ### ts_asr_nearshort
@@ -3420,7 +3497,7 @@ Open ASR 榜公开测试集的 HF 快照
 
 目标说话人评测：噪声与背景人声
 
-语言：ar、en、es、pt、zh · 任务：目标说话人语音识别
+语言：ar、en、es、id、ja、ko、pt、ru、th、zh · 任务：目标说话人语音识别
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
@@ -3428,7 +3505,12 @@ Open ASR 榜公开测试集的 HF 快照
 | [ts_asr_noise@en-v1-20261031](../../catalog/ts_asr_noise.yaml#L734) | 5.9 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_noise/` |
 | [ts_asr_noise@en-v1-hotword-labels-20261102](../../catalog/ts_benchmark_hotword_labels.yaml#L8878) | 5.9 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_noise/` |
 | [ts_asr_noise@es-v1-20261111](../../catalog/ts_asr_noise.yaml#L1099) | 3.5 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_noise/` |
+| [ts_asr_noise@id-v1-20261203](../../catalog/ts_asr_noise.yaml#L2212) | 3.5 | 已登记 | 没有 |
+| [ts_asr_noise@ja-v1-20261203](../../catalog/ts_asr_noise.yaml#L1766) | 3.4 | 已登记 | 没有 |
+| [ts_asr_noise@ko-v1-20261203](../../catalog/ts_asr_noise.yaml#L2435) | 3.5 | 已登记 | 没有 |
 | [ts_asr_noise@pt-v1-20261117](../../catalog/ts_asr_noise.yaml#L1321) | 3.5 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_noise/` |
+| [ts_asr_noise@ru-v1-20261203](../../catalog/ts_asr_noise.yaml#L2660) | 3.5 | 已登记 | 没有 |
+| [ts_asr_noise@th-v1-20261203](../../catalog/ts_asr_noise.yaml#L1989) | 3.5 | 已登记 | 没有 |
 | [ts_asr_noise@v1-20261013](../../catalog/ts_asr_noise.yaml#L1) | 5.9 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_noise/` |
 | [ts_asr_noise@v2-20261022](../../catalog/ts_asr_noise.yaml#L368) | 5.9 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_noise/` |
 | [ts_asr_noise@v2-hotword-labels-20261102](../../catalog/ts_benchmark_hotword_labels.yaml#L4356) | 5.9 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_noise/` |
@@ -3437,7 +3519,12 @@ Open ASR 榜公开测试集的 HF 快照
 - `ts_asr_noise@en-v1-20261031`：英文目标说话人 ASR 评测集（ts_asr_noise）：与中文版同一配方与随机种子，说话人换成 VCTK、CS-Dialogue 英文 test、LibriSpeech test-clean/test-other；不含业务真实注册录音条件。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe-noise-en.yaml
 - `ts_asr_noise@en-v1-hotword-labels-20261102`：ts_asr_noise@en-v1-20261031 的全部记录，附目标转写和其他说话人转写的热词标注（metadata.hotword_labels：target 为目标转写的标注，others 按顺序对应合成记录的 metadata.interferers[*].utts[*] 或真实记录 metadata.window_utts 里非目标说话人的段落；每条含文本、最终热词、模型抽取、复核结果）。这些标注是评测集 ts_asr_hotwords@v1-20261102 的来源。只是标注载体：除 metadata.hotword_labels 外记录不变，音频索引沿用源版本；评测集仍固定引用源版本。脚本 scripts/ts_hotwords/register_eval_hotword_labels.py
 - `ts_asr_noise@es-v1-20261111`：西班牙语目标说话人 ASR 评测集（ts_asr_noise）：与英文版 en-v1-20261031 同一配方与随机种子，说话人换成 Common Voice es dev（众包朗读、多口音、各自设备）；没有英文版的背景人声（babble）各列：已登记的西语 babble 都由训练划分的说话人合成，评测不能用；不含业务真实注册录音条件。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe-noise-es.yaml
+- `ts_asr_noise@id-v1-20261203`：印尼语目标说话人 ASR 评测集（ts_asr_noise）：与阿拉伯语版 ar-v1-20261127、葡语版 pt-v1-20261117、西语版、英文版 en-v1-20261031 同一配方与随机种子，说话人换成 Common Voice 17.0 id dev+test（众包朗读，各自设备）；与西语版一样没有英文版的背景人声（babble）各列：已登记的背景人声里没有印尼语评测版（印尼语背景人声评测见 asr_babble_bench@id-v1-20261203，说话人与本集同为评测说话人，不混用）；不含业务真实注册录音条件。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe-noise-id.yaml
+- `ts_asr_noise@ja-v1-20261203`：日语目标说话人 ASR 评测集（ts_asr_noise）：与阿拉伯语版 ar-v1-20261127、葡语版 pt-v1-20261117、西语版、英文版 en-v1-20261031 同一配方与随机种子，说话人换成 Common Voice 24.0 ja dev+test（众包朗读，各自设备）；与西语版一样没有英文版的背景人声（babble）各列：已登记的背景人声里没有日语评测版（日语背景人声评测见 asr_babble_bench@ja-v1-20261203，说话人与本集同为评测说话人，不混用）；不含业务真实注册录音条件。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe-noise-ja.yaml
+- `ts_asr_noise@ko-v1-20261203`：韩语目标说话人 ASR 评测集（ts_asr_noise）：与阿拉伯语版 ar-v1-20261127、葡语版 pt-v1-20261117、西语版、英文版 en-v1-20261031 同一配方与随机种子，说话人换成 Common Voice 24.0 ko dev+test 与 Zeroth-Korean 全部 115 人（CV 韩语够条件的只有 34 人；Zeroth 为安静环境朗读，句子取自新闻，多人读同一批句子）；与西语版一样没有英文版的背景人声（babble）各列：已登记的背景人声里没有韩语评测版（韩语背景人声评测见 asr_babble_bench@ko-v1-20261203，说话人与本集同为评测说话人，不混用）；不含业务真实注册录音条件。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe-noise-ko.yaml
 - `ts_asr_noise@pt-v1-20261117`：葡萄牙语目标说话人 ASR 评测集（ts_asr_noise）：与西语版 es-v1-20261111、英文版 en-v1-20261031 同一配方与随机种子，说话人换成 Common Voice 27.0 pt dev（众包朗读，多为巴西口音，各自设备）；与西语版一样没有英文版的背景人声（babble）各列：已登记的背景人声里没有葡语评测版（葡语背景人声评测见 asr_babble_bench@pt-v1-20261117，说话人与本集目标同为 CV pt dev，不混用）；不含业务真实注册录音条件。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe-noise-pt.yaml
+- `ts_asr_noise@ru-v1-20261203`：俄语目标说话人 ASR 评测集（ts_asr_noise）：与阿拉伯语版 ar-v1-20261127、葡语版 pt-v1-20261117、西语版、英文版 en-v1-20261031 同一配方与随机种子，说话人换成 Common Voice 24.0 ru dev+test（众包朗读，各自设备）；与西语版一样没有英文版的背景人声（babble）各列：已登记的背景人声里没有俄语评测版（俄语背景人声评测见 asr_babble_bench@ru-v1-20261203，说话人与本集同为评测说话人，不混用）；不含业务真实注册录音条件。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe-noise-ru.yaml
+- `ts_asr_noise@th-v1-20261203`：泰语目标说话人 ASR 评测集（ts_asr_noise）：与阿拉伯语版 ar-v1-20261127、葡语版 pt-v1-20261117、西语版、英文版 en-v1-20261031 同一配方与随机种子，说话人换成 Common Voice 17.0 th dev+test（众包朗读，各自设备）；与西语版一样没有英文版的背景人声（babble）各列：已登记的背景人声里没有泰语评测版（泰语背景人声评测见 asr_babble_bench@th-v1-20261203，说话人与本集同为评测说话人，不混用）；不含业务真实注册录音条件。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe-noise-th.yaml
 - `ts_asr_noise@v1-20261013`、`ts_asr_noise@v2-20261022`：目标说话人 ASR 评测集：由 AISHELL-3、KeSpeech、MagicData、AISHELL-2、AISHELL-1 的官方 test 划分合成，覆盖注册音频劣化、目标说话人进场离场与缺席、纯噪声、环境与设备。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe.yaml
 - `ts_asr_noise@v2-hotword-labels-20261102`：ts_asr_noise@v2-20261022 的全部记录，附目标转写和其他说话人转写的热词标注（metadata.hotword_labels：target 为目标转写的标注，others 按顺序对应合成记录的 metadata.interferers[*].utts[*] 或真实记录 metadata.window_utts 里非目标说话人的段落；每条含文本、最终热词、模型抽取、复核结果）。这些标注是评测集 ts_asr_hotwords@v1-20261102 的来源。只是标注载体：除 metadata.hotword_labels 外记录不变，音频索引沿用源版本；评测集仍固定引用源版本。脚本 scripts/ts_hotwords/register_eval_hotword_labels.py
 
@@ -3482,7 +3569,7 @@ Open ASR 榜公开测试集的 HF 快照
 
 目标说话人评测：他人说话的 1–6 秒短片段
 
-语言：ar、en、es、pt、zh · 任务：目标说话人语音识别
+语言：ar、en、es、id、ja、ko、pt、ru、th、zh · 任务：目标说话人语音识别
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
@@ -3490,7 +3577,12 @@ Open ASR 榜公开测试集的 HF 快照
 | [ts_asr_shortseg@en-v1-20261031](../../catalog/ts_asr_shortseg.yaml#L334) | 0.6 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_shortseg/` |
 | [ts_asr_shortseg@en-v1-hotword-labels-20261102](../../catalog/ts_benchmark_hotword_labels.yaml#L10557) | 0.6 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_shortseg/` |
 | [ts_asr_shortseg@es-v1-20261111](../../catalog/ts_asr_shortseg.yaml#L459) | 0.4 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_shortseg/` |
+| [ts_asr_shortseg@id-v1-20261203](../../catalog/ts_asr_shortseg.yaml#L1052) | 0.6 | 已登记 | 没有 |
+| [ts_asr_shortseg@ja-v1-20261203](../../catalog/ts_asr_shortseg.yaml#L806) | 0.6 | 已登记 | 没有 |
+| [ts_asr_shortseg@ko-v1-20261203](../../catalog/ts_asr_shortseg.yaml#L1175) | 0.4 | 已登记 | 没有 |
 | [ts_asr_shortseg@pt-v1-20261117](../../catalog/ts_asr_shortseg.yaml#L561) | 0.6 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_shortseg/` |
+| [ts_asr_shortseg@ru-v1-20261203](../../catalog/ts_asr_shortseg.yaml#L1280) | 0.6 | 已登记 | 没有 |
+| [ts_asr_shortseg@th-v1-20261203](../../catalog/ts_asr_shortseg.yaml#L929) | 0.6 | 已登记 | 没有 |
 | [ts_asr_shortseg@v1-20261017](../../catalog/ts_asr_shortseg.yaml#L1) | 0.8 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_shortseg/` |
 | [ts_asr_shortseg@v2-20261022](../../catalog/ts_asr_shortseg.yaml#L168) | 0.8 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_shortseg/` |
 | [ts_asr_shortseg@v2-hotword-labels-20261102](../../catalog/ts_benchmark_hotword_labels.yaml#L5615) | 0.8 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_shortseg/` |
@@ -3499,7 +3591,12 @@ Open ASR 榜公开测试集的 HF 快照
 - `ts_asr_shortseg@en-v1-20261031`：英文目标说话人 ASR 评测集（ts_asr_shortseg）：与中文版同一配方与随机种子，说话人换成 VCTK、CS-Dialogue 英文 test、LibriSpeech test-clean/test-other；不含业务真实注册录音条件。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe-shortseg-en.yaml
 - `ts_asr_shortseg@en-v1-hotword-labels-20261102`：ts_asr_shortseg@en-v1-20261031 的全部记录，附目标转写和其他说话人转写的热词标注（metadata.hotword_labels：target 为目标转写的标注，others 按顺序对应合成记录的 metadata.interferers[*].utts[*] 或真实记录 metadata.window_utts 里非目标说话人的段落；每条含文本、最终热词、模型抽取、复核结果）。这些标注是评测集 ts_asr_hotwords@v1-20261102 的来源。只是标注载体：除 metadata.hotword_labels 外记录不变，音频索引沿用源版本；评测集仍固定引用源版本。脚本 scripts/ts_hotwords/register_eval_hotword_labels.py
 - `ts_asr_shortseg@es-v1-20261111`：西班牙语目标说话人 ASR 评测集（ts_asr_shortseg）：与英文版 en-v1-20261031 同一配方与随机种子，说话人换成 Common Voice es dev（众包朗读、多口音、各自设备）；没有英文版的对照 solo-mid（CV es dev 的句子太长，排不出 2–6 秒的单句片段）；不含业务真实注册录音条件。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe-shortseg-es.yaml
+- `ts_asr_shortseg@id-v1-20261203`：印尼语目标说话人 ASR 评测集（ts_asr_shortseg）：与阿拉伯语版 ar-v1-20261127、葡语版 pt-v1-20261117、西语版、英文版 en-v1-20261031 同一配方与随机种子，说话人换成 Common Voice 17.0 id dev+test（众包朗读，各自设备）；含英文版的对照 solo-mid（西语版没有）；不含业务真实注册录音条件。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe-shortseg-id.yaml
+- `ts_asr_shortseg@ja-v1-20261203`：日语目标说话人 ASR 评测集（ts_asr_shortseg）：与阿拉伯语版 ar-v1-20261127、葡语版 pt-v1-20261117、西语版、英文版 en-v1-20261031 同一配方与随机种子，说话人换成 Common Voice 24.0 ja dev+test（众包朗读，各自设备）；含英文版的对照 solo-mid（西语版没有）；不含业务真实注册录音条件。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe-shortseg-ja.yaml
+- `ts_asr_shortseg@ko-v1-20261203`：韩语目标说话人 ASR 评测集（ts_asr_shortseg）：与阿拉伯语版 ar-v1-20261127、葡语版 pt-v1-20261117、西语版、英文版 en-v1-20261031 同一配方与随机种子，说话人换成 Common Voice 24.0 ko dev+test 与 Zeroth-Korean 全部 115 人（CV 韩语够条件的只有 34 人；Zeroth 为安静环境朗读，句子取自新闻，多人读同一批句子）；没有英文版的对照 solo-mid（≤3.6 秒的句子太少，排不出 2–6 秒的单句片段，同西语版）；不含业务真实注册录音条件。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe-shortseg-ko.yaml
 - `ts_asr_shortseg@pt-v1-20261117`：葡萄牙语目标说话人 ASR 评测集（ts_asr_shortseg）：与西语版 es-v1-20261111、英文版 en-v1-20261031 同一配方与随机种子，说话人换成 Common Voice 27.0 pt dev（众包朗读，多为巴西口音，各自设备）；含英文版的对照 solo-mid（西语版没有）；不含业务真实注册录音条件。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe-shortseg-pt.yaml
+- `ts_asr_shortseg@ru-v1-20261203`：俄语目标说话人 ASR 评测集（ts_asr_shortseg）：与阿拉伯语版 ar-v1-20261127、葡语版 pt-v1-20261117、西语版、英文版 en-v1-20261031 同一配方与随机种子，说话人换成 Common Voice 24.0 ru dev+test（众包朗读，各自设备）；含英文版的对照 solo-mid（西语版没有）；不含业务真实注册录音条件。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe-shortseg-ru.yaml
+- `ts_asr_shortseg@th-v1-20261203`：泰语目标说话人 ASR 评测集（ts_asr_shortseg）：与阿拉伯语版 ar-v1-20261127、葡语版 pt-v1-20261117、西语版、英文版 en-v1-20261031 同一配方与随机种子，说话人换成 Common Voice 17.0 th dev+test（众包朗读，各自设备）；含英文版的对照 solo-mid（西语版没有）；不含业务真实注册录音条件。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe-shortseg-th.yaml
 - `ts_asr_shortseg@v1-20261017`、`ts_asr_shortseg@v2-20261022`：目标说话人 ASR 评测集：由 AISHELL-3、KeSpeech、MagicData、AISHELL-2、AISHELL-1 的官方 test 划分合成，覆盖注册音频劣化、目标说话人进场离场与缺席、纯噪声、环境与设备。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe.yaml
 - `ts_asr_shortseg@v2-hotword-labels-20261102`：ts_asr_shortseg@v2-20261022 的全部记录，附目标转写和其他说话人转写的热词标注（metadata.hotword_labels：target 为目标转写的标注，others 按顺序对应合成记录的 metadata.interferers[*].utts[*] 或真实记录 metadata.window_utts 里非目标说话人的段落；每条含文本、最终热词、模型抽取、复核结果）。这些标注是评测集 ts_asr_hotwords@v1-20261102 的来源。只是标注载体：除 metadata.hotword_labels 外记录不变，音频索引沿用源版本；评测集仍固定引用源版本。脚本 scripts/ts_hotwords/register_eval_hotword_labels.py
 
@@ -3507,21 +3604,31 @@ Open ASR 榜公开测试集的 HF 快照
 
 目标说话人评测：歌声干扰
 
-语言：ar、en、es、pt、zh · 任务：目标说话人语音识别
+语言：ar、en、es、id、ja、ko、pt、ru、th、zh · 任务：目标说话人语音识别
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [ts_asr_singing@ar-v1-20261127](../../catalog/ts_asr_singing.yaml#L263) | 0.2 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_singing/` |
 | [ts_asr_singing@en-v1-20261031](../../catalog/ts_asr_singing.yaml#L134) | 0.2 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_singing/` |
 | [ts_asr_singing@es-v1-20261111](../../catalog/ts_asr_singing.yaml#L179) | 0.2 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_singing/` |
+| [ts_asr_singing@id-v1-20261203](../../catalog/ts_asr_singing.yaml#L392) | 0.2 | 已登记 | 没有 |
+| [ts_asr_singing@ja-v1-20261203](../../catalog/ts_asr_singing.yaml#L306) | 0.2 | 已登记 | 没有 |
+| [ts_asr_singing@ko-v1-20261203](../../catalog/ts_asr_singing.yaml#L435) | 0.2 | 已登记 | 没有 |
 | [ts_asr_singing@pt-v1-20261117](../../catalog/ts_asr_singing.yaml#L221) | 0.2 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_singing/` |
+| [ts_asr_singing@ru-v1-20261203](../../catalog/ts_asr_singing.yaml#L480) | 0.2 | 已登记 | 没有 |
+| [ts_asr_singing@th-v1-20261203](../../catalog/ts_asr_singing.yaml#L349) | 0.2 | 已登记 | 没有 |
 | [ts_asr_singing@v1-20261017](../../catalog/ts_asr_singing.yaml#L1) | 0.3 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_singing/` |
 | [ts_asr_singing@v2-20261022](../../catalog/ts_asr_singing.yaml#L68) | 0.3 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_singing/` |
 
 - `ts_asr_singing@ar-v1-20261127`：阿拉伯语目标说话人 ASR 评测集（ts_asr_singing）：与葡语版 pt-v1-20261117、西语版 es-v1-20261111、英文版 en-v1-20261031 同一配方与随机种子，说话人换成 Common Voice 24.0 ar dev+test（众包朗读，句子以标准阿拉伯语为主，各自设备）；不含业务真实注册录音条件。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe-singing-ar.yaml
 - `ts_asr_singing@en-v1-20261031`：英文目标说话人 ASR 评测集（ts_asr_singing）：与中文版同一配方与随机种子，说话人换成 VCTK、CS-Dialogue 英文 test、LibriSpeech test-clean/test-other；不含业务真实注册录音条件。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe-singing-en.yaml
 - `ts_asr_singing@es-v1-20261111`：西班牙语目标说话人 ASR 评测集（ts_asr_singing）：与英文版 en-v1-20261031 同一配方与随机种子，说话人换成 Common Voice es dev（众包朗读、多口音、各自设备）；不含业务真实注册录音条件。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe-singing-es.yaml
+- `ts_asr_singing@id-v1-20261203`：印尼语目标说话人 ASR 评测集（ts_asr_singing）：与阿拉伯语版 ar-v1-20261127、葡语版 pt-v1-20261117、西语版、英文版 en-v1-20261031 同一配方与随机种子，说话人换成 Common Voice 17.0 id dev+test（众包朗读，各自设备）；不含业务真实注册录音条件。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe-singing-id.yaml
+- `ts_asr_singing@ja-v1-20261203`：日语目标说话人 ASR 评测集（ts_asr_singing）：与阿拉伯语版 ar-v1-20261127、葡语版 pt-v1-20261117、西语版、英文版 en-v1-20261031 同一配方与随机种子，说话人换成 Common Voice 24.0 ja dev+test（众包朗读，各自设备）；不含业务真实注册录音条件。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe-singing-ja.yaml
+- `ts_asr_singing@ko-v1-20261203`：韩语目标说话人 ASR 评测集（ts_asr_singing）：与阿拉伯语版 ar-v1-20261127、葡语版 pt-v1-20261117、西语版、英文版 en-v1-20261031 同一配方与随机种子，说话人换成 Common Voice 24.0 ko dev+test 与 Zeroth-Korean 全部 115 人（CV 韩语够条件的只有 34 人；Zeroth 为安静环境朗读，句子取自新闻，多人读同一批句子）；不含业务真实注册录音条件。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe-singing-ko.yaml
 - `ts_asr_singing@pt-v1-20261117`：葡萄牙语目标说话人 ASR 评测集（ts_asr_singing）：与西语版 es-v1-20261111、英文版 en-v1-20261031 同一配方与随机种子，说话人换成 Common Voice 27.0 pt dev（众包朗读，多为巴西口音，各自设备）；不含业务真实注册录音条件。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe-singing-pt.yaml
+- `ts_asr_singing@ru-v1-20261203`：俄语目标说话人 ASR 评测集（ts_asr_singing）：与阿拉伯语版 ar-v1-20261127、葡语版 pt-v1-20261117、西语版、英文版 en-v1-20261031 同一配方与随机种子，说话人换成 Common Voice 24.0 ru dev+test（众包朗读，各自设备）；不含业务真实注册录音条件。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe-singing-ru.yaml
+- `ts_asr_singing@th-v1-20261203`：泰语目标说话人 ASR 评测集（ts_asr_singing）：与阿拉伯语版 ar-v1-20261127、葡语版 pt-v1-20261117、西语版、英文版 en-v1-20261031 同一配方与随机种子，说话人换成 Common Voice 17.0 th dev+test（众包朗读，各自设备）；不含业务真实注册录音条件。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe-singing-th.yaml
 - `ts_asr_singing@v1-20261017`、`ts_asr_singing@v2-20261022`：目标说话人 ASR 评测集：由 AISHELL-3、KeSpeech、MagicData、AISHELL-2、AISHELL-1 的官方 test 划分合成，覆盖注册音频劣化、目标说话人进场离场与缺席、纯噪声、环境与设备。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe.yaml
 
 ### ts_hw_test
@@ -4271,37 +4378,46 @@ Common Voice 17 印尼语朗读
 |---|---:|---|---|
 | [common_voice_id@hf-8262c16bf297](../../catalog/multilingual_asr_sources.yaml#L1554) | 8.0 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_id/` |
 | [common_voice_id@hf-8262c16bf297-train](../../catalog/multilingual_asr_sources.yaml#L2473) | 7.7 | 已登记 | 没有 |
+| [common_voice_id@id-eval-v1-20261203](../../catalog/ml_eval_v1.yaml#L511) | — | 未登记 | 没有 |
 
 - `common_voice_id@hf-8262c16bf297`：Common Voice 17.0 id 的非官方 HF 镜像（官方 Mozilla 仓库需要授权），只下载了 dev/test，与 common_voice_pt@hf-8262c16bf297 同一修订
 - `common_voice_id@hf-8262c16bf297-train`：Common Voice 17.0 id 的非官方 HF 镜像（官方 Mozilla 仓库需要授权）的 train 部分：train 音频和转写、validated.tsv 与 clip_durations.tsv。dev/test 已在 common_voice_id@hf-8262c16bf297 登记，这里是同一修订的 train，供印尼语训练和 TS 目标说话人使用（训练前要去掉 dev/test 的说话人和句子）
+- `common_voice_id@id-eval-v1-20261203`：印尼语评测用的 Common Voice 17.0 官方 dev / test 划分的 Lhotse 清单（common_voice_id@hf-8262c16bf297，音频为 mp3 原件，文本为原句，未清洗、未改写；dev 31 人、test 335 人）。dev 与 test 一起供 TS-ASR、跨语言注册与背景人声评测集取说话人，test 供普通 ASR 与热词评测集取目标句。说话人与同一版本的 train 零重叠，dev 与 test 说话人不重叠（validated.tsv 里另有这些说话人的 11,482 条不在 dev/test 的录音，训练若用 validated 须按说话人去掉）；与训练候选文本相同的句子数记在版本目录 overlap.json，印尼语训练版本须去掉这些说话人（ml-benchmarks-20261203/eval-speakers/id.txt）和句子。只用于评测，不进训练
+- 含派生版本（与源数据可能重叠）
 
 ### common_voice_ja
 
-众包朗读日语（Common Voice）
+CV 24.0 日语 dev/test
 
 语言：ja · 任务：语音识别
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [common_voice_ja@hf-8262c16bf297](../../catalog/multilingual_asr_sources.yaml#L932) | 8.9 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_ja/` |
+| [common_voice_ja@ja-eval-v1-20261203](../../catalog/ml_eval_v1.yaml#L324) | — | 未登记 | 没有 |
 | [common_voice_ja@legacy](../../catalog/legacy_multilingual.yaml#L1605) | 48.2 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_ja/` |
 
 - `common_voice_ja@hf-8262c16bf297`：Common Voice 17.0 ja 的非官方 HF 镜像（官方 Mozilla 仓库需要授权），只下载了 test，与 common_voice_pt@hf-8262c16bf297 同一修订
+- `common_voice_ja@ja-eval-v1-20261203`：日语评测用的 Common Voice 24.0 官方 dev / test 划分的 Lhotse 清单（common_voice_ja@legacy，音频为 mp3 原件，文本为原句，未清洗、未改写；dev 1,137 人、test 2,316 人）。dev 与 test 一起供 TS-ASR、跨语言注册与背景人声评测集取说话人，test 供普通 ASR 与热词评测集取目标句。说话人与同一版本的 train 零重叠，dev 与 test 说话人不重叠；与训练候选文本相同的句子数记在版本目录 overlap.json，日语训练版本须去掉这些说话人（ml-benchmarks-20261203/eval-speakers/ja.txt）和句子。只用于评测，不进训练
 - 有含标点版本
+- 含派生版本（与源数据可能重叠）
 
 ### common_voice_ko
 
-众包朗读韩语（Common Voice）
+CV 24.0 韩语 dev/test
 
 语言：ko · 任务：语音识别
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [common_voice_ko@hf-8262c16bf297](../../catalog/multilingual_asr_sources.yaml#L1068) | 0.5 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_ko/` |
+| [common_voice_ko@ko-eval-v1-20261203](../../catalog/ml_eval_v1.yaml#L1005) | — | 未登记 | 没有 |
 | [common_voice_ko@legacy](../../catalog/legacy_multilingual.yaml#L1813) | 2.6 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_ko/` |
 
 - `common_voice_ko@hf-8262c16bf297`：Common Voice 17.0 ko 的非官方 HF 镜像（官方 Mozilla 仓库需要授权），只下载了 test，与 common_voice_pt@hf-8262c16bf297 同一修订
+- `common_voice_ko@ko-eval-v1-20261203`：韩语评测用的 Common Voice 24.0 官方 dev / test 划分的 Lhotse 清单（common_voice_ko@legacy，音频为 mp3 原件，文本为原句，未清洗、未改写；dev 9 人、test 94 人）。dev 与 test 一起供 TS-ASR、跨语言注册与背景人声评测集取说话人，test 供普通 ASR 与热词评测集取目标句。说话人与同一版本的 train 零重叠，dev 与 test 说话人不重叠；与训练候选文本相同的句子数记在版本目录 overlap.json，韩语训练版本须去掉这些说话人（ml-benchmarks-20261203/eval-speakers/ko.txt）和句子。只用于评测，不进训练
 - 有含标点版本
+- 含派生版本（与源数据可能重叠）
 
 ### common_voice_pt
 
@@ -4334,9 +4450,12 @@ Common Voice 17 葡语朗读
 |---|---:|---|---|
 | [common_voice_ru@hf-8262c16bf297](../../catalog/multilingual_asr_sources.yaml#L1393) | 15.9 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_ru/` |
 | [common_voice_ru@legacy](../../catalog/legacy_multilingual.yaml#L2079) | 69.9 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_ru/` |
+| [common_voice_ru@ru-eval-v1-20261203](../../catalog/ml_eval_v1.yaml#L111) | — | 未登记 | 没有 |
 
 - `common_voice_ru@hf-8262c16bf297`：Common Voice 17.0 ru 的非官方 HF 镜像（官方 Mozilla 仓库需要授权），只下载了 test，与 common_voice_pt@hf-8262c16bf297 同一修订
+- `common_voice_ru@ru-eval-v1-20261203`：俄语评测用的 Common Voice 24.0 官方 dev / test 划分的 Lhotse 清单（common_voice_ru@legacy，音频为 mp3 原件，文本为原句，未清洗、未改写；dev 499 人、test 2,075 人）。dev 与 test 一起供 TS-ASR、跨语言注册与背景人声评测集取说话人，test 供普通 ASR 与热词评测集取目标句。说话人与同一版本的 train 零重叠，dev 与 test 说话人不重叠；与训练候选文本相同的句子数记在版本目录 overlap.json，俄语训练版本须去掉这些说话人（ml-benchmarks-20261203/eval-speakers/ru.txt）和句子。只用于评测，不进训练
 - 有含标点版本
+- 含派生版本（与源数据可能重叠）
 
 ### common_voice_th
 
@@ -4347,8 +4466,11 @@ Common Voice 17 泰语朗读
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [common_voice_th@hf-8262c16bf297](../../catalog/multilingual_asr_sources.yaml#L2277) | 66.9 | 已登记 | 没有 |
+| [common_voice_th@th-eval-v1-20261203](../../catalog/ml_eval_v1.yaml#L743) | — | 未登记 | 没有 |
 
 - `common_voice_th@hf-8262c16bf297`：Common Voice 17.0 th 的非官方 HF 镜像（官方 Mozilla 仓库需要授权），下载了 train/dev/test 的音频和转写、validated.tsv 与 clip_durations.tsv，未下载 other/invalidated 音频；与 common_voice_id@hf-8262c16bf297 同一修订。dev/test 用于评测，train 可作训练（训练前要去掉 dev/test 的说话人和句子）
+- `common_voice_th@th-eval-v1-20261203`：泰语评测用的 Common Voice 17.0 官方 dev / test 划分的 Lhotse 清单（common_voice_th@hf-8262c16bf297，音频为 mp3 原件，文本为原句，未清洗、未改写；dev 1,754 人、test 4,416 人）。dev 与 test 一起供 TS-ASR、跨语言注册与背景人声评测集取说话人，test 供普通 ASR 与热词评测集取目标句。说话人与同一版本的 train 零重叠，dev 与 test 说话人不重叠（validated.tsv 里另有这些说话人的 25,067 条不在 dev/test 的录音，训练若用 validated 须按说话人去掉）；与训练候选文本相同的句子数记在版本目录 overlap.json，泰语训练版本须去掉这些说话人（ml-benchmarks-20261203/eval-speakers/th.txt）和句子。只用于评测，不进训练
+- 含派生版本（与源数据可能重叠）
 
 ### coraa
 
@@ -4566,37 +4688,46 @@ FLEURS 印尼语朗读
 |---|---:|---|---|
 | [fleurs_id@hf-70bb2e84b976](../../catalog/multilingual_asr_sources.yaml#L1466) | 3.5 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/fleurs_id/` |
 | [fleurs_id@hf-70bb2e84b976-train](../../catalog/multilingual_asr_sources.yaml#L2410) | 9.1 | 已登记 | 没有 |
+| [fleurs_id@id-eval-v1-20261203](../../catalog/ml_eval_v1.yaml#L596) | — | 未登记 | 没有 |
 
 - `fleurs_id@hf-70bb2e84b976`：Google FLEURS 的 id_id 子集（音频归档和 TSV 转写），只下载了 dev/test，与 fleurs_pt 同一修订
 - `fleurs_id@hf-70bb2e84b976-train`：Google FLEURS 的 id_id 训练集（音频归档和 TSV 转写）。dev/test 已在 fleurs_id@hf-70bb2e84b976 登记，这里是同一修订的 train，供印尼语训练和 TS 目标说话人使用（训练前要去掉 dev/test 的句子）
+- `fleurs_id@id-eval-v1-20261203`：FLEURS id 官方 test 划分的 Lhotse 清单（multilingual_asr_bench@v2-20261110，16 kHz wav，raw transcription 原文）。朗读维基句子，没有说话人编号，同一句话有多个说话人。与 FLEURS train 相同的句子数记在版本目录 overlap.json。只用于评测，不进训练
+- 含派生版本（与源数据可能重叠）
 
 ### fleurs_ja
 
-多语朗读日语部分（FLEURS）
+FLEURS 日语 test
 
 语言：ja · 任务：语音识别
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [fleurs_ja@hf-70bb2e84b976](../../catalog/multilingual_asr_sources.yaml#L869) | 2.4 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/fleurs_ja/` |
+| [fleurs_ja@ja-eval-v1-20261203](../../catalog/ml_eval_v1.yaml#L409) | — | 未登记 | 没有 |
 | [fleurs_ja@legacy](../../catalog/legacy_multilingual.yaml#L1709) | 10.7 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/fleurs_ja/` |
 
 - `fleurs_ja@hf-70bb2e84b976`：Google FLEURS 的 ja_jp 子集（音频归档和 TSV 转写），只下载了 test，与 fleurs_pt 同一修订
+- `fleurs_ja@ja-eval-v1-20261203`：FLEURS ja 官方 test 划分的 Lhotse 清单（multilingual_asr_bench@v2-20261110，16 kHz wav，raw transcription 原文）。朗读维基句子，没有说话人编号，同一句话有多个说话人。与 FLEURS train 相同的句子数记在版本目录 overlap.json。只用于评测，不进训练
 - 有含标点版本
+- 含派生版本（与源数据可能重叠）
 
 ### fleurs_ko
 
-多语朗读韩语部分（FLEURS）
+FLEURS 韩语 test
 
 语言：ko · 任务：语音识别
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [fleurs_ko@hf-70bb2e84b976](../../catalog/multilingual_asr_sources.yaml#L1005) | 1.3 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/fleurs_ko/` |
+| [fleurs_ko@ko-eval-v1-20261203](../../catalog/ml_eval_v1.yaml#L1090) | — | 未登记 | 没有 |
 | [fleurs_ko@legacy](../../catalog/legacy_multilingual.yaml#L1917) | 10.1 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/fleurs_ko/` |
 
 - `fleurs_ko@hf-70bb2e84b976`：Google FLEURS 的 ko_kr 子集（音频归档和 TSV 转写），只下载了 test，与 fleurs_pt 同一修订
+- `fleurs_ko@ko-eval-v1-20261203`：FLEURS ko 官方 test 划分的 Lhotse 清单（multilingual_asr_bench@v2-20261110，16 kHz wav，raw transcription 原文）。朗读维基句子，没有说话人编号，同一句话有多个说话人。与 FLEURS train 相同的句子数记在版本目录 overlap.json。只用于评测，不进训练
 - 有含标点版本
+- 含派生版本（与源数据可能重叠）
 
 ### fleurs_pt
 
@@ -4625,9 +4756,12 @@ FLEURS 巴西葡语朗读
 |---|---:|---|---|
 | [fleurs_ru@hf-70bb2e84b976](../../catalog/multilingual_asr_sources.yaml#L1330) | 2.5 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/fleurs_ru/` |
 | [fleurs_ru@legacy](../../catalog/legacy_multilingual.yaml#L2149) | 11.6 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/fleurs_ru/` |
+| [fleurs_ru@ru-eval-v1-20261203](../../catalog/ml_eval_v1.yaml#L196) | — | 未登记 | 没有 |
 
 - `fleurs_ru@hf-70bb2e84b976`：Google FLEURS 的 ru_ru 子集（音频归档和 TSV 转写），只下载了 test，与 fleurs_pt 同一修订
+- `fleurs_ru@ru-eval-v1-20261203`：FLEURS ru 官方 test 划分的 Lhotse 清单（multilingual_asr_bench@v2-20261110，16 kHz wav，raw transcription 原文）。朗读维基句子，没有说话人编号，同一句话有多个说话人。与 FLEURS train 相同的句子数记在版本目录 overlap.json。只用于评测，不进训练
 - 有含标点版本
+- 含派生版本（与源数据可能重叠）
 
 ### fleurs_th
 
@@ -4638,8 +4772,11 @@ FLEURS 泰语朗读
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [fleurs_th@hf-70bb2e84b976](../../catalog/multilingual_asr_sources.yaml#L2166) | 13.3 | 已登记 | 没有 |
+| [fleurs_th@th-eval-v1-20261203](../../catalog/ml_eval_v1.yaml#L828) | — | 未登记 | 没有 |
 
 - `fleurs_th@hf-70bb2e84b976`：Google FLEURS 的 th_th 子集（音频归档和 TSV 转写），train/dev/test 全部下载，与 fleurs_id 同一修订。dev/test 用于评测，train 可作训练
+- `fleurs_th@th-eval-v1-20261203`：FLEURS th 官方 test 划分的 Lhotse 清单（fleurs_th@hf-70bb2e84b976，16 kHz wav，raw transcription 原文）。朗读维基句子，没有说话人编号，同一句话有多个说话人。与 FLEURS train 相同的句子数记在版本目录 overlap.json。只用于评测，不进训练
+- 含派生版本（与源数据可能重叠）
 
 ### fsd50k
 
@@ -4667,42 +4804,50 @@ FLEURS 泰语朗读
 
 ### gigaspeech2_id
 
-印尼语网络语音（GigaSpeech 2）；含热词版
+GigaSpeech 2 印尼语 test
 
 语言：id · 任务：语音识别、热词增强语音识别
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [gigaspeech2_id@hf-8dc0d0e502b7](../../catalog/multilingual_asr_sources.yaml#L1655) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/gigaspeech2_id/` |
+| [gigaspeech2_id@id-eval-v1-20261203](../../catalog/ml_eval_v1.yaml#L645) | — | 未登记 | 没有 |
 | [gigaspeech2_id@local-20260805](../../catalog/local_lhotse_derived.yaml#L1) | 1,980.1 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/gigaspeech2_id/` |
 | [gigaspeech2_id_hotwords@hotwords-v1-20260805](../../catalog/local_lhotse_derived.yaml#L41) | 214.9 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/gigaspeech2_id_hotwords/` |
 
 - `gigaspeech2_id@hf-8dc0d0e502b7`：GigaSpeech 2 印尼语 dev/test（YouTube 音频，人工标注，大写无标点）。HF 仓库需同意条款，用团队已获授权的令牌下载；train 见 gigaspeech2_id@local-20260805
+- `gigaspeech2_id@id-eval-v1-20261203`：GigaSpeech 2 印尼语 test 的 Lhotse 清单（multilingual_asr_bench@v2-20261110:gigaspeech2-id，音频原样）：YouTube 真实视频（访谈、vlog 等），人工标注，大写无标点，数字写成词。与训练用的 gigaspeech2_id train 是不同视频。只用于评测，不进训练
 - 含派生版本（与源数据可能重叠）
 
 ### gigaspeech2_th
 
-—
+GigaSpeech 2 泰语 dev/test
 
 语言：th · 任务：语音识别
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [gigaspeech2_th@hf-8dc0d0e502b7](../../catalog/multilingual_asr_sources.yaml#L2552) | — | 未登记 | 没有 |
+| [gigaspeech2_th@th-eval-v1-20261203](../../catalog/ml_eval_v1.yaml#L881) | — | 未登记 | 没有 |
 
 - `gigaspeech2_th@hf-8dc0d0e502b7`：GigaSpeech 2 泰语全量：train 193 个音频包（YouTube 音频，按段切好），附两份自动生成的转写 train_refined.tsv（精修后，9,904,271 段）和 train_raw.tsv（精修前，11,783,643 段）；dev/test 音频包和 TSV 为人工标注、无标点。HF 仓库需同意条款，用团队已获授权的令牌下载；与 gigaspeech2_id@hf-8dc0d0e502b7 同一修订。dev/test 用于评测，train 供泰语训练（训练前要去掉 dev/test 的句子）
+- `gigaspeech2_th@th-eval-v1-20261203`：GigaSpeech 2 泰语官方 dev / test 的 Lhotse 清单（gigaspeech2_th@hf-8dc0d0e502b7 的 dev.tar.gz / test.tar.gz 与 tsv，wav 原样取出）：YouTube 真实视频，人工标注，不分词、无标点（ำ 写成 ํ + า，评测按 NFKC 规整后相同）。与 GigaSpeech 2 th train 是不同视频。只用于评测，不进训练
+- 含派生版本（与源数据可能重叠）
 
 ### golos
 
-Golos 俄语语音助手指令评测划分
+Golos 俄语 crowd/farfield test
 
 语言：ru · 任务：语音识别
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
+| [golos@ru-eval-v1-20261203](../../catalog/ml_eval_v1.yaml#L249) | — | 未登记 | 没有 |
 | [golos@sberdevices-20250324](../../catalog/multilingual_asr_sources.yaml#L2101) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/golos/` |
 
+- `golos@ru-eval-v1-20261203`：Golos 官方 test 的 Lhotse 清单（multilingual_asr_bench@v2-20261110:golos-crowd / golos-farfield，音频原样）：crowd 为众包用户在手机上念语音助手指令，farfield 为在房间里对智能音箱念指令的远场录音；转写小写、无标点，没有说话人编号。只用于评测，不进训练
 - `golos@sberdevices-20250324`：SberDevices Golos 的 test.tar（WAV，16 kHz 单声道），含 crowd 和 farfield 两个测试集。CDN 的 HTTPS 证书已过期，用 HTTP 下载，按 salute-developers/golos 仓库 golos/md5sum.txt 公布的 md5 校验
+- 含派生版本（与源数据可能重叠）
 
 ### google_latam
 
@@ -5241,6 +5386,21 @@ YouTube 多语语音俄语部分（YODAS）
 | [yodas_ru@legacy](../../catalog/legacy_multilingual.yaml#L2289) | 5,596.0 | 已登记 | 快照 20260914 |
 
 - 有含标点版本
+
+### zeroth_korean
+
+Zeroth-Korean 韩语朗读（评测留出）
+
+语言：ko · 任务：语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [zeroth_korean@hf-1fe937899f82](../../catalog/ml_eval_v1.yaml#L2) | 52.9 | 已登记 | 没有 |
+| [zeroth_korean@ko-eval-v1-20261203](../../catalog/ml_eval_v1.yaml#L1192) | — | 未登记 | 没有 |
+
+- `zeroth_korean@hf-1fe937899f82`：Zeroth-Korean（OpenSLR 40）的 HF parquet 版：train 105 人 22,263 句约 51.6 小时、test 10 人 457 句约 1.2 小时，16 kHz，安静环境朗读新闻句子（train 的 3,000 句由多人重复朗读），每行带 speaker_id。韩语 CV 够 TS 条件的只有 34 人，所以整份留作评测说话人（zeroth_korean@ko-eval-v1-20261203），韩语训练不得使用
+- `zeroth_korean@ko-eval-v1-20261203`：Zeroth-Korean（kresnik/zeroth_korean，CC BY 4.0，OpenSLR 40 的 parquet 版）全部 115 个说话人的 Lhotse 清单：test 为官方 test（10 人 457 句），heldout 为官方 train 的 105 人（22,263 句，同一批 3,000 句文本由多人朗读）。韩语 CV 只有 34 人够 TS 用，所以整份 Zeroth 留作评测：供韩语 TS-ASR、背景人声取说话人，test 另作普通 ASR 切片。韩语训练不得使用 Zeroth-Korean（说话人见 eval-speakers/ko.txt；heldout 与 test 文本也大量相同）。只用于评测，不进训练
+- 含派生版本（与源数据可能重叠）
 
 ## 已记录的质量证据
 

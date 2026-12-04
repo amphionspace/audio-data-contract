@@ -5,7 +5,8 @@ usage: build_eval_set.py [--version V] [--languages zh,en] OUT_DIR LABELS_JSONL 
 Built ts_asr_hotwords@v1-20261102 (zh, en) from the labels now registered as <dataset>@<v>-hotword-labels-20261102
 (metadata.hotword_labels; see register_eval_hotword_labels.py), and ts_asr_hotwords@es-v1-20261111 (--languages es)
 from ts-asr-benchmark-es@v1-20261110 with labels of the same tool and settings (label_hotwords.py, Qwen3.8-27B, review
-on), and ts_asr_hotwords@pt-v1-20261117 (--languages pt) the same way from ts-asr-benchmark-pt@v1-20261117, and ts_asr_hotwords@ar-v1-20261127 (--languages ar) from ts-asr-benchmark-ar@v1-20261127. Label rows that carry ``language`` give that language's random-word pool; rows without it are zh when the text
+on), and ts_asr_hotwords@pt-v1-20261117 (--languages pt) the same way from ts-asr-benchmark-pt@v1-20261117, and ts_asr_hotwords@ar-v1-20261127 (--languages ar) from ts-asr-benchmark-ar@v1-20261127; ru / ja / ko / id / th
+(<lang>-v1-20261203) the same way, with --eval-set LANG=PATH while their eval-set yaml is a draft. Label rows that carry ``language`` give that language's random-word pool; rows without it are zh when the text
 has CJK ideographs, else en.
 Every source record whose mixture has words we can label keeps its audio refs, target, labels and metadata; it gains
 - ``hotwords``: hotwords of the enrolled speaker's transcript (empty when the target is absent);
@@ -37,6 +38,8 @@ SETS = {
     "es": "/workspace/data/ae-state/eval-sets/open-audio-llm/ts-asr-benchmark-es@v1-20261110/eval-set.yaml",
     "pt": "/workspace/data/ae-state/eval-sets/asr/ts-asr-benchmark-pt@v1-20261117/eval-set.yaml",
     "ar": "/workspace/data/ae-state/eval-sets/asr/ts-asr-benchmark-ar@v1-20261127/eval-set.yaml",
+    **{lang: f"/workspace/data/ae-state/eval-sets/asr/ts-asr-benchmark-{lang}@v1-20261203/eval-set.yaml"
+       for lang in ("ru", "ja", "ko", "id", "th")},
 }
 RANDOM_LIST = 10
 INTERFERER_LIST = 20
@@ -61,11 +64,14 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--version", default="v1-20261102")
     parser.add_argument("--languages", default="zh,en")
+    parser.add_argument("--eval-set", action="append", default=[], metavar="LANG=PATH",
+                        help="read LANG's TS benchmark eval-set yaml from PATH (a draft not yet published to ae-state)")
     parser.add_argument("out", type=Path)
     parser.add_argument("labels", nargs="+")
     args = parser.parse_args()
     out, version = args.out, args.version
-    sets = {lang: SETS[lang] for lang in args.languages.split(",")}
+    overrides = dict(item.split("=", 1) for item in args.eval_set)
+    sets = {lang: overrides.get(lang, SETS[lang]) for lang in args.languages.split(",")}
     labels, language = {}, {}
     for path in args.labels:
         with open(path) as stream:

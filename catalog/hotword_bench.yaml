@@ -1673,3 +1673,689 @@
     - common_voice_ar@legacy:train, mgb2@legacy:train (overlap check)
     - 'mgb2@legacy:train, common_voice_ar@legacy:train transcripts (confusable vocabulary only: Qwen3.8-27B hotword labels, source/ar-v1-20261127-vocabulary)'
     limitations: 热词来自 LLM 抽取与复核，未经人工核对；没有中文 v3 的 hotword_types（需要 LLM 标注）；没有阿拉伯语现网词库，不做中文 v2 的 pool50 检索列表；近音词按拼写推出的读音键检索，不是声学相似度，也不覆盖方言读法与外来专名的原语读法；少数近音词只是同一专名带不带冠词 ال 的写法（如 رجب طيب أردوغان / رجب الطيب أردوغان）；CV 原文部分带元音符号，热词保留原文写法（打分时 AmphionEval 去掉元音符号、统一 hamza 写法）；FLEURS 同一句话有多个说话人。
+- schema_version: dataset-catalog/2.0
+  dataset_id: hotword_bench
+  version: ru-v1-20261203
+  languages:
+  - ru
+  tasks:
+  - asr_hotwords
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/hotword_bench/versions/ru-v1-20261203/audio-index.jsonl.gz
+    sha256: 093ee14baae3af15ea6bf0b67cd52c1792ad7fd0ecaf92690b76dd15baf5e6f4
+    metadata:
+      record_count: 3717
+  - name: confusables
+    kind: jsonl-metadata
+    root_alias: aidc_data
+    relative_path: datasets/hotword_bench/source/ru-v1-20261203/mined/confusables.jsonl
+    sha256: 9d0d33ce7e339a9d0db10f0c6fa6f6cddc719045bac5a8211f12e6a748177b55
+    metadata:
+      record_count: 2623
+  - name: qc
+    kind: quality-report
+    root_alias: aidc_data
+    relative_path: datasets/hotword_bench/versions/ru-v1-20261203/qc.yaml
+    sha256: 39516f241356604eb0b3fc80b9a4154456af29d6857ca3b44e7a88750dbdbc38
+    metadata:
+      passed: true
+  - name: cv_ru-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/hotword_bench/versions/ru-v1-20261203/records/cv_ru.jsonl.gz
+    sha256: 4c110f9d70723f63b5eef8c0f1e45a37a41eee8c88373bedf481a9df160a484b
+    metadata:
+      record_count: 1410
+  - name: fleurs_ru-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/hotword_bench/versions/ru-v1-20261203/records/fleurs_ru.jsonl.gz
+    sha256: 799165937655ab163283ab97ec6f83aa6608cebc7307f10e2a0c88b38f52a7d7
+    metadata:
+      record_count: 307
+  - name: golos_ru-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/hotword_bench/versions/ru-v1-20261203/records/golos_ru.jsonl.gz
+    sha256: 43c1e7541d660f453b2ea95d88122ea8e30c11b74c7f72a94c53f59ebfa51b62
+    metadata:
+      record_count: 2000
+  splits:
+    cv_ru:
+      artifacts:
+        records:
+        - cv_ru-records
+        audio_index:
+        - audio-index
+      group: test
+      task: asr_hotwords
+      statistics:
+        records: 1410
+        duration_hours: 2.3047
+        duration_basis: recognized clip
+        records_with_hotwords: 1410
+        gold_words: 1584
+        conditions:
+          gold: 1410
+          k50: 1410
+          k50_no_gold: 1410
+        gold_with_confusable: 0.66
+        train_text_overlap: 10
+      provenance:
+        description: Common Voice 24.0 ru 测试集（众包朗读），俄语热词标注（Qwen3.8-27B 抽取 + 复核），按 sha256(id) 取前 N 条正例
+    fleurs_ru:
+      artifacts:
+        records:
+        - fleurs_ru-records
+        audio_index:
+        - audio-index
+      group: test
+      task: asr_hotwords
+      statistics:
+        records: 307
+        duration_hours: 1.0725
+        duration_basis: recognized clip
+        records_with_hotwords: 307
+        gold_words: 466
+        conditions:
+          gold: 307
+          k50: 307
+          k50_no_gold: 307
+        gold_with_confusable: 0.397
+        train_text_overlap: 0
+      provenance:
+        description: FLEURS ru 测试集（朗读维基句子，同一句话有多个说话人），俄语热词标注，全部正例
+    golos_ru:
+      artifacts:
+        records:
+        - golos_ru-records
+        audio_index:
+        - audio-index
+      group: test
+      task: asr_hotwords
+      statistics:
+        records: 2000
+        duration_hours: 2.2639
+        duration_basis: recognized clip
+        records_with_hotwords: 2000
+        gold_words: 2343
+        conditions:
+          gold: 2000
+          k50: 2000
+          k50_no_gold: 2000
+        gold_with_confusable: 0.528
+        train_text_overlap: 0
+      provenance:
+        description: Golos crowd 测试集（众包用户在手机上念语音助手指令，转写小写无标点），俄语热词标注，按 sha256(id) 取前 N 条正例
+  provenance:
+    status: complete
+    synthetic: none
+    usage: evaluation_only
+    description: 俄语热词评测集，与西语 es-v1-20261111、葡语 pt-v1-20261117、阿拉伯语 ar-v1-20261127 同一做法，只用于评测，不进训练。俄语测试集（cv_ru、fleurs_ru、golos_ru）里含热词的句子，热词由 Qwen3.8-27B 抽取 + 复核（label_hotwords.py，同一设置；原始标注 ts_asr_hotwords/versions/ru-v1-20261203/hotword-labels.jsonl）。每条记录存好固定的热词列表（metadata.bias_lists，已打乱顺序），评测器另跑不给列表的 none 条件：gold；k50 = 正确词 + 每个正确词最多 3 个近音词 + 同 split 正确词池随机词，补到 50 个；k50_no_gold 为同一批干扰词去掉正确词再补满。近音词是在 26,530 个俄语热词（测试集正确词 + 训练候选转写的热词标注）里按俄语读音键的编辑距离检索出的真实词（只用 CPU）。去掉重音符号、ё 并入 е 后相同的词，以及同一词干换格尾（Москва / Москве）算同一个词；读音键清浊音合并（б/п、в/ф、г/к、д/т、ж/ш、з/с）、易弱化的元音合并（о→а，е/э/и/ы→и）、去掉
+      ъ/ь、тся/ться→ца、重复字母合并。原始候选见 source/ru-v1-20261203/mined/confusables.jsonl。生成脚本 scripts/hotword_bench/build_ml.py，配方 recipe-ru-v1.yaml。
+    sources:
+    - common_voice_ru@ru-eval-v1-20261203:test
+    - fleurs_ru@ru-eval-v1-20261203:test
+    - golos@ru-eval-v1-20261203:crowd
+    - ts_asr_hotwords/versions/ru-v1-20261203/hotword-labels.jsonl (Qwen3.8-27B hotword labels)
+    - hotword_bench/source/ru-v1-20261203-vocabulary/ru-train-hotwords.jsonl.gz (confusable vocabulary only)
+    - common_voice_ru/versions/legacy/manifests/cv-ru_supervisions_train.jsonl.gz (overlap check)
+    - fleurs_ru/versions/legacy/manifests/fleurs_ru_supervisions_train.jsonl.gz (overlap check)
+    limitations: 热词来自 LLM 抽取与复核，未经人工核对；没有中文 v3 的 hotword_types；没有俄语现网词库，不做 pool50；近音词按拼写推出的读音键检索，不是声学相似度，也不覆盖外来专名的原语读法；FLEURS 同一句话有多个说话人；GigaSpeechBench 只标注了按 sha256(id) 抽的 8,000 段。
+- schema_version: dataset-catalog/2.0
+  dataset_id: hotword_bench
+  version: ja-v1-20261203
+  languages:
+  - ja
+  tasks:
+  - asr_hotwords
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/hotword_bench/versions/ja-v1-20261203/audio-index.jsonl.gz
+    sha256: 0c615c66f95ad3a6902e7595d39ccee789bef519f85c333efe613dc78d1de265
+    metadata:
+      record_count: 3500
+  - name: confusables
+    kind: jsonl-metadata
+    root_alias: aidc_data
+    relative_path: datasets/hotword_bench/source/ja-v1-20261203/mined/confusables.jsonl
+    sha256: d7f264d25877244202d0e4370e430f7bcc3cdf0b80fcb399ae2ba1ea098519da
+    metadata:
+      record_count: 3505
+  - name: qc
+    kind: quality-report
+    root_alias: aidc_data
+    relative_path: datasets/hotword_bench/versions/ja-v1-20261203/qc.yaml
+    sha256: 56abd790d099dfca19ff869d58626a8c91bf878fcb41a53fe99fee96aca22c65
+    metadata:
+      passed: true
+  - name: cv_ja-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/hotword_bench/versions/ja-v1-20261203/records/cv_ja.jsonl.gz
+    sha256: af7abeca438545d1f5435f2fc1e751d798c17aa18c95800df25bf31eae361d8b
+    metadata:
+      record_count: 1514
+  - name: fleurs_ja-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/hotword_bench/versions/ja-v1-20261203/records/fleurs_ja.jsonl.gz
+    sha256: 8ba81136636e5102296e15485e73fdc4aa8664563f28e7f7a06e7a182614f5e3
+    metadata:
+      record_count: 267
+  - name: gsb_ja-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/hotword_bench/versions/ja-v1-20261203/records/gsb_ja.jsonl.gz
+    sha256: 872ffcbc3d16fb932a1f2e1d5e4f0ba8f21985dc52281a56e9dfa9a7c6937624
+    metadata:
+      record_count: 1719
+  splits:
+    cv_ja:
+      artifacts:
+        records:
+        - cv_ja-records
+        audio_index:
+        - audio-index
+      group: test
+      task: asr_hotwords
+      statistics:
+        records: 1514
+        duration_hours: 2.1047
+        duration_basis: recognized clip
+        records_with_hotwords: 1514
+        gold_words: 1932
+        conditions:
+          gold: 1514
+          k50: 1514
+          k50_no_gold: 1514
+        gold_with_confusable: 0.544
+        train_text_overlap: 4
+      provenance:
+        description: Common Voice 24.0 ja 测试集（众包朗读），日语热词标注（Qwen3.8-27B 抽取 + 复核），按 sha256(id) 取前 N 条正例
+    fleurs_ja:
+      artifacts:
+        records:
+        - fleurs_ja-records
+        audio_index:
+        - audio-index
+      group: test
+      task: asr_hotwords
+      statistics:
+        records: 267
+        duration_hours: 1.0337
+        duration_basis: recognized clip
+        records_with_hotwords: 267
+        gold_words: 430
+        conditions:
+          gold: 267
+          k50: 267
+          k50_no_gold: 267
+        gold_with_confusable: 0.3
+        train_text_overlap: 0
+      provenance:
+        description: FLEURS ja 测试集（朗读维基句子，同一句话有多个说话人），日语热词标注，全部正例
+    gsb_ja:
+      artifacts:
+        records:
+        - gsb_ja-records
+        audio_index:
+        - audio-index
+      group: test
+      task: asr_hotwords
+      statistics:
+        records: 1719
+        duration_hours: 2.952
+        duration_basis: recognized clip
+        records_with_hotwords: 1719
+        gold_words: 2625
+        conditions:
+          gold: 1719
+          k50: 1719
+          k50_no_gold: 1719
+        gold_with_confusable: 0.568
+        train_text_overlap: 0
+      provenance:
+        description: GigaSpeechBench JPN 测试集（真实视频与播客，人工转写）按 sha256(id) 抽 8,000 段标注，按 sha256(id) 取前 N 条正例
+  provenance:
+    status: complete
+    synthetic: none
+    usage: evaluation_only
+    description: 日语热词评测集，与西语 es-v1-20261111、葡语 pt-v1-20261117、阿拉伯语 ar-v1-20261127 同一做法，只用于评测，不进训练。日语测试集（cv_ja、fleurs_ja、gsb_ja）里含热词的句子，热词由 Qwen3.8-27B 抽取 + 复核（label_hotwords.py，同一设置；原始标注 ts_asr_hotwords/versions/ja-v1-20261203/hotword-labels.jsonl）。每条记录存好固定的热词列表（metadata.bias_lists，已打乱顺序），评测器另跑不给列表的 none 条件：gold；k50 = 正确词 + 每个正确词最多 3 个近音词 + 同 split 正确词池随机词，补到 50 个；k50_no_gold 为同一批干扰词去掉正确词再补满。近音词是在 12,022 个日语热词（测试集正确词 + 训练候选转写的热词标注）里按日语读音键的编辑距离检索出的真实词（只用 CPU）。全角半角、平假名片假名统一后相同的词，同一读音换写法（東京 / とうきょう、送り仮名不同）以及互相包含的词（大阪
+      / 大阪府）算同一个词；读音键为 UniDic 的发音（fugashi + unidic-lite，東京→トーキョー），去长音符和促音、ヅ/ヂ/ヲ 并入 ズ/ジ/オ；读音相同而汉字不同的词（橋 / 箸）是同音词，留作近音词。原始候选见 source/ja-v1-20261203/mined/confusables.jsonl。生成脚本 scripts/hotword_bench/build_ml.py，配方 recipe-ja-v1.yaml。
+    sources:
+    - common_voice_ja@ja-eval-v1-20261203:test
+    - fleurs_ja@ja-eval-v1-20261203:test
+    - gigaspeech_bench@ja-eval-v1-20261203:test
+    - ts_asr_hotwords/versions/ja-v1-20261203/hotword-labels.jsonl (Qwen3.8-27B hotword labels)
+    - hotword_bench/source/ja-v1-20261203-vocabulary/ja-train-hotwords.jsonl.gz (confusable vocabulary only)
+    - common_voice_ja/versions/legacy/manifests/cv-ja_supervisions_train.jsonl.gz (overlap check)
+    - fleurs_ja/versions/legacy/manifests/fleurs_ja_supervisions_train.jsonl.gz (overlap check)
+    limitations: 热词来自 LLM 抽取与复核，未经人工核对；没有中文 v3 的 hotword_types；没有日语现网词库，不做 pool50；近音词按拼写推出的读音键检索，不是声学相似度，也不覆盖外来专名的原语读法；FLEURS 同一句话有多个说话人；日语、韩语、泰语按字比较（AmphionEval 须按字打分，见 ml-benchmarks-20261203 README）；GigaSpeechBench 只标注了按 sha256(id) 抽的 8,000 段。
+- schema_version: dataset-catalog/2.0
+  dataset_id: hotword_bench
+  version: ko-v1-20261203
+  languages:
+  - ko
+  tasks:
+  - asr_hotwords
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/hotword_bench/versions/ko-v1-20261203/audio-index.jsonl.gz
+    sha256: da4e20ae4d3791093ea37c037d17589efcc294643b7de8dd5aebbec1c7865fe6
+    metadata:
+      record_count: 2470
+  - name: confusables
+    kind: jsonl-metadata
+    root_alias: aidc_data
+    relative_path: datasets/hotword_bench/source/ko-v1-20261203/mined/confusables.jsonl
+    sha256: 3e109f777cfe2410628b7a217f91fae348aa7ca3019826c05f48db8032adc36c
+    metadata:
+      record_count: 2459
+  - name: qc
+    kind: quality-report
+    root_alias: aidc_data
+    relative_path: datasets/hotword_bench/versions/ko-v1-20261203/qc.yaml
+    sha256: 3eb7c4ba804f8070e91ea3cdea89fdc7a47d562863c92d6815102faaeab3b1d7
+    metadata:
+      passed: true
+  - name: cv_ko-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/hotword_bench/versions/ko-v1-20261203/records/cv_ko.jsonl.gz
+    sha256: 089814dbde81925de1f2edf3da07237bcd63b48a72197f3fbbea77f1096cc695
+    metadata:
+      record_count: 118
+  - name: fleurs_ko-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/hotword_bench/versions/ko-v1-20261203/records/fleurs_ko.jsonl.gz
+    sha256: 6540ea8f1d2b27f92853b156105e0058933006f2cbdd2e6a8945f30ee37684db
+    metadata:
+      record_count: 157
+  - name: gsb_ko-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/hotword_bench/versions/ko-v1-20261203/records/gsb_ko.jsonl.gz
+    sha256: 71177500daca8d4d943fe1e141d759817cdb558dbb99432e6466557ebe4d9ea6
+    metadata:
+      record_count: 2000
+  - name: zeroth_ko-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/hotword_bench/versions/ko-v1-20261203/records/zeroth_ko.jsonl.gz
+    sha256: ecb91300a0485e80f2191cebdb10b7f600365a109de2215475e3f28e89a86369
+    metadata:
+      record_count: 195
+  splits:
+    cv_ko:
+      artifacts:
+        records:
+        - cv_ko-records
+        audio_index:
+        - audio-index
+      group: test
+      task: asr_hotwords
+      statistics:
+        records: 118
+        duration_hours: 0.1813
+        duration_basis: recognized clip
+        records_with_hotwords: 118
+        gold_words: 139
+        conditions:
+          gold: 118
+          k50: 118
+          k50_no_gold: 118
+        gold_with_confusable: 0.935
+        train_text_overlap: 0
+      provenance:
+        description: Common Voice 24.0 ko 测试集（众包朗读），韩语热词标注（Qwen3.8-27B 抽取 + 复核），全部正例
+    fleurs_ko:
+      artifacts:
+        records:
+        - fleurs_ko-records
+        audio_index:
+        - audio-index
+      group: test
+      task: asr_hotwords
+      statistics:
+        records: 157
+        duration_hours: 0.5864
+        duration_basis: recognized clip
+        records_with_hotwords: 157
+        gold_words: 242
+        conditions:
+          gold: 157
+          k50: 157
+          k50_no_gold: 157
+        gold_with_confusable: 0.384
+        train_text_overlap: 0
+      provenance:
+        description: FLEURS ko 测试集（朗读维基句子，同一句话有多个说话人），韩语热词标注，全部正例
+    gsb_ko:
+      artifacts:
+        records:
+        - gsb_ko-records
+        audio_index:
+        - audio-index
+      group: test
+      task: asr_hotwords
+      statistics:
+        records: 2000
+        duration_hours: 3.9837
+        duration_basis: recognized clip
+        records_with_hotwords: 2000
+        gold_words: 3292
+        conditions:
+          gold: 2000
+          k50: 2000
+          k50_no_gold: 2000
+        gold_with_confusable: 0.789
+        train_text_overlap: 0
+      provenance:
+        description: GigaSpeechBench KOR 测试集（真实视频与播客，人工转写）按 sha256(id) 抽 8,000 段标注，按 sha256(id) 取前 N 条正例
+    zeroth_ko:
+      artifacts:
+        records:
+        - zeroth_ko-records
+        audio_index:
+        - audio-index
+      group: test
+      task: asr_hotwords
+      statistics:
+        records: 195
+        duration_hours: 0.5535
+        duration_basis: recognized clip
+        records_with_hotwords: 195
+        gold_words: 330
+        conditions:
+          gold: 195
+          k50: 195
+          k50_no_gold: 195
+        gold_with_confusable: 0.7
+        train_text_overlap: 0
+      provenance:
+        description: Zeroth-Korean 测试集（安静环境朗读新闻句子，10 人），韩语热词标注，全部正例
+  provenance:
+    status: complete
+    synthetic: none
+    usage: evaluation_only
+    description: 韩语热词评测集，与西语 es-v1-20261111、葡语 pt-v1-20261117、阿拉伯语 ar-v1-20261127 同一做法，只用于评测，不进训练。韩语测试集（cv_ko、fleurs_ko、zeroth_ko、gsb_ko）里含热词的句子，热词由 Qwen3.8-27B 抽取 + 复核（label_hotwords.py，同一设置；原始标注 ts_asr_hotwords/versions/ko-v1-20261203/hotword-labels.jsonl）。每条记录存好固定的热词列表（metadata.bias_lists，已打乱顺序），评测器另跑不给列表的 none 条件：gold；k50 = 正确词 + 每个正确词最多 3 个近音词 + 同 split 正确词池随机词，补到 50 个；k50_no_gold 为同一批干扰词去掉正确词再补满。近音词是在 134,164 个韩语热词（测试集正确词 + 训练候选转写的热词标注）里按韩语读音键的编辑距离检索出的真实词（只用 CPU）。去掉空格后相同（서울 대학교 / 서울대학교）、只差词尾助词（서울 / 서울에서）或互相包含的词算同一个词；读音键把每个音节拆成字母，松音、紧音、送气音合并（ㄱㄲㅋ、ㄷㄸㅌ、ㅂㅃㅍ、ㅈㅉㅊ、ㅅㅆ），去掉不发音的初声
+      ㅇ，收音并成七个代表音，ㅐ/ㅔ、ㅒ/ㅖ、ㅙ/ㅚ/ㅞ 合并。原始候选见 source/ko-v1-20261203/mined/confusables.jsonl。生成脚本 scripts/hotword_bench/build_ml.py，配方 recipe-ko-v1.yaml。
+    sources:
+    - common_voice_ko@ko-eval-v1-20261203:test
+    - fleurs_ko@ko-eval-v1-20261203:test
+    - zeroth_korean@ko-eval-v1-20261203:test
+    - gigaspeech_bench@ko-eval-v1-20261203:test
+    - ts_asr_hotwords/versions/ko-v1-20261203/hotword-labels.jsonl (Qwen3.8-27B hotword labels)
+    - hotword_bench/source/ko-v1-20261203-vocabulary/ko-train-hotwords.jsonl.gz (confusable vocabulary only)
+    - common_voice_ko/versions/legacy/manifests/cv-ko_supervisions_train.jsonl.gz (overlap check)
+    - fleurs_ko/versions/legacy/manifests/fleurs_ko_supervisions_train.jsonl.gz (overlap check)
+    limitations: 热词来自 LLM 抽取与复核，未经人工核对；没有中文 v3 的 hotword_types；没有韩语现网词库，不做 pool50；近音词按拼写推出的读音键检索，不是声学相似度，也不覆盖外来专名的原语读法；FLEURS 同一句话有多个说话人；日语、韩语、泰语按字比较（AmphionEval 须按字打分，见 ml-benchmarks-20261203 README）；GigaSpeechBench 只标注了按 sha256(id) 抽的 8,000 段。
+- schema_version: dataset-catalog/2.0
+  dataset_id: hotword_bench
+  version: id-v1-20261203
+  languages:
+  - id
+  tasks:
+  - asr_hotwords
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/hotword_bench/versions/id-v1-20261203/audio-index.jsonl.gz
+    sha256: 0504ec8bf77b4fa35126c441c65a11e993c365c783687a14dd0fabd054336a5d
+    metadata:
+      record_count: 2532
+  - name: confusables
+    kind: jsonl-metadata
+    root_alias: aidc_data
+    relative_path: datasets/hotword_bench/source/id-v1-20261203/mined/confusables.jsonl
+    sha256: 0b4f2dd7502f5fe4987fbb8d4cc840e1bf0607eed38b696fd0ff0a24f9fcd7bc
+    metadata:
+      record_count: 1565
+  - name: qc
+    kind: quality-report
+    root_alias: aidc_data
+    relative_path: datasets/hotword_bench/versions/id-v1-20261203/qc.yaml
+    sha256: d429108182e9e278075171cc7419622772d20319e4f3db702d671e3dcf8c997b
+    metadata:
+      passed: true
+  - name: cv_id-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/hotword_bench/versions/id-v1-20261203/records/cv_id.jsonl.gz
+    sha256: 8dadd45aeb9e79d81b87fab3785b7d83013a93b17b58b0bfe4b7cb9719285a8a
+    metadata:
+      record_count: 539
+  - name: fleurs_id-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/hotword_bench/versions/id-v1-20261203/records/fleurs_id.jsonl.gz
+    sha256: 37ed180716a5589c4330c6872b1b12cca1f3584c0ba9076d16a69b4f4f86b142
+    metadata:
+      record_count: 288
+  - name: gsb_id-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/hotword_bench/versions/id-v1-20261203/records/gsb_id.jsonl.gz
+    sha256: 7de5d59ae08eaf734494b99e4426046519d653dc77de80555c89ca04e6c965c6
+    metadata:
+      record_count: 1705
+  splits:
+    cv_id:
+      artifacts:
+        records:
+        - cv_id-records
+        audio_index:
+        - audio-index
+      group: test
+      task: asr_hotwords
+      statistics:
+        records: 539
+        duration_hours: 0.6728
+        duration_basis: recognized clip
+        records_with_hotwords: 539
+        gold_words: 627
+        conditions:
+          gold: 539
+          k50: 539
+          k50_no_gold: 539
+        gold_with_confusable: 0.341
+        train_text_overlap: 0
+      provenance:
+        description: Common Voice 17.0 id 测试集（众包朗读），印尼语热词标注（Qwen3.8-27B 抽取 + 复核），按 sha256(id) 取前 N 条正例
+    fleurs_id:
+      artifacts:
+        records:
+        - fleurs_id-records
+        audio_index:
+        - audio-index
+      group: test
+      task: asr_hotwords
+      statistics:
+        records: 288
+        duration_hours: 1.0878
+        duration_basis: recognized clip
+        records_with_hotwords: 288
+        gold_words: 465
+        conditions:
+          gold: 288
+          k50: 288
+          k50_no_gold: 288
+        gold_with_confusable: 0.331
+        train_text_overlap: 0
+      provenance:
+        description: FLEURS id 测试集（朗读维基句子，同一句话有多个说话人），印尼语热词标注，全部正例
+    gsb_id:
+      artifacts:
+        records:
+        - gsb_id-records
+        audio_index:
+        - audio-index
+      group: test
+      task: asr_hotwords
+      statistics:
+        records: 1705
+        duration_hours: 2.0841
+        duration_basis: recognized clip
+        records_with_hotwords: 1705
+        gold_words: 2136
+        conditions:
+          gold: 1705
+          k50: 1705
+          k50_no_gold: 1705
+        gold_with_confusable: 0.636
+        train_text_overlap: 0
+      provenance:
+        description: GigaSpeechBench IDN 测试集（真实视频与播客，人工转写）按 sha256(id) 抽 8,000 段标注，按 sha256(id) 取前 N 条正例
+  provenance:
+    status: complete
+    synthetic: none
+    usage: evaluation_only
+    description: 印尼语热词评测集，与西语 es-v1-20261111、葡语 pt-v1-20261117、阿拉伯语 ar-v1-20261127 同一做法，只用于评测，不进训练。印尼语测试集（cv_id、fleurs_id、gsb_id）里含热词的句子，热词由 Qwen3.8-27B 抽取 + 复核（label_hotwords.py，同一设置；原始标注 ts_asr_hotwords/versions/id-v1-20261203/hotword-labels.jsonl）。每条记录存好固定的热词列表（metadata.bias_lists，已打乱顺序），评测器另跑不给列表的 none 条件：gold；k50 = 正确词 + 每个正确词最多 3 个近音词 + 同 split 正确词池随机词，补到 50 个；k50_no_gold 为同一批干扰词去掉正确词再补满。近音词是在 65,006 个印尼语热词（测试集正确词 + 训练候选转写的热词标注）里按印尼语读音键的编辑距离检索出的真实词（只用 CPU）。去掉附加符号、旧拼写（oe→u、dj→j、tj→c）统一后相同的词，以及只差附着词尾（-nya、-lah、-kah、-pun、-ku、-mu）的词算同一个词；读音键合并
+      f/v/p、z/j、q/k、kh/k、sy/s 与重复字母。原始候选见 source/id-v1-20261203/mined/confusables.jsonl。生成脚本 scripts/hotword_bench/build_ml.py，配方 recipe-id-v1.yaml。
+    sources:
+    - common_voice_id@id-eval-v1-20261203:test
+    - fleurs_id@id-eval-v1-20261203:test
+    - gigaspeech_bench@id-eval-v1-20261203:test
+    - ts_asr_hotwords/versions/id-v1-20261203/hotword-labels.jsonl (Qwen3.8-27B hotword labels)
+    - hotword_bench/source/id-v1-20261203-vocabulary/id-train-hotwords.jsonl.gz (confusable vocabulary only)
+    limitations: 热词来自 LLM 抽取与复核，未经人工核对；没有中文 v3 的 hotword_types；没有印尼语现网词库，不做 pool50；近音词按拼写推出的读音键检索，不是声学相似度，也不覆盖外来专名的原语读法；FLEURS 同一句话有多个说话人；GigaSpeechBench 只标注了按 sha256(id) 抽的 8,000 段。
+- schema_version: dataset-catalog/2.0
+  dataset_id: hotword_bench
+  version: th-v1-20261203
+  languages:
+  - th
+  tasks:
+  - asr_hotwords
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/hotword_bench/versions/th-v1-20261203/audio-index.jsonl.gz
+    sha256: 903d88d9eeb56386b4c4a92c7b5eab43ff7385e66de3d7df7273e599c09149e1
+    metadata:
+      record_count: 3103
+  - name: confusables
+    kind: jsonl-metadata
+    root_alias: aidc_data
+    relative_path: datasets/hotword_bench/source/th-v1-20261203/mined/confusables.jsonl
+    sha256: 2ae7ae65adacadce84d4e0d34af547d7a58c456594e7b7ee10309fc028df3ddc
+    metadata:
+      record_count: 2461
+  - name: qc
+    kind: quality-report
+    root_alias: aidc_data
+    relative_path: datasets/hotword_bench/versions/th-v1-20261203/qc.yaml
+    sha256: 428f3d2976c745d93008f2a001a9a4b0564e2596214a4fc0bfc7cbcf848b23e8
+    metadata:
+      passed: true
+  - name: cv_th-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/hotword_bench/versions/th-v1-20261203/records/cv_th.jsonl.gz
+    sha256: deba249b9fedb3996c66ebb5f965dd00488f68950517d42cb03c667f7394dee6
+    metadata:
+      record_count: 1416
+  - name: fleurs_th-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/hotword_bench/versions/th-v1-20261203/records/fleurs_th.jsonl.gz
+    sha256: 29b3d4b91cf9ce41e7e3d55490529d4eb2c8c6b4fb17cd7534dc04aa9e6c76d7
+    metadata:
+      record_count: 490
+  - name: gsb_th-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/hotword_bench/versions/th-v1-20261203/records/gsb_th.jsonl.gz
+    sha256: 742fe22391c6103bda465b853229ce304f0fd1218ab09708e58b91eda1eac07c
+    metadata:
+      record_count: 1197
+  splits:
+    cv_th:
+      artifacts:
+        records:
+        - cv_th-records
+        audio_index:
+        - audio-index
+      group: test
+      task: asr_hotwords
+      statistics:
+        records: 1416
+        duration_hours: 2.1707
+        duration_basis: recognized clip
+        records_with_hotwords: 1416
+        gold_words: 1704
+        conditions:
+          gold: 1416
+          k50: 1416
+          k50_no_gold: 1416
+        gold_with_confusable: 0.616
+        train_text_overlap: 0
+      provenance:
+        description: Common Voice 17.0 th 测试集（众包朗读），泰语热词标注（Qwen3.8-27B 抽取 + 复核），按 sha256(id) 取前 N 条正例
+    fleurs_th:
+      artifacts:
+        records:
+        - fleurs_th-records
+        audio_index:
+        - audio-index
+      group: test
+      task: asr_hotwords
+      statistics:
+        records: 490
+        duration_hours: 1.8192
+        duration_basis: recognized clip
+        records_with_hotwords: 490
+        gold_words: 835
+        conditions:
+          gold: 490
+          k50: 490
+          k50_no_gold: 490
+        gold_with_confusable: 0.454
+        train_text_overlap: 0
+      provenance:
+        description: FLEURS th 测试集（朗读维基句子，同一句话有多个说话人），泰语热词标注，全部正例
+    gsb_th:
+      artifacts:
+        records:
+        - gsb_th-records
+        audio_index:
+        - audio-index
+      group: test
+      task: asr_hotwords
+      statistics:
+        records: 1197
+        duration_hours: 1.73
+        duration_basis: recognized clip
+        records_with_hotwords: 1197
+        gold_words: 1544
+        conditions:
+          gold: 1197
+          k50: 1197
+          k50_no_gold: 1197
+        gold_with_confusable: 0.653
+        train_text_overlap: 0
+      provenance:
+        description: GigaSpeechBench THA 测试集（真实视频与播客，人工转写）按 sha256(id) 抽 8,000 段标注，按 sha256(id) 取前 N 条正例
+  provenance:
+    status: complete
+    synthetic: none
+    usage: evaluation_only
+    description: 泰语热词评测集，与西语 es-v1-20261111、葡语 pt-v1-20261117、阿拉伯语 ar-v1-20261127 同一做法，只用于评测，不进训练。泰语测试集（cv_th、fleurs_th、gsb_th）里含热词的句子，热词由 Qwen3.8-27B 抽取 + 复核（label_hotwords.py，同一设置；原始标注 ts_asr_hotwords/versions/th-v1-20261203/hotword-labels.jsonl）。每条记录存好固定的热词列表（metadata.bias_lists，已打乱顺序），评测器另跑不给列表的 none 条件：gold；k50 = 正确词 + 每个正确词最多 3 个近音词 + 同 split 正确词池随机词，补到 50 个；k50_no_gold 为同一批干扰词去掉正确词再补满。近音词是在 91,173 个泰语热词（测试集正确词 + 训练候选转写的热词标注）里按泰语读音键的编辑距离检索出的真实词（只用 CPU）。NFKC（ำ = ํ + า）、去空格、泰文数字转阿拉伯数字后相同的词，以及互相包含的词算同一个词；读音键把辅音换成初声音类（ข
+      ฃ ค ฅ ฆ→kh、ฐ ฑ ฒ ถ ท ธ→th、ซ ศ ษ ส→s、ร/ล/ฬ 合并等），去掉声调符号、็ 与 ์ 及其不发音的字母、响音前只管声调的 ห（หมู、หนู），元音按音质（长短合并、ใ = ไ）。原始候选见 source/th-v1-20261203/mined/confusables.jsonl。生成脚本 scripts/hotword_bench/build_ml.py，配方 recipe-th-v1.yaml。
+    sources:
+    - common_voice_th@th-eval-v1-20261203:test
+    - fleurs_th@th-eval-v1-20261203:test
+    - gigaspeech_bench@th-eval-v1-20261203:test
+    - ts_asr_hotwords/versions/th-v1-20261203/hotword-labels.jsonl (Qwen3.8-27B hotword labels)
+    - hotword_bench/source/th-v1-20261203-vocabulary/th-train-hotwords.jsonl.gz (confusable vocabulary only)
+    limitations: 热词来自 LLM 抽取与复核，未经人工核对；没有中文 v3 的 hotword_types；没有泰语现网词库，不做 pool50；近音词按拼写推出的读音键检索，不是声学相似度，也不覆盖外来专名的原语读法；FLEURS 同一句话有多个说话人；日语、韩语、泰语按字比较（AmphionEval 须按字打分，见 ml-benchmarks-20261203 README）；GigaSpeechBench 只标注了按 sha256(id) 抽的 8,000 段。

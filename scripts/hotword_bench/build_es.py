@@ -89,7 +89,10 @@ def collect_items(recipe):
         recordings = {r["id"]: r for r in manifest(spec["recordings"])}
         by_id, by_text = labels[spec["label_source"]]
         positives, unlabelled = [], 0
-        for sup in manifest(spec["supervisions"]):
+        supervisions = manifest(spec["supervisions"])
+        if spec.get("sample"):  # only a fixed subset was labelled: the first N by sha256 (seed, split, id)
+            supervisions = sorted(supervisions, key=lambda s: order_key(recipe["seed"], split, s["id"]))[: spec["sample"]]
+        for sup in supervisions:
             label = by_id.get(sup["id"]) or by_text.get(sup["text"])
             if label is None:
                 unlabelled += 1
@@ -155,6 +158,12 @@ def reading_key(word):
     return " ".join(words)
 
 
+def is_variant(plain, other):
+    """Whether two accent-free forms are the same word in another form (inflection, particle, script); a language
+    module overrides it (build_ml.py). Spanish has none beyond accents and case."""
+    return False
+
+
 def levenshtein_many(query, candidates, lengths):
     """Edit distance of ``query`` to each row of ``candidates`` (int codes, padded), vectorized over rows."""
     n, width = candidates.shape
@@ -203,7 +212,7 @@ def mine_one(word):
             candidate = words[index]
             other = strip_accents(normalize(candidate))
             tokens, other_tokens = set(plain.split()), set(other.split())
-            if other == plain or tokens <= other_tokens or other_tokens <= tokens:
+            if other == plain or tokens <= other_tokens or other_tokens <= tokens or is_variant(plain, other):
                 continue  # accent / case variant, or one name holds the other ("Lyndon Johnson", "Donald J. Trump")
             found.append((int(distances[index]), spelling_distance(plain, other), candidate))
     found.sort(key=lambda f: (f[0], f[1], order_key(G["seed"], word, f[2])))

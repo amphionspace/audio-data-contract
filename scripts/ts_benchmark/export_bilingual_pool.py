@@ -25,6 +25,9 @@ source ``{manifest: {alias, path}, dataset, version, split}``; ``path`` is the C
     python scripts/ts_benchmark/export_bilingual_pool.py --languages ar en --held-out ar \
         --exclude-speakers ts-training-targets.json \
         --output /workspace/data/datasets/ts_asr_crosslingual/source/pools/ar-v1-20261127
+    python scripts/ts_benchmark/export_bilingual_pool.py --languages ru en --held-out ru \
+        --exclude-speakers ts-training-targets.json \
+        --output /workspace/data/datasets/ts_asr_crosslingual/source/pools/ru-v1-20261203   # same for ja / ko / id / th
 """
 
 import argparse
@@ -46,13 +49,23 @@ MANIFESTS = {
     # Common Voice 24.0 ar dev / test (common_voice_ar@ar-eval-v1-20261127); only used --held-out, the train check
     # reads the CV 24.0 train split of common_voice_ar@legacy (TRAIN_SUPERVISIONS)
     "ar": "/workspace/data/datasets/common_voice_ar/versions/ar-eval-v1-20261127/manifests/cv24-ar_{name}_{split}.jsonl.gz",
+    # Common Voice dev / test of the ml eval sources (<lang>-eval-v1-20261203: CV 24.0 ru / ja / ko, CV 17.0 id / th);
+    # only used --held-out, the train check reads TRAIN_SUPERVISIONS
+    **{lang: f"/workspace/data/datasets/common_voice_{lang}/versions/{lang}-eval-v1-20261203/manifests/cv-{lang}_{{name}}_{{split}}.jsonl.gz"
+       for lang in ("ru", "ja", "ko", "id", "th")},
 }
 INTERFERER_SPLITS = {"zh": ("dev", "test"), "en": ("test",), "es": ("dev", "test"), "pt": ("dev", "test"),
-                     "ar": ("dev", "test")}
+                     "ar": ("dev", "test"), "ru": ("dev", "test"), "ja": ("dev", "test"), "ko": ("dev", "test"),
+                     "id": ("dev", "test"), "th": ("dev", "test")}
 # Speakers of a held-out language's training set when it is not the ``train`` split of MANIFESTS
 TRAIN_SUPERVISIONS = {
     "pt": "/workspace/data/datasets/common_voice_pt/versions/pt-train-v1-20261117/cv27-pt_supervisions_train.jsonl.gz",
     "ar": "/workspace/data/datasets/common_voice_ar/versions/legacy/manifests/cv-ar_supervisions_train.jsonl.gz",
+    **{lang: f"/workspace/data/datasets/common_voice_{lang}/versions/legacy/manifests/cv-{lang}_supervisions_train.jsonl.gz"
+       for lang in ("ru", "ja", "ko")},
+    # CV 17.0 train.tsv (client_id column); the id one is in the later train-only snapshot
+    "id": "/workspace/data/datasets/common_voice_id/source/hf-8262c16bf297-train/transcript/id/train.tsv",
+    "th": "/workspace/data/datasets/common_voice_th/source/hf-8262c16bf297/transcript/th/train.tsv",
 }
 
 
@@ -107,7 +120,10 @@ def main():
     stats = {"languages": [a, b], "held_out": args.held_out, "bilingual": len(bilingual),
              "excluded_ts_targets": len(bilingual & excluded), "targets": len(targets)}
     if args.held_out:
-        if args.held_out in TRAIN_SUPERVISIONS:
+        if TRAIN_SUPERVISIONS.get(args.held_out, "").endswith(".tsv"):
+            with open(TRAIN_SUPERVISIONS[args.held_out], encoding="utf-8") as handle:
+                trained = {line.split("\t", 1)[0] for line in handle} - {"client_id"}
+        elif args.held_out in TRAIN_SUPERVISIONS:
             with gzip.open(TRAIN_SUPERVISIONS[args.held_out], "rt") as handle:
                 trained = {json.loads(line)["speaker"] for line in handle}
         else:

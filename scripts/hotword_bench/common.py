@@ -4,7 +4,9 @@ Text checks use the normalization of AmphionEval's hotword scorer
 (``amphion_eval.legacy.open_audio_llm.qwen3_asr.normalize``: NFKC, lowercase,
 punctuation and symbols to spaces), so "the hotword is in the reference" means
 the same thing here and at scoring time. Chinese compares space-free text,
-English compares whole words.
+English compares whole words. Japanese, Korean and Thai compare space-free text
+like Chinese (scored by character): Japanese and Thai have no word spaces, and
+Korean attaches particles to the word ("서울에서" holds the hotword "서울").
 """
 
 from __future__ import annotations
@@ -31,16 +33,20 @@ def normalize(text: str) -> str:
     )
 
 
+# Languages compared without spaces, as substrings (AmphionEval scores them by character).
+CHARACTER_LANGUAGES = {"zh", "ja", "ko", "th"}
+
+
 def compact(text: str, language: str) -> str:
     text = normalize(text)
-    return text.replace(" ", "") if language == "zh" else text
+    return text.replace(" ", "") if language in CHARACTER_LANGUAGES else text
 
 
 def contains(text: str, word: str, language: str) -> bool:
     text, word = compact(text, language), compact(word, language)
     if not word:
         return False
-    if language == "zh":
+    if language in CHARACTER_LANGUAGES:
         return word in text
     return f" {word} " in f" {text} "
 
@@ -51,17 +57,18 @@ def occurrences(text: str, words, language: str) -> list[str]:
     "搜狐娱乐" in the text counts once even when "搜狐" is also listed.
     """
     target = compact(text, language)
-    if language != "zh":
+    by_character = language in CHARACTER_LANGUAGES
+    if not by_character:
         target = f" {target} "
     taken = [False] * len(target)
     found = []
     forms = sorted({(compact(w, language), w) for w in words if compact(w, language)},
                    key=lambda item: (-len(item[0]), item[0]))
     for form, word in forms:
-        needle = form if language == "zh" else f" {form} "
+        needle = form if by_character else f" {form} "
         start = target.find(needle)
         while start >= 0:
-            lo, hi = (start, start + len(needle)) if language == "zh" else (start + 1, start + len(needle) - 1)
+            lo, hi = (start, start + len(needle)) if by_character else (start + 1, start + len(needle) - 1)
             if not any(taken[lo:hi]):
                 for i in range(lo, hi):
                     taken[i] = True
