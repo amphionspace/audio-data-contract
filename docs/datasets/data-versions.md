@@ -973,6 +973,18 @@ URGENT 2024 官方验证集（加噪与干净）
 
 - `vctk@tts-unified-v0.1`：音频编码字节存放在 Lance 表内；原始划分在 metadata_json.original_split，统一输出全部为 train。ASR 用 tts_lance.iter_asr_samples（tts-asr-rules/v1）读取，会排除原始 dev/test 等
 
+### voicearena_meetings
+
+美式英语线上多人会议，分轨（Voice Arena）
+
+语言：en · 任务：语音识别、带说话人标注的语音识别、说话人分段与归属
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [voicearena_meetings@hf-2fd685e39ebf](../../catalog/voicearena_meetings.yaml#L1) | 1.1 | 已登记 | 没有 |
+
+- `voicearena_meetings@hf-2fd685e39ebf`：Voice Arena Meetings v1.0（2026-12-04）：3 场美式英语线上会议，共 68 分钟，每场 8–11 人（共 29 条说话人声道）。每人用自己的麦克风、单独一路声道录音， 所有声道同一时钟；另有整场混音。场景是给定角色后即兴表演的情景对话（模拟法庭、生态课交作业、家长会），不是照稿朗读，也不是真实业务会议；重叠说话占 15% 以下到 15–30%。参与者都是成年人，书面同意录音和公开发布。转写由识别模型出初稿、人工改字、强制对齐定时间、两轮人工复核加一遍终听，按说话人逐字转写（verbatim， 12,832 词），另附去掉语气词和断词的 clean 版；格式为 SegLST，另有 RTTM、UEM、STM 和每场元数据，可评测识别、说话人分离和带说话人的识别（cpWER、ORC-WER）。 上游定位为评测集（只有 test 划分），这里只作评测、不进训练。音频为 48 kHz 16 位单声道 FLAC。CC BY-NC 4.0（LICENSE.md 与数据卡一致）
+
 ### voicebank_demand
 
 语音增强标准集（VoiceBank-DEMAND）
