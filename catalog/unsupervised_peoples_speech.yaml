@@ -55,3 +55,34 @@
     integrity: verified
     integrity_method: pinned upstream LFS sha256 per file (git blob sha1 for the small non-LFS files)
     local_scan_date: '2026-12-03'
+
+# 占位登记：UPS Archive.org 英语长音频的伪标签，2026-12-05 开始，开源数据打标线（amphiondata-58）。构建中，进度见状态文件。
+- schema_version: dataset-catalog/2.0
+  dataset_id: unsupervised_peoples_speech
+  version: train-label-v1-20261205
+  languages:
+    - en
+  tasks:
+    - asr
+  aliases: []
+  derived_from: unsupervised_peoples_speech@hf-d917e17e86f6
+  artifacts:
+    - name: preparation_state
+      kind: dataset-state
+      root_alias: unsupervised_peoples_speech
+      relative_path: versions/train-label-v1-20261205/state.json
+  splits:
+    train:
+      artifacts:
+        preparation_state:
+          - preparation_state
+      provenance:
+        preparation_status: building
+  provenance:
+    preparation_status: building
+    owner: mingdong
+    summary: UPS Archive.org 英语长音频的伪标签
+    description: >-
+      Archive.org 英语长音频（UPS 前 300 包），上游只有 Whisper 语种判断和 Silero VAD，没有转写。只取上游判为英语的文件，按人声区间切成 30 秒以内的语音段，用 Qwen3-ASR-1.7B（自动判语种）和 whisper-large-v3 双引擎转写，两者一致的段采用 Qwen 文本，其余丢弃。内容很杂（有声书、电台节目、广播剧、法庭录音、音乐），先试跑：按节目查出音乐、合成语音等不适合的内容整个去掉，同一节目设时长上限，门槛在试跑集上定。LibriVox 有声书和 LibriSpeech 测试集同源，按整个文件做评测隔离。 构建中。
+    source: unsupervised_peoples_speech@hf-d917e17e86f6
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/opensource-label-20261201
