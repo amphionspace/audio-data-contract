@@ -2701,10 +2701,10 @@ WenetSpeech L 中的 YouTube 部分
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
-| [babble_noise_train@ar-v1-20261129](../../catalog/babble_noise_train.yaml#L178) | 25.0 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/babble_noise_train/` |
-| [babble_noise_train@es-v1-20261110](../../catalog/babble_noise_train.yaml#L106) | 25.0 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/babble_noise_train/` |
-| [babble_noise_train@pt-v1-20261117](../../catalog/babble_noise_train.yaml#L142) | 25.0 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/babble_noise_train/` |
-| [babble_noise_train@pt-v2-20261129](../../catalog/babble_noise_train.yaml#L214) | 25.0 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/babble_noise_train/` |
+| [babble_noise_train@ar-v1-20261129](../../catalog/babble_noise_train.yaml#L190) | 25.0 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/babble_noise_train/` |
+| [babble_noise_train@es-v1-20261110](../../catalog/babble_noise_train.yaml#L118) | 25.0 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/babble_noise_train/` |
+| [babble_noise_train@pt-v1-20261117](../../catalog/babble_noise_train.yaml#L154) | 25.0 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/babble_noise_train/` |
+| [babble_noise_train@pt-v2-20261129](../../catalog/babble_noise_train.yaml#L226) | 25.0 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/babble_noise_train/` |
 | [babble_noise_train@v1-20261017](../../catalog/babble_noise_train.yaml#L1) | 43.3 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/babble_noise_train/` |
 | [babble_noise_train@v2-20261024](../../catalog/babble_noise_train.yaml#L51) | 50.0 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/babble_noise_train/` |
 
