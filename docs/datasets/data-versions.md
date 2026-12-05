@@ -931,8 +931,11 @@ UPS 无标注英语音频（前 300 包）
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [unsupervised_peoples_speech@hf-d917e17e86f6](../../catalog/unsupervised_peoples_speech.yaml#L1) | 32,287.2 | 已登记 | 没有 |
+| [unsupervised_peoples_speech@train-label-v1-20261205](../../catalog/unsupervised_peoples_speech.yaml#L60) | — | 未登记 | 没有 |
 
 - `unsupervised_peoples_speech@hf-d917e17e86f6`：MLCommons 从 Archive.org 抓取的 CC BY / CC BY-SA 音频原文件（全集 11,131 个 tar、约 47.4 TB、超过 100 万小时，没有切分和转写），这里只下载了英语人声最多的 300 个 tar（audio/ 和 audio2/ 各 150 个，1.27 TB）和根目录的 licenses.jsonl（逐文件许可）、lang_id_results.jsonl（Whisper large-v3 语种判断）、vad_results.jsonl（Silero VAD 人声区间）、README、.gitattributes。选法：按上游语种判断和 VAD 统计每个 tar 中判为英语的文件的人声时长，取前 300 个（每个至少 84.8 小时）。300 个 tar 共 50,644 个文件，其中 50,173 个 mp3；VAD 人声合计 32,287.2 小时，判为英语的 31,426.7 小时；另有 378 个 .srt、81 个 .vtt 字幕（上传者附带，未核对）和十几个杂项文件。采样率和格式按原上传保留。没有人工转写，交给标注线打标签。已登记的 peoples_speech 同样取自 Archive.org，是带转写的 3 万小时语料，两者可能有重叠，未核对
+- `unsupervised_peoples_speech@train-label-v1-20261205`：Archive.org 英语长音频（UPS 前 300 包），上游只有 Whisper 语种判断和 Silero VAD，没有转写。只取上游判为英语的文件，按人声区间切成 30 秒以内的语音段，用 Qwen3-ASR-1.7B（自动判语种）和 whisper-large-v3 双引擎转写，两者一致的段采用 Qwen 文本，其余丢弃。内容很杂（有声书、电台节目、广播剧、法庭录音、音乐），先试跑：按节目查出音乐、合成语音等不适合的内容整个去掉，同一节目设时长上限，门槛在试跑集上定。LibriVox 有声书和 LibriSpeech 测试集同源，按整个文件做评测隔离。 构建中
+- 含派生版本（与源数据可能重叠）
 
 ### urgent2024
 
