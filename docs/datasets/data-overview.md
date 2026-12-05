@@ -1,6 +1,6 @@
 # 数据总览
 
-当前登记 **307 个数据集**；另有 **34 个下载来源声明**和 **1 个训练混合配方**。登记不代表本机文件已齐备。
+当前登记 **308 个数据集**；另有 **34 个下载来源声明**和 **1 个训练混合配方**。登记不代表本机文件已齐备。
 
 时长取单个版本的最大值，不跨版本相加；≈ 为参考表或估算值，— 为暂无完整时长。各版本的时长、说明、COS 地址和质量证据见[版本明细](data-versions.md)。
 
@@ -87,6 +87,7 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [urgent2024](data-versions.md#urgent2024) | en | 语音识别 | — | URGENT 2024 官方验证集（加噪与干净） | 没有 |
 | [uwb_atcc](data-versions.md#uwb_atcc) | en | 语音识别 | 13.0 | 捷克空域真实空管通话英语（UWB-ATCC） | 没有 |
 | [vctk](data-versions.md#vctk) | en | 语音识别、语音合成 | 82.7 | 多口音英语朗读（VCTK） | `备份桶:audio-data-contract/DATA-TTS-UNIFIED/datasets/vctk/`、`TTS 桶:VCTK/`（原始数据） |
+| [voicearena_meetings](data-versions.md#voicearena_meetings) | en | 语音识别、带说话人标注的语音识别、说话人分段与归属 | 1.1 | 美式英语线上多人会议，分轨（Voice Arena） | 没有 |
 | [voicebank_demand](data-versions.md#voicebank_demand) | en | speech_enhancement | 10.0 | 语音增强标准集（VoiceBank-DEMAND） | `备份桶:audio-data-contract/datasets/voicebank_demand/` |
 | [voices](data-versions.md#voices) | en | 语音识别 | 27.9 | 真实房间外放的英文远场评测（VOiCES） | `备份桶:audio-data-contract/datasets/voices/` |
 | [voxpopuli_en](data-versions.md#voxpopuli_en) | en | 语音识别 | 532.5 | VoxPopuli 英语欧洲议会发言 | 部分版本：`备份桶:audio-data-contract/datasets/voxpopuli_en/` |
