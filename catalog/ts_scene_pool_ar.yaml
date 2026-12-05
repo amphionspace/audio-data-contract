@@ -58,6 +58,23 @@
         duration_hours: 58.36
         duration_basis: clip duration (segment span, or the whole file)
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: 1d5d4da932ddf283250bbfaf30c6e8276aaf5ff0
+      script: scripts/ts_robust/build_ts_scene_pool.py
+      command: python scripts/ts_robust/build_ts_scene_pool.py --output-dir <aidc_data>/datasets/ts_scene_pool/versions/ar-near-20261129 --version ar-near-20261129 --zh 0 --en 0 --ar 60000 --same-voice <aidc_data>/datasets/ts_scene_pool/source/ar-voice-identities-20261128/identities.json --neighbors <aidc_data>/datasets/ts_scene_pool/source/ar-voice-identities-20261128/neighbors.json --multi --twin-share 0.3 && python scripts/ts_robust/qc_ts_scene_pool.py --dir <aidc_data>/datasets/ts_scene_pool/versions/ar-near-20261129 --split ar --files
+      seed: 20261016
+      determinism: exact
+      qc: datasets/ts_scene_pool/versions/ar-near-20261129/qc.json
+      origin: reconstructed
+      evidence:
+      - 'catalog/ts_scene_pool_ar.yaml:4 (HEAD); 首次登记 1d5d4da 2026-11-28 feat: register Arabic TS-ASR scene, 1spk, interference and babble pool'
+      - /workspace/workspace/mingdong/data/amphiondata/ar-ts-train-20261129/scripts/scenes.sh（逐版本的参数与条数）
+      - scripts/run_records/ar-ts-train-20261129/scripts/env.sh
+      - scripts/run_records/ar-ts-train-20261129/README.md
+      - /workspace/data/datasets/ts_scene_pool/versions/ar-near-20261129/report.json 条数 = 60000
+      - scripts/ts_robust/build_ts_scene_pool.py:230 (SEED)
+      note: 随机数是 random.Random(f"{SEED}:{language}:{version}")，SEED=20261016。输入 identities.json / neighbors.json 由 ar_voice_identities.py decide（GPU 声纹）生成，重跑场景池前要固定这两个文件；这两个文件本身重算不保证逐字节一致。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：当时在 adc-ar-ts 工作树里跑，工作树已删除；脚本提交按登记提交 1d5d4da 推定（之后 6e12d2c / 050d1ab 又改过这个脚本，当时是否已拉入未知）。；determinism 按"CPU、固定种子"写 exact，没有做过重跑比对。
     status: complete
     synthetic: none
     snapshot_date: '2026-11-29'
@@ -126,6 +143,20 @@
         duration_hours: 58.36
         duration_basis: clip duration (segment span, or the whole file)
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: eb9d34c20a1c5ef0c690dad6db3ba659b03ce28c
+      script: scripts/ts_hotwords/add_scene_hotwords.py
+      command: python scripts/ts_hotwords/add_scene_hotwords.py <aidc_data>/datasets/ts_scene_pool/versions/ar-near-20261129/records_ar.jsonl.gz /workspace/workspace/mingdong/data/amphiondata/ar-ts-train-20261129/hotwords/scene_labels.jsonl <aidc_data>/datasets/ts_scene_pool/versions/ar-near-20261129-punchw-20261129/records_ar.jsonl.gz <aidc_data>/datasets/ts_scene_pool/versions/ar-near-20261129-punchw-20261129/stats.json
+      seed: null
+      determinism: exact
+      origin: reconstructed
+      evidence:
+      - 'catalog/ts_scene_pool_ar.yaml:71 (HEAD); 首次登记 1d5d4da 2026-11-28 feat: register Arabic TS-ASR scene, 1spk, interference and babble pool'
+      - scripts/run_records/ar-ts-train-20261129/scripts/scenes.sh (build() 的后半段)
+      - /workspace/data/datasets/ts_scene_pool/versions/ar-near-20261129-punchw-20261129/stats.json
+      - scripts/run_records/ar-ts-train-20261129/scripts/scene_labels.py
+      note: scene_labels.jsonl 由 scripts/scene_labels.py（运行目录里）从 identities.json 生成，不在仓库里；热词标签本身来自 1spk 的热词标注。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：scene_labels.py 只在运行目录里，没进仓库；需要补进仓库才能复现。；add_scene_hotwords.py 内无随机数，seed 写 null。
     status: complete
     synthetic: none
     snapshot_date: '2026-11-29'
@@ -185,6 +216,23 @@
         duration_hours: 35.34
         duration_basis: clip duration (segment span, or the whole file)
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: 1d5d4da932ddf283250bbfaf30c6e8276aaf5ff0
+      script: scripts/ts_robust/build_ts_scene_pool.py
+      command: python scripts/ts_robust/build_ts_scene_pool.py --output-dir <aidc_data>/datasets/ts_scene_pool/versions/ar-alt-twins-20261129 --version ar-alt-twins-20261129 --zh 0 --en 0 --ar 40000 --same-voice <aidc_data>/datasets/ts_scene_pool/source/ar-voice-identities-20261128/identities.json --neighbors <aidc_data>/datasets/ts_scene_pool/source/ar-voice-identities-20261128/neighbors.json --alt-twins --twin-share 0.3 && python scripts/ts_robust/qc_ts_scene_pool.py --dir <aidc_data>/datasets/ts_scene_pool/versions/ar-alt-twins-20261129 --split ar --files
+      seed: 20261016
+      determinism: exact
+      qc: datasets/ts_scene_pool/versions/ar-alt-twins-20261129/qc.json
+      origin: reconstructed
+      evidence:
+      - 'catalog/ts_scene_pool_ar.yaml:140 (HEAD); 首次登记 1d5d4da 2026-11-28 feat: register Arabic TS-ASR scene, 1spk, interference and babble pool'
+      - /workspace/workspace/mingdong/data/amphiondata/ar-ts-train-20261129/scripts/scenes.sh（逐版本的参数与条数）
+      - scripts/run_records/ar-ts-train-20261129/scripts/env.sh
+      - scripts/run_records/ar-ts-train-20261129/README.md
+      - /workspace/data/datasets/ts_scene_pool/versions/ar-alt-twins-20261129/report.json 条数 = 40000
+      - scripts/ts_robust/build_ts_scene_pool.py:230 (SEED)
+      note: 随机数是 random.Random(f"{SEED}:{language}:{version}")，SEED=20261016。输入 identities.json / neighbors.json 由 ar_voice_identities.py decide（GPU 声纹）生成，重跑场景池前要固定这两个文件；这两个文件本身重算不保证逐字节一致。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：当时在 adc-ar-ts 工作树里跑，工作树已删除；脚本提交按登记提交 1d5d4da 推定（之后 6e12d2c / 050d1ab 又改过这个脚本，当时是否已拉入未知）。；determinism 按"CPU、固定种子"写 exact，没有做过重跑比对。
     status: complete
     synthetic: none
     snapshot_date: '2026-11-29'
@@ -244,6 +292,20 @@
         duration_hours: 35.34
         duration_basis: clip duration (segment span, or the whole file)
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: eb9d34c20a1c5ef0c690dad6db3ba659b03ce28c
+      script: scripts/ts_hotwords/add_scene_hotwords.py
+      command: python scripts/ts_hotwords/add_scene_hotwords.py <aidc_data>/datasets/ts_scene_pool/versions/ar-alt-twins-20261129/records_ar.jsonl.gz /workspace/workspace/mingdong/data/amphiondata/ar-ts-train-20261129/hotwords/scene_labels.jsonl <aidc_data>/datasets/ts_scene_pool/versions/ar-alt-twins-20261129-punchw-20261129/records_ar.jsonl.gz <aidc_data>/datasets/ts_scene_pool/versions/ar-alt-twins-20261129-punchw-20261129/stats.json
+      seed: null
+      determinism: exact
+      origin: reconstructed
+      evidence:
+      - 'catalog/ts_scene_pool_ar.yaml:198 (HEAD); 首次登记 1d5d4da 2026-11-28 feat: register Arabic TS-ASR scene, 1spk, interference and babble pool'
+      - scripts/run_records/ar-ts-train-20261129/scripts/scenes.sh (build() 的后半段)
+      - /workspace/data/datasets/ts_scene_pool/versions/ar-alt-twins-20261129-punchw-20261129/stats.json
+      - scripts/run_records/ar-ts-train-20261129/scripts/scene_labels.py
+      note: scene_labels.jsonl 由 scripts/scene_labels.py（运行目录里）从 identities.json 生成，不在仓库里；热词标签本身来自 1spk 的热词标注。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：scene_labels.py 只在运行目录里，没进仓库；需要补进仓库才能复现。；add_scene_hotwords.py 内无随机数，seed 写 null。
     status: complete
     synthetic: none
     snapshot_date: '2026-11-29'
@@ -303,6 +365,23 @@
         duration_hours: 21.54
         duration_basis: clip duration (segment span, or the whole file)
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: 1d5d4da932ddf283250bbfaf30c6e8276aaf5ff0
+      script: scripts/ts_robust/build_ts_scene_pool.py
+      command: python scripts/ts_robust/build_ts_scene_pool.py --output-dir <aidc_data>/datasets/ts_scene_pool/versions/ar-hard-20261129 --version ar-hard-20261129 --zh 0 --en 0 --ar 25000 --same-voice <aidc_data>/datasets/ts_scene_pool/source/ar-voice-identities-20261128/identities.json --neighbors <aidc_data>/datasets/ts_scene_pool/source/ar-voice-identities-20261128/neighbors.json && python scripts/ts_robust/qc_ts_scene_pool.py --dir <aidc_data>/datasets/ts_scene_pool/versions/ar-hard-20261129 --split ar --files
+      seed: 20261016
+      determinism: exact
+      qc: datasets/ts_scene_pool/versions/ar-hard-20261129/qc.json
+      origin: reconstructed
+      evidence:
+      - 'catalog/ts_scene_pool_ar.yaml:258 (HEAD); 首次登记 1d5d4da 2026-11-28 feat: register Arabic TS-ASR scene, 1spk, interference and babble pool'
+      - /workspace/workspace/mingdong/data/amphiondata/ar-ts-train-20261129/scripts/scenes.sh（逐版本的参数与条数）
+      - scripts/run_records/ar-ts-train-20261129/scripts/env.sh
+      - scripts/run_records/ar-ts-train-20261129/README.md
+      - /workspace/data/datasets/ts_scene_pool/versions/ar-hard-20261129/report.json 条数 = 25000
+      - scripts/ts_robust/build_ts_scene_pool.py:230 (SEED)
+      note: 随机数是 random.Random(f"{SEED}:{language}:{version}")，SEED=20261016。输入 identities.json / neighbors.json 由 ar_voice_identities.py decide（GPU 声纹）生成，重跑场景池前要固定这两个文件；这两个文件本身重算不保证逐字节一致。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：当时在 adc-ar-ts 工作树里跑，工作树已删除；脚本提交按登记提交 1d5d4da 推定（之后 6e12d2c / 050d1ab 又改过这个脚本，当时是否已拉入未知）。；determinism 按"CPU、固定种子"写 exact，没有做过重跑比对。
     status: complete
     synthetic: none
     snapshot_date: '2026-11-29'
@@ -362,6 +441,20 @@
         duration_hours: 21.54
         duration_basis: clip duration (segment span, or the whole file)
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: eb9d34c20a1c5ef0c690dad6db3ba659b03ce28c
+      script: scripts/ts_hotwords/add_scene_hotwords.py
+      command: python scripts/ts_hotwords/add_scene_hotwords.py <aidc_data>/datasets/ts_scene_pool/versions/ar-hard-20261129/records_ar.jsonl.gz /workspace/workspace/mingdong/data/amphiondata/ar-ts-train-20261129/hotwords/scene_labels.jsonl <aidc_data>/datasets/ts_scene_pool/versions/ar-hard-20261129-punchw-20261129/records_ar.jsonl.gz <aidc_data>/datasets/ts_scene_pool/versions/ar-hard-20261129-punchw-20261129/stats.json
+      seed: null
+      determinism: exact
+      origin: reconstructed
+      evidence:
+      - 'catalog/ts_scene_pool_ar.yaml:316 (HEAD); 首次登记 1d5d4da 2026-11-28 feat: register Arabic TS-ASR scene, 1spk, interference and babble pool'
+      - scripts/run_records/ar-ts-train-20261129/scripts/scenes.sh (build() 的后半段)
+      - /workspace/data/datasets/ts_scene_pool/versions/ar-hard-20261129-punchw-20261129/stats.json
+      - scripts/run_records/ar-ts-train-20261129/scripts/scene_labels.py
+      note: scene_labels.jsonl 由 scripts/scene_labels.py（运行目录里）从 identities.json 生成，不在仓库里；热词标签本身来自 1spk 的热词标注。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：scene_labels.py 只在运行目录里，没进仓库；需要补进仓库才能复现。；add_scene_hotwords.py 内无随机数，seed 写 null。
     status: complete
     synthetic: none
     snapshot_date: '2026-11-29'
@@ -421,6 +514,23 @@
         duration_hours: 17.52
         duration_basis: clip duration (segment span, or the whole file)
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: 1d5d4da932ddf283250bbfaf30c6e8276aaf5ff0
+      script: scripts/ts_robust/build_ts_scene_pool.py
+      command: python scripts/ts_robust/build_ts_scene_pool.py --output-dir <aidc_data>/datasets/ts_scene_pool/versions/ar-handover-20261129 --version ar-handover-20261129 --zh 0 --en 0 --ar 20000 --same-voice <aidc_data>/datasets/ts_scene_pool/source/ar-voice-identities-20261128/identities.json --neighbors <aidc_data>/datasets/ts_scene_pool/source/ar-voice-identities-20261128/neighbors.json --handover --twin-share 0.3 && python scripts/ts_robust/qc_ts_scene_pool.py --dir <aidc_data>/datasets/ts_scene_pool/versions/ar-handover-20261129 --split ar --files
+      seed: 20261016
+      determinism: exact
+      qc: datasets/ts_scene_pool/versions/ar-handover-20261129/qc.json
+      origin: reconstructed
+      evidence:
+      - 'catalog/ts_scene_pool_ar.yaml:376 (HEAD); 首次登记 1d5d4da 2026-11-28 feat: register Arabic TS-ASR scene, 1spk, interference and babble pool'
+      - /workspace/workspace/mingdong/data/amphiondata/ar-ts-train-20261129/scripts/scenes.sh（逐版本的参数与条数）
+      - scripts/run_records/ar-ts-train-20261129/scripts/env.sh
+      - scripts/run_records/ar-ts-train-20261129/README.md
+      - /workspace/data/datasets/ts_scene_pool/versions/ar-handover-20261129/report.json 条数 = 20000
+      - scripts/ts_robust/build_ts_scene_pool.py:230 (SEED)
+      note: 随机数是 random.Random(f"{SEED}:{language}:{version}")，SEED=20261016。输入 identities.json / neighbors.json 由 ar_voice_identities.py decide（GPU 声纹）生成，重跑场景池前要固定这两个文件；这两个文件本身重算不保证逐字节一致。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：当时在 adc-ar-ts 工作树里跑，工作树已删除；脚本提交按登记提交 1d5d4da 推定（之后 6e12d2c / 050d1ab 又改过这个脚本，当时是否已拉入未知）。；determinism 按"CPU、固定种子"写 exact，没有做过重跑比对。
     status: complete
     synthetic: none
     snapshot_date: '2026-11-29'
@@ -480,6 +590,20 @@
         duration_hours: 17.52
         duration_basis: clip duration (segment span, or the whole file)
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: eb9d34c20a1c5ef0c690dad6db3ba659b03ce28c
+      script: scripts/ts_hotwords/add_scene_hotwords.py
+      command: python scripts/ts_hotwords/add_scene_hotwords.py <aidc_data>/datasets/ts_scene_pool/versions/ar-handover-20261129/records_ar.jsonl.gz /workspace/workspace/mingdong/data/amphiondata/ar-ts-train-20261129/hotwords/scene_labels.jsonl <aidc_data>/datasets/ts_scene_pool/versions/ar-handover-20261129-punchw-20261129/records_ar.jsonl.gz <aidc_data>/datasets/ts_scene_pool/versions/ar-handover-20261129-punchw-20261129/stats.json
+      seed: null
+      determinism: exact
+      origin: reconstructed
+      evidence:
+      - 'catalog/ts_scene_pool_ar.yaml:434 (HEAD); 首次登记 1d5d4da 2026-11-28 feat: register Arabic TS-ASR scene, 1spk, interference and babble pool'
+      - scripts/run_records/ar-ts-train-20261129/scripts/scenes.sh (build() 的后半段)
+      - /workspace/data/datasets/ts_scene_pool/versions/ar-handover-20261129-punchw-20261129/stats.json
+      - scripts/run_records/ar-ts-train-20261129/scripts/scene_labels.py
+      note: scene_labels.jsonl 由 scripts/scene_labels.py（运行目录里）从 identities.json 生成，不在仓库里；热词标签本身来自 1spk 的热词标注。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：scene_labels.py 只在运行目录里，没进仓库；需要补进仓库才能复现。；add_scene_hotwords.py 内无随机数，seed 写 null。
     status: complete
     synthetic: none
     snapshot_date: '2026-11-29'
@@ -539,6 +663,23 @@
         duration_hours: 20.15
         duration_basis: clip duration (segment span, or the whole file)
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: 1d5d4da932ddf283250bbfaf30c6e8276aaf5ff0
+      script: scripts/ts_robust/build_ts_scene_pool.py
+      command: python scripts/ts_robust/build_ts_scene_pool.py --output-dir <aidc_data>/datasets/ts_scene_pool/versions/ar-solo-20261129 --version ar-solo-20261129 --zh 0 --en 0 --ar 30000 --same-voice <aidc_data>/datasets/ts_scene_pool/source/ar-voice-identities-20261128/identities.json --neighbors <aidc_data>/datasets/ts_scene_pool/source/ar-voice-identities-20261128/neighbors.json --solo --twin-share 0.3 && python scripts/ts_robust/qc_ts_scene_pool.py --dir <aidc_data>/datasets/ts_scene_pool/versions/ar-solo-20261129 --split ar --files
+      seed: 20261016
+      determinism: exact
+      qc: datasets/ts_scene_pool/versions/ar-solo-20261129/qc.json
+      origin: reconstructed
+      evidence:
+      - 'catalog/ts_scene_pool_ar.yaml:494 (HEAD); 首次登记 1d5d4da 2026-11-28 feat: register Arabic TS-ASR scene, 1spk, interference and babble pool'
+      - /workspace/workspace/mingdong/data/amphiondata/ar-ts-train-20261129/scripts/scenes.sh（逐版本的参数与条数）
+      - scripts/run_records/ar-ts-train-20261129/scripts/env.sh
+      - scripts/run_records/ar-ts-train-20261129/README.md
+      - /workspace/data/datasets/ts_scene_pool/versions/ar-solo-20261129/report.json 条数 = 30000
+      - scripts/ts_robust/build_ts_scene_pool.py:230 (SEED)
+      note: 随机数是 random.Random(f"{SEED}:{language}:{version}")，SEED=20261016。输入 identities.json / neighbors.json 由 ar_voice_identities.py decide（GPU 声纹）生成，重跑场景池前要固定这两个文件；这两个文件本身重算不保证逐字节一致。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：当时在 adc-ar-ts 工作树里跑，工作树已删除；脚本提交按登记提交 1d5d4da 推定（之后 6e12d2c / 050d1ab 又改过这个脚本，当时是否已拉入未知）。；determinism 按"CPU、固定种子"写 exact，没有做过重跑比对。
     status: complete
     synthetic: none
     snapshot_date: '2026-11-29'
@@ -598,6 +739,20 @@
         duration_hours: 20.15
         duration_basis: clip duration (segment span, or the whole file)
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: eb9d34c20a1c5ef0c690dad6db3ba659b03ce28c
+      script: scripts/ts_hotwords/add_scene_hotwords.py
+      command: python scripts/ts_hotwords/add_scene_hotwords.py <aidc_data>/datasets/ts_scene_pool/versions/ar-solo-20261129/records_ar.jsonl.gz /workspace/workspace/mingdong/data/amphiondata/ar-ts-train-20261129/hotwords/scene_labels.jsonl <aidc_data>/datasets/ts_scene_pool/versions/ar-solo-20261129-punchw-20261129/records_ar.jsonl.gz <aidc_data>/datasets/ts_scene_pool/versions/ar-solo-20261129-punchw-20261129/stats.json
+      seed: null
+      determinism: exact
+      origin: reconstructed
+      evidence:
+      - 'catalog/ts_scene_pool_ar.yaml:552 (HEAD); 首次登记 1d5d4da 2026-11-28 feat: register Arabic TS-ASR scene, 1spk, interference and babble pool'
+      - scripts/run_records/ar-ts-train-20261129/scripts/scenes.sh (build() 的后半段)
+      - /workspace/data/datasets/ts_scene_pool/versions/ar-solo-20261129-punchw-20261129/stats.json
+      - scripts/run_records/ar-ts-train-20261129/scripts/scene_labels.py
+      note: scene_labels.jsonl 由 scripts/scene_labels.py（运行目录里）从 identities.json 生成，不在仓库里；热词标签本身来自 1spk 的热词标注。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：scene_labels.py 只在运行目录里，没进仓库；需要补进仓库才能复现。；add_scene_hotwords.py 内无随机数，seed 写 null。
     status: complete
     synthetic: none
     snapshot_date: '2026-11-29'
@@ -654,6 +809,20 @@
         duration_hours: 45.1
         duration_basis: duration of the target (mixture slot) files
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: 1d5d4da932ddf283250bbfaf30c6e8276aaf5ff0
+      script: scripts/ts_robust/build_ts_1spk_es.py
+      command: python scripts/ts_robust/build_ts_1spk_es.py --language ar --identities <aidc_data>/datasets/ts_scene_pool/source/ar-voice-identities-20261128/identities.json --output-dir <aidc_data>/datasets/ts_scene_pool/versions/ar-1spk-v1-20261129
+      seed: 20261129
+      determinism: exact
+      origin: reconstructed
+      evidence:
+      - 'catalog/ts_scene_pool_ar.yaml:612 (HEAD); 首次登记 1d5d4da 2026-11-28 feat: register Arabic TS-ASR scene, 1spk, interference and babble pool'
+      - scripts/run_records/ar-ts-train-20261129/scripts/build_stage1.sh (1spk 一段)
+      - scripts/ts_robust/build_ts_1spk_es.py LANGUAGES["ar"] 种子 20261129
+      - /workspace/workspace/mingdong/data/amphiondata/ar-ts-train-20261129/logs/1spk.log
+      note: 目标来源按 Emilia2 0.7 / Common Voice 0.3 定额；identities.json 由 GPU 声纹生成，需固定。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：脚本提交按登记提交 1d5d4da 推定。
     status: complete
     synthetic: none
     snapshot_date: '2026-11-29'

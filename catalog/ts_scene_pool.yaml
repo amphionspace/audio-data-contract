@@ -159,6 +159,19 @@
         duration_hours: 36.95
         duration_basis: clip duration (segment span, or the whole file)
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: 4afbd39a0b0778bab318d1d31a08829b0ea94ce3
+      script: scripts/ts_robust/build_ts_scene_pool.py
+      command: python scripts/ts_robust/build_ts_scene_pool.py --output-dir <aidc_data>/datasets/ts_scene_pool/versions/hard-20261016 --version hard-20261016 --zh 40000 --en 25000 --neighbors <aidc_data>/datasets/ts_scene_pool/source/speaker-neighbors-20261016/neighbors.json
+      seed: 20261016
+      determinism: exact
+      origin: reconstructed
+      evidence:
+      - 'catalog/ts_scene_pool.yaml:88 (HEAD); 首次登记 4afbd39 2026-10-16 feat: add the similar-voice scenes and the speaker neighbour table'
+      - docs/datasets/ts-robust-pools.md:60-68
+      - /workspace/data/datasets/ts_scene_pool/versions/hard-20261016/report.json 条数 zh=40000 en=25000
+      note: 近邻表由 speaker_neighbors.py（GPU，ERes2NetV2）生成，重跑前固定 neighbors.json；条数取自 report.json，其余参数按提交说明与实验日志还原。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：完整命令没有留存，模式参数（--twin-share、--neighbors 路径）按提交说明与实验计划还原；孪生比例以版本描述为准。；登记之后脚本又改过（见 git log -- build_ts_scene_pool.py），提交取登记提交时的版本；作者没确认过。
     status: complete
     synthetic: none
     snapshot_date: '2026-10-16'
@@ -244,6 +257,19 @@
         duration_hours: 59.2
         duration_basis: clip duration (segment span, or the whole file)
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: f7e5a1f6ad6a6dae3565f00a4cc43fcb3354d75a
+      script: scripts/ts_robust/build_ts_scene_pool.py
+      command: python scripts/ts_robust/build_ts_scene_pool.py --output-dir <aidc_data>/datasets/ts_scene_pool/versions/multi-20261017 --version multi-20261017 --zh 120000 --en 40000 --multi --neighbors <aidc_data>/datasets/ts_scene_pool/source/speaker-neighbors-20261016/neighbors.json
+      seed: 20261016
+      determinism: exact
+      origin: reconstructed
+      evidence:
+      - 'catalog/ts_scene_pool.yaml:173 (HEAD); 首次登记 f7e5a1f 2026-10-17 feat: register the multi-turn target scenes with silent-twin negatives'
+      - docs/datasets/ts-robust-pools.md:87 (生成命令)
+      - /workspace/data/datasets/ts_scene_pool/versions/multi-20261017/report.json 条数 zh=120000 en=40000
+      note: 近邻表由 speaker_neighbors.py（GPU，ERes2NetV2）生成，重跑前固定 neighbors.json；条数取自 report.json，其余参数按提交说明与实验日志还原。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：命令取自 docs/datasets/ts-robust-pools.md 里的生成命令，--twin-share 取默认 0.26（文档写约 26% 孪生）；--neighbors 路径是推定。；登记之后脚本又改过（见 git log -- build_ts_scene_pool.py），提交取登记提交时的版本；作者没确认过。
     status: complete
     synthetic: none
     snapshot_date: '2026-10-17'
@@ -502,6 +528,19 @@
         duration_hours: 29.86
         duration_basis: clip duration (segment span, or the whole file)
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: 5e71603ab91f79b2bc703911ec521db425d2d97d
+      script: scripts/ts_robust/build_ts_scene_pool.py
+      command: python scripts/ts_robust/build_ts_scene_pool.py --output-dir <aidc_data>/datasets/ts_scene_pool/versions/solo-20261020 --version solo-20261020 --zh 60000 --en 20000 --solo --neighbors <aidc_data>/datasets/ts_scene_pool/source/speaker-neighbors-20261016/neighbors.json --twin-share 0.3
+      seed: 20261016
+      determinism: exact
+      origin: reconstructed
+      evidence:
+      - 'catalog/ts_scene_pool.yaml:431 (HEAD); 首次登记 5e71603 2026-10-19 feat: register the short solo scenes with near-neighbour twins'
+      - 'commit 5e71603 说明: solo-20261019 配方加 --neighbors; open-audio-llm-ts-robust/docs/experiments/2026-10-17-ts-v7-data/plan.md:865'
+      - /workspace/data/datasets/ts_scene_pool/versions/solo-20261020/report.json 条数 zh=60000 en=20000
+      note: 近邻表由 speaker_neighbors.py（GPU，ERes2NetV2）生成，重跑前固定 neighbors.json；条数取自 report.json，其余参数按提交说明与实验日志还原。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：完整命令没有留存，模式参数（--twin-share、--neighbors 路径）按提交说明与实验计划还原；孪生比例以版本描述为准。；登记之后脚本又改过（见 git log -- build_ts_scene_pool.py），提交取登记提交时的版本；作者没确认过。
     status: complete
     synthetic: none
     snapshot_date: '2026-10-20'
@@ -588,6 +627,19 @@
         duration_hours: 17.99
         duration_basis: clip duration (segment span, or the whole file)
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: 1ebcc9f5ff42530cca24a18097082ecf6276af42
+      script: scripts/ts_robust/build_ts_scene_pool.py
+      command: python scripts/ts_robust/build_ts_scene_pool.py --output-dir <aidc_data>/datasets/ts_scene_pool/versions/handover-20261021 --version handover-20261021 --zh 40000 --en 12000 --handover --neighbors <aidc_data>/datasets/ts_scene_pool/source/speaker-neighbors-20261016/neighbors.json --twin-share 0.3
+      seed: 20261016
+      determinism: exact
+      origin: reconstructed
+      evidence:
+      - 'catalog/ts_scene_pool.yaml:517 (HEAD); 首次登记 1ebcc9f 2026-10-21 feat: add the handover scene pool'
+      - commit 1ebcc9f 说明; open-audio-llm-ts-robust/docs/experiments/2026-10-17-ts-v7-data/plan.md:849
+      - /workspace/data/datasets/ts_scene_pool/versions/handover-20261021/report.json 条数 zh=40000 en=12000
+      note: 近邻表由 speaker_neighbors.py（GPU，ERes2NetV2）生成，重跑前固定 neighbors.json；条数取自 report.json，其余参数按提交说明与实验日志还原。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：完整命令没有留存，模式参数（--twin-share、--neighbors 路径）按提交说明与实验计划还原；孪生比例以版本描述为准。；登记之后脚本又改过（见 git log -- build_ts_scene_pool.py），提交取登记提交时的版本；作者没确认过。
     status: complete
     synthetic: none
     snapshot_date: '2026-10-21'
@@ -763,6 +815,19 @@
         duration_hours: 115.99
         duration_basis: clip duration (segment span, or the whole file)
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: 2415176706be0d841e66d6827dcc14ab1bba2971
+      script: scripts/ts_robust/build_ts_scene_pool.py
+      command: python scripts/ts_robust/build_ts_scene_pool.py --output-dir <aidc_data>/datasets/ts_scene_pool/versions/xsession-near-20261023 --version xsession-near-20261023 --zh 80000 --en 0 --multi --xsession --neighbors <aidc_data>/datasets/ts_scene_pool/source/speaker-neighbors-20261023/neighbors.json --twin-share 0.3
+      seed: 20261016
+      determinism: exact
+      origin: reconstructed
+      evidence:
+      - 'catalog/ts_scene_pool.yaml:720 (HEAD); 首次登记 2415176 2026-10-23 feat: add near-voice twins to the KeSpeech and MagicData scene pools'
+      - open-audio-llm-ts-robust/docs/experiments/2026-10-17-ts-v7-data/plan.md:901,954
+      - /workspace/data/datasets/ts_scene_pool/versions/xsession-near-20261023/report.json 条数 zh=80000 en=0
+      note: 近邻表由 speaker_neighbors.py（GPU，ERes2NetV2）生成，重跑前固定 neighbors.json；条数取自 report.json，其余参数按提交说明与实验日志还原。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：完整命令没有留存，模式参数（--twin-share、--neighbors 路径）按提交说明与实验计划还原；孪生比例以版本描述为准。；登记之后脚本又改过（见 git log -- build_ts_scene_pool.py），提交取登记提交时的版本；作者没确认过。
     status: complete
     synthetic: none
     snapshot_date: '2026-10-23'
@@ -821,6 +886,19 @@
         duration_hours: 96.02
         duration_basis: clip duration (segment span, or the whole file)
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: 2415176706be0d841e66d6827dcc14ab1bba2971
+      script: scripts/ts_robust/build_ts_scene_pool.py
+      command: python scripts/ts_robust/build_ts_scene_pool.py --output-dir <aidc_data>/datasets/ts_scene_pool/versions/magicdata-near-20261023 --version magicdata-near-20261023 --zh 80000 --en 0 --multi --magicdata --neighbors <aidc_data>/datasets/ts_scene_pool/source/speaker-neighbors-20261023/neighbors.json --twin-share 0.3
+      seed: 20261016
+      determinism: exact
+      origin: reconstructed
+      evidence:
+      - 'catalog/ts_scene_pool.yaml:778 (HEAD); 首次登记 2415176 2026-10-23 feat: add near-voice twins to the KeSpeech and MagicData scene pools'
+      - open-audio-llm-ts-robust/docs/experiments/2026-10-17-ts-v7-data/plan.md:912,954
+      - /workspace/data/datasets/ts_scene_pool/versions/magicdata-near-20261023/report.json 条数 zh=80000 en=0
+      note: 近邻表由 speaker_neighbors.py（GPU，ERes2NetV2）生成，重跑前固定 neighbors.json；条数取自 report.json，其余参数按提交说明与实验日志还原。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：完整命令没有留存，模式参数（--twin-share、--neighbors 路径）按提交说明与实验计划还原；孪生比例以版本描述为准。；登记之后脚本又改过（见 git log -- build_ts_scene_pool.py），提交取登记提交时的版本；作者没确认过。
     status: complete
     synthetic: none
     snapshot_date: '2026-10-23'
@@ -936,6 +1014,19 @@
         duration_hours: 58.55
         duration_basis: clip duration (segment span, or the whole file)
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: cfc41e3d7454e3e6f520312d5d65f29fd4302c60
+      script: scripts/ts_robust/build_ts_scene_pool.py
+      command: python scripts/ts_robust/build_ts_scene_pool.py --output-dir <aidc_data>/datasets/ts_scene_pool/versions/xsession-handover-20261023 --version xsession-handover-20261023 --zh 40000 --en 0 --xsession --handover --neighbors <aidc_data>/datasets/ts_scene_pool/source/speaker-neighbors-20261023/neighbors.json --twin-share 0.3
+      seed: 20261016
+      determinism: exact
+      origin: reconstructed
+      evidence:
+      - 'catalog/ts_scene_pool.yaml:893 (HEAD); 首次登记 cfc41e3 2026-10-23 feat: add turn-taking scene pools for KeSpeech and MagicData targets'
+      - open-audio-llm-ts-robust/docs/experiments/2026-10-17-ts-v7-data/plan.md:971
+      - /workspace/data/datasets/ts_scene_pool/versions/xsession-handover-20261023/report.json 条数 zh=40000 en=0
+      note: 近邻表由 speaker_neighbors.py（GPU，ERes2NetV2）生成，重跑前固定 neighbors.json；条数取自 report.json，其余参数按提交说明与实验日志还原。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：完整命令没有留存，模式参数（--twin-share、--neighbors 路径）按提交说明与实验计划还原；孪生比例以版本描述为准。；登记之后脚本又改过（见 git log -- build_ts_scene_pool.py），提交取登记提交时的版本；作者没确认过。
     status: complete
     synthetic: none
     snapshot_date: '2026-10-23'
@@ -1050,6 +1141,19 @@
         duration_hours: 48.56
         duration_basis: clip duration (segment span, or the whole file)
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: cfc41e3d7454e3e6f520312d5d65f29fd4302c60
+      script: scripts/ts_robust/build_ts_scene_pool.py
+      command: python scripts/ts_robust/build_ts_scene_pool.py --output-dir <aidc_data>/datasets/ts_scene_pool/versions/magicdata-handover-20261023 --version magicdata-handover-20261023 --zh 40000 --en 0 --magicdata --handover --neighbors <aidc_data>/datasets/ts_scene_pool/source/speaker-neighbors-20261023/neighbors.json --twin-share 0.3
+      seed: 20261016
+      determinism: exact
+      origin: reconstructed
+      evidence:
+      - 'catalog/ts_scene_pool.yaml:1007 (HEAD); 首次登记 cfc41e3 2026-10-23 feat: add turn-taking scene pools for KeSpeech and MagicData targets'
+      - open-audio-llm-ts-robust/docs/experiments/2026-10-17-ts-v7-data/plan.md:971
+      - /workspace/data/datasets/ts_scene_pool/versions/magicdata-handover-20261023/report.json 条数 zh=40000 en=0
+      note: 近邻表由 speaker_neighbors.py（GPU，ERes2NetV2）生成，重跑前固定 neighbors.json；条数取自 report.json，其余参数按提交说明与实验日志还原。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：完整命令没有留存，模式参数（--twin-share、--neighbors 路径）按提交说明与实验计划还原；孪生比例以版本描述为准。；登记之后脚本又改过（见 git log -- build_ts_scene_pool.py），提交取登记提交时的版本；作者没确认过。
     status: complete
     synthetic: none
     snapshot_date: '2026-10-23'
@@ -1107,6 +1211,19 @@
         duration_hours: 57.43
         duration_basis: clip duration (segment span, or the whole file)
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: 824c512ded1c674e9f391f2feca7165c2a6ee99d
+      script: scripts/ts_robust/build_ts_scene_pool.py
+      command: python scripts/ts_robust/build_ts_scene_pool.py --output-dir <aidc_data>/datasets/ts_scene_pool/versions/xsession-hard-20261023 --version xsession-hard-20261023 --zh 40000 --en 0 --xsession --neighbors <aidc_data>/datasets/ts_scene_pool/source/speaker-neighbors-20261023/neighbors.json
+      seed: 20261016
+      determinism: exact
+      origin: reconstructed
+      evidence:
+      - 'catalog/ts_scene_pool.yaml:1064 (HEAD); 首次登记 824c512 2026-10-23 feat: add hard turn-taking scene pools for KeSpeech and MagicData targ'
+      - open-audio-llm-ts-robust/docs/experiments/2026-10-17-ts-v7-data/plan.md:1008
+      - /workspace/data/datasets/ts_scene_pool/versions/xsession-hard-20261023/report.json 条数 zh=40000 en=0
+      note: 近邻表由 speaker_neighbors.py（GPU，ERes2NetV2）生成，重跑前固定 neighbors.json；条数取自 report.json，其余参数按提交说明与实验日志还原。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：完整命令没有留存，模式参数（--twin-share、--neighbors 路径）按提交说明与实验计划还原；孪生比例以版本描述为准。；登记之后脚本又改过（见 git log -- build_ts_scene_pool.py），提交取登记提交时的版本；作者没确认过。
     status: complete
     synthetic: none
     snapshot_date: '2026-10-23'
@@ -1165,6 +1282,19 @@
         duration_hours: 47.79
         duration_basis: clip duration (segment span, or the whole file)
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: 824c512ded1c674e9f391f2feca7165c2a6ee99d
+      script: scripts/ts_robust/build_ts_scene_pool.py
+      command: python scripts/ts_robust/build_ts_scene_pool.py --output-dir <aidc_data>/datasets/ts_scene_pool/versions/magicdata-hard-20261023 --version magicdata-hard-20261023 --zh 40000 --en 0 --magicdata --neighbors <aidc_data>/datasets/ts_scene_pool/source/speaker-neighbors-20261023/neighbors.json
+      seed: 20261016
+      determinism: exact
+      origin: reconstructed
+      evidence:
+      - 'catalog/ts_scene_pool.yaml:1122 (HEAD); 首次登记 824c512 2026-10-23 feat: add hard turn-taking scene pools for KeSpeech and MagicData targ'
+      - open-audio-llm-ts-robust/docs/experiments/2026-10-17-ts-v7-data/plan.md:1008
+      - /workspace/data/datasets/ts_scene_pool/versions/magicdata-hard-20261023/report.json 条数 zh=40000 en=0
+      note: 近邻表由 speaker_neighbors.py（GPU，ERes2NetV2）生成，重跑前固定 neighbors.json；条数取自 report.json，其余参数按提交说明与实验日志还原。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：完整命令没有留存，模式参数（--twin-share、--neighbors 路径）按提交说明与实验计划还原；孪生比例以版本描述为准。；登记之后脚本又改过（见 git log -- build_ts_scene_pool.py），提交取登记提交时的版本；作者没确认过。
     status: complete
     synthetic: none
     snapshot_date: '2026-10-23'
@@ -1250,6 +1380,19 @@
         duration_hours: 148.3
         duration_basis: clip duration (segment span, or the whole file)
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: 06e19e8d008216aa84e706b78700fb5856a528db
+      script: scripts/ts_robust/build_ts_scene_pool.py
+      command: python scripts/ts_robust/build_ts_scene_pool.py --output-dir <aidc_data>/datasets/ts_scene_pool/versions/alt-twins-20261024 --version alt-twins-20261024 --zh 150000 --en 100000 --alt-twins --neighbors <aidc_data>/datasets/ts_scene_pool/source/speaker-neighbors-20261016/neighbors.json --twin-share 0.3
+      seed: 20261016
+      determinism: exact
+      origin: reconstructed
+      evidence:
+      - 'catalog/ts_scene_pool.yaml:1179 (HEAD); 首次登记 06e19e8 2026-10-24 feat: add twins to the turn-taking scene pools'
+      - commit 06e19e8 说明; open-audio-llm-ts-robust/docs/experiments/2026-10-17-ts-v7-data/plan.md:1109
+      - /workspace/data/datasets/ts_scene_pool/versions/alt-twins-20261024/report.json 条数 zh=150000 en=100000
+      note: 近邻表由 speaker_neighbors.py（GPU，ERes2NetV2）生成，重跑前固定 neighbors.json；条数取自 report.json，其余参数按提交说明与实验日志还原。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：完整命令没有留存，模式参数（--twin-share、--neighbors 路径）按提交说明与实验计划还原；孪生比例以版本描述为准。；登记之后脚本又改过（见 git log -- build_ts_scene_pool.py），提交取登记提交时的版本；作者没确认过。
     summary: 目标说话人难例场景素材（相近声音、交接）
     status: complete
     synthetic: none
@@ -1311,6 +1454,19 @@
         duration_hours: 85.14
         duration_basis: clip duration (segment span, or the whole file)
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: 06e19e8d008216aa84e706b78700fb5856a528db
+      script: scripts/ts_robust/build_ts_scene_pool.py
+      command: python scripts/ts_robust/build_ts_scene_pool.py --output-dir <aidc_data>/datasets/ts_scene_pool/versions/xsession-alt-twins-20261024 --version xsession-alt-twins-20261024 --zh 60000 --en 0 --xsession --alt-twins --neighbors <aidc_data>/datasets/ts_scene_pool/source/speaker-neighbors-20261023/neighbors.json --twin-share 0.3
+      seed: 20261016
+      determinism: exact
+      origin: reconstructed
+      evidence:
+      - 'catalog/ts_scene_pool.yaml:1268 (HEAD); 首次登记 06e19e8 2026-10-24 feat: add twins to the turn-taking scene pools'
+      - open-audio-llm-ts-robust/docs/experiments/2026-10-17-ts-v7-data/plan.md:1109; commit 06e19e8
+      - /workspace/data/datasets/ts_scene_pool/versions/xsession-alt-twins-20261024/report.json 条数 zh=60000 en=0
+      note: 近邻表由 speaker_neighbors.py（GPU，ERes2NetV2）生成，重跑前固定 neighbors.json；条数取自 report.json，其余参数按提交说明与实验日志还原。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：完整命令没有留存，模式参数（--twin-share、--neighbors 路径）按提交说明与实验计划还原；孪生比例以版本描述为准。；登记之后脚本又改过（见 git log -- build_ts_scene_pool.py），提交取登记提交时的版本；作者没确认过。
     status: complete
     synthetic: none
     snapshot_date: '2026-10-24'
@@ -1370,6 +1526,19 @@
         duration_hours: 71.52
         duration_basis: clip duration (segment span, or the whole file)
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: 06e19e8d008216aa84e706b78700fb5856a528db
+      script: scripts/ts_robust/build_ts_scene_pool.py
+      command: python scripts/ts_robust/build_ts_scene_pool.py --output-dir <aidc_data>/datasets/ts_scene_pool/versions/magicdata-alt-twins-20261024 --version magicdata-alt-twins-20261024 --zh 60000 --en 0 --magicdata --alt-twins --neighbors <aidc_data>/datasets/ts_scene_pool/source/speaker-neighbors-20261023/neighbors.json --twin-share 0.3
+      seed: 20261016
+      determinism: exact
+      origin: reconstructed
+      evidence:
+      - 'catalog/ts_scene_pool.yaml:1327 (HEAD); 首次登记 06e19e8 2026-10-24 feat: add twins to the turn-taking scene pools'
+      - open-audio-llm-ts-robust/docs/experiments/2026-10-17-ts-v7-data/plan.md:1109; commit 06e19e8
+      - /workspace/data/datasets/ts_scene_pool/versions/magicdata-alt-twins-20261024/report.json 条数 zh=60000 en=0
+      note: 近邻表由 speaker_neighbors.py（GPU，ERes2NetV2）生成，重跑前固定 neighbors.json；条数取自 report.json，其余参数按提交说明与实验日志还原。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：完整命令没有留存，模式参数（--twin-share、--neighbors 路径）按提交说明与实验计划还原；孪生比例以版本描述为准。；登记之后脚本又改过（见 git log -- build_ts_scene_pool.py），提交取登记提交时的版本；作者没确认过。
     status: complete
     synthetic: none
     snapshot_date: '2026-10-24'

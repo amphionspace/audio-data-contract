@@ -49,6 +49,21 @@
         duration_hours: 87.76
         duration_basis: clip duration (segment span, or the whole file)
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: eb9d34c20a1c5ef0c690dad6db3ba659b03ce28c
+      script: scripts/ts_robust/build_ts_scene_pool.py
+      command: python scripts/ts_robust/build_ts_scene_pool.py --output-dir <aidc_data>/datasets/ts_scene_pool/versions/es-near-20261109 --version es-near-20261109 --zh 0 --en 0 --es 60000 --neighbors <aidc_data>/datasets/ts_scene_pool/source/speaker-neighbors-es-accents-20261109/neighbors.json --multi --twin-share 0.3 && python scripts/ts_robust/qc_ts_scene_pool.py --dir <aidc_data>/datasets/ts_scene_pool/versions/es-near-20261109 --split es --files
+      seed: 20261016
+      determinism: exact
+      qc: datasets/ts_scene_pool/versions/es-near-20261109/qc.json
+      origin: reconstructed
+      evidence:
+      - 'catalog/ts_scene_pool_es.yaml:4 (HEAD); 首次登记 eb9d34c 2026-11-09 feat: build and register Spanish TS scene pools (#178)'
+      - /workspace/workspace/mingdong/data/amphiondata/es-data-20261108/scripts/scenes.sh（五个池的参数）
+      - /workspace/data/datasets/ts_scene_pool/versions/es-near-20261109/report.json 条数 = 60000
+      - eb9d34c 2026-11-09 build and register Spanish TS scene pools (#178)
+      note: 近邻表先由 speaker_neighbors.py --es-accents（GPU，ERes2NetV2）生成，重跑场景池前固定 neighbors.json。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：scenes.sh 在 adc-es-ts 工作树运行，工作树已删除；脚本提交按登记提交 eb9d34c 推定。
     status: complete
     synthetic: none
     snapshot_date: '2026-11-09'
@@ -167,6 +182,21 @@
         duration_hours: 54.59
         duration_basis: clip duration (segment span, or the whole file)
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: eb9d34c20a1c5ef0c690dad6db3ba659b03ce28c
+      script: scripts/ts_robust/build_ts_scene_pool.py
+      command: python scripts/ts_robust/build_ts_scene_pool.py --output-dir <aidc_data>/datasets/ts_scene_pool/versions/es-alt-twins-20261109 --version es-alt-twins-20261109 --zh 0 --en 0 --es 40000 --neighbors <aidc_data>/datasets/ts_scene_pool/source/speaker-neighbors-es-accents-20261109/neighbors.json --alt-twins --twin-share 0.3 && python scripts/ts_robust/qc_ts_scene_pool.py --dir <aidc_data>/datasets/ts_scene_pool/versions/es-alt-twins-20261109 --split es --files
+      seed: 20261016
+      determinism: exact
+      qc: datasets/ts_scene_pool/versions/es-alt-twins-20261109/qc.json
+      origin: reconstructed
+      evidence:
+      - 'catalog/ts_scene_pool_es.yaml:122 (HEAD); 首次登记 eb9d34c 2026-11-09 feat: build and register Spanish TS scene pools (#178)'
+      - /workspace/workspace/mingdong/data/amphiondata/es-data-20261108/scripts/scenes.sh（五个池的参数）
+      - /workspace/data/datasets/ts_scene_pool/versions/es-alt-twins-20261109/report.json 条数 = 40000
+      - eb9d34c 2026-11-09 build and register Spanish TS scene pools (#178)
+      note: 近邻表先由 speaker_neighbors.py --es-accents（GPU，ERes2NetV2）生成，重跑场景池前固定 neighbors.json。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：scenes.sh 在 adc-es-ts 工作树运行，工作树已删除；脚本提交按登记提交 eb9d34c 推定。
     status: complete
     synthetic: none
     snapshot_date: '2026-11-09'
@@ -285,6 +315,21 @@
         duration_hours: 35.4
         duration_basis: clip duration (segment span, or the whole file)
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: eb9d34c20a1c5ef0c690dad6db3ba659b03ce28c
+      script: scripts/ts_robust/build_ts_scene_pool.py
+      command: python scripts/ts_robust/build_ts_scene_pool.py --output-dir <aidc_data>/datasets/ts_scene_pool/versions/es-hard-20261109 --version es-hard-20261109 --zh 0 --en 0 --es 25000 --neighbors <aidc_data>/datasets/ts_scene_pool/source/speaker-neighbors-es-accents-20261109/neighbors.json && python scripts/ts_robust/qc_ts_scene_pool.py --dir <aidc_data>/datasets/ts_scene_pool/versions/es-hard-20261109 --split es --files
+      seed: 20261016
+      determinism: exact
+      qc: datasets/ts_scene_pool/versions/es-hard-20261109/qc.json
+      origin: reconstructed
+      evidence:
+      - 'catalog/ts_scene_pool_es.yaml:240 (HEAD); 首次登记 eb9d34c 2026-11-09 feat: build and register Spanish TS scene pools (#178)'
+      - /workspace/workspace/mingdong/data/amphiondata/es-data-20261108/scripts/scenes.sh（五个池的参数）
+      - /workspace/data/datasets/ts_scene_pool/versions/es-hard-20261109/report.json 条数 = 25000
+      - eb9d34c 2026-11-09 build and register Spanish TS scene pools (#178)
+      note: 近邻表先由 speaker_neighbors.py --es-accents（GPU，ERes2NetV2）生成，重跑场景池前固定 neighbors.json。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：scenes.sh 在 adc-es-ts 工作树运行，工作树已删除；脚本提交按登记提交 eb9d34c 推定。
     status: complete
     synthetic: none
     snapshot_date: '2026-11-09'
@@ -403,6 +448,21 @@
         duration_hours: 26.21
         duration_basis: clip duration (segment span, or the whole file)
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: eb9d34c20a1c5ef0c690dad6db3ba659b03ce28c
+      script: scripts/ts_robust/build_ts_scene_pool.py
+      command: python scripts/ts_robust/build_ts_scene_pool.py --output-dir <aidc_data>/datasets/ts_scene_pool/versions/es-handover-20261109 --version es-handover-20261109 --zh 0 --en 0 --es 20000 --neighbors <aidc_data>/datasets/ts_scene_pool/source/speaker-neighbors-es-accents-20261109/neighbors.json --handover --twin-share 0.3 && python scripts/ts_robust/qc_ts_scene_pool.py --dir <aidc_data>/datasets/ts_scene_pool/versions/es-handover-20261109 --split es --files
+      seed: 20261016
+      determinism: exact
+      qc: datasets/ts_scene_pool/versions/es-handover-20261109/qc.json
+      origin: reconstructed
+      evidence:
+      - 'catalog/ts_scene_pool_es.yaml:358 (HEAD); 首次登记 eb9d34c 2026-11-09 feat: build and register Spanish TS scene pools (#178)'
+      - /workspace/workspace/mingdong/data/amphiondata/es-data-20261108/scripts/scenes.sh（五个池的参数）
+      - /workspace/data/datasets/ts_scene_pool/versions/es-handover-20261109/report.json 条数 = 20000
+      - eb9d34c 2026-11-09 build and register Spanish TS scene pools (#178)
+      note: 近邻表先由 speaker_neighbors.py --es-accents（GPU，ERes2NetV2）生成，重跑场景池前固定 neighbors.json。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：scenes.sh 在 adc-es-ts 工作树运行，工作树已删除；脚本提交按登记提交 eb9d34c 推定。
     status: complete
     synthetic: none
     snapshot_date: '2026-11-09'
@@ -521,6 +581,21 @@
         duration_hours: 25.79
         duration_basis: clip duration (segment span, or the whole file)
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: eb9d34c20a1c5ef0c690dad6db3ba659b03ce28c
+      script: scripts/ts_robust/build_ts_scene_pool.py
+      command: python scripts/ts_robust/build_ts_scene_pool.py --output-dir <aidc_data>/datasets/ts_scene_pool/versions/es-solo-20261109 --version es-solo-20261109 --zh 0 --en 0 --es 30000 --neighbors <aidc_data>/datasets/ts_scene_pool/source/speaker-neighbors-es-accents-20261109/neighbors.json --solo --twin-share 0.3 && python scripts/ts_robust/qc_ts_scene_pool.py --dir <aidc_data>/datasets/ts_scene_pool/versions/es-solo-20261109 --split es --files
+      seed: 20261016
+      determinism: exact
+      qc: datasets/ts_scene_pool/versions/es-solo-20261109/qc.json
+      origin: reconstructed
+      evidence:
+      - 'catalog/ts_scene_pool_es.yaml:476 (HEAD); 首次登记 eb9d34c 2026-11-09 feat: build and register Spanish TS scene pools (#178)'
+      - /workspace/workspace/mingdong/data/amphiondata/es-data-20261108/scripts/scenes.sh（五个池的参数）
+      - /workspace/data/datasets/ts_scene_pool/versions/es-solo-20261109/report.json 条数 = 30000
+      - eb9d34c 2026-11-09 build and register Spanish TS scene pools (#178)
+      note: 近邻表先由 speaker_neighbors.py --es-accents（GPU，ERes2NetV2）生成，重跑场景池前固定 neighbors.json。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：scenes.sh 在 adc-es-ts 工作树运行，工作树已删除；脚本提交按登记提交 eb9d34c 推定。
     status: complete
     synthetic: none
     snapshot_date: '2026-11-09'

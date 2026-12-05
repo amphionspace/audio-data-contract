@@ -189,6 +189,19 @@
         duration_hours: 268.0
         duration_basis: clip duration (segment span, or the whole file)
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: 9ccd9a5a331ba7d103f7c5e5292de1b0bf82db5b
+      script: scripts/ts_robust/build_interference_pool_v3.py
+      command: python scripts/ts_robust/build_interference_pool_v3.py
+      seed: null
+      determinism: exact
+      origin: reconstructed
+      evidence:
+      - 'catalog/ts_interference_pool.yaml:132 (HEAD); 首次登记 9ccd9a5 2026-10-18 feat: serve the interference pool''s Emilia2 clips from the Lance relea'
+      - scripts/ts_robust/build_interference_pool_v3.py:11-14 (docstring 命令)
+      - 9ccd9a5 2026-10-18 serve the interference pool's Emilia2 clips from the Lance release
+      note: 脚本不带参数；之后用 register_records_pool.py 登记（docstring 里有命令）。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：输入路径写死在脚本里；没有运行日志。
     status: complete
     synthetic: none
     snapshot_date: '2026-10-18'
@@ -286,6 +299,19 @@
         duration_hours: 225.2
         duration_basis: clip duration (segment span, or the whole file)
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: 6d332b919a91ab574fb2e638a0ffbe923b98a78e
+      script: scripts/ts_robust/build_interference_pool.py
+      command: python scripts/ts_robust/build_interference_pool.py --output-dir <aidc_data>/datasets/ts_interference_pool/versions/es-v2-20261110 --languages es --version es-v2-20261110
+      seed: 20261016
+      determinism: exact
+      origin: reconstructed
+      evidence:
+      - 'catalog/ts_interference_pool.yaml:255 (HEAD); 首次登记 6d332b9 2026-11-10 fix: use unlabelled Common Voice es speakers as Spanish interferers'
+      - catalog 描述末句 "生成脚本 scripts/ts_robust/build_interference_pool.py --languages es --version es-v2-20261110"
+      - 6d332b9 2026-11-10 use unlabelled Common Voice es speakers as Spanish interferers
+      note: 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：--workers 取默认 12，没有运行记录；描述说"es-v1 的全部 112,000 条不变"，是否复用 es-v1 输出还是重算未知。
     status: complete
     synthetic: none
     snapshot_date: '2026-11-10'
@@ -384,6 +410,19 @@
         duration_hours: 46.9
         duration_basis: clip duration (segment span, or the whole file)
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: 1d5d4da932ddf283250bbfaf30c6e8276aaf5ff0
+      script: scripts/ts_robust/build_interference_pool.py
+      command: CUDA_VISIBLE_DEVICES=4 python scripts/ts_robust/build_interference_pool.py --output-dir <aidc_data>/datasets/ts_interference_pool/versions/ar-v1-20261129 --languages ar --version ar-v1-20261129 --voice-check <aidc_data>/datasets/ts_scene_pool/source/ar-voice-identities-20261128 --device cuda:0 --workers 32
+      seed: 20261016
+      determinism: statistical
+      origin: reconstructed
+      evidence:
+      - 'catalog/ts_interference_pool.yaml:351 (HEAD); 首次登记 1d5d4da 2026-11-28 feat: register Arabic TS-ASR scene, 1spk, interference and babble pool'
+      - scripts/run_records/ar-ts-train-20261129/scripts/interference.sh
+      - /workspace/workspace/mingdong/data/amphiondata/ar-ts-train-20261129/logs/interference.log
+      note: 用 GPU 声纹（ERes2NetV2）逐条核对与目标、评测说话人的余弦，阈值边缘的片段重跑可能不同。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：脚本提交按登记提交 1d5d4da 推定。
     status: complete
     synthetic: none
     snapshot_date: '2026-11-29'

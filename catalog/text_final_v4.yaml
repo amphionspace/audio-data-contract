@@ -690,6 +690,20 @@
         duration_basis: window duration (ref.duration)
         final_v4_changed_records: 659
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: 4d0dc1e4b497be8a3a54ff23c4ca9ad47749ec0b
+      script: scripts/text_final/build_v4.py
+      command: python -I scripts/text_final/build_v4.py --catalog catalog --out-yaml catalog/text_final_v4.yaml --review-dir /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/v4/review --workers 12
+      seed: null
+      determinism: exact
+      origin: reconstructed
+      evidence:
+      - 'catalog/text_final_v4.yaml:3348 (HEAD); 首次登记 afb87f3 2026-11-27 chore: register placeholders for the training-text final v4 (Arabic nu'
+      - /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/v4/README.md（结论、规则、重建说明；rebuild-20261127d / 20261128h）
+      - afb87f3 占位 → 7ce438c 登记 → 4d0dc1e 第一次原位修正 → 76cd46a 第二次原位修正（git show --stat）
+      - provenance.record_correction（catalog/text_final_v4.yaml）记录被替换文件的 sha256
+      note: 规则 9（中文数字写成阿拉伯数字，zh_numbers.py，需 cn2an==0.5.24）；起点是该来源最新的中文终版（见 provenance.source）。版本先占位、再全量构建，之后 11-27 / 11-28 两轮在原位修正（版本名不变），提交取最后一轮修正所在的提交。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：原位修正后目录里留下的是最后一次重建（rebuild-20261128h）；该次重建用的是 76cd46a 之后的工作区还是 76cd46a 本身，没有记录。
     synthetic: none
     snapshot_date: '2026-11-27'
     description: alimeeting_sdm@allspk-asr-v1-20261103 的训练文本终版 v4：在 alimeeting_sdm@allspk-asr-v1-20261103-final-v1-20261120 上补做数字写成阿拉伯数字（规则 9，zh-num-v1）659 条，value 1,877 处、time 138 处、percent 111 处、date 108 处、digits 57 处、latin 18 处、decimal 3 处，按 audio-data-contract docs/reference/training-text.md（v4）。同一行里的场景文本和热词列表一起改；其余字段、录音清单和音频照旧，引用起点版本的产物。
@@ -790,6 +804,20 @@
         duration_hours: 2.86
         duration_basis: mixture duration (ref.duration)
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: 4d0dc1e4b497be8a3a54ff23c4ca9ad47749ec0b
+      script: scripts/text_final/build_v4.py
+      command: python -I scripts/text_final/build_v4.py --catalog catalog --out-yaml catalog/text_final_v4.yaml --review-dir /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/v4/review --workers 12
+      seed: null
+      determinism: exact
+      origin: reconstructed
+      evidence:
+      - 'catalog/text_final_v4.yaml:3535 (HEAD); 首次登记 afb87f3 2026-11-27 chore: register placeholders for the training-text final v4 (Arabic nu'
+      - /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/v4/README.md（结论、规则、重建说明；rebuild-20261127d / 20261128h）
+      - afb87f3 占位 → 7ce438c 登记 → 4d0dc1e 第一次原位修正 → 76cd46a 第二次原位修正（git show --stat）
+      - provenance.record_correction（catalog/text_final_v4.yaml）记录被替换文件的 sha256
+      note: 规则 9（中文数字写成阿拉伯数字，zh_numbers.py，需 cn2an==0.5.24）；起点是该来源最新的中文终版（见 provenance.source）。版本先占位、再全量构建，之后 11-27 / 11-28 两轮在原位修正（版本名不变），提交取最后一轮修正所在的提交。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：原位修正后目录里留下的是最后一次重建（rebuild-20261128h）；该次重建用的是 76cd46a 之后的工作区还是 76cd46a 本身，没有记录。
     synthetic: none
     snapshot_date: '2026-11-27'
     description: alimeeting_sdm@allspk-ts-v1-20261104 的训练文本终版 v4：在 alimeeting_sdm@allspk-ts-v1-20261104-final-v1-20261120 上补做数字写成阿拉伯数字（规则 9，zh-num-v1）447 条，value 920 处、time 79 处、percent 47 处、date 39 处、digits 22 处、latin 8 处、decimal 1 处，按 audio-data-contract docs/reference/training-text.md（v4）。同一行里的场景文本和热词列表一起改；其余字段、录音清单和音频照旧，引用起点版本的产物。
@@ -1242,6 +1270,20 @@
         duration_hours: 1.48
         duration_basis: clip duration (segment span, or the whole file)
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: 7ce438c6c1abcd3ba2a8bf807147a332227fe7cb
+      script: scripts/text_final/build_v4.py
+      command: python -I scripts/text_final/build_v4.py --catalog catalog --out-yaml catalog/text_final_v4.yaml --review-dir /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/v4/review --workers 12
+      seed: null
+      determinism: exact
+      origin: reconstructed
+      evidence:
+      - 'catalog/text_final_v4.yaml:1110 (HEAD); 首次登记 afb87f3 2026-11-27 chore: register placeholders for the training-text final v4 (Arabic nu'
+      - /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/v4/README.md（结论、规则、重建说明；rebuild-20261127d / 20261128h）
+      - afb87f3 占位 → 7ce438c 登记 → 4d0dc1e 第一次原位修正 → 76cd46a 第二次原位修正（git show --stat）
+      - 无 record_correction：按 7ce438c 的脚本构建，后两个修正提交未改它
+      note: 规则 9（中文数字写成阿拉伯数字，zh_numbers.py，需 cn2an==0.5.24）；起点是该来源最新的中文终版（见 provenance.source）。版本先占位、再全量构建，之后 11-27 / 11-28 两轮在原位修正（版本名不变），提交取最后一轮修正所在的提交。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：原位修正后目录里留下的是最后一次重建（rebuild-20261128h）；该次重建用的是 76cd46a 之后的工作区还是 76cd46a 本身，没有记录。；该版本没有 record_correction，说明两轮修正都没改它；但没有逐文件核对，所以提交取 7ce438c 的脚本（76cd46a 也可能产出同样内容）。
     synthetic: none
     snapshot_date: '2026-11-27'
     description: asr_distant_talk_pool@v1-20261102 的训练文本终版 v4：在 asr_distant_talk_pool@v1-20261102-final-v1-20261120 上补做数字写成阿拉伯数字（规则 9，zh-num-v1）294 条，value 251 处、digits 90 处、latin 57 处、date 49 处、time 23 处、percent 10 处、decimal 6 处，按 audio-data-contract docs/reference/training-text.md（v4）。同一行里的场景文本和热词列表一起改；其余字段、录音清单和音频照旧，引用起点版本的产物。
@@ -1673,6 +1715,20 @@
         duration_basis: clip duration (segment span, or the whole file)
         final_v4_changed_records: 16010
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: 76cd46a4983659ec2c5fb86a483c0220efbeaa63
+      script: scripts/text_final/build_v4.py
+      command: python -I scripts/text_final/build_v4.py --catalog catalog --out-yaml catalog/text_final_v4.yaml --review-dir /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/v4/review --workers 12
+      seed: null
+      determinism: exact
+      origin: reconstructed
+      evidence:
+      - 'catalog/text_final_v4.yaml:1623 (HEAD); 首次登记 afb87f3 2026-11-27 chore: register placeholders for the training-text final v4 (Arabic nu'
+      - /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/v4/README.md（结论、规则、重建说明；rebuild-20261127d / 20261128h）
+      - afb87f3 占位 → 7ce438c 登记 → 4d0dc1e 第一次原位修正 → 76cd46a 第二次原位修正（git show --stat）
+      - provenance.record_correction（catalog/text_final_v4.yaml）记录被替换文件的 sha256
+      note: 规则 9（中文数字写成阿拉伯数字，zh_numbers.py，需 cn2an==0.5.24）；起点是该来源最新的中文终版（见 provenance.source）。版本先占位、再全量构建，之后 11-27 / 11-28 两轮在原位修正（版本名不变），提交取最后一轮修正所在的提交。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：原位修正后目录里留下的是最后一次重建（rebuild-20261128h）；该次重建用的是 76cd46a 之后的工作区还是 76cd46a 本身，没有记录。
     synthetic: none
     snapshot_date: '2026-11-28'
     description: ts_scene_pool@xsession-near-20261023-punchw-20261102 的训练文本终版 v4：在 ts_scene_pool@xsession-near-20261023-punchw-20261102-final-v1-20261120 上补做数字写成阿拉伯数字（规则 9，zh-num-v1）16,010 条，value 10,418 处、digits 5,294 处、date 3,543 处、time 176 处、percent 55 处、decimal 1 处；其中 2,509 条只改了热词（热词表里不在 target 中的词各自按规则 9 转换），按 audio-data-contract docs/reference/training-text.md（v4）。同一行里的场景文本跟着 target 改，热词表的词各自转换（原样出现在 target 里的不动）；其余字段、录音清单和音频照旧，引用起点版本的产物。
@@ -1748,6 +1804,20 @@
         duration_basis: clip duration (segment span, or the whole file)
         final_v4_changed_records: 6021
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: 76cd46a4983659ec2c5fb86a483c0220efbeaa63
+      script: scripts/text_final/build_v4.py
+      command: python -I scripts/text_final/build_v4.py --catalog catalog --out-yaml catalog/text_final_v4.yaml --review-dir /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/v4/review --workers 12
+      seed: null
+      determinism: exact
+      origin: reconstructed
+      evidence:
+      - 'catalog/text_final_v4.yaml:1698 (HEAD); 首次登记 afb87f3 2026-11-27 chore: register placeholders for the training-text final v4 (Arabic nu'
+      - /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/v4/README.md（结论、规则、重建说明；rebuild-20261127d / 20261128h）
+      - afb87f3 占位 → 7ce438c 登记 → 4d0dc1e 第一次原位修正 → 76cd46a 第二次原位修正（git show --stat）
+      - provenance.record_correction（catalog/text_final_v4.yaml）记录被替换文件的 sha256
+      note: 规则 9（中文数字写成阿拉伯数字，zh_numbers.py，需 cn2an==0.5.24）；起点是该来源最新的中文终版（见 provenance.source）。版本先占位、再全量构建，之后 11-27 / 11-28 两轮在原位修正（版本名不变），提交取最后一轮修正所在的提交。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：原位修正后目录里留下的是最后一次重建（rebuild-20261128h）；该次重建用的是 76cd46a 之后的工作区还是 76cd46a 本身，没有记录。
     synthetic: none
     snapshot_date: '2026-11-28'
     description: ts_scene_pool@xsession-alt-twins-20261024-punchw-20261102 的训练文本终版 v4：在 ts_scene_pool@xsession-alt-twins-20261024-punchw-20261102-final-v1-20261120 上补做数字写成阿拉伯数字（规则 9，zh-num-v1）6,021 条，value 3,207 处、digits 1,432 处、date 930 处、time 49 处、percent 10 处、decimal 1 处；其中 1,493 条只改了热词（热词表里不在 target 中的词各自按规则 9 转换），按 audio-data-contract docs/reference/training-text.md（v4）。同一行里的场景文本跟着 target 改，热词表的词各自转换（原样出现在 target 里的不动）；其余字段、录音清单和音频照旧，引用起点版本的产物。
@@ -1823,6 +1893,20 @@
         duration_basis: clip duration (segment span, or the whole file)
         final_v4_changed_records: 3139
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: 76cd46a4983659ec2c5fb86a483c0220efbeaa63
+      script: scripts/text_final/build_v4.py
+      command: python -I scripts/text_final/build_v4.py --catalog catalog --out-yaml catalog/text_final_v4.yaml --review-dir /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/v4/review --workers 12
+      seed: null
+      determinism: exact
+      origin: reconstructed
+      evidence:
+      - 'catalog/text_final_v4.yaml:1773 (HEAD); 首次登记 afb87f3 2026-11-27 chore: register placeholders for the training-text final v4 (Arabic nu'
+      - /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/v4/README.md（结论、规则、重建说明；rebuild-20261127d / 20261128h）
+      - afb87f3 占位 → 7ce438c 登记 → 4d0dc1e 第一次原位修正 → 76cd46a 第二次原位修正（git show --stat）
+      - provenance.record_correction（catalog/text_final_v4.yaml）记录被替换文件的 sha256
+      note: 规则 9（中文数字写成阿拉伯数字，zh_numbers.py，需 cn2an==0.5.24）；起点是该来源最新的中文终版（见 provenance.source）。版本先占位、再全量构建，之后 11-27 / 11-28 两轮在原位修正（版本名不变），提交取最后一轮修正所在的提交。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：原位修正后目录里留下的是最后一次重建（rebuild-20261128h）；该次重建用的是 76cd46a 之后的工作区还是 76cd46a 本身，没有记录。
     synthetic: none
     snapshot_date: '2026-11-28'
     description: ts_scene_pool@xsession-hard-20261023-punchw-20261102 的训练文本终版 v4：在 ts_scene_pool@xsession-hard-20261023-punchw-20261102-final-v1-20261120 上补做数字写成阿拉伯数字（规则 9，zh-num-v1）3,139 条，value 1,399 处、digits 682 处、date 433 处、time 21 处、percent 6 处；其中 1,111 条只改了热词（热词表里不在 target 中的词各自按规则 9 转换），按 audio-data-contract docs/reference/training-text.md（v4）。同一行里的场景文本跟着 target 改，热词表的词各自转换（原样出现在 target 里的不动）；其余字段、录音清单和音频照旧，引用起点版本的产物。
@@ -1898,6 +1982,20 @@
         duration_basis: clip duration (segment span, or the whole file)
         final_v4_changed_records: 3136
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: 76cd46a4983659ec2c5fb86a483c0220efbeaa63
+      script: scripts/text_final/build_v4.py
+      command: python -I scripts/text_final/build_v4.py --catalog catalog --out-yaml catalog/text_final_v4.yaml --review-dir /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/v4/review --workers 12
+      seed: null
+      determinism: exact
+      origin: reconstructed
+      evidence:
+      - 'catalog/text_final_v4.yaml:1848 (HEAD); 首次登记 afb87f3 2026-11-27 chore: register placeholders for the training-text final v4 (Arabic nu'
+      - /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/v4/README.md（结论、规则、重建说明；rebuild-20261127d / 20261128h）
+      - afb87f3 占位 → 7ce438c 登记 → 4d0dc1e 第一次原位修正 → 76cd46a 第二次原位修正（git show --stat）
+      - provenance.record_correction（catalog/text_final_v4.yaml）记录被替换文件的 sha256
+      note: 规则 9（中文数字写成阿拉伯数字，zh_numbers.py，需 cn2an==0.5.24）；起点是该来源最新的中文终版（见 provenance.source）。版本先占位、再全量构建，之后 11-27 / 11-28 两轮在原位修正（版本名不变），提交取最后一轮修正所在的提交。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：原位修正后目录里留下的是最后一次重建（rebuild-20261128h）；该次重建用的是 76cd46a 之后的工作区还是 76cd46a 本身，没有记录。
     synthetic: none
     snapshot_date: '2026-11-28'
     description: ts_scene_pool@xsession-handover-20261023-punchw-20261102 的训练文本终版 v4：在 ts_scene_pool@xsession-handover-20261023-punchw-20261102-final-v1-20261120 上补做数字写成阿拉伯数字（规则 9，zh-num-v1）3,136 条，value 1,947 处、digits 967 处、date 701 处、time 56 处、percent 7 处；其中 170 条只改了热词（热词表里不在 target 中的词各自按规则 9 转换），按 audio-data-contract docs/reference/training-text.md（v4）。同一行里的场景文本跟着 target 改，热词表的词各自转换（原样出现在 target 里的不动）；其余字段、录音清单和音频照旧，引用起点版本的产物。
@@ -2003,6 +2101,20 @@
         final_v2_changed_records: 5
         final_v4_changed_records: 4260
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: 76cd46a4983659ec2c5fb86a483c0220efbeaa63
+      script: scripts/text_final/build_v4.py
+      command: python -I scripts/text_final/build_v4.py --catalog catalog --out-yaml catalog/text_final_v4.yaml --review-dir /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/v4/review --workers 12
+      seed: null
+      determinism: exact
+      origin: reconstructed
+      evidence:
+      - 'catalog/text_final_v4.yaml:1923 (HEAD); 首次登记 afb87f3 2026-11-27 chore: register placeholders for the training-text final v4 (Arabic nu'
+      - /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/v4/README.md（结论、规则、重建说明；rebuild-20261127d / 20261128h）
+      - afb87f3 占位 → 7ce438c 登记 → 4d0dc1e 第一次原位修正 → 76cd46a 第二次原位修正（git show --stat）
+      - provenance.record_correction（catalog/text_final_v4.yaml）记录被替换文件的 sha256
+      note: 规则 9（中文数字写成阿拉伯数字，zh_numbers.py，需 cn2an==0.5.24）；起点是该来源最新的中文终版（见 provenance.source）。版本先占位、再全量构建，之后 11-27 / 11-28 两轮在原位修正（版本名不变），提交取最后一轮修正所在的提交。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：原位修正后目录里留下的是最后一次重建（rebuild-20261128h）；该次重建用的是 76cd46a 之后的工作区还是 76cd46a 本身，没有记录。
     synthetic: none
     snapshot_date: '2026-11-28'
     description: ts_scene_pool@hard-20261016-punchw-20261102 的训练文本终版 v4：在 ts_scene_pool@hard-20261016-punchw-20261102-final-v2-20261123 上补做数字写成阿拉伯数字（规则 9，zh-num-v1）4,260 条，value 1,677 处、digits 622 处、decimal 415 处、date 248 处、percent 117 处、latin 75 处、time 63 处；其中 1,405 条只改了热词（热词表里不在 target 中的词各自按规则 9 转换），按 audio-data-contract docs/reference/training-text.md（v4）。同一行里的场景文本跟着 target 改，热词表的词各自转换（原样出现在 target 里的不动）；其余字段、录音清单和音频照旧，引用起点版本的产物。
@@ -3319,6 +3431,20 @@
         final_v2_changed_records: 73
         final_v4_changed_records: 1887
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: 76cd46a4983659ec2c5fb86a483c0220efbeaa63
+      script: scripts/text_final/build_v4.py
+      command: python -I scripts/text_final/build_v4.py --catalog catalog --out-yaml catalog/text_final_v4.yaml --review-dir /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/v4/review --workers 12
+      seed: null
+      determinism: exact
+      origin: reconstructed
+      evidence:
+      - 'catalog/text_final_v4.yaml:3348 (HEAD); 首次登记 afb87f3 2026-11-27 chore: register placeholders for the training-text final v4 (Arabic nu'
+      - /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/v4/README.md（结论、规则、重建说明；rebuild-20261127d / 20261128h）
+      - afb87f3 占位 → 7ce438c 登记 → 4d0dc1e 第一次原位修正 → 76cd46a 第二次原位修正（git show --stat）
+      - provenance.record_correction（catalog/text_final_v4.yaml）记录被替换文件的 sha256
+      note: 规则 9（中文数字写成阿拉伯数字，zh_numbers.py，需 cn2an==0.5.24）；起点是该来源最新的中文终版（见 provenance.source）。版本先占位、再全量构建，之后 11-27 / 11-28 两轮在原位修正（版本名不变），提交取最后一轮修正所在的提交。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：原位修正后目录里留下的是最后一次重建（rebuild-20261128h）；该次重建用的是 76cd46a 之后的工作区还是 76cd46a 本身，没有记录。
     synthetic: none
     snapshot_date: '2026-11-28'
     description: magicdata_ramc@allspk-asr-v1-20261103 的训练文本终版 v4：在 magicdata_ramc@allspk-asr-v1-20261103-final-v2-20261123 上补做数字写成阿拉伯数字（规则 9，zh-num-v1）1,887 条，value 2,432 处、digits 739 处、date 647 处、latin 409 处、time 217 处、percent 73 处、decimal 45 处，按 audio-data-contract docs/reference/training-text.md（v4）。同一行里的场景文本跟着 target 改，热词表的词各自转换（原样出现在 target 里的不动）；其余字段、录音清单和音频照旧，引用起点版本的产物。
@@ -3402,6 +3528,20 @@
         final_v2_changed_records: 156
         final_v4_changed_records: 783
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: 76cd46a4983659ec2c5fb86a483c0220efbeaa63
+      script: scripts/text_final/build_v4.py
+      command: python -I scripts/text_final/build_v4.py --catalog catalog --out-yaml catalog/text_final_v4.yaml --review-dir /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/v4/review --workers 12
+      seed: null
+      determinism: exact
+      origin: reconstructed
+      evidence:
+      - 'catalog/text_final_v4.yaml:3348 (HEAD); 首次登记 afb87f3 2026-11-27 chore: register placeholders for the training-text final v4 (Arabic nu'
+      - /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/v4/README.md（结论、规则、重建说明；rebuild-20261127d / 20261128h）
+      - afb87f3 占位 → 7ce438c 登记 → 4d0dc1e 第一次原位修正 → 76cd46a 第二次原位修正（git show --stat）
+      - provenance.record_correction（catalog/text_final_v4.yaml）记录被替换文件的 sha256
+      note: 规则 9（中文数字写成阿拉伯数字，zh_numbers.py，需 cn2an==0.5.24）；起点是该来源最新的中文终版（见 provenance.source）。版本先占位、再全量构建，之后 11-27 / 11-28 两轮在原位修正（版本名不变），提交取最后一轮修正所在的提交。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：原位修正后目录里留下的是最后一次重建（rebuild-20261128h）；该次重建用的是 76cd46a 之后的工作区还是 76cd46a 本身，没有记录。
     synthetic: none
     snapshot_date: '2026-11-28'
     description: aishell4@allspk-asr-v1-20261103 的训练文本终版 v4：在 aishell4@allspk-asr-v1-20261103-final-v2-20261123 上补做数字写成阿拉伯数字（规则 9，zh-num-v1）783 条，digits 966 处、value 962 处、percent 80 处、latin 59 处、date 50 处、time 30 处、decimal 1 处，按 audio-data-contract docs/reference/training-text.md（v4）。同一行里的场景文本跟着 target 改，热词表的词各自转换（原样出现在 target 里的不动）；其余字段、录音清单和音频照旧，引用起点版本的产物。
@@ -3505,6 +3645,20 @@
         duration_basis: mixture duration (ref.duration)
         zhen_fix_changed_records: 0
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: 76cd46a4983659ec2c5fb86a483c0220efbeaa63
+      script: scripts/text_final/build_v4.py
+      command: python -I scripts/text_final/build_v4.py --catalog catalog --out-yaml catalog/text_final_v4.yaml --review-dir /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/v4/review --workers 12
+      seed: null
+      determinism: exact
+      origin: reconstructed
+      evidence:
+      - 'catalog/text_final_v4.yaml:3535 (HEAD); 首次登记 afb87f3 2026-11-27 chore: register placeholders for the training-text final v4 (Arabic nu'
+      - /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/v4/README.md（结论、规则、重建说明；rebuild-20261127d / 20261128h）
+      - afb87f3 占位 → 7ce438c 登记 → 4d0dc1e 第一次原位修正 → 76cd46a 第二次原位修正（git show --stat）
+      - provenance.record_correction（catalog/text_final_v4.yaml）记录被替换文件的 sha256
+      note: 规则 9（中文数字写成阿拉伯数字，zh_numbers.py，需 cn2an==0.5.24）；起点是该来源最新的中文终版（见 provenance.source）。版本先占位、再全量构建，之后 11-27 / 11-28 两轮在原位修正（版本名不变），提交取最后一轮修正所在的提交。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：原位修正后目录里留下的是最后一次重建（rebuild-20261128h）；该次重建用的是 76cd46a 之后的工作区还是 76cd46a 本身，没有记录。
     synthetic: none
     snapshot_date: '2026-11-28'
     description: magicdata_ramc@allspk-ts-v1-20261104 的训练文本终版 v4：在 magicdata_ramc@allspk-ts-v1-20261104-final-v2-20261123 上补做数字写成阿拉伯数字（规则 9，zh-num-v1）1,204 条，value 1,311 处、digits 420 处、date 393 处、latin 252 处、time 147 处、percent 41 处、decimal 23 处，按 audio-data-contract docs/reference/training-text.md（v4）。同一行里的场景文本跟着 target 改，热词表的词各自转换（原样出现在 target 里的不动）；其余字段、录音清单和音频照旧，引用起点版本的产物。
@@ -3612,6 +3766,20 @@
         duration_hours: 40.78
         duration_basis: mixture duration (ref.duration)
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: 76cd46a4983659ec2c5fb86a483c0220efbeaa63
+      script: scripts/text_final/build_v4.py
+      command: python -I scripts/text_final/build_v4.py --catalog catalog --out-yaml catalog/text_final_v4.yaml --review-dir /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/v4/review --workers 12
+      seed: null
+      determinism: exact
+      origin: reconstructed
+      evidence:
+      - 'catalog/text_final_v4.yaml:3535 (HEAD); 首次登记 afb87f3 2026-11-27 chore: register placeholders for the training-text final v4 (Arabic nu'
+      - /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/v4/README.md（结论、规则、重建说明；rebuild-20261127d / 20261128h）
+      - afb87f3 占位 → 7ce438c 登记 → 4d0dc1e 第一次原位修正 → 76cd46a 第二次原位修正（git show --stat）
+      - provenance.record_correction（catalog/text_final_v4.yaml）记录被替换文件的 sha256
+      note: 规则 9（中文数字写成阿拉伯数字，zh_numbers.py，需 cn2an==0.5.24）；起点是该来源最新的中文终版（见 provenance.source）。版本先占位、再全量构建，之后 11-27 / 11-28 两轮在原位修正（版本名不变），提交取最后一轮修正所在的提交。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：原位修正后目录里留下的是最后一次重建（rebuild-20261128h）；该次重建用的是 76cd46a 之后的工作区还是 76cd46a 本身，没有记录。
     synthetic: none
     snapshot_date: '2026-11-28'
     description: aishell4@allspk-ts-v1-20261104 的训练文本终版 v4：在 aishell4@allspk-ts-v1-20261104-final-v2-20261123 上补做数字写成阿拉伯数字（规则 9，zh-num-v1）431 条，value 299 处、digits 221 处、percent 34 处、latin 27 处、date 21 处、time 11 处，按 audio-data-contract docs/reference/training-text.md（v4）。同一行里的场景文本跟着 target 改，热词表的词各自转换（原样出现在 target 里的不动）；其余字段、录音清单和音频照旧，引用起点版本的产物。
@@ -3916,6 +4084,20 @@
         final_v2_changed_records: 49
         final_v4_changed_records: 39709
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: 76cd46a4983659ec2c5fb86a483c0220efbeaa63
+      script: scripts/text_final/build_v4.py
+      command: python -I scripts/text_final/build_v4.py --catalog catalog --out-yaml catalog/text_final_v4.yaml --review-dir /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/v4/review --workers 12
+      seed: null
+      determinism: exact
+      origin: reconstructed
+      evidence:
+      - 'catalog/text_final_v4.yaml:3835 (HEAD); 首次登记 afb87f3 2026-11-27 chore: register placeholders for the training-text final v4 (Arabic nu'
+      - /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/v4/README.md（结论、规则、重建说明；rebuild-20261127d / 20261128h）
+      - afb87f3 占位 → 7ce438c 登记 → 4d0dc1e 第一次原位修正 → 76cd46a 第二次原位修正（git show --stat）
+      - provenance.record_correction（catalog/text_final_v4.yaml）记录被替换文件的 sha256
+      note: 规则 9（中文数字写成阿拉伯数字，zh_numbers.py，需 cn2an==0.5.24）；起点是该来源最新的中文终版（见 provenance.source）。版本先占位、再全量构建，之后 11-27 / 11-28 两轮在原位修正（版本名不变），提交取最后一轮修正所在的提交。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：原位修正后目录里留下的是最后一次重建（rebuild-20261128h）；该次重建用的是 76cd46a 之后的工作区还是 76cd46a 本身，没有记录。
     synthetic: none
     snapshot_date: '2026-11-28'
     description: ts_scene_pool@multi-20261017-punchw-20261102 的训练文本终版 v4：在 ts_scene_pool@multi-20261017-punchw-20261102-final-v2-20261123 上补做数字写成阿拉伯数字（规则 9，zh-num-v1）39,709 条，value 25,653 处、digits 9,892 处、decimal 5,777 处、date 4,253 处、percent 2,128 处、latin 1,524 处、time 621 处；其中 3,109 条只改了热词（热词表里不在 target 中的词各自按规则 9 转换），按 audio-data-contract docs/reference/training-text.md（v4）。同一行里的场景文本跟着 target 改，热词表的词各自转换（原样出现在 target 里的不动）；其余字段、录音清单和音频照旧，引用起点版本的产物。
@@ -4022,6 +4204,20 @@
         final_v2_changed_records: 24
         final_v4_changed_records: 21041
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: 76cd46a4983659ec2c5fb86a483c0220efbeaa63
+      script: scripts/text_final/build_v4.py
+      command: python -I scripts/text_final/build_v4.py --catalog catalog --out-yaml catalog/text_final_v4.yaml --review-dir /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/v4/review --workers 12
+      seed: null
+      determinism: exact
+      origin: reconstructed
+      evidence:
+      - 'catalog/text_final_v4.yaml:3941 (HEAD); 首次登记 afb87f3 2026-11-27 chore: register placeholders for the training-text final v4 (Arabic nu'
+      - /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/v4/README.md（结论、规则、重建说明；rebuild-20261127d / 20261128h）
+      - afb87f3 占位 → 7ce438c 登记 → 4d0dc1e 第一次原位修正 → 76cd46a 第二次原位修正（git show --stat）
+      - provenance.record_correction（catalog/text_final_v4.yaml）记录被替换文件的 sha256
+      note: 规则 9（中文数字写成阿拉伯数字，zh_numbers.py，需 cn2an==0.5.24）；起点是该来源最新的中文终版（见 provenance.source）。版本先占位、再全量构建，之后 11-27 / 11-28 两轮在原位修正（版本名不变），提交取最后一轮修正所在的提交。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：原位修正后目录里留下的是最后一次重建（rebuild-20261128h）；该次重建用的是 76cd46a 之后的工作区还是 76cd46a 本身，没有记录。
     synthetic: none
     snapshot_date: '2026-11-28'
     description: ts_scene_pool@alt-twins-20261024-punchw-20261102 的训练文本终版 v4：在 ts_scene_pool@alt-twins-20261024-punchw-20261102-final-v2-20261123 上补做数字写成阿拉伯数字（规则 9，zh-num-v1）21,041 条，value 9,808 处、digits 3,737 处、decimal 2,542 处、date 1,648 处、percent 728 处、latin 529 处、time 386 处；其中 4,004 条只改了热词（热词表里不在 target 中的词各自按规则 9 转换），按 audio-data-contract docs/reference/training-text.md（v4）。同一行里的场景文本跟着 target 改，热词表的词各自转换（原样出现在 target 里的不动）；其余字段、录音清单和音频照旧，引用起点版本的产物。
@@ -4127,6 +4323,20 @@
         final_v2_changed_records: 4
         final_v4_changed_records: 5726
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: 76cd46a4983659ec2c5fb86a483c0220efbeaa63
+      script: scripts/text_final/build_v4.py
+      command: python -I scripts/text_final/build_v4.py --catalog catalog --out-yaml catalog/text_final_v4.yaml --review-dir /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/v4/review --workers 12
+      seed: null
+      determinism: exact
+      origin: reconstructed
+      evidence:
+      - 'catalog/text_final_v4.yaml:4047 (HEAD); 首次登记 afb87f3 2026-11-27 chore: register placeholders for the training-text final v4 (Arabic nu'
+      - /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/v4/README.md（结论、规则、重建说明；rebuild-20261127d / 20261128h）
+      - afb87f3 占位 → 7ce438c 登记 → 4d0dc1e 第一次原位修正 → 76cd46a 第二次原位修正（git show --stat）
+      - provenance.record_correction（catalog/text_final_v4.yaml）记录被替换文件的 sha256
+      note: 规则 9（中文数字写成阿拉伯数字，zh_numbers.py，需 cn2an==0.5.24）；起点是该来源最新的中文终版（见 provenance.source）。版本先占位、再全量构建，之后 11-27 / 11-28 两轮在原位修正（版本名不变），提交取最后一轮修正所在的提交。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：原位修正后目录里留下的是最后一次重建（rebuild-20261128h）；该次重建用的是 76cd46a 之后的工作区还是 76cd46a 本身，没有记录。
     synthetic: none
     snapshot_date: '2026-11-28'
     description: ts_scene_pool@solo-20261020-punchw-20261102 的训练文本终版 v4：在 ts_scene_pool@solo-20261020-punchw-20261102-final-v2-20261123 上补做数字写成阿拉伯数字（规则 9，zh-num-v1）5,726 条，value 3,035 处、decimal 1,077 处、digits 1,062 处、date 444 处、latin 149 处、percent 126 处、time 103 处；其中 82 条只改了热词（热词表里不在 target 中的词各自按规则 9 转换），按 audio-data-contract docs/reference/training-text.md（v4）。同一行里的场景文本跟着 target 改，热词表的词各自转换（原样出现在 target 里的不动）；其余字段、录音清单和音频照旧，引用起点版本的产物。
@@ -4233,6 +4443,20 @@
         final_v2_changed_records: 8
         final_v4_changed_records: 5160
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: 76cd46a4983659ec2c5fb86a483c0220efbeaa63
+      script: scripts/text_final/build_v4.py
+      command: python -I scripts/text_final/build_v4.py --catalog catalog --out-yaml catalog/text_final_v4.yaml --review-dir /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/v4/review --workers 12
+      seed: null
+      determinism: exact
+      origin: reconstructed
+      evidence:
+      - 'catalog/text_final_v4.yaml:4152 (HEAD); 首次登记 afb87f3 2026-11-27 chore: register placeholders for the training-text final v4 (Arabic nu'
+      - /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/v4/README.md（结论、规则、重建说明；rebuild-20261127d / 20261128h）
+      - afb87f3 占位 → 7ce438c 登记 → 4d0dc1e 第一次原位修正 → 76cd46a 第二次原位修正（git show --stat）
+      - provenance.record_correction（catalog/text_final_v4.yaml）记录被替换文件的 sha256
+      note: 规则 9（中文数字写成阿拉伯数字，zh_numbers.py，需 cn2an==0.5.24）；起点是该来源最新的中文终版（见 provenance.source）。版本先占位、再全量构建，之后 11-27 / 11-28 两轮在原位修正（版本名不变），提交取最后一轮修正所在的提交。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：原位修正后目录里留下的是最后一次重建（rebuild-20261128h）；该次重建用的是 76cd46a 之后的工作区还是 76cd46a 本身，没有记录。
     synthetic: none
     snapshot_date: '2026-11-28'
     description: ts_scene_pool@handover-20261021-punchw-20261102 的训练文本终版 v4：在 ts_scene_pool@handover-20261021-punchw-20261102-final-v2-20261123 上补做数字写成阿拉伯数字（规则 9，zh-num-v1）5,160 条，value 2,797 处、digits 1,024 处、decimal 658 处、date 439 处、percent 228 处、latin 164 处、time 58 处；其中 256 条只改了热词（热词表里不在 target 中的词各自按规则 9 转换），按 audio-data-contract docs/reference/training-text.md（v4）。同一行里的场景文本跟着 target 改，热词表的词各自转换（原样出现在 target 里的不动）；其余字段、录音清单和音频照旧，引用起点版本的产物。
@@ -4310,6 +4534,20 @@
         final_v2_changed_records: 819
         final_v4_changed_records: 7508
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: 76cd46a4983659ec2c5fb86a483c0220efbeaa63
+      script: scripts/text_final/build_v4.py
+      command: python -I scripts/text_final/build_v4.py --catalog catalog --out-yaml catalog/text_final_v4.yaml --review-dir /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/v4/review --workers 12
+      seed: null
+      determinism: exact
+      origin: reconstructed
+      evidence:
+      - 'catalog/text_final_v4.yaml:4258 (HEAD); 首次登记 afb87f3 2026-11-27 chore: register placeholders for the training-text final v4 (Arabic nu'
+      - /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/v4/README.md（结论、规则、重建说明；rebuild-20261127d / 20261128h）
+      - afb87f3 占位 → 7ce438c 登记 → 4d0dc1e 第一次原位修正 → 76cd46a 第二次原位修正（git show --stat）
+      - provenance.record_correction（catalog/text_final_v4.yaml）记录被替换文件的 sha256
+      note: 规则 9（中文数字写成阿拉伯数字，zh_numbers.py，需 cn2an==0.5.24）；起点是该来源最新的中文终版（见 provenance.source）。版本先占位、再全量构建，之后 11-27 / 11-28 两轮在原位修正（版本名不变），提交取最后一轮修正所在的提交。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：原位修正后目录里留下的是最后一次重建（rebuild-20261128h）；该次重建用的是 76cd46a 之后的工作区还是 76cd46a 本身，没有记录。
     synthetic: none
     snapshot_date: '2026-11-28'
     description: ts_scene_pool@magicdata-near-20261023-punchw-20261102 的训练文本终版 v4：在 ts_scene_pool@magicdata-near-20261023-punchw-20261102-final-v2-20261123 上补做数字写成阿拉伯数字（规则 9，zh-num-v1）7,508 条，value 3,667 处、time 2,081 处、digits 200 处、date 128 处、decimal 5 处、percent 3 处；其中 2,154 条只改了热词（热词表里不在 target 中的词各自按规则 9 转换），按 audio-data-contract docs/reference/training-text.md（v4）。同一行里的场景文本跟着 target 改，热词表的词各自转换（原样出现在 target 里的不动）；其余字段、录音清单和音频照旧，引用起点版本的产物。
@@ -4387,6 +4625,20 @@
         final_v2_changed_records: 241
         final_v4_changed_records: 2645
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: 76cd46a4983659ec2c5fb86a483c0220efbeaa63
+      script: scripts/text_final/build_v4.py
+      command: python -I scripts/text_final/build_v4.py --catalog catalog --out-yaml catalog/text_final_v4.yaml --review-dir /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/v4/review --workers 12
+      seed: null
+      determinism: exact
+      origin: reconstructed
+      evidence:
+      - 'catalog/text_final_v4.yaml:4335 (HEAD); 首次登记 afb87f3 2026-11-27 chore: register placeholders for the training-text final v4 (Arabic nu'
+      - /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/v4/README.md（结论、规则、重建说明；rebuild-20261127d / 20261128h）
+      - afb87f3 占位 → 7ce438c 登记 → 4d0dc1e 第一次原位修正 → 76cd46a 第二次原位修正（git show --stat）
+      - provenance.record_correction（catalog/text_final_v4.yaml）记录被替换文件的 sha256
+      note: 规则 9（中文数字写成阿拉伯数字，zh_numbers.py，需 cn2an==0.5.24）；起点是该来源最新的中文终版（见 provenance.source）。版本先占位、再全量构建，之后 11-27 / 11-28 两轮在原位修正（版本名不变），提交取最后一轮修正所在的提交。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：原位修正后目录里留下的是最后一次重建（rebuild-20261128h）；该次重建用的是 76cd46a 之后的工作区还是 76cd46a 本身，没有记录。
     synthetic: none
     snapshot_date: '2026-11-28'
     description: ts_scene_pool@magicdata-alt-twins-20261024-punchw-20261102 的训练文本终版 v4：在 ts_scene_pool@magicdata-alt-twins-20261024-punchw-20261102-final-v2-20261123 上补做数字写成阿拉伯数字（规则 9，zh-num-v1）2,645 条，value 855 处、time 475 处、digits 48 处、date 45 处、percent 3 处、decimal 3 处；其中 1,363 条只改了热词（热词表里不在 target 中的词各自按规则 9 转换），按 audio-data-contract docs/reference/training-text.md（v4）。同一行里的场景文本跟着 target 改，热词表的词各自转换（原样出现在 target 里的不动）；其余字段、录音清单和音频照旧，引用起点版本的产物。
@@ -4463,6 +4715,20 @@
         final_v2_changed_records: 82
         final_v4_changed_records: 1447
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: 76cd46a4983659ec2c5fb86a483c0220efbeaa63
+      script: scripts/text_final/build_v4.py
+      command: python -I scripts/text_final/build_v4.py --catalog catalog --out-yaml catalog/text_final_v4.yaml --review-dir /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/v4/review --workers 12
+      seed: null
+      determinism: exact
+      origin: reconstructed
+      evidence:
+      - 'catalog/text_final_v4.yaml:4412 (HEAD); 首次登记 afb87f3 2026-11-27 chore: register placeholders for the training-text final v4 (Arabic nu'
+      - /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/v4/README.md（结论、规则、重建说明；rebuild-20261127d / 20261128h）
+      - afb87f3 占位 → 7ce438c 登记 → 4d0dc1e 第一次原位修正 → 76cd46a 第二次原位修正（git show --stat）
+      - provenance.record_correction（catalog/text_final_v4.yaml）记录被替换文件的 sha256
+      note: 规则 9（中文数字写成阿拉伯数字，zh_numbers.py，需 cn2an==0.5.24）；起点是该来源最新的中文终版（见 provenance.source）。版本先占位、再全量构建，之后 11-27 / 11-28 两轮在原位修正（版本名不变），提交取最后一轮修正所在的提交。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：原位修正后目录里留下的是最后一次重建（rebuild-20261128h）；该次重建用的是 76cd46a 之后的工作区还是 76cd46a 本身，没有记录。
     synthetic: none
     snapshot_date: '2026-11-28'
     description: ts_scene_pool@magicdata-hard-20261023-punchw-20261102 的训练文本终版 v4：在 ts_scene_pool@magicdata-hard-20261023-punchw-20261102-final-v2-20261123 上补做数字写成阿拉伯数字（规则 9，zh-num-v1）1,447 条，value 371 处、time 194 处、digits 20 处、date 20 处、latin 1 处；其中 901 条只改了热词（热词表里不在 target 中的词各自按规则 9 转换），按 audio-data-contract docs/reference/training-text.md（v4）。同一行里的场景文本跟着 target 改，热词表的词各自转换（原样出现在 target 里的不动）；其余字段、录音清单和音频照旧，引用起点版本的产物。
@@ -4539,6 +4805,20 @@
         final_v2_changed_records: 166
         final_v4_changed_records: 1048
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: 76cd46a4983659ec2c5fb86a483c0220efbeaa63
+      script: scripts/text_final/build_v4.py
+      command: python -I scripts/text_final/build_v4.py --catalog catalog --out-yaml catalog/text_final_v4.yaml --review-dir /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/v4/review --workers 12
+      seed: null
+      determinism: exact
+      origin: reconstructed
+      evidence:
+      - 'catalog/text_final_v4.yaml:4488 (HEAD); 首次登记 afb87f3 2026-11-27 chore: register placeholders for the training-text final v4 (Arabic nu'
+      - /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/v4/README.md（结论、规则、重建说明；rebuild-20261127d / 20261128h）
+      - afb87f3 占位 → 7ce438c 登记 → 4d0dc1e 第一次原位修正 → 76cd46a 第二次原位修正（git show --stat）
+      - provenance.record_correction（catalog/text_final_v4.yaml）记录被替换文件的 sha256
+      note: 规则 9（中文数字写成阿拉伯数字，zh_numbers.py，需 cn2an==0.5.24）；起点是该来源最新的中文终版（见 provenance.source）。版本先占位、再全量构建，之后 11-27 / 11-28 两轮在原位修正（版本名不变），提交取最后一轮修正所在的提交。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：原位修正后目录里留下的是最后一次重建（rebuild-20261128h）；该次重建用的是 76cd46a 之后的工作区还是 76cd46a 本身，没有记录。
     synthetic: none
     snapshot_date: '2026-11-28'
     description: ts_scene_pool@magicdata-handover-20261023-punchw-20261102 的训练文本终版 v4：在 ts_scene_pool@magicdata-handover-20261023-punchw-20261102-final-v2-20261123 上补做数字写成阿拉伯数字（规则 9，zh-num-v1）1,048 条，value 616 处、time 336 处、digits 33 处、date 24 处、latin 1 处、percent 1 处、decimal 1 处；其中 112 条只改了热词（热词表里不在 target 中的词各自按规则 9 转换），按 audio-data-contract docs/reference/training-text.md（v4）。同一行里的场景文本跟着 target 改，热词表的词各自转换（原样出现在 target 里的不动）；其余字段、录音清单和音频照旧，引用起点版本的产物。

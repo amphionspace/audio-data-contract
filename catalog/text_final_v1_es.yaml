@@ -42,6 +42,22 @@
         duration_basis: clip duration (segment span, or the whole file)
         final_es_changed_records: 2
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: 68ee2336e3ad503960e5cd5a055d64ce930b5ad7
+      script: scripts/text_final/build_es.py
+      command: python -I scripts/text_final/build_es.py --recipe oal-clean-teacher/runs/ts-overlap-20261119/configs/train-data-cleankl.yaml --recipe oal-clean-teacher/runs/ts-overlap-20261119/configs/train-data-control.yaml --recipe oal-clean-teacher/runs/ts-overlap-20261119/configs/train-data-feat.yaml --recipe oal-clean-teacher/runs/ts-overlap-20261119/configs/train-data-frozenllm.yaml --recipe oal-clean-teacher/runs/ts-overlap-20261119/configs/train-data-loop.yaml --catalog catalog --out-yaml catalog/text_final_v1_es.yaml --review-dir /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/es/review
+      seed: null
+      determinism: exact
+      origin: reconstructed
+      evidence:
+      - 'catalog/text_final_v1_es.yaml:5 (HEAD); 首次登记 68ee233 2026-11-21 feat: reserve Spanish text-final versions'
+      - /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/es/recipes.args（5 个配方）
+      - /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/es/build.log
+      - docs/reference/training-text.md:278 (西语规则 es-1 / es-2)
+      - scripts/text_final/build_es.py:1-30 (docstring 命令)
+      - 172c090 2026-11-21 register Spanish text-final versions
+      note: 规则 es-1（Common Voice 取回原句并书面化）与 es-2（á é ó 改 a e o）；先 --placeholder 占位再正式构建，之后 build-record-index --register 重建索引。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：配方在 oal-clean-teacher 仓库；未核对是否已推远端。；脚本不含随机数，seed 写 null。
     synthetic: none
     snapshot_date: '2026-11-21'
     description: asr_babble_speech_pool@es-v1-20261110 的西语训练文本终版，按 audio-data-contract docs/reference/training-text.md（v1，西语 es-v1） 规整，替代原版本：单字母词旧写法 á/é/ó 改为 a/e/o（es-2）2 条。同一行里的场景文本、热词标注文本和热词列表一起改；其余字段、录音清单和音频照旧，引用原版本的产物。
@@ -234,6 +250,22 @@
     rounds: 单字母词旧写法 á/é/ó 改为 a/e/o（es-2）9 条
     unchanged: 规则没有改动的文本文件、录音清单、音频和非 train 划分，引用原版本的产物
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: 68ee2336e3ad503960e5cd5a055d64ce930b5ad7
+      script: scripts/text_final/build_es.py
+      command: python -I scripts/text_final/build_es.py --recipe oal-clean-teacher/runs/ts-overlap-20261119/configs/train-data-cleankl.yaml --recipe oal-clean-teacher/runs/ts-overlap-20261119/configs/train-data-control.yaml --recipe oal-clean-teacher/runs/ts-overlap-20261119/configs/train-data-feat.yaml --recipe oal-clean-teacher/runs/ts-overlap-20261119/configs/train-data-frozenllm.yaml --recipe oal-clean-teacher/runs/ts-overlap-20261119/configs/train-data-loop.yaml --catalog catalog --out-yaml catalog/text_final_v1_es.yaml --review-dir /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/es/review
+      seed: null
+      determinism: exact
+      origin: reconstructed
+      evidence:
+      - 'catalog/text_final_v1_es.yaml:323 (HEAD); 首次登记 68ee233 2026-11-21 feat: reserve Spanish text-final versions'
+      - /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/es/recipes.args（5 个配方）
+      - /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/es/build.log
+      - docs/reference/training-text.md:278 (西语规则 es-1 / es-2)
+      - scripts/text_final/build_es.py:1-30 (docstring 命令)
+      - 172c090 2026-11-21 register Spanish text-final versions
+      note: 规则 es-1（Common Voice 取回原句并书面化）与 es-2（á é ó 改 a e o）；先 --placeholder 占位再正式构建，之后 build-record-index --register 重建索引。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：配方在 oal-clean-teacher 仓库；未核对是否已推远端。；脚本不含随机数，seed 写 null。
     owner: mingdong
     description: common_voice_es@es-train-hwconf-v1-20261111 的西语训练文本终版，按 audio-data-contract docs/reference/training-text.md（v1，西语 es-v1） 规整，替代原版本：单字母词旧写法 á/é/ó 改为 a/e/o（es-2）9 条。同一行里的场景文本、热词标注文本和热词列表一起改；其余字段、录音清单和音频照旧，引用原版本的产物。
     sources:
@@ -435,6 +467,22 @@
     rounds: 单字母词旧写法 á/é/ó 改为 a/e/o（es-2）26,410 条
     unchanged: 规则没有改动的文本文件、录音清单、音频和非 train 划分，引用原版本的产物
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: 68ee2336e3ad503960e5cd5a055d64ce930b5ad7
+      script: scripts/text_final/build_es.py
+      command: python -I scripts/text_final/build_es.py --recipe oal-clean-teacher/runs/ts-overlap-20261119/configs/train-data-cleankl.yaml --recipe oal-clean-teacher/runs/ts-overlap-20261119/configs/train-data-control.yaml --recipe oal-clean-teacher/runs/ts-overlap-20261119/configs/train-data-feat.yaml --recipe oal-clean-teacher/runs/ts-overlap-20261119/configs/train-data-frozenllm.yaml --recipe oal-clean-teacher/runs/ts-overlap-20261119/configs/train-data-loop.yaml --catalog catalog --out-yaml catalog/text_final_v1_es.yaml --review-dir /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/es/review
+      seed: null
+      determinism: exact
+      origin: reconstructed
+      evidence:
+      - 'catalog/text_final_v1_es.yaml:323 (HEAD); 首次登记 68ee233 2026-11-21 feat: reserve Spanish text-final versions'
+      - /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/es/recipes.args（5 个配方）
+      - /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/es/build.log
+      - docs/reference/training-text.md:278 (西语规则 es-1 / es-2)
+      - scripts/text_final/build_es.py:1-30 (docstring 命令)
+      - 172c090 2026-11-21 register Spanish text-final versions
+      note: 规则 es-1（Common Voice 取回原句并书面化）与 es-2（á é ó 改 a e o）；先 --placeholder 占位再正式构建，之后 build-record-index --register 重建索引。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：配方在 oal-clean-teacher 仓库；未核对是否已推远端。；脚本不含随机数，seed 写 null。
     owner: mingdong
     description: mls_es@es-train-hwconf-v1-20261111 的西语训练文本终版，按 audio-data-contract docs/reference/training-text.md（v1，西语 es-v1） 规整，替代原版本：单字母词旧写法 á/é/ó 改为 a/e/o（es-2）26,410 条。同一行里的场景文本、热词标注文本和热词列表一起改；其余字段、录音清单和音频照旧，引用原版本的产物。
     sources:
@@ -573,6 +621,22 @@
         duration_basis: duration of the target (mixture slot) files
         final_es_changed_records: 45
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: 68ee2336e3ad503960e5cd5a055d64ce930b5ad7
+      script: scripts/text_final/build_es.py
+      command: python -I scripts/text_final/build_es.py --recipe oal-clean-teacher/runs/ts-overlap-20261119/configs/train-data-cleankl.yaml --recipe oal-clean-teacher/runs/ts-overlap-20261119/configs/train-data-control.yaml --recipe oal-clean-teacher/runs/ts-overlap-20261119/configs/train-data-feat.yaml --recipe oal-clean-teacher/runs/ts-overlap-20261119/configs/train-data-frozenllm.yaml --recipe oal-clean-teacher/runs/ts-overlap-20261119/configs/train-data-loop.yaml --catalog catalog --out-yaml catalog/text_final_v1_es.yaml --review-dir /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/es/review
+      seed: null
+      determinism: exact
+      origin: reconstructed
+      evidence:
+      - 'catalog/text_final_v1_es.yaml:536 (HEAD); 首次登记 68ee233 2026-11-21 feat: reserve Spanish text-final versions'
+      - /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/es/recipes.args（5 个配方）
+      - /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/es/build.log
+      - docs/reference/training-text.md:278 (西语规则 es-1 / es-2)
+      - scripts/text_final/build_es.py:1-30 (docstring 命令)
+      - 172c090 2026-11-21 register Spanish text-final versions
+      note: 规则 es-1（Common Voice 取回原句并书面化）与 es-2（á é ó 改 a e o）；先 --placeholder 占位再正式构建，之后 build-record-index --register 重建索引。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：配方在 oal-clean-teacher 仓库；未核对是否已推远端。；脚本不含随机数，seed 写 null。
     synthetic: none
     snapshot_date: '2026-11-21'
     description: ts_scene_pool@es-1spk-v2-20261110 的西语训练文本终版，按 audio-data-contract docs/reference/training-text.md（v1，西语 es-v1） 规整，替代原版本：单字母词旧写法 á/é/ó 改为 a/e/o（es-2）45 条。同一行里的场景文本、热词标注文本和热词列表一起改；其余字段、录音清单和音频照旧，引用原版本的产物。
@@ -645,6 +709,22 @@
         duration_basis: clip duration (segment span, or the whole file)
         final_es_changed_records: 20
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: 68ee2336e3ad503960e5cd5a055d64ce930b5ad7
+      script: scripts/text_final/build_es.py
+      command: python -I scripts/text_final/build_es.py --recipe oal-clean-teacher/runs/ts-overlap-20261119/configs/train-data-cleankl.yaml --recipe oal-clean-teacher/runs/ts-overlap-20261119/configs/train-data-control.yaml --recipe oal-clean-teacher/runs/ts-overlap-20261119/configs/train-data-feat.yaml --recipe oal-clean-teacher/runs/ts-overlap-20261119/configs/train-data-frozenllm.yaml --recipe oal-clean-teacher/runs/ts-overlap-20261119/configs/train-data-loop.yaml --catalog catalog --out-yaml catalog/text_final_v1_es.yaml --review-dir /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/es/review
+      seed: null
+      determinism: exact
+      origin: reconstructed
+      evidence:
+      - 'catalog/text_final_v1_es.yaml:594 (HEAD); 首次登记 68ee233 2026-11-21 feat: reserve Spanish text-final versions'
+      - /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/es/recipes.args（5 个配方）
+      - /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/es/build.log
+      - docs/reference/training-text.md:278 (西语规则 es-1 / es-2)
+      - scripts/text_final/build_es.py:1-30 (docstring 命令)
+      - 172c090 2026-11-21 register Spanish text-final versions
+      note: 规则 es-1（Common Voice 取回原句并书面化）与 es-2（á é ó 改 a e o）；先 --placeholder 占位再正式构建，之后 build-record-index --register 重建索引。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：配方在 oal-clean-teacher 仓库；未核对是否已推远端。；脚本不含随机数，seed 写 null。
     synthetic: none
     snapshot_date: '2026-11-21'
     description: ts_scene_pool@es-alt-twins-20261109-punchw-20261109 的西语训练文本终版，按 audio-data-contract docs/reference/training-text.md（v1，西语 es-v1） 规整，替代原版本：单字母词旧写法 á/é/ó 改为 a/e/o（es-2）20 条。同一行里的场景文本、热词标注文本和热词列表一起改；其余字段、录音清单和音频照旧，引用原版本的产物。
@@ -717,6 +797,22 @@
         duration_basis: clip duration (segment span, or the whole file)
         final_es_changed_records: 3
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: 68ee2336e3ad503960e5cd5a055d64ce930b5ad7
+      script: scripts/text_final/build_es.py
+      command: python -I scripts/text_final/build_es.py --recipe oal-clean-teacher/runs/ts-overlap-20261119/configs/train-data-cleankl.yaml --recipe oal-clean-teacher/runs/ts-overlap-20261119/configs/train-data-control.yaml --recipe oal-clean-teacher/runs/ts-overlap-20261119/configs/train-data-feat.yaml --recipe oal-clean-teacher/runs/ts-overlap-20261119/configs/train-data-frozenllm.yaml --recipe oal-clean-teacher/runs/ts-overlap-20261119/configs/train-data-loop.yaml --catalog catalog --out-yaml catalog/text_final_v1_es.yaml --review-dir /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/es/review
+      seed: null
+      determinism: exact
+      origin: reconstructed
+      evidence:
+      - 'catalog/text_final_v1_es.yaml:666 (HEAD); 首次登记 68ee233 2026-11-21 feat: reserve Spanish text-final versions'
+      - /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/es/recipes.args（5 个配方）
+      - /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/es/build.log
+      - docs/reference/training-text.md:278 (西语规则 es-1 / es-2)
+      - scripts/text_final/build_es.py:1-30 (docstring 命令)
+      - 172c090 2026-11-21 register Spanish text-final versions
+      note: 规则 es-1（Common Voice 取回原句并书面化）与 es-2（á é ó 改 a e o）；先 --placeholder 占位再正式构建，之后 build-record-index --register 重建索引。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：配方在 oal-clean-teacher 仓库；未核对是否已推远端。；脚本不含随机数，seed 写 null。
     synthetic: none
     snapshot_date: '2026-11-21'
     description: ts_scene_pool@es-handover-20261109-punchw-20261109 的西语训练文本终版，按 audio-data-contract docs/reference/training-text.md（v1，西语 es-v1） 规整，替代原版本：单字母词旧写法 á/é/ó 改为 a/e/o（es-2）3 条。同一行里的场景文本、热词标注文本和热词列表一起改；其余字段、录音清单和音频照旧，引用原版本的产物。
@@ -789,6 +885,22 @@
         duration_basis: clip duration (segment span, or the whole file)
         final_es_changed_records: 6
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: 68ee2336e3ad503960e5cd5a055d64ce930b5ad7
+      script: scripts/text_final/build_es.py
+      command: python -I scripts/text_final/build_es.py --recipe oal-clean-teacher/runs/ts-overlap-20261119/configs/train-data-cleankl.yaml --recipe oal-clean-teacher/runs/ts-overlap-20261119/configs/train-data-control.yaml --recipe oal-clean-teacher/runs/ts-overlap-20261119/configs/train-data-feat.yaml --recipe oal-clean-teacher/runs/ts-overlap-20261119/configs/train-data-frozenllm.yaml --recipe oal-clean-teacher/runs/ts-overlap-20261119/configs/train-data-loop.yaml --catalog catalog --out-yaml catalog/text_final_v1_es.yaml --review-dir /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/es/review
+      seed: null
+      determinism: exact
+      origin: reconstructed
+      evidence:
+      - 'catalog/text_final_v1_es.yaml:738 (HEAD); 首次登记 68ee233 2026-11-21 feat: reserve Spanish text-final versions'
+      - /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/es/recipes.args（5 个配方）
+      - /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/es/build.log
+      - docs/reference/training-text.md:278 (西语规则 es-1 / es-2)
+      - scripts/text_final/build_es.py:1-30 (docstring 命令)
+      - 172c090 2026-11-21 register Spanish text-final versions
+      note: 规则 es-1（Common Voice 取回原句并书面化）与 es-2（á é ó 改 a e o）；先 --placeholder 占位再正式构建，之后 build-record-index --register 重建索引。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：配方在 oal-clean-teacher 仓库；未核对是否已推远端。；脚本不含随机数，seed 写 null。
     synthetic: none
     snapshot_date: '2026-11-21'
     description: ts_scene_pool@es-hard-20261109-punchw-20261109 的西语训练文本终版，按 audio-data-contract docs/reference/training-text.md（v1，西语 es-v1） 规整，替代原版本：单字母词旧写法 á/é/ó 改为 a/e/o（es-2）6 条。同一行里的场景文本、热词标注文本和热词列表一起改；其余字段、录音清单和音频照旧，引用原版本的产物。
@@ -861,6 +973,22 @@
         duration_basis: clip duration (segment span, or the whole file)
         final_es_changed_records: 53
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: 68ee2336e3ad503960e5cd5a055d64ce930b5ad7
+      script: scripts/text_final/build_es.py
+      command: python -I scripts/text_final/build_es.py --recipe oal-clean-teacher/runs/ts-overlap-20261119/configs/train-data-cleankl.yaml --recipe oal-clean-teacher/runs/ts-overlap-20261119/configs/train-data-control.yaml --recipe oal-clean-teacher/runs/ts-overlap-20261119/configs/train-data-feat.yaml --recipe oal-clean-teacher/runs/ts-overlap-20261119/configs/train-data-frozenllm.yaml --recipe oal-clean-teacher/runs/ts-overlap-20261119/configs/train-data-loop.yaml --catalog catalog --out-yaml catalog/text_final_v1_es.yaml --review-dir /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/es/review
+      seed: null
+      determinism: exact
+      origin: reconstructed
+      evidence:
+      - 'catalog/text_final_v1_es.yaml:810 (HEAD); 首次登记 68ee233 2026-11-21 feat: reserve Spanish text-final versions'
+      - /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/es/recipes.args（5 个配方）
+      - /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/es/build.log
+      - docs/reference/training-text.md:278 (西语规则 es-1 / es-2)
+      - scripts/text_final/build_es.py:1-30 (docstring 命令)
+      - 172c090 2026-11-21 register Spanish text-final versions
+      note: 规则 es-1（Common Voice 取回原句并书面化）与 es-2（á é ó 改 a e o）；先 --placeholder 占位再正式构建，之后 build-record-index --register 重建索引。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：配方在 oal-clean-teacher 仓库；未核对是否已推远端。；脚本不含随机数，seed 写 null。
     synthetic: none
     snapshot_date: '2026-11-21'
     description: ts_scene_pool@es-near-20261109-punchw-20261109 的西语训练文本终版，按 audio-data-contract docs/reference/training-text.md（v1，西语 es-v1） 规整，替代原版本：单字母词旧写法 á/é/ó 改为 a/e/o（es-2）53 条。同一行里的场景文本、热词标注文本和热词列表一起改；其余字段、录音清单和音频照旧，引用原版本的产物。
@@ -933,6 +1061,22 @@
         duration_basis: clip duration (segment span, or the whole file)
         final_es_changed_records: 7
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: 68ee2336e3ad503960e5cd5a055d64ce930b5ad7
+      script: scripts/text_final/build_es.py
+      command: python -I scripts/text_final/build_es.py --recipe oal-clean-teacher/runs/ts-overlap-20261119/configs/train-data-cleankl.yaml --recipe oal-clean-teacher/runs/ts-overlap-20261119/configs/train-data-control.yaml --recipe oal-clean-teacher/runs/ts-overlap-20261119/configs/train-data-feat.yaml --recipe oal-clean-teacher/runs/ts-overlap-20261119/configs/train-data-frozenllm.yaml --recipe oal-clean-teacher/runs/ts-overlap-20261119/configs/train-data-loop.yaml --catalog catalog --out-yaml catalog/text_final_v1_es.yaml --review-dir /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/es/review
+      seed: null
+      determinism: exact
+      origin: reconstructed
+      evidence:
+      - 'catalog/text_final_v1_es.yaml:882 (HEAD); 首次登记 68ee233 2026-11-21 feat: reserve Spanish text-final versions'
+      - /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/es/recipes.args（5 个配方）
+      - /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/es/build.log
+      - docs/reference/training-text.md:278 (西语规则 es-1 / es-2)
+      - scripts/text_final/build_es.py:1-30 (docstring 命令)
+      - 172c090 2026-11-21 register Spanish text-final versions
+      note: 规则 es-1（Common Voice 取回原句并书面化）与 es-2（á é ó 改 a e o）；先 --placeholder 占位再正式构建，之后 build-record-index --register 重建索引。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：配方在 oal-clean-teacher 仓库；未核对是否已推远端。；脚本不含随机数，seed 写 null。
     synthetic: none
     snapshot_date: '2026-11-21'
     description: ts_scene_pool@es-solo-20261109-punchw-20261109 的西语训练文本终版，按 audio-data-contract docs/reference/training-text.md（v1，西语 es-v1） 规整，替代原版本：单字母词旧写法 á/é/ó 改为 a/e/o（es-2）7 条。同一行里的场景文本、热词标注文本和热词列表一起改；其余字段、录音清单和音频照旧，引用原版本的产物。
