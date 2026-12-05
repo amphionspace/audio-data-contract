@@ -28,11 +28,13 @@ def test_derived_version_without_build_is_a_gap():
 def test_complete_build_passes_and_null_seed_is_allowed():
     assert build_problems(spec(build=BUILD)) == [] and not build_gaps(spec(build=BUILD))
     assert build_problems(spec(build={**BUILD, "seed": None})) == []
+    assert build_problems(spec(build={**BUILD, "origin": "reconstructed", "evidence": ["abc123 登记"]})) == []
 
 
 def test_malformed_build_is_reported():
-    bad = {**BUILD, "commit": "abc", "determinism": "maybe", "params_file": {"path": "p"}}
+    bad = {**BUILD, "commit": "abc", "determinism": "maybe", "params_file": {"path": "p"}, "origin": "guess",
+           "evidence": "one string"}
     del bad["seed"]
     problems = "\n".join(build_problems(spec(build=bad)))
-    for field in ("commit", "seed", "determinism", "params_file"):
+    for field in ("commit", "seed", "determinism", "params_file", "origin", "evidence"):
         assert f"provenance.build.{field}" in problems

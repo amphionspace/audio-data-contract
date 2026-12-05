@@ -182,6 +182,8 @@ provenance:
 | `seed` | 是 | 随机种子；不抽随机数写 `null` |
 | `determinism` | 是 | `exact` 或 `statistical` |
 | `params_file`、`qc`、`note` | 否 | 参数文件（带 `sha256`）、QC 报告位置、补充说明 |
+| `origin` | 否 | `recorded`（登记时记下的实际命令，默认）或 `reconstructed`（事后按脚本、运行记录和登记说明推定，没有留存原始命令） |
+| `evidence` | 否 | 推定依据列表：提交、文件路径、运行记录（`scripts/run_records/`） |
 
 `check-registration` 检查 `build` 的格式；派生版本没写 `build` 时给出 warning，加 `--require-build` 则当作错误。新登记的派生版本应带上 `build`；已登记的版本被训练配方引用时补写（Flow「训练配方」登记前要求每个被引用的派生版本都有 `build`）。
 
