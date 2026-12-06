@@ -1,0 +1,314 @@
+# 印尼语普通识别训练 v1（id-train-v1-20261203），run_dir scripts/register_ml.py
+- schema_version: dataset-catalog/2.0
+  dataset_id: gigaspeech2_id
+  version: id-train-v1-20261203
+  languages:
+  - id
+  tasks:
+  - asr
+  aliases: []
+  derived_from: gigaspeech2_id@local-20260805
+  artifacts:
+  - name: train_recordings
+    kind: lhotse-recordings
+    root_alias: aidc_data
+    relative_path: datasets/gigaspeech2_id/versions/id-train-v1-20261203/gigaspeech2_id_recordings_train.jsonl.gz
+    expected_bytes: 15068127
+    sha256: f1f0366a97018870889d63ab5981c37b8107b723a7ec6054232e020daac8cc40
+    metadata:
+      record_count: 1224663
+  - name: train_supervisions
+    kind: lhotse-supervisions
+    root_alias: aidc_data
+    relative_path: datasets/gigaspeech2_id/versions/id-train-v1-20261203/gigaspeech2_id_supervisions_train.jsonl.gz
+    expected_bytes: 71728609
+    sha256: 25e4118c1bb0273ba39724153803e12ca4259e23c73eb3cf259ee06474f62b07
+    metadata:
+      record_count: 1224663
+      pass_count: 1224663
+      rows_with_hotwords: 347779
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/gigaspeech2_id/versions/id-train-v1-20261203/state.json
+  splits:
+    train:
+      artifacts:
+        recordings:
+        - train_recordings
+        supervisions:
+        - train_supervisions
+        preparation_state:
+        - preparation_state
+      statistics:
+        records: 1224663
+        duration_hours: 1214.54
+        duration_basis: sum of supervision durations of the kept rows
+        source_records: 1807850
+        source_hours: 1977.93
+        dropped_records:
+          qwen differs from label: 578686
+          'clean reject: bad_annotation': 3270
+          'clean reject: ambiguous': 655
+          'clean reject: insufficient_engines': 122
+          'clean reject: no_valid_engine': 415
+          laughter written out: 39
+        rows_with_hotwords: 347779
+        hotwords: 470827
+  recipe_parameters:
+    engines:
+    - Qwen3-ASR-1.7B
+    - whisper-large-v3
+    language: id
+    clean_pass_only: true
+    filter_rules: consensus-v9
+    duration_seconds:
+    - 0.3
+    - 30.0
+    too_short_rows: consensus-v9 passes reason too_short without an engine check; kept only when a valid engine reads the
+      label exactly (per_engine_cer 0); CV / FLEURS read prompts keep the others with custom.short_unverified = true; label-style
+      sources already need Qwen == label
+    event_annotations: bracketed event words (laughter, applause, music ...; finalize_ml.EVENT_WORDS) and music symbols removed
+      from the text; rows left with only event words dropped
+    eval_exclusion: 'id eval sentences (ml_eval_text.eval_sentences: NFKC + lower case + no P/S/Z characters; >= 3 words)
+      and eval speakers (ml-benchmarks-20261203/eval-speakers/id.txt)'
+    eval_isolation: 'open-audio-llm PR #175 norm; a reference counts by PR #175''s rule or words >= 5; matches -> train_exclude_records'
+    text_filter: rows with letters outside ['LATIN'] dropped (prepare_text_ml.other_script)
+    text: Qwen3-ASR-1.7B written output where it equals the label after the clean normalisation (per_engine_cer 0); same as
+      ru
+    hotwords: Qwen3.8-27B, amphiondata extract_hotword prompt, 12 rows per request, no review; kept when the word occurs in
+      the final text (whole word, case-insensitive, as AmphionEval scores it); custom.hotwords
+  provenance:
+    summary: 印尼语普通识别训练 v1（清洗 + 热词）
+    dataset_family: gigaspeech2_id
+    preparation_status: prepared
+    owner: mingdong
+    description: 'GigaSpeech 2 印尼语 train 训练版本（gigaspeech2_id@local-20260805，音频不复制；scripts/build_manifests_ml.py）。原标注小写、没有标点、数字写成词，不是书面文本：只留
+      Qwen3-ASR-1.7B 输出与标注按清洗规整后完全一致的行（per_engine_cer 0），文本用 Qwen 的书面输出（有标点和大小写），原标注存 custom.label_text（未保留 578,686 行，以后需要时可按
+      Qwen CER 放宽补回）。Qwen3-ASR-1.7B + whisper-large-v3 双引擎清洗（consensus-v9，2026-12-03 起），只用清洗通过的行。训练文本：清洗输入的原文（标点、大小写照原样），整理成书面形式但不改词：去掉零宽字符，标点前不留空格，首字母大写，句末没有
+      . ? ! … 时补句号（finalize_ml.written）。去掉与印尼语评测句相同的行（NFKC、小写、去掉标点符号和空格后整句相同；至少 3 个词，scripts/ml_eval_text.py）、评测说话人（CV dev/test）和含本语种文字、拉丁字母以外文字的行。清洗对超短句（reason
+      too_short）不拿引擎核对，这里补一道：只留至少一个引擎与标注完全一致的（去掉 0 句）。去掉事件标注：括号里的笑声、掌声、音乐等词和 ♪ 从文本里删掉，只剩事件标注的行去掉；不带括号直接写出的笑声（ㅋㅋ、Ха-ха、hahaha
+      等）整行去掉（39 句）。保留 1,224,663 句 / 1214.54 h（源 1,807,850 句 / 1977.93 h）。custom.hotwords 是 Qwen3.8-27B 标的热词（amphiondata extract_hotword
+      提示词，12 句一批，不复核），按整词在文本里出现才保留（347,779 句有），custom.hotword_labeling 记标注时的文本与模型原始抽取。评测隔离检查（open-audio-llm PR #175 规则，scripts/ml_eval_isolation.py）没有命中。多语种第一版（AF-302；用户
+      2026-12-03 确认全部来源都用，许可按原样登记）；规则、核对与质检见 run_dir README“收尾”与 finalize/id/gigaspeech2_id.json。'
+    speaker_label: 没有说话人标签（speaker 为空）
+    source: gigaspeech2_id@local-20260805
+    license:
+    - apache-2.0
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203
+    scripts:
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/ml_eval_text.py
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/clean.sh
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/prepare_text_ml.py
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/node_hotwords_ml.sh
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/label_hotwords.py
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/finalize_ml.py
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/ml_lid_probe.py
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/ml_eval_isolation.py
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/register_ml.py
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/build_manifests_ml.py
+- schema_version: dataset-catalog/2.0
+  dataset_id: common_voice_id
+  version: id-train-v1-20261203
+  languages:
+  - id
+  tasks:
+  - asr
+  aliases: []
+  derived_from: common_voice_id@hf-8262c16bf297-train
+  artifacts:
+  - name: train_recordings
+    kind: lhotse-recordings
+    root_alias: aidc_data
+    relative_path: datasets/common_voice_id/versions/id-train-v1-20261203/common_voice_id_recordings_train.jsonl.gz
+    expected_bytes: 54257
+    sha256: 3081df16c472c0377beb31e04c2d76ce94207a2d3dfeb0c398351a0f3c1f3980
+    metadata:
+      record_count: 4967
+  - name: train_supervisions
+    kind: lhotse-supervisions
+    root_alias: aidc_data
+    relative_path: datasets/common_voice_id/versions/id-train-v1-20261203/common_voice_id_supervisions_train.jsonl.gz
+    expected_bytes: 351712
+    sha256: b0faff9ec3320b555548339ef6bae72bb154e99787943b19c24cb4ed1b30da49
+    metadata:
+      record_count: 4967
+      pass_count: 4967
+      rows_with_hotwords: 2482
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/common_voice_id/versions/id-train-v1-20261203/state.json
+  splits:
+    train:
+      artifacts:
+        recordings:
+        - train_recordings
+        supervisions:
+        - train_supervisions
+        preparation_state:
+        - preparation_state
+      statistics:
+        records: 4967
+        duration_hours: 7.69
+        duration_basis: sum of supervision durations of the kept rows
+        source_records: 4970
+        source_hours: 7.69
+        dropped_records:
+          'clean reject: bad_annotation': 3
+        rows_with_hotwords: 2482
+        hotwords: 3870
+        speakers: 4
+        speakers_with_6_rows_1_8s: 4
+  recipe_parameters:
+    engines:
+    - Qwen3-ASR-1.7B
+    - whisper-large-v3
+    language: id
+    clean_pass_only: true
+    filter_rules: consensus-v9
+    duration_seconds:
+    - 0.3
+    - 30.0
+    too_short_rows: consensus-v9 passes reason too_short without an engine check; kept only when a valid engine reads the
+      label exactly (per_engine_cer 0); CV / FLEURS read prompts keep the others with custom.short_unverified = true; label-style
+      sources already need Qwen == label
+    event_annotations: bracketed event words (laughter, applause, music ...; finalize_ml.EVENT_WORDS) and music symbols removed
+      from the text; rows left with only event words dropped
+    eval_exclusion: 'id eval sentences (ml_eval_text.eval_sentences: NFKC + lower case + no P/S/Z characters; >= 3 words)
+      and eval speakers (ml-benchmarks-20261203/eval-speakers/id.txt)'
+    eval_isolation: 'open-audio-llm PR #175 norm; a reference counts by PR #175''s rule or words >= 5; matches -> train_exclude_records'
+    text_filter: rows with letters outside ['LATIN'] dropped (prepare_text_ml.other_script)
+    text: same as ru
+    hotwords: Qwen3.8-27B, amphiondata extract_hotword prompt, 12 rows per request, no review; kept when the word occurs in
+      the final text (whole word, case-insensitive, as AmphionEval scores it); custom.hotwords
+  provenance:
+    summary: 印尼语普通识别训练 v1（清洗 + 热词）
+    dataset_family: common_voice_id
+    preparation_status: prepared
+    owner: mingdong
+    description: 'Common Voice 17.0 印尼语 train 训练版本（common_voice_id@hf-8262c16bf297-train 的 train.tsv，mp3 原件从 train 音频包里原样取出，不重新编码；scripts/build_hf_ml.py）。文本是
+      CV 的朗读提示句。Qwen3-ASR-1.7B + whisper-large-v3 双引擎清洗（consensus-v9，2026-12-03 起），只用清洗通过的行。训练文本：清洗输入的原文（标点、大小写照原样），整理成书面形式但不改词：去掉零宽字符，标点前不留空格，首字母大写，句末没有
+      . ? ! … 时补句号（finalize_ml.written）。去掉与印尼语评测句相同的行（NFKC、小写、去掉标点符号和空格后整句相同；至少 3 个词，scripts/ml_eval_text.py）、评测说话人（CV dev/test）和含本语种文字、拉丁字母以外文字的行。清洗对超短句（reason
+      too_short）不拿引擎核对，这里补一道：只留至少一个引擎与标注完全一致的；朗读提示句里没有引擎认得的保留并标 custom.short_unverified = true（0 句）。去掉事件标注：括号里的笑声、掌声、音乐等词和
+      ♪ 从文本里删掉，只剩事件标注的行去掉。保留 4,967 句 / 7.69 h（源 4,970 句 / 7.69 h）。custom.hotwords 是 Qwen3.8-27B 标的热词（amphiondata extract_hotword
+      提示词，12 句一批，不复核），按整词在文本里出现才保留（2,482 句有），custom.hotword_labeling 记标注时的文本与模型原始抽取。评测隔离检查（open-audio-llm PR #175 规则，scripts/ml_eval_isolation.py）没有命中。多语种第一版（AF-302；用户
+      2026-12-03 确认全部来源都用，许可按原样登记）；规则、核对与质检见 run_dir README“收尾”与 finalize/id/common_voice_id.json。'
+    speaker_label: speaker 是 Common Voice client_id，真实说话人，跨句一致（CV 匿名录音每次会话会换 ID，同一人可能有多个 ID）。共 4 个标签，其中 1–8 秒的句子 ≥6 句的 4 个
+    source: common_voice_id@hf-8262c16bf297-train
+    license:
+    - cc0-1.0
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203
+    scripts:
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/ml_eval_text.py
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/clean.sh
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/prepare_text_ml.py
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/node_hotwords_ml.sh
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/label_hotwords.py
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/finalize_ml.py
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/ml_lid_probe.py
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/ml_eval_isolation.py
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/register_ml.py
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/build_hf_ml.py
+- schema_version: dataset-catalog/2.0
+  dataset_id: fleurs_id
+  version: id-train-v1-20261203
+  languages:
+  - id
+  tasks:
+  - asr
+  aliases: []
+  derived_from: fleurs_id@hf-70bb2e84b976-train
+  artifacts:
+  - name: train_recordings
+    kind: lhotse-recordings
+    root_alias: aidc_data
+    relative_path: datasets/fleurs_id/versions/id-train-v1-20261203/fleurs_id_recordings_train.jsonl.gz
+    expected_bytes: 55120
+    sha256: 678711c0b653d5b3f81477ec41ee70a223602ef40bcb90452f4ed35d7cc8a565
+    metadata:
+      record_count: 2543
+  - name: train_supervisions
+    kind: lhotse-supervisions
+    root_alias: aidc_data
+    relative_path: datasets/fleurs_id/versions/id-train-v1-20261203/fleurs_id_supervisions_train.jsonl.gz
+    expected_bytes: 296271
+    sha256: 1a555b426e8ab07934a1072451094b2fb7a0be78426fbb4c04e6bd6458f70d87
+    metadata:
+      record_count: 2543
+      pass_count: 2543
+      rows_with_hotwords: 1316
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/fleurs_id/versions/id-train-v1-20261203/state.json
+  splits:
+    train:
+      artifacts:
+        recordings:
+        - train_recordings
+        supervisions:
+        - train_supervisions
+        preparation_state:
+        - preparation_state
+      statistics:
+        records: 2543
+        duration_hours: 8.87
+        duration_basis: sum of supervision durations of the kept rows
+        source_records: 2571
+        source_hours: 9.02
+        dropped_records:
+          'clean reject: bad_annotation': 27
+          other script: 1
+        rows_with_hotwords: 1316
+        hotwords: 2625
+  recipe_parameters:
+    engines:
+    - Qwen3-ASR-1.7B
+    - whisper-large-v3
+    language: id
+    clean_pass_only: true
+    filter_rules: consensus-v9
+    duration_seconds:
+    - 0.3
+    - 30.0
+    too_short_rows: consensus-v9 passes reason too_short without an engine check; kept only when a valid engine reads the
+      label exactly (per_engine_cer 0); CV / FLEURS read prompts keep the others with custom.short_unverified = true; label-style
+      sources already need Qwen == label
+    event_annotations: bracketed event words (laughter, applause, music ...; finalize_ml.EVENT_WORDS) and music symbols removed
+      from the text; rows left with only event words dropped
+    eval_exclusion: 'id eval sentences (ml_eval_text.eval_sentences: NFKC + lower case + no P/S/Z characters; >= 3 words)
+      and eval speakers (ml-benchmarks-20261203/eval-speakers/id.txt)'
+    eval_isolation: 'open-audio-llm PR #175 norm; a reference counts by PR #175''s rule or words >= 5; matches -> train_exclude_records'
+    text_filter: rows with letters outside ['LATIN'] dropped (prepare_text_ml.other_script)
+    text: same as ru
+    hotwords: Qwen3.8-27B, amphiondata extract_hotword prompt, 12 rows per request, no review; kept when the word occurs in
+      the final text (whole word, case-insensitive, as AmphionEval scores it); custom.hotwords
+  provenance:
+    summary: 印尼语普通识别训练 v1（清洗 + 热词）
+    dataset_family: fleurs_id
+    preparation_status: prepared
+    owner: mingdong
+    description: 'FLEURS id_id train 训练版本（fleurs_id@hf-70bb2e84b976-train 的 train.tsv，朗读维基句，wav 原件从 train 音频包里原样取出；scripts/build_hf_ml.py）。文本是原始转写。Qwen3-ASR-1.7B
+      + whisper-large-v3 双引擎清洗（consensus-v9，2026-12-03 起），只用清洗通过的行。训练文本：清洗输入的原文（标点、大小写照原样），整理成书面形式但不改词：去掉零宽字符，标点前不留空格，首字母大写，句末没有
+      . ? ! … 时补句号（finalize_ml.written）。去掉与印尼语评测句相同的行（NFKC、小写、去掉标点符号和空格后整句相同；至少 3 个词，scripts/ml_eval_text.py）、评测说话人（CV dev/test）和含本语种文字、拉丁字母以外文字的行。清洗对超短句（reason
+      too_short）不拿引擎核对，这里补一道：只留至少一个引擎与标注完全一致的；朗读提示句里没有引擎认得的保留并标 custom.short_unverified = true（0 句）。去掉事件标注：括号里的笑声、掌声、音乐等词和
+      ♪ 从文本里删掉，只剩事件标注的行去掉。保留 2,543 句 / 8.87 h（源 2,571 句 / 9.02 h）。custom.hotwords 是 Qwen3.8-27B 标的热词（amphiondata extract_hotword
+      提示词，12 句一批，不复核），按整词在文本里出现才保留（1,316 句有），custom.hotword_labeling 记标注时的文本与模型原始抽取。评测隔离检查（open-audio-llm PR #175 规则，scripts/ml_eval_isolation.py）没有命中。多语种第一版（AF-302；用户
+      2026-12-03 确认全部来源都用，许可按原样登记）；规则、核对与质检见 run_dir README“收尾”与 finalize/id/fleurs_id.json。'
+    speaker_label: 没有说话人标签（speaker 为空）
+    source: fleurs_id@hf-70bb2e84b976-train
+    license:
+    - cc-by-4.0
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203
+    scripts:
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/ml_eval_text.py
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/clean.sh
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/prepare_text_ml.py
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/node_hotwords_ml.sh
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/label_hotwords.py
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/finalize_ml.py
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/ml_lid_probe.py
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/ml_eval_isolation.py
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/register_ml.py
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/build_hf_ml.py
