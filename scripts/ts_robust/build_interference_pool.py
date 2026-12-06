@@ -188,7 +188,9 @@ ML_SOURCES = [
     _ml("ko", "common_voice_ko", "recordings", 300, 800, 2.5, non_target=True),
     _ml("ko", "emilia_yodas", "recordings", 14000, 10, 2.0),
     _ml("ko", "emilia", "recordings", 5000, 10, 2.0),
-    _ml("id", "gigaspeech2_id", "identities", 24000, 10, 2.4),
+    # id: interference and targets are both GigaSpeech 2 video voices and one speaker spans many videos; at 2.4 only
+    # 22,785 of 57,600 measured passed (34,766 too close to a target voice, 12-06), so draw all ~85k candidates
+    _ml("id", "gigaspeech2_id", "identities", 24000, 10, 3.5),
     _ml("id", "common_voice_id", "recordings", 2000, 800, 2.5, non_target=True),
     _ml("id", "fleurs_id", "videos", 1500, 1, 2.0, group_re=r"^(.*)$"),
     _ml("th", "emilia2", "identities", 8000, 10, 2.4),

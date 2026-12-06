@@ -454,3 +454,53 @@
     - mls_pt@pt-train-v1-20261117:train
     - emilia2@pt-train-v2-20261129:train
     - common_voice_pt@pt-train-v1-20261117:train
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_interference_pool
+  version: id-v1-20261203
+  languages:
+  - id
+  tasks:
+  - ts_asr_interference
+  aliases: []
+  artifacts:
+  - name: id-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_interference_pool/versions/id-v1-20261203/records_id.jsonl.gz
+    expected_bytes: 623461
+    sha256: 8022d2b09af4135d9f58b2871a2055390931f17fd5f8b6770bedcd1110e11101
+    metadata:
+      record_count: 27500
+  - name: id-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_interference_pool/versions/id-v1-20261203/audio_index_id.jsonl.gz
+    expected_bytes: 394454
+    sha256: bcc4380a45a366c32d9e39169a30eed9b380b007847b5e87462f91f663372e03
+    metadata:
+      record_count: 27500
+  splits:
+    id:
+      artifacts:
+        records:
+        - id-records
+        audio_index:
+        - id-audio-index
+      task: ts_asr_interference
+      statistics:
+        records: 27500
+        duration_hours: 29.7
+        duration_basis: clip duration (segment span, or the whole file)
+  provenance:
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-12-03'
+    description: 印尼语干扰人素材池（对应阿语 ar-v1-20261129，同一构建脚本与质量门槛）：GigaSpeech 2 id 另一侧视频 24,000 条 / 22.1 h（6,991 组），Common Voice
+      id train 非目标说话人 2,000 条 / 3.1 h（4 组），FLEURS id 1,500 条 / 4.5 h（1,500 组）。CV 声音约占 7%。印尼语 TS 目标（ts_scene_pool id-*-20261203、id-1spk-v1-20261203）是
+      ts_scene_pool/source/id-voice-identities-20261203 对半分的目标侧：这里的 GigaSpeech 2 id 与 CV 只取另一侧（不含目标侧标签和与评测说话人相像而剔除的标签），并逐条声纹核对（ERes2NetV2）：与任一目标声音余弦
+      ≥0.7、与印尼语评测说话人余弦 ≥0.8 的片段丢掉（没有说话人标签的来源同样核对），每条记 target_cosine_max / eval_cosine_max。训练版本已剔除印尼语评测集说话人与评测句。评测隔离（ts_eval_isolation.py）命中
+      0 条。共 27,500 条 / 29.7 h。生成脚本 scripts/ts_robust/build_interference_pool.py --languages id --version id-v1-20261203 --voice-check。
+    sources:
+    - common_voice_id@id-train-v1-20261203:train
+    - fleurs_id@id-train-v1-20261203:train
+    - gigaspeech2_id@id-train-v1-20261203:train

@@ -1,0 +1,637 @@
+# 印尼语 TS 场景池（2026-12-03）：五种场景及其带标点 + 热词（punchw）版本、单人在线混音记录，目标取 GigaSpeech 2 id。
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_scene_pool
+  version: id-near-20261203
+  languages:
+  - id
+  tasks:
+  - ts_asr
+  aliases: []
+  artifacts:
+  - name: id-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/id-near-20261203/records_id.jsonl.gz
+    expected_bytes: 11698531
+    sha256: f37da8dbe3cdc1075c52b6da28f5b0f4d641e71daf67bfd91e224de51f9154ce
+    metadata:
+      record_count: 60000
+  - name: id-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/id-near-20261203/audio_index_id.jsonl.gz
+    expected_bytes: 1788870
+    sha256: 608ed0fa942b91fd0258d4c3ced7cff49be30dcc8f89027b78319ce1d57dcdf7
+    metadata:
+      record_count: 149075
+  - name: record_index
+    kind: lance-record-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/id-near-20261203/record_index/index.json
+    expected_bytes: 730
+    sha256: 03395acd716caa6a04c16d5439d106ecccceb268577eda4a5f6df964fe323c19
+    metadata:
+      snapshot_version: 13
+      rows: 60000
+      schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  splits:
+    id:
+      artifacts:
+        records:
+        - id-records
+        audio_index:
+        - id-audio-index
+        records_lance:
+        - record_index
+      task: ts_asr
+      statistics:
+        records: 60000
+        duration_hours: 65.89
+        duration_basis: clip duration (segment span, or the whole file)
+  provenance:
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-12-03'
+    description: 'id-near-20261203：多句场景（目标说 2–5 句，1–4 个他人各一条轨道），约 30% 缺席孪生（同一场景换人注册，一半取目标近邻，转写为空）。印尼语版的阿语同名场景池（ar-*-20261129，同一构建脚本、参数与条数）。目标与他人只取 gigaspeech2_id@id-train-v1-20261203 train（清洗通过的 1–8 秒句子），每条记录写 labels.target_source。说话人分组见 ts_scene_pool/source/id-voice-identities-20261203（ar_voice_identities.py --language id，ERes2NetV2）：GigaSpeech 2 id 没有说话人标签，一个视频算一个标签（<tar>-<video>），每个视频取 16 段、只留其主声音（段与段余弦 ≥0.6 的 leader 聚类中最大的一簇），所以按声纹 leader 聚类（余弦 ≥0.7 合为一个声音，不链式合并），19,933 个标签得到 2,398 个声音；标签内与其余句子余弦 <0.45 的句子去掉（纯度），剩不到 6 句的标签不用；与印尼语评测说话人余弦 ≥0.8 的标签剔除（0 个）。声音按 build_ts_scene_pool.pt_target_speakers 的方式对半分（排序两两配对，每对 sha256 较小者为目标）；common_voice_id train 只有 4 人，不作目标，全部只作干扰人；GigaSpeech 2 id 9,998 个标签在目标侧、9,935 个在另一侧。他人一半取目标侧、一半取另一侧（同阿语）；同一场景内任两人、注册与场景里的人，声纹余弦都 <0.7（同一人不会在一个场景出现两次），近邻表只含余弦 <0.65 的标签（near 声音不是同一人）。训练版本已剔除印尼语评测集说话人与评测句。60,000 条，目标在场 70.0%；目标来源 gigaspeech2_id 60,000。QC 见版本目录 qc.json（通过）。评测隔离（ts_eval_isolation.py，open-audio-llm PR #175 的规范化，参考句同 ml-train-20261203：目标或其中一句与印尼语评测句相同）没有命中。'
+    sources:
+    - gigaspeech2_id:id-train-v1-20261203
+    - common_voice_id:id-train-v1-20261203
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-ts-train-20261203
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_scene_pool
+  version: id-near-20261203-punchw-20261203
+  languages:
+  - id
+  tasks:
+  - ts_asr
+  aliases: []
+  derived_from: ts_scene_pool@id-near-20261203
+  artifacts:
+  - name: id-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/id-near-20261203-punchw-20261203/records_id.jsonl.gz
+    expected_bytes: 13416628
+    sha256: b455dde65b8da68f011e8df653205a81e5f4719a372e032c3a4ff4e90288a755
+    metadata:
+      record_count: 60000
+  - name: id-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/id-near-20261203/audio_index_id.jsonl.gz
+    expected_bytes: 1788870
+    sha256: 608ed0fa942b91fd0258d4c3ced7cff49be30dcc8f89027b78319ce1d57dcdf7
+    metadata:
+      record_count: 149075
+  - name: record_index
+    kind: lance-record-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/id-near-20261203-punchw-20261203/record_index/index.json
+    expected_bytes: 746
+    sha256: 7d13c917fd02c7fea48e1c30c1881d67eefe2724b45cc701f44af856ef052434
+    metadata:
+      snapshot_version: 13
+      rows: 60000
+      schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  splits:
+    id:
+      artifacts:
+        records:
+        - id-records
+        audio_index:
+        - id-audio-index
+        records_lance:
+        - record_index
+      task: ts_asr
+      statistics:
+        records: 60000
+        duration_hours: 65.89
+        duration_basis: clip duration (segment span, or the whole file)
+  provenance:
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-12-03'
+    description: 'ts_scene_pool@id-near-20261203 的带标点 + 热词版本（同阿语 -punchw-20261129），供 TS + 热词训练：目标文本本身是 id-train-v1-20261203 的训练文本（已带标点），不改；hotwords 为目标所说的热词，metadata.interferer_hotwords 为他人所说、目标没说的热词（gigaspeech2_id / common_voice_id @id-train-v1-20261203 的 custom.hotwords，整词匹配）。其余字段、场景与音频同源版本（记录引用源版本音频）。60,000 条，带目标热词 27,920，带他人热词 53,846。评测隔离（ts_eval_isolation.py，open-audio-llm PR #175 的规范化，参考句同 ml-train-20261203：目标或其中一句与印尼语评测句相同）没有命中。'
+    sources:
+    - ts_scene_pool:id-near-20261203
+    - gigaspeech2_id:id-train-v1-20261203
+    - common_voice_id:id-train-v1-20261203
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-ts-train-20261203
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_scene_pool
+  version: id-alt-twins-20261203
+  languages:
+  - id
+  tasks:
+  - ts_asr
+  aliases: []
+  artifacts:
+  - name: id-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/id-alt-twins-20261203/records_id.jsonl.gz
+    expected_bytes: 5565114
+    sha256: 3ac78be57bc4837e4ee94b8a89e9dde84e01e99ff62c20ea8762df389accf3e8
+    metadata:
+      record_count: 40000
+  - name: id-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/id-alt-twins-20261203/audio_index_id.jsonl.gz
+    expected_bytes: 1533144
+    sha256: c7631c8e90e29d6c5373c6f104ae97caa1655aee7d2a19892295c6c80a43ff4b
+    metadata:
+      record_count: 125853
+  - name: record_index
+    kind: lance-record-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/id-alt-twins-20261203/record_index/index.json
+    expected_bytes: 735
+    sha256: 499511ba24954ba1263076399775c7787efe3d2099cb3552862c0261e54992da
+    metadata:
+      snapshot_version: 13
+      rows: 40000
+      schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  splits:
+    id:
+      artifacts:
+        records:
+        - id-records
+        audio_index:
+        - id-audio-index
+        records_lance:
+        - record_index
+      task: ts_asr
+      statistics:
+        records: 40000
+        duration_hours: 40.91
+        duration_basis: clip duration (segment span, or the whole file)
+  provenance:
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-12-03'
+    description: 'id-alt-twins-20261203：alternate/burst/short 轮流与插话场景，约 30% 缺席孪生（一半近邻注册）。印尼语版的阿语同名场景池（ar-*-20261129，同一构建脚本、参数与条数）。目标与他人只取 gigaspeech2_id@id-train-v1-20261203 train（清洗通过的 1–8 秒句子），每条记录写 labels.target_source。说话人分组见 ts_scene_pool/source/id-voice-identities-20261203（ar_voice_identities.py --language id，ERes2NetV2）：GigaSpeech 2 id 没有说话人标签，一个视频算一个标签（<tar>-<video>），每个视频取 16 段、只留其主声音（段与段余弦 ≥0.6 的 leader 聚类中最大的一簇），所以按声纹 leader 聚类（余弦 ≥0.7 合为一个声音，不链式合并），19,933 个标签得到 2,398 个声音；标签内与其余句子余弦 <0.45 的句子去掉（纯度），剩不到 6 句的标签不用；与印尼语评测说话人余弦 ≥0.8 的标签剔除（0 个）。声音按 build_ts_scene_pool.pt_target_speakers 的方式对半分（排序两两配对，每对 sha256 较小者为目标）；common_voice_id train 只有 4 人，不作目标，全部只作干扰人；GigaSpeech 2 id 9,998 个标签在目标侧、9,935 个在另一侧。他人一半取目标侧、一半取另一侧（同阿语）；同一场景内任两人、注册与场景里的人，声纹余弦都 <0.7（同一人不会在一个场景出现两次），近邻表只含余弦 <0.65 的标签（near 声音不是同一人）。训练版本已剔除印尼语评测集说话人与评测句。40,000 条，目标在场 69.9%；目标来源 gigaspeech2_id 40,000。QC 见版本目录 qc.json（通过）。评测隔离（ts_eval_isolation.py，open-audio-llm PR #175 的规范化，参考句同 ml-train-20261203：目标或其中一句与印尼语评测句相同）没有命中。'
+    sources:
+    - gigaspeech2_id:id-train-v1-20261203
+    - common_voice_id:id-train-v1-20261203
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-ts-train-20261203
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_scene_pool
+  version: id-alt-twins-20261203-punchw-20261203
+  languages:
+  - id
+  tasks:
+  - ts_asr
+  aliases: []
+  derived_from: ts_scene_pool@id-alt-twins-20261203
+  artifacts:
+  - name: id-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/id-alt-twins-20261203-punchw-20261203/records_id.jsonl.gz
+    expected_bytes: 6567062
+    sha256: 3139187fa9c639ed161a5d5818713ef231fcce02a586289705d0be93927bd35d
+    metadata:
+      record_count: 40000
+  - name: id-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/id-alt-twins-20261203/audio_index_id.jsonl.gz
+    expected_bytes: 1533144
+    sha256: c7631c8e90e29d6c5373c6f104ae97caa1655aee7d2a19892295c6c80a43ff4b
+    metadata:
+      record_count: 125853
+  - name: record_index
+    kind: lance-record-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/id-alt-twins-20261203-punchw-20261203/record_index/index.json
+    expected_bytes: 751
+    sha256: 70a79483ca4176c71ce12e70ed915be5b3f5c019681eb6ad0e83e77eebcd71f8
+    metadata:
+      snapshot_version: 13
+      rows: 40000
+      schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  splits:
+    id:
+      artifacts:
+        records:
+        - id-records
+        audio_index:
+        - id-audio-index
+        records_lance:
+        - record_index
+      task: ts_asr
+      statistics:
+        records: 40000
+        duration_hours: 40.91
+        duration_basis: clip duration (segment span, or the whole file)
+  provenance:
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-12-03'
+    description: 'ts_scene_pool@id-alt-twins-20261203 的带标点 + 热词版本（同阿语 -punchw-20261129），供 TS + 热词训练：目标文本本身是 id-train-v1-20261203 的训练文本（已带标点），不改；hotwords 为目标所说的热词，metadata.interferer_hotwords 为他人所说、目标没说的热词（gigaspeech2_id / common_voice_id @id-train-v1-20261203 的 custom.hotwords，整词匹配）。其余字段、场景与音频同源版本（记录引用源版本音频）。40,000 条，带目标热词 10,901，带他人热词 34,191。评测隔离（ts_eval_isolation.py，open-audio-llm PR #175 的规范化，参考句同 ml-train-20261203：目标或其中一句与印尼语评测句相同）没有命中。'
+    sources:
+    - ts_scene_pool:id-alt-twins-20261203
+    - gigaspeech2_id:id-train-v1-20261203
+    - common_voice_id:id-train-v1-20261203
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-ts-train-20261203
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_scene_pool
+  version: id-hard-20261203
+  languages:
+  - id
+  tasks:
+  - ts_asr
+  aliases: []
+  artifacts:
+  - name: id-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/id-hard-20261203/records_id.jsonl.gz
+    expected_bytes: 3784348
+    sha256: 2a9b78de01ca0b880a9532c847504de72de548450baa78ebbc7cf3eb5fbe3a13
+    metadata:
+      record_count: 25000
+  - name: id-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/id-hard-20261203/audio_index_id.jsonl.gz
+    expected_bytes: 1464471
+    sha256: 4533ea0751d61209e1bea864ed4875d0672e57127cad75912d4156bd16875378
+    metadata:
+      record_count: 119853
+  - name: record_index
+    kind: lance-record-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/id-hard-20261203/record_index/index.json
+    expected_bytes: 730
+    sha256: 065ec6201087046dd58f7e17a597bd10adb69ca1c165a1c856be04efaad2e5c4
+    metadata:
+      snapshot_version: 13
+      rows: 25000
+      schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  splits:
+    id:
+      artifacts:
+        records:
+        - id-records
+        audio_index:
+        - id-audio-index
+        records_lance:
+        - record_index
+      task: ts_asr
+      statistics:
+        records: 25000
+        duration_hours: 26.33
+        duration_basis: clip duration (segment span, or the whole file)
+  provenance:
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-12-03'
+    description: 'id-hard-20261203：相近声音场景：他人之一是目标 ERes2NetV2 最近邻前 10 名之一，约 55% 目标缺席（转写为空）。印尼语版的阿语同名场景池（ar-*-20261129，同一构建脚本、参数与条数）。目标与他人只取 gigaspeech2_id@id-train-v1-20261203 train（清洗通过的 1–8 秒句子），每条记录写 labels.target_source。说话人分组见 ts_scene_pool/source/id-voice-identities-20261203（ar_voice_identities.py --language id，ERes2NetV2）：GigaSpeech 2 id 没有说话人标签，一个视频算一个标签（<tar>-<video>），每个视频取 16 段、只留其主声音（段与段余弦 ≥0.6 的 leader 聚类中最大的一簇），所以按声纹 leader 聚类（余弦 ≥0.7 合为一个声音，不链式合并），19,933 个标签得到 2,398 个声音；标签内与其余句子余弦 <0.45 的句子去掉（纯度），剩不到 6 句的标签不用；与印尼语评测说话人余弦 ≥0.8 的标签剔除（0 个）。声音按 build_ts_scene_pool.pt_target_speakers 的方式对半分（排序两两配对，每对 sha256 较小者为目标）；common_voice_id train 只有 4 人，不作目标，全部只作干扰人；GigaSpeech 2 id 9,998 个标签在目标侧、9,935 个在另一侧。他人一半取目标侧、一半取另一侧（同阿语）；同一场景内任两人、注册与场景里的人，声纹余弦都 <0.7（同一人不会在一个场景出现两次），近邻表只含余弦 <0.65 的标签（near 声音不是同一人）。训练版本已剔除印尼语评测集说话人与评测句。25,000 条，目标在场 45.0%；目标来源 gigaspeech2_id 25,000。QC 见版本目录 qc.json（通过）。评测隔离（ts_eval_isolation.py，open-audio-llm PR #175 的规范化，参考句同 ml-train-20261203：目标或其中一句与印尼语评测句相同）没有命中。'
+    sources:
+    - gigaspeech2_id:id-train-v1-20261203
+    - common_voice_id:id-train-v1-20261203
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-ts-train-20261203
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_scene_pool
+  version: id-hard-20261203-punchw-20261203
+  languages:
+  - id
+  tasks:
+  - ts_asr
+  aliases: []
+  derived_from: ts_scene_pool@id-hard-20261203
+  artifacts:
+  - name: id-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/id-hard-20261203-punchw-20261203/records_id.jsonl.gz
+    expected_bytes: 4670137
+    sha256: 84d4723aae7da6cf82d2950e11646056e78f74cf8b4fcf9c9caf97b955bc9196
+    metadata:
+      record_count: 25000
+  - name: id-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/id-hard-20261203/audio_index_id.jsonl.gz
+    expected_bytes: 1464471
+    sha256: 4533ea0751d61209e1bea864ed4875d0672e57127cad75912d4156bd16875378
+    metadata:
+      record_count: 119853
+  - name: record_index
+    kind: lance-record-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/id-hard-20261203-punchw-20261203/record_index/index.json
+    expected_bytes: 746
+    sha256: 658ed443c7cfecc900629626159deb957ac7431ac80f560a337eb721b06f6d2a
+    metadata:
+      snapshot_version: 13
+      rows: 25000
+      schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  splits:
+    id:
+      artifacts:
+        records:
+        - id-records
+        audio_index:
+        - id-audio-index
+        records_lance:
+        - record_index
+      task: ts_asr
+      statistics:
+        records: 25000
+        duration_hours: 26.33
+        duration_basis: clip duration (segment span, or the whole file)
+  provenance:
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-12-03'
+    description: 'ts_scene_pool@id-hard-20261203 的带标点 + 热词版本（同阿语 -punchw-20261129），供 TS + 热词训练：目标文本本身是 id-train-v1-20261203 的训练文本（已带标点），不改；hotwords 为目标所说的热词，metadata.interferer_hotwords 为他人所说、目标没说的热词（gigaspeech2_id / common_voice_id @id-train-v1-20261203 的 custom.hotwords，整词匹配）。其余字段、场景与音频同源版本（记录引用源版本音频）。25,000 条，带目标热词 4,447，带他人热词 21,789。评测隔离（ts_eval_isolation.py，open-audio-llm PR #175 的规范化，参考句同 ml-train-20261203：目标或其中一句与印尼语评测句相同）没有命中。'
+    sources:
+    - ts_scene_pool:id-hard-20261203
+    - gigaspeech2_id:id-train-v1-20261203
+    - common_voice_id:id-train-v1-20261203
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-ts-train-20261203
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_scene_pool
+  version: id-handover-20261203
+  languages:
+  - id
+  tasks:
+  - ts_asr
+  aliases: []
+  artifacts:
+  - name: id-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/id-handover-20261203/records_id.jsonl.gz
+    expected_bytes: 1915998
+    sha256: 0fa453eb49a2c0ce836cd16457f9bbff31c288132e4e9a799db1cdd486cc1e89
+    metadata:
+      record_count: 20000
+  - name: id-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/id-handover-20261203/audio_index_id.jsonl.gz
+    expected_bytes: 494686
+    sha256: a5cfafdf2673a3ba00baac8dd7a3ba5735513b5abbfb929de2302d60535b6842
+    metadata:
+      record_count: 37856
+  - name: record_index
+    kind: lance-record-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/id-handover-20261203/record_index/index.json
+    expected_bytes: 734
+    sha256: 329c523a63e3f4a5be8a4961d5500eae0a56ce923604b0af040155b62fd7edc8
+    metadata:
+      snapshot_version: 13
+      rows: 20000
+      schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  splits:
+    id:
+      artifacts:
+        records:
+        - id-records
+        audio_index:
+        - id-audio-index
+        records_lance:
+        - record_index
+      task: ts_asr
+      statistics:
+        records: 20000
+        duration_hours: 20.09
+        duration_basis: clip duration (segment span, or the whole file)
+  provenance:
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-12-03'
+    description: 'id-handover-20261203：交接场景：目标与另一人各说一句、先后不重叠（一半另一人取目标近邻），约 30% 缺席孪生。印尼语版的阿语同名场景池（ar-*-20261129，同一构建脚本、参数与条数）。目标与他人只取 gigaspeech2_id@id-train-v1-20261203 train（清洗通过的 1–8 秒句子），每条记录写 labels.target_source。说话人分组见 ts_scene_pool/source/id-voice-identities-20261203（ar_voice_identities.py --language id，ERes2NetV2）：GigaSpeech 2 id 没有说话人标签，一个视频算一个标签（<tar>-<video>），每个视频取 16 段、只留其主声音（段与段余弦 ≥0.6 的 leader 聚类中最大的一簇），所以按声纹 leader 聚类（余弦 ≥0.7 合为一个声音，不链式合并），19,933 个标签得到 2,398 个声音；标签内与其余句子余弦 <0.45 的句子去掉（纯度），剩不到 6 句的标签不用；与印尼语评测说话人余弦 ≥0.8 的标签剔除（0 个）。声音按 build_ts_scene_pool.pt_target_speakers 的方式对半分（排序两两配对，每对 sha256 较小者为目标）；common_voice_id train 只有 4 人，不作目标，全部只作干扰人；GigaSpeech 2 id 9,998 个标签在目标侧、9,935 个在另一侧。他人一半取目标侧、一半取另一侧（同阿语）；同一场景内任两人、注册与场景里的人，声纹余弦都 <0.7（同一人不会在一个场景出现两次），近邻表只含余弦 <0.65 的标签（near 声音不是同一人）。训练版本已剔除印尼语评测集说话人与评测句。20,000 条，目标在场 70.1%；目标来源 gigaspeech2_id 20,000。QC 见版本目录 qc.json（通过）。评测隔离（ts_eval_isolation.py，open-audio-llm PR #175 的规范化，参考句同 ml-train-20261203：目标或其中一句与印尼语评测句相同）没有命中。'
+    sources:
+    - gigaspeech2_id:id-train-v1-20261203
+    - common_voice_id:id-train-v1-20261203
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-ts-train-20261203
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_scene_pool
+  version: id-handover-20261203-punchw-20261203
+  languages:
+  - id
+  tasks:
+  - ts_asr
+  aliases: []
+  derived_from: ts_scene_pool@id-handover-20261203
+  artifacts:
+  - name: id-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/id-handover-20261203-punchw-20261203/records_id.jsonl.gz
+    expected_bytes: 2058182
+    sha256: 51bd1d8c3f130d98ddaef82dd983a4a5d2839540e39e5b3ee286672d9f5a4c18
+    metadata:
+      record_count: 20000
+  - name: id-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/id-handover-20261203/audio_index_id.jsonl.gz
+    expected_bytes: 494686
+    sha256: a5cfafdf2673a3ba00baac8dd7a3ba5735513b5abbfb929de2302d60535b6842
+    metadata:
+      record_count: 37856
+  - name: record_index
+    kind: lance-record-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/id-handover-20261203-punchw-20261203/record_index/index.json
+    expected_bytes: 750
+    sha256: 3e6f480f24f0f1f59c11d3399dcae1dcfcc94c2eb1089c4a7ab83dc5e20f591a
+    metadata:
+      snapshot_version: 13
+      rows: 20000
+      schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  splits:
+    id:
+      artifacts:
+        records:
+        - id-records
+        audio_index:
+        - id-audio-index
+        records_lance:
+        - record_index
+      task: ts_asr
+      statistics:
+        records: 20000
+        duration_hours: 20.09
+        duration_basis: clip duration (segment span, or the whole file)
+  provenance:
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-12-03'
+    description: 'ts_scene_pool@id-handover-20261203 的带标点 + 热词版本（同阿语 -punchw-20261129），供 TS + 热词训练：目标文本本身是 id-train-v1-20261203 的训练文本（已带标点），不改；hotwords 为目标所说的热词，metadata.interferer_hotwords 为他人所说、目标没说的热词（gigaspeech2_id / common_voice_id @id-train-v1-20261203 的 custom.hotwords，整词匹配）。其余字段、场景与音频同源版本（记录引用源版本音频）。20,000 条，带目标热词 5,174，带他人热词 8,709。评测隔离（ts_eval_isolation.py，open-audio-llm PR #175 的规范化，参考句同 ml-train-20261203：目标或其中一句与印尼语评测句相同）没有命中。'
+    sources:
+    - ts_scene_pool:id-handover-20261203
+    - gigaspeech2_id:id-train-v1-20261203
+    - common_voice_id:id-train-v1-20261203
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-ts-train-20261203
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_scene_pool
+  version: id-solo-20261203
+  languages:
+  - id
+  tasks:
+  - ts_asr
+  aliases: []
+  artifacts:
+  - name: id-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/id-solo-20261203/records_id.jsonl.gz
+    expected_bytes: 2149768
+    sha256: 4fe847529090404dbbb0d06c94f554c15452e23b0eed4aaebab1920afa06f244
+    metadata:
+      record_count: 30000
+  - name: id-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/id-solo-20261203/audio_index_id.jsonl.gz
+    expected_bytes: 445035
+    sha256: 9a195f40de7ebc0becaef62bb5610ac56c33e5716193e286da3eee769de1b39f
+    metadata:
+      record_count: 35288
+  - name: record_index
+    kind: lance-record-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/id-solo-20261203/record_index/index.json
+    expected_bytes: 730
+    sha256: 9ae10c73889ad0d1c0c90e6b759e0c862a63492a6a1b0768538cede64c0b8974
+    metadata:
+      snapshot_version: 13
+      rows: 30000
+      schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  splits:
+    id:
+      artifacts:
+        records:
+        - id-records
+        audio_index:
+        - id-audio-index
+        records_lance:
+        - record_index
+      task: ts_asr
+      statistics:
+        records: 30000
+        duration_hours: 21.3
+        duration_basis: clip duration (segment span, or the whole file)
+  provenance:
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-12-03'
+    description: 'id-solo-20261203：短句单人场景：目标单独说一句 1–3.5 秒的话，没有其他说话人，约 30% 缺席孪生（一半近邻注册）。印尼语版的阿语同名场景池（ar-*-20261129，同一构建脚本、参数与条数）。目标与他人只取 gigaspeech2_id@id-train-v1-20261203 train（清洗通过的 1–8 秒句子），每条记录写 labels.target_source。说话人分组见 ts_scene_pool/source/id-voice-identities-20261203（ar_voice_identities.py --language id，ERes2NetV2）：GigaSpeech 2 id 没有说话人标签，一个视频算一个标签（<tar>-<video>），每个视频取 16 段、只留其主声音（段与段余弦 ≥0.6 的 leader 聚类中最大的一簇），所以按声纹 leader 聚类（余弦 ≥0.7 合为一个声音，不链式合并），19,933 个标签得到 2,398 个声音；标签内与其余句子余弦 <0.45 的句子去掉（纯度），剩不到 6 句的标签不用；与印尼语评测说话人余弦 ≥0.8 的标签剔除（0 个）。声音按 build_ts_scene_pool.pt_target_speakers 的方式对半分（排序两两配对，每对 sha256 较小者为目标）；common_voice_id train 只有 4 人，不作目标，全部只作干扰人；GigaSpeech 2 id 9,998 个标签在目标侧、9,935 个在另一侧。他人一半取目标侧、一半取另一侧（同阿语）；同一场景内任两人、注册与场景里的人，声纹余弦都 <0.7（同一人不会在一个场景出现两次），近邻表只含余弦 <0.65 的标签（near 声音不是同一人）。训练版本已剔除印尼语评测集说话人与评测句。30,000 条，目标在场 70.0%；目标来源 gigaspeech2_id 30,000。QC 见版本目录 qc.json（通过）。评测隔离（ts_eval_isolation.py，open-audio-llm PR #175 的规范化，参考句同 ml-train-20261203：目标或其中一句与印尼语评测句相同）没有命中。'
+    sources:
+    - gigaspeech2_id:id-train-v1-20261203
+    - common_voice_id:id-train-v1-20261203
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-ts-train-20261203
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_scene_pool
+  version: id-solo-20261203-punchw-20261203
+  languages:
+  - id
+  tasks:
+  - ts_asr
+  aliases: []
+  derived_from: ts_scene_pool@id-solo-20261203
+  artifacts:
+  - name: id-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/id-solo-20261203-punchw-20261203/records_id.jsonl.gz
+    expected_bytes: 2221721
+    sha256: 8bf15981dd372380cc4a90280be355d7331af51b763d1596e816c72a0d0b23cd
+    metadata:
+      record_count: 30000
+  - name: id-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/id-solo-20261203/audio_index_id.jsonl.gz
+    expected_bytes: 445035
+    sha256: 9a195f40de7ebc0becaef62bb5610ac56c33e5716193e286da3eee769de1b39f
+    metadata:
+      record_count: 35288
+  - name: record_index
+    kind: lance-record-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/id-solo-20261203-punchw-20261203/record_index/index.json
+    expected_bytes: 746
+    sha256: 9011bda7b6a9381bb4da2a177a23d484708d916939d474eb09f6333e561f1604
+    metadata:
+      snapshot_version: 13
+      rows: 30000
+      schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  splits:
+    id:
+      artifacts:
+        records:
+        - id-records
+        audio_index:
+        - id-audio-index
+        records_lance:
+        - record_index
+      task: ts_asr
+      statistics:
+        records: 30000
+        duration_hours: 21.3
+        duration_basis: clip duration (segment span, or the whole file)
+  provenance:
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-12-03'
+    description: 'ts_scene_pool@id-solo-20261203 的带标点 + 热词版本（同阿语 -punchw-20261129），供 TS + 热词训练：目标文本本身是 id-train-v1-20261203 的训练文本（已带标点），不改；hotwords 为目标所说的热词，metadata.interferer_hotwords 为他人所说、目标没说的热词（gigaspeech2_id / common_voice_id @id-train-v1-20261203 的 custom.hotwords，整词匹配）。其余字段、场景与音频同源版本（记录引用源版本音频）。30,000 条，带目标热词 6,075，带他人热词 2,604。评测隔离（ts_eval_isolation.py，open-audio-llm PR #175 的规范化，参考句同 ml-train-20261203：目标或其中一句与印尼语评测句相同）没有命中。'
+    sources:
+    - ts_scene_pool:id-solo-20261203
+    - gigaspeech2_id:id-train-v1-20261203
+    - common_voice_id:id-train-v1-20261203
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-ts-train-20261203
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_scene_pool
+  version: id-1spk-v1-20261203
+  languages:
+  - id
+  tasks:
+  - ts_asr
+  aliases: []
+  artifacts:
+  - name: id-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/id-1spk-v1-20261203/records_id.jsonl.gz
+    expected_bytes: 2234231
+    sha256: 20740dbe20e1814b3f612c92b14aad93b227049acc282e8a9afd77af96561210
+    metadata:
+      record_count: 40000
+  - name: id-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/id-1spk-v1-20261203/audio_index_id.jsonl.gz
+    expected_bytes: 796965
+    sha256: 451844648eaae25c4da0c868bd75a9dbec2bb551e0b43bc5bda5b9f4ce92238a
+    metadata:
+      record_count: 58404
+  splits:
+    id:
+      artifacts:
+        records:
+        - id-records
+        audio_index:
+        - id-audio-index
+      task: ts_asr
+      statistics:
+        records: 40000
+        duration_hours: 44.0
+        duration_basis: duration of the target (mixture slot) files
+  provenance:
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-12-03'
+    description: '印尼语单人 TS-ASR 记录（对应阿语 ar-1spk-v1-20261129，供 online_mix 在线混音）：目标是 gigaspeech2_id 或 common_voice_id @id-train-v1-20261203 train 一句（清洗通过、训练文本与热词），注册是同一人的另一句（≥1.5 s，固定种子；GigaSpeech 2 id 的“同一人”是同一说话人标签）。目标侧说话人与印尼语场景池相同（见 ts_scene_pool/source/id-voice-identities-20261203 的对半分），目标只取 GigaSpeech 2 id（CV 只有 4 人，不作目标），定额 40,000 条平均分给目标侧标签（每个标签约 4.0 条），每条写 labels.target_source；另一侧不作目标，目标不会和干扰人是同一人。40,000 条、9,998 个目标标签、目标 44.0 h，15,463 条带热词。印尼语评测集说话人不在 train。生成脚本 scripts/ts_robust/build_ts_1spk_es.py --language id --identities。评测隔离（ts_eval_isolation.py，open-audio-llm PR #175 的规范化，参考句同 ml-train-20261203：目标或其中一句与印尼语评测句相同）没有命中。'
+    sources:
+    - gigaspeech2_id@id-train-v1-20261203:train
+    - common_voice_id@id-train-v1-20261203:train
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-ts-train-20261203
