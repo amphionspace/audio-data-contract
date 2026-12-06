@@ -103,7 +103,8 @@ def load_utterances(source, language, catalog, roots):
             text = "".join(text.split()) if language == "ja" else " ".join(text.split())
         if not TEXT[language].match(text) or row.get("start", 0) != 0 or row["recording_id"] not in audio:
             continue
-        speaker = f"{source['dataset']}:{row['speaker']}"
+        # a source marked speaker_from_id has no speaker label: the speaker is the video of <archive>-<video>-<segment>
+        speaker = f"{source['dataset']}:{row.get('speaker') or (row['id'].rsplit('-', 1)[0] if source.get('speaker_from_id') else None)}"
         by_speaker[speaker].append(mixer.Utt(
             id=f"{source['dataset']}:{row['id']}", speaker=speaker, text=text, duration=float(row["duration"]),
             path=audio[row["recording_id"]], corpus=source["dataset"]))

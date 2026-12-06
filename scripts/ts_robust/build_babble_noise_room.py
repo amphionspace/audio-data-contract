@@ -13,6 +13,11 @@ AISHELL-2 and KeSpeech train; en: LibriSpeech train), none of them a benchmark b
     python scripts/ts_robust/build_babble_noise_room.py --output-dir /workspace/data/datasets/babble_noise_train/source/v2-20261024 \\
         --catalog CATALOG --version v2-20261024 [--clips 3000 --workers 24]
 
+ru / ja / ko / id / th (version <lang>-v1-20261203, ``--languages <lang>``): talkers from Common Voice <lang> and the main
+corpus of the TS pools @ <lang>-train-v1-20261203 (Emilia2; id: GigaSpeech 2 id, one talker a video), none of them a talker
+of asr_babble_bench@<lang>-v1-20261203; pass the labels ar_voice_identities.py dropped as like an eval speaker with
+``--exclude-speakers``. ``ADC_CATALOG`` (environment) reads the catalog from another directory than the registry's.
+
 Writes babble/<language>/*.flac, manifest.jsonl (room, talkers, utterances and their times in each clip),
 recordings/babble_<language>_recordings.jsonl.gz and appends the catalog entry to CATALOG/babble_noise_train.yaml.
 """
@@ -21,6 +26,7 @@ import argparse
 import hashlib
 import importlib.util
 import json
+import os
 import sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -58,6 +64,13 @@ TALKERS = {
     "ar": [{"dataset": "common_voice_ar", "version": "ar-train-v1-20261128", "split": "train"},
            {"dataset": "emilia2", "version": "ar-train-v1-20261128", "split": "train"}],
 }
+# ml-ts-train-20261203: Common Voice <lang> and the TS pools' main corpus (GigaSpeech 2 id: the talker is the video, read
+# off its <archive>-<video>-<segment> IDs when the version has no speaker)
+ML_VERSION = "{}-train-v1-20261203"
+for _language, _main in (("ru", "emilia2"), ("ja", "emilia2"), ("ko", "emilia2"), ("id", "gigaspeech2_id"), ("th", "emilia2")):
+    TALKERS[_language] = [{"dataset": f"common_voice_{_language}", "version": ML_VERSION.format(_language), "split": "train"},
+                          {"dataset": _main, "version": ML_VERSION.format(_language), "split": "train",
+                           **({"speaker_from_id": True} if _main == "gigaspeech2_id" else {})}]
 # --pt-emilia2 (version pt-v2-20261129): the Portuguese talkers also from Emilia2 pt, as the pt-v2 TS pools; pass the
 # labels ar_voice_identities.py --language pt dropped as like an eval speaker with --exclude-speakers.
 PT_EMILIA2 = {"dataset": "emilia2", "version": "pt-train-v2-20261129", "split": "train"}
@@ -65,6 +78,10 @@ PT_EMILIA2 = {"dataset": "emilia2", "version": "pt-train-v2-20261129", "split": 
 PT_BENCH_MANIFEST = DATA / "datasets/asr_babble_bench/source/pt-v1-20261117/babble/manifest.jsonl"
 # The Arabic benchmark's babble talkers (CV 24.0 ar dev) are held out too.
 AR_BENCH_MANIFEST = DATA / "datasets/asr_babble_bench/source/ar-v1-20261127/babble/manifest.jsonl"
+# The other languages' benchmark babble talkers (CV dev; ko: Zeroth-Korean held-out speakers)
+BENCH_MANIFESTS = {"pt": PT_BENCH_MANIFEST, "ar": AR_BENCH_MANIFEST,
+                   **{language: DATA / f"datasets/asr_babble_bench/source/{language}-v1-20261203/babble/manifest.jsonl"
+                      for language in ("ru", "ja", "ko", "id", "th")}}
 DESCRIPTION = (
     "训练用房间背景人声（babble）：按 asr_babble_bench@v2-20261023 的合成方法（同一个渲染函数）用训练划分的说话人生成，"
     "每段 30 秒、16–24 人同时连续说话、每人站在 SLR28 中/大模拟房间的不同位置，听不出某一个人说的内容；"
@@ -94,9 +111,9 @@ def main():
                  for language in args.languages}
     import yaml
     recipe = {**yaml.safe_load(BENCH_RECIPE.read_text()), "seed": SEED}
-    catalog, roots = load_catalog(str(DATA / "registry/catalog")), load_roots(str(DATA / "registry/roots.json"))
-    manifests = (BENCH_MANIFEST, *((PT_BENCH_MANIFEST,) if "pt" in languages else ()),
-                 *((AR_BENCH_MANIFEST,) if "ar" in languages else ()))
+    catalog = load_catalog(os.environ.get("ADC_CATALOG", str(DATA / "registry/catalog")))
+    roots = load_roots(str(DATA / "registry/roots.json"))
+    manifests = (BENCH_MANIFEST, *(BENCH_MANIFESTS[language] for language in languages if language in BENCH_MANIFESTS))
     held = {t["speaker"] for manifest in manifests for line in manifest.read_text().splitlines() if line.strip()
             for t in json.loads(line)["talkers"]}
     talkers = {}

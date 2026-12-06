@@ -1,0 +1,637 @@
+# 俄语 TS 场景池（2026-12-03）：五种场景及其带标点 + 热词（punchw）版本、单人在线混音记录，目标取 Emilia2（0.7）与 Common Voice ru（0.3）。
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_scene_pool
+  version: ru-near-20261203
+  languages:
+  - ru
+  tasks:
+  - ts_asr
+  aliases: []
+  artifacts:
+  - name: ru-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ru-near-20261203/records_ru.jsonl.gz
+    expected_bytes: 32166677
+    sha256: 82011ea8e1f9312277dce1aca0747ddb03b4c02820e58189234ebafcf3bcbe66
+    metadata:
+      record_count: 60000
+  - name: ru-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ru-near-20261203/audio_index_ru.jsonl.gz
+    expected_bytes: 7806649
+    sha256: 1eb2e5271b030e8046a8bbf8a051c76a0da373592a142d50ca2bad450344d892
+    metadata:
+      record_count: 170576
+  - name: record_index
+    kind: lance-record-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ru-near-20261203/record_index/index.json
+    expected_bytes: 730
+    sha256: 09142e93b68639db9d32ff8ba011a6b74c311421df0932c8acae4aa25dd0a88e
+    metadata:
+      snapshot_version: 13
+      rows: 60000
+      schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  splits:
+    ru:
+      artifacts:
+        records:
+        - ru-records
+        audio_index:
+        - ru-audio-index
+        records_lance:
+        - record_index
+      task: ts_asr
+      statistics:
+        records: 60000
+        duration_hours: 64.4
+        duration_basis: clip duration (segment span, or the whole file)
+  provenance:
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-12-03'
+    description: 'ru-near-20261203：多句场景（目标说 2–5 句，1–4 个他人各一条轨道），约 30% 缺席孪生（同一场景换人注册，一半取目标近邻，转写为空）。俄语版的阿语同名场景池（ar-*-20261129，同一构建脚本、参数与条数）。目标与他人取 emilia2@ru-train-v1-20261203 与 common_voice_ru@ru-train-v1-20261203 train（清洗通过的 1–8 秒句子），目标来源按 Emilia2 0.7 / CV 0.3 抽取，每条记录写 labels.target_source。说话人分组见 ts_scene_pool/source/ru-voice-identities-20261203（ar_voice_identities.py --language ru，ERes2NetV2）：Emilia2 的说话人标签是约 1 分钟片段内的说话人分离，同一人跨片段有许多标签，所以按声纹 leader 聚类（余弦 ≥0.7 合为一个声音，不链式合并），22,496 个标签得到 6,545 个声音；标签内与其余句子余弦 <0.45 的句子去掉（纯度），剩不到 6 句的标签不用；与俄语评测说话人余弦 ≥0.8 的标签剔除（43 个）。声音按 build_ts_scene_pool.pt_target_speakers 的方式对半分（排序两两配对，每对 sha256 较小者为目标）；含 CV 说话人的声音先单独对半分：CV 147 人作目标，144 人只作他人与干扰人（任何池里都不作目标、不被注册）；Emilia2 11,079 个标签在目标侧、11,083 个在另一侧。他人一半取目标侧、一半取另一侧（同阿语）；同一场景内任两人、注册与场景里的人，声纹余弦都 <0.7（同一人不会在一个场景出现两次），近邻表只含余弦 <0.65 的标签（near 声音不是同一人）。训练版本已剔除俄语评测集说话人与评测句。60,000 条，目标在场 69.8%；目标来源 emilia2 45,411、common_voice_ru 14,589。QC 见版本目录 qc.json（通过）。评测隔离（ts_eval_isolation.py，open-audio-llm PR #175 的规范化，参考句同 ml-train-20261203：目标或其中一句与俄语评测句相同）没有命中。'
+    sources:
+    - emilia2:ru-train-v1-20261203
+    - common_voice_ru:ru-train-v1-20261203
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-ts-train-20261203
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_scene_pool
+  version: ru-near-20261203-punchw-20261203
+  languages:
+  - ru
+  tasks:
+  - ts_asr
+  aliases: []
+  derived_from: ts_scene_pool@ru-near-20261203
+  artifacts:
+  - name: ru-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ru-near-20261203-punchw-20261203/records_ru.jsonl.gz
+    expected_bytes: 33326679
+    sha256: 06a3759886837ed5999d25a32a7bb3e1dd032d46747b2050531df754f3f19745
+    metadata:
+      record_count: 60000
+  - name: ru-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ru-near-20261203/audio_index_ru.jsonl.gz
+    expected_bytes: 7806649
+    sha256: 1eb2e5271b030e8046a8bbf8a051c76a0da373592a142d50ca2bad450344d892
+    metadata:
+      record_count: 170576
+  - name: record_index
+    kind: lance-record-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ru-near-20261203-punchw-20261203/record_index/index.json
+    expected_bytes: 746
+    sha256: cc9a791c7491ccb05468b62d06df80d94e832645cc7d7b4d92b0aa026c1a6c00
+    metadata:
+      snapshot_version: 13
+      rows: 60000
+      schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  splits:
+    ru:
+      artifacts:
+        records:
+        - ru-records
+        audio_index:
+        - ru-audio-index
+        records_lance:
+        - record_index
+      task: ts_asr
+      statistics:
+        records: 60000
+        duration_hours: 64.4
+        duration_basis: clip duration (segment span, or the whole file)
+  provenance:
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-12-03'
+    description: 'ts_scene_pool@ru-near-20261203 的带标点 + 热词版本（同阿语 -punchw-20261129），供 TS + 热词训练：目标文本本身是 ru-train-v1-20261203 的训练文本（已带标点），不改；hotwords 为目标所说的热词，metadata.interferer_hotwords 为他人所说、目标没说的热词（emilia2 / common_voice_ru @ru-train-v1-20261203 的 custom.hotwords，整词匹配）。其余字段、场景与音频同源版本（记录引用源版本音频）。60,000 条，带目标热词 17,816，带他人热词 43,509。评测隔离（ts_eval_isolation.py，open-audio-llm PR #175 的规范化，参考句同 ml-train-20261203：目标或其中一句与俄语评测句相同）没有命中。'
+    sources:
+    - ts_scene_pool:ru-near-20261203
+    - emilia2:ru-train-v1-20261203
+    - common_voice_ru:ru-train-v1-20261203
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-ts-train-20261203
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_scene_pool
+  version: ru-alt-twins-20261203
+  languages:
+  - ru
+  tasks:
+  - ts_asr
+  aliases: []
+  artifacts:
+  - name: ru-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ru-alt-twins-20261203/records_ru.jsonl.gz
+    expected_bytes: 17051857
+    sha256: d07d20b6a4779da43a723494598312a68cf6511523905adce8fa36f3d28900d1
+    metadata:
+      record_count: 40000
+  - name: ru-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ru-alt-twins-20261203/audio_index_ru.jsonl.gz
+    expected_bytes: 6402600
+    sha256: 6b10d6692996ad7105d34298551b91cdd2d3e9fba47c157856c1714965e163a0
+    metadata:
+      record_count: 140428
+  - name: record_index
+    kind: lance-record-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ru-alt-twins-20261203/record_index/index.json
+    expected_bytes: 735
+    sha256: 337e1bab8c300d20e094a613f1c4d85f22c2c21ee4aa0c9f380e85584e779723
+    metadata:
+      snapshot_version: 13
+      rows: 40000
+      schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  splits:
+    ru:
+      artifacts:
+        records:
+        - ru-records
+        audio_index:
+        - ru-audio-index
+        records_lance:
+        - record_index
+      task: ts_asr
+      statistics:
+        records: 40000
+        duration_hours: 38.37
+        duration_basis: clip duration (segment span, or the whole file)
+  provenance:
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-12-03'
+    description: 'ru-alt-twins-20261203：alternate/burst/short 轮流与插话场景，约 30% 缺席孪生（一半近邻注册）。俄语版的阿语同名场景池（ar-*-20261129，同一构建脚本、参数与条数）。目标与他人取 emilia2@ru-train-v1-20261203 与 common_voice_ru@ru-train-v1-20261203 train（清洗通过的 1–8 秒句子），目标来源按 Emilia2 0.7 / CV 0.3 抽取，每条记录写 labels.target_source。说话人分组见 ts_scene_pool/source/ru-voice-identities-20261203（ar_voice_identities.py --language ru，ERes2NetV2）：Emilia2 的说话人标签是约 1 分钟片段内的说话人分离，同一人跨片段有许多标签，所以按声纹 leader 聚类（余弦 ≥0.7 合为一个声音，不链式合并），22,496 个标签得到 6,545 个声音；标签内与其余句子余弦 <0.45 的句子去掉（纯度），剩不到 6 句的标签不用；与俄语评测说话人余弦 ≥0.8 的标签剔除（43 个）。声音按 build_ts_scene_pool.pt_target_speakers 的方式对半分（排序两两配对，每对 sha256 较小者为目标）；含 CV 说话人的声音先单独对半分：CV 147 人作目标，144 人只作他人与干扰人（任何池里都不作目标、不被注册）；Emilia2 11,079 个标签在目标侧、11,083 个在另一侧。他人一半取目标侧、一半取另一侧（同阿语）；同一场景内任两人、注册与场景里的人，声纹余弦都 <0.7（同一人不会在一个场景出现两次），近邻表只含余弦 <0.65 的标签（near 声音不是同一人）。训练版本已剔除俄语评测集说话人与评测句。40,000 条，目标在场 70.2%；目标来源 emilia2 29,567、common_voice_ru 10,433。QC 见版本目录 qc.json（通过）。评测隔离（ts_eval_isolation.py，open-audio-llm PR #175 的规范化，参考句同 ml-train-20261203：目标或其中一句与俄语评测句相同）没有命中。'
+    sources:
+    - emilia2:ru-train-v1-20261203
+    - common_voice_ru:ru-train-v1-20261203
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-ts-train-20261203
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_scene_pool
+  version: ru-alt-twins-20261203-punchw-20261203
+  languages:
+  - ru
+  tasks:
+  - ts_asr
+  aliases: []
+  derived_from: ts_scene_pool@ru-alt-twins-20261203
+  artifacts:
+  - name: ru-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ru-alt-twins-20261203-punchw-20261203/records_ru.jsonl.gz
+    expected_bytes: 17715413
+    sha256: 9d13a9b43811eb97c0c4c674424b2c4f77f97467f4bc1d6daea0bfc21e156839
+    metadata:
+      record_count: 40000
+  - name: ru-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ru-alt-twins-20261203/audio_index_ru.jsonl.gz
+    expected_bytes: 6402600
+    sha256: 6b10d6692996ad7105d34298551b91cdd2d3e9fba47c157856c1714965e163a0
+    metadata:
+      record_count: 140428
+  - name: record_index
+    kind: lance-record-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ru-alt-twins-20261203-punchw-20261203/record_index/index.json
+    expected_bytes: 751
+    sha256: 0ad876976fe4ca77f10030ba1d9fb2965dccf1fb280eb5a932cfc20d0d7186f5
+    metadata:
+      snapshot_version: 13
+      rows: 40000
+      schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  splits:
+    ru:
+      artifacts:
+        records:
+        - ru-records
+        audio_index:
+        - ru-audio-index
+        records_lance:
+        - record_index
+      task: ts_asr
+      statistics:
+        records: 40000
+        duration_hours: 38.37
+        duration_basis: clip duration (segment span, or the whole file)
+  provenance:
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-12-03'
+    description: 'ts_scene_pool@ru-alt-twins-20261203 的带标点 + 热词版本（同阿语 -punchw-20261129），供 TS + 热词训练：目标文本本身是 ru-train-v1-20261203 的训练文本（已带标点），不改；hotwords 为目标所说的热词，metadata.interferer_hotwords 为他人所说、目标没说的热词（emilia2 / common_voice_ru @ru-train-v1-20261203 的 custom.hotwords，整词匹配）。其余字段、场景与音频同源版本（记录引用源版本音频）。40,000 条，带目标热词 5,780，带他人热词 25,952。评测隔离（ts_eval_isolation.py，open-audio-llm PR #175 的规范化，参考句同 ml-train-20261203：目标或其中一句与俄语评测句相同）没有命中。'
+    sources:
+    - ts_scene_pool:ru-alt-twins-20261203
+    - emilia2:ru-train-v1-20261203
+    - common_voice_ru:ru-train-v1-20261203
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-ts-train-20261203
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_scene_pool
+  version: ru-hard-20261203
+  languages:
+  - ru
+  tasks:
+  - ts_asr
+  aliases: []
+  artifacts:
+  - name: ru-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ru-hard-20261203/records_ru.jsonl.gz
+    expected_bytes: 13680526
+    sha256: 8fa534d534cd69185a53f1fc7b6f753e193e2a53ad4f9c3d704d025a55514503
+    metadata:
+      record_count: 25000
+  - name: ru-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ru-hard-20261203/audio_index_ru.jsonl.gz
+    expected_bytes: 6032635
+    sha256: c7aa6d3bc62df69ab26474d340fee3f59b5a858ac9b74aaa84dcc558ee7e2a78
+    metadata:
+      record_count: 131331
+  - name: record_index
+    kind: lance-record-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ru-hard-20261203/record_index/index.json
+    expected_bytes: 730
+    sha256: 8f27d1c554053cab1a3fd6a1388d8255b9c1051c1e04de6eb473fac5e44a86a1
+    metadata:
+      snapshot_version: 13
+      rows: 25000
+      schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  splits:
+    ru:
+      artifacts:
+        records:
+        - ru-records
+        audio_index:
+        - ru-audio-index
+        records_lance:
+        - record_index
+      task: ts_asr
+      statistics:
+        records: 25000
+        duration_hours: 23.22
+        duration_basis: clip duration (segment span, or the whole file)
+  provenance:
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-12-03'
+    description: 'ru-hard-20261203：相近声音场景：他人之一是目标 ERes2NetV2 最近邻前 10 名之一，约 55% 目标缺席（转写为空）。俄语版的阿语同名场景池（ar-*-20261129，同一构建脚本、参数与条数）。目标与他人取 emilia2@ru-train-v1-20261203 与 common_voice_ru@ru-train-v1-20261203 train（清洗通过的 1–8 秒句子），目标来源按 Emilia2 0.7 / CV 0.3 抽取，每条记录写 labels.target_source。说话人分组见 ts_scene_pool/source/ru-voice-identities-20261203（ar_voice_identities.py --language ru，ERes2NetV2）：Emilia2 的说话人标签是约 1 分钟片段内的说话人分离，同一人跨片段有许多标签，所以按声纹 leader 聚类（余弦 ≥0.7 合为一个声音，不链式合并），22,496 个标签得到 6,545 个声音；标签内与其余句子余弦 <0.45 的句子去掉（纯度），剩不到 6 句的标签不用；与俄语评测说话人余弦 ≥0.8 的标签剔除（43 个）。声音按 build_ts_scene_pool.pt_target_speakers 的方式对半分（排序两两配对，每对 sha256 较小者为目标）；含 CV 说话人的声音先单独对半分：CV 147 人作目标，144 人只作他人与干扰人（任何池里都不作目标、不被注册）；Emilia2 11,079 个标签在目标侧、11,083 个在另一侧。他人一半取目标侧、一半取另一侧（同阿语）；同一场景内任两人、注册与场景里的人，声纹余弦都 <0.7（同一人不会在一个场景出现两次），近邻表只含余弦 <0.65 的标签（near 声音不是同一人）。训练版本已剔除俄语评测集说话人与评测句。25,000 条，目标在场 44.3%；目标来源 emilia2 17,569、common_voice_ru 7,431。QC 见版本目录 qc.json（通过）。评测隔离（ts_eval_isolation.py，open-audio-llm PR #175 的规范化，参考句同 ml-train-20261203：目标或其中一句与俄语评测句相同）没有命中。'
+    sources:
+    - emilia2:ru-train-v1-20261203
+    - common_voice_ru:ru-train-v1-20261203
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-ts-train-20261203
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_scene_pool
+  version: ru-hard-20261203-punchw-20261203
+  languages:
+  - ru
+  tasks:
+  - ts_asr
+  aliases: []
+  derived_from: ts_scene_pool@ru-hard-20261203
+  artifacts:
+  - name: ru-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ru-hard-20261203-punchw-20261203/records_ru.jsonl.gz
+    expected_bytes: 14271531
+    sha256: 0aed5292d162508873c78a88da164eacc27a41a136940879c02e0f1075afbe4b
+    metadata:
+      record_count: 25000
+  - name: ru-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ru-hard-20261203/audio_index_ru.jsonl.gz
+    expected_bytes: 6032635
+    sha256: c7aa6d3bc62df69ab26474d340fee3f59b5a858ac9b74aaa84dcc558ee7e2a78
+    metadata:
+      record_count: 131331
+  - name: record_index
+    kind: lance-record-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ru-hard-20261203-punchw-20261203/record_index/index.json
+    expected_bytes: 746
+    sha256: 43527d4b600f5e31446a892a1ec6f7ce3fca90c64d510af6bda42d4a85fd05b2
+    metadata:
+      snapshot_version: 13
+      rows: 25000
+      schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  splits:
+    ru:
+      artifacts:
+        records:
+        - ru-records
+        audio_index:
+        - ru-audio-index
+        records_lance:
+        - record_index
+      task: ts_asr
+      statistics:
+        records: 25000
+        duration_hours: 23.22
+        duration_basis: clip duration (segment span, or the whole file)
+  provenance:
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-12-03'
+    description: 'ts_scene_pool@ru-hard-20261203 的带标点 + 热词版本（同阿语 -punchw-20261129），供 TS + 热词训练：目标文本本身是 ru-train-v1-20261203 的训练文本（已带标点），不改；hotwords 为目标所说的热词，metadata.interferer_hotwords 为他人所说、目标没说的热词（emilia2 / common_voice_ru @ru-train-v1-20261203 的 custom.hotwords，整词匹配）。其余字段、场景与音频同源版本（记录引用源版本音频）。25,000 条，带目标热词 2,228，带他人热词 16,783。评测隔离（ts_eval_isolation.py，open-audio-llm PR #175 的规范化，参考句同 ml-train-20261203：目标或其中一句与俄语评测句相同）没有命中。'
+    sources:
+    - ts_scene_pool:ru-hard-20261203
+    - emilia2:ru-train-v1-20261203
+    - common_voice_ru:ru-train-v1-20261203
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-ts-train-20261203
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_scene_pool
+  version: ru-handover-20261203
+  languages:
+  - ru
+  tasks:
+  - ts_asr
+  aliases: []
+  artifacts:
+  - name: ru-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ru-handover-20261203/records_ru.jsonl.gz
+    expected_bytes: 4259297
+    sha256: 9eee2962d60a4ca7cebc1fd0ef1df9ad1b6cd57b59a60ce9cd183bd58c9960dc
+    metadata:
+      record_count: 20000
+  - name: ru-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ru-handover-20261203/audio_index_ru.jsonl.gz
+    expected_bytes: 1653707
+    sha256: 364e86d4c5485c0bd352ebec5670e19dfbcbb5ff1fef802aa42b1b6d0de7366a
+    metadata:
+      record_count: 37753
+  - name: record_index
+    kind: lance-record-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ru-handover-20261203/record_index/index.json
+    expected_bytes: 734
+    sha256: c54f21e7c37f7097b13a9c92ec9d08f7e5cd09b103bdba0b1340ffe0c21b732f
+    metadata:
+      snapshot_version: 13
+      rows: 20000
+      schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  splits:
+    ru:
+      artifacts:
+        records:
+        - ru-records
+        audio_index:
+        - ru-audio-index
+        records_lance:
+        - record_index
+      task: ts_asr
+      statistics:
+        records: 20000
+        duration_hours: 18.17
+        duration_basis: clip duration (segment span, or the whole file)
+  provenance:
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-12-03'
+    description: 'ru-handover-20261203：交接场景：目标与另一人各说一句、先后不重叠（一半另一人取目标近邻），约 30% 缺席孪生。俄语版的阿语同名场景池（ar-*-20261129，同一构建脚本、参数与条数）。目标与他人取 emilia2@ru-train-v1-20261203 与 common_voice_ru@ru-train-v1-20261203 train（清洗通过的 1–8 秒句子），目标来源按 Emilia2 0.7 / CV 0.3 抽取，每条记录写 labels.target_source。说话人分组见 ts_scene_pool/source/ru-voice-identities-20261203（ar_voice_identities.py --language ru，ERes2NetV2）：Emilia2 的说话人标签是约 1 分钟片段内的说话人分离，同一人跨片段有许多标签，所以按声纹 leader 聚类（余弦 ≥0.7 合为一个声音，不链式合并），22,496 个标签得到 6,545 个声音；标签内与其余句子余弦 <0.45 的句子去掉（纯度），剩不到 6 句的标签不用；与俄语评测说话人余弦 ≥0.8 的标签剔除（43 个）。声音按 build_ts_scene_pool.pt_target_speakers 的方式对半分（排序两两配对，每对 sha256 较小者为目标）；含 CV 说话人的声音先单独对半分：CV 147 人作目标，144 人只作他人与干扰人（任何池里都不作目标、不被注册）；Emilia2 11,079 个标签在目标侧、11,083 个在另一侧。他人一半取目标侧、一半取另一侧（同阿语）；同一场景内任两人、注册与场景里的人，声纹余弦都 <0.7（同一人不会在一个场景出现两次），近邻表只含余弦 <0.65 的标签（near 声音不是同一人）。训练版本已剔除俄语评测集说话人与评测句。20,000 条，目标在场 69.8%；目标来源 emilia2 14,794、common_voice_ru 5,206。QC 见版本目录 qc.json（通过）。评测隔离（ts_eval_isolation.py，open-audio-llm PR #175 的规范化，参考句同 ml-train-20261203：目标或其中一句与俄语评测句相同）没有命中。'
+    sources:
+    - emilia2:ru-train-v1-20261203
+    - common_voice_ru:ru-train-v1-20261203
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-ts-train-20261203
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_scene_pool
+  version: ru-handover-20261203-punchw-20261203
+  languages:
+  - ru
+  tasks:
+  - ts_asr
+  aliases: []
+  derived_from: ts_scene_pool@ru-handover-20261203
+  artifacts:
+  - name: ru-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ru-handover-20261203-punchw-20261203/records_ru.jsonl.gz
+    expected_bytes: 4336061
+    sha256: cb34d2110b19d279512c46475db2cc22bfc286014fb3f7295236ee0ab8a00a1c
+    metadata:
+      record_count: 20000
+  - name: ru-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ru-handover-20261203/audio_index_ru.jsonl.gz
+    expected_bytes: 1653707
+    sha256: 364e86d4c5485c0bd352ebec5670e19dfbcbb5ff1fef802aa42b1b6d0de7366a
+    metadata:
+      record_count: 37753
+  - name: record_index
+    kind: lance-record-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ru-handover-20261203-punchw-20261203/record_index/index.json
+    expected_bytes: 750
+    sha256: 00fffc5a86e442f9ecddfe6f26cb6cc12d2f3d63c85b958a30645c3af87e69a5
+    metadata:
+      snapshot_version: 13
+      rows: 20000
+      schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  splits:
+    ru:
+      artifacts:
+        records:
+        - ru-records
+        audio_index:
+        - ru-audio-index
+        records_lance:
+        - record_index
+      task: ts_asr
+      statistics:
+        records: 20000
+        duration_hours: 18.17
+        duration_basis: clip duration (segment span, or the whole file)
+  provenance:
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-12-03'
+    description: 'ts_scene_pool@ru-handover-20261203 的带标点 + 热词版本（同阿语 -punchw-20261129），供 TS + 热词训练：目标文本本身是 ru-train-v1-20261203 的训练文本（已带标点），不改；hotwords 为目标所说的热词，metadata.interferer_hotwords 为他人所说、目标没说的热词（emilia2 / common_voice_ru @ru-train-v1-20261203 的 custom.hotwords，整词匹配）。其余字段、场景与音频同源版本（记录引用源版本音频）。20,000 条，带目标热词 2,525，带他人热词 4,339。评测隔离（ts_eval_isolation.py，open-audio-llm PR #175 的规范化，参考句同 ml-train-20261203：目标或其中一句与俄语评测句相同）没有命中。'
+    sources:
+    - ts_scene_pool:ru-handover-20261203
+    - emilia2:ru-train-v1-20261203
+    - common_voice_ru:ru-train-v1-20261203
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-ts-train-20261203
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_scene_pool
+  version: ru-solo-20261203
+  languages:
+  - ru
+  tasks:
+  - ts_asr
+  aliases: []
+  artifacts:
+  - name: ru-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ru-solo-20261203/records_ru.jsonl.gz
+    expected_bytes: 4548643
+    sha256: 0343b21e927d290256065dfceb6afb6690b6fdbafd46a4e8bbbb7183094b4359
+    metadata:
+      record_count: 30000
+  - name: ru-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ru-solo-20261203/audio_index_ru.jsonl.gz
+    expected_bytes: 1524511
+    sha256: 66cc1cef3edf56b02a9985534187f3d4f1fcf877e4a8942e7514a2edba0ad73a
+    metadata:
+      record_count: 34608
+  - name: record_index
+    kind: lance-record-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ru-solo-20261203/record_index/index.json
+    expected_bytes: 730
+    sha256: 5856cbdcf37a2729b701be0643bf50de44b76f3c6b803f700d32a99a6f5a1422
+    metadata:
+      snapshot_version: 13
+      rows: 30000
+      schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  splits:
+    ru:
+      artifacts:
+        records:
+        - ru-records
+        audio_index:
+        - ru-audio-index
+        records_lance:
+        - record_index
+      task: ts_asr
+      statistics:
+        records: 30000
+        duration_hours: 20.08
+        duration_basis: clip duration (segment span, or the whole file)
+  provenance:
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-12-03'
+    description: 'ru-solo-20261203：短句单人场景：目标单独说一句 1–3.5 秒的话，没有其他说话人，约 30% 缺席孪生（一半近邻注册）。俄语版的阿语同名场景池（ar-*-20261129，同一构建脚本、参数与条数）。目标与他人取 emilia2@ru-train-v1-20261203 与 common_voice_ru@ru-train-v1-20261203 train（清洗通过的 1–8 秒句子），目标来源按 Emilia2 0.7 / CV 0.3 抽取，每条记录写 labels.target_source。说话人分组见 ts_scene_pool/source/ru-voice-identities-20261203（ar_voice_identities.py --language ru，ERes2NetV2）：Emilia2 的说话人标签是约 1 分钟片段内的说话人分离，同一人跨片段有许多标签，所以按声纹 leader 聚类（余弦 ≥0.7 合为一个声音，不链式合并），22,496 个标签得到 6,545 个声音；标签内与其余句子余弦 <0.45 的句子去掉（纯度），剩不到 6 句的标签不用；与俄语评测说话人余弦 ≥0.8 的标签剔除（43 个）。声音按 build_ts_scene_pool.pt_target_speakers 的方式对半分（排序两两配对，每对 sha256 较小者为目标）；含 CV 说话人的声音先单独对半分：CV 147 人作目标，144 人只作他人与干扰人（任何池里都不作目标、不被注册）；Emilia2 11,079 个标签在目标侧、11,083 个在另一侧。他人一半取目标侧、一半取另一侧（同阿语）；同一场景内任两人、注册与场景里的人，声纹余弦都 <0.7（同一人不会在一个场景出现两次），近邻表只含余弦 <0.65 的标签（near 声音不是同一人）。训练版本已剔除俄语评测集说话人与评测句。30,000 条，目标在场 70.0%；目标来源 emilia2 22,051、common_voice_ru 7,949。QC 见版本目录 qc.json（通过）。评测隔离（ts_eval_isolation.py，open-audio-llm PR #175 的规范化，参考句同 ml-train-20261203：目标或其中一句与俄语评测句相同）没有命中。'
+    sources:
+    - emilia2:ru-train-v1-20261203
+    - common_voice_ru:ru-train-v1-20261203
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-ts-train-20261203
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_scene_pool
+  version: ru-solo-20261203-punchw-20261203
+  languages:
+  - ru
+  tasks:
+  - ts_asr
+  aliases: []
+  derived_from: ts_scene_pool@ru-solo-20261203
+  artifacts:
+  - name: ru-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ru-solo-20261203-punchw-20261203/records_ru.jsonl.gz
+    expected_bytes: 4584819
+    sha256: 5338b51af7c9ec6264810ed51001ec73c7e04602199e434effd2eff9211d092f
+    metadata:
+      record_count: 30000
+  - name: ru-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ru-solo-20261203/audio_index_ru.jsonl.gz
+    expected_bytes: 1524511
+    sha256: 66cc1cef3edf56b02a9985534187f3d4f1fcf877e4a8942e7514a2edba0ad73a
+    metadata:
+      record_count: 34608
+  - name: record_index
+    kind: lance-record-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ru-solo-20261203-punchw-20261203/record_index/index.json
+    expected_bytes: 746
+    sha256: da917ab53f81afd766a2ef2a3e1b527bffd6905c56fa88b4a7b1ab4e26079b21
+    metadata:
+      snapshot_version: 13
+      rows: 30000
+      schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  splits:
+    ru:
+      artifacts:
+        records:
+        - ru-records
+        audio_index:
+        - ru-audio-index
+        records_lance:
+        - record_index
+      task: ts_asr
+      statistics:
+        records: 30000
+        duration_hours: 20.08
+        duration_basis: clip duration (segment span, or the whole file)
+  provenance:
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-12-03'
+    description: 'ts_scene_pool@ru-solo-20261203 的带标点 + 热词版本（同阿语 -punchw-20261129），供 TS + 热词训练：目标文本本身是 ru-train-v1-20261203 的训练文本（已带标点），不改；hotwords 为目标所说的热词，metadata.interferer_hotwords 为他人所说、目标没说的热词（emilia2 / common_voice_ru @ru-train-v1-20261203 的 custom.hotwords，整词匹配）。其余字段、场景与音频同源版本（记录引用源版本音频）。30,000 条，带目标热词 2,999，带他人热词 1,299。评测隔离（ts_eval_isolation.py，open-audio-llm PR #175 的规范化，参考句同 ml-train-20261203：目标或其中一句与俄语评测句相同）没有命中。'
+    sources:
+    - ts_scene_pool:ru-solo-20261203
+    - emilia2:ru-train-v1-20261203
+    - common_voice_ru:ru-train-v1-20261203
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-ts-train-20261203
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_scene_pool
+  version: ru-1spk-v1-20261203
+  languages:
+  - ru
+  tasks:
+  - ts_asr
+  aliases: []
+  artifacts:
+  - name: ru-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ru-1spk-v1-20261203/records_ru.jsonl.gz
+    expected_bytes: 4506578
+    sha256: ecfee8b327af68295faf37fa722ce11a85fe6a2d28d3d51813f95aa8cab05e5f
+    metadata:
+      record_count: 39198
+  - name: ru-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ru-1spk-v1-20261203/audio_index_ru.jsonl.gz
+    expected_bytes: 2506104
+    sha256: 5e24ae3269c559a1808b6737eb1e66f1bb05908bdd2663e13a3c5dc63bff1285
+    metadata:
+      record_count: 58553
+  splits:
+    ru:
+      artifacts:
+        records:
+        - ru-records
+        audio_index:
+        - ru-audio-index
+      task: ts_asr
+      statistics:
+        records: 39198
+        duration_hours: 41.7
+        duration_basis: duration of the target (mixture slot) files
+  provenance:
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-12-03'
+    description: '俄语单人 TS-ASR 记录（对应阿语 ar-1spk-v1-20261129，供 online_mix 在线混音）：目标是 emilia2 或 common_voice_ru @ru-train-v1-20261203 train 一句（清洗通过、训练文本与热词），注册是同一人的另一句（≥1.5 s，固定种子；Emilia2 的“同一人”是同一说话人标签）。目标侧说话人与俄语场景池相同（见 ts_scene_pool/source/ru-voice-identities-20261203 的对半分），目标来源按 Emilia2 0.7 / CV 0.3 定额：Emilia2 27,428 条、CV 11,770 条，每条写 labels.target_source；另一侧不作目标，目标不会和干扰人是同一人。39,198 条、11,217 个目标标签、目标 41.7 h，7,910 条带热词。俄语评测集说话人不在 train。生成脚本 scripts/ts_robust/build_ts_1spk_es.py --language ru --identities。评测隔离（ts_eval_isolation.py，open-audio-llm PR #175 的规范化，参考句同 ml-train-20261203：目标或其中一句与俄语评测句相同）没有命中。'
+    sources:
+    - emilia2@ru-train-v1-20261203:train
+    - common_voice_ru@ru-train-v1-20261203:train
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-ts-train-20261203

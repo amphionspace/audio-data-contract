@@ -1,0 +1,63 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: voicearena_meetings
+  version: hf-2fd685e39ebf
+  languages:
+    - en
+  tasks:
+    - asr
+    - speaker_diarization
+    - speaker_attributed_asr
+  aliases: []
+  artifacts:
+    - name: source
+      kind: hf-dataset-snapshot
+      root_alias: voicearena_meetings
+      relative_path: source/hf-2fd685e39ebf
+      metadata:
+        file_count: 55
+        expected_bytes: 749349878
+        tree_sha256: a2fa14068e65253f1293b2f289045e9a0cc283bd607a62b73e53b5e6e2a53e53
+    - name: download_state
+      kind: dataset-state
+      root_alias: voicearena_meetings
+      relative_path: versions/hf-2fd685e39ebf/download_state/state.json
+      expected_bytes: 922
+      sha256: 7ac71c37c02cfccc6a7509660d83ef7b56fa619c2196697b9e1dc8319cc3ee0f
+  splits:
+    test:
+      task: speaker_attributed_asr
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 3
+        speakers: 29
+        duration_hours: 1.1347
+        duration_basis: soundfile header duration of the 3 mixed-meeting FLAC files (68.08 min); the 29 per-speaker channel FLAC files are parallel copies of the same time span (11.09 h summed) and are not counted; the card gives 49:41 of speech time
+        verbatim_words: 12832
+        sample_formats:
+          1ch/48000Hz/FLAC_16: 32
+      provenance:
+        training_use: held_out_not_for_training
+  provenance:
+    summary: 美式英语线上多人会议，分轨（Voice Arena）
+    source: Hugging Face
+    source_id: VoiceArena/NoteTaker_Dataset
+    revision: 2fd685e39ebfd34797573b0bfe91d50f3242e717
+    url: https://huggingface.co/datasets/VoiceArena/NoteTaker_Dataset
+    download_mirror: https://hf-mirror.com
+    release_date: '2026-12-04'
+    license:
+      - cc-by-nc-4.0
+    description: >-
+      Voice Arena Meetings v1.0（2026-12-04）：3 场美式英语线上会议，共 68 分钟，每场 8–11 人（共 29 条说话人声道）。每人用自己的麦克风、单独一路声道录音，
+      所有声道同一时钟；另有整场混音。场景是给定角色后即兴表演的情景对话（模拟法庭、生态课交作业、家长会），不是照稿朗读，也不是真实业务会议；重叠说话占 15% 以下到
+      15–30%。参与者都是成年人，书面同意录音和公开发布。转写由识别模型出初稿、人工改字、强制对齐定时间、两轮人工复核加一遍终听，按说话人逐字转写（verbatim，
+      12,832 词），另附去掉语气词和断词的 clean 版；格式为 SegLST，另有 RTTM、UEM、STM 和每场元数据，可评测识别、说话人分离和带说话人的识别（cpWER、ORC-WER）。
+      上游定位为评测集（只有 test 划分），这里只作评测、不进训练。音频为 48 kHz 16 位单声道 FLAC。CC BY-NC 4.0（LICENSE.md 与数据卡一致）。
+    download_scope: Full repository at the pinned revision (mixed and per-speaker FLAC, SegLST/RTTM/UEM/STM references, metadata.csv, LICENSE.md, CHANGELOG.md)
+    expected_download_files: 55
+    expected_download_bytes: 749349878
+    integrity: verified
+    integrity_method: pinned upstream LFS sha256 per file (git blob sha1 for the small non-LFS files)
+    local_scan_date: '2026-12-05'

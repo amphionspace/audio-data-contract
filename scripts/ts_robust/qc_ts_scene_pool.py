@@ -26,6 +26,9 @@ from build_ts_scene_pool import (
     CV_CLEAN,
     DATA,
     HELD_OUT_SPEAKERS,
+    ML_LANGUAGES,
+    ML_TRAIN,
+    NO_SPACE,
     PT_V2_TRAIN,
     TAGGED_TEXT,
     catalog_entry,
@@ -82,6 +85,8 @@ def main():
     args = parser.parse_args()
     if args.split == "pt":  # the pt-v2 pools take Emilia2 from pt-train-v2 (the builder's --pt --same-voice); pt-v1 has none
         CV_CLEAN["emilia2"] = (PT_V2_TRAIN, "train", "supervisions")
+    if args.split in ML_LANGUAGES:  # the ml-ts pools take their main corpus from <lang>-train-v1-20261203
+        CV_CLEAN[ML_LANGUAGES[args.split][0]] = (ML_TRAIN.format(args.split), "train", "supervisions")
     records = read(args.dir / f"records_{args.split}.jsonl.gz")
     index = {row["cut_id"]: row for row in read(args.dir / f"audio_index_{args.split}.jsonl.gz")}
     failures = Counter()
@@ -103,7 +108,7 @@ def main():
                 corpus, cut = item["cut_id"].split(":", 1)
                 targets_by_corpus.setdefault(corpus, {})[cut] = item["text"]
                 reuse[item["cut_id"]] += 1
-        joined = " ".join(t["text"] for t in scene["targets"]) if args.split != "zh" else "".join(t["text"] for t in scene["targets"])
+        joined = ("" if args.split in NO_SPACE else " ").join(t["text"] for t in scene["targets"])
         if record["target"] != joined:
             failures["text: target is not the scene's target texts"] += 1
         if bool(record["target"].strip()) != bool(scene["targets"]) or record["labels"]["target_present"] != bool(scene["targets"]):

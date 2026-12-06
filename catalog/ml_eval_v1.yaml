@@ -994,10 +994,60 @@
     summary: GigaSpeechBench 泰语 test
     dataset_family: gigaspeech_bench
     preparation_status: prepared
+    superseded_by: gigaspeech_bench@th-eval-v1.1-20261206
     owner: mingdong
     usage: evaluation_only
     license: cc-by-4.0
     description: GigaSpeechBench Low-Resource-Languages/THA test 的 Lhotse 清单（gigaspeech_bench@hf-55ce5222f21f 的 WebDataset 分片原样取出长录音 wav，分段按 json 的 begin/end 时间给 start/duration）：真实视频与播客，人工转写；说话人只在一条录音内编号（录音 id:SpeakerN）。只用于评测，不进训练。
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-benchmarks-20261203
+    scripts:
+    - /workspace/workspace/mingdong/data/amphiondata/ml-benchmarks-20261203/scripts/extract_audio.py
+    - /workspace/workspace/mingdong/data/amphiondata/ml-benchmarks-20261203/scripts/build_eval_sources.py
+- schema_version: dataset-catalog/2.0
+  dataset_id: gigaspeech_bench
+  version: th-eval-v1.1-20261206
+  languages:
+  - th
+  tasks:
+  - asr
+  aliases: []
+  derived_from: gigaspeech_bench@th-eval-v1-20261203
+  artifacts:
+  - name: test_recordings
+    kind: lhotse-recordings
+    root_alias: aidc_data
+    relative_path: datasets/gigaspeech_bench/versions/th-eval-v1.1-20261206/manifests/gsb-th_recordings_test.jsonl.gz
+    sha256: c7f85857e12e3cf9999c9ac6aa13bf822bf26457bd0b28655d3c1429137812b0
+    metadata:
+      record_count: 65
+  - name: test_supervisions
+    kind: lhotse-supervisions
+    root_alias: aidc_data
+    relative_path: datasets/gigaspeech_bench/versions/th-eval-v1.1-20261206/manifests/gsb-th_supervisions_test.jsonl.gz
+    sha256: 2bec40336a1334a2aad7c7737767d17037a8939df61627cecb4fabfa7585c5a3
+    metadata:
+      record_count: 19426
+  splits:
+    test:
+      artifacts:
+        recordings:
+        - test_recordings
+        supervisions:
+        - test_supervisions
+      group: test
+      task: asr
+      statistics:
+        records: 19426
+        duration_hours: 20.8853
+        duration_basis: sum of supervision durations
+  provenance:
+    summary: GigaSpeechBench 泰语 test
+    dataset_family: gigaspeech_bench
+    preparation_status: prepared
+    owner: mingdong
+    usage: evaluation_only
+    license: cc-by-4.0
+    description: GigaSpeechBench Low-Resource-Languages/THA test 的 Lhotse 清单（gigaspeech_bench@hf-55ce5222f21f 的 WebDataset 分片原样取出长录音 wav，分段按 json 的 begin/end 时间给 start/duration）：真实视频与播客，人工转写；说话人只在一条录音内编号（录音 id:SpeakerN）。只用于评测，不进训练。v1.1（2026-12-06）替换 th-eval-v1-20261203：唯一改动是 THA_6c31b81f09b0_2415.892_2418.729 的 duration 2.837 → 2.791375 s，裁到录音结尾（原标注结束于 2418.729 s，录音只到 2418.683375 s，超出 0.0456 s，amphion-eval 的 cut_records 以 Supervision outside audio 拒跑整个评测集）；其余 19,425 条与录音清单不变，文本不变，评测隔离结论同 v1。五个语种 ml_eval_v1 的评测清单都查过，只有这一条超出 1 个采样点。
     run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-benchmarks-20261203
     scripts:
     - /workspace/workspace/mingdong/data/amphiondata/ml-benchmarks-20261203/scripts/extract_audio.py

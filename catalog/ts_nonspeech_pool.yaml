@@ -382,3 +382,310 @@
     sources:
     - babble_noise_train@pt-v2-20261129:pt
     run_dir: /workspace/workspace/mingdong/data/amphiondata/pt-ts-v2-20261129
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_nonspeech_pool
+  version: events-fsd50k-20261205
+  languages:
+  - en
+  tasks:
+  - asr
+  aliases: []
+  artifacts:
+  - name: all-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_nonspeech_pool/versions/events-fsd50k-20261205/records_all.jsonl.gz
+    expected_bytes: 44553
+    sha256: e9539fd9a680548b948fd4bf3a526d7795615d97a07ddeec07aaa9a99b853098
+    metadata:
+      record_count: 2590
+  - name: all-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_nonspeech_pool/versions/events-fsd50k-20261205/audio_index_all.jsonl.gz
+    expected_bytes: 49651
+    sha256: b473dedb1bd6f25867d9fe77ba708d11521c59cb4c33a6ac4828c2c41075c696
+    metadata:
+      record_count: 2590
+  - name: record_index
+    kind: lance-record-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_nonspeech_pool/versions/events-fsd50k-20261205/record_index/index.json
+    expected_bytes: 741
+    sha256: bb9e861b3c27b85e358ba7034a663e2b5832bcd229bee53e0391deeaf216469b
+    metadata:
+      snapshot_version: 13
+      rows: 2590
+      schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  splits:
+    all:
+      artifacts:
+        records:
+        - all-records
+        audio_index:
+        - all-audio-index
+        records_lance:
+        - record_index
+      task: asr
+      statistics:
+        records: 2590
+        duration_hours: 3.71
+        duration_basis: clip duration (segment span, or the whole file)
+  provenance:
+    summary: 人声事件空输出片段（笑、掌声、咳嗽等）
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-12-05'
+    description: 人声事件的空输出训练片段（交付线第八轮，按 12-04 "没人说话"规范：笑声、掌声、咳嗽、人群喊叫等为空，听得清的字词要写出来）。来源 FSD50K dev 中 ground truth
+      划分为 train 的片段，至少带一个事件标签（笑、咯咯笑、轻笑、鼓掌、拍手、欢呼、人群、嘈杂人声、人群活动、咳嗽、喷嚏、呼吸、叹气、倒吸气、打嗝、哭泣、尖叫、喊、嚷、打响指、呼吸音），不带说话、唱歌、耳语标签；许可只取
+      CC0（1,150 条）和 CC-BY-3.0（1,440 条，署名见各记录 metadata.license 与 FSD50K 元数据），不用 CC-BY-NC 和 Sampling+；整段，超过 26 s 的取前 26 s。全部 2,758 段经 Qwen3-ASR-1.7B
+      和 FireRedASR2-AED 转写，168 段有字词的不收（quarantine.jsonl.gz，带 rule 字段）：A 133 段，两个引擎去空格后一致、较长一方 2 个词以上；B 16 段，Qwen 判为中英以外语种且写出 2 个词以上（FireRed
+      只能核对中英文）；C 19 段，登记方抽查名单中其余条目。两个引擎都只写出笑声字（哈 / 呵 / 嘿 / ha）的保留为空目标。留下 2,590 条 / 3.71 h，目标为空，语言字段 en。不用评测集用的 FSD50K eval 划分（asr_babble_bench、ts-asr-benchmark
+      各语种噪声集、police_scene_bench 都只用 eval）；目标为空，同句检查不适用。时长按毫秒取整，1,186 条比文件末尾多出不到 0.5 ms。与 env-20261101 的 FSD50K 部分标签互斥（那边去掉了这些人声事件标签）。
+    sources:
+    - fsd50k@zenodo-4060432-20261013:dev
+    build:
+      repo: https://github.com/amphionspace/open-audio-llm
+      commit: 007d4b3b462b75611b8d17c47ae88d76c803cbd3
+      script: runs/ts-overlap-20261119/scripts/t35_event_pool.py
+      command: python -I runs/ts-overlap-20261119/scripts/t35_event_pool.py select && python -I runs/ts-overlap-20261119/scripts/t35_event_pool.py cut && python -I runs/ts-overlap-20261119/scripts/t35_event_judge.py firered events && python -I runs/ts-overlap-20261119/scripts/t35_event_judge.py qwen events --ports <Qwen3-ASR-1.7B vLLM port> && python -I runs/ts-overlap-20261119/scripts/t35_event_judge.py merge events && python -I runs/ts-overlap-20261119/scripts/t35_event_pool.py build --version-dir datasets/ts_nonspeech_pool/versions/events-fsd50k-20261205
+      seed: null
+      determinism: statistical
+      qc: datasets/ts_nonspeech_pool/versions/events-fsd50k-20261205/report.json
+      note: 提交 007d4b3 在分支 feat/ts-clean-teacher-kl。两个引擎的原始输出在 /workspace/data/ts-overlap-20261119/task35-round8/event-pool/answers/events/。
+    run_dir: /workspace/data/ts-overlap-20261119/task35-round8/event-pool
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_nonspeech_pool
+  version: id-babble-20261203
+  languages:
+  - id
+  tasks:
+  - asr
+  aliases: []
+  artifacts:
+  - name: all-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_nonspeech_pool/versions/id-babble-20261203/records_all.jsonl.gz
+    expected_bytes: 242986
+    sha256: 8c5756a16abca3f9fd59cd02f4b10e9c8195c55a4ae65ef5aed5021ce382ff9f
+    metadata:
+      record_count: 12000
+  - name: all-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_nonspeech_pool/versions/id-babble-20261203/audio_index_all.jsonl.gz
+    expected_bytes: 18796
+    sha256: 6959e5e6d25f0dcd90955a4ee2db1c3b02de913765d07d093de478cab29cc574
+    metadata:
+      record_count: 3000
+  splits:
+    all:
+      artifacts:
+        records:
+        - all-records
+        audio_index:
+        - all-audio-index
+      task: asr
+      statistics:
+        records: 12000
+        duration_hours: 19.19
+        duration_basis: clip duration (segment span, or the whole file)
+  provenance:
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-12-03'
+    description: 印尼语普通 ASR 的背景人声空输出训练数据（对应阿语 ar-babble-20261129）：取 babble_noise_train@id-v1-20261203 的房间背景人声（16–24 人同时说话，听不出某一个人说的内容）片段，时长
+      0.3–26 s（对数均匀），共 12,000 条 / 19.19 h，目标为空，语言 id。电平在训练时按数据源配置随机。脚本 scripts/ts_robust/build_nonspeech_pool.py --source
+      babble-id。
+    sources:
+    - babble_noise_train@id-v1-20261203:id
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-ts-train-20261203
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_nonspeech_pool
+  version: ru-babble-20261203
+  languages:
+  - ru
+  tasks:
+  - asr
+  aliases: []
+  artifacts:
+  - name: all-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_nonspeech_pool/versions/ru-babble-20261203/records_all.jsonl.gz
+    expected_bytes: 243080
+    sha256: 753e3c573028cdce554b368ce6d356933cd4512b252ced12f2aee916c38db27b
+    metadata:
+      record_count: 12000
+  - name: all-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_nonspeech_pool/versions/ru-babble-20261203/audio_index_all.jsonl.gz
+    expected_bytes: 18790
+    sha256: bd52cff73a5540cf705dabf700e59224e5bd14bb18a1f12d18dd7f7a22b579ae
+    metadata:
+      record_count: 2999
+  splits:
+    all:
+      artifacts:
+        records:
+        - all-records
+        audio_index:
+        - all-audio-index
+      task: asr
+      statistics:
+        records: 12000
+        duration_hours: 19.21
+        duration_basis: clip duration (segment span, or the whole file)
+  provenance:
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-12-03'
+    description: 俄语普通 ASR 的背景人声空输出训练数据（对应阿语 ar-babble-20261129）：取 babble_noise_train@ru-v1-20261203 的房间背景人声（16–24 人同时说话，听不出某一个人说的内容）片段，时长
+      0.3–26 s（对数均匀），共 12,000 条 / 19.21 h，目标为空，语言 ru。电平在训练时按数据源配置随机。脚本 scripts/ts_robust/build_nonspeech_pool.py --source
+      babble-ru。
+    sources:
+    - babble_noise_train@ru-v1-20261203:ru
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-ts-train-20261203
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_nonspeech_pool
+  version: ja-babble-20261203
+  languages:
+  - ja
+  tasks:
+  - asr
+  aliases: []
+  artifacts:
+  - name: all-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_nonspeech_pool/versions/ja-babble-20261203/records_all.jsonl.gz
+    expected_bytes: 242847
+    sha256: a1055e4e6dc5f468372056e157d784ad2832e73fedea341cabf437680616fb6d
+    metadata:
+      record_count: 12000
+  - name: all-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_nonspeech_pool/versions/ja-babble-20261203/audio_index_all.jsonl.gz
+    expected_bytes: 18791
+    sha256: c859170eca79e794df4be6e7d5c69db8f78dddc8a507dac2878ec62fe37ee876
+    metadata:
+      record_count: 2999
+  splits:
+    all:
+      artifacts:
+        records:
+        - all-records
+        audio_index:
+        - all-audio-index
+      task: asr
+      statistics:
+        records: 12000
+        duration_hours: 19.29
+        duration_basis: clip duration (segment span, or the whole file)
+  provenance:
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-12-03'
+    description: 日语普通 ASR 的背景人声空输出训练数据（对应阿语 ar-babble-20261129）：取 babble_noise_train@ja-v1-20261203 的房间背景人声（16–24 人同时说话，听不出某一个人说的内容）片段，时长
+      0.3–26 s（对数均匀），共 12,000 条 / 19.29 h，目标为空，语言 ja。电平在训练时按数据源配置随机。脚本 scripts/ts_robust/build_nonspeech_pool.py --source
+      babble-ja。
+    sources:
+    - babble_noise_train@ja-v1-20261203:ja
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-ts-train-20261203
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_nonspeech_pool
+  version: ko-babble-20261203
+  languages:
+  - ko
+  tasks:
+  - asr
+  aliases: []
+  artifacts:
+  - name: all-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_nonspeech_pool/versions/ko-babble-20261203/records_all.jsonl.gz
+    expected_bytes: 243146
+    sha256: 9adfb3ff12e582a4866a2ad88b0fa7cc2d9bc8bd5ba65116175ddaff57a14605
+    metadata:
+      record_count: 12000
+  - name: all-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_nonspeech_pool/versions/ko-babble-20261203/audio_index_all.jsonl.gz
+    expected_bytes: 18797
+    sha256: 7083c239c403c24a2a4bdfc2e987c153c2100380786f652fe9a0fdffde144e49
+    metadata:
+      record_count: 3000
+  splits:
+    all:
+      artifacts:
+        records:
+        - all-records
+        audio_index:
+        - all-audio-index
+      task: asr
+      statistics:
+        records: 12000
+        duration_hours: 19.42
+        duration_basis: clip duration (segment span, or the whole file)
+  provenance:
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-12-03'
+    description: 韩语普通 ASR 的背景人声空输出训练数据（对应阿语 ar-babble-20261129）：取 babble_noise_train@ko-v1-20261203 的房间背景人声（16–24 人同时说话，听不出某一个人说的内容）片段，时长
+      0.3–26 s（对数均匀），共 12,000 条 / 19.42 h，目标为空，语言 ko。电平在训练时按数据源配置随机。脚本 scripts/ts_robust/build_nonspeech_pool.py --source
+      babble-ko。
+    sources:
+    - babble_noise_train@ko-v1-20261203:ko
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-ts-train-20261203
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_nonspeech_pool
+  version: th-babble-20261203
+  languages:
+  - th
+  tasks:
+  - asr
+  aliases: []
+  artifacts:
+  - name: all-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_nonspeech_pool/versions/th-babble-20261203/records_all.jsonl.gz
+    expected_bytes: 243059
+    sha256: 606cb746ac2bfa950eb68817c342c69f9fa1efba989f1f48998dfcf115cd8d80
+    metadata:
+      record_count: 12000
+  - name: all-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_nonspeech_pool/versions/th-babble-20261203/audio_index_all.jsonl.gz
+    expected_bytes: 18797
+    sha256: 44628dce146478cd9e1a4cf311ac35685e26cc94ffb62aed7c3a02d65ac07d3b
+    metadata:
+      record_count: 3000
+  splits:
+    all:
+      artifacts:
+        records:
+        - all-records
+        audio_index:
+        - all-audio-index
+      task: asr
+      statistics:
+        records: 12000
+        duration_hours: 19.47
+        duration_basis: clip duration (segment span, or the whole file)
+  provenance:
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-12-03'
+    description: 泰语普通 ASR 的背景人声空输出训练数据（对应阿语 ar-babble-20261129）：取 babble_noise_train@th-v1-20261203 的房间背景人声（16–24 人同时说话，听不出某一个人说的内容）片段，时长
+      0.3–26 s（对数均匀），共 12,000 条 / 19.47 h，目标为空，语言 th。电平在训练时按数据源配置随机。脚本 scripts/ts_robust/build_nonspeech_pool.py --source
+      babble-th。
+    sources:
+    - babble_noise_train@th-v1-20261203:th
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-ts-train-20261203

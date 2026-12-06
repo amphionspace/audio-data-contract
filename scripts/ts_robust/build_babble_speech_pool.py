@@ -14,6 +14,13 @@ on a low white or pink floor like the benchmark's. The target is the utterance's
 
     python scripts/ts_robust/build_babble_speech_pool.py --version v1-20261024 [--per-language 12000 --workers 24]
 
+ru / ja / ko / id / th (version <lang>-v1-20261203, ``--languages <lang>``, one language a run): the language's training
+babble (babble_noise_train@<lang>-v1-20261203, ``--babble-dir`` for another rendering) and its training text @
+<lang>-train-v1-20261203: Common Voice <lang> train, and for ko and id, whose Common Voice train is 525 / 4,970
+utterances, the main corpus of their TS pools as well (Emilia2 ko, GigaSpeech 2 id); the targets of
+asr_babble_bench@<lang>-v1-20261203 are held out. ``ADC_CATALOG`` (environment) reads the catalog from another
+directory than the registry's.
+
 Writes source/<version>/audio/<language>/*.flac and versions/<version>/records_<language>.jsonl.gz +
 audio_index_<language>.jsonl.gz + report.json under /workspace/data/datasets/asr_babble_speech_pool, ready for
 register_records_pool.py.
@@ -24,6 +31,7 @@ import dataclasses
 import gzip
 import importlib.util
 import json
+import os
 import random
 import sys
 from collections import Counter
@@ -63,6 +71,10 @@ WRITTEN_TEXT = {"common_voice_es": ("es-train-v1-20261108", "train"), "common_vo
 PT_BENCH_RECIPE = REPO / "scripts" / "asr_babble_bench" / "recipe-pt.yaml"
 AR_BENCH_RECIPE = REPO / "scripts" / "asr_babble_bench" / "recipe-ar.yaml"
 BENCH_RECIPE = REPO / "scripts" / "asr_babble_bench" / "recipe.yaml"
+# ru / ja / ko / id / th (ml-ts-train-20261203)
+ML_LANGUAGES = ("ru", "ja", "ko", "id", "th")
+ML_VERSION = "{}-train-v1-20261203"
+ML_BABBLE = DATA / "datasets/babble_noise_train/source/{}-v1-20261203"
 SEED = 20261025
 SR = bench.SR
 TARGETS = {
@@ -72,7 +84,14 @@ TARGETS = {
     "es": [{"dataset": "common_voice_es", "version": "es-train-v1-20261108", "split": "train"}],
     "pt": [{"dataset": "common_voice_pt", "version": "pt-train-v1-20261117", "split": "train"}],
     "ar": [{"dataset": "common_voice_ar", "version": "ar-train-v1-20261128", "split": "train"}],
+    **{language: [{"dataset": f"common_voice_{language}", "version": ML_VERSION.format(language), "split": "train"}]
+       + ([{"dataset": main, "version": ML_VERSION.format(language), "split": "train",
+            **({"speaker_from_id": True} if main == "gigaspeech2_id" else {})}] if main else [])
+       for language, main in (("ru", None), ("ja", None), ("ko", "emilia2"), ("id", "gigaspeech2_id"), ("th", None))},
 }
+for _language in ML_LANGUAGES:
+    for _source in TARGETS[_language]:  # written text of the ml-ts targets; one language a run ("emilia2" is per language)
+        WRITTEN_TEXT.setdefault(_source["dataset"], (ML_VERSION.format(_language), "train"))
 SECONDS = (1.0, 15.0)
 PAD_SECONDS = (0.0, 5.0)  # the benchmark pads 1-5 s; 0 keeps the plain "babble under the speech" case too
 SNR_DB = (0.0, 20.0)  # the benchmark tests 20 / 10 / 5 dB
@@ -103,7 +122,7 @@ def plan(language, index, targets, clips):
     if rng.random() < SAME_LANGUAGE_PROB:
         babble_language = language
     else:  # zh and en take each other's babble; Spanish and Portuguese take either
-        babble_language = rng.choice(("zh", "en")) if language in ("es", "pt", "ar") else ("en" if language == "zh" else "zh")
+        babble_language = rng.choice(("zh", "en")) if language in ("es", "pt", "ar", *ML_LANGUAGES) else ("en" if language == "zh" else "zh")
     while True:
         clip = rng.choice(clips[babble_language])
         if utt.speaker not in clip["speakers"]:
@@ -147,20 +166,30 @@ def main():
     parser.add_argument("--per-language", type=int, default=12000)
     parser.add_argument("--workers", type=int, default=24)
     parser.add_argument("--languages", nargs="+", default=["zh", "en"])
+    parser.add_argument("--babble-dir", type=Path, help="ml-ts languages: the training babble's source directory "
+                        "(default babble_noise_train/source/<lang>-v1-20261203)")
     args = parser.parse_args()
+    ml = [language for language in args.languages if language in ML_LANGUAGES]
+    if ml and len(args.languages) > 1:
+        parser.error("--languages ru / ja / ko / id / th build one language a run")
     import yaml
     recipe = yaml.safe_load(BENCH_RECIPE.read_text())
-    catalog, roots = load_catalog(str(DATA / "registry/catalog")), load_roots(str(DATA / "registry/roots.json"))
+    catalog = load_catalog(os.environ.get("ADC_CATALOG", str(DATA / "registry/catalog")))
+    roots = load_roots(str(DATA / "registry/roots.json"))
+    if ml:  # the written text of Emilia2 is the language's version
+        WRITTEN_TEXT.update({s["dataset"]: (ML_VERSION.format(ml[0]), "train") for s in TARGETS[ml[0]]})
     held = {u.text for language, spec in recipe["targets"].items() for source in spec["sources"]
             for us in bench.load_utterances(source, language, catalog, roots).values() for u in us}
-    for language_recipe, path in (("pt", PT_BENCH_RECIPE), ("ar", AR_BENCH_RECIPE)):
+    for language_recipe, path in (("pt", PT_BENCH_RECIPE), ("ar", AR_BENCH_RECIPE),
+                                  *((language, REPO / "scripts" / "asr_babble_bench" / f"recipe-{language}.yaml") for language in ml)):
         if language_recipe in args.languages:
             other = yaml.safe_load(path.read_text())
             held |= {u.text for language, spec in other["targets"].items() for source in spec["sources"]
                      for us in bench.load_utterances(source, language, catalog, roots).values() for u in us}
-    clips = {"zh": [], "en": [], "es": [], "pt": [], "ar": []}
+    clips = {"zh": [], "en": [], "es": [], "pt": [], "ar": [], **{language: [] for language in ML_LANGUAGES}}
     babble_pt = BABBLE_PT_V2 if args.version == "pt-v2-20261129" else BABBLE_PT
     extra = [root for language, root in (("es", BABBLE_ES), ("pt", babble_pt), ("ar", BABBLE_AR)) if language in args.languages]
+    extra += [args.babble_dir or Path(str(ML_BABBLE).format(language)) for language in ml]
     for root in (BABBLE, *extra):
         for line in (root / "manifest.jsonl").read_text().splitlines():
             c = json.loads(line)
