@@ -284,3 +284,111 @@
     - gigaspeech2_id@id-train-v1-20261203:train
     - sim_rir_slr28@legacy-20260804:all
     description: 训练用印尼语房间背景人声（babble）：与 v2-20261024、es/pt/ar 各版同一渲染函数与参数（30 秒、16–24 人同时说话、SLR28 中/大模拟房间），说话人取自 common_voice_id 与 gigaspeech2_id @id-train-v1-20261203 train（这两个版本已去掉印尼语评测集说话人；与印尼语评测集 asr_babble_bench@id-v1-20261203 的背景人声说话人零重叠，构建时检查），并去掉声音像评测说话人的标签（ts_scene_pool/source/id-voice-identities-20261203 identities.json 的 drop，余弦 ≥ 0.8；--exclude-speakers）。只有 id 划分；用作普通 ASR 空目标片段（ts_nonspeech_pool@id-babble-20261203）和背景人声语音池（asr_babble_speech_pool@id-v1-20261203）的来源。脚本 scripts/ts_robust/build_babble_noise_room.py --languages id。
+- schema_version: dataset-catalog/2.0
+  dataset_id: babble_noise_train
+  version: ru-v1-20261203
+  languages:
+  - ru
+  tasks:
+  - noise
+  aliases: []
+  artifacts:
+  - name: ru-recordings
+    kind: lhotse-recordings
+    root_alias: aidc_data
+    relative_path: datasets/babble_noise_train/source/ru-v1-20261203/recordings/babble_ru_recordings.jsonl.gz
+    expected_bytes: 18808
+    sha256: 4f9648060a4c1bd407d579b1956dd6dbc962c9f6ab1c33014d44a016b5ec2403
+    metadata:
+      record_count: 3000
+  splits:
+    ru:
+      artifacts:
+        recordings:
+        - ru-recordings
+      task: noise
+      statistics:
+        records: 3000
+        duration_hours: 25.0
+        talkers_in_pool: 39216
+  provenance:
+    status: complete
+    synthetic: full
+    snapshot_date: '20261203'
+    sources:
+    - common_voice_ru@ru-train-v1-20261203:train
+    - emilia2@ru-train-v1-20261203:train
+    - sim_rir_slr28@legacy-20260804:all
+    description: 训练用俄语房间背景人声（babble）：与 v2-20261024、es/pt/ar 各版同一渲染函数与参数（30 秒、16–24 人同时说话、SLR28 中/大模拟房间），说话人取自 common_voice_ru 与 emilia2 @ru-train-v1-20261203 train（这两个版本已去掉俄语评测集说话人；与俄语评测集 asr_babble_bench@ru-v1-20261203 的背景人声说话人零重叠，构建时检查），并去掉声音像评测说话人的标签（ts_scene_pool/source/ru-voice-identities-20261203 identities.json 的 drop，余弦 ≥ 0.8；--exclude-speakers）。只有 ru 划分；用作普通 ASR 空目标片段（ts_nonspeech_pool@ru-babble-20261203）和背景人声语音池（asr_babble_speech_pool@ru-v1-20261203）的来源。脚本 scripts/ts_robust/build_babble_noise_room.py --languages ru。
+- schema_version: dataset-catalog/2.0
+  dataset_id: babble_noise_train
+  version: ko-v1-20261203
+  languages:
+  - ko
+  tasks:
+  - noise
+  aliases: []
+  artifacts:
+  - name: ko-recordings
+    kind: lhotse-recordings
+    root_alias: aidc_data
+    relative_path: datasets/babble_noise_train/source/ko-v1-20261203/recordings/babble_ko_recordings.jsonl.gz
+    expected_bytes: 18808
+    sha256: 8f1c53be388977e75131cd2610cbf58b51518367efa3e1eee4ec5175b809438e
+    metadata:
+      record_count: 3000
+  splits:
+    ko:
+      artifacts:
+        recordings:
+        - ko-recordings
+      task: noise
+      statistics:
+        records: 3000
+        duration_hours: 25.0
+        talkers_in_pool: 34114
+  provenance:
+    status: complete
+    synthetic: full
+    snapshot_date: '20261203'
+    sources:
+    - common_voice_ko@ko-train-v1-20261203:train
+    - emilia2@ko-train-v1-20261203:train
+    - sim_rir_slr28@legacy-20260804:all
+    description: 训练用韩语房间背景人声（babble）：与 v2-20261024、es/pt/ar 各版同一渲染函数与参数（30 秒、16–24 人同时说话、SLR28 中/大模拟房间），说话人取自 common_voice_ko 与 emilia2 @ko-train-v1-20261203 train（这两个版本已去掉韩语评测集说话人；与韩语评测集 asr_babble_bench@ko-v1-20261203 的背景人声说话人零重叠，构建时检查），并去掉声音像评测说话人的标签（ts_scene_pool/source/ko-voice-identities-20261203 identities.json 的 drop，余弦 ≥ 0.8；--exclude-speakers）。只有 ko 划分；用作普通 ASR 空目标片段（ts_nonspeech_pool@ko-babble-20261203）和背景人声语音池（asr_babble_speech_pool@ko-v1-20261203）的来源。脚本 scripts/ts_robust/build_babble_noise_room.py --languages ko。
+- schema_version: dataset-catalog/2.0
+  dataset_id: babble_noise_train
+  version: ja-v1-20261203
+  languages:
+  - ja
+  tasks:
+  - noise
+  aliases: []
+  artifacts:
+  - name: ja-recordings
+    kind: lhotse-recordings
+    root_alias: aidc_data
+    relative_path: datasets/babble_noise_train/source/ja-v1-20261203/recordings/babble_ja_recordings.jsonl.gz
+    expected_bytes: 18808
+    sha256: c51e56a5d0f06f311bdc7239f18f9f522aa98f3950a39d050c75b03952f3a1df
+    metadata:
+      record_count: 3000
+  splits:
+    ja:
+      artifacts:
+        recordings:
+        - ja-recordings
+      task: noise
+      statistics:
+        records: 3000
+        duration_hours: 25.0
+        talkers_in_pool: 66428
+  provenance:
+    status: complete
+    synthetic: full
+    snapshot_date: '20261203'
+    sources:
+    - common_voice_ja@ja-train-v1-20261203:train
+    - emilia2@ja-train-v1-20261203:train
+    - sim_rir_slr28@legacy-20260804:all
+    description: 训练用日语房间背景人声（babble）：与 v2-20261024、es/pt/ar 各版同一渲染函数与参数（30 秒、16–24 人同时说话、SLR28 中/大模拟房间），说话人取自 common_voice_ja 与 emilia2 @ja-train-v1-20261203 train（这两个版本已去掉日语评测集说话人；与日语评测集 asr_babble_bench@ja-v1-20261203 的背景人声说话人零重叠，构建时检查），并去掉声音像评测说话人的标签（ts_scene_pool/source/ja-voice-identities-20261203 identities.json 的 drop，余弦 ≥ 0.8；--exclude-speakers）。只有 ja 划分；用作普通 ASR 空目标片段（ts_nonspeech_pool@ja-babble-20261203）和背景人声语音池（asr_babble_speech_pool@ja-v1-20261203）的来源。脚本 scripts/ts_robust/build_babble_noise_room.py --languages ja。
