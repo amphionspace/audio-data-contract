@@ -4392,10 +4392,12 @@ Common Voice 17 印尼语朗读
 | [common_voice_id@hf-8262c16bf297](../../catalog/multilingual_asr_sources.yaml#L1554) | 8.0 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_id/` |
 | [common_voice_id@hf-8262c16bf297-train](../../catalog/multilingual_asr_sources.yaml#L2473) | 7.7 | 已登记 | 没有 |
 | [common_voice_id@id-eval-v1-20261203](../../catalog/ml_eval_v1.yaml#L511) | — | 未登记 | 没有 |
+| [common_voice_id@id-train-v1-20261203](../../catalog/id_train_v1.yaml#L110) | 7.7 | 已登记 | 没有 |
 
 - `common_voice_id@hf-8262c16bf297`：Common Voice 17.0 id 的非官方 HF 镜像（官方 Mozilla 仓库需要授权），只下载了 dev/test，与 common_voice_pt@hf-8262c16bf297 同一修订
 - `common_voice_id@hf-8262c16bf297-train`：Common Voice 17.0 id 的非官方 HF 镜像（官方 Mozilla 仓库需要授权）的 train 部分：train 音频和转写、validated.tsv 与 clip_durations.tsv。dev/test 已在 common_voice_id@hf-8262c16bf297 登记，这里是同一修订的 train，供印尼语训练和 TS 目标说话人使用（训练前要去掉 dev/test 的说话人和句子）
 - `common_voice_id@id-eval-v1-20261203`：印尼语评测用的 Common Voice 17.0 官方 dev / test 划分的 Lhotse 清单（common_voice_id@hf-8262c16bf297，音频为 mp3 原件，文本为原句，未清洗、未改写；dev 31 人、test 335 人）。dev 与 test 一起供 TS-ASR、跨语言注册与背景人声评测集取说话人，test 供普通 ASR 与热词评测集取目标句。说话人与同一版本的 train 零重叠，dev 与 test 说话人不重叠（validated.tsv 里另有这些说话人的 11,482 条不在 dev/test 的录音，训练若用 validated 须按说话人去掉）；与训练候选文本相同的句子数记在版本目录 overlap.json，印尼语训练版本须去掉这些说话人（ml-benchmarks-20261203/eval-speakers/id.txt）和句子。只用于评测，不进训练
+- `common_voice_id@id-train-v1-20261203`：Common Voice 17.0 印尼语 train 训练版本（common_voice_id@hf-8262c16bf297-train 的 train.tsv，mp3 原件从 train 音频包里原样取出，不重新编码；scripts/build_hf_ml.py）。文本是 CV 的朗读提示句。Qwen3-ASR-1.7B + whisper-large-v3 双引擎清洗（consensus-v9，2026-12-03 起），只用清洗通过的行。训练文本：清洗输入的原文（标点、大小写照原样），整理成书面形式但不改词：去掉零宽字符，标点前不留空格，首字母大写，句末没有 . ? ! … 时补句号（finalize_ml.written）。去掉与印尼语评测句相同的行（NFKC、小写、去掉标点符号和空格后整句相同；至少 3 个词，scripts/ml_eval_text.py）、评测说话人（CV dev/test）和含本语种文字、拉丁字母以外文字的行。清洗对超短句（reason too_short）不拿引擎核对，这里补一道：只留至少一个引擎与标注完全一致的；朗读提示句里没有引擎认得的保留并标 custom.short_unverified = true（0 句）。去掉事件标注：括号里的笑声、掌声、音乐等词和 ♪ 从文本里删掉，只剩事件标注的行去掉。保留 4,967 句 / 7.69 h（源 4,970 句 / 7.69 h）。custom.hotwords 是 Qwen3.8-27B 标的热词（amphiondata extract_hotword 提示词，12 句一批，不复核），按整词在文本里出现才保留（2,482 句有），custom.hotword_labeling 记标注时的文本与模型原始抽取。评测隔离检查（open-audio-llm PR #175 规则，scripts/ml_eval_isolation.py）没有命中。多语种第一版（AF-302；用户 2026-12-03 确认全部来源都用，许可按原样登记）；规则、核对与质检见 run_dir README“收尾”与 finalize/id/common_voice_id.json
 - 含派生版本（与源数据可能重叠）
 
 ### common_voice_ja
@@ -4698,10 +4700,12 @@ FLEURS 印尼语朗读
 | [fleurs_id@hf-70bb2e84b976](../../catalog/multilingual_asr_sources.yaml#L1466) | 3.5 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/fleurs_id/` |
 | [fleurs_id@hf-70bb2e84b976-train](../../catalog/multilingual_asr_sources.yaml#L2410) | 9.1 | 已登记 | 没有 |
 | [fleurs_id@id-eval-v1-20261203](../../catalog/ml_eval_v1.yaml#L596) | — | 未登记 | 没有 |
+| [fleurs_id@id-train-v1-20261203](../../catalog/id_train_v1.yaml#L213) | 8.9 | 已登记 | 没有 |
 
 - `fleurs_id@hf-70bb2e84b976`：Google FLEURS 的 id_id 子集（音频归档和 TSV 转写），只下载了 dev/test，与 fleurs_pt 同一修订
 - `fleurs_id@hf-70bb2e84b976-train`：Google FLEURS 的 id_id 训练集（音频归档和 TSV 转写）。dev/test 已在 fleurs_id@hf-70bb2e84b976 登记，这里是同一修订的 train，供印尼语训练和 TS 目标说话人使用（训练前要去掉 dev/test 的句子）
 - `fleurs_id@id-eval-v1-20261203`：FLEURS id 官方 test 划分的 Lhotse 清单（multilingual_asr_bench@v2-20261110，16 kHz wav，raw transcription 原文）。朗读维基句子，没有说话人编号，同一句话有多个说话人。与 FLEURS train 相同的句子数记在版本目录 overlap.json。只用于评测，不进训练
+- `fleurs_id@id-train-v1-20261203`：FLEURS id_id train 训练版本（fleurs_id@hf-70bb2e84b976-train 的 train.tsv，朗读维基句，wav 原件从 train 音频包里原样取出；scripts/build_hf_ml.py）。文本是原始转写。Qwen3-ASR-1.7B + whisper-large-v3 双引擎清洗（consensus-v9，2026-12-03 起），只用清洗通过的行。训练文本：清洗输入的原文（标点、大小写照原样），整理成书面形式但不改词：去掉零宽字符，标点前不留空格，首字母大写，句末没有 . ? ! … 时补句号（finalize_ml.written）。去掉与印尼语评测句相同的行（NFKC、小写、去掉标点符号和空格后整句相同；至少 3 个词，scripts/ml_eval_text.py）、评测说话人（CV dev/test）和含本语种文字、拉丁字母以外文字的行。清洗对超短句（reason too_short）不拿引擎核对，这里补一道：只留至少一个引擎与标注完全一致的；朗读提示句里没有引擎认得的保留并标 custom.short_unverified = true（0 句）。去掉事件标注：括号里的笑声、掌声、音乐等词和 ♪ 从文本里删掉，只剩事件标注的行去掉。保留 2,543 句 / 8.87 h（源 2,571 句 / 9.02 h）。custom.hotwords 是 Qwen3.8-27B 标的热词（amphiondata extract_hotword 提示词，12 句一批，不复核），按整词在文本里出现才保留（1,316 句有），custom.hotword_labeling 记标注时的文本与模型原始抽取。评测隔离检查（open-audio-llm PR #175 规则，scripts/ml_eval_isolation.py）没有命中。多语种第一版（AF-302；用户 2026-12-03 确认全部来源都用，许可按原样登记）；规则、核对与质检见 run_dir README“收尾”与 finalize/id/fleurs_id.json
 - 含派生版本（与源数据可能重叠）
 
 ### fleurs_ja
@@ -4821,11 +4825,13 @@ GigaSpeech 2 印尼语 test
 |---|---:|---|---|
 | [gigaspeech2_id@hf-8dc0d0e502b7](../../catalog/multilingual_asr_sources.yaml#L1655) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/gigaspeech2_id/` |
 | [gigaspeech2_id@id-eval-v1-20261203](../../catalog/ml_eval_v1.yaml#L645) | — | 未登记 | 没有 |
+| [gigaspeech2_id@id-train-v1-20261203](../../catalog/id_train_v1.yaml#L2) | 1,214.5 | 已登记 | 没有 |
 | [gigaspeech2_id@local-20260805](../../catalog/local_lhotse_derived.yaml#L1) | 1,980.1 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/gigaspeech2_id/` |
 | [gigaspeech2_id_hotwords@hotwords-v1-20260805](../../catalog/local_lhotse_derived.yaml#L41) | 214.9 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/gigaspeech2_id_hotwords/` |
 
 - `gigaspeech2_id@hf-8dc0d0e502b7`：GigaSpeech 2 印尼语 dev/test（YouTube 音频，人工标注，大写无标点）。HF 仓库需同意条款，用团队已获授权的令牌下载；train 见 gigaspeech2_id@local-20260805
 - `gigaspeech2_id@id-eval-v1-20261203`：GigaSpeech 2 印尼语 test 的 Lhotse 清单（multilingual_asr_bench@v2-20261110:gigaspeech2-id，音频原样）：YouTube 真实视频（访谈、vlog 等），人工标注，大写无标点，数字写成词。与训练用的 gigaspeech2_id train 是不同视频。只用于评测，不进训练
+- `gigaspeech2_id@id-train-v1-20261203`：GigaSpeech 2 印尼语 train 训练版本（gigaspeech2_id@local-20260805，音频不复制；scripts/build_manifests_ml.py）。原标注小写、没有标点、数字写成词，不是书面文本：只留 Qwen3-ASR-1.7B 输出与标注按清洗规整后完全一致的行（per_engine_cer 0），文本用 Qwen 的书面输出（有标点和大小写），原标注存 custom.label_text（未保留 578,686 行，以后需要时可按 Qwen CER 放宽补回）。Qwen3-ASR-1.7B + whisper-large-v3 双引擎清洗（consensus-v9，2026-12-03 起），只用清洗通过的行。训练文本：清洗输入的原文（标点、大小写照原样），整理成书面形式但不改词：去掉零宽字符，标点前不留空格，首字母大写，句末没有 . ? ! … 时补句号（finalize_ml.written）。去掉与印尼语评测句相同的行（NFKC、小写、去掉标点符号和空格后整句相同；至少 3 个词，scripts/ml_eval_text.py）、评测说话人（CV dev/test）和含本语种文字、拉丁字母以外文字的行。清洗对超短句（reason too_short）不拿引擎核对，这里补一道：只留至少一个引擎与标注完全一致的（去掉 0 句）。去掉事件标注：括号里的笑声、掌声、音乐等词和 ♪ 从文本里删掉，只剩事件标注的行去掉；不带括号直接写出的笑声（ㅋㅋ、Ха-ха、hahaha 等）整行去掉（39 句）。保留 1,224,663 句 / 1214.54 h（源 1,807,850 句 / 1977.93 h）。custom.hotwords 是 Qwen3.8-27B 标的热词（amphiondata extract_hotword 提示词，12 句一批，不复核），按整词在文本里出现才保留（347,779 句有），custom.hotword_labeling 记标注时的文本与模型原始抽取。评测隔离检查（open-audio-llm PR #175 规则，scripts/ml_eval_isolation.py）没有命中。多语种第一版（AF-302；用户 2026-12-03 确认全部来源都用，许可按原样登记）；规则、核对与质检见 run_dir README“收尾”与 finalize/id/gigaspeech2_id.json
 - 含派生版本（与源数据可能重叠）
 
 ### gigaspeech2_th
