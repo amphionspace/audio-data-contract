@@ -616,3 +616,50 @@
     sources:
     - babble_noise_train@ko-v1-20261203:ko
     run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-ts-train-20261203
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_nonspeech_pool
+  version: th-babble-20261203
+  languages:
+  - th
+  tasks:
+  - asr
+  aliases: []
+  artifacts:
+  - name: all-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_nonspeech_pool/versions/th-babble-20261203/records_all.jsonl.gz
+    expected_bytes: 243059
+    sha256: 606cb746ac2bfa950eb68817c342c69f9fa1efba989f1f48998dfcf115cd8d80
+    metadata:
+      record_count: 12000
+  - name: all-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_nonspeech_pool/versions/th-babble-20261203/audio_index_all.jsonl.gz
+    expected_bytes: 18797
+    sha256: 44628dce146478cd9e1a4cf311ac35685e26cc94ffb62aed7c3a02d65ac07d3b
+    metadata:
+      record_count: 3000
+  splits:
+    all:
+      artifacts:
+        records:
+        - all-records
+        audio_index:
+        - all-audio-index
+      task: asr
+      statistics:
+        records: 12000
+        duration_hours: 19.47
+        duration_basis: clip duration (segment span, or the whole file)
+  provenance:
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-12-03'
+    description: 泰语普通 ASR 的背景人声空输出训练数据（对应阿语 ar-babble-20261129）：取 babble_noise_train@th-v1-20261203 的房间背景人声（16–24 人同时说话，听不出某一个人说的内容）片段，时长
+      0.3–26 s（对数均匀），共 12,000 条 / 19.47 h，目标为空，语言 th。电平在训练时按数据源配置随机。脚本 scripts/ts_robust/build_nonspeech_pool.py --source
+      babble-th。
+    sources:
+    - babble_noise_train@th-v1-20261203:th
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-ts-train-20261203
