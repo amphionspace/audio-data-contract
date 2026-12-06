@@ -426,5 +426,5 @@
       seed: null
       determinism: statistical
       qc: datasets/ts_nonspeech_pool/versions/events-fsd50k-20261205/report.json
-      note: 提交 007d4b3 在分支 feat/ts-clean-teacher-kl，登记时只在本地、未推送。两个引擎的原始输出在 /workspace/data/ts-overlap-20261119/task35-round8/event-pool/answers/events/。
+      note: 提交 007d4b3 在分支 feat/ts-clean-teacher-kl。两个引擎的原始输出在 /workspace/data/ts-overlap-20261119/task35-round8/event-pool/answers/events/。
     run_dir: /workspace/data/ts-overlap-20261119/task35-round8/event-pool
