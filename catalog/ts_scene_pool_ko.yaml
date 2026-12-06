@@ -1,0 +1,637 @@
+# 韩语 TS 场景池（2026-12-03）：五种场景及其带标点 + 热词（punchw）版本、单人在线混音记录，目标取 Emilia2。
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_scene_pool
+  version: ko-near-20261203
+  languages:
+  - ko
+  tasks:
+  - ts_asr
+  aliases: []
+  artifacts:
+  - name: ko-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ko-near-20261203/records_ko.jsonl.gz
+    expected_bytes: 33275851
+    sha256: e016ecd0adf499cd09e226c232bee557b07605c1e8b6e25e6d581a3e737ce4c7
+    metadata:
+      record_count: 60000
+  - name: ko-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ko-near-20261203/audio_index_ko.jsonl.gz
+    expected_bytes: 7123720
+    sha256: 4018a2cea504a2f48a2d2c667ea09847fb6e96b231b7e637351d74a74be1c98b
+    metadata:
+      record_count: 142009
+  - name: record_index
+    kind: lance-record-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ko-near-20261203/record_index/index.json
+    expected_bytes: 730
+    sha256: 30397e5f0ab7f567e95f963b3452ff4fe13bc37b434a365d5fc48837d1ed2fbe
+    metadata:
+      snapshot_version: 13
+      rows: 60000
+      schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  splits:
+    ko:
+      artifacts:
+        records:
+        - ko-records
+        audio_index:
+        - ko-audio-index
+        records_lance:
+        - record_index
+      task: ts_asr
+      statistics:
+        records: 60000
+        duration_hours: 59.3
+        duration_basis: clip duration (segment span, or the whole file)
+  provenance:
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-12-03'
+    description: 'ko-near-20261203：多句场景（目标说 2–5 句，1–4 个他人各一条轨道），约 30% 缺席孪生（同一场景换人注册，一半取目标近邻，转写为空）。韩语版的阿语同名场景池（ar-*-20261129，同一构建脚本、参数与条数）。目标与他人只取 emilia2@ko-train-v1-20261203 train（清洗通过的 1–8 秒句子），每条记录写 labels.target_source。说话人分组见 ts_scene_pool/source/ko-voice-identities-20261203（ar_voice_identities.py --language ko，ERes2NetV2）：Emilia2 的说话人标签是约 1 分钟片段内的说话人分离，同一人跨片段有许多标签，所以按声纹 leader 聚类（余弦 ≥0.7 合为一个声音，不链式合并），18,511 个标签得到 6,601 个声音；标签内与其余句子余弦 <0.45 的句子去掉（纯度），剩不到 6 句的标签不用；与韩语评测说话人余弦 ≥0.8 的标签剔除（0 个）。声音按 build_ts_scene_pool.pt_target_speakers 的方式对半分（排序两两配对，每对 sha256 较小者为目标）；common_voice_ko train 只有 4 人，不作目标，全部只作干扰人；Emilia2 9,268 个标签在目标侧、9,239 个在另一侧。他人一半取目标侧、一半取另一侧（同阿语）；同一场景内任两人、注册与场景里的人，声纹余弦都 <0.7（同一人不会在一个场景出现两次），近邻表只含余弦 <0.65 的标签（near 声音不是同一人）。训练版本已剔除韩语评测集说话人与评测句。60,000 条，目标在场 70.0%；目标来源 emilia2 60,000。QC 见版本目录 qc.json（通过）。评测隔离（ts_eval_isolation.py，open-audio-llm PR #175 的规范化，参考句同 ml-train-20261203：目标或其中一句与韩语评测句相同）没有命中。'
+    sources:
+    - emilia2:ko-train-v1-20261203
+    - common_voice_ko:ko-train-v1-20261203
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-ts-train-20261203
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_scene_pool
+  version: ko-near-20261203-punchw-20261203
+  languages:
+  - ko
+  tasks:
+  - ts_asr
+  aliases: []
+  derived_from: ts_scene_pool@ko-near-20261203
+  artifacts:
+  - name: ko-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ko-near-20261203-punchw-20261203/records_ko.jsonl.gz
+    expected_bytes: 34594681
+    sha256: a785c4dea4cf97c4d57197725cf85eec7a3b5f5bd73d26695f9170ee0dd4d7a3
+    metadata:
+      record_count: 60000
+  - name: ko-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ko-near-20261203/audio_index_ko.jsonl.gz
+    expected_bytes: 7123720
+    sha256: 4018a2cea504a2f48a2d2c667ea09847fb6e96b231b7e637351d74a74be1c98b
+    metadata:
+      record_count: 142009
+  - name: record_index
+    kind: lance-record-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ko-near-20261203-punchw-20261203/record_index/index.json
+    expected_bytes: 746
+    sha256: 2c8021ffd3cd517dd339d876c3a9b41314f80cb296248c1fdf6896861f7b9ba1
+    metadata:
+      snapshot_version: 13
+      rows: 60000
+      schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  splits:
+    ko:
+      artifacts:
+        records:
+        - ko-records
+        audio_index:
+        - ko-audio-index
+        records_lance:
+        - record_index
+      task: ts_asr
+      statistics:
+        records: 60000
+        duration_hours: 59.3
+        duration_basis: clip duration (segment span, or the whole file)
+  provenance:
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-12-03'
+    description: 'ts_scene_pool@ko-near-20261203 的带标点 + 热词版本（同阿语 -punchw-20261129），供 TS + 热词训练：目标文本本身是 ko-train-v1-20261203 的训练文本（已带标点），不改；hotwords 为目标所说的热词，metadata.interferer_hotwords 为他人所说、目标没说的热词（emilia2 / common_voice_ko @ko-train-v1-20261203 的 custom.hotwords，整词匹配）。其余字段、场景与音频同源版本（记录引用源版本音频）。60,000 条，带目标热词 21,232，带他人热词 47,535。评测隔离（ts_eval_isolation.py，open-audio-llm PR #175 的规范化，参考句同 ml-train-20261203：目标或其中一句与韩语评测句相同）没有命中。'
+    sources:
+    - ts_scene_pool:ko-near-20261203
+    - emilia2:ko-train-v1-20261203
+    - common_voice_ko:ko-train-v1-20261203
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-ts-train-20261203
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_scene_pool
+  version: ko-alt-twins-20261203
+  languages:
+  - ko
+  tasks:
+  - ts_asr
+  aliases: []
+  artifacts:
+  - name: ko-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ko-alt-twins-20261203/records_ko.jsonl.gz
+    expected_bytes: 17290512
+    sha256: 9f78f96ebcb0e31e06f9bbb957ee0d898d710b74409cdf6ad2799850eae27fdb
+    metadata:
+      record_count: 40000
+  - name: ko-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ko-alt-twins-20261203/audio_index_ko.jsonl.gz
+    expected_bytes: 6414263
+    sha256: 38273ddcf5b97896e262a87dcdebf2bb7f1c308a42382b9cc2352fe797e7a34e
+    metadata:
+      record_count: 127833
+  - name: record_index
+    kind: lance-record-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ko-alt-twins-20261203/record_index/index.json
+    expected_bytes: 735
+    sha256: 1d32ecfb62381c5a5495bc28f0e16d6ddb0ce2ed73828a037b5b812df38c3f94
+    metadata:
+      snapshot_version: 13
+      rows: 40000
+      schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  splits:
+    ko:
+      artifacts:
+        records:
+        - ko-records
+        audio_index:
+        - ko-audio-index
+        records_lance:
+        - record_index
+      task: ts_asr
+      statistics:
+        records: 40000
+        duration_hours: 34.59
+        duration_basis: clip duration (segment span, or the whole file)
+  provenance:
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-12-03'
+    description: 'ko-alt-twins-20261203：alternate/burst/short 轮流与插话场景，约 30% 缺席孪生（一半近邻注册）。韩语版的阿语同名场景池（ar-*-20261129，同一构建脚本、参数与条数）。目标与他人只取 emilia2@ko-train-v1-20261203 train（清洗通过的 1–8 秒句子），每条记录写 labels.target_source。说话人分组见 ts_scene_pool/source/ko-voice-identities-20261203（ar_voice_identities.py --language ko，ERes2NetV2）：Emilia2 的说话人标签是约 1 分钟片段内的说话人分离，同一人跨片段有许多标签，所以按声纹 leader 聚类（余弦 ≥0.7 合为一个声音，不链式合并），18,511 个标签得到 6,601 个声音；标签内与其余句子余弦 <0.45 的句子去掉（纯度），剩不到 6 句的标签不用；与韩语评测说话人余弦 ≥0.8 的标签剔除（0 个）。声音按 build_ts_scene_pool.pt_target_speakers 的方式对半分（排序两两配对，每对 sha256 较小者为目标）；common_voice_ko train 只有 4 人，不作目标，全部只作干扰人；Emilia2 9,268 个标签在目标侧、9,239 个在另一侧。他人一半取目标侧、一半取另一侧（同阿语）；同一场景内任两人、注册与场景里的人，声纹余弦都 <0.7（同一人不会在一个场景出现两次），近邻表只含余弦 <0.65 的标签（near 声音不是同一人）。训练版本已剔除韩语评测集说话人与评测句。40,000 条，目标在场 70.1%；目标来源 emilia2 40,000。QC 见版本目录 qc.json（通过）。评测隔离（ts_eval_isolation.py，open-audio-llm PR #175 的规范化，参考句同 ml-train-20261203：目标或其中一句与韩语评测句相同）没有命中。'
+    sources:
+    - emilia2:ko-train-v1-20261203
+    - common_voice_ko:ko-train-v1-20261203
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-ts-train-20261203
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_scene_pool
+  version: ko-alt-twins-20261203-punchw-20261203
+  languages:
+  - ko
+  tasks:
+  - ts_asr
+  aliases: []
+  derived_from: ts_scene_pool@ko-alt-twins-20261203
+  artifacts:
+  - name: ko-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ko-alt-twins-20261203-punchw-20261203/records_ko.jsonl.gz
+    expected_bytes: 18048003
+    sha256: 38ee2023e77dfb0d7c30842629485d72786705c1db47b78cb87393e9740d2990
+    metadata:
+      record_count: 40000
+  - name: ko-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ko-alt-twins-20261203/audio_index_ko.jsonl.gz
+    expected_bytes: 6414263
+    sha256: 38273ddcf5b97896e262a87dcdebf2bb7f1c308a42382b9cc2352fe797e7a34e
+    metadata:
+      record_count: 127833
+  - name: record_index
+    kind: lance-record-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ko-alt-twins-20261203-punchw-20261203/record_index/index.json
+    expected_bytes: 751
+    sha256: 536dc38dddc3cd423dc33fa90050ed6c67c16b2e8488424508c3c1ab7f75984a
+    metadata:
+      snapshot_version: 13
+      rows: 40000
+      schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  splits:
+    ko:
+      artifacts:
+        records:
+        - ko-records
+        audio_index:
+        - ko-audio-index
+        records_lance:
+        - record_index
+      task: ts_asr
+      statistics:
+        records: 40000
+        duration_hours: 34.59
+        duration_basis: clip duration (segment span, or the whole file)
+  provenance:
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-12-03'
+    description: 'ts_scene_pool@ko-alt-twins-20261203 的带标点 + 热词版本（同阿语 -punchw-20261129），供 TS + 热词训练：目标文本本身是 ko-train-v1-20261203 的训练文本（已带标点），不改；hotwords 为目标所说的热词，metadata.interferer_hotwords 为他人所说、目标没说的热词（emilia2 / common_voice_ko @ko-train-v1-20261203 的 custom.hotwords，整词匹配）。其余字段、场景与音频同源版本（记录引用源版本音频）。40,000 条，带目标热词 7,028，带他人热词 29,220。评测隔离（ts_eval_isolation.py，open-audio-llm PR #175 的规范化，参考句同 ml-train-20261203：目标或其中一句与韩语评测句相同）没有命中。'
+    sources:
+    - ts_scene_pool:ko-alt-twins-20261203
+    - emilia2:ko-train-v1-20261203
+    - common_voice_ko:ko-train-v1-20261203
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-ts-train-20261203
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_scene_pool
+  version: ko-hard-20261203
+  languages:
+  - ko
+  tasks:
+  - ts_asr
+  aliases: []
+  artifacts:
+  - name: ko-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ko-hard-20261203/records_ko.jsonl.gz
+    expected_bytes: 13844304
+    sha256: db311677425d9466fd98e25f851c0f3072dfc4065742a9da321c2523c76352b8
+    metadata:
+      record_count: 25000
+  - name: ko-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ko-hard-20261203/audio_index_ko.jsonl.gz
+    expected_bytes: 6104849
+    sha256: f47efa3674a1858bd50b86c1f1f00448d87416b738720fc40b78a9ba14556289
+    metadata:
+      record_count: 121637
+  - name: record_index
+    kind: lance-record-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ko-hard-20261203/record_index/index.json
+    expected_bytes: 730
+    sha256: bc8f95a509b457febf28a004951da6dc9830982a1e2db1ec4ffe2a8408107569
+    metadata:
+      snapshot_version: 13
+      rows: 25000
+      schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  splits:
+    ko:
+      artifacts:
+        records:
+        - ko-records
+        audio_index:
+        - ko-audio-index
+        records_lance:
+        - record_index
+      task: ts_asr
+      statistics:
+        records: 25000
+        duration_hours: 21.85
+        duration_basis: clip duration (segment span, or the whole file)
+  provenance:
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-12-03'
+    description: 'ko-hard-20261203：相近声音场景：他人之一是目标 ERes2NetV2 最近邻前 10 名之一，约 55% 目标缺席（转写为空）。韩语版的阿语同名场景池（ar-*-20261129，同一构建脚本、参数与条数）。目标与他人只取 emilia2@ko-train-v1-20261203 train（清洗通过的 1–8 秒句子），每条记录写 labels.target_source。说话人分组见 ts_scene_pool/source/ko-voice-identities-20261203（ar_voice_identities.py --language ko，ERes2NetV2）：Emilia2 的说话人标签是约 1 分钟片段内的说话人分离，同一人跨片段有许多标签，所以按声纹 leader 聚类（余弦 ≥0.7 合为一个声音，不链式合并），18,511 个标签得到 6,601 个声音；标签内与其余句子余弦 <0.45 的句子去掉（纯度），剩不到 6 句的标签不用；与韩语评测说话人余弦 ≥0.8 的标签剔除（0 个）。声音按 build_ts_scene_pool.pt_target_speakers 的方式对半分（排序两两配对，每对 sha256 较小者为目标）；common_voice_ko train 只有 4 人，不作目标，全部只作干扰人；Emilia2 9,268 个标签在目标侧、9,239 个在另一侧。他人一半取目标侧、一半取另一侧（同阿语）；同一场景内任两人、注册与场景里的人，声纹余弦都 <0.7（同一人不会在一个场景出现两次），近邻表只含余弦 <0.65 的标签（near 声音不是同一人）。训练版本已剔除韩语评测集说话人与评测句。25,000 条，目标在场 45.0%；目标来源 emilia2 25,000。QC 见版本目录 qc.json（通过）。评测隔离（ts_eval_isolation.py，open-audio-llm PR #175 的规范化，参考句同 ml-train-20261203：目标或其中一句与韩语评测句相同）没有命中。'
+    sources:
+    - emilia2:ko-train-v1-20261203
+    - common_voice_ko:ko-train-v1-20261203
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-ts-train-20261203
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_scene_pool
+  version: ko-hard-20261203-punchw-20261203
+  languages:
+  - ko
+  tasks:
+  - ts_asr
+  aliases: []
+  derived_from: ts_scene_pool@ko-hard-20261203
+  artifacts:
+  - name: ko-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ko-hard-20261203-punchw-20261203/records_ko.jsonl.gz
+    expected_bytes: 14517139
+    sha256: 8f3d7aeea7a845a8d053d8f1947e28437906374e6432ca219b62368437a4280b
+    metadata:
+      record_count: 25000
+  - name: ko-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ko-hard-20261203/audio_index_ko.jsonl.gz
+    expected_bytes: 6104849
+    sha256: f47efa3674a1858bd50b86c1f1f00448d87416b738720fc40b78a9ba14556289
+    metadata:
+      record_count: 121637
+  - name: record_index
+    kind: lance-record-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ko-hard-20261203-punchw-20261203/record_index/index.json
+    expected_bytes: 746
+    sha256: 64d06f569d041cee2a15f8ea5b0bacf49565cf598ac7a58419356d58e9baaf21
+    metadata:
+      snapshot_version: 13
+      rows: 25000
+      schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  splits:
+    ko:
+      artifacts:
+        records:
+        - ko-records
+        audio_index:
+        - ko-audio-index
+        records_lance:
+        - record_index
+      task: ts_asr
+      statistics:
+        records: 25000
+        duration_hours: 21.85
+        duration_basis: clip duration (segment span, or the whole file)
+  provenance:
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-12-03'
+    description: 'ts_scene_pool@ko-hard-20261203 的带标点 + 热词版本（同阿语 -punchw-20261129），供 TS + 热词训练：目标文本本身是 ko-train-v1-20261203 的训练文本（已带标点），不改；hotwords 为目标所说的热词，metadata.interferer_hotwords 为他人所说、目标没说的热词（emilia2 / common_voice_ko @ko-train-v1-20261203 的 custom.hotwords，整词匹配）。其余字段、场景与音频同源版本（记录引用源版本音频）。25,000 条，带目标热词 2,762，带他人热词 18,709。评测隔离（ts_eval_isolation.py，open-audio-llm PR #175 的规范化，参考句同 ml-train-20261203：目标或其中一句与韩语评测句相同）没有命中。'
+    sources:
+    - ts_scene_pool:ko-hard-20261203
+    - emilia2:ko-train-v1-20261203
+    - common_voice_ko:ko-train-v1-20261203
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-ts-train-20261203
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_scene_pool
+  version: ko-handover-20261203
+  languages:
+  - ko
+  tasks:
+  - ts_asr
+  aliases: []
+  artifacts:
+  - name: ko-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ko-handover-20261203/records_ko.jsonl.gz
+    expected_bytes: 4132083
+    sha256: 40becba21321b012d343ba3f686509f1bf85d8fd0c05debc93a7412cc6cacb23
+    metadata:
+      record_count: 20000
+  - name: ko-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ko-handover-20261203/audio_index_ko.jsonl.gz
+    expected_bytes: 1883345
+    sha256: 7baf620e68c48c8ad0bba2593f57b34f64517960b285f8fc8171b273c61ebe55
+    metadata:
+      record_count: 37136
+  - name: record_index
+    kind: lance-record-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ko-handover-20261203/record_index/index.json
+    expected_bytes: 734
+    sha256: 7046ec77db55dc72b8324f2f3484edc31d0690adb32caea12c59a444676cdc92
+    metadata:
+      snapshot_version: 13
+      rows: 20000
+      schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  splits:
+    ko:
+      artifacts:
+        records:
+        - ko-records
+        audio_index:
+        - ko-audio-index
+        records_lance:
+        - record_index
+      task: ts_asr
+      statistics:
+        records: 20000
+        duration_hours: 16.45
+        duration_basis: clip duration (segment span, or the whole file)
+  provenance:
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-12-03'
+    description: 'ko-handover-20261203：交接场景：目标与另一人各说一句、先后不重叠（一半另一人取目标近邻），约 30% 缺席孪生。韩语版的阿语同名场景池（ar-*-20261129，同一构建脚本、参数与条数）。目标与他人只取 emilia2@ko-train-v1-20261203 train（清洗通过的 1–8 秒句子），每条记录写 labels.target_source。说话人分组见 ts_scene_pool/source/ko-voice-identities-20261203（ar_voice_identities.py --language ko，ERes2NetV2）：Emilia2 的说话人标签是约 1 分钟片段内的说话人分离，同一人跨片段有许多标签，所以按声纹 leader 聚类（余弦 ≥0.7 合为一个声音，不链式合并），18,511 个标签得到 6,601 个声音；标签内与其余句子余弦 <0.45 的句子去掉（纯度），剩不到 6 句的标签不用；与韩语评测说话人余弦 ≥0.8 的标签剔除（0 个）。声音按 build_ts_scene_pool.pt_target_speakers 的方式对半分（排序两两配对，每对 sha256 较小者为目标）；common_voice_ko train 只有 4 人，不作目标，全部只作干扰人；Emilia2 9,268 个标签在目标侧、9,239 个在另一侧。他人一半取目标侧、一半取另一侧（同阿语）；同一场景内任两人、注册与场景里的人，声纹余弦都 <0.7（同一人不会在一个场景出现两次），近邻表只含余弦 <0.65 的标签（near 声音不是同一人）。训练版本已剔除韩语评测集说话人与评测句。20,000 条，目标在场 69.9%；目标来源 emilia2 20,000。QC 见版本目录 qc.json（通过）。评测隔离（ts_eval_isolation.py，open-audio-llm PR #175 的规范化，参考句同 ml-train-20261203：目标或其中一句与韩语评测句相同）没有命中。'
+    sources:
+    - emilia2:ko-train-v1-20261203
+    - common_voice_ko:ko-train-v1-20261203
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-ts-train-20261203
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_scene_pool
+  version: ko-handover-20261203-punchw-20261203
+  languages:
+  - ko
+  tasks:
+  - ts_asr
+  aliases: []
+  derived_from: ts_scene_pool@ko-handover-20261203
+  artifacts:
+  - name: ko-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ko-handover-20261203-punchw-20261203/records_ko.jsonl.gz
+    expected_bytes: 4221500
+    sha256: 83524351669a0cd57ef1cc836c1b9811685bd9cd84cf0b56bc6fbd1b2fc47d1e
+    metadata:
+      record_count: 20000
+  - name: ko-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ko-handover-20261203/audio_index_ko.jsonl.gz
+    expected_bytes: 1883345
+    sha256: 7baf620e68c48c8ad0bba2593f57b34f64517960b285f8fc8171b273c61ebe55
+    metadata:
+      record_count: 37136
+  - name: record_index
+    kind: lance-record-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ko-handover-20261203-punchw-20261203/record_index/index.json
+    expected_bytes: 750
+    sha256: a8e7e34f79800e6725e4426ff54471a0399e7ed9a220c8e08727d06a6d904b37
+    metadata:
+      snapshot_version: 13
+      rows: 20000
+      schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  splits:
+    ko:
+      artifacts:
+        records:
+        - ko-records
+        audio_index:
+        - ko-audio-index
+        records_lance:
+        - record_index
+      task: ts_asr
+      statistics:
+        records: 20000
+        duration_hours: 16.45
+        duration_basis: clip duration (segment span, or the whole file)
+  provenance:
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-12-03'
+    description: 'ts_scene_pool@ko-handover-20261203 的带标点 + 热词版本（同阿语 -punchw-20261129），供 TS + 热词训练：目标文本本身是 ko-train-v1-20261203 的训练文本（已带标点），不改；hotwords 为目标所说的热词，metadata.interferer_hotwords 为他人所说、目标没说的热词（emilia2 / common_voice_ko @ko-train-v1-20261203 的 custom.hotwords，整词匹配）。其余字段、场景与音频同源版本（记录引用源版本音频）。20,000 条，带目标热词 3,206，带他人热词 5,488。评测隔离（ts_eval_isolation.py，open-audio-llm PR #175 的规范化，参考句同 ml-train-20261203：目标或其中一句与韩语评测句相同）没有命中。'
+    sources:
+    - ts_scene_pool:ko-handover-20261203
+    - emilia2:ko-train-v1-20261203
+    - common_voice_ko:ko-train-v1-20261203
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-ts-train-20261203
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_scene_pool
+  version: ko-solo-20261203
+  languages:
+  - ko
+  tasks:
+  - ts_asr
+  aliases: []
+  artifacts:
+  - name: ko-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ko-solo-20261203/records_ko.jsonl.gz
+    expected_bytes: 4533435
+    sha256: fe6eef87bf73660e7044717f3502ae92e12bf26ee4868a553a4ae3366169bad8
+    metadata:
+      record_count: 30000
+  - name: ko-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ko-solo-20261203/audio_index_ko.jsonl.gz
+    expected_bytes: 1780068
+    sha256: 1061753bb4d3c3be790aa29755ccc1f21be02ff08edca328380ac5534324406f
+    metadata:
+      record_count: 35071
+  - name: record_index
+    kind: lance-record-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ko-solo-20261203/record_index/index.json
+    expected_bytes: 730
+    sha256: be72a43e8a26af063e5c7672747906280d5c0fa62c0824176c2a89605e3367bf
+    metadata:
+      snapshot_version: 13
+      rows: 30000
+      schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  splits:
+    ko:
+      artifacts:
+        records:
+        - ko-records
+        audio_index:
+        - ko-audio-index
+        records_lance:
+        - record_index
+      task: ts_asr
+      statistics:
+        records: 30000
+        duration_hours: 18.01
+        duration_basis: clip duration (segment span, or the whole file)
+  provenance:
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-12-03'
+    description: 'ko-solo-20261203：短句单人场景：目标单独说一句 1–3.5 秒的话，没有其他说话人，约 30% 缺席孪生（一半近邻注册）。韩语版的阿语同名场景池（ar-*-20261129，同一构建脚本、参数与条数）。目标与他人只取 emilia2@ko-train-v1-20261203 train（清洗通过的 1–8 秒句子），每条记录写 labels.target_source。说话人分组见 ts_scene_pool/source/ko-voice-identities-20261203（ar_voice_identities.py --language ko，ERes2NetV2）：Emilia2 的说话人标签是约 1 分钟片段内的说话人分离，同一人跨片段有许多标签，所以按声纹 leader 聚类（余弦 ≥0.7 合为一个声音，不链式合并），18,511 个标签得到 6,601 个声音；标签内与其余句子余弦 <0.45 的句子去掉（纯度），剩不到 6 句的标签不用；与韩语评测说话人余弦 ≥0.8 的标签剔除（0 个）。声音按 build_ts_scene_pool.pt_target_speakers 的方式对半分（排序两两配对，每对 sha256 较小者为目标）；common_voice_ko train 只有 4 人，不作目标，全部只作干扰人；Emilia2 9,268 个标签在目标侧、9,239 个在另一侧。他人一半取目标侧、一半取另一侧（同阿语）；同一场景内任两人、注册与场景里的人，声纹余弦都 <0.7（同一人不会在一个场景出现两次），近邻表只含余弦 <0.65 的标签（near 声音不是同一人）。训练版本已剔除韩语评测集说话人与评测句。30,000 条，目标在场 70.3%；目标来源 emilia2 30,000。QC 见版本目录 qc.json（通过）。评测隔离（ts_eval_isolation.py，open-audio-llm PR #175 的规范化，参考句同 ml-train-20261203：目标或其中一句与韩语评测句相同）没有命中。'
+    sources:
+    - emilia2:ko-train-v1-20261203
+    - common_voice_ko:ko-train-v1-20261203
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-ts-train-20261203
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_scene_pool
+  version: ko-solo-20261203-punchw-20261203
+  languages:
+  - ko
+  tasks:
+  - ts_asr
+  aliases: []
+  derived_from: ts_scene_pool@ko-solo-20261203
+  artifacts:
+  - name: ko-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ko-solo-20261203-punchw-20261203/records_ko.jsonl.gz
+    expected_bytes: 4576753
+    sha256: 2fbda42741928e31f1d6b0e3c54512628857b7187a6b7ef383c7bb22fb1d134e
+    metadata:
+      record_count: 30000
+  - name: ko-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ko-solo-20261203/audio_index_ko.jsonl.gz
+    expected_bytes: 1780068
+    sha256: 1061753bb4d3c3be790aa29755ccc1f21be02ff08edca328380ac5534324406f
+    metadata:
+      record_count: 35071
+  - name: record_index
+    kind: lance-record-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ko-solo-20261203-punchw-20261203/record_index/index.json
+    expected_bytes: 746
+    sha256: 182fe73efe31de0c199202091a95106705f7bcf5c0c61d71a8cf8a46af44dca0
+    metadata:
+      snapshot_version: 13
+      rows: 30000
+      schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  splits:
+    ko:
+      artifacts:
+        records:
+        - ko-records
+        audio_index:
+        - ko-audio-index
+        records_lance:
+        - record_index
+      task: ts_asr
+      statistics:
+        records: 30000
+        duration_hours: 18.01
+        duration_basis: clip duration (segment span, or the whole file)
+  provenance:
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-12-03'
+    description: 'ts_scene_pool@ko-solo-20261203 的带标点 + 热词版本（同阿语 -punchw-20261129），供 TS + 热词训练：目标文本本身是 ko-train-v1-20261203 的训练文本（已带标点），不改；hotwords 为目标所说的热词，metadata.interferer_hotwords 为他人所说、目标没说的热词（emilia2 / common_voice_ko @ko-train-v1-20261203 的 custom.hotwords，整词匹配）。其余字段、场景与音频同源版本（记录引用源版本音频）。30,000 条，带目标热词 3,935，带他人热词 1,658。评测隔离（ts_eval_isolation.py，open-audio-llm PR #175 的规范化，参考句同 ml-train-20261203：目标或其中一句与韩语评测句相同）没有命中。'
+    sources:
+    - ts_scene_pool:ko-solo-20261203
+    - emilia2:ko-train-v1-20261203
+    - common_voice_ko:ko-train-v1-20261203
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-ts-train-20261203
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_scene_pool
+  version: ko-1spk-v1-20261203
+  languages:
+  - ko
+  tasks:
+  - ts_asr
+  aliases: []
+  artifacts:
+  - name: ko-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ko-1spk-v1-20261203/records_ko.jsonl.gz
+    expected_bytes: 4847667
+    sha256: 26b9ffd734eceba998b71a3ccfd8febbe5a40073e0f0afb9b3454c081f04f6be
+    metadata:
+      record_count: 39947
+  - name: ko-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ko-1spk-v1-20261203/audio_index_ko.jsonl.gz
+    expected_bytes: 2913103
+    sha256: 3433a1802635492dedb22829eb88289f31bb81d4032ab1ee12af56a7fe812eaf
+    metadata:
+      record_count: 57635
+  splits:
+    ko:
+      artifacts:
+        records:
+        - ko-records
+        audio_index:
+        - ko-audio-index
+      task: ts_asr
+      statistics:
+        records: 39947
+        duration_hours: 37.0
+        duration_basis: duration of the target (mixture slot) files
+  provenance:
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-12-03'
+    description: '韩语单人 TS-ASR 记录（对应阿语 ar-1spk-v1-20261129，供 online_mix 在线混音）：目标是 emilia2 或 common_voice_ko @ko-train-v1-20261203 train 一句（清洗通过、训练文本与热词），注册是同一人的另一句（≥1.5 s，固定种子；Emilia2 的“同一人”是同一说话人标签）。目标侧说话人与韩语场景池相同（见 ts_scene_pool/source/ko-voice-identities-20261203 的对半分），目标只取 Emilia2（CV 只有 4 人，不作目标），定额 40,000 条平均分给目标侧标签（每个标签约 4.3 条），每条写 labels.target_source；另一侧不作目标，目标不会和干扰人是同一人。39,947 条、9,258 个目标标签、目标 37.0 h，9,523 条带热词。韩语评测集说话人不在 train。生成脚本 scripts/ts_robust/build_ts_1spk_es.py --language ko --identities。评测隔离（ts_eval_isolation.py，open-audio-llm PR #175 的规范化，参考句同 ml-train-20261203：目标或其中一句与韩语评测句相同）没有命中。'
+    sources:
+    - emilia2@ko-train-v1-20261203:train
+    - common_voice_ko@ko-train-v1-20261203:train
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-ts-train-20261203

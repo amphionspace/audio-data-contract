@@ -175,9 +175,11 @@ def _ml(language, dataset, kind, count, cap, overdraw, **extra):
 
 
 ML_SOURCES = [
-    _ml("ru", "emilia2", "identities", 16000, 10, 2.4),
+    # ru: rulibrispeech_ru 12,000 -> 9,000 and emilia2 16,000 -> 19,000 (12-06): with 60 clips per book only 15,899
+    # could be measured and 42% sat at a target voice (9,170 passed); the total and the Common Voice share stay
+    _ml("ru", "emilia2", "identities", 19000, 10, 3.0),
     _ml("ru", "common_voice_ru", "recordings", 6500, 800, 2.5, non_target=True),
-    _ml("ru", "rulibrispeech_ru", "videos", 12000, 60, 2.0, group_re=r"^train_\d+_(.*)_\d+$"),
+    _ml("ru", "rulibrispeech_ru", "videos", 9000, 60, 2.0, group_re=r"^train_\d+_(.*)_\d+$"),
     _ml("ru", "fleurs_ru", "videos", 1500, 1, 2.0, group_re=r"^(.*)$"),
     _ml("ja", "emilia2", "identities", 8000, 10, 2.4),
     _ml("ja", "common_voice_ja", "recordings", 4500, 800, 2.5, non_target=True),
@@ -312,6 +314,13 @@ def identity_candidates(catalog, roots, source):
     """The kept utterances (ar_voice_identities.py) of the non-target Emilia2 labels, grouped by label."""
     identities = ar_identities()
     label_of = {i: n for n, ids in identities["utterances"].items() if n in identities["others"] for i in ids}
+    # only recordings with a supervision in the version: the Emilia recordings of the ml-train versions are the merged
+    # manifests (a superset), and a row finalize dropped has no text, so verify.py cannot resolve it (ru, 12-06)
+    kept = set()
+    for path in resolve_split(catalog, source["dataset"], source["version"], source["split"], "supervisions", roots):
+        with gzip.open(path, "rt", encoding="utf-8") as stream:
+            kept.update(json.loads(line)["recording_id"] for line in stream if line.strip())
+    label_of = {i: n for i, n in label_of.items() if i in kept}
     rows = []
     for path in resolve_split(catalog, source["dataset"], source["version"], source["split"], "recordings", roots):
         with gzip.open(path, "rt", encoding="utf-8") as stream:

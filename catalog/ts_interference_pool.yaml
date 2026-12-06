@@ -504,3 +504,159 @@
     - common_voice_id@id-train-v1-20261203:train
     - fleurs_id@id-train-v1-20261203:train
     - gigaspeech2_id@id-train-v1-20261203:train
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_interference_pool
+  version: ru-v1-20261203
+  languages:
+  - ru
+  tasks:
+  - ts_asr_interference
+  aliases: []
+  artifacts:
+  - name: ru-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_interference_pool/versions/ru-v1-20261203/records_ru.jsonl.gz
+    expected_bytes: 1919679
+    sha256: 09787ae35a0fed27cd8d73db917a9d9786083c8d10e5866f487c3b22a0586381
+    metadata:
+      record_count: 36000
+  - name: ru-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_interference_pool/versions/ru-v1-20261203/audio_index_ru.jsonl.gz
+    expected_bytes: 1209051
+    sha256: 7fecb35d1a4157a3ff811e7645c1defd11e00963fb81a69e11fed943735ae4cc
+    metadata:
+      record_count: 36000
+  splits:
+    ru:
+      artifacts:
+        records:
+        - ru-records
+        audio_index:
+        - ru-audio-index
+      task: ts_asr_interference
+      statistics:
+        records: 36000
+        duration_hours: 41.1
+        duration_basis: clip duration (segment span, or the whole file)
+  provenance:
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-12-03'
+    description: 俄语干扰人素材池（对应阿语 ar-v1-20261129，同一构建脚本与质量门槛）：Emilia2 另一侧标签 19,000 条 / 15.5 h（8,653 组），Common Voice ru train
+      非目标说话人 6,500 条 / 9.7 h（145 组），RuLibriSpeech（按书的章节分组） 9,000 条 / 11.8 h（348 组），FLEURS ru 1,500 条 / 4.1 h（1,500 组）。CV 声音约占
+      18%。俄语 TS 目标（ts_scene_pool ru-*-20261203、ru-1spk-v1-20261203）是 ts_scene_pool/source/ru-voice-identities-20261203 对半分的目标侧：这里的
+      Emilia2 与 CV 只取另一侧（不含目标侧标签和与评测说话人相像而剔除的标签），并逐条声纹核对（ERes2NetV2）：与任一目标声音余弦 ≥0.7、与俄语评测说话人余弦 ≥0.8 的片段丢掉（没有说话人标签的来源同样核对），每条记
+      target_cosine_max / eval_cosine_max。训练版本已剔除俄语评测集说话人与评测句。评测隔离（ts_eval_isolation.py）命中 0 条。共 36,000 条 / 41.1 h。生成脚本 scripts/ts_robust/build_interference_pool.py
+      --languages ru --version ru-v1-20261203 --voice-check。
+    sources:
+    - common_voice_ru@ru-train-v1-20261203:train
+    - emilia2@ru-train-v1-20261203:train
+    - fleurs_ru@ru-train-v1-20261203:train
+    - rulibrispeech_ru@ru-train-v1-20261203:train
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_interference_pool
+  version: ja-v1-20261203
+  languages:
+  - ja
+  tasks:
+  - ts_asr_interference
+  aliases: []
+  artifacts:
+  - name: ja-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_interference_pool/versions/ja-v1-20261203/records_ja.jsonl.gz
+    expected_bytes: 2256658
+    sha256: 0060905621a7a61f9c241847a3f42616d73d05ce5cabe6691c8d0eae804da8eb
+    metadata:
+      record_count: 36500
+  - name: ja-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_interference_pool/versions/ja-v1-20261203/audio_index_ja.jsonl.gz
+    expected_bytes: 1517891
+    sha256: b06416ae0c794d29391ce7b63d5e5970236cb3095ef69e8114327bc995ad8fd8
+    metadata:
+      record_count: 36500
+  splits:
+    ja:
+      artifacts:
+        records:
+        - ja-records
+        audio_index:
+        - ja-audio-index
+      task: ts_asr_interference
+      statistics:
+        records: 36500
+        duration_hours: 50.9
+        duration_basis: clip duration (segment span, or the whole file)
+  provenance:
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-12-03'
+    description: 日语干扰人素材池（对应阿语 ar-v1-20261129，同一构建脚本与质量门槛）：Emilia2 另一侧标签 8,000 条 / 6.4 h（6,466 组），Common Voice ja train 非目标说话人
+      4,500 条 / 6.0 h（806 组），Emilia 8,000 条 / 13.9 h（3,688 组），Emilia-YODAS 8,000 条 / 15.4 h（2,942 组），YODAS ja（按视频分组） 8,000
+      条 / 9.2 h（1,788 组）。CV 声音约占 12%。日语 TS 目标（ts_scene_pool ja-*-20261203、ja-1spk-v1-20261203）是 ts_scene_pool/source/ja-voice-identities-20261203
+      对半分的目标侧：这里的 Emilia2 与 CV 只取另一侧（不含目标侧标签和与评测说话人相像而剔除的标签），并逐条声纹核对（ERes2NetV2）：与任一目标声音余弦 ≥0.7、与日语评测说话人余弦 ≥0.8 的片段丢掉（没有说话人标签的来源同样核对），每条记
+      target_cosine_max / eval_cosine_max。训练版本已剔除日语评测集说话人与评测句。评测隔离（ts_eval_isolation.py）命中 0 条。共 36,500 条 / 50.9 h。生成脚本 scripts/ts_robust/build_interference_pool.py
+      --languages ja --version ja-v1-20261203 --voice-check。
+    sources:
+    - common_voice_ja@ja-train-v1-20261203:train
+    - emilia2@ja-train-v1-20261203:train
+    - emilia@ja-train-v1-20261203:train
+    - emilia_yodas@ja-train-v1-20261203:train
+    - yodas_ja@ja-train-v1-20261203:train
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_interference_pool
+  version: ko-v1-20261203
+  languages:
+  - ko
+  tasks:
+  - ts_asr_interference
+  aliases: []
+  artifacts:
+  - name: ko-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_interference_pool/versions/ko-v1-20261203/records_ko.jsonl.gz
+    expected_bytes: 2541697
+    sha256: 66c3ad825bc086ae7863fc14e78f60ede83c5af5622a3f13e9b0c69fa89194b6
+    metadata:
+      record_count: 33300
+  - name: ko-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_interference_pool/versions/ko-v1-20261203/audio_index_ko.jsonl.gz
+    expected_bytes: 1736611
+    sha256: ad8f70830d0677f0cc1f8995bb981e4870a2c74dcab7952471f992ba47d048ef
+    metadata:
+      record_count: 33300
+  splits:
+    ko:
+      artifacts:
+        records:
+        - ko-records
+        audio_index:
+        - ko-audio-index
+      task: ts_asr_interference
+      statistics:
+        records: 33300
+        duration_hours: 51.1
+        duration_basis: clip duration (segment span, or the whole file)
+  provenance:
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-12-03'
+    description: 韩语干扰人素材池（对应阿语 ar-v1-20261129，同一构建脚本与质量门槛）：Emilia2 另一侧标签 14,000 条 / 12.1 h（7,139 组），Common Voice ko train
+      非目标说话人 300 条 / 0.5 h（4 组），Emilia-YODAS 14,000 条 / 28.8 h（8,431 组），Emilia 5,000 条 / 9.7 h（2,913 组）。CV 声音约占 1%。韩语 TS 目标（ts_scene_pool
+      ko-*-20261203、ko-1spk-v1-20261203）是 ts_scene_pool/source/ko-voice-identities-20261203 对半分的目标侧：这里的 Emilia2 与 CV 只取另一侧（不含目标侧标签和与评测说话人相像而剔除的标签），并逐条声纹核对（ERes2NetV2）：与任一目标声音余弦
+      ≥0.7、与韩语评测说话人余弦 ≥0.8 的片段丢掉（没有说话人标签的来源同样核对），每条记 target_cosine_max / eval_cosine_max。训练版本已剔除韩语评测集说话人与评测句。评测隔离（ts_eval_isolation.py）命中
+      0 条。共 33,300 条 / 51.1 h。生成脚本 scripts/ts_robust/build_interference_pool.py --languages ko --version ko-v1-20261203 --voice-check。
+    sources:
+    - common_voice_ko@ko-train-v1-20261203:train
+    - emilia2@ko-train-v1-20261203:train
+    - emilia@ko-train-v1-20261203:train
+    - emilia_yodas@ko-train-v1-20261203:train
