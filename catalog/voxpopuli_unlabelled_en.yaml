@@ -100,49 +100,84 @@
       sha256: 2e1367f96c10b7e90581537e61dfc6786a7001cbfe5d757a5f1c60f09cb5b74b
       metadata:
         description: 导出统计（块数、场次、各去留的段数和小时数、按会议类型和年份的保留小时数）
+    - name: train-audio-index-part2
+      kind: audio-index
+      root_alias: voxpopuli_unlabelled_en
+      relative_path: versions/train-label-v1-20261203/audio-index-part2.jsonl.gz
+      expected_bytes: 141121
+      sha256: 229d0c2daba1b01ebbcfec511740cc632c536077384936ed3b8774d5b2f44d1c
+      metadata:
+        record_count: 7163
+        description: 第二部分（后 75 块）的音频索引，格式同 train-audio-index；场次与第一部分不重复
+    - name: train-records-part2
+      kind: audio-records
+      root_alias: voxpopuli_unlabelled_en
+      relative_path: versions/train-label-v1-20261203/records/train-part2.jsonl.gz
+      expected_bytes: 154371242
+      sha256: e68b2cf6baaa3b82e5723cbed559c3876c31fd88f4a911d3bc25bf311636c71c
+      metadata:
+        record_count: 1369951
+    - name: segment_verdicts_part2
+      kind: jsonl-metadata
+      root_alias: voxpopuli_unlabelled_en
+      relative_path: versions/train-label-v1-20261203/segment_verdicts-part2.jsonl.gz
+      expected_bytes: 24189504
+      sha256: b6e49bba83a1ff3d240914af8be6897d917040cb00f0dde41e6e881563f83d96
+      metadata:
+        description: 第二部分各块全部语音段的去留，格式同 segment_verdicts
+    - name: export_stats_part2
+      kind: json-metadata
+      root_alias: voxpopuli_unlabelled_en
+      relative_path: versions/train-label-v1-20261203/stats-part2.json
+      expected_bytes: 669
+      sha256: dcd1ceffe7991a65b396e161c07fb6b6d20c7867dfa71cd00e37e4bf6cec51e8
+      metadata:
+        description: 第二部分的导出统计，格式同 export_stats
     - name: record_index
       kind: lance-record-index
       root_alias: voxpopuli_unlabelled_en
-      relative_path: versions/train-label-v1-20261203/record_index/index.json
-      expected_bytes: 760
-      sha256: 585195744512bdfd6182c51bdcf9ca0a978f91c9049808deb5ac15511e4a84f8
+      relative_path: versions/train-label-v1-20261203/record_index-v2/index.json
+      expected_bytes: 1090
+      sha256: ccd8720f6cf772ec704cb5e8a7725b98c890f6618485b1fed28b58f1efe594f1
       metadata:
         snapshot_version: 13
-        rows: 2878820
+        rows: 4248771
         schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
     - name: train_exclude_records
       kind: record-id-list
       root_alias: voxpopuli_unlabelled_en
-      relative_path: versions/train-label-v1-20261203/exclude-records-eval-isolation.txt
-      expected_bytes: 495
-      sha256: 5566e9663745909d7b23eb6b114ef73e96c0b1ae232591bac8a7a4df3daefc0c
+      relative_path: versions/train-label-v1-20261203/exclude-records-eval-isolation-v2.txt
+      expected_bytes: 109180
+      sha256: 483fc8b560313146c6a1f07aa9c139583675d3355584b84267dd9575a93be474
       metadata:
-        record_count: 7
-        description: 训练时的 exclude_records 名单（7 段）：与 ≥13 词的评测句有连续 13 词相同，见 provenance.eval_isolation
+        record_count: 1624
+        description: 训练时的 exclude_records 名单（1,624 段，两部分合并；取代 2026-12-04 的 7 段名单 exclude-records-eval-isolation.txt）：与 VoxPopuli test/validation 同一天的训练段里有连续 8 词与参考句相同的、同句规则命中的、按词包含 ≥13 词命中的，见 provenance.eval_isolation
   splits:
     train:
       artifacts:
         records:
           - train-records
+          - train-records-part2
         audio_index:
           - train-audio-index
+          - train-audio-index-part2
         records_lance:
           - record_index
       statistics:
-        records: 2878820
-        duration_hours: 14682.665
+        records: 4248771
+        duration_hours: 21659.081
         duration_basis: sum of record audio_slots durations
       provenance:
         training_use: train
   provenance:
-    preparation_status: partial
+    preparation_status: prepared
     owner: mingdong
     summary: VoxPopuli 欧洲议会英语无标注录音的双引擎伪标签
     description: >-
-      VoxPopuli 欧洲议会英语频道整场录音，上游没有任何转写，共 22,107 场。和 VoxPopuli 有标注版 test、validation 同场的 762 场整场排除，不进本版本。源 Ogg 的时间戳有回退，按偏移读会和顺序解码错开几十到几百毫秒，所以每场按顺序解码写成 16 kHz 单声道 FLAC（版本目录 audio16k/），切段、识别、导出都只用 FLAC。fsmn-vad 找人声，相邻人声间隔小于 2 秒就合并，每段不超过 25 秒（长段在最安静的 25 ms 处切开），丢掉不到 1 秒的段。每段用 Qwen3-ASR-1.7B 自动判语种并转写，再用 whisper-large-v3 转写。规则：Qwen 判为英语，且两边统一写法后的 WER ≤10 才保留，标签用 Qwen 文本；比较时忽略碰到段两端、每端不超过 3 个词的多写或少写（切点上被切开的词、whisper 段首段尾多写的 And、Thank you）。规则以 VoxPopuli 有人工文本的 train 抽 400 段为参照定：直接比 WER 时丢弃的段约七成是误杀，改成忽略两端后保留 97.0% 时长，保留段 Qwen 与人工 WER 中位 2.8%。本版本是部分登记，覆盖 231 块里已识别完的 156 块、13,545 场（其中 13,018 场有保留段）：保留 2,878,820 段 / 14,682.7 h（按时长 89.0%）；丢文字对不上 1,641.7 h，抽 20 段约一半 Qwen 文字可用（whisper 漏写段尾主持人的话，或整段只写 Thank you very much.），约 3 段该丢，其余难判，误杀不占多数，规则不改；丢语种 179.1 h，抽 20 段约 19 段该丢（没有同传时漏出的希腊语、瑞典语、波兰语等原声）；其中判成中文的 3.3 h 抽 20 段都该丢（噪声、掌声上 Qwen 编出中文语气词），没判出语种的 12.4 h 抽 20 段 19 段该丢（Qwen 没写出文字）；含非拉丁字母 2.1 h。按段长保留：<2 秒 66%、2–5 秒 71%、5–15 秒 84%、≥15 秒 90%，短于 15 秒的段在时长上约占 13%。按会议类型保留：全体会议 2,307.1 h（88.5%）、委员会 10,605.0 h（89.2%）、其他 1,770.6 h（约 88%）；按年份（2009–2020）每年保留 88.0–89.7%，没有系统性丢掉某类会议或年份。文本按规则 2 标点集合确定性规整，词不改。每条记录按 start/duration 引用整场 FLAC 里的一段。剩下 75 块识别完后另出 records 和音频索引文件追加进本版本，已登记的文件不改。CC0，用户 2026-12-01 确认所有授权都可用于训练。
+      VoxPopuli 欧洲议会英语频道整场录音，上游没有任何转写，共 22,107 场。和 VoxPopuli 有标注版 test、validation 同场的 762 场整场排除，不进本版本。源 Ogg 的时间戳有回退，按偏移读会和顺序解码错开几十到几百毫秒，所以每场按顺序解码写成 16 kHz 单声道 FLAC（版本目录 audio16k/），切段、识别、导出都只用 FLAC。fsmn-vad 找人声，相邻人声间隔小于 2 秒就合并，每段不超过 25 秒（长段在最安静的 25 ms 处切开），丢掉不到 1 秒的段。每段用 Qwen3-ASR-1.7B 自动判语种并转写，再用 whisper-large-v3 转写。规则：Qwen 判为英语，且两边统一写法后的 WER ≤10 才保留，标签用 Qwen 文本；比较时忽略碰到段两端、每端不超过 3 个词的多写或少写（切点上被切开的词、whisper 段首段尾多写的 And、Thank you）。规则以 VoxPopuli 有人工文本的 train 抽 400 段为参照定：直接比 WER 时丢弃的段约七成是误杀，改成忽略两端后保留 97.0% 时长，保留段 Qwen 与人工 WER 中位 2.8%。全部 231 块、21,345 场识别完（20,181 场有保留段），分两次登记：第一部分 156 块（2026-12-04，records/train.jsonl.gz、audio-index.jsonl.gz），第二部分 75 块（2026-12-06，records/train-part2.jsonl.gz、audio-index-part2.jsonl.gz，场次与第一部分不重复）；train 划分同时用两部分，Lance 索引 record_index-v2/ 覆盖两部分（旧的 record_index/ 只有第一部分）。合计保留 4,248,771 段 / 21,659.1 h（按时长 89.0%）；丢文字对不上 2,423.1 h，第一部分抽 20 段约一半 Qwen 文字可用（whisper 漏写段尾主持人的话，或整段只写 Thank you very much.），约 3 段该丢，其余难判，误杀不占多数，规则不改；丢语种 258.2 h，抽 20 段约 19 段该丢（没有同传时漏出的希腊语、瑞典语、波兰语等原声）；其中判成中文的抽 20 段都该丢（噪声、掌声上 Qwen 编出中文语气词），没判出语种的抽 20 段 19 段该丢（Qwen 没写出文字）；含非拉丁字母 3.1 h。按段长保留：<2 秒 66%、2–5 秒 71%、5–15 秒 84%、≥15 秒 90%，短于 15 秒的段在时长上约占 13%。按会议类型保留：委员会 15,653.6 h、全体会议 3,213.6 h、特别会议 2,784.5 h，两部分各类型保留率都在 88–89%；按年份（2009–2020）每年保留 88.0–89.7%，没有系统性丢掉某类会议或年份。同一天的 SPECIAL、DEBATE、PLENARY-widetrim 录音会重复全体会议的发言，所以版本内有少量重复语音（未去重）。文本按规则 2 标点集合确定性规整，词不改。每条记录按 start/duration 引用整场 FLAC 里的一段。CC0，用户 2026-12-01 确认所有授权都可用于训练。
     source: voxpopuli_unlabelled_en@fair-v2
     method: fsmn-vad segments <=25 s; Qwen3-ASR-1.7B auto-LID English and edge-tolerant WER(Qwen3-ASR, whisper-large-v3)<=10 keeps Qwen3-ASR text; else drop
-    training_exclusions: exclude_records exclude-records-eval-isolation.txt in this version directory (train_exclude_records, 7 records, eval isolation)
-    eval_isolation: 和 VoxPopuli 有标注版 test、validation 同场的 762 场整场排除（导出后核对，导出场次与之无交集）。同句规则（check_text.py，amphion-eval 内置评测集）0 条。按词包含检查（6–12 词的评测句整句出现，或 ≥13 词的评测句有连续 13 词相同；参照另加 TED-LIUM、Earnings-21/22 整通文本）命中 2,722 处 / 2,709 段，其中 2,715 处是 6–12 词的常用短句（Common Voice、AMI、SPGISpeech、GigaSpeech 等），不排除。≥13 词 7 处 / 7 段都不是同一段音频：6 段和 Open ASR Leaderboard 的 VoxPopuli test 共有欧盟议会的套话（“three million homes can be renovated and seven million people lifted out of energy poverty” 在 3 场委员会会议里重复，“to cut off the sources of financing for criminals and terrorists”、“on behalf of the commission” 等），1 段引用达尔文名言（TED-LIUM 里也有）；按惯例仍列入 train_exclude_records。
+    training_exclusions: exclude_records exclude-records-eval-isolation-v2.txt in this version directory (train_exclude_records, 1,624 records, eval isolation; replaces the 7-record exclude-records-eval-isolation.txt of the 2026-12-04 partial registration)
+    eval_isolation: 和 VoxPopuli 有标注版 test、validation 同场的 762 场整场排除（导出后核对，导出场次与之无交集）。但同一段发言还会出现在别的场次编号下：同一天的 SPECIAL、DEBATE、PLENARY-widetrim 录音重复全体会议的发言，相邻议程的录音首尾也有重叠（如评测场次 20090505-0900-PLENARY-18 与训练场次 PLENARY-17）。2026-12-06 补查（run_dir scripts/vp_samedate_check.py）：评测场次所在的 349 天里训练记录 469,318 条，与 VoxPopuli test/validation 参考句（HF 快照 raw_text 3,595 句、Open ASR Leaderboard VoxPopuli 628 句）有连续 8 词相同的 1,610 条（第一部分 1,072、第二部分 538）；其中 32 条连续相同 13 词以上，读过都是同一段发言（如 20170405-0900-SPECIAL 的直布罗陀发言连续约 49 词相同），其余多是议会套话（first of all I would like to thank…），一并排除。同句规则（check_text.py，amphion-eval 内置评测集）3 条：Order! Order!、Order. Order.、The proof of the pudding is in the eating.。按词包含检查（6–12 词的评测句整句出现，或 ≥13 词的评测句有连续 13 词相同；参照另加 TED-LIUM、Earnings-21/22 整通文本）命中 4,049 处 / 4,029 段，其中 4,034 处是 6–12 词的常用短句（Common Voice、AMI、SPGISpeech、GigaSpeech 等），不排除；≥13 词 15 处 / 14 段：VoxPopuli test 上的同一段发言（补查也找到）、欧盟议会套话（three million homes can be renovated…、on behalf of the commission 等）、议会发言里与 Earnings 电话会主持语相同的句子（if you would like to ask a question please…）、达尔文名言，按惯例都列入。三项合并为 train_exclude_records（exclude-records-eval-isolation-v2.txt，1,624 条：第一部分 1,079、第二部分 545）。
     run_dir: /workspace/workspace/mingdong/data/amphiondata/opensource-label-20261201
-    snapshot_date: '2026-12-04'
+    snapshot_date: '2026-12-06'
