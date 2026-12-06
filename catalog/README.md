@@ -155,6 +155,38 @@
 
 按录音或视频来源才能发现的重合（同一视频切出的训练和测试片段等），用上一节的来源键声明；做不到时登记来源名单，先例是 `eval_overlap@source-v1-20261128`。
 
+## 构造记录（`provenance.build`）
+
+由脚本从其他数据造出来的版本（`provenance.sources` 列出了输入数据），要写清怎么造的，别人才能重造或照着给新语种造。目标说话人素材池、混音、带标点 / 热词 / 最终文本的派生版本都属于这一类。输入数据就是 `provenance.sources`，不重复写。
+
+```yaml
+provenance:
+  sources: [emilia2@ar-train-v1-20261128, common_voice_ar@ar-train-v1-20261128]
+  build:
+    repo: https://github.com/amphionspace/audio-data-contract
+    commit: 0123456789abcdef0123456789abcdef01234567   # 远端能取到的提交
+    script: scripts/ts_robust/build_ts_scene_pool.py
+    command: python scripts/ts_robust/build_ts_scene_pool.py --lang ar --mode near --count 60000 --seed 20261129 --roots roots.json
+    seed: 20261129              # 脚本不抽随机数时写 null
+    determinism: statistical    # exact：重跑逐字节一致；statistical：条数、QC 统计一致，内容不保证逐字节一致（如用到 GPU 声纹）
+    params_file: {path: datasets/ts_scene_pool/versions/ar-near-20261129/params.json, sha256: …}   # 可选
+    qc: datasets/ts_scene_pool/versions/ar-near-20261129/qc.json   # 可选
+    note: …                     # 可选：命令以外的手工步骤
+```
+
+| 字段 | 必填 | 说明 |
+|---|---|---|
+| `repo`、`commit` | 是 | 脚本所在仓库和 40 位提交号；提交要推到远端 |
+| `script` | 是 | 主脚本在仓库里的路径 |
+| `command` | 是 | 完整命令；本机路径用 `roots.json` 的根目录别名或相对路径写 |
+| `seed` | 是 | 随机种子；不抽随机数写 `null` |
+| `determinism` | 是 | `exact` 或 `statistical` |
+| `params_file`、`qc`、`note` | 否 | 参数文件（带 `sha256`）、QC 报告位置、补充说明 |
+| `origin` | 否 | `recorded`（登记时记下的实际命令，默认）或 `reconstructed`（事后按脚本、运行记录和登记说明推定，没有留存原始命令） |
+| `evidence` | 否 | 推定依据列表：提交、文件路径、运行记录（`scripts/run_records/`） |
+
+`check-registration` 检查 `build` 的格式；派生版本没写 `build` 时给出 warning，加 `--require-build` 则当作错误。新登记的派生版本应带上 `build`；已登记的版本被训练配方引用时补写（Flow「训练配方」登记前要求每个被引用的派生版本都有 `build`）。
+
 ## 登记检查
 
 登记新版本时，在能访问数据的机器上运行 `audio-data-contract check-registration catalog <dataset_id> <version> --roots roots.json`。它检查：`audio-index` 中出现的每个 `root_alias` 都已在 `roots.json` 配置；每个索引按固定种子抽样 `--sample` 条（默认 20），确认文件存在且能读到头部；声明了 `sha256` 或 `metadata.tree_sha256` 的产物校验值一致。有问题时逐条列出并以非零状态退出。只检查当次新增的版本，必须指定数据集和版本。

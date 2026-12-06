@@ -50,6 +50,19 @@
         duration_hours: 124.14
         duration_basis: window duration (ref.duration)
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: 5939018b5256d8fcc30dfbc1d0cec6533df7ead8
+      script: scripts/target_asr/build_allspk_asr_windows.py
+      command: python scripts/target_asr/build_allspk_asr_windows.py --dataset magicdata_ramc
+      seed: 20261103
+      determinism: exact
+      origin: reconstructed
+      evidence:
+      - 'catalog/allspk_asr_v1.yaml:135 (HEAD); 首次登记 5939018 2026-11-03 feat: register all-speaker plain-ASR windows for RAMC, AISHELL-4 and A'
+      - scripts/target_asr/build_allspk_asr_windows.py:1-25 (docstring)、:50 (SEED=20261103)
+      - 5939018 2026-11-03 register all-speaker plain-ASR windows
+      note: 窗口长度按录音 ID 播种，不用全局随机数；之后用 scripts/target_asr/register_allspk_asr_windows.py 登记。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：没有留存运行记录；命令按 docstring 的 `--dataset X`（不带 --limit）还原。
     status: complete
     synthetic: none
     snapshot_date: '2026-11-03'
@@ -117,6 +130,19 @@
         duration_hours: 51.89
         duration_basis: window duration (ref.duration)
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: 5939018b5256d8fcc30dfbc1d0cec6533df7ead8
+      script: scripts/target_asr/build_allspk_asr_windows.py
+      command: python scripts/target_asr/build_allspk_asr_windows.py --dataset aishell4
+      seed: 20261103
+      determinism: exact
+      origin: reconstructed
+      evidence:
+      - 'catalog/allspk_asr_v1.yaml:135 (HEAD); 首次登记 5939018 2026-11-03 feat: register all-speaker plain-ASR windows for RAMC, AISHELL-4 and A'
+      - scripts/target_asr/build_allspk_asr_windows.py:1-25 (docstring)、:50 (SEED=20261103)
+      - 5939018 2026-11-03 register all-speaker plain-ASR windows
+      note: 窗口长度按录音 ID 播种，不用全局随机数；之后用 scripts/target_asr/register_allspk_asr_windows.py 登记。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：没有留存运行记录；命令按 docstring 的 `--dataset X`（不带 --limit）还原。
     status: complete
     synthetic: none
     snapshot_date: '2026-11-03'
@@ -182,6 +208,19 @@
         duration_hours: 30.76
         duration_basis: window duration (ref.duration)
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: 5939018b5256d8fcc30dfbc1d0cec6533df7ead8
+      script: scripts/target_asr/build_allspk_asr_windows.py
+      command: python scripts/target_asr/build_allspk_asr_windows.py --dataset alimeeting_sdm
+      seed: 20261103
+      determinism: exact
+      origin: reconstructed
+      evidence:
+      - 'catalog/allspk_asr_v1.yaml:135 (HEAD); 首次登记 5939018 2026-11-03 feat: register all-speaker plain-ASR windows for RAMC, AISHELL-4 and A'
+      - scripts/target_asr/build_allspk_asr_windows.py:1-25 (docstring)、:50 (SEED=20261103)
+      - 5939018 2026-11-03 register all-speaker plain-ASR windows
+      note: 窗口长度按录音 ID 播种，不用全局随机数；之后用 scripts/target_asr/register_allspk_asr_windows.py 登记。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：没有留存运行记录；命令按 docstring 的 `--dataset X`（不带 --limit）还原。
     status: complete
     synthetic: none
     snapshot_date: '2026-11-03'

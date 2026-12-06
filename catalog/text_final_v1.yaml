@@ -426,6 +426,20 @@
         duration_hours: 36.95
         duration_basis: clip duration (segment span, or the whole file)
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: db5fc506ff19c563effdc00413c9f197208da206
+      script: scripts/text_final/build.py
+      command: python -I scripts/text_final/build.py --recipe open-audio-llm-ts-robust/runs/ts-robust-acp-20261015/configs/train-data-v7set34.yaml --catalog catalog --out-yaml catalog/text_final_v1.yaml --review-dir /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/review
+      seed: 20261120
+      determinism: exact
+      origin: reconstructed
+      evidence:
+      - 'catalog/text_final_v1.yaml:377 (HEAD); 首次登记 90cef17 2026-11-20 feat: reserve final training-text versions for the v7set34 text source'
+      - scripts/run_records/text-final-20261120/README.md "做法" 一节（配方、脚本、74 个终版）
+      - scripts/text_final/build.py:292 (random.Random(20261120) 只用于审阅抽样)
+      - db5fc50 2026-11-20 register text-final-v1 (catalog/text_final_v1.yaml)
+      note: 只规整文本；seed 只抽审阅样本，不影响输出。起点是配方里该来源的版本（见 provenance.source），沿 ctxclean / zhenfix 修正链取最深一个。建成后另跑 build-record-index --register 重建 Lance 索引。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：配方文件在 open-audio-llm-ts-robust 仓库里；该路径未核对是否已推远端（建议登记时写绝对提交或把配方拷进 params_file）。；实际 --review-dir 取 run_dir/review（磁盘上存在），未找到 shell 历史，命令按脚本 docstring 与 README 还原。
     synthetic: none
     snapshot_date: '2026-11-20'
     description: ts_scene_pool@hard-20261016-punchw2-20261102（交付配方 v7set34 训练用的版本）的训练文本终版，按 audio-data-contract docs/reference/training-text.md（v1） 应用全部已执行的文本修正，替代配方原来的版本和中间修正版本。起点 ts_scene_pool@hard-20261016-punchw2-20261102；已含修正：无（各轮修正对本数据都没有改动）。其余字段、录音清单和音频照旧，引用起点版本的产物。
@@ -3705,6 +3719,20 @@
         duration_hours: 65.74
         duration_basis: clip duration (segment span, or the whole file)
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: db5fc506ff19c563effdc00413c9f197208da206
+      script: scripts/text_final/build.py
+      command: python -I scripts/text_final/build.py --recipe open-audio-llm-ts-robust/runs/ts-robust-acp-20261015/configs/train-data-v7set34.yaml --catalog catalog --out-yaml catalog/text_final_v1.yaml --review-dir /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/review
+      seed: 20261120
+      determinism: exact
+      origin: reconstructed
+      evidence:
+      - 'catalog/text_final_v1.yaml:3656 (HEAD); 首次登记 90cef17 2026-11-20 feat: reserve final training-text versions for the v7set34 text source'
+      - scripts/run_records/text-final-20261120/README.md "做法" 一节（配方、脚本、74 个终版）
+      - scripts/text_final/build.py:292 (random.Random(20261120) 只用于审阅抽样)
+      - db5fc50 2026-11-20 register text-final-v1 (catalog/text_final_v1.yaml)
+      note: 只规整文本；seed 只抽审阅样本，不影响输出。起点是配方里该来源的版本（见 provenance.source），沿 ctxclean / zhenfix 修正链取最深一个。建成后另跑 build-record-index --register 重建 Lance 索引。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：配方文件在 open-audio-llm-ts-robust 仓库里；该路径未核对是否已推远端（建议登记时写绝对提交或把配方拷进 params_file）。；实际 --review-dir 取 run_dir/review（磁盘上存在），未找到 shell 历史，命令按脚本 docstring 与 README 还原。
     synthetic: none
     snapshot_date: '2026-11-20'
     description: ts_nonspeech_pool@v1-20261016（交付配方 v7set34 训练用的版本）的训练文本终版，按 audio-data-contract docs/reference/training-text.md（v1） 应用全部已执行的文本修正，替代配方原来的版本和中间修正版本。起点 ts_nonspeech_pool@v1-20261016；已含修正：无（各轮修正对本数据都没有改动）。其余字段、录音清单和音频照旧，引用起点版本的产物。
@@ -3776,6 +3804,20 @@
         duration_hours: 38.7
         duration_basis: clip duration (segment span, or the whole file)
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: db5fc506ff19c563effdc00413c9f197208da206
+      script: scripts/text_final/build.py
+      command: python -I scripts/text_final/build.py --recipe open-audio-llm-ts-robust/runs/ts-robust-acp-20261015/configs/train-data-v7set34.yaml --catalog catalog --out-yaml catalog/text_final_v1.yaml --review-dir /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/review
+      seed: 20261120
+      determinism: exact
+      origin: reconstructed
+      evidence:
+      - 'catalog/text_final_v1.yaml:3727 (HEAD); 首次登记 90cef17 2026-11-20 feat: reserve final training-text versions for the v7set34 text source'
+      - scripts/run_records/text-final-20261120/README.md "做法" 一节（配方、脚本、74 个终版）
+      - scripts/text_final/build.py:292 (random.Random(20261120) 只用于审阅抽样)
+      - db5fc50 2026-11-20 register text-final-v1 (catalog/text_final_v1.yaml)
+      note: 只规整文本；seed 只抽审阅样本，不影响输出。起点是配方里该来源的版本（见 provenance.source），沿 ctxclean / zhenfix 修正链取最深一个。建成后另跑 build-record-index --register 重建 Lance 索引。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：配方文件在 open-audio-llm-ts-robust 仓库里；该路径未核对是否已推远端（建议登记时写绝对提交或把配方拷进 params_file）。；实际 --review-dir 取 run_dir/review（磁盘上存在），未找到 shell 历史，命令按脚本 docstring 与 README 还原。
     summary: 非人声与背景人声的空输出训练片段
     synthetic: full
     snapshot_date: '2026-11-20'
@@ -4497,6 +4539,20 @@
         duration_hours: 59.2
         duration_basis: clip duration (segment span, or the whole file)
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: db5fc506ff19c563effdc00413c9f197208da206
+      script: scripts/text_final/build.py
+      command: python -I scripts/text_final/build.py --recipe open-audio-llm-ts-robust/runs/ts-robust-acp-20261015/configs/train-data-v7set34.yaml --catalog catalog --out-yaml catalog/text_final_v1.yaml --review-dir /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/review
+      seed: 20261120
+      determinism: exact
+      origin: reconstructed
+      evidence:
+      - 'catalog/text_final_v1.yaml:4448 (HEAD); 首次登记 90cef17 2026-11-20 feat: reserve final training-text versions for the v7set34 text source'
+      - scripts/run_records/text-final-20261120/README.md "做法" 一节（配方、脚本、74 个终版）
+      - scripts/text_final/build.py:292 (random.Random(20261120) 只用于审阅抽样)
+      - db5fc50 2026-11-20 register text-final-v1 (catalog/text_final_v1.yaml)
+      note: 只规整文本；seed 只抽审阅样本，不影响输出。起点是配方里该来源的版本（见 provenance.source），沿 ctxclean / zhenfix 修正链取最深一个。建成后另跑 build-record-index --register 重建 Lance 索引。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：配方文件在 open-audio-llm-ts-robust 仓库里；该路径未核对是否已推远端（建议登记时写绝对提交或把配方拷进 params_file）。；实际 --review-dir 取 run_dir/review（磁盘上存在），未找到 shell 历史，命令按脚本 docstring 与 README 还原。
     synthetic: none
     snapshot_date: '2026-11-20'
     description: ts_scene_pool@multi-20261017-punchw2-20261102（交付配方 v7set34 训练用的版本）的训练文本终版，按 audio-data-contract docs/reference/training-text.md（v1） 应用全部已执行的文本修正，替代配方原来的版本和中间修正版本。起点 ts_scene_pool@multi-20261017-punchw2-20261102；已含修正：无（各轮修正对本数据都没有改动）。其余字段、录音清单和音频照旧，引用起点版本的产物。
@@ -5097,6 +5153,20 @@
         duration_hours: 4.39
         duration_basis: clip duration (segment span, or the whole file)
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: db5fc506ff19c563effdc00413c9f197208da206
+      script: scripts/text_final/build.py
+      command: python -I scripts/text_final/build.py --recipe open-audio-llm-ts-robust/runs/ts-robust-acp-20261015/configs/train-data-v7set34.yaml --catalog catalog --out-yaml catalog/text_final_v1.yaml --review-dir /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/review
+      seed: 20261120
+      determinism: exact
+      origin: reconstructed
+      evidence:
+      - 'catalog/text_final_v1.yaml:4966 (HEAD); 首次登记 90cef17 2026-11-20 feat: reserve final training-text versions for the v7set34 text source'
+      - scripts/run_records/text-final-20261120/README.md "做法" 一节（配方、脚本、74 个终版）
+      - scripts/text_final/build.py:292 (random.Random(20261120) 只用于审阅抽样)
+      - db5fc50 2026-11-20 register text-final-v1 (catalog/text_final_v1.yaml)
+      note: 只规整文本；seed 只抽审阅样本，不影响输出。起点是配方里该来源的版本（见 provenance.source），沿 ctxclean / zhenfix 修正链取最深一个。建成后另跑 build-record-index --register 重建 Lance 索引。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：配方文件在 open-audio-llm-ts-robust 仓库里；该路径未核对是否已推远端（建议登记时写绝对提交或把配方拷进 params_file）。；实际 --review-dir 取 run_dir/review（磁盘上存在），未找到 shell 历史，命令按脚本 docstring 与 README 还原。
     synthetic: none
     snapshot_date: '2026-11-20'
     description: ts_real_train@en-v1-20261101-utts（交付配方 v7set34 训练用的版本）的训练文本终版，按 audio-data-contract docs/reference/training-text.md（v1） 应用全部已执行的文本修正，替代配方原来的版本和中间修正版本。起点 ts_real_train@en-v1-20261101-utts；已含修正：无（各轮修正对本数据都没有改动）。其余字段、录音清单和音频照旧，引用起点版本的产物。
@@ -5273,6 +5343,20 @@
         duration_hours: 148.3
         duration_basis: clip duration (segment span, or the whole file)
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: db5fc506ff19c563effdc00413c9f197208da206
+      script: scripts/text_final/build.py
+      command: python -I scripts/text_final/build.py --recipe open-audio-llm-ts-robust/runs/ts-robust-acp-20261015/configs/train-data-v7set34.yaml --catalog catalog --out-yaml catalog/text_final_v1.yaml --review-dir /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/review
+      seed: 20261120
+      determinism: exact
+      origin: reconstructed
+      evidence:
+      - 'catalog/text_final_v1.yaml:5224 (HEAD); 首次登记 90cef17 2026-11-20 feat: reserve final training-text versions for the v7set34 text source'
+      - scripts/run_records/text-final-20261120/README.md "做法" 一节（配方、脚本、74 个终版）
+      - scripts/text_final/build.py:292 (random.Random(20261120) 只用于审阅抽样)
+      - db5fc50 2026-11-20 register text-final-v1 (catalog/text_final_v1.yaml)
+      note: 只规整文本；seed 只抽审阅样本，不影响输出。起点是配方里该来源的版本（见 provenance.source），沿 ctxclean / zhenfix 修正链取最深一个。建成后另跑 build-record-index --register 重建 Lance 索引。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：配方文件在 open-audio-llm-ts-robust 仓库里；该路径未核对是否已推远端（建议登记时写绝对提交或把配方拷进 params_file）。；实际 --review-dir 取 run_dir/review（磁盘上存在），未找到 shell 历史，命令按脚本 docstring 与 README 还原。
     synthetic: none
     snapshot_date: '2026-11-20'
     description: ts_scene_pool@alt-twins-20261024-punchw2-20261102（交付配方 v7set34 训练用的版本）的训练文本终版，按 audio-data-contract docs/reference/training-text.md（v1） 应用全部已执行的文本修正，替代配方原来的版本和中间修正版本。起点 ts_scene_pool@alt-twins-20261024-punchw2-20261102；已含修正：无（各轮修正对本数据都没有改动）。其余字段、录音清单和音频照旧，引用起点版本的产物。
@@ -5449,6 +5533,20 @@
         duration_hours: 29.86
         duration_basis: clip duration (segment span, or the whole file)
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: db5fc506ff19c563effdc00413c9f197208da206
+      script: scripts/text_final/build.py
+      command: python -I scripts/text_final/build.py --recipe open-audio-llm-ts-robust/runs/ts-robust-acp-20261015/configs/train-data-v7set34.yaml --catalog catalog --out-yaml catalog/text_final_v1.yaml --review-dir /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/review
+      seed: 20261120
+      determinism: exact
+      origin: reconstructed
+      evidence:
+      - 'catalog/text_final_v1.yaml:5400 (HEAD); 首次登记 90cef17 2026-11-20 feat: reserve final training-text versions for the v7set34 text source'
+      - scripts/run_records/text-final-20261120/README.md "做法" 一节（配方、脚本、74 个终版）
+      - scripts/text_final/build.py:292 (random.Random(20261120) 只用于审阅抽样)
+      - db5fc50 2026-11-20 register text-final-v1 (catalog/text_final_v1.yaml)
+      note: 只规整文本；seed 只抽审阅样本，不影响输出。起点是配方里该来源的版本（见 provenance.source），沿 ctxclean / zhenfix 修正链取最深一个。建成后另跑 build-record-index --register 重建 Lance 索引。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：配方文件在 open-audio-llm-ts-robust 仓库里；该路径未核对是否已推远端（建议登记时写绝对提交或把配方拷进 params_file）。；实际 --review-dir 取 run_dir/review（磁盘上存在），未找到 shell 历史，命令按脚本 docstring 与 README 还原。
     synthetic: none
     snapshot_date: '2026-11-20'
     description: ts_scene_pool@solo-20261020-punchw2-20261102（交付配方 v7set34 训练用的版本）的训练文本终版，按 audio-data-contract docs/reference/training-text.md（v1） 应用全部已执行的文本修正，替代配方原来的版本和中间修正版本。起点 ts_scene_pool@solo-20261020-punchw2-20261102；已含修正：无（各轮修正对本数据都没有改动）。其余字段、录音清单和音频照旧，引用起点版本的产物。
@@ -5626,6 +5724,20 @@
         duration_hours: 17.99
         duration_basis: clip duration (segment span, or the whole file)
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: db5fc506ff19c563effdc00413c9f197208da206
+      script: scripts/text_final/build.py
+      command: python -I scripts/text_final/build.py --recipe open-audio-llm-ts-robust/runs/ts-robust-acp-20261015/configs/train-data-v7set34.yaml --catalog catalog --out-yaml catalog/text_final_v1.yaml --review-dir /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/review
+      seed: 20261120
+      determinism: exact
+      origin: reconstructed
+      evidence:
+      - 'catalog/text_final_v1.yaml:5577 (HEAD); 首次登记 90cef17 2026-11-20 feat: reserve final training-text versions for the v7set34 text source'
+      - scripts/run_records/text-final-20261120/README.md "做法" 一节（配方、脚本、74 个终版）
+      - scripts/text_final/build.py:292 (random.Random(20261120) 只用于审阅抽样)
+      - db5fc50 2026-11-20 register text-final-v1 (catalog/text_final_v1.yaml)
+      note: 只规整文本；seed 只抽审阅样本，不影响输出。起点是配方里该来源的版本（见 provenance.source），沿 ctxclean / zhenfix 修正链取最深一个。建成后另跑 build-record-index --register 重建 Lance 索引。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：配方文件在 open-audio-llm-ts-robust 仓库里；该路径未核对是否已推远端（建议登记时写绝对提交或把配方拷进 params_file）。；实际 --review-dir 取 run_dir/review（磁盘上存在），未找到 shell 历史，命令按脚本 docstring 与 README 还原。
     synthetic: none
     snapshot_date: '2026-11-20'
     description: ts_scene_pool@handover-20261021-punchw2-20261102（交付配方 v7set34 训练用的版本）的训练文本终版，按 audio-data-contract docs/reference/training-text.md（v1） 应用全部已执行的文本修正，替代配方原来的版本和中间修正版本。起点 ts_scene_pool@handover-20261021-punchw2-20261102；已含修正：无（各轮修正对本数据都没有改动）。其余字段、录音清单和音频照旧，引用起点版本的产物。
@@ -6293,6 +6405,20 @@
         duration_hours: 91.21
         duration_basis: clip duration (segment span, or the whole file)
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: db5fc506ff19c563effdc00413c9f197208da206
+      script: scripts/text_final/build.py
+      command: python -I scripts/text_final/build.py --recipe open-audio-llm-ts-robust/runs/ts-robust-acp-20261015/configs/train-data-v7set34.yaml --catalog catalog --out-yaml catalog/text_final_v1.yaml --review-dir /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/review
+      seed: 20261120
+      determinism: exact
+      origin: reconstructed
+      evidence:
+      - 'catalog/text_final_v1.yaml:6244 (HEAD); 首次登记 90cef17 2026-11-20 feat: reserve final training-text versions for the v7set34 text source'
+      - scripts/run_records/text-final-20261120/README.md "做法" 一节（配方、脚本、74 个终版）
+      - scripts/text_final/build.py:292 (random.Random(20261120) 只用于审阅抽样)
+      - db5fc50 2026-11-20 register text-final-v1 (catalog/text_final_v1.yaml)
+      note: 只规整文本；seed 只抽审阅样本，不影响输出。起点是配方里该来源的版本（见 provenance.source），沿 ctxclean / zhenfix 修正链取最深一个。建成后另跑 build-record-index --register 重建 Lance 索引。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：配方文件在 open-audio-llm-ts-robust 仓库里；该路径未核对是否已推远端（建议登记时写绝对提交或把配方拷进 params_file）。；实际 --review-dir 取 run_dir/review（磁盘上存在），未找到 shell 历史，命令按脚本 docstring 与 README 还原。
     synthetic: none
     snapshot_date: '2026-11-20'
     description: ts_scene_pool@cvaccent-near-20261101-punchw2-20261102（交付配方 v7set34 训练用的版本）的训练文本终版，按 audio-data-contract docs/reference/training-text.md（v1） 应用全部已执行的文本修正，替代配方原来的版本和中间修正版本。起点 ts_scene_pool@cvaccent-near-20261101-punchw2-20261102；已含修正：无（各轮修正对本数据都没有改动）。其余字段、录音清单和音频照旧，引用起点版本的产物。
@@ -6366,6 +6492,20 @@
         duration_hours: 60.74
         duration_basis: clip duration (segment span, or the whole file)
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: db5fc506ff19c563effdc00413c9f197208da206
+      script: scripts/text_final/build.py
+      command: python -I scripts/text_final/build.py --recipe open-audio-llm-ts-robust/runs/ts-robust-acp-20261015/configs/train-data-v7set34.yaml --catalog catalog --out-yaml catalog/text_final_v1.yaml --review-dir /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/review
+      seed: 20261120
+      determinism: exact
+      origin: reconstructed
+      evidence:
+      - 'catalog/text_final_v1.yaml:6317 (HEAD); 首次登记 90cef17 2026-11-20 feat: reserve final training-text versions for the v7set34 text source'
+      - scripts/run_records/text-final-20261120/README.md "做法" 一节（配方、脚本、74 个终版）
+      - scripts/text_final/build.py:292 (random.Random(20261120) 只用于审阅抽样)
+      - db5fc50 2026-11-20 register text-final-v1 (catalog/text_final_v1.yaml)
+      note: 只规整文本；seed 只抽审阅样本，不影响输出。起点是配方里该来源的版本（见 provenance.source），沿 ctxclean / zhenfix 修正链取最深一个。建成后另跑 build-record-index --register 重建 Lance 索引。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：配方文件在 open-audio-llm-ts-robust 仓库里；该路径未核对是否已推远端（建议登记时写绝对提交或把配方拷进 params_file）。；实际 --review-dir 取 run_dir/review（磁盘上存在），未找到 shell 历史，命令按脚本 docstring 与 README 还原。
     synthetic: none
     snapshot_date: '2026-11-20'
     description: ts_scene_pool@cvaccent-alt-twins-20261101-punchw2-20261102（交付配方 v7set34 训练用的版本）的训练文本终版，按 audio-data-contract docs/reference/training-text.md（v1） 应用全部已执行的文本修正，替代配方原来的版本和中间修正版本。起点 ts_scene_pool@cvaccent-alt-twins-20261101-punchw2-20261102；已含修正：无（各轮修正对本数据都没有改动）。其余字段、录音清单和音频照旧，引用起点版本的产物。
@@ -6439,6 +6579,20 @@
         duration_hours: 37.92
         duration_basis: clip duration (segment span, or the whole file)
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: db5fc506ff19c563effdc00413c9f197208da206
+      script: scripts/text_final/build.py
+      command: python -I scripts/text_final/build.py --recipe open-audio-llm-ts-robust/runs/ts-robust-acp-20261015/configs/train-data-v7set34.yaml --catalog catalog --out-yaml catalog/text_final_v1.yaml --review-dir /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/review
+      seed: 20261120
+      determinism: exact
+      origin: reconstructed
+      evidence:
+      - 'catalog/text_final_v1.yaml:6390 (HEAD); 首次登记 90cef17 2026-11-20 feat: reserve final training-text versions for the v7set34 text source'
+      - scripts/run_records/text-final-20261120/README.md "做法" 一节（配方、脚本、74 个终版）
+      - scripts/text_final/build.py:292 (random.Random(20261120) 只用于审阅抽样)
+      - db5fc50 2026-11-20 register text-final-v1 (catalog/text_final_v1.yaml)
+      note: 只规整文本；seed 只抽审阅样本，不影响输出。起点是配方里该来源的版本（见 provenance.source），沿 ctxclean / zhenfix 修正链取最深一个。建成后另跑 build-record-index --register 重建 Lance 索引。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：配方文件在 open-audio-llm-ts-robust 仓库里；该路径未核对是否已推远端（建议登记时写绝对提交或把配方拷进 params_file）。；实际 --review-dir 取 run_dir/review（磁盘上存在），未找到 shell 历史，命令按脚本 docstring 与 README 还原。
     synthetic: none
     snapshot_date: '2026-11-20'
     description: ts_scene_pool@cvaccent-hard-20261101-punchw2-20261102（交付配方 v7set34 训练用的版本）的训练文本终版，按 audio-data-contract docs/reference/training-text.md（v1） 应用全部已执行的文本修正，替代配方原来的版本和中间修正版本。起点 ts_scene_pool@cvaccent-hard-20261101-punchw2-20261102；已含修正：无（各轮修正对本数据都没有改动）。其余字段、录音清单和音频照旧，引用起点版本的产物。
@@ -6512,6 +6666,20 @@
         duration_hours: 30.71
         duration_basis: clip duration (segment span, or the whole file)
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: db5fc506ff19c563effdc00413c9f197208da206
+      script: scripts/text_final/build.py
+      command: python -I scripts/text_final/build.py --recipe open-audio-llm-ts-robust/runs/ts-robust-acp-20261015/configs/train-data-v7set34.yaml --catalog catalog --out-yaml catalog/text_final_v1.yaml --review-dir /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/review
+      seed: 20261120
+      determinism: exact
+      origin: reconstructed
+      evidence:
+      - 'catalog/text_final_v1.yaml:6463 (HEAD); 首次登记 90cef17 2026-11-20 feat: reserve final training-text versions for the v7set34 text source'
+      - scripts/run_records/text-final-20261120/README.md "做法" 一节（配方、脚本、74 个终版）
+      - scripts/text_final/build.py:292 (random.Random(20261120) 只用于审阅抽样)
+      - db5fc50 2026-11-20 register text-final-v1 (catalog/text_final_v1.yaml)
+      note: 只规整文本；seed 只抽审阅样本，不影响输出。起点是配方里该来源的版本（见 provenance.source），沿 ctxclean / zhenfix 修正链取最深一个。建成后另跑 build-record-index --register 重建 Lance 索引。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：配方文件在 open-audio-llm-ts-robust 仓库里；该路径未核对是否已推远端（建议登记时写绝对提交或把配方拷进 params_file）。；实际 --review-dir 取 run_dir/review（磁盘上存在），未找到 shell 历史，命令按脚本 docstring 与 README 还原。
     synthetic: none
     snapshot_date: '2026-11-20'
     description: ts_scene_pool@cvaccent-handover-20261101-punchw2-20261102（交付配方 v7set34 训练用的版本）的训练文本终版，按 audio-data-contract docs/reference/training-text.md（v1） 应用全部已执行的文本修正，替代配方原来的版本和中间修正版本。起点 ts_scene_pool@cvaccent-handover-20261101-punchw2-20261102；已含修正：无（各轮修正对本数据都没有改动）。其余字段、录音清单和音频照旧，引用起点版本的产物。
@@ -6585,6 +6753,20 @@
         duration_hours: 44.68
         duration_basis: clip duration (segment span, or the whole file)
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: db5fc506ff19c563effdc00413c9f197208da206
+      script: scripts/text_final/build.py
+      command: python -I scripts/text_final/build.py --recipe open-audio-llm-ts-robust/runs/ts-robust-acp-20261015/configs/train-data-v7set34.yaml --catalog catalog --out-yaml catalog/text_final_v1.yaml --review-dir /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/review
+      seed: 20261120
+      determinism: exact
+      origin: reconstructed
+      evidence:
+      - 'catalog/text_final_v1.yaml:6536 (HEAD); 首次登记 90cef17 2026-11-20 feat: reserve final training-text versions for the v7set34 text source'
+      - scripts/run_records/text-final-20261120/README.md "做法" 一节（配方、脚本、74 个终版）
+      - scripts/text_final/build.py:292 (random.Random(20261120) 只用于审阅抽样)
+      - db5fc50 2026-11-20 register text-final-v1 (catalog/text_final_v1.yaml)
+      note: 只规整文本；seed 只抽审阅样本，不影响输出。起点是配方里该来源的版本（见 provenance.source），沿 ctxclean / zhenfix 修正链取最深一个。建成后另跑 build-record-index --register 重建 Lance 索引。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：配方文件在 open-audio-llm-ts-robust 仓库里；该路径未核对是否已推远端（建议登记时写绝对提交或把配方拷进 params_file）。；实际 --review-dir 取 run_dir/review（磁盘上存在），未找到 shell 历史，命令按脚本 docstring 与 README 还原。
     synthetic: none
     snapshot_date: '2026-11-20'
     description: ts_scene_pool@cvaccent-solo-20261101-punchw2-20261102（交付配方 v7set34 训练用的版本）的训练文本终版，按 audio-data-contract docs/reference/training-text.md（v1） 应用全部已执行的文本修正，替代配方原来的版本和中间修正版本。起点 ts_scene_pool@cvaccent-solo-20261101-punchw2-20261102；已含修正：无（各轮修正对本数据都没有改动）。其余字段、录音清单和音频照旧，引用起点版本的产物。
@@ -6658,6 +6840,20 @@
         duration_hours: 16.33
         duration_basis: clip duration (segment span, or the whole file)
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: db5fc506ff19c563effdc00413c9f197208da206
+      script: scripts/text_final/build.py
+      command: python -I scripts/text_final/build.py --recipe open-audio-llm-ts-robust/runs/ts-robust-acp-20261015/configs/train-data-v7set34.yaml --catalog catalog --out-yaml catalog/text_final_v1.yaml --review-dir /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/review
+      seed: 20261120
+      determinism: exact
+      origin: reconstructed
+      evidence:
+      - 'catalog/text_final_v1.yaml:6609 (HEAD); 首次登记 90cef17 2026-11-20 feat: reserve final training-text versions for the v7set34 text source'
+      - scripts/run_records/text-final-20261120/README.md "做法" 一节（配方、脚本、74 个终版）
+      - scripts/text_final/build.py:292 (random.Random(20261120) 只用于审阅抽样)
+      - db5fc50 2026-11-20 register text-final-v1 (catalog/text_final_v1.yaml)
+      note: 只规整文本；seed 只抽审阅样本，不影响输出。起点是配方里该来源的版本（见 provenance.source），沿 ctxclean / zhenfix 修正链取最深一个。建成后另跑 build-record-index --register 重建 Lance 索引。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：配方文件在 open-audio-llm-ts-robust 仓库里；该路径未核对是否已推远端（建议登记时写绝对提交或把配方拷进 params_file）。；实际 --review-dir 取 run_dir/review（磁盘上存在），未找到 shell 历史，命令按脚本 docstring 与 README 还原。
     synthetic: none
     snapshot_date: '2026-11-20'
     description: ts_scene_pool@csd-near-20261101-punchw2-20261102（交付配方 v7set34 训练用的版本）的训练文本终版，按 audio-data-contract docs/reference/training-text.md（v1） 应用全部已执行的文本修正，替代配方原来的版本和中间修正版本。起点 ts_scene_pool@csd-near-20261101-punchw2-20261102；已含修正：无（各轮修正对本数据都没有改动）。其余字段、录音清单和音频照旧，引用起点版本的产物。
@@ -6731,6 +6927,20 @@
         duration_hours: 10.84
         duration_basis: clip duration (segment span, or the whole file)
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: db5fc506ff19c563effdc00413c9f197208da206
+      script: scripts/text_final/build.py
+      command: python -I scripts/text_final/build.py --recipe open-audio-llm-ts-robust/runs/ts-robust-acp-20261015/configs/train-data-v7set34.yaml --catalog catalog --out-yaml catalog/text_final_v1.yaml --review-dir /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/review
+      seed: 20261120
+      determinism: exact
+      origin: reconstructed
+      evidence:
+      - 'catalog/text_final_v1.yaml:6682 (HEAD); 首次登记 90cef17 2026-11-20 feat: reserve final training-text versions for the v7set34 text source'
+      - scripts/run_records/text-final-20261120/README.md "做法" 一节（配方、脚本、74 个终版）
+      - scripts/text_final/build.py:292 (random.Random(20261120) 只用于审阅抽样)
+      - db5fc50 2026-11-20 register text-final-v1 (catalog/text_final_v1.yaml)
+      note: 只规整文本；seed 只抽审阅样本，不影响输出。起点是配方里该来源的版本（见 provenance.source），沿 ctxclean / zhenfix 修正链取最深一个。建成后另跑 build-record-index --register 重建 Lance 索引。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：配方文件在 open-audio-llm-ts-robust 仓库里；该路径未核对是否已推远端（建议登记时写绝对提交或把配方拷进 params_file）。；实际 --review-dir 取 run_dir/review（磁盘上存在），未找到 shell 历史，命令按脚本 docstring 与 README 还原。
     synthetic: none
     snapshot_date: '2026-11-20'
     description: ts_scene_pool@csd-alt-twins-20261101-punchw2-20261102（交付配方 v7set34 训练用的版本）的训练文本终版，按 audio-data-contract docs/reference/training-text.md（v1） 应用全部已执行的文本修正，替代配方原来的版本和中间修正版本。起点 ts_scene_pool@csd-alt-twins-20261101-punchw2-20261102；已含修正：无（各轮修正对本数据都没有改动）。其余字段、录音清单和音频照旧，引用起点版本的产物。
@@ -6804,6 +7014,20 @@
         duration_hours: 6.67
         duration_basis: clip duration (segment span, or the whole file)
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: db5fc506ff19c563effdc00413c9f197208da206
+      script: scripts/text_final/build.py
+      command: python -I scripts/text_final/build.py --recipe open-audio-llm-ts-robust/runs/ts-robust-acp-20261015/configs/train-data-v7set34.yaml --catalog catalog --out-yaml catalog/text_final_v1.yaml --review-dir /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/review
+      seed: 20261120
+      determinism: exact
+      origin: reconstructed
+      evidence:
+      - 'catalog/text_final_v1.yaml:6755 (HEAD); 首次登记 90cef17 2026-11-20 feat: reserve final training-text versions for the v7set34 text source'
+      - scripts/run_records/text-final-20261120/README.md "做法" 一节（配方、脚本、74 个终版）
+      - scripts/text_final/build.py:292 (random.Random(20261120) 只用于审阅抽样)
+      - db5fc50 2026-11-20 register text-final-v1 (catalog/text_final_v1.yaml)
+      note: 只规整文本；seed 只抽审阅样本，不影响输出。起点是配方里该来源的版本（见 provenance.source），沿 ctxclean / zhenfix 修正链取最深一个。建成后另跑 build-record-index --register 重建 Lance 索引。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：配方文件在 open-audio-llm-ts-robust 仓库里；该路径未核对是否已推远端（建议登记时写绝对提交或把配方拷进 params_file）。；实际 --review-dir 取 run_dir/review（磁盘上存在），未找到 shell 历史，命令按脚本 docstring 与 README 还原。
     synthetic: none
     snapshot_date: '2026-11-20'
     description: ts_scene_pool@csd-hard-20261101-punchw2-20261102（交付配方 v7set34 训练用的版本）的训练文本终版，按 audio-data-contract docs/reference/training-text.md（v1） 应用全部已执行的文本修正，替代配方原来的版本和中间修正版本。起点 ts_scene_pool@csd-hard-20261101-punchw2-20261102；已含修正：无（各轮修正对本数据都没有改动）。其余字段、录音清单和音频照旧，引用起点版本的产物。
@@ -6877,6 +7101,20 @@
         duration_hours: 6.85
         duration_basis: clip duration (segment span, or the whole file)
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: db5fc506ff19c563effdc00413c9f197208da206
+      script: scripts/text_final/build.py
+      command: python -I scripts/text_final/build.py --recipe open-audio-llm-ts-robust/runs/ts-robust-acp-20261015/configs/train-data-v7set34.yaml --catalog catalog --out-yaml catalog/text_final_v1.yaml --review-dir /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/review
+      seed: 20261120
+      determinism: exact
+      origin: reconstructed
+      evidence:
+      - 'catalog/text_final_v1.yaml:6828 (HEAD); 首次登记 90cef17 2026-11-20 feat: reserve final training-text versions for the v7set34 text source'
+      - scripts/run_records/text-final-20261120/README.md "做法" 一节（配方、脚本、74 个终版）
+      - scripts/text_final/build.py:292 (random.Random(20261120) 只用于审阅抽样)
+      - db5fc50 2026-11-20 register text-final-v1 (catalog/text_final_v1.yaml)
+      note: 只规整文本；seed 只抽审阅样本，不影响输出。起点是配方里该来源的版本（见 provenance.source），沿 ctxclean / zhenfix 修正链取最深一个。建成后另跑 build-record-index --register 重建 Lance 索引。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：配方文件在 open-audio-llm-ts-robust 仓库里；该路径未核对是否已推远端（建议登记时写绝对提交或把配方拷进 params_file）。；实际 --review-dir 取 run_dir/review（磁盘上存在），未找到 shell 历史，命令按脚本 docstring 与 README 还原。
     synthetic: none
     snapshot_date: '2026-11-20'
     description: ts_scene_pool@csd-handover-20261101-punchw2-20261102（交付配方 v7set34 训练用的版本）的训练文本终版，按 audio-data-contract docs/reference/training-text.md（v1） 应用全部已执行的文本修正，替代配方原来的版本和中间修正版本。起点 ts_scene_pool@csd-handover-20261101-punchw2-20261102；已含修正：无（各轮修正对本数据都没有改动）。其余字段、录音清单和音频照旧，引用起点版本的产物。
@@ -6950,6 +7188,20 @@
         duration_hours: 8.27
         duration_basis: clip duration (segment span, or the whole file)
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: db5fc506ff19c563effdc00413c9f197208da206
+      script: scripts/text_final/build.py
+      command: python -I scripts/text_final/build.py --recipe open-audio-llm-ts-robust/runs/ts-robust-acp-20261015/configs/train-data-v7set34.yaml --catalog catalog --out-yaml catalog/text_final_v1.yaml --review-dir /workspace/workspace/mingdong/data/amphiondata/text-final-20261120/review
+      seed: 20261120
+      determinism: exact
+      origin: reconstructed
+      evidence:
+      - 'catalog/text_final_v1.yaml:6901 (HEAD); 首次登记 90cef17 2026-11-20 feat: reserve final training-text versions for the v7set34 text source'
+      - scripts/run_records/text-final-20261120/README.md "做法" 一节（配方、脚本、74 个终版）
+      - scripts/text_final/build.py:292 (random.Random(20261120) 只用于审阅抽样)
+      - db5fc50 2026-11-20 register text-final-v1 (catalog/text_final_v1.yaml)
+      note: 只规整文本；seed 只抽审阅样本，不影响输出。起点是配方里该来源的版本（见 provenance.source），沿 ctxclean / zhenfix 修正链取最深一个。建成后另跑 build-record-index --register 重建 Lance 索引。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：配方文件在 open-audio-llm-ts-robust 仓库里；该路径未核对是否已推远端（建议登记时写绝对提交或把配方拷进 params_file）。；实际 --review-dir 取 run_dir/review（磁盘上存在），未找到 shell 历史，命令按脚本 docstring 与 README 还原。
     synthetic: none
     snapshot_date: '2026-11-20'
     description: ts_scene_pool@csd-solo-20261101-punchw2-20261102（交付配方 v7set34 训练用的版本）的训练文本终版，按 audio-data-contract docs/reference/training-text.md（v1） 应用全部已执行的文本修正，替代配方原来的版本和中间修正版本。起点 ts_scene_pool@csd-solo-20261101-punchw2-20261102；已含修正：无（各轮修正对本数据都没有改动）。其余字段、录音清单和音频照旧，引用起点版本的产物。

@@ -1399,6 +1399,20 @@
       provenance:
         description: MLS es 测试集（LibriVox 有声书，原标注全小写无标点），沿用已有西语热词标注，全部正例
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: e3aeb30eea2fd4b19f1326439f502a26c9880c5b
+      script: scripts/hotword_bench/build_es.py
+      command: python scripts/hotword_bench/build_es.py --recipe scripts/hotword_bench/recipe-es-v1.yaml --workers 16
+      seed: 20261111
+      determinism: exact
+      origin: reconstructed
+      evidence:
+      - 'catalog/hotword_bench.yaml:1286 (HEAD); 首次登记 e3aeb30 2026-11-10 feat: add the Spanish hotword benchmark hotword_bench@es-v1-20261111'
+      - 'scripts/hotword_bench/recipe-es-v1.yaml:12 (seed: 20261111)'
+      - e3aeb30 2026-11-10 add the Spanish hotword benchmark（脚本与配方的提交）
+      - catalog/hotword_bench.yaml 描述末句
+      note: 近音词用 CPU 编辑距离检索，不经 LLM；热词标注 ts_asr_hotwords@es-v1-20261111 是输入。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：recipe-es-v1.yaml 之后是否改过没有逐版核对；--workers 取默认值。
     status: complete
     synthetic: none
     usage: evaluation_only

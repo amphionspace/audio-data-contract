@@ -34,3 +34,5 @@ testpaths = ["tests"]
 [tool.ruff]
 line-length = 88
 target-version = "py310"
+# 原样保存的历史运行脚本，只作 provenance.build 的证据，不维护（见 scripts/run_records/README.md）
+extend-exclude = ["scripts/run_records"]

@@ -78,6 +78,11 @@ def _parser() -> argparse.ArgumentParser:
         action="store_true",
         help="fail, instead of warn, when indexable splits have no record index",
     )
+    check.add_argument(
+        "--require-build",
+        action="store_true",
+        help="fail, instead of warn, when a derived version has no provenance.build",
+    )
 
     holdout = commands.add_parser(
         "check-holdout",
@@ -249,12 +254,19 @@ def main(argv: list[str] | None = None) -> int:
         catalog = load_catalog(args.catalog)
         roots = load_roots(args.roots)
         spec = catalog.get(args.dataset_id, args.version)
+        from .build import build_gaps, build_problems
         from .record_index import index_gaps
 
         problems = check_registration(spec, roots, sample=args.sample, seed=args.seed)
+        problems += build_problems(spec)
         warnings = index_gaps(spec)
         if args.require_record_index:
             problems, warnings = problems + warnings, []
+        gaps = build_gaps(spec)
+        if args.require_build:
+            problems += gaps
+        else:
+            warnings += gaps
         print(
             json.dumps(
                 {

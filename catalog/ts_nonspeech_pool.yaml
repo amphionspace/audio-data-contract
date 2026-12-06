@@ -211,6 +211,19 @@
         duration_hours: 18.84
         duration_basis: clip duration (segment span, or the whole file)
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: ff26dead164e9e47aff5874a22c42968a245421d
+      script: scripts/ts_robust/build_nonspeech_pool.py
+      command: python scripts/ts_robust/build_nonspeech_pool.py --output-dir <aidc_data>/datasets/ts_nonspeech_pool/versions/es-babble-20261110 --source babble-es --version es-babble-20261110 --workers 16
+      seed: 20261016
+      determinism: exact
+      origin: reconstructed
+      evidence:
+      - 'catalog/ts_nonspeech_pool.yaml:180 (HEAD); 首次登记 ff26dea 2026-11-10 feat: add Spanish babble-only and babble-around-speech ASR pools (#189'
+      - catalog 描述末句 "scripts/ts_robust/build_nonspeech_pool.py --source babble-es"
+      - ff26dea 2026-11-10 add Spanish babble-only and babble-around-speech ASR pools (#189)
+      note: 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：西语版没有运行脚本，--workers 取默认 16。
     status: complete
     synthetic: none
     snapshot_date: '2026-11-10'
@@ -300,6 +313,19 @@
         duration_hours: 19.4
         duration_basis: clip duration (segment span, or the whole file)
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: 1d5d4da932ddf283250bbfaf30c6e8276aaf5ff0
+      script: scripts/ts_robust/build_nonspeech_pool.py
+      command: python scripts/ts_robust/build_nonspeech_pool.py --output-dir <aidc_data>/datasets/ts_nonspeech_pool/versions/ar-babble-20261129 --source babble-ar --version ar-babble-20261129 --workers 32
+      seed: 20261016
+      determinism: exact
+      origin: reconstructed
+      evidence:
+      - 'catalog/ts_nonspeech_pool.yaml:267 (HEAD); 首次登记 4a56e46 2026-11-28 feat: register Arabic babble nonspeech and babble speech pools'
+      - catalog 描述末句 "scripts/ts_robust/build_nonspeech_pool.py --source babble-ar"
+      - scripts/run_records/ar-ts-train-20261129/scripts/build_stage2.sh
+      note: 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：脚本提交按登记提交推定。
     status: complete
     synthetic: none
     snapshot_date: '2026-11-29'

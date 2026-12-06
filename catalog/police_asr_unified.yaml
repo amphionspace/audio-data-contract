@@ -125,6 +125,19 @@
       channels: 1
       text_normalization_for_overlap: remove punctuation, symbols and whitespace
     provenance:
+      build:
+        repo: https://github.com/amphionspace/audio-data-contract
+        commit: 069945c132cfaf3c6edeb82259563251fbde34bb
+        script: scripts/build_police_unified.py
+        command: python scripts/build_police_unified.py --data <aidc_data>
+        seed: null
+        determinism: exact
+        origin: reconstructed
+        evidence:
+        - 'catalog/police_asr_unified.yaml:3 (HEAD); 首次登记 069945c 2026-10-08 feat: merge all police releases into one train/dev/test dataset'
+        - scripts/build_police_unified.py:1 (docstring), :77 (--data)
+        - 069945c 2026-10-08 merge all police releases into one train/dev/test dataset
+        note: 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：provenance.sources 里是 dict 形式的来源（含 V5 清单），没逐项核对；该版本登记后又被多次编辑（-G 命中 24 个提交），脚本提交取首次登记时的版本。；没找到运行记录。
       summary: 警务合成语音统合版（V1–V6 合并）
       source: Merged from registered police synthetic releases on aidc-dev
       status: ready

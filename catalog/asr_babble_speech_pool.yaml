@@ -230,6 +230,20 @@
         duration_hours: 30.37
         duration_basis: clip duration (segment span, or the whole file)
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: 1d5d4da932ddf283250bbfaf30c6e8276aaf5ff0
+      script: scripts/ts_robust/build_babble_speech_pool.py
+      command: python scripts/ts_robust/build_babble_speech_pool.py --version ar-v1-20261129 --languages ar --workers 32
+      seed: 20261025
+      determinism: exact
+      origin: reconstructed
+      evidence:
+      - 'catalog/asr_babble_speech_pool.yaml:188 (HEAD); 首次登记 4a56e46 2026-11-28 feat: register Arabic babble nonspeech and babble speech pools'
+      - scripts/run_records/ar-ts-train-20261129/scripts/build_stage2.sh
+      - /workspace/workspace/mingdong/data/amphiondata/ar-ts-train-20261129/logs/babble_speech.log
+      - scripts/ts_robust/build_babble_speech_pool.py:66 (SEED=20261025)
+      note: 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：脚本提交按 1d5d4da 推定；随后 4a56e46 才登记这个版本，两者之间脚本有无变化未核对。
     status: complete
     synthetic: none
     snapshot_date: '2026-11-29'

@@ -94,6 +94,18 @@
         duration_hours: 25.0
         talkers_in_pool: 2338
   provenance:
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: 6cb2e5a66d542faeb331b58e8110937e42b07f6c
+      script: scripts/ts_robust/build_babble_noise_room.py
+      command: python scripts/ts_robust/build_babble_noise_room.py --output-dir <aidc_data>/datasets/babble_noise_train/source/v2-20261024 --catalog catalog --version v2-20261024 --clips 3000 --workers 24
+      seed: 20261024
+      determinism: exact
+      origin: reconstructed
+      evidence:
+      - '6cb2e5a6 2026-10-23 feat: add room babble training noise and babble-only empty ASR clips（同一提交新增脚本并登记本版本）'
+      - scripts/ts_robust/build_babble_noise_room.py 文件头的用法说明（--clips 3000 --workers 24 为默认值）
+      note: 种子写在脚本里（SEED = 20261024），渲染方法取 asr_babble_bench@v2-20261023 的配方；每种语言 3,000 段。 回填（2026-12-05）：命令和提交按登记记录、脚本和运行记录推定，当时没有留存原始命令，也没有做过重跑比对。 未核实：--workers 是否影响输出没有核实。
     status: complete
     synthetic: full
     snapshot_date: '20261024'
