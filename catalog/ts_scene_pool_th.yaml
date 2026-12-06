@@ -1,0 +1,736 @@
+# 泰语 TS 场景池（2026-12-03）：五种场景及其带标点 + 热词（punchw）版本、单人在线混音记录，目标取 Emilia2（0.7）与 Common Voice th（0.3）。
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_scene_pool
+  version: th-near-20261203
+  languages:
+  - th
+  tasks:
+  - ts_asr
+  aliases: []
+  artifacts:
+  - name: th-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/th-near-20261203/records_th.jsonl.gz
+    expected_bytes: 31754171
+    sha256: 11c2f00bea71791ddb83ce9ea7fc1d302c9e730d2b5ec17fdeb668e275ae5bcd
+    metadata:
+      record_count: 60000
+  - name: th-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/th-near-20261203/audio_index_th.jsonl.gz
+    expected_bytes: 3168059
+    sha256: 14c089d5edbf2a7d888eede4b6953bf5d145a5ec1c5720eda43f2ca28e338427
+    metadata:
+      record_count: 74778
+  - name: train_exclude_records
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/th-near-20261203/exclude-records-eval-isolation.txt
+    expected_bytes: 540
+    sha256: 9c881ac33e975d12421df077205079d2f42509904979e298910fa52fe3d36b3e
+    metadata:
+      record_count: 18
+      description: 目标文本是泰语评测句的记录 ID（18 条），可作 exclude_records
+  - name: record_index
+    kind: lance-record-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/th-near-20261203/record_index/index.json
+    expected_bytes: 730
+    sha256: 4da8c3e41761b407f04ba922346b3181be86e1cd3f7f16c576d0cd91bb58bdf4
+    metadata:
+      snapshot_version: 13
+      rows: 60000
+      schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  splits:
+    th:
+      artifacts:
+        records:
+        - th-records
+        audio_index:
+        - th-audio-index
+        records_lance:
+        - record_index
+      task: ts_asr
+      statistics:
+        records: 60000
+        duration_hours: 60.07
+        duration_basis: clip duration (segment span, or the whole file)
+  provenance:
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-12-03'
+    description: 'th-near-20261203：多句场景（目标说 2–5 句，1–4 个他人各一条轨道），约 30% 缺席孪生（同一场景换人注册，一半取目标近邻，转写为空）。泰语版的阿语同名场景池（ar-*-20261129，同一构建脚本、参数与条数）。目标与他人取 emilia2@th-train-v1-20261203 与 common_voice_th@th-train-v1-20261203 train（清洗通过的 1–8 秒句子），目标来源按 Emilia2 0.7 / CV 0.3 抽取，每条记录写 labels.target_source。说话人分组见 ts_scene_pool/source/th-voice-identities-20261203（ar_voice_identities.py --language th，ERes2NetV2）：Emilia2 的说话人标签是约 1 分钟片段内的说话人分离，同一人跨片段有许多标签，所以按声纹 leader 聚类（余弦 ≥0.7 合为一个声音，不链式合并），7,217 个标签得到 2,180 个声音；标签内与其余句子余弦 <0.45 的句子去掉（纯度），剩不到 6 句的标签不用；与泰语评测说话人余弦 ≥0.8 的标签剔除（13 个）。声音按 build_ts_scene_pool.pt_target_speakers 的方式对半分（排序两两配对，每对 sha256 较小者为目标）；含 CV 说话人的声音先单独对半分：CV 59 人作目标，59 人只作他人与干扰人（任何池里都不作目标、不被注册）；Emilia2 3,516 个标签在目标侧、3,570 个在另一侧。他人一半取目标侧、一半取另一侧（同阿语）；同一场景内任两人、注册与场景里的人，声纹余弦都 <0.7（同一人不会在一个场景出现两次），近邻表只含余弦 <0.65 的标签（near 声音不是同一人）。训练版本已剔除泰语评测集说话人与评测句。60,000 条，目标在场 70.1%；目标来源 emilia2 44,218、common_voice_th 15,782。QC 见版本目录 qc.json（通过）。评测隔离（ts_eval_isolation.py，open-audio-llm PR #175 的规范化，参考句同 ml-train-20261203：目标或其中一句与泰语评测句相同）命中 18 条，名单为 train_exclude_records（训练时作 exclude_records，记录保留）。'
+    sources:
+    - emilia2:th-train-v1-20261203
+    - common_voice_th:th-train-v1-20261203
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-ts-train-20261203
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_scene_pool
+  version: th-near-20261203-punchw-20261203
+  languages:
+  - th
+  tasks:
+  - ts_asr
+  aliases: []
+  derived_from: ts_scene_pool@th-near-20261203
+  artifacts:
+  - name: th-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/th-near-20261203-punchw-20261203/records_th.jsonl.gz
+    expected_bytes: 33058182
+    sha256: 3ad2e51fbc60a42c5c905f3a418eb43ba96931d7db1ec37c292f32ca316e41e5
+    metadata:
+      record_count: 60000
+  - name: th-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/th-near-20261203/audio_index_th.jsonl.gz
+    expected_bytes: 3168059
+    sha256: 14c089d5edbf2a7d888eede4b6953bf5d145a5ec1c5720eda43f2ca28e338427
+    metadata:
+      record_count: 74778
+  - name: train_exclude_records
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/th-near-20261203-punchw-20261203/exclude-records-eval-isolation.txt
+    expected_bytes: 540
+    sha256: 9c881ac33e975d12421df077205079d2f42509904979e298910fa52fe3d36b3e
+    metadata:
+      record_count: 18
+      description: 目标文本是泰语评测句的记录 ID（18 条），可作 exclude_records
+  - name: record_index
+    kind: lance-record-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/th-near-20261203-punchw-20261203/record_index/index.json
+    expected_bytes: 746
+    sha256: 65e12d96b32884c631319ff9c169668e4bb0793755f05a7f2bae63bbbb0841af
+    metadata:
+      snapshot_version: 13
+      rows: 60000
+      schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  splits:
+    th:
+      artifacts:
+        records:
+        - th-records
+        audio_index:
+        - th-audio-index
+        records_lance:
+        - record_index
+      task: ts_asr
+      statistics:
+        records: 60000
+        duration_hours: 60.07
+        duration_basis: clip duration (segment span, or the whole file)
+  provenance:
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-12-03'
+    description: 'ts_scene_pool@th-near-20261203 的带标点 + 热词版本（同阿语 -punchw-20261129），供 TS + 热词训练：目标文本本身是 th-train-v1-20261203 的训练文本（已带标点），不改；hotwords 为目标所说的热词，metadata.interferer_hotwords 为他人所说、目标没说的热词（emilia2 / common_voice_th @th-train-v1-20261203 的 custom.hotwords，整词匹配）。其余字段、场景与音频同源版本（记录引用源版本音频）。60,000 条，带目标热词 20,026，带他人热词 45,951。评测隔离（ts_eval_isolation.py，open-audio-llm PR #175 的规范化，参考句同 ml-train-20261203：目标或其中一句与泰语评测句相同）命中 18 条，名单为 train_exclude_records（训练时作 exclude_records，记录保留）。'
+    sources:
+    - ts_scene_pool:th-near-20261203
+    - emilia2:th-train-v1-20261203
+    - common_voice_th:th-train-v1-20261203
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-ts-train-20261203
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_scene_pool
+  version: th-alt-twins-20261203
+  languages:
+  - th
+  tasks:
+  - ts_asr
+  aliases: []
+  artifacts:
+  - name: th-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/th-alt-twins-20261203/records_th.jsonl.gz
+    expected_bytes: 17065493
+    sha256: bcdd8ed672d897a68badd1749dbf3b340362ef25004d3ae7ad9253deb90f850d
+    metadata:
+      record_count: 40000
+  - name: th-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/th-alt-twins-20261203/audio_index_th.jsonl.gz
+    expected_bytes: 3154445
+    sha256: b56e3666d37525213490fbf9ac2b9b5b57104ecf6cc3c8430907b122c0e5ad86
+    metadata:
+      record_count: 71988
+  - name: train_exclude_records
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/th-alt-twins-20261203/exclude-records-eval-isolation.txt
+    expected_bytes: 159
+    sha256: d9be91fd4cf36fd01e9591aa4fb2485a277c7aaab1775ad2281d1f002ce58c02
+    metadata:
+      record_count: 5
+      description: 目标文本是泰语评测句的记录 ID（5 条），可作 exclude_records
+  - name: record_index
+    kind: lance-record-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/th-alt-twins-20261203/record_index/index.json
+    expected_bytes: 735
+    sha256: 68e8bbff8590195738a959314ea9b9fe0a7f87e5d1dcc554b38b16afd7d70923
+    metadata:
+      snapshot_version: 13
+      rows: 40000
+      schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  splits:
+    th:
+      artifacts:
+        records:
+        - th-records
+        audio_index:
+        - th-audio-index
+        records_lance:
+        - record_index
+      task: ts_asr
+      statistics:
+        records: 40000
+        duration_hours: 35.65
+        duration_basis: clip duration (segment span, or the whole file)
+  provenance:
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-12-03'
+    description: 'th-alt-twins-20261203：alternate/burst/short 轮流与插话场景，约 30% 缺席孪生（一半近邻注册）。泰语版的阿语同名场景池（ar-*-20261129，同一构建脚本、参数与条数）。目标与他人取 emilia2@th-train-v1-20261203 与 common_voice_th@th-train-v1-20261203 train（清洗通过的 1–8 秒句子），目标来源按 Emilia2 0.7 / CV 0.3 抽取，每条记录写 labels.target_source。说话人分组见 ts_scene_pool/source/th-voice-identities-20261203（ar_voice_identities.py --language th，ERes2NetV2）：Emilia2 的说话人标签是约 1 分钟片段内的说话人分离，同一人跨片段有许多标签，所以按声纹 leader 聚类（余弦 ≥0.7 合为一个声音，不链式合并），7,217 个标签得到 2,180 个声音；标签内与其余句子余弦 <0.45 的句子去掉（纯度），剩不到 6 句的标签不用；与泰语评测说话人余弦 ≥0.8 的标签剔除（13 个）。声音按 build_ts_scene_pool.pt_target_speakers 的方式对半分（排序两两配对，每对 sha256 较小者为目标）；含 CV 说话人的声音先单独对半分：CV 59 人作目标，59 人只作他人与干扰人（任何池里都不作目标、不被注册）；Emilia2 3,516 个标签在目标侧、3,570 个在另一侧。他人一半取目标侧、一半取另一侧（同阿语）；同一场景内任两人、注册与场景里的人，声纹余弦都 <0.7（同一人不会在一个场景出现两次），近邻表只含余弦 <0.65 的标签（near 声音不是同一人）。训练版本已剔除泰语评测集说话人与评测句。40,000 条，目标在场 70.2%；目标来源 emilia2 29,349、common_voice_th 10,651。QC 见版本目录 qc.json（通过）。评测隔离（ts_eval_isolation.py，open-audio-llm PR #175 的规范化，参考句同 ml-train-20261203：目标或其中一句与泰语评测句相同）命中 5 条，名单为 train_exclude_records（训练时作 exclude_records，记录保留）。'
+    sources:
+    - emilia2:th-train-v1-20261203
+    - common_voice_th:th-train-v1-20261203
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-ts-train-20261203
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_scene_pool
+  version: th-alt-twins-20261203-punchw-20261203
+  languages:
+  - th
+  tasks:
+  - ts_asr
+  aliases: []
+  derived_from: ts_scene_pool@th-alt-twins-20261203
+  artifacts:
+  - name: th-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/th-alt-twins-20261203-punchw-20261203/records_th.jsonl.gz
+    expected_bytes: 17811718
+    sha256: 9ce3350128a878eeab54d6bd6b3ef8d4cdf0df5fbbfbba93865857a51471b7af
+    metadata:
+      record_count: 40000
+  - name: th-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/th-alt-twins-20261203/audio_index_th.jsonl.gz
+    expected_bytes: 3154445
+    sha256: b56e3666d37525213490fbf9ac2b9b5b57104ecf6cc3c8430907b122c0e5ad86
+    metadata:
+      record_count: 71988
+  - name: train_exclude_records
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/th-alt-twins-20261203-punchw-20261203/exclude-records-eval-isolation.txt
+    expected_bytes: 159
+    sha256: d9be91fd4cf36fd01e9591aa4fb2485a277c7aaab1775ad2281d1f002ce58c02
+    metadata:
+      record_count: 5
+      description: 目标文本是泰语评测句的记录 ID（5 条），可作 exclude_records
+  - name: record_index
+    kind: lance-record-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/th-alt-twins-20261203-punchw-20261203/record_index/index.json
+    expected_bytes: 751
+    sha256: 9a4d81d9e3525969ddc54dcb162ca6df75ac4cbe36e36278035af033c023c029
+    metadata:
+      snapshot_version: 13
+      rows: 40000
+      schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  splits:
+    th:
+      artifacts:
+        records:
+        - th-records
+        audio_index:
+        - th-audio-index
+        records_lance:
+        - record_index
+      task: ts_asr
+      statistics:
+        records: 40000
+        duration_hours: 35.65
+        duration_basis: clip duration (segment span, or the whole file)
+  provenance:
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-12-03'
+    description: 'ts_scene_pool@th-alt-twins-20261203 的带标点 + 热词版本（同阿语 -punchw-20261129），供 TS + 热词训练：目标文本本身是 th-train-v1-20261203 的训练文本（已带标点），不改；hotwords 为目标所说的热词，metadata.interferer_hotwords 为他人所说、目标没说的热词（emilia2 / common_voice_th @th-train-v1-20261203 的 custom.hotwords，整词匹配）。其余字段、场景与音频同源版本（记录引用源版本音频）。40,000 条，带目标热词 6,494，带他人热词 28,019。评测隔离（ts_eval_isolation.py，open-audio-llm PR #175 的规范化，参考句同 ml-train-20261203：目标或其中一句与泰语评测句相同）命中 5 条，名单为 train_exclude_records（训练时作 exclude_records，记录保留）。'
+    sources:
+    - ts_scene_pool:th-alt-twins-20261203
+    - emilia2:th-train-v1-20261203
+    - common_voice_th:th-train-v1-20261203
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-ts-train-20261203
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_scene_pool
+  version: th-hard-20261203
+  languages:
+  - th
+  tasks:
+  - ts_asr
+  aliases: []
+  artifacts:
+  - name: th-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/th-hard-20261203/records_th.jsonl.gz
+    expected_bytes: 13785486
+    sha256: 7180cf7ea47c1c3a223db27878cb7b6b39eae39321c2f12b8e002edb357ece59
+    metadata:
+      record_count: 25000
+  - name: th-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/th-hard-20261203/audio_index_th.jsonl.gz
+    expected_bytes: 3078796
+    sha256: 312ed4d2f92e9b7cc308b2aa3ccc977849b348c8ff52a3de28708b6bbc65a931
+    metadata:
+      record_count: 69169
+  - name: train_exclude_records
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/th-hard-20261203/exclude-records-eval-isolation.txt
+    expected_bytes: 43
+    sha256: 85af9dfc273a2c14795ae72cfa44410f530a71646104069bf04de69911fd9f7f
+    metadata:
+      record_count: 1
+      description: 目标文本是泰语评测句的记录 ID（1 条），可作 exclude_records
+  - name: record_index
+    kind: lance-record-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/th-hard-20261203/record_index/index.json
+    expected_bytes: 730
+    sha256: 6e1d1fb9ae9fd139e86a6d63a33b86827e01ea54d849a039fe6fd4530bdabb86
+    metadata:
+      snapshot_version: 13
+      rows: 25000
+      schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  splits:
+    th:
+      artifacts:
+        records:
+        - th-records
+        audio_index:
+        - th-audio-index
+        records_lance:
+        - record_index
+      task: ts_asr
+      statistics:
+        records: 25000
+        duration_hours: 21.68
+        duration_basis: clip duration (segment span, or the whole file)
+  provenance:
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-12-03'
+    description: 'th-hard-20261203：相近声音场景：他人之一是目标 ERes2NetV2 最近邻前 10 名之一，约 55% 目标缺席（转写为空）。泰语版的阿语同名场景池（ar-*-20261129，同一构建脚本、参数与条数）。目标与他人取 emilia2@th-train-v1-20261203 与 common_voice_th@th-train-v1-20261203 train（清洗通过的 1–8 秒句子），目标来源按 Emilia2 0.7 / CV 0.3 抽取，每条记录写 labels.target_source。说话人分组见 ts_scene_pool/source/th-voice-identities-20261203（ar_voice_identities.py --language th，ERes2NetV2）：Emilia2 的说话人标签是约 1 分钟片段内的说话人分离，同一人跨片段有许多标签，所以按声纹 leader 聚类（余弦 ≥0.7 合为一个声音，不链式合并），7,217 个标签得到 2,180 个声音；标签内与其余句子余弦 <0.45 的句子去掉（纯度），剩不到 6 句的标签不用；与泰语评测说话人余弦 ≥0.8 的标签剔除（13 个）。声音按 build_ts_scene_pool.pt_target_speakers 的方式对半分（排序两两配对，每对 sha256 较小者为目标）；含 CV 说话人的声音先单独对半分：CV 59 人作目标，59 人只作他人与干扰人（任何池里都不作目标、不被注册）；Emilia2 3,516 个标签在目标侧、3,570 个在另一侧。他人一半取目标侧、一半取另一侧（同阿语）；同一场景内任两人、注册与场景里的人，声纹余弦都 <0.7（同一人不会在一个场景出现两次），近邻表只含余弦 <0.65 的标签（near 声音不是同一人）。训练版本已剔除泰语评测集说话人与评测句。25,000 条，目标在场 45.2%；目标来源 emilia2 17,477、common_voice_th 7,523。QC 见版本目录 qc.json（通过）。评测隔离（ts_eval_isolation.py，open-audio-llm PR #175 的规范化，参考句同 ml-train-20261203：目标或其中一句与泰语评测句相同）命中 1 条，名单为 train_exclude_records（训练时作 exclude_records，记录保留）。'
+    sources:
+    - emilia2:th-train-v1-20261203
+    - common_voice_th:th-train-v1-20261203
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-ts-train-20261203
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_scene_pool
+  version: th-hard-20261203-punchw-20261203
+  languages:
+  - th
+  tasks:
+  - ts_asr
+  aliases: []
+  derived_from: ts_scene_pool@th-hard-20261203
+  artifacts:
+  - name: th-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/th-hard-20261203-punchw-20261203/records_th.jsonl.gz
+    expected_bytes: 14462425
+    sha256: 0a49ca751f2617e069c4186334ae58f3f2b2748834e857be8bdbc7c5d850af47
+    metadata:
+      record_count: 25000
+  - name: th-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/th-hard-20261203/audio_index_th.jsonl.gz
+    expected_bytes: 3078796
+    sha256: 312ed4d2f92e9b7cc308b2aa3ccc977849b348c8ff52a3de28708b6bbc65a931
+    metadata:
+      record_count: 69169
+  - name: train_exclude_records
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/th-hard-20261203-punchw-20261203/exclude-records-eval-isolation.txt
+    expected_bytes: 43
+    sha256: 85af9dfc273a2c14795ae72cfa44410f530a71646104069bf04de69911fd9f7f
+    metadata:
+      record_count: 1
+      description: 目标文本是泰语评测句的记录 ID（1 条），可作 exclude_records
+  - name: record_index
+    kind: lance-record-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/th-hard-20261203-punchw-20261203/record_index/index.json
+    expected_bytes: 746
+    sha256: 392aa7d266ed69134f60797338ac82c317b7ebaff83fde0b3f67742bac2183ad
+    metadata:
+      snapshot_version: 13
+      rows: 25000
+      schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  splits:
+    th:
+      artifacts:
+        records:
+        - th-records
+        audio_index:
+        - th-audio-index
+        records_lance:
+        - record_index
+      task: ts_asr
+      statistics:
+        records: 25000
+        duration_hours: 21.68
+        duration_basis: clip duration (segment span, or the whole file)
+  provenance:
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-12-03'
+    description: 'ts_scene_pool@th-hard-20261203 的带标点 + 热词版本（同阿语 -punchw-20261129），供 TS + 热词训练：目标文本本身是 th-train-v1-20261203 的训练文本（已带标点），不改；hotwords 为目标所说的热词，metadata.interferer_hotwords 为他人所说、目标没说的热词（emilia2 / common_voice_th @th-train-v1-20261203 的 custom.hotwords，整词匹配）。其余字段、场景与音频同源版本（记录引用源版本音频）。25,000 条，带目标热词 2,581，带他人热词 18,161。评测隔离（ts_eval_isolation.py，open-audio-llm PR #175 的规范化，参考句同 ml-train-20261203：目标或其中一句与泰语评测句相同）命中 1 条，名单为 train_exclude_records（训练时作 exclude_records，记录保留）。'
+    sources:
+    - ts_scene_pool:th-hard-20261203
+    - emilia2:th-train-v1-20261203
+    - common_voice_th:th-train-v1-20261203
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-ts-train-20261203
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_scene_pool
+  version: th-handover-20261203
+  languages:
+  - th
+  tasks:
+  - ts_asr
+  aliases: []
+  artifacts:
+  - name: th-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/th-handover-20261203/records_th.jsonl.gz
+    expected_bytes: 4178678
+    sha256: d787041bb0fcb995a2a8ae49c37e059faf837cf7d27f5a0cfaac119307e35a48
+    metadata:
+      record_count: 20000
+  - name: th-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/th-handover-20261203/audio_index_th.jsonl.gz
+    expected_bytes: 1219179
+    sha256: 6ce54a29bb7b2d6dc5902cc40c0bb9a505e3b69267be5a6ee01bd290294cc3d2
+    metadata:
+      record_count: 27452
+  - name: train_exclude_records
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/th-handover-20261203/exclude-records-eval-isolation.txt
+    expected_bytes: 132
+    sha256: 85a246ccaebfdc6c51fd9eb39bc0b09a8758dd9736cd31f44b48b3efed3ef7f1
+    metadata:
+      record_count: 3
+      description: 目标文本是泰语评测句的记录 ID（3 条），可作 exclude_records
+  - name: record_index
+    kind: lance-record-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/th-handover-20261203/record_index/index.json
+    expected_bytes: 734
+    sha256: b6411da0b885cb082a1c9bd3aa26e61ae2af83dedbab28910f330cc2fe988152
+    metadata:
+      snapshot_version: 13
+      rows: 20000
+      schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  splits:
+    th:
+      artifacts:
+        records:
+        - th-records
+        audio_index:
+        - th-audio-index
+        records_lance:
+        - record_index
+      task: ts_asr
+      statistics:
+        records: 20000
+        duration_hours: 17.02
+        duration_basis: clip duration (segment span, or the whole file)
+  provenance:
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-12-03'
+    description: 'th-handover-20261203：交接场景：目标与另一人各说一句、先后不重叠（一半另一人取目标近邻），约 30% 缺席孪生。泰语版的阿语同名场景池（ar-*-20261129，同一构建脚本、参数与条数）。目标与他人取 emilia2@th-train-v1-20261203 与 common_voice_th@th-train-v1-20261203 train（清洗通过的 1–8 秒句子），目标来源按 Emilia2 0.7 / CV 0.3 抽取，每条记录写 labels.target_source。说话人分组见 ts_scene_pool/source/th-voice-identities-20261203（ar_voice_identities.py --language th，ERes2NetV2）：Emilia2 的说话人标签是约 1 分钟片段内的说话人分离，同一人跨片段有许多标签，所以按声纹 leader 聚类（余弦 ≥0.7 合为一个声音，不链式合并），7,217 个标签得到 2,180 个声音；标签内与其余句子余弦 <0.45 的句子去掉（纯度），剩不到 6 句的标签不用；与泰语评测说话人余弦 ≥0.8 的标签剔除（13 个）。声音按 build_ts_scene_pool.pt_target_speakers 的方式对半分（排序两两配对，每对 sha256 较小者为目标）；含 CV 说话人的声音先单独对半分：CV 59 人作目标，59 人只作他人与干扰人（任何池里都不作目标、不被注册）；Emilia2 3,516 个标签在目标侧、3,570 个在另一侧。他人一半取目标侧、一半取另一侧（同阿语）；同一场景内任两人、注册与场景里的人，声纹余弦都 <0.7（同一人不会在一个场景出现两次），近邻表只含余弦 <0.65 的标签（near 声音不是同一人）。训练版本已剔除泰语评测集说话人与评测句。20,000 条，目标在场 70.0%；目标来源 emilia2 14,738、common_voice_th 5,262。QC 见版本目录 qc.json（通过）。评测隔离（ts_eval_isolation.py，open-audio-llm PR #175 的规范化，参考句同 ml-train-20261203：目标或其中一句与泰语评测句相同）命中 3 条，名单为 train_exclude_records（训练时作 exclude_records，记录保留）。'
+    sources:
+    - emilia2:th-train-v1-20261203
+    - common_voice_th:th-train-v1-20261203
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-ts-train-20261203
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_scene_pool
+  version: th-handover-20261203-punchw-20261203
+  languages:
+  - th
+  tasks:
+  - ts_asr
+  aliases: []
+  derived_from: ts_scene_pool@th-handover-20261203
+  artifacts:
+  - name: th-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/th-handover-20261203-punchw-20261203/records_th.jsonl.gz
+    expected_bytes: 4266453
+    sha256: f5693b3ba0a7b4092c418b6ead2f11b9917cb02954573e56b85af74602c21fe4
+    metadata:
+      record_count: 20000
+  - name: th-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/th-handover-20261203/audio_index_th.jsonl.gz
+    expected_bytes: 1219179
+    sha256: 6ce54a29bb7b2d6dc5902cc40c0bb9a505e3b69267be5a6ee01bd290294cc3d2
+    metadata:
+      record_count: 27452
+  - name: train_exclude_records
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/th-handover-20261203-punchw-20261203/exclude-records-eval-isolation.txt
+    expected_bytes: 132
+    sha256: 85a246ccaebfdc6c51fd9eb39bc0b09a8758dd9736cd31f44b48b3efed3ef7f1
+    metadata:
+      record_count: 3
+      description: 目标文本是泰语评测句的记录 ID（3 条），可作 exclude_records
+  - name: record_index
+    kind: lance-record-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/th-handover-20261203-punchw-20261203/record_index/index.json
+    expected_bytes: 750
+    sha256: 35d4bd83c0aeae7647ca0a12429f59dd04a36a2ac988acb6ce51a44d579344de
+    metadata:
+      snapshot_version: 13
+      rows: 20000
+      schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  splits:
+    th:
+      artifacts:
+        records:
+        - th-records
+        audio_index:
+        - th-audio-index
+        records_lance:
+        - record_index
+      task: ts_asr
+      statistics:
+        records: 20000
+        duration_hours: 17.02
+        duration_basis: clip duration (segment span, or the whole file)
+  provenance:
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-12-03'
+    description: 'ts_scene_pool@th-handover-20261203 的带标点 + 热词版本（同阿语 -punchw-20261129），供 TS + 热词训练：目标文本本身是 th-train-v1-20261203 的训练文本（已带标点），不改；hotwords 为目标所说的热词，metadata.interferer_hotwords 为他人所说、目标没说的热词（emilia2 / common_voice_th @th-train-v1-20261203 的 custom.hotwords，整词匹配）。其余字段、场景与音频同源版本（记录引用源版本音频）。20,000 条，带目标热词 2,889，带他人热词 5,078。评测隔离（ts_eval_isolation.py，open-audio-llm PR #175 的规范化，参考句同 ml-train-20261203：目标或其中一句与泰语评测句相同）命中 3 条，名单为 train_exclude_records（训练时作 exclude_records，记录保留）。'
+    sources:
+    - ts_scene_pool:th-handover-20261203
+    - emilia2:th-train-v1-20261203
+    - common_voice_th:th-train-v1-20261203
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-ts-train-20261203
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_scene_pool
+  version: th-solo-20261203
+  languages:
+  - th
+  tasks:
+  - ts_asr
+  aliases: []
+  artifacts:
+  - name: th-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/th-solo-20261203/records_th.jsonl.gz
+    expected_bytes: 4483626
+    sha256: 80534005ccdda30f3544c70c770d1d13005838aa3bf2ade7fe70739c2d855720
+    metadata:
+      record_count: 30000
+  - name: th-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/th-solo-20261203/audio_index_th.jsonl.gz
+    expected_bytes: 1014629
+    sha256: 518acf8dfe8c5a0134a06273f7fec5a4ff9a8b9eeb7492ae2dabaa467ee29f4a
+    metadata:
+      record_count: 23149
+  - name: train_exclude_records
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/th-solo-20261203/exclude-records-eval-isolation.txt
+    expected_bytes: 150
+    sha256: 78330115265fc9d777ce24b96abbdbff9c008f83df1ca25acbd15968fb610714
+    metadata:
+      record_count: 5
+      description: 目标文本是泰语评测句的记录 ID（5 条），可作 exclude_records
+  - name: record_index
+    kind: lance-record-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/th-solo-20261203/record_index/index.json
+    expected_bytes: 730
+    sha256: 33146d94e9c6b003c8416c2a74253275dbbaf776f7e7667f0c9b602bca7c8d37
+    metadata:
+      snapshot_version: 13
+      rows: 30000
+      schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  splits:
+    th:
+      artifacts:
+        records:
+        - th-records
+        audio_index:
+        - th-audio-index
+        records_lance:
+        - record_index
+      task: ts_asr
+      statistics:
+        records: 30000
+        duration_hours: 19.53
+        duration_basis: clip duration (segment span, or the whole file)
+  provenance:
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-12-03'
+    description: 'th-solo-20261203：短句单人场景：目标单独说一句 1–3.5 秒的话，没有其他说话人，约 30% 缺席孪生（一半近邻注册）。泰语版的阿语同名场景池（ar-*-20261129，同一构建脚本、参数与条数）。目标与他人取 emilia2@th-train-v1-20261203 与 common_voice_th@th-train-v1-20261203 train（清洗通过的 1–8 秒句子），目标来源按 Emilia2 0.7 / CV 0.3 抽取，每条记录写 labels.target_source。说话人分组见 ts_scene_pool/source/th-voice-identities-20261203（ar_voice_identities.py --language th，ERes2NetV2）：Emilia2 的说话人标签是约 1 分钟片段内的说话人分离，同一人跨片段有许多标签，所以按声纹 leader 聚类（余弦 ≥0.7 合为一个声音，不链式合并），7,217 个标签得到 2,180 个声音；标签内与其余句子余弦 <0.45 的句子去掉（纯度），剩不到 6 句的标签不用；与泰语评测说话人余弦 ≥0.8 的标签剔除（13 个）。声音按 build_ts_scene_pool.pt_target_speakers 的方式对半分（排序两两配对，每对 sha256 较小者为目标）；含 CV 说话人的声音先单独对半分：CV 59 人作目标，59 人只作他人与干扰人（任何池里都不作目标、不被注册）；Emilia2 3,516 个标签在目标侧、3,570 个在另一侧。他人一半取目标侧、一半取另一侧（同阿语）；同一场景内任两人、注册与场景里的人，声纹余弦都 <0.7（同一人不会在一个场景出现两次），近邻表只含余弦 <0.65 的标签（near 声音不是同一人）。训练版本已剔除泰语评测集说话人与评测句。30,000 条，目标在场 69.7%；目标来源 emilia2 21,879、common_voice_th 8,121。QC 见版本目录 qc.json（通过）。评测隔离（ts_eval_isolation.py，open-audio-llm PR #175 的规范化，参考句同 ml-train-20261203：目标或其中一句与泰语评测句相同）命中 5 条，名单为 train_exclude_records（训练时作 exclude_records，记录保留）。'
+    sources:
+    - emilia2:th-train-v1-20261203
+    - common_voice_th:th-train-v1-20261203
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-ts-train-20261203
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_scene_pool
+  version: th-solo-20261203-punchw-20261203
+  languages:
+  - th
+  tasks:
+  - ts_asr
+  aliases: []
+  derived_from: ts_scene_pool@th-solo-20261203
+  artifacts:
+  - name: th-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/th-solo-20261203-punchw-20261203/records_th.jsonl.gz
+    expected_bytes: 4522177
+    sha256: 0da377665a719eb5cb4ae76a279c42690f04e4bd36e6377fdedb2caf2067d095
+    metadata:
+      record_count: 30000
+  - name: th-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/th-solo-20261203/audio_index_th.jsonl.gz
+    expected_bytes: 1014629
+    sha256: 518acf8dfe8c5a0134a06273f7fec5a4ff9a8b9eeb7492ae2dabaa467ee29f4a
+    metadata:
+      record_count: 23149
+  - name: train_exclude_records
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/th-solo-20261203-punchw-20261203/exclude-records-eval-isolation.txt
+    expected_bytes: 150
+    sha256: 78330115265fc9d777ce24b96abbdbff9c008f83df1ca25acbd15968fb610714
+    metadata:
+      record_count: 5
+      description: 目标文本是泰语评测句的记录 ID（5 条），可作 exclude_records
+  - name: record_index
+    kind: lance-record-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/th-solo-20261203-punchw-20261203/record_index/index.json
+    expected_bytes: 746
+    sha256: eeecfc312cc9aefbabd6a1550dc7aa528449540217429ea46ddf97045f84a802
+    metadata:
+      snapshot_version: 13
+      rows: 30000
+      schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  splits:
+    th:
+      artifacts:
+        records:
+        - th-records
+        audio_index:
+        - th-audio-index
+        records_lance:
+        - record_index
+      task: ts_asr
+      statistics:
+        records: 30000
+        duration_hours: 19.53
+        duration_basis: clip duration (segment span, or the whole file)
+  provenance:
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-12-03'
+    description: 'ts_scene_pool@th-solo-20261203 的带标点 + 热词版本（同阿语 -punchw-20261129），供 TS + 热词训练：目标文本本身是 th-train-v1-20261203 的训练文本（已带标点），不改；hotwords 为目标所说的热词，metadata.interferer_hotwords 为他人所说、目标没说的热词（emilia2 / common_voice_th @th-train-v1-20261203 的 custom.hotwords，整词匹配）。其余字段、场景与音频同源版本（记录引用源版本音频）。30,000 条，带目标热词 3,383，带他人热词 1,466。评测隔离（ts_eval_isolation.py，open-audio-llm PR #175 的规范化，参考句同 ml-train-20261203：目标或其中一句与泰语评测句相同）命中 5 条，名单为 train_exclude_records（训练时作 exclude_records，记录保留）。'
+    sources:
+    - ts_scene_pool:th-solo-20261203
+    - emilia2:th-train-v1-20261203
+    - common_voice_th:th-train-v1-20261203
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-ts-train-20261203
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_scene_pool
+  version: th-1spk-v1-20261203
+  languages:
+  - th
+  tasks:
+  - ts_asr
+  aliases: []
+  artifacts:
+  - name: th-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/th-1spk-v1-20261203/records_th.jsonl.gz
+    expected_bytes: 3191865
+    sha256: 2298fe680df14e2fce0e9844535c3f934962a1c1b508c191e3a336faf60b7ade
+    metadata:
+      record_count: 34871
+  - name: th-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/th-1spk-v1-20261203/audio_index_th.jsonl.gz
+    expected_bytes: 1553892
+    sha256: 71115aed305d28f7809146af176bd00d3cbdf73f12b8b28d96ae0145644ac4f2
+    metadata:
+      record_count: 38793
+  - name: train_exclude_records
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/th-1spk-v1-20261203/exclude-records-eval-isolation.txt
+    expected_bytes: 590
+    sha256: 49087a94e9beb4561729aeab244f37bd254b08d449ebfbe4080a9a43f88352cd
+    metadata:
+      record_count: 10
+      description: 目标文本是泰语评测句的记录 ID（10 条），可作 exclude_records
+  splits:
+    th:
+      artifacts:
+        records:
+        - th-records
+        audio_index:
+        - th-audio-index
+      task: ts_asr
+      statistics:
+        records: 34871
+        duration_hours: 33.1
+        duration_basis: duration of the target (mixture slot) files
+  provenance:
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-12-03'
+    description: '泰语单人 TS-ASR 记录（对应阿语 ar-1spk-v1-20261129，供 online_mix 在线混音）：目标是 emilia2 或 common_voice_th @th-train-v1-20261203 train 一句（清洗通过、训练文本与热词），注册是同一人的另一句（≥1.5 s，固定种子；Emilia2 的“同一人”是同一说话人标签）。目标侧说话人与泰语场景池相同（见 ts_scene_pool/source/th-voice-identities-20261203 的对半分），目标来源按 Emilia2 0.7 / CV 0.3 定额：Emilia2 24,394 条、CV 10,477 条，每条写 labels.target_source；另一侧不作目标，目标不会和干扰人是同一人。34,871 条、3,569 个目标标签、目标 33.1 h，7,880 条带热词。泰语评测集说话人不在 train。生成脚本 scripts/ts_robust/build_ts_1spk_es.py --language th --identities。评测隔离（ts_eval_isolation.py，open-audio-llm PR #175 的规范化，参考句同 ml-train-20261203：目标或其中一句与泰语评测句相同）命中 10 条，名单为 train_exclude_records（训练时作 exclude_records，记录保留）。'
+    sources:
+    - emilia2@th-train-v1-20261203:train
+    - common_voice_th@th-train-v1-20261203:train
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-ts-train-20261203
