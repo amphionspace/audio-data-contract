@@ -504,3 +504,64 @@
     - babble_noise_train@v2-20261024:zh
     - babble_noise_train@v2-20261024:en
     run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-ts-train-20261203
+- schema_version: dataset-catalog/2.0
+  dataset_id: asr_babble_speech_pool
+  version: th-v1-20261203
+  languages:
+  - th
+  tasks:
+  - asr
+  aliases: []
+  artifacts:
+  - name: th-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/asr_babble_speech_pool/versions/th-v1-20261203/records_th.jsonl.gz
+    expected_bytes: 1532210
+    sha256: 968bfdb9ebdb307561571b52c38cb7c69d5badba2a350f5065d2628c93677cd1
+    metadata:
+      record_count: 12000
+  - name: th-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/asr_babble_speech_pool/versions/th-v1-20261203/audio_index_th.jsonl.gz
+    expected_bytes: 165385
+    sha256: 29219f339d08f78c373e7bcaac2ae8a76a5894aae77da66bc57d8e862eece6e9
+    metadata:
+      record_count: 12000
+  - name: train_exclude_records
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/asr_babble_speech_pool/versions/th-v1-20261203/exclude-records-eval-isolation.txt
+    expected_bytes: 264
+    sha256: c7f5677e8c8ff65dd7829f34ab7ceaf34a0e9c0c985cae949f1048eebbeed8fa
+    metadata:
+      record_count: 8
+      description: 目标文本是泰语评测句的记录 ID（8 条），可作 exclude_records
+  splits:
+    th:
+      artifacts:
+        records:
+        - th-records
+        audio_index:
+        - th-audio-index
+      task: asr
+      statistics:
+        records: 12000
+        duration_hours: 30.45
+        duration_basis: clip duration (segment span, or the whole file)
+  provenance:
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-12-03'
+    description: '泰语普通 ASR 的语句，前后和下方叠加房间背景人声（对应阿语 ar-v1-20261129，同一渲染参数）：每条的目标是 common_voice_th@th-train-v1-20261203 train
+      的一句话（1–15 s，训练文本），前后各有 0–5 s 背景人声，语句下方的 SNR 为 0–20 dB。80% 用泰语背景人声（babble_noise_train@th-v1-20261203），其余 2,413 条随机用中文或英文的（v2-20261024）。已剔除与泰语评测句相同的目标（含
+      asr_babble_bench@th-v1-20261203 的目标句）。评测隔离（ts_eval_isolation.py，open-audio-llm PR #175 的规范化，参考句同 ml-train-20261203）另命中
+      8 条，名单为 train_exclude_records（训练时作 exclude_records，记录保留）。共 12,000 条 / 30.45 h。脚本 scripts/ts_robust/build_babble_speech_pool.py
+      --languages th。'
+    sources:
+    - common_voice_th@th-train-v1-20261203:train
+    - babble_noise_train@th-v1-20261203:th
+    - babble_noise_train@v2-20261024:zh
+    - babble_noise_train@v2-20261024:en
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-ts-train-20261203
