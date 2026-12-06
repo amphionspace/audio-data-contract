@@ -197,12 +197,12 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [cs_dialogue_meeting_sot](data-versions.md#cs_dialogue_meeting_sot) | zh、zh-en | 带说话人标注的语音识别 | — | CS-Dialogue 中英对话切窗的按人转写数据 | `备份桶:audio-data-contract/datasets/cs_dialogue_meeting_sot/` |
 | [cs_dialogue_mix](data-versions.md#cs_dialogue_mix) | en、zh | 语音识别 | 31.0 | CS-Dialogue 对话中的中英混说语句 | 快照 20260914、`备份桶:audio-data-contract/datasets/cs_dialogue_mix/` |
 | [cumix2017](data-versions.md#cumix2017) | en、yue | 语音识别 | 10.9 | 粤英语码转换语音（CUMIX2017） | 快照 20260914、`备份桶:audio-data-contract/datasets/cumix2017/` |
-| [emilia](data-versions.md#emilia) | de、en、fr、ja、ko、zh | 语音识别、语音合成 | 101,655.6 | 多语种视频野外语音（Emilia）；含精修文本版 | `备份桶:audio-data-contract/DATA-TTS-UNIFIED/datasets/emilia/`、`备份桶:audio-data-contract/datasets/emilia/`、`TTS 桶:Emilia/`（原始数据） |
+| [emilia](data-versions.md#emilia) | de、en、fr、ja、ko、zh | 语音识别、语音合成 | 101,655.6 | 韩语普通识别训练 v1（清洗 + 热词） | 部分版本：`备份桶:audio-data-contract/DATA-TTS-UNIFIED/datasets/emilia/`、`备份桶:audio-data-contract/datasets/emilia/`、`TTS 桶:Emilia/`（原始数据） |
 | [emilia2](data-versions.md#emilia2) | ar、as、bn、cs、da、de、el、en、es、fa、fi、fil、fr、gu、hi、hu、it、ja、kn、ko、mk、ml、mr、ne、nl、pa、pl、pt、ro、ru、sa、sd、sv、ta、te、th、tr、ur、vi、yue、zh | 语音识别、语码转换语音识别、diarization、语音合成 | 146,325.0 | 多语种视频野外语音（Emilia2）；含中英解包版 | 部分版本：`备份桶:audio-data-contract/` 下 3 个目录、`TTS 桶:Emilia2/`（原始数据） |
 | [emilia2_dialog](data-versions.md#emilia2_dialog) | en、zh | 目标说话人语音识别 | 15,031.0 | Emilia2 中英对话的轮流说话目标说话人数据 | 部分版本：`备份桶:audio-data-contract/datasets/emilia2_dialog/` |
 | [emilia2_mix](data-versions.md#emilia2_mix) | en、zh | 目标说话人语音识别 | 35,744.6 | Emilia2 长音频合成的 2/3 人目标说话人混合 | 部分版本：`备份桶:audio-data-contract/datasets/emilia2-mix/`、`备份桶:audio-data-contract/datasets/emilia2_mix/` |
 | [emilia2_short](data-versions.md#emilia2_short) | en、zh | 语音识别 | 5,102.9 | A 线英文合成对话（Emilia2 短句拼接） | 部分版本：`备份桶:audio-data-contract/datasets/emilia2_short/` |
-| [emilia_yodas](data-versions.md#emilia_yodas) | de、en、fr、ja、ko、zh | 语音识别、语音合成 | 113,820.6 | Emilia-YODAS 多语种 YouTube 语音 | `TTS 桶:Emilia-YODAS/`（原始数据） |
+| [emilia_yodas](data-versions.md#emilia_yodas) | de、en、fr、ja、ko、zh | 语音识别、语音合成 | 113,820.6 | 韩语普通识别训练 v1（清洗 + 热词） | 部分版本：`TTS 桶:Emilia-YODAS/`（原始数据） |
 | [eval_overlap](data-versions.md#eval_overlap) | ar、en、es、ja、pt、zh | 语音识别 | — | 评测隔离名单（标出不删）：英文榜单 | 没有 |
 | [farfield_speech_noise_1spk](data-versions.md#farfield_speech_noise_1spk) | en、zh | noise | 32.7 | 1–3 人远场人声噪声（Emilia 干声加混响） | `备份桶:audio-data-contract/datasets/` 下 3 个目录 |
 | [flexivoice](data-versions.md#flexivoice) | en、ja、ko、zh | 语音合成 | 9,752.2 | — | `备份桶:audio-data-contract/DATA-TTS-UNIFIED/datasets/flexivoice/` |
@@ -323,7 +323,7 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [nurc_sp](data-versions.md#nurc_sp) | pt | 语音识别 | 13.0 | 圣保罗葡语访谈精选（NURC-SP 最小集） | `备份桶:audio-data-contract/datasets/nurc_sp_corpus_minimo/` |
 | [open_large_bn](data-versions.md#open_large_bn) | bn | 语音识别 | 5,045.8 | 孟加拉语大规模语音识别数据 | 快照 20260914 |
 | [real_rir_slr28](data-versions.md#real_rir_slr28) | und | 音频增强、rir | 0.1 | 真实房间冲激响应（OpenSLR 28） | 快照 20260914、`备份桶:audio-data-contract/datasets/real_rir_slr28/` |
-| [rulibrispeech_ru](data-versions.md#rulibrispeech_ru) | ru | 语音识别 | 98.2 | 俄语有声书朗读（Russian LibriSpeech） | 快照 20260914、`备份桶:audio-data-contract/datasets/rulibrispeech_ru/` |
+| [rulibrispeech_ru](data-versions.md#rulibrispeech_ru) | ru | 语音识别 | 98.2 | 俄语有声书朗读（Russian LibriSpeech） | 部分版本：快照 20260914、`备份桶:audio-data-contract/datasets/rulibrispeech_ru/` |
 | [sim_rir_slr26](data-versions.md#sim_rir_slr26) | und | rir | — | 模拟房间冲激响应（OpenSLR 26） | 快照 20260914、`备份桶:audio-data-contract/datasets/sim_rir_slr26/` |
 | [sim_rir_slr28](data-versions.md#sim_rir_slr28) | und | rir | — | 模拟房间冲激响应（OpenSLR 28） | 快照 20260914、`备份桶:audio-data-contract/datasets/sim_rir_slr28/` |
 | [slr37_bn](data-versions.md#slr37_bn) | bn | 语音识别 | 5.0 | 孟加拉语高质量 TTS 朗读（OpenSLR 37） | 快照 20260914、`备份桶:audio-data-contract/datasets/slr37_bn/` |

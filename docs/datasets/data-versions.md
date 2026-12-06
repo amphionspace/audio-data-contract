@@ -2775,15 +2775,17 @@ CS-Dialogue 对话中的中英混说语句
 
 ### emilia
 
-多语种视频野外语音（Emilia）；含精修文本版
+韩语普通识别训练 v1（清洗 + 热词）
 
 语言：de、en、fr、ja、ko、zh · 任务：语音识别、语音合成
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
+| [emilia@ko-train-v1-20261203](../../catalog/ko_train_v1.yaml#L259) | 67.7 | 已登记 | 没有 |
 | [emilia@refined-metadata-20261010](../../catalog/emilia_refined.yaml#L1) | 78,091.0 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/emilia/` |
 | [emilia@tts-unified-v0.1](../../catalog/tts_unified.yaml#L145) | 101,655.6 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/emilia/`、`amphion-tts-data-1373259071:Emilia/`（原始数据） |
 
+- `emilia@ko-train-v1-20261203`：Emilia（原版）韩语训练版本：emilia@tts-unified-v0.1 中 language = 'ko' 的行，重采样为 16 kHz FLAC（scripts/build_emilia_ml.py），按源文件以同一比例 0.326 抽取。文本是 Emilia 自带的转写，两个引擎都是独立核对。Qwen3-ASR-1.7B + whisper-large-v3 双引擎清洗（consensus-v9，2026-12-03 起），只用清洗通过的行。训练文本：清洗输入的原文（标点照原样），整理成书面形式但不改词：去掉零宽字符，标点前不留空格，句末没有 . ? ! … 时补句号（finalize_ml.written）。去掉与韩语评测句相同的行（NFKC、小写、去掉标点符号和空格后整句相同；至少 3 个词，scripts/ml_eval_text.py）、评测说话人（CV dev/test，以及 Zeroth-Korean 全部说话人）和含本语种文字、拉丁字母以外文字的行。清洗对超短句（reason too_short）不拿引擎核对，这里补一道：只留至少一个引擎与标注完全一致的（去掉 0 句）。去掉事件标注：括号里的笑声、掌声、音乐等词和 ♪ 从文本里删掉，只剩事件标注的行去掉；不带括号直接写出的笑声（ㅋㅋ、Ха-ха、hahaha 等）整行去掉（2 句）。保留 28,894 句 / 67.66 h（源 29,862 句 / 70.54 h）。custom.hotwords 是 Qwen3.8-27B 标的热词（amphiondata extract_hotword 提示词，12 句一批，不复核），按 NFKC 后去空格的子串在文本里出现才保留（9,509 句有），custom.hotword_labeling 记标注时的文本与模型原始抽取。评测隔离检查（open-audio-llm PR #175 规则，scripts/ml_eval_isolation.py）没有命中。多语种第一版（AF-302；用户 2026-12-03 确认全部来源都用，许可按原样登记）；规则、核对与质检见 run_dir README“收尾”与 finalize/ko/emilia.json
 - `emilia@refined-metadata-20261010`：TTS 团队对 Emilia 的文本精修元数据，只含文本、时间戳和质量分数，不含音频；音频按 id 从 emilia@tts-unified-v0.1 读取。统计值取 final（31275879 条、78091.0 小时）；refined_full 覆盖全部 101655.6 小时
 - `emilia@tts-unified-v0.1`：音频编码字节存放在 Lance 表内；原始划分在 metadata_json.original_split，统一输出全部为 train。ASR 用 tts_lance.iter_asr_samples（tts-asr-rules/v1）读取，会排除原始 dev/test 等
 - 含派生版本（与源数据可能重叠）
@@ -2798,13 +2800,17 @@ CS-Dialogue 对话中的中英混说语句
 |---|---:|---|---|
 | [emilia2@ar-train-v1-20261128](../../catalog/ar_train_v1.yaml#L674) | 8,333.7 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/emilia2/` |
 | [emilia2@extracted-enzh-flac16k-20261012](../../catalog/emilia2_extracted.yaml#L140) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/emilia2/` |
+| [emilia2@ko-train-v1-20261203](../../catalog/ko_train_v1.yaml#L2) | 2,536.3 | 已登记 | 没有 |
 | [emilia2@pt-train-v3-20261204](../../catalog/pt_train_v3.yaml#L3) | 468.0 | 已登记 | 没有 |
+| [emilia2@ru-train-v1-20261203](../../catalog/ru_train_v1.yaml#L2) | 2,693.1 | 已登记 | 没有 |
 | [emilia2@tts-unified-v0.1](../../catalog/tts_unified.yaml#L281) | 146,325.0 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/emilia2/`、`amphion-tts-data-1373259071:Emilia2/`（原始数据） |
 | [emilia2_zhen@clean-zhen-v1-20261117](../../catalog/zhen_cs_clean.yaml#L637) | 1,282.3 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/emilia2_zhen/` |
 
 - `emilia2@ar-train-v1-20261128`：Emilia2 阿拉伯语训练版本：emilia2@tts-unified-v0.1 中 language = 'ar' 的行（tts-asr-rules/v1 读取，排除原始 dev/test 等），44.1 kHz 重采样为 16 kHz FLAC。文本是 Emilia2 自带的机器转写，与 Qwen3-ASR-1.7B 的输出高度一致（试跑 3,000 条规整后完全相同 77%，whisper-large-v3 41%），实质是 Qwen3-ASR 的伪标签，宜单独定权重。去掉阿拉伯语评测集（ar-eval-v1-20261127）的 Common Voice 24.0 / 17.0 dev+test 说话人（1,081 人），以及去元音符号、统一 alef / ya / ta marbuta、去标点后与评测句相同的句子（37,204 句：CV 24.0 dev/test、MGB-2 dev/test、FLEURS test、Casablanca、CV 17.0 test）；时长 0.3–30 秒。Qwen3-ASR-1.7B + whisper-large-v3 双引擎清洗（consensus-v9：阿拉伯语按 AmphionEval 原生打分口径统一写法后再比较），先抽样试跑、看过被拒样本；双引擎里只有 whisper 是独立的校验。训练文本 ar-v1：去元音符号与延长符、东阿拉伯数字改西式、阿拉伯标点（، ؛ ؟）且句末有标点，与 AmphionEval 原生打分口径一致；含波斯 / 乌尔都字母的行（ar-4）和含阿拉伯、拉丁以外文字的行（ar-5）去掉。保留 10,366,492 句 / 8333.71 h（源 10,412,946 句 / 8376.18 h）。许可：发布方没有写明（emilia2@tts-unified-v0.1 未登记许可）；用户 2026-11-28 决定使用，风险自担。只含清洗通过的行；custom.hotwords 是 Qwen3.8-27B 标的热词（1,942,171 句有），custom.source_text 是规整前的原文。规则、试跑与质检见 run_dir README 和 finalize-v2.json
 - `emilia2@extracted-enzh-flac16k-20261012`：基于 extracted-enzh-20261012 的 dialog 和 long（standalone short 已在 emilia2@tts-unified-v0.1 中，不转）：每个 m4a 用与 DATA-TTS-UNIFIED Emilia2 接入相同的 FFmpeg 7.0.2 静态版完整解码（应用 edit list）， soxr 重采样到 16 kHz 单声道，按 round(gain*x*32768) 量化为 FLAC PCM16，峰值超出时整条降增益、不削波，写后逐样本回读核对。 目的：训练读取可随机跳转、不依赖 ffmpeg（原 m4a 读一个 120 秒窗口需 1–5 秒，16 kHz FLAC 约 0.03–0.3 秒）。 这份解包数据不用于 TTS（TTS 用 emilia2@tts-unified-v0.1）。 2026-10-17 转码完成：2,101,933 个文件、112,444 h 全部成功，FLAC 共 7.29 TB，20,240 个降了增益（最小 0.64）。 2026-10-18 删除原 m4a：逐个核对 FLAC 字节数与帧数后删除，保留 23 个仍被训练读取的 m4a（见 extracted-enzh-20261012 的 m4a_removed）。 emilia2_mix、emilia2_dialog、emilia2_zh_dialogue_diarize 的音频索引仍写 .m4a 路径，open-audio-llm（#63 起）读取时自动改读同名 .flac； 其他读取方需要自行把路径换成 .flac
+- `emilia2@ko-train-v1-20261203`：Emilia2 韩语训练版本：emilia2@tts-unified-v0.1 中 language = 'ko' 的行（tts-asr-rules/v1 读取），重采样为 16 kHz FLAC（scripts/build_emilia_ml.py）；按录音以同一比例 0.326 抽取（韩语第一版约 5,000 h，打散抽，不取前 N 小时）。文本是 Emilia2 自带的机器转写，与 Qwen3-ASR-1.7B 的输出高度一致（试跑 1,500 条规整后完全相同 78.3%），实质是 Qwen3-ASR 的伪标签，宜单独定权重；双引擎里只有 whisper 是独立的校验。Qwen3-ASR-1.7B + whisper-large-v3 双引擎清洗（consensus-v9，2026-12-03 起），只用清洗通过的行。训练文本：清洗输入的原文（标点照原样），整理成书面形式但不改词：去掉零宽字符，标点前不留空格，句末没有 . ? ! … 时补句号（finalize_ml.written）。去掉与韩语评测句相同的行（NFKC、小写、去掉标点符号和空格后整句相同；至少 3 个词，scripts/ml_eval_text.py）、评测说话人（CV dev/test，以及 Zeroth-Korean 全部说话人）和含本语种文字、拉丁字母以外文字的行。清洗对超短句（reason too_short）不拿引擎核对，这里补一道：只留至少一个引擎与标注完全一致的（去掉 1 句）。去掉事件标注：括号里的笑声、掌声、音乐等词和 ♪ 从文本里删掉，只剩事件标注的行去掉。保留 1,331,330 句 / 2536.33 h（源 1,334,110 句 / 2539.04 h）。custom.hotwords 是 Qwen3.8-27B 标的热词（amphiondata extract_hotword 提示词，12 句一批，不复核），按 NFKC 后去空格的子串在文本里出现才保留（392,602 句有），custom.hotword_labeling 记标注时的文本与模型原始抽取。评测隔离（open-audio-llm PR #175 规则，scripts/ml_eval_isolation.py）命中 98 条，列入 train_exclude_records。多语种第一版（AF-302；用户 2026-12-03 确认全部来源都用，许可按原样登记）；规则、核对与质检见 run_dir README“收尾”与 finalize/ko/emilia2.json
 - `emilia2@pt-train-v3-20261204`：Emilia2 机器转写。在 emilia2@pt-train-v2-20261129 上删去 18,709 条、3.96 h，改写 1 条，保留 404,804 条 / 467.97 h。删去：清洗时因太短直接放行、没有引擎与标注完全一致的行；只剩事件标注的行；删完标注后不到 2 个词、又没有引擎读对的行；删完标注后与葡语评测句（≥3 词）相同的行。改写：删去括号里的事件标注（(Risos)、(Aplausos)、(Música) 等）。改过的行在 custom.text_revision 里保留原文和删掉的内容。评测隔离名单沿用 v2（v2 的 2 条里 1 条已被本版本删去，余 1 条，ID 已改写为本版本），训练时作 exclude_records。起因：open-audio-llm-23 12-04 反馈葡语第一轮训练后，模型在没有人声的片段上输出 aham、não、Riso.、(Risos) (Aplausos) 等，和这两类训练行的文本一致。录音清单沿用上一版。被删、被改的每一行见 revision_log；抽检与误杀估计见运行目录 README
+- `emilia2@ru-train-v1-20261203`：Emilia2 俄语训练版本：emilia2@tts-unified-v0.1 中 language = 'ru' 的行（tts-asr-rules/v1 读取），重采样为 16 kHz FLAC（scripts/build_emilia_ml.py），可用行全取。文本是 Emilia2 自带的机器转写，与 Qwen3-ASR-1.7B 的输出高度一致（试跑 1,500 条规整后完全相同 82.1%），实质是 Qwen3-ASR 的伪标签，宜单独定权重；双引擎里只有 whisper 是独立的校验。Qwen3-ASR-1.7B + whisper-large-v3 双引擎清洗（consensus-v9，2026-12-03 起），只用清洗通过的行。训练文本：清洗输入的原文（标点、大小写照原样），整理成书面形式但不改词：去掉零宽字符，标点前不留空格，首字母大写，句末没有 . ? ! … 时补句号（finalize_ml.written）。去掉与俄语评测句相同的行（NFKC、小写、去掉标点符号和空格后整句相同；至少 3 个词，scripts/ml_eval_text.py）、评测说话人（CV dev/test）和含本语种文字、拉丁字母以外文字的行。清洗对超短句（reason too_short）不拿引擎核对，这里补一道：只留至少一个引擎与标注完全一致的（去掉 7,143 句）。去掉事件标注：括号里的笑声、掌声、音乐等词和 ♪ 从文本里删掉，只剩事件标注的行去掉；不带括号直接写出的笑声（ㅋㅋ、Ха-ха、hahaha 等）整行去掉（91 句）。保留 1,806,157 句 / 2693.06 h（源 1,817,669 句 / 2698.25 h）。custom.hotwords 是 Qwen3.8-27B 标的热词（amphiondata extract_hotword 提示词，12 句一批，不复核），按整词在文本里出现才保留（400,306 句有），custom.hotword_labeling 记标注时的文本与模型原始抽取。评测隔离检查（open-audio-llm PR #175 规则，scripts/ml_eval_isolation.py）没有命中。多语种第一版（AF-302；用户 2026-12-03 确认全部来源都用，许可按原样登记）；规则、核对与质检见 run_dir README“收尾”与 finalize/ru/emilia2.json
 - `emilia2@tts-unified-v0.1`：音频编码字节存放在 Lance 表内；原始划分在 metadata_json.original_split，统一输出全部为 train。ASR 用 tts_lance.iter_asr_samples（tts-asr-rules/v1）读取，会排除原始 dev/test 等
 - `emilia2_zhen@clean-zhen-v1-20261117`：emilia2@tts-unified-v0.1 里上游 languages 恰为 zh+en 的录音（2026-10-12 解包只取纯中文、纯英文，这部分不在 v4 训练配方里）中带英文单词的中文短句，内容多是科技、编程、产品、教学类视频。音频从 Lance 解成 16 kHz 单声道 PCM16 WAV 放本版本目录 audio/，lhotse 清单在 manifests/；转写是 Emilia 上游的机器转写，统一为 zhen-norm-v1 写法（原文存 custom.original_text）。试跑 1,500 句显示这份文本基本就是 Qwen3-ASR 的输出（与 Qwen3-ASR-1.7B 的 CER 中位数 0、逐字相同 71%），双引擎一致性清洗近乎自证，所以没有跑全量清洗，按 Qwen3-ASR 蒸馏数据处理。依据：在 asr/zh-en-codeswitch@v1-20261117 上，Qwen3-ASR-1.7B 的英文术语命中率五个切片都高于 AmphionASR 11.06 包，合计 77.3% 对 73.9%（ae run run-20261118T111724Z-4c81add0 / run-20261118T111724Z-30d70a52，配对 bootstrap 95% 区间 +2.9～+4.0 点）。zhen-distill-v1 只去掉没有汉字的句子（424 句，含漏出的 `language Chinese<asr_text>` 标记和听成其他语种的乱码），读取时按 custom.clean.pass 过滤：429,298 句中 pass 428,874（1282.3065 h）。已知风险：Qwen3-ASR 判错语种时会把中文翻成英文；本数据按 language=zh 选取，抽看没有发现这类句子，但没有逐条核对。试跑抽检和对比见 run_dir 的 README
 - 含派生版本（与源数据可能重叠）
@@ -2862,15 +2868,18 @@ A 线英文合成对话（Emilia2 短句拼接）
 
 ### emilia_yodas
 
-Emilia-YODAS 多语种 YouTube 语音
+韩语普通识别训练 v1（清洗 + 热词）
 
 语言：de、en、fr、ja、ko、zh · 任务：语音识别、语音合成
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
+| [emilia_yodas@ko-train-v1-20261203](../../catalog/ko_train_v1.yaml#L132) | 2,312.7 | 已登记 | 没有 |
 | [emilia_yodas@tts-unified-v0.1](../../catalog/tts_unified.yaml#L461) | 113,820.6 | 已登记 | `amphion-tts-data-1373259071:Emilia-YODAS/`（原始数据） |
 
+- `emilia_yodas@ko-train-v1-20261203`：Emilia-YODAS 韩语训练版本：emilia_yodas@tts-unified-v0.1 中 language = 'ko' 的行，重采样为 16 kHz FLAC（scripts/build_emilia_ml.py），按视频以同一比例 0.326 抽取。文本出自 YouTube 字幕，两个引擎都是独立核对。Qwen3-ASR-1.7B + whisper-large-v3 双引擎清洗（consensus-v9，2026-12-03 起），只用清洗通过的行。训练文本：清洗输入的原文（标点照原样），整理成书面形式但不改词：去掉零宽字符，标点前不留空格，句末没有 . ? ! … 时补句号（finalize_ml.written）。去掉与韩语评测句相同的行（NFKC、小写、去掉标点符号和空格后整句相同；至少 3 个词，scripts/ml_eval_text.py）、评测说话人（CV dev/test，以及 Zeroth-Korean 全部说话人）和含本语种文字、拉丁字母以外文字的行。清洗对超短句（reason too_short）不拿引擎核对，这里补一道：只留至少一个引擎与标注完全一致的（去掉 0 句）。去掉事件标注：括号里的笑声、掌声、音乐等词和 ♪ 从文本里删掉，只剩事件标注的行去掉；不带括号直接写出的笑声（ㅋㅋ、Ха-ха、hahaha 等）整行去掉（97 句）。保留 895,248 句 / 2312.66 h（源 913,713 句 / 2357.6 h）。custom.hotwords 是 Qwen3.8-27B 标的热词（amphiondata extract_hotword 提示词，12 句一批，不复核），按 NFKC 后去空格的子串在文本里出现才保留（353,429 句有），custom.hotword_labeling 记标注时的文本与模型原始抽取。评测隔离（open-audio-llm PR #175 规则，scripts/ml_eval_isolation.py）命中 2 条，列入 train_exclude_records。多语种第一版（AF-302；用户 2026-12-03 确认全部来源都用，许可按原样登记）；规则、核对与质检见 run_dir README“收尾”与 finalize/ko/emilia_yodas.json
 - `emilia_yodas@tts-unified-v0.1`：音频编码字节存放在 Lance 表内；原始划分在 metadata_json.original_split，统一输出全部为 train。ASR 用 tts_lance.iter_asr_samples（tts-asr-rules/v1）读取，会排除原始 dev/test 等
+- 含派生版本（与源数据可能重叠）
 
 ### eval_overlap
 
@@ -4457,10 +4466,12 @@ CV 24.0 韩语 dev/test
 |---|---:|---|---|
 | [common_voice_ko@hf-8262c16bf297](../../catalog/multilingual_asr_sources.yaml#L1068) | 0.5 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_ko/` |
 | [common_voice_ko@ko-eval-v1-20261203](../../catalog/ml_eval_v1.yaml#L1005) | — | 未登记 | 没有 |
+| [common_voice_ko@ko-train-v1-20261203](../../catalog/ko_train_v1.yaml#L372) | 1.1 | 已登记 | 没有 |
 | [common_voice_ko@legacy](../../catalog/legacy_multilingual.yaml#L1813) | 2.6 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_ko/` |
 
 - `common_voice_ko@hf-8262c16bf297`：Common Voice 17.0 ko 的非官方 HF 镜像（官方 Mozilla 仓库需要授权），只下载了 test，与 common_voice_pt@hf-8262c16bf297 同一修订
 - `common_voice_ko@ko-eval-v1-20261203`：韩语评测用的 Common Voice 24.0 官方 dev / test 划分的 Lhotse 清单（common_voice_ko@legacy，音频为 mp3 原件，文本为原句，未清洗、未改写；dev 9 人、test 94 人）。dev 与 test 一起供 TS-ASR、跨语言注册与背景人声评测集取说话人，test 供普通 ASR 与热词评测集取目标句。说话人与同一版本的 train 零重叠，dev 与 test 说话人不重叠；与训练候选文本相同的句子数记在版本目录 overlap.json，韩语训练版本须去掉这些说话人（ml-benchmarks-20261203/eval-speakers/ko.txt）和句子。只用于评测，不进训练
+- `common_voice_ko@ko-train-v1-20261203`：Common Voice 24.0 韩语 train 训练版本（common_voice_ko@legacy，音频为 mp3 原件，不复制；scripts/build_manifests_ml.py）。文本是 CV 的朗读提示句。Qwen3-ASR-1.7B + whisper-large-v3 双引擎清洗（consensus-v9，2026-12-03 起），只用清洗通过的行。训练文本：清洗输入的原文（标点照原样），整理成书面形式但不改词：去掉零宽字符，标点前不留空格，句末没有 . ? ! … 时补句号（finalize_ml.written）。去掉与韩语评测句相同的行（NFKC、小写、去掉标点符号和空格后整句相同；至少 3 个词，scripts/ml_eval_text.py）、评测说话人（CV dev/test，以及 Zeroth-Korean 全部说话人）和含本语种文字、拉丁字母以外文字的行。清洗对超短句（reason too_short）不拿引擎核对，这里补一道：只留至少一个引擎与标注完全一致的；朗读提示句里没有引擎认得的保留并标 custom.short_unverified = true（0 句）。去掉事件标注：括号里的笑声、掌声、音乐等词和 ♪ 从文本里删掉，只剩事件标注的行去掉。保留 656 句 / 1.13 h（源 657 句 / 1.13 h）。custom.hotwords 是 Qwen3.8-27B 标的热词（amphiondata extract_hotword 提示词，12 句一批，不复核），按 NFKC 后去空格的子串在文本里出现才保留（194 句有），custom.hotword_labeling 记标注时的文本与模型原始抽取。评测隔离检查（open-audio-llm PR #175 规则，scripts/ml_eval_isolation.py）没有命中。多语种第一版（AF-302；用户 2026-12-03 确认全部来源都用，许可按原样登记）；规则、核对与质检见 run_dir README“收尾”与 finalize/ko/common_voice_ko.json
 - 有含标点版本
 - 含派生版本（与源数据可能重叠）
 
@@ -4495,9 +4506,11 @@ Common Voice 17 葡语朗读
 | [common_voice_ru@hf-8262c16bf297](../../catalog/multilingual_asr_sources.yaml#L1393) | 15.9 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_ru/` |
 | [common_voice_ru@legacy](../../catalog/legacy_multilingual.yaml#L2079) | 69.9 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_ru/` |
 | [common_voice_ru@ru-eval-v1-20261203](../../catalog/ml_eval_v1.yaml#L111) | — | 未登记 | 没有 |
+| [common_voice_ru@ru-train-v1-20261203](../../catalog/ru_train_v1.yaml#L117) | 38.0 | 已登记 | 没有 |
 
 - `common_voice_ru@hf-8262c16bf297`：Common Voice 17.0 ru 的非官方 HF 镜像（官方 Mozilla 仓库需要授权），只下载了 test，与 common_voice_pt@hf-8262c16bf297 同一修订
 - `common_voice_ru@ru-eval-v1-20261203`：俄语评测用的 Common Voice 24.0 官方 dev / test 划分的 Lhotse 清单（common_voice_ru@legacy，音频为 mp3 原件，文本为原句，未清洗、未改写；dev 499 人、test 2,075 人）。dev 与 test 一起供 TS-ASR、跨语言注册与背景人声评测集取说话人，test 供普通 ASR 与热词评测集取目标句。说话人与同一版本的 train 零重叠，dev 与 test 说话人不重叠；与训练候选文本相同的句子数记在版本目录 overlap.json，俄语训练版本须去掉这些说话人（ml-benchmarks-20261203/eval-speakers/ru.txt）和句子。只用于评测，不进训练
+- `common_voice_ru@ru-train-v1-20261203`：Common Voice 24.0 俄语 train 训练版本（common_voice_ru@legacy，音频为 mp3 原件，不复制；scripts/build_manifests_ml.py）。文本是 CV 的朗读提示句。Qwen3-ASR-1.7B + whisper-large-v3 双引擎清洗（consensus-v9，2026-12-03 起），只用清洗通过的行。训练文本：清洗输入的原文（标点、大小写照原样），整理成书面形式但不改词：去掉零宽字符，标点前不留空格，首字母大写，句末没有 . ? ! … 时补句号（finalize_ml.written）。去掉与俄语评测句相同的行（NFKC、小写、去掉标点符号和空格后整句相同；至少 3 个词，scripts/ml_eval_text.py）、评测说话人（CV dev/test）和含本语种文字、拉丁字母以外文字的行。清洗对超短句（reason too_short）不拿引擎核对，这里补一道：只留至少一个引擎与标注完全一致的；朗读提示句里没有引擎认得的保留并标 custom.short_unverified = true（22 句）。去掉事件标注：括号里的笑声、掌声、音乐等词和 ♪ 从文本里删掉，只剩事件标注的行去掉。保留 26,545 句 / 38.04 h（源 26,580 句 / 38.07 h）。custom.hotwords 是 Qwen3.8-27B 标的热词（amphiondata extract_hotword 提示词，12 句一批，不复核），按整词在文本里出现才保留（6,460 句有），custom.hotword_labeling 记标注时的文本与模型原始抽取。评测隔离检查（open-audio-llm PR #175 规则，scripts/ml_eval_isolation.py）没有命中。多语种第一版（AF-302；用户 2026-12-03 确认全部来源都用，许可按原样登记）；规则、核对与质检见 run_dir README“收尾”与 finalize/ru/common_voice_ru.json
 - 有含标点版本
 - 含派生版本（与源数据可能重叠）
 
@@ -4765,10 +4778,12 @@ FLEURS 韩语 test
 |---|---:|---|---|
 | [fleurs_ko@hf-70bb2e84b976](../../catalog/multilingual_asr_sources.yaml#L1005) | 1.3 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/fleurs_ko/` |
 | [fleurs_ko@ko-eval-v1-20261203](../../catalog/ml_eval_v1.yaml#L1090) | — | 未登记 | 没有 |
+| [fleurs_ko@ko-train-v1-20261203](../../catalog/ko_train_v1.yaml#L477) | 7.9 | 已登记 | 没有 |
 | [fleurs_ko@legacy](../../catalog/legacy_multilingual.yaml#L1917) | 10.1 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/fleurs_ko/` |
 
 - `fleurs_ko@hf-70bb2e84b976`：Google FLEURS 的 ko_kr 子集（音频归档和 TSV 转写），只下载了 test，与 fleurs_pt 同一修订
 - `fleurs_ko@ko-eval-v1-20261203`：FLEURS ko 官方 test 划分的 Lhotse 清单（multilingual_asr_bench@v2-20261110，16 kHz wav，raw transcription 原文）。朗读维基句子，没有说话人编号，同一句话有多个说话人。与 FLEURS train 相同的句子数记在版本目录 overlap.json。只用于评测，不进训练
+- `fleurs_ko@ko-train-v1-20261203`：FLEURS ko_kr train 训练版本（fleurs_ko@legacy，朗读维基句，音频不复制；scripts/build_manifests_ml.py）。文本是原始转写。Qwen3-ASR-1.7B + whisper-large-v3 双引擎清洗（consensus-v9，2026-12-03 起），只用清洗通过的行。训练文本：清洗输入的原文（标点照原样），整理成书面形式但不改词：去掉零宽字符，标点前不留空格，句末没有 . ? ! … 时补句号（finalize_ml.written）。去掉与韩语评测句相同的行（NFKC、小写、去掉标点符号和空格后整句相同；至少 3 个词，scripts/ml_eval_text.py）、评测说话人（CV dev/test，以及 Zeroth-Korean 全部说话人）和含本语种文字、拉丁字母以外文字的行。清洗对超短句（reason too_short）不拿引擎核对，这里补一道：只留至少一个引擎与标注完全一致的；朗读提示句里没有引擎认得的保留并标 custom.short_unverified = true（0 句）。去掉事件标注：括号里的笑声、掌声、音乐等词和 ♪ 从文本里删掉，只剩事件标注的行去掉。保留 2,301 句 / 7.94 h（源 2,306 句 / 7.96 h）。custom.hotwords 是 Qwen3.8-27B 标的热词（amphiondata extract_hotword 提示词，12 句一批，不复核），按 NFKC 后去空格的子串在文本里出现才保留（1,180 句有），custom.hotword_labeling 记标注时的文本与模型原始抽取。评测隔离检查（open-audio-llm PR #175 规则，scripts/ml_eval_isolation.py）没有命中。多语种第一版（AF-302；用户 2026-12-03 确认全部来源都用，许可按原样登记）；规则、核对与质检见 run_dir README“收尾”与 finalize/ko/fleurs_ko.json
 - 有含标点版本
 - 含派生版本（与源数据可能重叠）
 
@@ -4800,9 +4815,11 @@ FLEURS 巴西葡语朗读
 | [fleurs_ru@hf-70bb2e84b976](../../catalog/multilingual_asr_sources.yaml#L1330) | 2.5 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/fleurs_ru/` |
 | [fleurs_ru@legacy](../../catalog/legacy_multilingual.yaml#L2149) | 11.6 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/fleurs_ru/` |
 | [fleurs_ru@ru-eval-v1-20261203](../../catalog/ml_eval_v1.yaml#L196) | — | 未登记 | 没有 |
+| [fleurs_ru@ru-train-v1-20261203](../../catalog/ru_train_v1.yaml#L224) | 8.1 | 已登记 | 没有 |
 
 - `fleurs_ru@hf-70bb2e84b976`：Google FLEURS 的 ru_ru 子集（音频归档和 TSV 转写），只下载了 test，与 fleurs_pt 同一修订
 - `fleurs_ru@ru-eval-v1-20261203`：FLEURS ru 官方 test 划分的 Lhotse 清单（multilingual_asr_bench@v2-20261110，16 kHz wav，raw transcription 原文）。朗读维基句子，没有说话人编号，同一句话有多个说话人。与 FLEURS train 相同的句子数记在版本目录 overlap.json。只用于评测，不进训练
+- `fleurs_ru@ru-train-v1-20261203`：FLEURS ru_ru train 训练版本（fleurs_ru@legacy，朗读维基句，音频不复制；scripts/build_manifests_ml.py）。文本是原始转写。Qwen3-ASR-1.7B + whisper-large-v3 双引擎清洗（consensus-v9，2026-12-03 起），只用清洗通过的行。训练文本：清洗输入的原文（标点、大小写照原样），整理成书面形式但不改词：去掉零宽字符，标点前不留空格，首字母大写，句末没有 . ? ! … 时补句号（finalize_ml.written）。去掉与俄语评测句相同的行（NFKC、小写、去掉标点符号和空格后整句相同；至少 3 个词，scripts/ml_eval_text.py）、评测说话人（CV dev/test）和含本语种文字、拉丁字母以外文字的行。清洗对超短句（reason too_short）不拿引擎核对，这里补一道：只留至少一个引擎与标注完全一致的；朗读提示句里没有引擎认得的保留并标 custom.short_unverified = true（0 句）。去掉事件标注：括号里的笑声、掌声、音乐等词和 ♪ 从文本里删掉，只剩事件标注的行去掉。保留 2,561 句 / 8.06 h（源 2,561 句 / 8.06 h）。custom.hotwords 是 Qwen3.8-27B 标的热词（amphiondata extract_hotword 提示词，12 句一批，不复核），按整词在文本里出现才保留（1,148 句有），custom.hotword_labeling 记标注时的文本与模型原始抽取。评测隔离检查（open-audio-llm PR #175 规则，scripts/ml_eval_isolation.py）没有命中。多语种第一版（AF-302；用户 2026-12-03 确认全部来源都用，许可按原样登记）；规则、核对与质检见 run_dir README“收尾”与 finalize/ru/fleurs_ru.json
 - 有含标点版本
 - 含派生版本（与源数据可能重叠）
 
@@ -5138,8 +5155,11 @@ MLS 葡语有声书朗读
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [rulibrispeech_ru@legacy](../../catalog/legacy_multilingual.yaml#L2219) | 98.2 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/rulibrispeech_ru/` |
+| [rulibrispeech_ru@ru-train-v1-20261203](../../catalog/ru_train_v1.yaml#L325) | 39.4 | 已登记 | 没有 |
 
+- `rulibrispeech_ru@ru-train-v1-20261203`：RuLibriSpeech train 训练版本（俄语有声书朗读，rulibrispeech_ru@legacy，音频不复制；scripts/build_manifests_ml.py）。原标注小写、没有标点，不是书面文本：只留 Qwen3-ASR-1.7B 输出与标注按清洗规整后完全一致的行（per_engine_cer 0），文本用 Qwen 的书面输出（有标点和大小写），原标注存 custom.label_text（未保留 27,522 行，以后需要时可按 Qwen CER 放宽补回）。Qwen3-ASR-1.7B + whisper-large-v3 双引擎清洗（consensus-v9，2026-12-03 起），只用清洗通过的行。训练文本：清洗输入的原文（标点、大小写照原样），整理成书面形式但不改词：去掉零宽字符，标点前不留空格，首字母大写，句末没有 . ? ! … 时补句号（finalize_ml.written）。去掉与俄语评测句相同的行（NFKC、小写、去掉标点符号和空格后整句相同；至少 3 个词，scripts/ml_eval_text.py）、评测说话人（CV dev/test）和含本语种文字、拉丁字母以外文字的行。清洗对超短句（reason too_short）不拿引擎核对，这里补一道：只留至少一个引擎与标注完全一致的（去掉 0 句）。去掉事件标注：括号里的笑声、掌声、音乐等词和 ♪ 从文本里删掉，只剩事件标注的行去掉。保留 26,918 句 / 39.44 h（源 54,470 句 / 92.78 h）。custom.hotwords 是 Qwen3.8-27B 标的热词（amphiondata extract_hotword 提示词，12 句一批，不复核），按整词在文本里出现才保留（4,294 句有），custom.hotword_labeling 记标注时的文本与模型原始抽取。评测隔离检查（open-audio-llm PR #175 规则，scripts/ml_eval_isolation.py）没有命中。多语种第一版（AF-302；用户 2026-12-03 确认全部来源都用，许可按原样登记）；规则、核对与质检见 run_dir README“收尾”与 finalize/ru/rulibrispeech_ru.json
 - 有含标点版本
+- 含派生版本（与源数据可能重叠）
 
 ### sim_rir_slr26
 

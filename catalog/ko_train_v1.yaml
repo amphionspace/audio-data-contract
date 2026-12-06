@@ -1,0 +1,579 @@
+# 韩语普通识别训练 v1（ko-train-v1-20261203），run_dir scripts/register_ml.py
+- schema_version: dataset-catalog/2.0
+  dataset_id: emilia2
+  version: ko-train-v1-20261203
+  languages:
+  - ko
+  tasks:
+  - asr
+  aliases: []
+  derived_from: emilia2@tts-unified-v0.1
+  artifacts:
+  - name: train_recordings
+    kind: lhotse-recordings
+    root_alias: aidc_data
+    relative_path: datasets/emilia2/versions/ko-train-v1-20261203/manifests/emilia2-ko_recordings_train.jsonl.gz
+    expected_bytes: 72801735
+    sha256: 19b0630e4e77a34eebb073ace0d3b0da7bc9119c4255f4d299b4e859dee6944d
+  - name: train_supervisions
+    kind: lhotse-supervisions
+    root_alias: aidc_data
+    relative_path: datasets/emilia2/versions/ko-train-v1-20261203/emilia2-ko_supervisions_train.jsonl.gz
+    expected_bytes: 176358547
+    sha256: 5d5b7ec48c821edefa3cf393a33905c42346474f9062abff8ee92507934ed0b7
+    metadata:
+      record_count: 1331330
+      pass_count: 1331330
+      rows_with_hotwords: 392602
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/emilia2/versions/ko-train-v1-20261203/state.json
+  - name: train_exclude_records
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/emilia2/versions/ko-train-v1-20261203/exclude-records.txt
+    expected_bytes: 9800
+    sha256: 10362e85e745f940e7ef3c55ac1a8684234406590419ed5a50c39d41e52e9b1b
+    metadata:
+      record_count: 98
+      description: '训练时的 exclude_records 名单（98 条），版本里不删。评测隔离 98 条：文本与韩语测试参考句相同的训练记录，规则同 open-audio-llm PR #175（NFKC、小写、去掉所有非文字字符含空格后整句相同；参考句按
+        PR #175 自身规则或规整后至少 10 个字计入），测试侧为 ko-eval-v1-20261203 各评测源、CV 17.0 test、多语种榜 v2 切片、ko-v1-20261203 各评测集的目标句，以及 amphion-eval
+        内置评测集（2026-11-28）；命中最多：gigaspeech_bench@ko-eval-v1-20261203:test（89）、common_voice_ko@ko-eval-v1-20261203:test（7）、multilingual_asr_bench@v2-20261110:cv-ko（2）。ID
+        写法 emilia2@ko-train-v1-20261203:train:<supervision id>。见 run_dir scripts/ml_eval_isolation.py 与 eval-isolation/ko/emilia2.json'
+  splits:
+    train:
+      artifacts:
+        recordings:
+        - train_recordings
+        supervisions:
+        - train_supervisions
+        preparation_state:
+        - preparation_state
+        exclude_records:
+        - train_exclude_records
+      statistics:
+        records: 1331330
+        duration_hours: 2536.33
+        duration_basis: sum of supervision durations of the kept rows
+        source_records: 1334110
+        source_hours: 2539.04
+        dropped_records:
+          'clean reject: bad_annotation': 1189
+          event annotation only: 13
+          other script: 497
+          'clean reject: ambiguous': 753
+          'clean reject: insufficient_engines': 177
+          'clean reject: no_valid_engine': 60
+          'clean reject: implausible_char_rate': 90
+          too short, no engine reads the label: 1
+        rows_with_hotwords: 392602
+        hotwords: 642688
+        speakers: 58807
+        speakers_with_6_rows_1_8s: 18913
+  recipe_parameters:
+    engines:
+    - Qwen3-ASR-1.7B
+    - whisper-large-v3
+    language: ko
+    clean_pass_only: true
+    filter_rules: consensus-v9
+    duration_seconds:
+    - 0.3
+    - 30.0
+    too_short_rows: consensus-v9 passes reason too_short without an engine check; kept only when a valid engine reads the
+      label exactly (per_engine_cer 0); CV / FLEURS read prompts keep the others with custom.short_unverified = true; label-style
+      sources already need Qwen == label
+    event_annotations: bracketed event words (laughter, applause, music ...; finalize_ml.EVENT_WORDS) and music symbols removed
+      from the text; rows left with only event words dropped
+    eval_exclusion: 'ko eval sentences (ml_eval_text.eval_sentences: NFKC + lower case + no P/S/Z characters; >= 3 words)
+      and eval speakers (ml-benchmarks-20261203/eval-speakers/ko.txt)'
+    eval_isolation: 'open-audio-llm PR #175 norm; a reference counts by PR #175''s rule or chars >= 10; matches -> train_exclude_records'
+    text_filter: rows with letters outside ['CJK', 'HANGUL', 'IDEOGRAPHIC', 'LATIN'] dropped (prepare_text_ml.other_script)
+    text: 'clean input text in written form (finalize_ml.written): zero-width chars removed, no space before , ; : . ? !,
+      final . when no final . ? ! …'
+    hotwords: Qwen3.8-27B, amphiondata extract_hotword prompt, 12 rows per request, no review; kept when the word occurs in
+      the final text (NFKC substring without spaces, as AmphionEval scores it); custom.hotwords
+    source_rules: tts-asr-rules/v1 (audio_data_contract.tts_lance.apply_asr_rules)
+    audio: resampled to 16 kHz FLAC PCM_16
+    sampling_rate_of_usable_hours: 0.326
+  provenance:
+    summary: 韩语普通识别训练 v1（清洗 + 热词）
+    dataset_family: emilia2
+    preparation_status: prepared
+    owner: mingdong
+    description: 'Emilia2 韩语训练版本：emilia2@tts-unified-v0.1 中 language = ''ko'' 的行（tts-asr-rules/v1 读取），重采样为 16 kHz FLAC（scripts/build_emilia_ml.py）；按录音以同一比例
+      0.326 抽取（韩语第一版约 5,000 h，打散抽，不取前 N 小时）。文本是 Emilia2 自带的机器转写，与 Qwen3-ASR-1.7B 的输出高度一致（试跑 1,500 条规整后完全相同 78.3%），实质是 Qwen3-ASR
+      的伪标签，宜单独定权重；双引擎里只有 whisper 是独立的校验。Qwen3-ASR-1.7B + whisper-large-v3 双引擎清洗（consensus-v9，2026-12-03 起），只用清洗通过的行。训练文本：清洗输入的原文（标点照原样），整理成书面形式但不改词：去掉零宽字符，标点前不留空格，句末没有
+      . ? ! … 时补句号（finalize_ml.written）。去掉与韩语评测句相同的行（NFKC、小写、去掉标点符号和空格后整句相同；至少 3 个词，scripts/ml_eval_text.py）、评测说话人（CV dev/test，以及
+      Zeroth-Korean 全部说话人）和含本语种文字、拉丁字母以外文字的行。清洗对超短句（reason too_short）不拿引擎核对，这里补一道：只留至少一个引擎与标注完全一致的（去掉 1 句）。去掉事件标注：括号里的笑声、掌声、音乐等词和
+      ♪ 从文本里删掉，只剩事件标注的行去掉。保留 1,331,330 句 / 2536.33 h（源 1,334,110 句 / 2539.04 h）。custom.hotwords 是 Qwen3.8-27B 标的热词（amphiondata
+      extract_hotword 提示词，12 句一批，不复核），按 NFKC 后去空格的子串在文本里出现才保留（392,602 句有），custom.hotword_labeling 记标注时的文本与模型原始抽取。评测隔离（open-audio-llm
+      PR #175 规则，scripts/ml_eval_isolation.py）命中 98 条，列入 train_exclude_records。多语种第一版（AF-302；用户 2026-12-03 确认全部来源都用，许可按原样登记）；规则、核对与质检见
+      run_dir README“收尾”与 finalize/ko/emilia2.json。'
+    speaker_label: speaker 是 Emilia2 的说话人标签 emilia2:<录音>:<录音>_spkN，来自单个约 1 分钟片段内的说话人分离，同一人在每个片段里都是新标签，跨片段身份未知；TS 用法按声纹分组。共
+      58,807 个标签，其中 1–8 秒的句子 ≥6 句的 18,913 个
+    source: emilia2@tts-unified-v0.1
+    license:
+    - not stated (emilia2@tts-unified-v0.1 records no license)
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203
+    scripts:
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/ml_eval_text.py
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/clean.sh
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/prepare_text_ml.py
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/node_hotwords_ml.sh
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/label_hotwords.py
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/finalize_ml.py
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/ml_lid_probe.py
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/ml_eval_isolation.py
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/register_ml.py
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/build_emilia_ml.py
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/queue_clean.py
+- schema_version: dataset-catalog/2.0
+  dataset_id: emilia_yodas
+  version: ko-train-v1-20261203
+  languages:
+  - ko
+  tasks:
+  - asr
+  aliases: []
+  derived_from: emilia_yodas@tts-unified-v0.1
+  artifacts:
+  - name: train_recordings
+    kind: lhotse-recordings
+    root_alias: aidc_data
+    relative_path: datasets/emilia_yodas/versions/ko-train-v1-20261203/manifests/emilia_yodas-ko_recordings_train.jsonl.gz
+    expected_bytes: 51662467
+    sha256: 05d4909d7e98cc79b47b8807c1228f6a0d297d87c2e96d6c1d673d4b50d65b76
+  - name: train_supervisions
+    kind: lhotse-supervisions
+    root_alias: aidc_data
+    relative_path: datasets/emilia_yodas/versions/ko-train-v1-20261203/emilia_yodas-ko_supervisions_train.jsonl.gz
+    expected_bytes: 139140683
+    sha256: 84e95261f8806804296bd713e47247e164311d65d80399f760f7a92c5ddba8de
+    metadata:
+      record_count: 895248
+      pass_count: 895248
+      rows_with_hotwords: 353429
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/emilia_yodas/versions/ko-train-v1-20261203/state.json
+  - name: train_exclude_records
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/emilia_yodas/versions/ko-train-v1-20261203/exclude-records.txt
+    expected_bytes: 210
+    sha256: ee92ffae427f416b63eaa0d2497029e1233f0afcedbfa2b9126f5a7db6333508
+    metadata:
+      record_count: 2
+      description: '训练时的 exclude_records 名单（2 条），版本里不删。评测隔离 2 条：文本与韩语测试参考句相同的训练记录，规则同 open-audio-llm PR #175（NFKC、小写、去掉所有非文字字符含空格后整句相同；参考句按
+        PR #175 自身规则或规整后至少 10 个字计入），测试侧为 ko-eval-v1-20261203 各评测源、CV 17.0 test、多语种榜 v2 切片、ko-v1-20261203 各评测集的目标句，以及 amphion-eval
+        内置评测集（2026-11-28）；命中最多：gigaspeech_bench@ko-eval-v1-20261203:test（2）。ID 写法 emilia_yodas@ko-train-v1-20261203:train:<supervision
+        id>。见 run_dir scripts/ml_eval_isolation.py 与 eval-isolation/ko/emilia_yodas.json'
+  splits:
+    train:
+      artifacts:
+        recordings:
+        - train_recordings
+        supervisions:
+        - train_supervisions
+        preparation_state:
+        - preparation_state
+        exclude_records:
+        - train_exclude_records
+      statistics:
+        records: 895248
+        duration_hours: 2312.66
+        duration_basis: sum of supervision durations of the kept rows
+        source_records: 913713
+        source_hours: 2357.6
+        dropped_records:
+          'clean reject: insufficient_engines': 497
+          'clean reject: bad_annotation': 8825
+          'clean reject: no_valid_engine': 7172
+          'clean reject: ambiguous': 1294
+          other script: 239
+          laughter written out: 97
+          'clean reject: implausible_char_rate': 341
+        rows_with_hotwords: 353429
+        hotwords: 603684
+        speakers: 43247
+        speakers_with_6_rows_1_8s: 17859
+  recipe_parameters:
+    engines:
+    - Qwen3-ASR-1.7B
+    - whisper-large-v3
+    language: ko
+    clean_pass_only: true
+    filter_rules: consensus-v9
+    duration_seconds:
+    - 0.3
+    - 30.0
+    too_short_rows: consensus-v9 passes reason too_short without an engine check; kept only when a valid engine reads the
+      label exactly (per_engine_cer 0); CV / FLEURS read prompts keep the others with custom.short_unverified = true; label-style
+      sources already need Qwen == label
+    event_annotations: bracketed event words (laughter, applause, music ...; finalize_ml.EVENT_WORDS) and music symbols removed
+      from the text; rows left with only event words dropped
+    eval_exclusion: 'ko eval sentences (ml_eval_text.eval_sentences: NFKC + lower case + no P/S/Z characters; >= 3 words)
+      and eval speakers (ml-benchmarks-20261203/eval-speakers/ko.txt)'
+    eval_isolation: 'open-audio-llm PR #175 norm; a reference counts by PR #175''s rule or chars >= 10; matches -> train_exclude_records'
+    text_filter: rows with letters outside ['CJK', 'HANGUL', 'IDEOGRAPHIC', 'LATIN'] dropped (prepare_text_ml.other_script)
+    text: 'clean input text in written form (finalize_ml.written): zero-width chars removed, no space before , ; : . ? !,
+      final . when no final . ? ! …'
+    hotwords: Qwen3.8-27B, amphiondata extract_hotword prompt, 12 rows per request, no review; kept when the word occurs in
+      the final text (NFKC substring without spaces, as AmphionEval scores it); custom.hotwords
+    source_rules: tts-asr-rules/v1 (audio_data_contract.tts_lance.apply_asr_rules)
+    audio: resampled to 16 kHz FLAC PCM_16
+    sampling_rate_of_usable_hours: 0.326
+  provenance:
+    summary: 韩语普通识别训练 v1（清洗 + 热词）
+    dataset_family: emilia_yodas
+    preparation_status: prepared
+    owner: mingdong
+    description: 'Emilia-YODAS 韩语训练版本：emilia_yodas@tts-unified-v0.1 中 language = ''ko'' 的行，重采样为 16 kHz FLAC（scripts/build_emilia_ml.py），按视频以同一比例
+      0.326 抽取。文本出自 YouTube 字幕，两个引擎都是独立核对。Qwen3-ASR-1.7B + whisper-large-v3 双引擎清洗（consensus-v9，2026-12-03 起），只用清洗通过的行。训练文本：清洗输入的原文（标点照原样），整理成书面形式但不改词：去掉零宽字符，标点前不留空格，句末没有
+      . ? ! … 时补句号（finalize_ml.written）。去掉与韩语评测句相同的行（NFKC、小写、去掉标点符号和空格后整句相同；至少 3 个词，scripts/ml_eval_text.py）、评测说话人（CV dev/test，以及
+      Zeroth-Korean 全部说话人）和含本语种文字、拉丁字母以外文字的行。清洗对超短句（reason too_short）不拿引擎核对，这里补一道：只留至少一个引擎与标注完全一致的（去掉 0 句）。去掉事件标注：括号里的笑声、掌声、音乐等词和
+      ♪ 从文本里删掉，只剩事件标注的行去掉；不带括号直接写出的笑声（ㅋㅋ、Ха-ха、hahaha 等）整行去掉（97 句）。保留 895,248 句 / 2312.66 h（源 913,713 句 / 2357.6 h）。custom.hotwords
+      是 Qwen3.8-27B 标的热词（amphiondata extract_hotword 提示词，12 句一批，不复核），按 NFKC 后去空格的子串在文本里出现才保留（353,429 句有），custom.hotword_labeling
+      记标注时的文本与模型原始抽取。评测隔离（open-audio-llm PR #175 规则，scripts/ml_eval_isolation.py）命中 2 条，列入 train_exclude_records。多语种第一版（AF-302；用户
+      2026-12-03 确认全部来源都用，许可按原样登记）；规则、核对与质检见 run_dir README“收尾”与 finalize/ko/emilia_yodas.json。'
+    speaker_label: speaker 是 emilia_yodas:<语种>_<视频>_SPEAKER_NN，视频内的说话人分离标签，跨视频身份未知。共 43,247 个标签，其中 1–8 秒的句子 ≥6 句的 17,859 个
+    source: emilia_yodas@tts-unified-v0.1
+    license:
+    - not stated (emilia_yodas@tts-unified-v0.1 records no license)
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203
+    scripts:
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/ml_eval_text.py
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/clean.sh
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/prepare_text_ml.py
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/node_hotwords_ml.sh
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/label_hotwords.py
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/finalize_ml.py
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/ml_lid_probe.py
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/ml_eval_isolation.py
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/register_ml.py
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/build_emilia_ml.py
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/queue_clean.py
+- schema_version: dataset-catalog/2.0
+  dataset_id: emilia
+  version: ko-train-v1-20261203
+  languages:
+  - ko
+  tasks:
+  - asr
+  aliases: []
+  derived_from: emilia@tts-unified-v0.1
+  artifacts:
+  - name: train_recordings
+    kind: lhotse-recordings
+    root_alias: aidc_data
+    relative_path: datasets/emilia/versions/ko-train-v1-20261203/manifests/emilia-ko_recordings_train.jsonl.gz
+    expected_bytes: 1680943
+    sha256: 442263fe9e81a7da6f1e2a86591ce9668d5b925f8ee7406d3559306e89bca9a6
+  - name: train_supervisions
+    kind: lhotse-supervisions
+    root_alias: aidc_data
+    relative_path: datasets/emilia/versions/ko-train-v1-20261203/emilia-ko_supervisions_train.jsonl.gz
+    expected_bytes: 4335286
+    sha256: 31e9535826c194cf7a0c52d7050d0d02dd772f1884ed2ca49b89e86d53f8b646
+    metadata:
+      record_count: 28894
+      pass_count: 28894
+      rows_with_hotwords: 9509
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/emilia/versions/ko-train-v1-20261203/state.json
+  splits:
+    train:
+      artifacts:
+        recordings:
+        - train_recordings
+        supervisions:
+        - train_supervisions
+        preparation_state:
+        - preparation_state
+      statistics:
+        records: 28894
+        duration_hours: 67.66
+        duration_basis: sum of supervision durations of the kept rows
+        source_records: 29862
+        source_hours: 70.54
+        dropped_records:
+          'clean reject: ambiguous': 102
+          'clean reject: implausible_char_rate': 26
+          'clean reject: bad_annotation': 460
+          'clean reject: no_valid_engine': 307
+          'clean reject: insufficient_engines': 69
+          laughter written out: 2
+          other script: 2
+        rows_with_hotwords: 9509
+        hotwords: 14952
+        speakers: 8588
+        speakers_with_6_rows_1_8s: 414
+  recipe_parameters:
+    engines:
+    - Qwen3-ASR-1.7B
+    - whisper-large-v3
+    language: ko
+    clean_pass_only: true
+    filter_rules: consensus-v9
+    duration_seconds:
+    - 0.3
+    - 30.0
+    too_short_rows: consensus-v9 passes reason too_short without an engine check; kept only when a valid engine reads the
+      label exactly (per_engine_cer 0); CV / FLEURS read prompts keep the others with custom.short_unverified = true; label-style
+      sources already need Qwen == label
+    event_annotations: bracketed event words (laughter, applause, music ...; finalize_ml.EVENT_WORDS) and music symbols removed
+      from the text; rows left with only event words dropped
+    eval_exclusion: 'ko eval sentences (ml_eval_text.eval_sentences: NFKC + lower case + no P/S/Z characters; >= 3 words)
+      and eval speakers (ml-benchmarks-20261203/eval-speakers/ko.txt)'
+    eval_isolation: 'open-audio-llm PR #175 norm; a reference counts by PR #175''s rule or chars >= 10; matches -> train_exclude_records'
+    text_filter: rows with letters outside ['CJK', 'HANGUL', 'IDEOGRAPHIC', 'LATIN'] dropped (prepare_text_ml.other_script)
+    text: 'clean input text in written form (finalize_ml.written): zero-width chars removed, no space before , ; : . ? !,
+      final . when no final . ? ! …'
+    hotwords: Qwen3.8-27B, amphiondata extract_hotword prompt, 12 rows per request, no review; kept when the word occurs in
+      the final text (NFKC substring without spaces, as AmphionEval scores it); custom.hotwords
+    source_rules: tts-asr-rules/v1 (audio_data_contract.tts_lance.apply_asr_rules)
+    audio: resampled to 16 kHz FLAC PCM_16
+    sampling_rate_of_usable_hours: 0.326
+  provenance:
+    summary: 韩语普通识别训练 v1（清洗 + 热词）
+    dataset_family: emilia
+    preparation_status: prepared
+    owner: mingdong
+    description: 'Emilia（原版）韩语训练版本：emilia@tts-unified-v0.1 中 language = ''ko'' 的行，重采样为 16 kHz FLAC（scripts/build_emilia_ml.py），按源文件以同一比例
+      0.326 抽取。文本是 Emilia 自带的转写，两个引擎都是独立核对。Qwen3-ASR-1.7B + whisper-large-v3 双引擎清洗（consensus-v9，2026-12-03 起），只用清洗通过的行。训练文本：清洗输入的原文（标点照原样），整理成书面形式但不改词：去掉零宽字符，标点前不留空格，句末没有
+      . ? ! … 时补句号（finalize_ml.written）。去掉与韩语评测句相同的行（NFKC、小写、去掉标点符号和空格后整句相同；至少 3 个词，scripts/ml_eval_text.py）、评测说话人（CV dev/test，以及
+      Zeroth-Korean 全部说话人）和含本语种文字、拉丁字母以外文字的行。清洗对超短句（reason too_short）不拿引擎核对，这里补一道：只留至少一个引擎与标注完全一致的（去掉 0 句）。去掉事件标注：括号里的笑声、掌声、音乐等词和
+      ♪ 从文本里删掉，只剩事件标注的行去掉；不带括号直接写出的笑声（ㅋㅋ、Ха-ха、hahaha 等）整行去掉（2 句）。保留 28,894 句 / 67.66 h（源 29,862 句 / 70.54 h）。custom.hotwords
+      是 Qwen3.8-27B 标的热词（amphiondata extract_hotword 提示词，12 句一批，不复核），按 NFKC 后去空格的子串在文本里出现才保留（9,509 句有），custom.hotword_labeling
+      记标注时的文本与模型原始抽取。评测隔离检查（open-audio-llm PR #175 规则，scripts/ml_eval_isolation.py）没有命中。多语种第一版（AF-302；用户 2026-12-03 确认全部来源都用，许可按原样登记）；规则、核对与质检见
+      run_dir README“收尾”与 finalize/ko/emilia.json。'
+    speaker_label: speaker 是 Emilia 的源文件标签 emilia:<语种>_B<批>_S<源>，一个源文件（节目）一个标签，可能多人。共 8,588 个标签，其中 1–8 秒的句子 ≥6 句的 414 个
+    source: emilia@tts-unified-v0.1
+    license:
+    - not stated (emilia@tts-unified-v0.1 records no license)
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203
+    scripts:
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/ml_eval_text.py
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/clean.sh
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/prepare_text_ml.py
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/node_hotwords_ml.sh
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/label_hotwords.py
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/finalize_ml.py
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/ml_lid_probe.py
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/ml_eval_isolation.py
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/register_ml.py
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/build_emilia_ml.py
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/queue_clean.py
+- schema_version: dataset-catalog/2.0
+  dataset_id: common_voice_ko
+  version: ko-train-v1-20261203
+  languages:
+  - ko
+  tasks:
+  - asr
+  aliases: []
+  derived_from: common_voice_ko@legacy
+  artifacts:
+  - name: train_recordings
+    kind: lhotse-recordings
+    root_alias: aidc_data
+    relative_path: datasets/common_voice_ko/versions/ko-train-v1-20261203/common_voice_ko_recordings_train.jsonl.gz
+    expected_bytes: 8252
+    sha256: 9ae435821294781f9b7bb921e90e54c36f94e096e19d5935b193e3a88108cbd5
+    metadata:
+      record_count: 656
+  - name: train_supervisions
+    kind: lhotse-supervisions
+    root_alias: aidc_data
+    relative_path: datasets/common_voice_ko/versions/ko-train-v1-20261203/common_voice_ko_supervisions_train.jsonl.gz
+    expected_bytes: 50547
+    sha256: 9d6ee38a3b559d271e16b2407ee4355fe2f1ed068abb10de6aa9b936af872291
+    metadata:
+      record_count: 656
+      pass_count: 656
+      rows_with_hotwords: 194
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/common_voice_ko/versions/ko-train-v1-20261203/state.json
+  splits:
+    train:
+      artifacts:
+        recordings:
+        - train_recordings
+        supervisions:
+        - train_supervisions
+        preparation_state:
+        - preparation_state
+      statistics:
+        records: 656
+        duration_hours: 1.13
+        duration_basis: sum of supervision durations of the kept rows
+        source_records: 657
+        source_hours: 1.13
+        dropped_records:
+          'clean reject: bad_annotation': 1
+        rows_with_hotwords: 194
+        hotwords: 247
+        speakers: 4
+        speakers_with_6_rows_1_8s: 4
+  recipe_parameters:
+    engines:
+    - Qwen3-ASR-1.7B
+    - whisper-large-v3
+    language: ko
+    clean_pass_only: true
+    filter_rules: consensus-v9
+    duration_seconds:
+    - 0.3
+    - 30.0
+    too_short_rows: consensus-v9 passes reason too_short without an engine check; kept only when a valid engine reads the
+      label exactly (per_engine_cer 0); CV / FLEURS read prompts keep the others with custom.short_unverified = true; label-style
+      sources already need Qwen == label
+    event_annotations: bracketed event words (laughter, applause, music ...; finalize_ml.EVENT_WORDS) and music symbols removed
+      from the text; rows left with only event words dropped
+    eval_exclusion: 'ko eval sentences (ml_eval_text.eval_sentences: NFKC + lower case + no P/S/Z characters; >= 3 words)
+      and eval speakers (ml-benchmarks-20261203/eval-speakers/ko.txt)'
+    eval_isolation: 'open-audio-llm PR #175 norm; a reference counts by PR #175''s rule or chars >= 10; matches -> train_exclude_records'
+    text_filter: rows with letters outside ['CJK', 'HANGUL', 'IDEOGRAPHIC', 'LATIN'] dropped (prepare_text_ml.other_script)
+    text: 'clean input text in written form (finalize_ml.written): zero-width chars removed, no space before , ; : . ? !,
+      final . when no final . ? ! …'
+    hotwords: Qwen3.8-27B, amphiondata extract_hotword prompt, 12 rows per request, no review; kept when the word occurs in
+      the final text (NFKC substring without spaces, as AmphionEval scores it); custom.hotwords
+  provenance:
+    summary: 韩语普通识别训练 v1（清洗 + 热词）
+    dataset_family: common_voice_ko
+    preparation_status: prepared
+    owner: mingdong
+    description: 'Common Voice 24.0 韩语 train 训练版本（common_voice_ko@legacy，音频为 mp3 原件，不复制；scripts/build_manifests_ml.py）。文本是
+      CV 的朗读提示句。Qwen3-ASR-1.7B + whisper-large-v3 双引擎清洗（consensus-v9，2026-12-03 起），只用清洗通过的行。训练文本：清洗输入的原文（标点照原样），整理成书面形式但不改词：去掉零宽字符，标点前不留空格，句末没有
+      . ? ! … 时补句号（finalize_ml.written）。去掉与韩语评测句相同的行（NFKC、小写、去掉标点符号和空格后整句相同；至少 3 个词，scripts/ml_eval_text.py）、评测说话人（CV dev/test，以及
+      Zeroth-Korean 全部说话人）和含本语种文字、拉丁字母以外文字的行。清洗对超短句（reason too_short）不拿引擎核对，这里补一道：只留至少一个引擎与标注完全一致的；朗读提示句里没有引擎认得的保留并标 custom.short_unverified
+      = true（0 句）。去掉事件标注：括号里的笑声、掌声、音乐等词和 ♪ 从文本里删掉，只剩事件标注的行去掉。保留 656 句 / 1.13 h（源 657 句 / 1.13 h）。custom.hotwords 是 Qwen3.8-27B
+      标的热词（amphiondata extract_hotword 提示词，12 句一批，不复核），按 NFKC 后去空格的子串在文本里出现才保留（194 句有），custom.hotword_labeling 记标注时的文本与模型原始抽取。评测隔离检查（open-audio-llm
+      PR #175 规则，scripts/ml_eval_isolation.py）没有命中。多语种第一版（AF-302；用户 2026-12-03 确认全部来源都用，许可按原样登记）；规则、核对与质检见 run_dir README“收尾”与
+      finalize/ko/common_voice_ko.json。'
+    speaker_label: speaker 是 Common Voice client_id，真实说话人，跨句一致（CV 匿名录音每次会话会换 ID，同一人可能有多个 ID）。共 4 个标签，其中 1–8 秒的句子 ≥6 句的 4 个
+    source: common_voice_ko@legacy
+    license:
+    - cc0-1.0
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203
+    scripts:
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/ml_eval_text.py
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/clean.sh
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/prepare_text_ml.py
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/node_hotwords_ml.sh
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/label_hotwords.py
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/finalize_ml.py
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/ml_lid_probe.py
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/ml_eval_isolation.py
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/register_ml.py
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/build_manifests_ml.py
+- schema_version: dataset-catalog/2.0
+  dataset_id: fleurs_ko
+  version: ko-train-v1-20261203
+  languages:
+  - ko
+  tasks:
+  - asr
+  aliases: []
+  derived_from: fleurs_ko@legacy
+  artifacts:
+  - name: train_recordings
+    kind: lhotse-recordings
+    root_alias: aidc_data
+    relative_path: datasets/fleurs_ko/versions/ko-train-v1-20261203/fleurs_ko_recordings_train.jsonl.gz
+    expected_bytes: 26861
+    sha256: c7b9e5e088eabb578a9ca4a14a34c5a52c23c2f383553d943902ac84c53d6fbc
+    metadata:
+      record_count: 2301
+  - name: train_supervisions
+    kind: lhotse-supervisions
+    root_alias: aidc_data
+    relative_path: datasets/fleurs_ko/versions/ko-train-v1-20261203/fleurs_ko_supervisions_train.jsonl.gz
+    expected_bytes: 263805
+    sha256: d8a3b5f531ef84088a6ef2744aca4cc0f5d10060eefcd2df9dca32fdd62c0d3d
+    metadata:
+      record_count: 2301
+      pass_count: 2301
+      rows_with_hotwords: 1180
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/fleurs_ko/versions/ko-train-v1-20261203/state.json
+  splits:
+    train:
+      artifacts:
+        recordings:
+        - train_recordings
+        supervisions:
+        - train_supervisions
+        preparation_state:
+        - preparation_state
+      statistics:
+        records: 2301
+        duration_hours: 7.94
+        duration_basis: sum of supervision durations of the kept rows
+        source_records: 2306
+        source_hours: 7.96
+        dropped_records:
+          'clean reject: bad_annotation': 5
+        rows_with_hotwords: 1180
+        hotwords: 2362
+  recipe_parameters:
+    engines:
+    - Qwen3-ASR-1.7B
+    - whisper-large-v3
+    language: ko
+    clean_pass_only: true
+    filter_rules: consensus-v9
+    duration_seconds:
+    - 0.3
+    - 30.0
+    too_short_rows: consensus-v9 passes reason too_short without an engine check; kept only when a valid engine reads the
+      label exactly (per_engine_cer 0); CV / FLEURS read prompts keep the others with custom.short_unverified = true; label-style
+      sources already need Qwen == label
+    event_annotations: bracketed event words (laughter, applause, music ...; finalize_ml.EVENT_WORDS) and music symbols removed
+      from the text; rows left with only event words dropped
+    eval_exclusion: 'ko eval sentences (ml_eval_text.eval_sentences: NFKC + lower case + no P/S/Z characters; >= 3 words)
+      and eval speakers (ml-benchmarks-20261203/eval-speakers/ko.txt)'
+    eval_isolation: 'open-audio-llm PR #175 norm; a reference counts by PR #175''s rule or chars >= 10; matches -> train_exclude_records'
+    text_filter: rows with letters outside ['CJK', 'HANGUL', 'IDEOGRAPHIC', 'LATIN'] dropped (prepare_text_ml.other_script)
+    text: 'clean input text in written form (finalize_ml.written): zero-width chars removed, no space before , ; : . ? !,
+      final . when no final . ? ! …'
+    hotwords: Qwen3.8-27B, amphiondata extract_hotword prompt, 12 rows per request, no review; kept when the word occurs in
+      the final text (NFKC substring without spaces, as AmphionEval scores it); custom.hotwords
+  provenance:
+    summary: 韩语普通识别训练 v1（清洗 + 热词）
+    dataset_family: fleurs_ko
+    preparation_status: prepared
+    owner: mingdong
+    description: 'FLEURS ko_kr train 训练版本（fleurs_ko@legacy，朗读维基句，音频不复制；scripts/build_manifests_ml.py）。文本是原始转写。Qwen3-ASR-1.7B
+      + whisper-large-v3 双引擎清洗（consensus-v9，2026-12-03 起），只用清洗通过的行。训练文本：清洗输入的原文（标点照原样），整理成书面形式但不改词：去掉零宽字符，标点前不留空格，句末没有 . ?
+      ! … 时补句号（finalize_ml.written）。去掉与韩语评测句相同的行（NFKC、小写、去掉标点符号和空格后整句相同；至少 3 个词，scripts/ml_eval_text.py）、评测说话人（CV dev/test，以及
+      Zeroth-Korean 全部说话人）和含本语种文字、拉丁字母以外文字的行。清洗对超短句（reason too_short）不拿引擎核对，这里补一道：只留至少一个引擎与标注完全一致的；朗读提示句里没有引擎认得的保留并标 custom.short_unverified
+      = true（0 句）。去掉事件标注：括号里的笑声、掌声、音乐等词和 ♪ 从文本里删掉，只剩事件标注的行去掉。保留 2,301 句 / 7.94 h（源 2,306 句 / 7.96 h）。custom.hotwords 是 Qwen3.8-27B
+      标的热词（amphiondata extract_hotword 提示词，12 句一批，不复核），按 NFKC 后去空格的子串在文本里出现才保留（1,180 句有），custom.hotword_labeling 记标注时的文本与模型原始抽取。评测隔离检查（open-audio-llm
+      PR #175 规则，scripts/ml_eval_isolation.py）没有命中。多语种第一版（AF-302；用户 2026-12-03 确认全部来源都用，许可按原样登记）；规则、核对与质检见 run_dir README“收尾”与
+      finalize/ko/fleurs_ko.json。'
+    speaker_label: 没有说话人标签（speaker 为空）
+    source: fleurs_ko@legacy
+    license:
+    - cc-by-4.0
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203
+    scripts:
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/ml_eval_text.py
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/clean.sh
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/prepare_text_ml.py
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/node_hotwords_ml.sh
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/label_hotwords.py
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/finalize_ml.py
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/ml_lid_probe.py
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/ml_eval_isolation.py
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/register_ml.py
+    - /workspace/workspace/mingdong/data/amphiondata/ml-train-20261203/scripts/build_manifests_ml.py
