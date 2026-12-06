@@ -349,3 +349,158 @@
     - babble_noise_train@v2-20261024:zh
     - babble_noise_train@v2-20261024:en
     run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-ts-train-20261203
+- schema_version: dataset-catalog/2.0
+  dataset_id: asr_babble_speech_pool
+  version: ru-v1-20261203
+  languages:
+  - ru
+  tasks:
+  - asr
+  aliases: []
+  artifacts:
+  - name: ru-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/asr_babble_speech_pool/versions/ru-v1-20261203/records_ru.jsonl.gz
+    expected_bytes: 2176660
+    sha256: 134de646c26f666f3bc31365fdbf7050b3099133d52e1db440847ad1c1f5c928
+    metadata:
+      record_count: 12000
+  - name: ru-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/asr_babble_speech_pool/versions/ru-v1-20261203/audio_index_ru.jsonl.gz
+    expected_bytes: 165964
+    sha256: 8fe1240a77af63eb8acc9dbb181db0d5d147231d924a6e79b7b11c12fe3fbdb8
+    metadata:
+      record_count: 12000
+  splits:
+    ru:
+      artifacts:
+        records:
+        - ru-records
+        audio_index:
+        - ru-audio-index
+      task: asr
+      statistics:
+        records: 12000
+        duration_hours: 33.86
+        duration_basis: clip duration (segment span, or the whole file)
+  provenance:
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-12-03'
+    description: '俄语普通 ASR 的语句，前后和下方叠加房间背景人声（对应阿语 ar-v1-20261129，同一渲染参数）：每条的目标是 common_voice_ru@ru-train-v1-20261203 train
+      的一句话（1–15 s，训练文本），前后各有 0–5 s 背景人声，语句下方的 SNR 为 0–20 dB。80% 用俄语背景人声（babble_noise_train@ru-v1-20261203），其余 2,366 条随机用中文或英文的（v2-20261024）。已剔除与俄语评测句相同的目标（含
+      asr_babble_bench@ru-v1-20261203 的目标句）。评测隔离（ts_eval_isolation.py，open-audio-llm PR #175 的规范化，参考句同 ml-train-20261203）没有命中。共
+      12,000 条 / 33.86 h。脚本 scripts/ts_robust/build_babble_speech_pool.py --languages ru。'
+    sources:
+    - common_voice_ru@ru-train-v1-20261203:train
+    - babble_noise_train@ru-v1-20261203:ru
+    - babble_noise_train@v2-20261024:zh
+    - babble_noise_train@v2-20261024:en
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-ts-train-20261203
+- schema_version: dataset-catalog/2.0
+  dataset_id: asr_babble_speech_pool
+  version: ja-v1-20261203
+  languages:
+  - ja
+  tasks:
+  - asr
+  aliases: []
+  artifacts:
+  - name: ja-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/asr_babble_speech_pool/versions/ja-v1-20261203/records_ja.jsonl.gz
+    expected_bytes: 1930268
+    sha256: 28a4b88b7431bb978d5cd134ff590eb0accffba9d04a7bde6e2ed4e9c29b6b99
+    metadata:
+      record_count: 12000
+  - name: ja-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/asr_babble_speech_pool/versions/ja-v1-20261203/audio_index_ja.jsonl.gz
+    expected_bytes: 165790
+    sha256: 150d508dcc28d3fda8bc59a8faac7d4538aeba6e601eeebb70fc883d145019be
+    metadata:
+      record_count: 12000
+  splits:
+    ja:
+      artifacts:
+        records:
+        - ja-records
+        audio_index:
+        - ja-audio-index
+      task: asr
+      statistics:
+        records: 12000
+        duration_hours: 31.98
+        duration_basis: clip duration (segment span, or the whole file)
+  provenance:
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-12-03'
+    description: '日语普通 ASR 的语句，前后和下方叠加房间背景人声（对应阿语 ar-v1-20261129，同一渲染参数）：每条的目标是 common_voice_ja@ja-train-v1-20261203 train
+      的一句话（1–15 s，训练文本），前后各有 0–5 s 背景人声，语句下方的 SNR 为 0–20 dB。80% 用日语背景人声（babble_noise_train@ja-v1-20261203），其余 2,437 条随机用中文或英文的（v2-20261024）。已剔除与日语评测句相同的目标（含
+      asr_babble_bench@ja-v1-20261203 的目标句）。评测隔离（ts_eval_isolation.py，open-audio-llm PR #175 的规范化，参考句同 ml-train-20261203）没有命中。共
+      12,000 条 / 31.98 h。脚本 scripts/ts_robust/build_babble_speech_pool.py --languages ja。'
+    sources:
+    - common_voice_ja@ja-train-v1-20261203:train
+    - babble_noise_train@ja-v1-20261203:ja
+    - babble_noise_train@v2-20261024:zh
+    - babble_noise_train@v2-20261024:en
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-ts-train-20261203
+- schema_version: dataset-catalog/2.0
+  dataset_id: asr_babble_speech_pool
+  version: ko-v1-20261203
+  languages:
+  - ko
+  tasks:
+  - asr
+  aliases: []
+  artifacts:
+  - name: ko-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/asr_babble_speech_pool/versions/ko-v1-20261203/records_ko.jsonl.gz
+    expected_bytes: 1882474
+    sha256: 04b94af35d3d276af555dce68b5d46a3a3be2b44cbbb132746660358c49265fa
+    metadata:
+      record_count: 12000
+  - name: ko-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/asr_babble_speech_pool/versions/ko-v1-20261203/audio_index_ko.jsonl.gz
+    expected_bytes: 166424
+    sha256: 0e7c66c2566b750163bf83c694b1110b4696c28dfd860cc4de8fc19f1bfabe0d
+    metadata:
+      record_count: 12000
+  splits:
+    ko:
+      artifacts:
+        records:
+        - ko-records
+        audio_index:
+        - ko-audio-index
+      task: asr
+      statistics:
+        records: 12000
+        duration_hours: 29.54
+        duration_basis: clip duration (segment span, or the whole file)
+  provenance:
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-12-03'
+    description: '韩语普通 ASR 的语句，前后和下方叠加房间背景人声（对应阿语 ar-v1-20261129，同一渲染参数）：每条的目标是 common_voice_ko@ko-train-v1-20261203 与 emilia2@ko-train-v1-20261203（CV
+      ko train 太少） train 的一句话（1–15 s，训练文本），前后各有 0–5 s 背景人声，语句下方的 SNR 为 0–20 dB。80% 用韩语背景人声（babble_noise_train@ko-v1-20261203），其余
+      2,407 条随机用中文或英文的（v2-20261024）。已剔除与韩语评测句相同的目标（含 asr_babble_bench@ko-v1-20261203 的目标句）。评测隔离（ts_eval_isolation.py，open-audio-llm
+      PR #175 的规范化，参考句同 ml-train-20261203）没有命中。共 12,000 条 / 29.54 h。脚本 scripts/ts_robust/build_babble_speech_pool.py --languages
+      ko。'
+    sources:
+    - common_voice_ko@ko-train-v1-20261203:train
+    - emilia2@ko-train-v1-20261203:train
+    - babble_noise_train@ko-v1-20261203:ko
+    - babble_noise_train@v2-20261024:zh
+    - babble_noise_train@v2-20261024:en
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-ts-train-20261203
