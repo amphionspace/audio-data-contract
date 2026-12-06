@@ -660,3 +660,53 @@
     - emilia2@ko-train-v1-20261203:train
     - emilia@ko-train-v1-20261203:train
     - emilia_yodas@ko-train-v1-20261203:train
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_interference_pool
+  version: th-v1-20261203
+  languages:
+  - th
+  tasks:
+  - ts_asr_interference
+  aliases: []
+  artifacts:
+  - name: th-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_interference_pool/versions/th-v1-20261203/records_th.jsonl.gz
+    expected_bytes: 1102043
+    sha256: 4e1784fb3af7db4b3096e23abc159dcc48b06874159205b3d76bfc5586c90f6e
+    metadata:
+      record_count: 26500
+  - name: th-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_interference_pool/versions/th-v1-20261203/audio_index_th.jsonl.gz
+    expected_bytes: 707389
+    sha256: a31ee39f0eefb99eac7e4d6813e98d81fc758f10e8ff8623c55390bae79e87f5
+    metadata:
+      record_count: 26500
+  splits:
+    th:
+      artifacts:
+        records:
+        - th-records
+        audio_index:
+        - th-audio-index
+      task: ts_asr_interference
+      statistics:
+        records: 26500
+        duration_hours: 25.1
+        duration_basis: clip duration (segment span, or the whole file)
+  provenance:
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-12-03'
+    description: 泰语干扰人素材池（对应阿语 ar-v1-20261129，同一构建脚本与质量门槛）：Emilia2 另一侧标签 8,000 条 / 6.1 h（3,165 组），Common Voice th train 非目标说话人
+      6,500 条 / 7.6 h（124 组），GigaSpeech 2 th（按视频分组） 12,000 条 / 11.4 h（11,055 组）。CV 声音约占 25%。泰语 TS 目标（ts_scene_pool th-*-20261203、th-1spk-v1-20261203）是
+      ts_scene_pool/source/th-voice-identities-20261203 对半分的目标侧：这里的 Emilia2 与 CV 只取另一侧（不含目标侧标签和与评测说话人相像而剔除的标签），并逐条声纹核对（ERes2NetV2）：与任一目标声音余弦
+      ≥0.7、与泰语评测说话人余弦 ≥0.8 的片段丢掉（没有说话人标签的来源同样核对），每条记 target_cosine_max / eval_cosine_max。训练版本已剔除泰语评测集说话人与评测句。评测隔离（ts_eval_isolation.py）命中
+      0 条。共 26,500 条 / 25.1 h。生成脚本 scripts/ts_robust/build_interference_pool.py --languages th --version th-v1-20261203 --voice-check。
+    sources:
+    - common_voice_th@th-train-v1-20261203:train
+    - emilia2@th-train-v1-20261203:train
+    - gigaspeech2_th@th-train-v1-20261203:train

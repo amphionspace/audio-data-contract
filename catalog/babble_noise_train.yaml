@@ -392,3 +392,39 @@
     - emilia2@ja-train-v1-20261203:train
     - sim_rir_slr28@legacy-20260804:all
     description: 训练用日语房间背景人声（babble）：与 v2-20261024、es/pt/ar 各版同一渲染函数与参数（30 秒、16–24 人同时说话、SLR28 中/大模拟房间），说话人取自 common_voice_ja 与 emilia2 @ja-train-v1-20261203 train（这两个版本已去掉日语评测集说话人；与日语评测集 asr_babble_bench@ja-v1-20261203 的背景人声说话人零重叠，构建时检查），并去掉声音像评测说话人的标签（ts_scene_pool/source/ja-voice-identities-20261203 identities.json 的 drop，余弦 ≥ 0.8；--exclude-speakers）。只有 ja 划分；用作普通 ASR 空目标片段（ts_nonspeech_pool@ja-babble-20261203）和背景人声语音池（asr_babble_speech_pool@ja-v1-20261203）的来源。脚本 scripts/ts_robust/build_babble_noise_room.py --languages ja。
+- schema_version: dataset-catalog/2.0
+  dataset_id: babble_noise_train
+  version: th-v1-20261203
+  languages:
+  - th
+  tasks:
+  - noise
+  aliases: []
+  artifacts:
+  - name: th-recordings
+    kind: lhotse-recordings
+    root_alias: aidc_data
+    relative_path: datasets/babble_noise_train/source/th-v1-20261203/recordings/babble_th_recordings.jsonl.gz
+    expected_bytes: 18808
+    sha256: 610fbd2066a3e5c9171e9f577cc2a98dede8ee42f13ab164829577ff604005fd
+    metadata:
+      record_count: 3000
+  splits:
+    th:
+      artifacts:
+        recordings:
+        - th-recordings
+      task: noise
+      statistics:
+        records: 3000
+        duration_hours: 25.0
+        talkers_in_pool: 12980
+  provenance:
+    status: complete
+    synthetic: full
+    snapshot_date: '20261203'
+    sources:
+    - common_voice_th@th-train-v1-20261203:train
+    - emilia2@th-train-v1-20261203:train
+    - sim_rir_slr28@legacy-20260804:all
+    description: 训练用泰语房间背景人声（babble）：与 v2-20261024、es/pt/ar 各版同一渲染函数与参数（30 秒、16–24 人同时说话、SLR28 中/大模拟房间），说话人取自 common_voice_th 与 emilia2 @th-train-v1-20261203 train（这两个版本已去掉泰语评测集说话人；与泰语评测集 asr_babble_bench@th-v1-20261203 的背景人声说话人零重叠，构建时检查），并去掉声音像评测说话人的标签（ts_scene_pool/source/th-voice-identities-20261203 identities.json 的 drop，余弦 ≥ 0.8；--exclude-speakers）。只有 th 划分；用作普通 ASR 空目标片段（ts_nonspeech_pool@th-babble-20261203）和背景人声语音池（asr_babble_speech_pool@th-v1-20261203）的来源。脚本 scripts/ts_robust/build_babble_noise_room.py --languages th。
