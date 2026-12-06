@@ -23,6 +23,7 @@ import argparse
 import gzip
 import json
 import math
+import os
 import random
 from collections import defaultdict
 from concurrent.futures import ProcessPoolExecutor
@@ -33,7 +34,7 @@ import numpy as np
 from audio_data_contract import load_catalog, resolve_split
 from audio_data_contract.roots import load_roots
 
-CATALOG = "/workspace/data/registry/catalog"
+CATALOG = os.environ.get("ADC_CATALOG", "/workspace/data/registry/catalog")
 ROOTS = "/workspace/data/registry/roots.json"
 ROOT_ALIAS = "aidc_data"
 DATASET_ID, VERSION, SPLIT = "ts_nonspeech_pool", "v1-20261016", "all"
@@ -57,6 +58,9 @@ SOURCES = {
     "babble-ar": [("babble_noise_train", "ar-v1-20261129", "ar", 12000, 40)],
     # Portuguese v2 (version pt-babble-v2-20261129): the same from the second Portuguese training babble.
     "babble-pt-v2": [("babble_noise_train", "pt-v2-20261129", "pt", 12000, 40)],
+    # ru / ja / ko / id / th (version <lang>-babble-20261203): the same from each language's training babble.
+    **{f"babble-{language}": [("babble_noise_train", f"{language}-v1-20261203", language, 12000, 40)]
+       for language in ("ru", "ja", "ko", "id", "th")},
 }
 
 
@@ -89,12 +93,14 @@ def main():
     parser.add_argument("--workers", type=int, default=16)
     parser.add_argument("--source", choices=sorted(SOURCES), default="musan")
     parser.add_argument("--version", default=VERSION)
+    parser.add_argument("--scale", type=float, default=1.0, help="fraction of each source count (smoke tests)")
     args = parser.parse_args()
     catalog, roots = load_catalog(CATALOG), load_roots(ROOTS)
     root = Path(roots[ROOT_ALIAS])
     args.output_dir.mkdir(parents=True, exist_ok=True)
     records, index_rows, report = [], {}, {}
     for dataset, version, split, count, per_file in SOURCES[args.source]:
+        count = max(1, int(count * args.scale))
         rng = random.Random(f"{SEED}:{dataset}:{split}")
         files = [r for path in resolve_split(catalog, dataset, version, split, "recordings", roots)
                  for r in lines(path) if r["duration"] >= MIN_SECONDS]
