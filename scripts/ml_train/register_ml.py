@@ -49,7 +49,7 @@ TEXT_RULE = {
     "id": "清洗输入的原文（标点、大小写照原样），整理成书面形式但不改词：去掉零宽字符，标点前不留空格，首字母大写，句末没有 . ? ! … 时补句号",
     "ko": "清洗输入的原文（标点照原样），整理成书面形式但不改词：去掉零宽字符，标点前不留空格，句末没有 . ? ! … 时补句号",
     "ja": "清洗输入的原文（标点照原样），整理成书面形式但不改词：去掉零宽字符，句末没有 。？！…（及半角 ? ! .）时补「。」（句末的逗号类先去掉）",
-    "th": "清洗输入的原文，只去掉零宽字符、合并空格；泰文句末不用标点，所以不补句号",
+    "th": "清洗输入的原文，只去掉零宽字符、合并空格；元音 ำ 统一写成单个字符 U+0E33（原文常拆成 U+0E4D + U+0E32，中间可夹声调符号，prepare_text_ml.th_canon）；泰文句末不用标点，所以不补句号",
 }
 TEXT_RULE_EN = {
     "ru": "clean input text in written form (finalize_ml.written): zero-width chars removed, no space before , ; : . ? !, first "
@@ -58,7 +58,7 @@ TEXT_RULE_EN = {
                               ", ; : . ? !, final . when no final . ? ! …",
     "ja": "clean input text in written form (finalize_ml.written): zero-width chars removed, final 。 when no final 。．.？?！!…‥ "
           "(trailing 、，,;；:： dropped first)",
-    "th": "clean input text, zero-width chars removed and spaces collapsed; no final mark (Thai has none)",
+    "th": "clean input text, zero-width chars removed and spaces collapsed; SARA AM written as U+0E33 (decomposed U+0E4D [tone] U+0E32 recomposed, prepare_text_ml.th_canon); no final mark (Thai has none)",
 }
 
 
@@ -92,7 +92,8 @@ def head(lang, source, rep):
                 f"清洗拒掉 {sum(v for k, v in c.items() if k.startswith('dropped: clean reject')):,} 行，主要是字幕与语音对不上。")
     label = (f"原标注小写、没有标点{'、数字写成词' if source.startswith('gigaspeech2') else ''}，不是书面文本："
              "只留 Qwen3-ASR-1.7B 输出与标注按清洗规整后完全一致的行（per_engine_cer 0），文本用 Qwen 的书面输出（有标点和大小写），"
-             f"原标注存 custom.label_text（未保留 {c.get('dropped: qwen differs from label', 0):,} 行，以后需要时可按 Qwen CER 放宽补回）。")
+             + ("泰语另认一种一致：NFKC、小写、泰文数字转阿拉伯数字、去掉标点空格后两边相同（prepare_text_ml.th_same）。GigaSpeech 2 原标注把 ำ 拆成两个字符，清洗的规整不合并，含 ำ 的句子几乎都被判不一致；12-06 加这条后多保留约 89.5 万行。" if lang == "th" else "")
+             + f"原标注存 custom.label_text（未保留 {c.get('dropped: qwen differs from label', 0):,} 行，以后需要时可按 Qwen CER 放宽补回）。")
     if source == "rulibrispeech_ru":
         return "RuLibriSpeech train 训练版本（俄语有声书朗读，rulibrispeech_ru@legacy，音频不复制；scripts/build_manifests_ml.py）。" + label
     if source == "gigaspeech2_id":
@@ -204,8 +205,8 @@ def entry(lang, source, fin, iso, catalog, run, root):
                                 "matches -> train_exclude_records",
               "text_filter": f"rows with letters outside {sorted(SCRIPTS[lang])} dropped (prepare_text_ml.other_script)",
               "text": TEXT_RULE_EN[lang] if source not in LABEL_STYLE else
-                      "Qwen3-ASR-1.7B written output where it equals the label after the clean normalisation (per_engine_cer 0); "
-                      + TEXT_RULE_EN[lang],
+                      "Qwen3-ASR-1.7B written output where it equals the label after the clean normalisation (per_engine_cer 0)"
+                      + ("; th also when equal after NFKC, lower case, Thai digits as ASCII, no P/Z/C characters (prepare_text_ml.th_same)" if lang == "th" else "") + "; " + TEXT_RULE_EN[lang],
               "hotwords": "Qwen3.8-27B, amphiondata extract_hotword prompt, 12 rows per request, no review; kept when the word "
                           f"occurs in the final text ({'NFKC substring without spaces' if lang in ('ja', 'ko', 'th') else 'whole word, case-insensitive'}, "
                           "as AmphionEval scores it); custom.hotwords"}
