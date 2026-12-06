@@ -296,3 +296,56 @@
     - babble_noise_train@v2-20261024:zh
     - babble_noise_train@v2-20261024:en
     run_dir: /workspace/workspace/mingdong/data/amphiondata/pt-ts-v2-20261129
+- schema_version: dataset-catalog/2.0
+  dataset_id: asr_babble_speech_pool
+  version: id-v1-20261203
+  languages:
+  - id
+  tasks:
+  - asr
+  aliases: []
+  artifacts:
+  - name: id-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/asr_babble_speech_pool/versions/id-v1-20261203/records_id.jsonl.gz
+    expected_bytes: 1167504
+    sha256: d47b9227e83d63cc9e82d4769467aff52c92582550622414c879228a543ed895
+    metadata:
+      record_count: 12000
+  - name: id-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/asr_babble_speech_pool/versions/id-v1-20261203/audio_index_id.jsonl.gz
+    expected_bytes: 172871
+    sha256: 1d09bc114bb030afae260d3a405bd46c91ee779ee3ccafe3c0dae61d6245557f
+    metadata:
+      record_count: 12000
+  splits:
+    id:
+      artifacts:
+        records:
+        - id-records
+        audio_index:
+        - id-audio-index
+      task: asr
+      statistics:
+        records: 12000
+        duration_hours: 28.5
+        duration_basis: clip duration (segment span, or the whole file)
+  provenance:
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-12-03'
+    description: '印尼语普通 ASR 的语句，前后和下方叠加房间背景人声（对应阿语 ar-v1-20261129，同一渲染参数）：每条的目标是 common_voice_id@id-train-v1-20261203 与 gigaspeech2_id@id-train-v1-20261203（CV
+      id train 太少） train 的一句话（1–15 s，训练文本），前后各有 0–5 s 背景人声，语句下方的 SNR 为 0–20 dB。80% 用印尼语背景人声（babble_noise_train@id-v1-20261203），其余
+      2,412 条随机用中文或英文的（v2-20261024）。已剔除与印尼语评测句相同的目标（含 asr_babble_bench@id-v1-20261203 的目标句）。评测隔离（ts_eval_isolation.py，open-audio-llm
+      PR #175 的规范化，参考句同 ml-train-20261203）没有命中。共 12,000 条 / 28.5 h。脚本 scripts/ts_robust/build_babble_speech_pool.py --languages
+      id。'
+    sources:
+    - common_voice_id@id-train-v1-20261203:train
+    - gigaspeech2_id@id-train-v1-20261203:train
+    - babble_noise_train@id-v1-20261203:id
+    - babble_noise_train@v2-20261024:zh
+    - babble_noise_train@v2-20261024:en
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ml-ts-train-20261203
