@@ -2655,12 +2655,13 @@ WenetSpeech L 中的 YouTube 部分
 
 带房间背景人声的中英 ASR 训练句
 
-语言：ar、en、es、pt、zh · 任务：语音识别
+语言：ar、en、es、id、pt、zh · 任务：语音识别
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [asr_babble_speech_pool@ar-v1-20261129](../../catalog/asr_babble_speech_pool.yaml#L186) | 30.4 | 已登记 | 没有 |
 | [asr_babble_speech_pool@es-v1-20261110-final-v1-20261120](../../catalog/text_final_v1_es.yaml#L3) | 33.8 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/asr_babble_speech_pool/` |
+| [asr_babble_speech_pool@id-v1-20261203](../../catalog/asr_babble_speech_pool.yaml#L299) | 28.5 | 已登记 | 没有 |
 | [asr_babble_speech_pool@pt-v1-20261117](../../catalog/asr_babble_speech_pool.yaml#L138) | 30.3 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/asr_babble_speech_pool/` |
 | [asr_babble_speech_pool@pt-v2-20261129](../../catalog/asr_babble_speech_pool.yaml#L247) | 30.3 | 已登记 | 没有 |
 | [asr_babble_speech_pool@v1-20261024](../../catalog/asr_babble_speech_pool.yaml#L1) | 85.5 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/asr_babble_speech_pool/` |
@@ -2668,6 +2669,7 @@ WenetSpeech L 中的 YouTube 部分
 
 - `asr_babble_speech_pool@ar-v1-20261129`：阿拉伯语普通 ASR 的语句，前后和下方叠加房间背景人声（对应葡语 pt-v1-20261117、西语 es-v1-20261110，同一渲染参数）：每条的目标是 common_voice_ar@ar-train-v1-20261128 train 的一句话（1–15 s，训练文本 ar-v1），前后各有 0–5 s 背景人声，语句下方的 SNR 为 0–20 dB。79% 用阿语背景人声（babble_noise_train@ar-v1-20261129），其余 2,477 条随机用中文或英文的（v2-20261024）。已剔除与阿语测试集句子相同的目标（含 asr_babble_bench@ar-v1-20261127 的目标句）。评测隔离（ts_eval_isolation.py，规则同阿语训练版本：open-audio-llm PR #175）另命中 2 条，名单为 train_exclude_records（训练时作 exclude_records，记录保留）。共 12,000 条 / 30.37 h。脚本 scripts/ts_robust/build_babble_speech_pool.py --languages ar
 - `asr_babble_speech_pool@es-v1-20261110-final-v1-20261120`：asr_babble_speech_pool@es-v1-20261110 的西语训练文本终版，按 audio-data-contract docs/reference/training-text.md（v1，西语 es-v1） 规整，替代原版本：单字母词旧写法 á/é/ó 改为 a/e/o（es-2）2 条。同一行里的场景文本、热词标注文本和热词列表一起改；其余字段、录音清单和音频照旧，引用原版本的产物
+- `asr_babble_speech_pool@id-v1-20261203`：印尼语普通 ASR 的语句，前后和下方叠加房间背景人声（对应阿语 ar-v1-20261129，同一渲染参数）：每条的目标是 common_voice_id@id-train-v1-20261203 与 gigaspeech2_id@id-train-v1-20261203（CV id train 太少） train 的一句话（1–15 s，训练文本），前后各有 0–5 s 背景人声，语句下方的 SNR 为 0–20 dB。80% 用印尼语背景人声（babble_noise_train@id-v1-20261203），其余 2,412 条随机用中文或英文的（v2-20261024）。已剔除与印尼语评测句相同的目标（含 asr_babble_bench@id-v1-20261203 的目标句）。评测隔离（ts_eval_isolation.py，open-audio-llm PR #175 的规范化，参考句同 ml-train-20261203）没有命中。共 12,000 条 / 28.5 h。脚本 scripts/ts_robust/build_babble_speech_pool.py --languages id
 - `asr_babble_speech_pool@pt-v1-20261117`：葡萄牙语普通 ASR 的语句，前后和下方叠加房间背景人声（对应西语 es-v1-20261110、中英 v1-20261024，同一渲染参数）：每条的目标是 common_voice_pt@pt-train-v1-20261117 train 的一句话（1–15 s，书面文本），前后各有 0–5 s 背景人声，语句下方的 SNR 为 0–20 dB。80% 用葡语背景人声（babble_noise_train@pt-v1-20261117），其余 20%（2,398 条）随机用中文或英文的（v2-20261024）。已剔除与葡语测试集句子相同的目标（含 asr_babble_bench@pt-v1-20261117 的目标句）。共 12,000 条 / 30.3 h。脚本 scripts/ts_robust/build_babble_speech_pool.py --languages pt
 - `asr_babble_speech_pool@pt-v2-20261129`：葡萄牙语普通 ASR 的语句，前后和下方叠加房间背景人声，第二版（同 pt-v1-20261117 的目标与渲染参数，换用 babble_noise_train@pt-v2-20261129）：每条的目标是 common_voice_pt@pt-train-v1-20261117 train 的一句话（1–15 s，书面文本），前后各有 0–5 s 背景人声，语句下方的 SNR 为 0–20 dB。80% 用葡语背景人声（babble_noise_train@pt-v2-20261129：说话人含 Emilia2 pt，去掉声音像评测说话人的 CV pt ID），其余 2,398 条随机用中文或英文的（v2-20261024）。已剔除与葡语测试集句子相同的目标（含 asr_babble_bench@pt-v1-20261117 的目标句）。评测隔离（ts_eval_isolation.py，规则同 pt-train-v2：open-audio-llm PR #175，6 词及以上的评测参考句，目标或其中一句相同）没有命中。共 12,000 条 / 30.28 h。pt-v1-20261117 不变。脚本 scripts/ts_robust/build_babble_speech_pool.py --version pt-v2-20261129 --languages pt
 - `asr_babble_speech_pool@v1-20261024`：普通 ASR 语音前后和说话时都有房间背景人声（babble）：每条是一句训练划分的话（中文 AISHELL-2、KeSpeech train，英文 LibriSpeech train；1–15 秒，剔除与 asr_babble_bench 目标句同文本的句子），前后各 0–5 秒背景人声，说话时背景人声信噪比 0–20 dB（在说话区间内计算），语音电平 −35 到 −18 dBFS，加 −65 到 −55 dBFS 的白/粉红噪声底；背景人声取自 babble_noise_train@v2-20261024（80% 同语言，不用该说话人在其中说话的片段）。目标为该句原文。与 ts_nonspeech_pool@babble-20261024（只有背景人声、目标为空）配对使用，教模型背景人声中间的话照常转写。中英文各 12,000 条。脚本 scripts/ts_robust/build_babble_speech_pool.py
@@ -3688,7 +3690,7 @@ Open ASR 榜公开测试集的 HF 快照
 
 非人声与背景人声的空输出训练片段
 
-语言：ar、en、es、pt、zh · 任务：语音识别
+语言：ar、en、es、id、pt、zh · 任务：语音识别
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
@@ -3698,6 +3700,7 @@ Open ASR 榜公开测试集的 HF 快照
 | [ts_nonspeech_pool@env-20261101](../../catalog/ts_nonspeech_pool.yaml#L116) | 22.6 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_nonspeech_pool/` |
 | [ts_nonspeech_pool@es-babble-20261110](../../catalog/ts_nonspeech_pool.yaml#L178) | 18.8 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_nonspeech_pool/` |
 | [ts_nonspeech_pool@events-fsd50k-20261205](../../catalog/ts_nonspeech_pool.yaml#L359) | 3.7 | 已登记 | 没有 |
+| [ts_nonspeech_pool@id-babble-20261203](../../catalog/ts_nonspeech_pool.yaml#L431) | 19.2 | 已登记 | 没有 |
 | [ts_nonspeech_pool@pt-babble-20261117](../../catalog/ts_nonspeech_pool.yaml#L221) | 19.2 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_nonspeech_pool/` |
 | [ts_nonspeech_pool@pt-babble-v2-20261129](../../catalog/ts_nonspeech_pool.yaml#L312) | 19.2 | 已登记 | 没有 |
 | [ts_nonspeech_pool@v1-20261016](../../catalog/ts_nonspeech_pool.yaml#L1) | 65.7 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_nonspeech_pool/` |
@@ -3709,6 +3712,7 @@ Open ASR 榜公开测试集的 HF 快照
 - `ts_nonspeech_pool@env-20261101`：GRPO 非人声挖掘候选：配方空输出池之外的环境声与音乐片段（0.3–26 s，对数均匀，受源文件长度限制），目标为空，电平在训练时按数据源配置随机。来源 FSD50K dev 的 train 部分（去人声标签）9,000、DNS5 AudioSet 5,000、DNS5 Freesound 2,500、RealMAN train 纯噪声（CH0）3,000、真实会议室底噪 1,000；不用评测集用的 FSD50K eval、DEMAND、audioset_road_traffic。所有片段过 Silero VAD 和 SenseVoiceSmall，检出语音或写出 2 个及以上字词的隔离。只是候选：挖掘阶段用 10.28 采样后只留会编字的片段。脚本 scripts/grpo_candidates/nonspeech.py
 - `ts_nonspeech_pool@es-babble-20261110`：西班牙语普通 ASR 的背景人声空输出训练数据（对应 babble-20261024 的 zh / en）：babble_noise_train@es-v1-20261110 的房间背景人声（16–24 人、听不出某一个人说的内容）片段 0.3–26 s（对数均匀），12,000 条，目标为空，语言 es。电平在训练时按数据源配置随机。脚本 scripts/ts_robust/build_nonspeech_pool.py --source babble-es
 - `ts_nonspeech_pool@events-fsd50k-20261205`：人声事件的空输出训练片段（交付线第八轮，按 12-04 "没人说话"规范：笑声、掌声、咳嗽、人群喊叫等为空，听得清的字词要写出来）。来源 FSD50K dev 中 ground truth 划分为 train 的片段，至少带一个事件标签（笑、咯咯笑、轻笑、鼓掌、拍手、欢呼、人群、嘈杂人声、人群活动、咳嗽、喷嚏、呼吸、叹气、倒吸气、打嗝、哭泣、尖叫、喊、嚷、打响指、呼吸音），不带说话、唱歌、耳语标签；许可只取 CC0（1,150 条）和 CC-BY-3.0（1,440 条，署名见各记录 metadata.license 与 FSD50K 元数据），不用 CC-BY-NC 和 Sampling+；整段，超过 26 s 的取前 26 s。全部 2,758 段经 Qwen3-ASR-1.7B 和 FireRedASR2-AED 转写，168 段有字词的不收（quarantine.jsonl.gz，带 rule 字段）：A 133 段，两个引擎去空格后一致、较长一方 2 个词以上；B 16 段，Qwen 判为中英以外语种且写出 2 个词以上（FireRed 只能核对中英文）；C 19 段，登记方抽查名单中其余条目。两个引擎都只写出笑声字（哈 / 呵 / 嘿 / ha）的保留为空目标。留下 2,590 条 / 3.71 h，目标为空，语言字段 en。不用评测集用的 FSD50K eval 划分（asr_babble_bench、ts-asr-benchmark 各语种噪声集、police_scene_bench 都只用 eval）；目标为空，同句检查不适用。时长按毫秒取整，1,186 条比文件末尾多出不到 0.5 ms。与 env-20261101 的 FSD50K 部分标签互斥（那边去掉了这些人声事件标签）
+- `ts_nonspeech_pool@id-babble-20261203`：印尼语普通 ASR 的背景人声空输出训练数据（对应阿语 ar-babble-20261129）：取 babble_noise_train@id-v1-20261203 的房间背景人声（16–24 人同时说话，听不出某一个人说的内容）片段，时长 0.3–26 s（对数均匀），共 12,000 条 / 19.19 h，目标为空，语言 id。电平在训练时按数据源配置随机。脚本 scripts/ts_robust/build_nonspeech_pool.py --source babble-id
 - `ts_nonspeech_pool@pt-babble-20261117`：葡萄牙语普通 ASR 的背景人声空输出训练数据（对应西语 es-babble-20261110、中英 babble-20261024）：取 babble_noise_train@pt-v1-20261117 的房间背景人声（16–24 人同时说话，听不出某一个人说的内容）片段，时长 0.3–26 s（对数均匀），共 12,000 条 / 19.2 h，目标为空，语言 pt。电平在训练时按数据源配置随机。脚本 scripts/ts_robust/build_nonspeech_pool.py --source babble-pt
 - `ts_nonspeech_pool@pt-babble-v2-20261129`：葡萄牙语普通 ASR 的背景人声空输出训练数据第二版（同 pt-babble-20261117、阿语 ar-babble-20261129）：取 babble_noise_train@pt-v2-20261129 的房间背景人声（16–24 人同时说话，听不出某一个人说的内容；说话人含 Emilia2 pt，去掉声音像评测说话人的 CV pt ID）片段，时长 0.3–26 s（对数均匀），共 12,000 条 / 19.24 h，目标为空，语言 pt。电平在训练时按数据源配置随机。pt-babble-20261117 不变。脚本 scripts/ts_robust/build_nonspeech_pool.py --source babble-pt-v2
 - `ts_nonspeech_pool@v1-20261016`：普通 ASR 的非人声空输出训练数据：MUSAN 噪声与音乐的片段（0.3–26 s，对数均匀），目标为空。电平在训练时按数据源配置随机。不含 WHAM（咖啡馆底噪里可能有可懂的人声）
