@@ -56,6 +56,9 @@ D = Path("/workspace/data")
 EVAL_SPEAKERS = Path("/workspace/workspace/mingdong/data/amphiondata/ml-benchmarks-20261203/eval-speakers")
 SEED = 20261203
 EMILIA = {"emilia2", "emilia", "emilia_yodas"}
+# th sources whose input manifests build_gs2_th.py / build_odl_th.py wrote into the version dir (as queue_clean.py reads
+# them), not into inputs/; their recordings are filtered to the kept rows like the inputs/ sources (12-06)
+IN_VERSION_DIR = {"gigaspeech2_th", "opendatalab_multilingual"}
 SOURCES = {  # source -> derived_from; Emilia family as build_emilia_ml.SOURCES, CV / FLEURS id and th as build_hf_ml.SOURCES,
     # gigaspeech2_th as build_gs2_th.py, the rest as build_manifests_ml.SOURCES
     "ru": {"emilia2": "emilia2@tts-unified-v0.1", "common_voice_ru": "common_voice_ru@legacy",
@@ -210,11 +213,13 @@ def sha256(path):
 
 def paths(lang, source, root, run):
     """Input supervisions / recordings, output names of one source."""
-    if source in EMILIA:
+    if source in EMILIA or source in IN_VERSION_DIR:
         base = D / f"datasets/{source}/versions/{version(lang)}"
         name = f"{source}-{lang}"
         sup_in = base / f"manifests/{name}_supervisions_train.jsonl.gz"
         rec_in = base / f"manifests/{name}_recordings_train.jsonl.gz"
+        if source in IN_VERSION_DIR:
+            name = source
     else:
         name = source
         sup_in, rec_in = run / f"inputs/{lang}/{source}_supervisions.jsonl.gz", run / f"inputs/{lang}/{source}_recordings.jsonl.gz"
@@ -243,7 +248,9 @@ def load_labels(lang, source, run, finals, stub):
         n = 0
         for r in iter_jsonl(path):
             n += 1
-            labels[r["id"].split(":", 1)[1]] = (r["text"], r.get("hotwords") or [], r.get("extracted"), "qwen3.8-27b")
+            canon = ptm.th_canon if lang == "th" else (lambda t: t)
+            labels[r["id"].split(":", 1)[1]] = (canon(r["text"]), [canon(w) for w in r.get("hotwords") or []],
+                                                 r.get("extracted"), "qwen3.8-27b")
         files[path] = n
     inputs = {p: count_lines(p) for p in sorted(glob.glob(str(run / f"hotwords/in-{lang}-{source}-[0-9][0-9].jsonl")))}
     return labels, {"label_files": files, "input_files": inputs}
@@ -255,8 +262,10 @@ def recompute(r, cl, qwen, sentences, lang, source):
         return None, f"clean reject: {cl.get('reason')}"
     text = r["text"]
     if qwen is not None:
-        text = qwen.get(r["id"]) if (cl.get("per_engine_cer") or {}).get(QWEN) == 0 else None
+        text = ptm.label_style_text(r, cl, qwen, lang)
     text = ptm.tidy(text or "")
+    if lang == "th":
+        text = ptm.th_canon(text)
     if not text:
         return None, "qwen differs from label" if qwen is not None else "empty"
     if plain(text) in sentences:
@@ -280,7 +289,8 @@ def finalize(lang, source, root, run, report_dir, speakers_path, stub):
     written_sentences = sentences | {INVISIBLE.sub("", t) for t in sentences}
     speakers = frozenset(Path(speakers_path).read_text(encoding="utf-8").split())
     assert speakers, f"empty eval speakers {speakers_path}"
-    finals = {r["id"]: r["text"] for r in iter_jsonl(run / f"finals/{lang}/{source}.jsonl.gz")}
+    canon = ptm.th_canon if lang == "th" else (lambda t: t)  # finals / labels written before th_canon (12-06)
+    finals = {r["id"]: canon(r["text"]) for r in iter_jsonl(run / f"finals/{lang}/{source}.jsonl.gz")}
     labels, label_files = load_labels(lang, source, run, finals, stub)
     prepared = json.loads((run / f"finals/{lang}/{source}.report.json").read_text())["counts"]
     counts, hours = Counter(), Counter()

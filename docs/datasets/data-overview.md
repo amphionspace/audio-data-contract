@@ -304,7 +304,7 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [fsd50k](data-versions.md#fsd50k) | und | noise、sound_event | 108.6 | 200 类声音事件（FSD50K） | `备份桶:audio-data-contract/datasets/noise_open/` |
 | [galgame](data-versions.md#galgame) | ja | 语音合成 | 10,173.7 | 日语视觉小说配音，TTS 用 | `备份桶:audio-data-contract/DATA-TTS-UNIFIED/datasets/galgame/`、`TTS 桶:Galgame-VisualNovel-Reupload/`（原始数据） |
 | [gigaspeech2_id](data-versions.md#gigaspeech2_id) | id | 语音识别、热词增强语音识别 | 1,980.1 | GigaSpeech 2 印尼语 test | 部分版本：快照 20260914、`备份桶:audio-data-contract/datasets/gigaspeech2_id/`、`备份桶:audio-data-contract/datasets/gigaspeech2_id_hotwords/` |
-| [gigaspeech2_th](data-versions.md#gigaspeech2_th) | th | 语音识别 | — | GigaSpeech 2 泰语 dev/test | 没有 |
+| [gigaspeech2_th](data-versions.md#gigaspeech2_th) | th | 语音识别 | 3,411.6 | GigaSpeech 2 泰语 dev/test | 没有 |
 | [golos](data-versions.md#golos) | ru | 语音识别 | — | Golos 俄语 crowd/farfield test | 部分版本：`备份桶:audio-data-contract/datasets/golos/` |
 | [google_latam](data-versions.md#google_latam) | es | 语音识别 | 38.0 | 拉美六国西语朗读（Google 众包） | 快照 20260914、`备份桶:audio-data-contract/datasets/google_latam/` |
 | [heroico](data-versions.md#heroico) | es | 语音识别 | 14.9 | 墨西哥军校西语朗读与问答（Heroico） | `备份桶:audio-data-contract/datasets/heroico/` |
