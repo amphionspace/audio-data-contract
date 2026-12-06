@@ -2958,15 +2958,16 @@ A 线英文合成对话（Emilia2 短句拼接）
 | [gigaspeech_bench@hf-55ce5222f21f](../../catalog/gigaspeech_bench.yaml#L1) | 903.6 | 已登记 | 没有 |
 | [gigaspeech_bench@id-eval-v1-20261203](../../catalog/ml_eval_v1.yaml#L694) | — | 未登记 | 没有 |
 | [gigaspeech_bench@ja-eval-v1-20261203](../../catalog/ml_eval_v1.yaml#L462) | — | 未登记 | 没有 |
-| [gigaspeech_bench@ko-eval-v1-20261203](../../catalog/ml_eval_v1.yaml#L1143) | — | 未登记 | 没有 |
-| [gigaspeech_bench@th-eval-v1-20261203](../../catalog/ml_eval_v1.yaml#L956) | — | 未登记 | 没有 |
+| [gigaspeech_bench@ko-eval-v1-20261203](../../catalog/ml_eval_v1.yaml#L1193) | — | 未登记 | 没有 |
+| [gigaspeech_bench@th-eval-v1.1-20261206](../../catalog/ml_eval_v1.yaml#L1006) | — | 未登记 | 没有 |
 
 - `gigaspeech_bench@hf-55ce5222f21f`：SpeechColab 2026 年发布、2026-11-12 改为 WebDataset 打包的 ASR 评测集，只有 test，54 个配置、36,340 条录音、903.6 小时录音， 其中有标注的语音段 498,442 段、691.6 小时。四个模块：汉语方言与口音英语（12 组）、低资源语种（14 组）、老人与儿童（4 组）、 垂直领域（24 组，中英各 12 个领域）。录音保持原样不切分（16 kHz 单声道 WAV），同名 JSON 里给出整段的分段转写、起止时间， 多数配置还有说话人、性别、年龄段、情感；低资源语种每段另附英文和中文译文；部分英文转写用 (overlap) 标出重叠。 GigaSpeech 3 的数据卡称阿拉伯语方言部分为人工转写评测。与本项目已有评测的重叠：WU 配置的 4,851 段即 wenetspeech_wu_bench 的 ASR 子集（文本全部一致），YUE 配置的 8,807 段即 WSYue-ASR-eval（wenetspeech_yue 的 test_short/test_long，时长逐段对上 8,805 段， 文本转成了简体），横评时不要重复计入。各配置另附 Azure、Qwen3-ASR、Gemini 等十余个系统的转写结果（results/*.json）。 镜像对部分 JSON 返回了不实的 gzip 压缩头，这些文件用 curl 下载并按上游 git 哈希校验。CC BY 4.0
 - `gigaspeech_bench@id-eval-v1-20261203`：GigaSpeechBench Low-Resource-Languages/IDN test 的 Lhotse 清单（gigaspeech_bench@hf-55ce5222f21f 的 WebDataset 分片原样取出长录音 wav，分段按 json 的 begin/end 时间给 start/duration）：真实视频与播客，人工转写；说话人只在一条录音内编号（录音 id:SpeakerN）。只用于评测，不进训练
 - `gigaspeech_bench@ja-eval-v1-20261203`：GigaSpeechBench Low-Resource-Languages/JPN test 的 Lhotse 清单（gigaspeech_bench@hf-55ce5222f21f 的 WebDataset 分片原样取出长录音 wav，分段按 json 的 begin/end 时间给 start/duration）：真实视频与播客，人工转写；说话人只在一条录音内编号（录音 id:SpeakerN）。只用于评测，不进训练
 - `gigaspeech_bench@ko-eval-v1-20261203`：GigaSpeechBench Low-Resource-Languages/KOR test 的 Lhotse 清单（gigaspeech_bench@hf-55ce5222f21f 的 WebDataset 分片原样取出长录音 wav，分段按 json 的 begin/end 时间给 start/duration）：真实视频与播客，人工转写；说话人只在一条录音内编号（录音 id:SpeakerN）。只用于评测，不进训练
-- `gigaspeech_bench@th-eval-v1-20261203`：GigaSpeechBench Low-Resource-Languages/THA test 的 Lhotse 清单（gigaspeech_bench@hf-55ce5222f21f 的 WebDataset 分片原样取出长录音 wav，分段按 json 的 begin/end 时间给 start/duration）：真实视频与播客，人工转写；说话人只在一条录音内编号（录音 id:SpeakerN）。只用于评测，不进训练
+- `gigaspeech_bench@th-eval-v1.1-20261206`：GigaSpeechBench Low-Resource-Languages/THA test 的 Lhotse 清单（gigaspeech_bench@hf-55ce5222f21f 的 WebDataset 分片原样取出长录音 wav，分段按 json 的 begin/end 时间给 start/duration）：真实视频与播客，人工转写；说话人只在一条录音内编号（录音 id:SpeakerN）。只用于评测，不进训练。v1.1（2026-12-06）替换 th-eval-v1-20261203：唯一改动是 THA_6c31b81f09b0_2415.892_2418.729 的 duration 2.837 → 2.791375 s，裁到录音结尾（原标注结束于 2418.729 s，录音只到 2418.683375 s，超出 0.0456 s，amphion-eval 的 cut_records 以 Supervision outside audio 拒跑整个评测集）；其余 19,425 条与录音清单不变，文本不变，评测隔离结论同 v1。五个语种 ml_eval_v1 的评测清单都查过，只有这一条超出 1 个采样点
 - 含派生版本（与源数据可能重叠）
+- 已并入的旧版本：`gigaspeech_bench@th-eval-v1-20261203`（COS：没有）
 
 ### hard_hw_sft
 
@@ -4473,7 +4474,7 @@ CV 24.0 韩语 dev/test
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [common_voice_ko@hf-8262c16bf297](../../catalog/multilingual_asr_sources.yaml#L1068) | 0.5 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_ko/` |
-| [common_voice_ko@ko-eval-v1-20261203](../../catalog/ml_eval_v1.yaml#L1005) | — | 未登记 | 没有 |
+| [common_voice_ko@ko-eval-v1-20261203](../../catalog/ml_eval_v1.yaml#L1055) | — | 未登记 | 没有 |
 | [common_voice_ko@ko-train-v1-20261203](../../catalog/ko_train_v1.yaml#L372) | 1.1 | 已登记 | 没有 |
 | [common_voice_ko@legacy](../../catalog/legacy_multilingual.yaml#L1813) | 2.6 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_ko/` |
 
@@ -4787,7 +4788,7 @@ FLEURS 韩语 test
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [fleurs_ko@hf-70bb2e84b976](../../catalog/multilingual_asr_sources.yaml#L1005) | 1.3 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/fleurs_ko/` |
-| [fleurs_ko@ko-eval-v1-20261203](../../catalog/ml_eval_v1.yaml#L1090) | — | 未登记 | 没有 |
+| [fleurs_ko@ko-eval-v1-20261203](../../catalog/ml_eval_v1.yaml#L1140) | — | 未登记 | 没有 |
 | [fleurs_ko@ko-train-v1-20261203](../../catalog/ko_train_v1.yaml#L477) | 7.9 | 已登记 | 没有 |
 | [fleurs_ko@legacy](../../catalog/legacy_multilingual.yaml#L1917) | 10.1 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/fleurs_ko/` |
 
@@ -5474,7 +5475,7 @@ Zeroth-Korean 韩语朗读（评测留出）
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [zeroth_korean@hf-1fe937899f82](../../catalog/ml_eval_v1.yaml#L2) | 52.9 | 已登记 | 没有 |
-| [zeroth_korean@ko-eval-v1-20261203](../../catalog/ml_eval_v1.yaml#L1192) | — | 未登记 | 没有 |
+| [zeroth_korean@ko-eval-v1-20261203](../../catalog/ml_eval_v1.yaml#L1242) | — | 未登记 | 没有 |
 
 - `zeroth_korean@hf-1fe937899f82`：Zeroth-Korean（OpenSLR 40）的 HF parquet 版：train 105 人 22,263 句约 51.6 小时、test 10 人 457 句约 1.2 小时，16 kHz，安静环境朗读新闻句子（train 的 3,000 句由多人重复朗读），每行带 speaker_id。韩语 CV 够 TS 条件的只有 34 人，所以整份留作评测说话人（zeroth_korean@ko-eval-v1-20261203），韩语训练不得使用
 - `zeroth_korean@ko-eval-v1-20261203`：Zeroth-Korean（kresnik/zeroth_korean，CC BY 4.0，OpenSLR 40 的 parquet 版）全部 115 个说话人的 Lhotse 清单：test 为官方 test（10 人 457 句），heldout 为官方 train 的 105 人（22,263 句，同一批 3,000 句文本由多人朗读）。韩语 CV 只有 34 人够 TS 用，所以整份 Zeroth 留作评测：供韩语 TS-ASR、背景人声取说话人，test 另作普通 ASR 切片。韩语训练不得使用 Zeroth-Korean（说话人见 eval-speakers/ko.txt；heldout 与 test 文本也大量相同）。只用于评测，不进训练
