@@ -297,6 +297,18 @@
       "alias": "ts_asr_hotwords",
       "synced": "2026-11-27"
     },
+    "ts_asr_nearfar@firstother-pair-v1-20261207": {
+      "alias": "ts_asr_nearfar",
+      "synced": "2026-12-07"
+    },
+    "ts_asr_nearfar@firstother-v1-20261104": {
+      "alias": "ts_asr_nearfar",
+      "synced": "2026-12-07"
+    },
+    "ts_asr_nearfar@firstother-v2-20261105": {
+      "alias": "ts_asr_nearfar",
+      "synced": "2026-12-07"
+    },
     "ts_asr_nearfar@firstother-v3-20261105": {
       "alias": "ts_asr_nearfar",
       "synced": "2026-11-10"
