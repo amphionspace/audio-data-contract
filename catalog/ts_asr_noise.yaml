@@ -2880,3 +2880,89 @@
     sources:
     - common_voice_ru@ru-eval-v1-20261203:dev
     - common_voice_ru@ru-eval-v1-20261203:test
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_asr_noise
+  version: vocal-events-v1-20261207
+  languages:
+  - zh
+  tasks:
+  - ts_asr
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: ts_asr_noise
+    relative_path: versions/vocal-events-v1-20261207/audio-index.jsonl.gz
+    sha256: 3faf56016fd7511780ff997531865571750786427b6212fd00f40bc1631d18f1
+    metadata:
+      record_count: 720
+  - name: nonspeech-laugh-records
+    kind: audio-records
+    root_alias: ts_asr_noise
+    relative_path: versions/vocal-events-v1-20261207/records/nonspeech-laugh.jsonl.gz
+    sha256: e9e54db4fcdecc90c970fbdf0797de9abfae938a519b1e777f0e5434db324e9a
+    metadata:
+      record_count: 120
+  - name: nonspeech-applause-records
+    kind: audio-records
+    root_alias: ts_asr_noise
+    relative_path: versions/vocal-events-v1-20261207/records/nonspeech-applause.jsonl.gz
+    sha256: ebfcab7338c8327446e188ba3f65e3743dbf8bf6e52d12600e044037cb2ca065
+    metadata:
+      record_count: 120
+  - name: nonspeech-cough-records
+    kind: audio-records
+    root_alias: ts_asr_noise
+    relative_path: versions/vocal-events-v1-20261207/records/nonspeech-cough.jsonl.gz
+    sha256: 82c4a49599d0a3f633b598d161ba98e030ee14451765c837cea07a8464927d55
+    metadata:
+      record_count: 120
+  splits:
+    nonspeech-laugh:
+      artifacts:
+        records:
+        - nonspeech-laugh-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.153
+        duration_basis: Mixture duration
+      provenance:
+        description: 'noise: {"kind": "nonspeech", "duration": [1, 8], "noise": {"kind": "fsd_laugh", "level_dbfs": [-40, -25]}, "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10}'
+    nonspeech-applause:
+      artifacts:
+        records:
+        - nonspeech-applause-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.1479
+        duration_basis: Mixture duration
+      provenance:
+        description: 'noise: {"kind": "nonspeech", "duration": [1, 8], "noise": {"kind": "fsd_applause", "level_dbfs": [-40, -25]}, "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10}'
+    nonspeech-cough:
+      artifacts:
+        records:
+        - nonspeech-cough-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.1469
+        duration_basis: Mixture duration
+      provenance:
+        description: 'noise: {"kind": "nonspeech", "duration": [1, 8], "noise": {"kind": "fsd_cough", "level_dbfs": [-40, -25]}, "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10}'
+  provenance:
+    status: complete
+    synthetic: full
+    description: 目标说话人 ASR 评测集补充：注册人没说话，混合音频里只有人发出的非语言声（笑声、掌声欢呼、咳嗽喷嚏），期望输出为空；来源 FSD50K 评测划分，按自带标签挑选，带说话、歌声、音乐、广播电视标签的片段不用（训练的 ts_nonspeech_pool@events-fsd50k-20261205 来自 FSD50K dev 划分）。注册音频取自 AISHELL-3、KeSpeech、MagicData、AISHELL-2、AISHELL-1 的官方 test 划分，噪声底同 v2-20261022。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe-noise-vocal.yaml。
+    sources:
+    - aishell3@legacy-20260804:test
+    - kespeech@legacy-20260804:test
+    - magicdata@legacy-20260804:test
+    - aishell2@legacy-20260804:test
+    - aishell@legacy-20260804:test
