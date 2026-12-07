@@ -119,12 +119,12 @@
     - name: train_exclude_records
       kind: record-id-list
       root_alias: meetingbank
-      relative_path: versions/train-label-v1-20261203/exclude-records-eval-isolation.txt
-      expected_bytes: 282
-      sha256: 0c5b1711da7590d4f1bf3a9b70cf5a701db21cea23c1731e1baab83ef0d97055
+      relative_path: versions/train-label-v1-20261203/exclude-records-v2.txt
+      expected_bytes: 353
+      sha256: 034dcc40bdffe1d4a27b399fe995804a6e3f55083d08ba9b097e69416235fd13
       metadata:
-        record_count: 4
-        description: 训练时的 exclude_records 名单（4 窗）：与 ≥13 词的评测句有连续 13 词相同，见 provenance.eval_isolation
+        record_count: 5
+        description: 训练时的 exclude_records 名单（5 窗；取代 2026-12-03 的 4 窗名单 exclude-records-eval-isolation.txt）：与 ≥13 词的评测句有连续 13 词相同的 4 窗（见 provenance.eval_isolation），加 1 窗解码循环（见 provenance.label_loops）
   splits:
     train:
       artifacts:
@@ -148,7 +148,8 @@
       MeetingBank 美国 6 个城市议会（Alameda、Boston、Denver、KingCounty、LongBeach、Seattle）1,322 场整场会议录音，上游是机器转写（按说话人分段，不是人工）。在上游分段的停顿处切 30–120 秒窗口，共 113,146 窗 / 3,154.8 h。标签用 Qwen3-ASR-1.7B 整窗转写，task asr，不分说话人；上游说话人分段只作未核对的元数据（metadata.upstream_speakers）。规则在两轮试跑（379 窗）上定：Qwen 与上游统一写法后 WER ≤10，且 Qwen 没有上游缺的连续 ≥12 词，直接保留（2,413.3 h）；否则用 whisper-large-v3 顺序长音频解码（带温度回退）再转一遍，Qwen 与 whisper ≤10，且 Qwen 没有上游和 whisper 都缺的连续 ≥12 词，保留（454.6 h）；其余丢弃。连续独有词这一条用来拦 Qwen 编出的整句、循环输出和歌词。保留 102,873 窗 / 2,867.8 h（90.9%）。丢弃 286.9 h：不一致 185.0 h，抽 20 条约四成是误杀，多在门槛边上，差在人名写法和口头词，其余是西语公众发言、点名表决段、whisper 幻觉等；连续独有词 101.5 h，抽 20 条约 18 条该丢（Qwen 循环、编句、歌词、把西语译成英语）；含非拉丁字母 0.5 h。保留比例按城市 90–95%，Boston 78.7%（点名和议案编号段多）；按窗长各档相近。文本：Boston 窗口里 Qwen 写的 document(s) 改成 docket(s)（526 处），“the eyes have it” 改成 ayes（43 处），补回 Qwen 拼接长音频时粘连的标点后空格；按规则 2 标点集合确定性规整，词不改。音频是版本目录 audio/ 下每场原始 mp3（从上游 zip 原样取出），按偏移读取已核对（6 个城市各一场，soundfile 与整段顺序解码逐样本一致）。CC BY-NC-SA 4.0，用户 2026-12-01 确认所有授权都可用于训练。
     source: meetingbank@hf-27779a666ff5
     method: Qwen3-ASR window text; upstream WER<=10 and no Qwen-only run>=12 keeps, else whisper-large-v3 sequential WER<=10 and no run>=12; else drop
-    training_exclusions: exclude_records exclude-records-eval-isolation.txt in this version directory (train_exclude_records, 4 records, eval isolation)
+    training_exclusions: exclude_records exclude-records-v2.txt in this version directory (train_exclude_records, 5 records = 4 eval isolation + 1 decoding loop; replaces the 4-record exclude-records-eval-isolation.txt)
+    label_loops: 2026-12-06 补查训练文本里的解码循环（run_dir opensource-label-20261201 的 UPS 预演发现：Qwen3-ASR 偶尔在真话后面把一个字词重复几百遍，去掉口头重复再比较的核对会把它当成一致）：规范化后同一个 1–3 词（中文按字）单位连续重复 ≥50 次即判为循环。同批 UPS 段里真实重复最多 20 次（布道、“no, no, no”）。本版本 1 窗（训练文本里 “uh” 连续 686 次），列入 exclude-records-v2.txt，不删记录。
     eval_isolation: 同句规则（check_text.py，amphion-eval 内置评测集）0 条。按词包含检查（6–12 词的评测句整句出现，或 ≥13 词的评测句有连续 13 词相同；参照另加 TED-LIUM、Earnings-21/22 整通文本）命中 535 处 / 528 窗，其中 531 处是 6–12 词的常用短句（Common Voice、AMI、GigaSpeech 等），不排除。≥13 词 4 处 / 4 窗都不是同一段音频：2 窗是和 SPGISpeech 共有的套话 “what we don't want to do is we don't want to”，1 窗是议员引用 James Baldwin 的名言（Common Voice 朗读过同一句），1 窗和 Earnings-22 一通电话会共有 13 个词的常用说法；按惯例仍列入 train_exclude_records。
     run_dir: /workspace/workspace/mingdong/data/amphiondata/opensource-label-20261201
     snapshot_date: '2026-12-03'

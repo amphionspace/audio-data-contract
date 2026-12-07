@@ -339,6 +339,15 @@
           snapshot_version: 13
           rows: 95958
           schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+      - name: train_exclude_records
+        kind: record-id-list
+        root_alias: duplexconv
+        relative_path: versions/train-label-v1-20261201-ctxclean-20261202-nolyrics-20261203/exclude-records-label-loops.txt
+        expected_bytes: 814
+        sha256: 771a0ea8dffb45c849aed722eb6f5f1ca3e442e9c0d9071b2cd9d0b2f0a5b37e
+        metadata:
+          record_count: 21
+          description: 训练时的 exclude_records 名单（21 窗）：某个声道的文本是解码循环（同一个字连续几十到几百次），见 provenance.label_loops
     splits:
       train:
         artifacts:
@@ -363,6 +372,8 @@
         在 train-label-v1-20261201-ctxclean-20261202 上，闲聊（none_Edu）窗口里训练文本写着歌词（直播背景音乐的唱词，或本人唱歌）的声道整声道去掉：该声道的语句从 target 和 metadata.turns 删除；音频用其余声道按原录音的混音增益重新相加，写成本版本目录 audio16k_mix/ 下的窗级单声道混音；说话人按出现顺序重新编号，labels 和 check_agg 重算，剩余声道核对误差 >30 或没有文本的窗整窗去掉。辅导课（Edu、edu）不动。用户 2026-12-03 定的处理单位是声道（只删歌词句会让伴奏留在音频里却没有文本）。判定：两个本地开源模型 Qwen3.6-27B、Qwen3.8-27B（关思考，提示词 lyrics-v1）逐窗逐声道判断，任一判为歌词即删；第二轮（lyrics-read-v1）两者都判为“念出来的文案”（语音房试音文案、语录等）则保留，救回 831 个声道。以 180 窗 409 个声道的人工判读（参考 qwen-audio-3.1-captioner 给出的唱歌段和背景音乐描述）为准：歌词声道召回 82%，干净声道误删 0.6%；漏掉的多是夹在聊天里的一两句歌词片段，只看文本判不出。结果：闲聊 60,053 窗中 15,634 窗去掉 16,953 个声道；其中 695 窗删完没有文本、776 窗剩余声道核对不过，整窗去掉；闲聊余 58,582 窗 / 915.95 h（原 945.53 h），训练文本字数减少 17.7%（被删声道里也有大量普通聊天）。全版本 1/2/3/4 人窗口由 943/78,768/14,568/3,150 变为 9,133/74,630/10,371/1,824。改动窗的 metadata.lyrics_removal 写明删掉的声道、原文本、父版本 check_agg 和音频位置。
       source: duplexconv@train-label-v1-20261201-ctxclean-20261202
       method: per-channel lyrics text judge (local qwen3.6-27b OR qwen3.8-27b, lyrics-v1; kept back when both say read-aloud, lyrics-read-v1), drop channel text and audio, remix remaining channels, recheck agg<=30
-      eval_isolation: 同句规则（check_text.py，amphion-eval 5829fca 内置评测集）0 条；文本是父版本的子集，父版本已去掉按字包含检查命中的 24 窗，不需要 exclude_records
+      eval_isolation: 同句规则（check_text.py，amphion-eval 5829fca 内置评测集）0 条；文本是父版本的子集，父版本已去掉按字包含检查命中的 24 窗，评测隔离不需要 exclude_records
+      training_exclusions: exclude_records exclude-records-label-loops.txt in this version directory (train_exclude_records, 21 windows, decoding loops)
+      label_loops: 2026-12-06 补查训练文本里的解码循环（run_dir opensource-label-20261201 的 UPS 预演发现：Qwen3-ASR 偶尔在真话后面把一个字词重复几百遍，去掉口头重复再比较的核对会把它当成一致）：规范化后同一个 1–3 词（中文按字）单位连续重复 ≥50 次即判为循环。同批 UPS 段里真实重复最多 20 次（布道、“no, no, no”）。本版本 21 窗（闲聊 20、辅导课 1）：某个声道 1.6–25 秒的一句里同一个字重复 51–575 次（哈、嗯、啧、呵、喂、哒，或“证据据据…”“万万万…”这类卡住的词尾，以及 the、open），按语速不可能是真话；列入 exclude-records-label-loops.txt，不删记录。
       run_dir: /workspace/workspace/mingdong/data/amphiondata/duplexconv-nolyrics-20261203
       snapshot_date: '2026-12-03'
