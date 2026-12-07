@@ -3794,3 +3794,187 @@
     - alimeeting:Test_Ali_near
     - alimeeting:Eval_Ali_near
     - ts_asr_benchmark/source/v4-20261022/noise/wham
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_asr_nearfar
+  version: firstother-pair-v1-20261207
+  languages:
+  - zh
+  tasks:
+  - ts_asr
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: ts_asr_nearfar
+    relative_path: versions/firstother-pair-v1-20261207/audio-index.jsonl.gz
+    sha256: 94350510013eb6dc13fc45e751260444b30d3a52791c4ae3eb4401dc035fc179
+    metadata:
+      record_count: 15149
+  - name: pair-control-aishell4-ef-mf-records
+    kind: audio-records
+    root_alias: ts_asr_nearfar
+    relative_path: versions/firstother-pair-v1-20261207/records/pair-control-aishell4-ef-mf.jsonl.gz
+    sha256: d4b6152455fd19207cedad344efdc37adad67cc52f2e71f966ea440d2833832e
+    metadata:
+      record_count: 641
+  - name: pair-control-alimeeting-ed-mf-records
+    kind: audio-records
+    root_alias: ts_asr_nearfar
+    relative_path: versions/firstother-pair-v1-20261207/records/pair-control-alimeeting-ed-mf.jsonl.gz
+    sha256: 8d7681ea392ea49b4ffce9c6927e58c1c4400a53f5c934455ed5eec73b160921
+    metadata:
+      record_count: 459
+  - name: pair-control-alimeeting-ef-mf-records
+    kind: audio-records
+    root_alias: ts_asr_nearfar
+    relative_path: versions/firstother-pair-v1-20261207/records/pair-control-alimeeting-ef-mf.jsonl.gz
+    sha256: 9d3515425927e5ee60d523f8e666ea472443a8736c4c4e1525c62e79fa4a9b2b
+    metadata:
+      record_count: 459
+  - name: pair-control-alimeeting-en-mf-records
+    kind: audio-records
+    root_alias: ts_asr_nearfar
+    relative_path: versions/firstother-pair-v1-20261207/records/pair-control-alimeeting-en-mf.jsonl.gz
+    sha256: 1ca5ffaf96df737df480bb49edc7e02d99db4a4827ea9e9645c3e94c74697774
+    metadata:
+      record_count: 459
+  - name: pair-crowded-aishell4-ef-mf-records
+    kind: audio-records
+    root_alias: ts_asr_nearfar
+    relative_path: versions/firstother-pair-v1-20261207/records/pair-crowded-aishell4-ef-mf.jsonl.gz
+    sha256: a32bc50a1c5b405c5c01d0e0e81caa2d988839067c80d20206ed403ac1880f66
+    metadata:
+      record_count: 1301
+  - name: pair-crowded-alimeeting-ed-mf-records
+    kind: audio-records
+    root_alias: ts_asr_nearfar
+    relative_path: versions/firstother-pair-v1-20261207/records/pair-crowded-alimeeting-ed-mf.jsonl.gz
+    sha256: 5d9f2578f3723580698a4eb3a9c9088ccd48d61abb6974370481c88df7873a72
+    metadata:
+      record_count: 3356
+  - name: pair-crowded-alimeeting-ef-mf-records
+    kind: audio-records
+    root_alias: ts_asr_nearfar
+    relative_path: versions/firstother-pair-v1-20261207/records/pair-crowded-alimeeting-ef-mf.jsonl.gz
+    sha256: 933cf59107e194a863ea35fcfca3923c6e1163694282beeda5c30530b8ad6b81
+    metadata:
+      record_count: 3356
+  - name: pair-crowded-alimeeting-en-mf-records
+    kind: audio-records
+    root_alias: ts_asr_nearfar
+    relative_path: versions/firstother-pair-v1-20261207/records/pair-crowded-alimeeting-en-mf.jsonl.gz
+    sha256: bd3fc5ae4d7067c4597ce8c15b794198bc9fa161a0e073e80b6c939f5bb886dd
+    metadata:
+      record_count: 3356
+  splits:
+    pair-control-aishell4-ef-mf:
+      artifacts:
+        records:
+        - pair-control-aishell4-ef-mf-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 641
+        duration_hours: 6.6233
+        duration_basis: Mixture duration
+      provenance:
+        description: 'AISHELL-4 test 远场通道 0 的 25–45 秒窗口（firstother-v3 同一批，对照：v3 的目标被重叠 <15%、说话 ≥20 秒）；窗口里每个说话 ≥1.5 秒的人各一条目标在场样本（labels.pair_role: base 为 v3 的目标，other 为其他人；同一窗口 labels.pair_window 相同）；注册取远场通道 0'
+    pair-control-alimeeting-ed-mf:
+      artifacts:
+        records:
+        - pair-control-alimeeting-ed-mf-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 459
+        duration_hours: 4.8153
+        duration_basis: Mixture duration
+      provenance:
+        description: 'AliMeeting Test/Eval 远场通道 0 的 25–45 秒窗口（firstother-v3 同一批，对照：v3 的目标被重叠 <15%、说话 ≥20 秒）；窗口里每个说话 ≥1.5 秒的人各一条目标在场样本（labels.pair_role: base 为 v3 的目标，other 为其他人；同一窗口 labels.pair_window 相同）；注册取本人头戴麦并加噪、限带（劣化注册）'
+    pair-control-alimeeting-ef-mf:
+      artifacts:
+        records:
+        - pair-control-alimeeting-ef-mf-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 459
+        duration_hours: 4.8153
+        duration_basis: Mixture duration
+      provenance:
+        description: 'AliMeeting Test/Eval 远场通道 0 的 25–45 秒窗口（firstother-v3 同一批，对照：v3 的目标被重叠 <15%、说话 ≥20 秒）；窗口里每个说话 ≥1.5 秒的人各一条目标在场样本（labels.pair_role: base 为 v3 的目标，other 为其他人；同一窗口 labels.pair_window 相同）；注册取远场通道 0'
+    pair-control-alimeeting-en-mf:
+      artifacts:
+        records:
+        - pair-control-alimeeting-en-mf-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 459
+        duration_hours: 4.8153
+        duration_basis: Mixture duration
+      provenance:
+        description: 'AliMeeting Test/Eval 远场通道 0 的 25–45 秒窗口（firstother-v3 同一批，对照：v3 的目标被重叠 <15%、说话 ≥20 秒）；窗口里每个说话 ≥1.5 秒的人各一条目标在场样本（labels.pair_role: base 为 v3 的目标，other 为其他人；同一窗口 labels.pair_window 相同）；注册取本人头戴麦（跨通道）'
+    pair-crowded-aishell4-ef-mf:
+      artifacts:
+        records:
+        - pair-crowded-aishell4-ef-mf-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 1301
+        duration_hours: 13.0415
+        duration_basis: Mixture duration
+      provenance:
+        description: 'AISHELL-4 test 远场通道 0 的 25–45 秒窗口（firstother-v3 同一批，拥挤：v3 的目标被重叠 ≥30%、说话 <15 秒）；窗口里每个说话 ≥1.5 秒的人各一条目标在场样本（labels.pair_role: base 为 v3 的目标，other 为其他人；同一窗口 labels.pair_window 相同）；注册取远场通道 0'
+    pair-crowded-alimeeting-ed-mf:
+      artifacts:
+        records:
+        - pair-crowded-alimeeting-ed-mf-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 3356
+        duration_hours: 33.9093
+        duration_basis: Mixture duration
+      provenance:
+        description: 'AliMeeting Test/Eval 远场通道 0 的 25–45 秒窗口（firstother-v3 同一批，拥挤：v3 的目标被重叠 ≥30%、说话 <15 秒）；窗口里每个说话 ≥1.5 秒的人各一条目标在场样本（labels.pair_role: base 为 v3 的目标，other 为其他人；同一窗口 labels.pair_window 相同）；注册取本人头戴麦并加噪、限带（劣化注册）'
+    pair-crowded-alimeeting-ef-mf:
+      artifacts:
+        records:
+        - pair-crowded-alimeeting-ef-mf-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 3356
+        duration_hours: 33.9093
+        duration_basis: Mixture duration
+      provenance:
+        description: 'AliMeeting Test/Eval 远场通道 0 的 25–45 秒窗口（firstother-v3 同一批，拥挤：v3 的目标被重叠 ≥30%、说话 <15 秒）；窗口里每个说话 ≥1.5 秒的人各一条目标在场样本（labels.pair_role: base 为 v3 的目标，other 为其他人；同一窗口 labels.pair_window 相同）；注册取远场通道 0'
+    pair-crowded-alimeeting-en-mf:
+      artifacts:
+        records:
+        - pair-crowded-alimeeting-en-mf-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 3356
+        duration_hours: 33.9093
+        duration_basis: Mixture duration
+      provenance:
+        description: 'AliMeeting Test/Eval 远场通道 0 的 25–45 秒窗口（firstother-v3 同一批，拥挤：v3 的目标被重叠 ≥30%、说话 <15 秒）；窗口里每个说话 ≥1.5 秒的人各一条目标在场样本（labels.pair_role: base 为 v3 的目标，other 为其他人；同一窗口 labels.pair_window 相同）；注册取本人头戴麦（跨通道）'
+  provenance:
+    summary: 目标说话人评测：同一窗口换注册换人（成对）
+    status: complete
+    synthetic: partial
+    description: 交付线 open-audio-llm-18 2026-12-07 要求的成对评测：判断模型是否“换注册就换人”。窗口与 ts_asr_nearfar@firstother-v3-20261105 相同（同一取窗脚本、同一种子重跑，编号一致，labels.pair_window 即 v3 的 window_id），每个窗口里说话 ≥1.5 秒的每个人各出一条目标在场样本：v3 的目标（pair_role base，注册与 v3 相同）和其他人（pair_role other）。注册规则、声纹核对与替换、-enrollmix、ed 劣化、labels.target_sim / impostor_sim / sim_margin / opener_sim（在远场混合上算）都同 v3；参考文本是该人在窗口内的人工标注按时间拼接（无标点，同 v3）。注册在窗口外找不到合格语句或声纹核对全部不过的人不出样本（source/<版本>/report.json 的 dropped）。只有在场样本，缺席样本用 v3。同一窗口的混合音频只存一份。生成脚本见 run_dir scripts/pair_eval.py。只用于评测，不进训练。
+    sources:
+    - ts_asr_nearfar@firstother-v3-20261105
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ts-pair-20261207
