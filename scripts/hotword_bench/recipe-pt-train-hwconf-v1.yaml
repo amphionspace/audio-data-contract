@@ -1,0 +1,93 @@
+# pt 热词训练记录 hwconf-v1：给第九轮配方在用的训练版本里有热词的行加干扰词（近音 + 检索器近邻），open-audio-llm-b2 第十轮热词抗干扰实验（Flow AF-474）。
+# 脚本 build_ml_train_confusables.py，做法同 recipe-es-train-hwconf-v1.yaml（每词 3 个、质检门槛相同）。
+version_suffix: hwconf-v1-20261207
+seed: 20261207
+language: pt
+catalog: pt_train_v3.yaml
+confusables_per_word: 3
+sources:
+  coraa:
+    parent: pt-train-v3-20261204
+    recordings: coraa/versions/clean-v1-20261114/manifests/coraa_recordings.jsonl.gz
+    supervisions: coraa/versions/pt-train-v3-20261204/coraa_supervisions_train.jsonl.gz
+    rows_with_hotwords: 28238
+  coraa_mupe:
+    parent: pt-train-v3-20261204
+    recordings: coraa_mupe/versions/clean-v1-20261114/manifests/coraa_mupe_recordings.jsonl.gz
+    supervisions: coraa_mupe/versions/pt-train-v3-20261204/coraa_mupe_supervisions_train.jsonl.gz
+    rows_with_hotwords: 38938
+  coraa_nurc_sp:
+    parent: pt-train-v3-20261204
+    recordings: coraa_nurc_sp/versions/clean-v1-20261114/manifests/coraa_nurc_sp_recordings.jsonl.gz
+    supervisions: coraa_nurc_sp/versions/pt-train-v3-20261204/coraa_nurc_sp_supervisions_train.jsonl.gz
+    rows_with_hotwords: 21756
+  mtedx:
+    parent: pt-train-v3-20261204
+    recordings: mtedx/versions/clean-v1-20261114/manifests/mtedx_pt_recordings.jsonl.gz
+    supervisions: mtedx/versions/pt-train-v3-20261204/mtedx_pt_supervisions_train.jsonl.gz
+    rows_with_hotwords: 15928
+  yodas_granary_es_pt:
+    parent: pt-train-v3-20261204
+    recordings: yodas_granary_es_pt/versions/pt000-clean-v1-20261114/manifests/yodas-granary-pt_recordings.jsonl.gz
+    supervisions: yodas_granary_es_pt/versions/pt-train-v3-20261204/yodas-granary-pt_supervisions_train.jsonl.gz
+    rows_with_hotwords: 153437
+  common_voice_pt:
+    parent: pt-train-v3-20261204
+    recordings: common_voice_pt/versions/mdc-27.0/manifests/cv27-pt_recordings.jsonl.gz
+    supervisions: common_voice_pt/versions/pt-train-v3-20261204/cv27-pt_supervisions_train.jsonl.gz
+    rows_with_hotwords: 24395
+  mls_pt:
+    parent: pt-train-v1-20261117
+    recordings: mls_pt/versions/pt-train-v1-20261117/manifests/mls-portuguese_recordings_train.jsonl.gz
+    supervisions: mls_pt/versions/pt-train-v1-20261117/mls-portuguese_supervisions_train.jsonl.gz
+    rows_with_hotwords: 17485
+  cetuc:
+    parent: pt-train-v2-20261129
+    recordings: cetuc/versions/pt-train-v2-20261129/manifests/cetuc_recordings_train.jsonl.gz
+    supervisions: cetuc/versions/pt-train-v2-20261129/cetuc_supervisions_train.jsonl.gz
+    rows_with_hotwords: 30767
+  fleurs_pt:
+    parent: pt-train-v2-20261129
+    recordings: fleurs_pt/versions/pt-train-v2-20261129/manifests/fleurs_pt_recordings_train.jsonl.gz
+    supervisions: fleurs_pt/versions/pt-train-v2-20261129/fleurs_pt_supervisions_train.jsonl.gz
+    rows_with_hotwords: 1388
+confusables:
+  min_count: 2
+  min_candidate_count: 2
+  min_key_length: 4
+  max_distance:
+  - - 6
+    - 1
+  - - 10
+    - 2
+  - - 999
+    - 3
+  vocabulary:
+  - coraa/versions/pt-train-v3-20261204/coraa_supervisions_train.jsonl.gz
+  - coraa_mupe/versions/pt-train-v3-20261204/coraa_mupe_supervisions_train.jsonl.gz
+  - coraa_nurc_sp/versions/pt-train-v3-20261204/coraa_nurc_sp_supervisions_train.jsonl.gz
+  - mtedx/versions/pt-train-v3-20261204/mtedx_pt_supervisions_train.jsonl.gz
+  - yodas_granary_es_pt/versions/pt-train-v3-20261204/yodas-granary-pt_supervisions_train.jsonl.gz
+  - common_voice_pt/versions/pt-train-v3-20261204/cv27-pt_supervisions_train.jsonl.gz
+  - mls_pt/versions/pt-train-v1-20261117/mls-portuguese_supervisions_train.jsonl.gz
+  - cetuc/versions/pt-train-v2-20261129/cetuc_supervisions_train.jsonl.gz
+  - fleurs_pt/versions/pt-train-v2-20261129/fleurs_pt_supervisions_train.jsonl.gz
+neighbors:
+  table: /workspace/workspace/mingdong/repo/RAG-ASR/exp/retrieval/hardneg/tables/pt.tsv
+  synonym_judgements:
+  - /workspace/workspace/mingdong/data/amphiondata/hwconf-20261207/judged-pt.jsonl
+  - /workspace/workspace/mingdong/data/amphiondata/hwconf-20261207/judged-pt-r2.jsonl
+  - /workspace/workspace/mingdong/data/amphiondata/hwconf-20261207/judged-pt-p2.jsonl
+heldout:
+  datasets:
+  - hotword_bench@pt-v1-20261117
+  records:
+  - hotword_bench/versions/pt-v1-20261117/records/cv_pt.jsonl.gz
+  - hotword_bench/versions/pt-v1-20261117/records/fleurs_pt.jsonl.gz
+  - hotword_bench/versions/pt-v1-20261117/records/mls_pt.jsonl.gz
+qc:
+  min_records_with_confusables: 0.4
+  confusables_per_hotword_range:
+  - 0.5
+  - 3.0
+  max_forbidden: 0

@@ -219,13 +219,13 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [meeting_selection_panel](data-versions.md#meeting_selection_panel) | en、zh | 带说话人标注的语音识别 | 12.4 | 会议模型选模面板（中英真实会议） | `备份桶:audio-data-contract/datasets/meeting_selection_panel/` |
 | [meli](data-versions.md#meli) | en、zh | 语音识别 | 42.5 | 普英双语者访谈与朗读（MELI） | 没有 |
 | [mls_sidon](data-versions.md#mls_sidon) | de、en、es、fr、it、nl、pl、pt | 语音识别、语音合成 | 50,834.3 | 8 种语言有声书，音频经 Sidon 修复（MLS） | `备份桶:audio-data-contract/DATA-TTS-UNIFIED/datasets/mls_sidon/` |
-| [mtedx](data-versions.md#mtedx) | es、pt | 语音识别 | 334.1 | TEDx 西语/葡语演讲（mTEDx，非商用） | 部分版本：`备份桶:audio-data-contract/datasets/mtedx/` |
+| [mtedx](data-versions.md#mtedx) | es、pt | 语音识别、热词增强语音识别 | 334.1 | TEDx 西语/葡语演讲（mTEDx，非商用） | 部分版本：`备份桶:audio-data-contract/datasets/mtedx/` |
 | [multi-talker-sd](data-versions.md#multi-talker-sd) | en、zh | 语音识别、语码转换语音识别、连续语音分离、重叠语音检测、带说话人标注的语音识别、说话人分段与归属 | — | AISHELL-1、LibriSpeech 合成的多人对话 | 快照 20260914 |
 | [multilingual_asr_bench](data-versions.md#multilingual_asr_bench) | ar、de、en、es、fr、hi、id、ja、ko、pt、ru、zh | 语音识别 | — | 十二种语言公开 ASR 测试集（只用于评测） | `备份桶:audio-data-contract/datasets/multilingual_asr_bench/` |
 | [nonverbalspeech38k](data-versions.md#nonverbalspeech38k) | en、zh | 语音合成 | 130.6 | — | `备份桶:audio-data-contract/DATA-TTS-UNIFIED/datasets/nonverbalspeech38k/` |
 | [ntuml2021](data-versions.md#ntuml2021) | en、zh | 语音识别、语码转换语音识别、speech_translation | 21.5 | 台大机器学习课中英混说讲课（ML2021） | 部分版本：`备份桶:audio-data-contract/datasets/ntuml2021/` |
 | [open_asr_leaderboard](data-versions.md#open_asr_leaderboard) | de、en、es、fr、it、nl、pt、zh | 语音识别 | — | Open ASR 榜公开测试集的 HF 快照 | 部分版本：`备份桶:audio-data-contract/datasets/open_asr_leaderboard/` |
-| [opendatalab_multilingual](data-versions.md#opendatalab_multilingual) | ar、cs、hu、ko、ru、sr、th、vi | 语音识别 | 8,588.2 | 8 个语种的语音识别数据（OpenDataLab） | 部分版本：`备份桶:audio-data-contract/datasets/opendatalab_multilingual/`、`备份桶:computer-2/audio/`（原始数据）、`备份桶:opendatalab-multilingual/`（原始数据） |
+| [opendatalab_multilingual](data-versions.md#opendatalab_multilingual) | ar、cs、hu、ko、ru、sr、th、vi | 语音识别、热词增强语音识别 | 8,588.2 | 8 个语种的语音识别数据（OpenDataLab） | 部分版本：`备份桶:audio-data-contract/datasets/opendatalab_multilingual/`、`备份桶:computer-2/audio/`（原始数据）、`备份桶:opendatalab-multilingual/`（原始数据） |
 | [opendialog](data-versions.md#opendialog) | en、zh | 语音识别、带说话人标注的语音识别、说话人分段与归属 | 6,832.5 | 网络真实音频中挖出的中英双人对话（OpenDialog） | 没有 |
 | [real_t](data-versions.md#real_t) | en、zh | 目标说话人语音识别 | 11.3 | 真实会议目标说话人提取评测（REAL-T） | 没有 |
 | [retention_replay](data-versions.md#retention_replay) | ar、de、fr、it、ja、ko、nl、pt、ru | 语音识别 | — | 原版 Qwen3-ASR 标注的多语种保持数据 | `备份桶:audio-data-contract/datasets/retention_replay/` |
@@ -255,7 +255,7 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [waxal-asr](data-versions.md#waxal-asr) | ach、aka、am、dag、dga、ee、ff、kpo、lg、ln、mas、mg、nyn、om、sid、sn、sog、ti、wal | 语音识别 | — | 19 种非洲语言语音（WAXAL） | 快照 20260914 |
 | [worldspeech](data-versions.md#worldspeech) | en、zh | 语音识别 | 6,741.7 | 台湾立法院与英语国家议会语音（WorldSpeech） | 没有 |
 | [wutheringwaves](data-versions.md#wutheringwaves) | en、ja、ko、zh | 语音合成 | 134.8 | 《鸣潮》多语配音，TTS 用 | `备份桶:audio-data-contract/DATA-TTS-UNIFIED/datasets/wutheringwaves/`、`TTS 桶:WutheringWaves-2.2/`（原始数据） |
-| [yodas_granary_es_pt](data-versions.md#yodas_granary_es_pt) | es、pt | 语音识别 | 3,658.5 | YouTube 西语/葡语人工字幕语音（YODAS） | 部分版本：快照 20260914、`备份桶:audio-data-contract/datasets/yodas_granary_es_pt/` |
+| [yodas_granary_es_pt](data-versions.md#yodas_granary_es_pt) | es、pt | 语音识别、热词增强语音识别 | 3,658.5 | YouTube 西语/葡语人工字幕语音（YODAS） | 部分版本：快照 20260914、`备份桶:audio-data-contract/datasets/yodas_granary_es_pt/` |
 | [yodas_zh_codeswitch](data-versions.md#yodas_zh_codeswitch) | en、zh | 语音识别、语码转换语音识别 | 29.1 | YouTube 中英混说视频片段（YODAS 子集） | 部分版本：`备份桶:audio-data-contract/datasets/yodas_zh_codeswitch/` |
 | [zenless_voice](data-versions.md#zenless_voice) | en、ja、ko、zh | 语音合成 | 554.4 | 《绝区零》多语配音，TTS 用 | `备份桶:audio-data-contract/DATA-TTS-UNIFIED/datasets/zenless_voice/`、`TTS 桶:zenless-voice/`（原始数据） |
 
@@ -267,10 +267,10 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [banspeech_bn](data-versions.md#banspeech_bn) | bn | 语音识别 | 6.5 | 孟加拉语语音识别数据（BanSpeech） | 快照 20260914、`备份桶:audio-data-contract/datasets/banspeech_bn/` |
 | [casablanca](data-versions.md#casablanca) | ar | 语音识别 | — | Casablanca 八种阿拉伯语方言 | `备份桶:audio-data-contract/datasets/casablanca/` |
 | [cbtts_bn](data-versions.md#cbtts_bn) | bn | 语音识别 | 20.1 | 孟加拉语语音识别数据（CBTTS） | 快照 20260914、`备份桶:audio-data-contract/datasets/cbtts_bn/` |
-| [cetuc](data-versions.md#cetuc) | pt | 语音识别 | 144.7 | 巴西葡语朗读，101 人各约 1,000 句（CETUC） | 没有 |
+| [cetuc](data-versions.md#cetuc) | pt | 语音识别、热词增强语音识别 | 144.7 | 巴西葡语朗读，101 人各约 1,000 句（CETUC） | 没有 |
 | [ciempiess](data-versions.md#ciempiess) | es | 语音识别 | 18.4 | 墨西哥西班牙语广播语音（CIEMPIESS LIGHT） | 快照 20260914、`备份桶:audio-data-contract/datasets/` 下 5 个目录 |
 | [cml_tts_fr](data-versions.md#cml_tts_fr) | fr | 语音识别 | 316.0 | 法语有声书朗读（CML-TTS） | 快照 20260914、`备份桶:audio-data-contract/datasets/cml_tts_fr/` |
-| [common_voice_ar](data-versions.md#common_voice_ar) | ar | 语音识别 | 60.3 | CV 24.0 阿拉伯语 dev/test | 部分版本：快照 20260914、`备份桶:audio-data-contract/datasets/common_voice_ar/` |
+| [common_voice_ar](data-versions.md#common_voice_ar) | ar | 语音识别、热词增强语音识别 | 60.3 | CV 24.0 阿拉伯语 dev/test | 部分版本：快照 20260914、`备份桶:audio-data-contract/datasets/common_voice_ar/` |
 | [common_voice_bn](data-versions.md#common_voice_bn) | bn | 语音识别 | 67.4 | 众包朗读孟加拉语（Common Voice） | 快照 20260914、`备份桶:audio-data-contract/datasets/common_voice_bn/` |
 | [common_voice_de](data-versions.md#common_voice_de) | de | 语音识别 | 1,034.8 | 众包朗读德语（Common Voice） | 快照 20260914、`备份桶:audio-data-contract/datasets/common_voice_de/` |
 | [common_voice_es](data-versions.md#common_voice_es) | es | 语音识别、热词增强语音识别 | 1,355.5 | 众包朗读西班牙语（Common Voice） | 快照 20260914、`备份桶:audio-data-contract/datasets/common_voice_es/` |
@@ -279,18 +279,18 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [common_voice_id](data-versions.md#common_voice_id) | id | 语音识别 | 8.0 | Common Voice 17 印尼语朗读 | 部分版本：`备份桶:audio-data-contract/datasets/common_voice_id/` |
 | [common_voice_ja](data-versions.md#common_voice_ja) | ja | 语音识别 | 48.2 | CV 24.0 日语 dev/test | 部分版本：快照 20260914、`备份桶:audio-data-contract/datasets/common_voice_ja/` |
 | [common_voice_ko](data-versions.md#common_voice_ko) | ko | 语音识别 | 2.6 | CV 24.0 韩语 dev/test | 部分版本：快照 20260914、`备份桶:audio-data-contract/datasets/common_voice_ko/` |
-| [common_voice_pt](data-versions.md#common_voice_pt) | pt | 语音识别 | 184.3 | Common Voice 17 葡语朗读 | 部分版本：`备份桶:audio-data-contract/datasets/common_voice_pt/` |
+| [common_voice_pt](data-versions.md#common_voice_pt) | pt | 语音识别、热词增强语音识别 | 184.3 | Common Voice 17 葡语朗读 | 部分版本：`备份桶:audio-data-contract/datasets/common_voice_pt/` |
 | [common_voice_ru](data-versions.md#common_voice_ru) | ru | 语音识别 | 69.9 | 众包朗读俄语（Common Voice） | 部分版本：快照 20260914、`备份桶:audio-data-contract/datasets/common_voice_ru/` |
 | [common_voice_th](data-versions.md#common_voice_th) | th | 语音识别 | 66.9 | Common Voice 17 泰语朗读 | 没有 |
-| [coraa](data-versions.md#coraa) | pt | 语音识别 | 290.5 | 巴西葡语多来源语音（CORAA v1.1） | 部分版本：`备份桶:audio-data-contract/datasets/coraa/` |
-| [coraa_mupe](data-versions.md#coraa_mupe) | pt | 语音识别 | 365.2 | 巴西葡语生活访谈（CORAA MUPE） | 部分版本：快照 20260914、`备份桶:audio-data-contract/datasets/coraa_mupe/` |
-| [coraa_nurc_sp](data-versions.md#coraa_nurc_sp) | pt | 语音识别 | 239.3 | 圣保罗口音葡语自发语音（NURC-SP） | 部分版本：`备份桶:audio-data-contract/datasets/coraa_nurc_sp/` |
+| [coraa](data-versions.md#coraa) | pt | 语音识别、热词增强语音识别 | 290.5 | 巴西葡语多来源语音（CORAA v1.1） | 部分版本：`备份桶:audio-data-contract/datasets/coraa/` |
+| [coraa_mupe](data-versions.md#coraa_mupe) | pt | 语音识别、热词增强语音识别 | 365.2 | 巴西葡语生活访谈（CORAA MUPE） | 部分版本：快照 20260914、`备份桶:audio-data-contract/datasets/coraa_mupe/` |
+| [coraa_nurc_sp](data-versions.md#coraa_nurc_sp) | pt | 语音识别、热词增强语音识别 | 239.3 | 圣保罗口音葡语自发语音（NURC-SP） | 部分版本：`备份桶:audio-data-contract/datasets/coraa_nurc_sp/` |
 | [demand](data-versions.md#demand) | und | noise | 46.7 | 16 麦阵列录制的多环境噪声（DEMAND） | `备份桶:audio-data-contract/datasets/demand/` |
 | [dns5_noise_rir](data-versions.md#dns5_noise_rir) | und | rir、speech_enhancement | — | DNS Challenge 5 官方噪声与冲激响应包 | `备份桶:audio-data-contract/datasets/dns5_noise_rir/` |
 | [dns5_noise_train](data-versions.md#dns5_noise_train) | und | noise、rir | 252.6 | 训练用 DNS5 噪声与模拟房间响应 | `备份桶:audio-data-contract/datasets/dns5_noise_train/` |
 | [emilia_ja](data-versions.md#emilia_ja) | ja | 语音识别 | 1,715.5 | Emilia 日语野外语音 | 快照 20260914、`备份桶:audio-data-contract/datasets/emilia_ja/` |
 | [emilia_ko](data-versions.md#emilia_ko) | ko | 语音识别 | 217.2 | Emilia 韩语野外语音 | 快照 20260914、`备份桶:audio-data-contract/datasets/emilia_ko/` |
-| [fleurs_ar](data-versions.md#fleurs_ar) | ar | 语音识别 | 8.2 | FLEURS 阿拉伯语 test | 部分版本：快照 20260914、`备份桶:audio-data-contract/datasets/fleurs_ar/` |
+| [fleurs_ar](data-versions.md#fleurs_ar) | ar | 语音识别、热词增强语音识别 | 8.2 | FLEURS 阿拉伯语 test | 部分版本：快照 20260914、`备份桶:audio-data-contract/datasets/fleurs_ar/` |
 | [fleurs_bn](data-versions.md#fleurs_bn) | bn | 语音识别 | 15.6 | 多语朗读孟加拉语部分（FLEURS） | 快照 20260914、`备份桶:audio-data-contract/datasets/fleurs_bn/` |
 | [fleurs_de](data-versions.md#fleurs_de) | de | 语音识别 | 13.4 | 多语朗读德语部分（FLEURS） | 快照 20260914、`备份桶:audio-data-contract/datasets/fleurs_de/` |
 | [fleurs_es](data-versions.md#fleurs_es) | es | 语音识别 | 13.2 | 多语朗读西班牙语部分（FLEURS） | 快照 20260914、`备份桶:audio-data-contract/datasets/fleurs_es/` |
@@ -299,7 +299,7 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [fleurs_id](data-versions.md#fleurs_id) | id | 语音识别 | 9.1 | FLEURS 印尼语朗读 | 部分版本：`备份桶:audio-data-contract/datasets/fleurs_id/` |
 | [fleurs_ja](data-versions.md#fleurs_ja) | ja | 语音识别 | 10.7 | FLEURS 日语 test | 部分版本：快照 20260914、`备份桶:audio-data-contract/datasets/fleurs_ja/` |
 | [fleurs_ko](data-versions.md#fleurs_ko) | ko | 语音识别 | 10.1 | FLEURS 韩语 test | 部分版本：快照 20260914、`备份桶:audio-data-contract/datasets/fleurs_ko/` |
-| [fleurs_pt](data-versions.md#fleurs_pt) | pt | 语音识别 | 14.7 | FLEURS 巴西葡语朗读 | 部分版本：`备份桶:audio-data-contract/datasets/fleurs_pt/` |
+| [fleurs_pt](data-versions.md#fleurs_pt) | pt | 语音识别、热词增强语音识别 | 14.7 | FLEURS 巴西葡语朗读 | 部分版本：`备份桶:audio-data-contract/datasets/fleurs_pt/` |
 | [fleurs_ru](data-versions.md#fleurs_ru) | ru | 语音识别 | 11.6 | 多语朗读俄语部分（FLEURS） | 部分版本：快照 20260914、`备份桶:audio-data-contract/datasets/fleurs_ru/` |
 | [fleurs_th](data-versions.md#fleurs_th) | th | 语音识别 | 13.3 | FLEURS 泰语朗读 | 没有 |
 | [fsd50k](data-versions.md#fsd50k) | und | noise、sound_event | 108.6 | 200 类声音事件（FSD50K） | `备份桶:audio-data-contract/datasets/noise_open/` |
@@ -312,14 +312,14 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [kathbath](data-versions.md#kathbath) | hi | 语音识别 | — | Kathbath 印地语手机朗读评测划分 | `备份桶:audio-data-contract/datasets/kathbath/` |
 | [koreaspeech](data-versions.md#koreaspeech) | ko | 语音识别 | 3,828.3 | 韩语语音识别数据（KoreaSpeech） | 快照 20260914 |
 | [librivox_spanish](data-versions.md#librivox_spanish) | es | 语音识别 | 73.0 | LibriVox 西语有声书 | `备份桶:audio-data-contract/datasets/librivox_spanish/` |
-| [masc](data-versions.md#masc) | ar | 语音识别 | 907.4 | 1,000 小时多方言阿拉伯语网络视频语音（MASC） | 没有 |
+| [masc](data-versions.md#masc) | ar | 语音识别、热词增强语音识别 | 907.4 | 1,000 小时多方言阿拉伯语网络视频语音（MASC） | 没有 |
 | [meeting_room_noise](data-versions.md#meeting_room_noise) | und | noise | 2.5 | 真实会议室底噪（AliMeeting、AISHELL-4） | `备份桶:audio-data-contract/datasets/meeting_room_noise/` |
-| [mgb2](data-versions.md#mgb2) | ar | 语音识别 | 1,215.5 | MGB-2 半岛电视台广播 dev/test | 部分版本：快照 20260914、`备份桶:audio-data-contract/datasets/mgb2/` |
+| [mgb2](data-versions.md#mgb2) | ar | 语音识别、热词增强语音识别 | 1,215.5 | MGB-2 半岛电视台广播 dev/test | 部分版本：快照 20260914、`备份桶:audio-data-contract/datasets/mgb2/` |
 | [mit_ir_survey](data-versions.md#mit_ir_survey) | und | rir | 0.0 | MIT 日常环境实测冲激响应（270 条） | `备份桶:audio-data-contract/datasets/mit_ir_survey/` |
 | [mls_de](data-versions.md#mls_de) | de | 语音识别 | 1,995.1 | 德语有声书朗读（MLS） | 快照 20260914、`备份桶:audio-data-contract/datasets/mls_de/` |
 | [mls_es](data-versions.md#mls_es) | es | 语音识别、热词增强语音识别 | 937.7 | 西班牙语有声书朗读（MLS） | 快照 20260914、`备份桶:audio-data-contract/datasets/mls_es/` |
 | [mls_fr](data-versions.md#mls_fr) | fr | 语音识别 | 1,096.7 | 法语有声书朗读（MLS） | 快照 20260914、`备份桶:audio-data-contract/datasets/mls_fr/` |
-| [mls_pt](data-versions.md#mls_pt) | pt | 语音识别 | 168.3 | MLS 葡语有声书朗读 | 快照 20260914、`备份桶:audio-data-contract/datasets/mls_pt/` |
+| [mls_pt](data-versions.md#mls_pt) | pt | 语音识别、热词增强语音识别 | 168.3 | MLS 葡语有声书朗读 | 部分版本：快照 20260914、`备份桶:audio-data-contract/datasets/mls_pt/` |
 | [musan](data-versions.md#musan) | und | noise | — | 噪声与音乐素材（MUSAN） | 快照 20260914、`备份桶:audio-data-contract/datasets/musan/` |
 | [nurc_sp](data-versions.md#nurc_sp) | pt | 语音识别 | 13.0 | 圣保罗葡语访谈精选（NURC-SP 最小集） | `备份桶:audio-data-contract/datasets/nurc_sp_corpus_minimo/` |
 | [open_large_bn](data-versions.md#open_large_bn) | bn | 语音识别 | 5,045.8 | 孟加拉语大规模语音识别数据 | 快照 20260914 |
@@ -340,7 +340,7 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [wham](data-versions.md#wham) | und | noise | — | WHAM! 噪声训练划分 | `备份桶:audio-data-contract/datasets/wham/` |
 | [wham_noise](data-versions.md#wham_noise) | und | noise | 81.7 | 湾区餐厅、咖啡馆等真实环境噪声（WHAM!） | `备份桶:audio-data-contract/datasets/noise_open/` |
 | [wikipedia_spanish](data-versions.md#wikipedia_spanish) | es | 语音识别 | 25.6 | 西语维基百科条目朗读 | `备份桶:audio-data-contract/datasets/wikipedia_spanish/` |
-| [yodas_ar](data-versions.md#yodas_ar) | ar | 语音识别 | 289.7 | YouTube 多语语音阿拉伯语部分（YODAS） | 部分版本：快照 20260914、`备份桶:audio-data-contract/datasets/yodas_ar/` |
+| [yodas_ar](data-versions.md#yodas_ar) | ar | 语音识别、热词增强语音识别 | 289.7 | YouTube 多语语音阿拉伯语部分（YODAS） | 部分版本：快照 20260914、`备份桶:audio-data-contract/datasets/yodas_ar/` |
 | [yodas_bn](data-versions.md#yodas_bn) | bn | 语音识别 | 27.1 | YouTube 多语语音孟加拉语部分（YODAS） | 快照 20260914、`备份桶:audio-data-contract/datasets/yodas_bn/` |
 | [yodas_de](data-versions.md#yodas_de) | de | 语音识别 | 3,062.9 | YouTube 多语语音德语部分（YODAS） | 快照 20260914 |
 | [yodas_es](data-versions.md#yodas_es) | es | 语音识别 | 3,737.8 | YouTube 多语语音西班牙语部分（YODAS） | 快照 20260914、`备份桶:audio-data-contract/datasets/yodas_es/` |
