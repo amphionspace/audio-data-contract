@@ -3141,18 +3141,20 @@ TS 在线混合用的相近说话人查表
 
 TEDx 西语/葡语演讲（mTEDx，非商用）
 
-语言：es、pt · 任务：语音识别
+语言：es、pt · 任务：语音识别、热词增强语音识别
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [mtedx@clean-v1-20261114](../../catalog/es_pt_spont_clean.yaml#L264) | 320.0 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/mtedx/` |
 | [mtedx@hf-0b97ef40298d](../../catalog/mtedx.yaml#L1) | 334.1 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/mtedx/` |
 | [mtedx@pt-train-v3-20261204](../../catalog/pt_train_v3.yaml#L444) | 146.1 | 已登记 | 没有 |
+| [mtedx@pt-train-v3-20261204-hwconf-v1-20261207](../../catalog/pt_train_v3.yaml#L1124) | 39.3 | 已登记 | 没有 |
 | [mtedx@test-v1-20261114](../../catalog/mtedx_test.yaml#L2) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/mtedx/` |
 
 - `mtedx@clean-v1-20261114`：mTEDx 西语、葡语 train 划分（清单 mtedx_es、mtedx_pt）。标注是字幕，丢弃以字幕式缩写改写、错位到邻句、掌声音乐标签为主；保留部分仍可能有轻度改写。mtedx_pt 有 60 个演讲也在 coraa@clean-v1-20261114 的 TEDx 子集里，两者不要重复累计。188,996 句 / 327.49 h 经 Qwen3-ASR-1.7B + whisper-large-v3 双引擎清洗（consensus-v8：西/葡数字拼写、por que/porque 统一后比较）保留 184,453 句 / 319.98 h，丢弃 4,543 句 / 7.51 h（2.3% 时长）。首轮 Qwen 未固定语言，被拒句子用固定语言的 Qwen 复核后按同一规则重判。试跑、抽检和误杀估计见 run_dir README
 - `mtedx@hf-0b97ef40298d`：Multilingual TEDx（OpenSLR 100）的 HF Parquet 转存，只下了西语和葡语的 ASR 部分；整段讲座按官方 segments 切成句子，未含 iwslt2021 划分。转存 README 称丢弃了短于 0.5 秒或长于 30 秒的句子，实测只去掉了短于 0.5 秒的，长于 30 秒的仍在（train 西语 639 句、葡语 511 句，最长约 284 秒）。条数比官方少 1–2%，时长比官方 statistics.txt 少约 17%，差异原因未核实；以本条统计为准。讲者口音未标注。CC BY-NC-ND，仅限非商用。OpenSLR 原包在国内镜像上太慢，改用此转存
 - `mtedx@pt-train-v3-20261204`：mTEDx 葡语演讲字幕（圆括号都是标注，方括号是译者补的词）。在 mtedx@pt-train-v2-20261129 上删去 1,707 条、2.64 h，改写 1,951 条，保留 84,741 条 / 146.05 h。删去：清洗时因太短直接放行、没有引擎与标注完全一致的行；只剩事件标注的行；带方括号（译者补的词，481 处里只有 45 处有引擎听到）或带外语、唱歌、引述类圆括号的行；v2 已登记的非葡语与只有标注的 1,052 条；删完标注后不到 2 个词、又没有引擎读对的行；删完标注后与葡语评测句（≥3 词）相同的行。改写：删去括号里的事件标注（(Risos)、(Aplausos)、(Música) 等；mTEDx 的圆括号都是标注，全部删去），以及句末单独成句、引擎都没听到的标注词（如演讲结尾的 "Aplausos."）。改过的行在 custom.text_revision 里保留原文和删掉的内容。起因：open-audio-llm-23 12-04 反馈葡语第一轮训练后，模型在没有人声的片段上输出 aham、não、Riso.、(Risos) (Aplausos) 等，和这两类训练行的文本一致。录音清单沿用上一版。被删、被改的每一行见 revision_log；抽检与误杀估计见运行目录 README
+- `mtedx@pt-train-v3-20261204-hwconf-v1-20261207`：mtedx@pt-train-v3-20261204 里有热词的行（15,928 条）的热词训练版本，做法同 es-train-hwconf-v1：每行一条 asr_hotwords 记录，记录 ID、文本、热词与父版本相同，metadata.confusable_hotwords 为干扰词（训练时按 hotword_confusable_prob 放进列表），metadata.confusable_kinds 标明来源。每个热词最多 3 个，两种来源交替取： sound 为读音相近的真实葡语热词（hotword_bench 的葡语读音键与编辑距离，词库是各训练集的热词标注、至少出现两次，42,667 个）；neighbor 为检索器文本近邻表里的词，先删掉评测正确词 41,778 个、其他文字乱码 633 个、只差标点空格大小写和重音（重音）的 4,778 个、互相包含的 246,732 个、简单词形变化（复数词尾）的 1,194 个、读音键相同的拼写变体 11,692 个、缩写 505 个；再由 LLM 判断（judge_confusables.py：qwen-plus 判每个词的前 8 个候选，可用的不足 3 个时补判下一批 8 个，qwen3.7-plus 复核 qwen-plus 留下的），任一轮判为同指、同义或译名的 61,543 个、同一个词换形式的 77,696 个、不是真实词的 268,066 个删掉，没送 LLM 判过的 787,318 个不用，留下 386,924 个（各数字是全部来源合计的候选次数）；sound 候选做同样的检查。逐行再删与本行热词只是写法不同的、出现在本行文本里的。评测正确词（hotword_bench@pt-v1-20261117）不进候选，重叠 0。14,912 条（93.6%）有干扰词，平均每条 3.492 个。录音不复制，audio_index 指向父版本的源文件。open-audio-llm-b2 第十轮热词抗干扰实验（Flow AF-474）要求。质检与 20 条样例见 qc.yaml
 - `mtedx@test-v1-20261114`：mtedx@hf-0b97ef40298d 的 es、pt test 划分，转成评测用的 AudioRecord：TEDx 演讲，自发、半即兴，补朗读测试集（FLEURS、Common Voice）之外的自发语音。音频为上游 Parquet 里的 FLAC，原样写出；转写取上游 transcript。只用于评测，不进训练
 - 含派生版本（与源数据可能重叠）
 - 已并入的旧版本：`mtedx@pt-train-v2-20261129`（COS：没有）
@@ -3228,15 +3230,17 @@ Open ASR 榜公开测试集的 HF 快照
 
 8 个语种的语音识别数据（OpenDataLab）
 
-语言：ar、cs、hu、ko、ru、sr、th、vi · 任务：语音识别
+语言：ar、cs、hu、ko、ru、sr、th、vi · 任务：语音识别、热词增强语音识别
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [opendatalab_multilingual@ar-train-v1-20261128](../../catalog/ar_train_v1.yaml#L805) | 1,038.0 | 已登记 | 没有 |
+| [opendatalab_multilingual@ar-train-v1-20261128-hwconf-v1-20261207](../../catalog/ar_train_v1.yaml#L1560) | 382.7 | 已登记 | 没有 |
 | [opendatalab_multilingual@computer-2-20261009](../../catalog/opendatalab_multilingual.yaml#L1) | 8,588.2 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/opendatalab_multilingual/`、`amphion-audio-backup-1373259071:computer-2/audio/`（原始数据）、`amphion-audio-backup-1373259071:opendatalab-multilingual/`（原始数据） |
 | [opendatalab_multilingual@th-train-v1-20261203](../../catalog/th_train_v1.yaml#L472) | 1,048.9 | 已登记 | 没有 |
 
 - `opendatalab_multilingual@ar-train-v1-20261128`：OpenDataLab 阿拉伯语训练版本：opendatalab_multilingual@computer-2-20261009 的 ar（ar-all.jsonl，16 kHz 单声道 WAV，录音清单直接指向源 WAV；源 ar 目录 2026-11-28 从 COS 恢复）。去掉阿拉伯语评测集（ar-eval-v1-20261127）的 Common Voice 24.0 / 17.0 dev+test 说话人（1,081 人），以及去元音符号、统一 alef / ya / ta marbuta、去标点后与评测句相同的句子（37,204 句：CV 24.0 dev/test、MGB-2 dev/test、FLEURS test、Casablanca、CV 17.0 test）；时长 0.3–30 秒。Qwen3-ASR-1.7B + whisper-large-v3 双引擎清洗（consensus-v9：阿拉伯语按 AmphionEval 原生打分口径统一写法后再比较），先抽样试跑、看过被拒样本。原转写同 MASC 规整过（hamza 写成光 alef、词尾 ة 写成 ه、没有标点）：先按两个引擎的写法还原拼写再按同一规则重判（还原 1,550,685 个词，重判后多保留 2,324 句），没有引擎依据的词尾 ه 按词表改为 ة（27,489 处；词表取第一批最终文本与 OpenDataLab 全部引擎输出）；ى 按原文（试跑里改写 ى 多出错）。训练文本 ar-v1：去元音符号与延长符、东阿拉伯数字改西式、阿拉伯标点（، ؛ ؟）且句末有标点，与 AmphionEval 原生打分口径一致；含波斯 / 乌尔都字母的行（ar-4）和含阿拉伯、拉丁以外文字的行（ar-5）去掉。保留 345,656 句 / 1037.96 h（源 346,828 句 / 1039.47 h）。许可：发布方没有写明（opendatalab_multilingual@computer-2-20261009 未登记许可）；用户 2026-11-28 决定使用，风险自担。只含清洗通过的行；custom.hotwords 是 Qwen3.8-27B 标的热词（92,192 句有），custom.source_text 是规整前的原文。规则、试跑与质检见 run_dir README 和 finalize-v2.json
+- `opendatalab_multilingual@ar-train-v1-20261128-hwconf-v1-20261207`：opendatalab_multilingual@ar-train-v1-20261128 里有热词的行（92,192 条）的热词训练版本，做法同 es-train-hwconf-v1：每行一条 asr_hotwords 记录，记录 ID、文本、热词与父版本相同，metadata.confusable_hotwords 为干扰词（训练时按 hotword_confusable_prob 放进列表），metadata.confusable_kinds 标明来源。每个热词最多 3 个，两种来源交替取： sound 为读音相近的真实阿语热词（hotword_bench 的阿语读音键与编辑距离，词库是各训练集的热词标注、至少出现两次，35,979 个）；neighbor 为检索器文本近邻表里的词，先删掉评测正确词 16,502 个、其他文字乱码 56,192 个、只差标点空格大小写和重音（元音符号、hamza 写法）的 10,591 个、互相包含的 264,777 个、简单词形变化（冠词与前缀、复数与阴性词尾）的 14,262 个、读音键相同的拼写变体 10,161 个、缩写 31 个；再由 LLM 判断（judge_confusables.py：qwen-plus 判每个词的前 8 个候选，可用的不足 3 个时补判下一批 8 个，qwen3.7-plus 复核 qwen-plus 留下的），任一轮判为同指、同义或译名的 82,841 个、同一个词换形式的 165,614 个、不是真实词的 285,623 个删掉，没送 LLM 判过的 532,469 个不用，留下 198,953 个（各数字是全部来源合计的候选次数）；sound 候选做同样的检查。逐行再删与本行热词只是写法不同的、出现在本行文本里的。评测正确词（hotword_bench@ar-v1-20261127、ts_asr_hotwords@ar-v1-20261127）不进候选，重叠 0。76,096 条（82.5%）有干扰词，平均每条 3.597 个。录音不复制，audio_index 指向父版本的源文件。open-audio-llm-b2 第十轮热词抗干扰实验（Flow AF-474）要求。质检与 20 条样例见 qc.yaml
 - `opendatalab_multilingual@computer-2-20261009`：OpenDataLab 多语言语音识别数据，8 个语种（ar 阿拉伯语、cs 捷克语、hu 匈牙利语、ko 韩语、ru 俄语、sr 塞尔维亚语、th 泰语、vi 越南语），每语种约 1000 小时。16 kHz 单声道 WAV 切片，每个语种一份 JSONL 清单（id、audio.path/duration/snr、text.content/lang、pjwk_cates 内容分类）。清单中 audio.path 相对于本版本目录。不分 train/dev/test
 - `opendatalab_multilingual@th-train-v1-20261203`：OpenDataLab 泰语训练版本（opendatalab_multilingual@computer-2-20261009 的 th，12-03 从 COS 恢复；音频不复制，清单指向源 WAV；scripts/build_odl_th.py）。没有说话人标签，custom 保留 pjwk 内容类别和 SNR。Qwen3-ASR-1.7B + whisper-large-v3 双引擎清洗（consensus-v9，2026-12-03 起），只用清洗通过的行。训练文本：清洗输入的原文，只去掉零宽字符、合并空格；元音 ำ 统一写成单个字符 U+0E33（原文常拆成 U+0E4D + U+0E32，中间可夹声调符号，prepare_text_ml.th_canon）；泰文句末不用标点，所以不补句号（finalize_ml.written）。去掉与泰语评测句相同的行（NFKC、小写、去掉标点符号和空格后整句相同；至少 6 个字，scripts/ml_eval_text.py）、评测说话人（CV dev/test）和含本语种文字、拉丁字母以外文字的行。清洗对超短句（reason too_short）不拿引擎核对，这里补一道：只留至少一个引擎与标注完全一致的（去掉 4 句）。去掉事件标注：括号里的笑声、掌声、音乐等词和 ♪ 从文本里删掉，只剩事件标注的行去掉。保留 491,002 句 / 1048.87 h（源 491,570 句 / 1049.51 h）。custom.hotwords 是 Qwen3.8-27B 标的热词（amphiondata extract_hotword 提示词，12 句一批，不复核），按 NFKC 后去空格的子串在文本里出现才保留（165,009 句有），custom.hotword_labeling 记标注时的文本与模型原始抽取。评测隔离检查（open-audio-llm PR #175 规则，scripts/ml_eval_isolation.py）没有命中。多语种第一版（AF-302；用户 2026-12-03 确认全部来源都用，许可按原样登记）；规则、核对与质检见 run_dir README“收尾”与 finalize/th/opendatalab_multilingual.json
 - 含派生版本（与源数据可能重叠）
@@ -4315,18 +4319,20 @@ Open ASR 榜公开测试集的 HF 快照
 
 YouTube 西语/葡语人工字幕语音（YODAS）
 
-语言：es、pt · 任务：语音识别
+语言：es、pt · 任务：语音识别、热词增强语音识别
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [yodas_granary_es_pt@es000-clean-v1-20261111](../../catalog/yodas_granary_es_clean.yaml#L2) | 2,442.9 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/yodas_granary_es_pt/` |
 | [yodas_granary_es_pt@hf-969944574ea3](../../catalog/yodas_granary_es_pt.yaml#L1) | 3,658.5 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/yodas_granary_es_pt/` |
 | [yodas_granary_es_pt@pt-train-v3-20261204](../../catalog/pt_train_v3.yaml#L555) | 1,201.4 | 已登记 | 没有 |
+| [yodas_granary_es_pt@pt-train-v3-20261204-hwconf-v1-20261207](../../catalog/pt_train_v3.yaml#L1247) | 525.0 | 已登记 | 没有 |
 | [yodas_granary_es_pt@pt000-clean-v1-20261114](../../catalog/yodas_granary_pt_clean.yaml#L2) | 1,202.3 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/yodas_granary_es_pt/` |
 
 - `yodas_granary_es_pt@es000-clean-v1-20261111`：YODAS-Granary 西语人工字幕分区 es000 的清洗版本：Parquet 里嵌的 16 kHz WAV 解成 FLAC 放在本版本目录（约 157 GB）， 731,196 句 / 2,452.45 h 经 Qwen3-ASR-1.7B + whisper-large-v3 双引擎清洗（consensus-v7）保留 726,015 句 / 2,442.89 h （asr_only 75.91 h、ast 2,366.98 h；≥30 s 的长段 938.37 h）。丢弃 0.39% 时长，不集中在某类时长或某些视频； 试跑、被拒样本和误杀率见 run_dir README。es000 的视频 99% 也在 yodas_es@legacy 里，不要两者叠加
 - `yodas_granary_es_pt@hf-969944574ea3`：YODAS-Granary 里西语、葡语的人工字幕分区（es000、pt000），音频已切成句子；asr_only 与 ast 两个划分都带原文转写，ast 另有英文翻译。自动字幕分区（es100–108、pt100–103，约 4 TB）未下载。地区未区分。es000 的视频 99%（23,976/24,208 个）也在 yodas_es 里，是同一批 YouTube 音频、切分和转写不同，西语部分不要与 yodas_es 一起累计；葡语此前没有登记 YODAS
 - `yodas_granary_es_pt@pt-train-v3-20261204`：YODAS-Granary 葡语字幕。在 yodas_granary_es_pt@pt-train-v2-20261129 上删去 2,149 条、0.45 h，改写 14 条，保留 540,442 条 / 1201.44 h。删去：清洗时因太短直接放行、没有引擎与标注完全一致的行；只剩事件标注的行；删完标注后不到 2 个词、又没有引擎读对的行；删完标注后与葡语评测句（≥3 词）相同的行。改写：删去括号里的事件标注（(Risos)、(Aplausos)、(Música) 等），以及句末单独成句、引擎都没听到的标注词（如演讲结尾的 "Aplausos."）。改过的行在 custom.text_revision 里保留原文和删掉的内容。起因：open-audio-llm-23 12-04 反馈葡语第一轮训练后，模型在没有人声的片段上输出 aham、não、Riso.、(Risos) (Aplausos) 等，和这两类训练行的文本一致。录音清单沿用上一版。被删、被改的每一行见 revision_log；抽检与误杀估计见运行目录 README
+- `yodas_granary_es_pt@pt-train-v3-20261204-hwconf-v1-20261207`：yodas_granary_es_pt@pt-train-v3-20261204 里有热词的行（153,437 条）的热词训练版本，做法同 es-train-hwconf-v1：每行一条 asr_hotwords 记录，记录 ID、文本、热词与父版本相同，metadata.confusable_hotwords 为干扰词（训练时按 hotword_confusable_prob 放进列表），metadata.confusable_kinds 标明来源。每个热词最多 3 个，两种来源交替取： sound 为读音相近的真实葡语热词（hotword_bench 的葡语读音键与编辑距离，词库是各训练集的热词标注、至少出现两次，42,667 个）；neighbor 为检索器文本近邻表里的词，先删掉评测正确词 41,778 个、其他文字乱码 633 个、只差标点空格大小写和重音（重音）的 4,778 个、互相包含的 246,732 个、简单词形变化（复数词尾）的 1,194 个、读音键相同的拼写变体 11,692 个、缩写 505 个；再由 LLM 判断（judge_confusables.py：qwen-plus 判每个词的前 8 个候选，可用的不足 3 个时补判下一批 8 个，qwen3.7-plus 复核 qwen-plus 留下的），任一轮判为同指、同义或译名的 61,543 个、同一个词换形式的 77,696 个、不是真实词的 268,066 个删掉，没送 LLM 判过的 787,318 个不用，留下 386,924 个（各数字是全部来源合计的候选次数）；sound 候选做同样的检查。逐行再删与本行热词只是写法不同的、出现在本行文本里的。评测正确词（hotword_bench@pt-v1-20261117）不进候选，重叠 0。143,335 条（93.4%）有干扰词，平均每条 3.982 个。录音不复制，audio_index 指向父版本的源文件。open-audio-llm-b2 第十轮热词抗干扰实验（Flow AF-474）要求。质检与 20 条样例见 qc.yaml
 - `yodas_granary_es_pt@pt000-clean-v1-20261114`：YODAS-Granary 葡语人工字幕分区 pt000 的清洗版本：Parquet 里嵌的 16 kHz WAV 解成 FLAC 放在本版本目录（约 79 GB）， 547,603 句 / 1,205.96 h 经 Qwen3-ASR-1.7B + whisper-large-v3 双引擎清洗（consensus-v7）保留 544,192 句 / 1,202.34 h （asr_only 18.29 h、ast 1,184.05 h；≥30 s 的长段 241.50 h）。丢弃 0.30% 时长， 主要是字幕只写了音频一部分或与音频不符；不集中在某类时长或某些视频（11,951 个视频里 8 个整段丢弃，丢弃最多的 20 个视频占全部丢弃 8.9%）
 - 含派生版本（与源数据可能重叠）
 - 已并入的旧版本：`yodas_granary_es_pt@pt-train-v2-20261129`（COS：没有）
@@ -4410,15 +4416,17 @@ Casablanca 八种阿拉伯语方言
 
 巴西葡语朗读，101 人各约 1,000 句（CETUC）
 
-语言：pt · 任务：语音识别
+语言：pt · 任务：语音识别、热词增强语音识别
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [cetuc@hf-6dbc8081d35f](../../catalog/cetuc.yaml#L1) | 144.7 | 已登记 | 没有 |
 | [cetuc@pt-train-v2-20261129](../../catalog/pt_train_v2.yaml#L692) | 144.2 | 已登记 | 没有 |
+| [cetuc@pt-train-v2-20261129-hwconf-v1-20261207](../../catalog/pt_train_v3.yaml#L1631) | 44.9 | 已登记 | 没有 |
 
 - `cetuc@hf-6dbc8081d35f`：CETUC 巴西葡语朗读语料（FalaBrasil 整理后 2025-07 上传 Hugging Face），101 位说话人、共 100,998 句、144.7 小时， 16 kHz 单声道 WAV，每句一个同名 txt 转写（小写、无标点、数字写成词）。按说话人划分 train 81 人、dev 10 人、test 10 人， 说话人不重叠，但所有人朗读的是同一份约 1,000 句的文本表（抽查 train、dev、test 共 11 位说话人，每人的句子集合都是同样的 997 句），dev/test 的文本 都在 train 里出现过，只能用来看说话人泛化，不能当作文本未见过的测试集。每位说话人一个 tar.gz，包里带 macOS 生成的 ._ 元数据文件，读取时要跳过
 - `cetuc@pt-train-v2-20261129`：CETUC 训练版本（101 人各读同一张约 1,000 句的文本表，巴西葡语朗读；原 train / dev / test 都作训练用，scripts/build_manifests_pt.py）。原转写全小写、没有标点，每个不同的句子过一次 pt-v1 标点老师，词不变才采用（997 句里 993 句采用）。Qwen3-ASR-1.7B + whisper-large-v3 双引擎清洗（consensus-v9，2026-11-29），只用清洗通过的行。去掉文本与葡语评测句相同的行（NFKC、小写、去掉标点符号和空格后整句相同；评测句至少 3 个含字母或数字的词，否则会误伤“não”“sim”这类单词句）：pt-eval-v1-20261117 的 CV 27.0 dev/test、MLS dev/test、FLEURS test，CV 17.0 test，mTEDx pt test，CORAA / MUPE / NURC-SP 的 test（scripts/pt_eval_text.py）；含拉丁、希腊以外文字（希伯来、西里尔、孟加拉、阿拉伯等，多为引擎串语种）的行去掉。保留 100,672 句 / 144.18 h（源 100,998 句 / 144.66 h）。custom.hotwords 是 Qwen3.8-27B 标的热词（amphiondata extract_hotword 提示词，12 句一批，不复核），只保留在文本里以整词出现的（30,767 句有）。葡语第二轮（用户 2026-11-29 确认全部来源都用，许可按原样登记）；规则、核对与质检见 run_dir README 和 finalize.json。评测隔离检查（open-audio-llm PR #175 规则，scripts/pt_eval_overlap.py）没有命中，无 exclude 名单
+- `cetuc@pt-train-v2-20261129-hwconf-v1-20261207`：cetuc@pt-train-v2-20261129 里有热词的行（30,767 条）的热词训练版本，做法同 es-train-hwconf-v1：每行一条 asr_hotwords 记录，记录 ID、文本、热词与父版本相同，metadata.confusable_hotwords 为干扰词（训练时按 hotword_confusable_prob 放进列表），metadata.confusable_kinds 标明来源。每个热词最多 3 个，两种来源交替取： sound 为读音相近的真实葡语热词（hotword_bench 的葡语读音键与编辑距离，词库是各训练集的热词标注、至少出现两次，42,667 个）；neighbor 为检索器文本近邻表里的词，先删掉评测正确词 41,778 个、其他文字乱码 633 个、只差标点空格大小写和重音（重音）的 4,778 个、互相包含的 246,732 个、简单词形变化（复数词尾）的 1,194 个、读音键相同的拼写变体 11,692 个、缩写 505 个；再由 LLM 判断（judge_confusables.py：qwen-plus 判每个词的前 8 个候选，可用的不足 3 个时补判下一批 8 个，qwen3.7-plus 复核 qwen-plus 留下的），任一轮判为同指、同义或译名的 61,543 个、同一个词换形式的 77,696 个、不是真实词的 268,066 个删掉，没送 LLM 判过的 787,318 个不用，留下 386,924 个（各数字是全部来源合计的候选次数）；sound 候选做同样的检查。逐行再删与本行热词只是写法不同的、出现在本行文本里的。评测正确词（hotword_bench@pt-v1-20261117）不进候选，重叠 0。26,024 条（84.6%）有干扰词，平均每条 2.872 个。录音不复制，audio_index 指向父版本的源文件。open-audio-llm-b2 第十轮热词抗干扰实验（Flow AF-474）要求。质检与 20 条样例见 qc.yaml
 - 含派生版本（与源数据可能重叠）
 
 ### ciempiess
@@ -4462,17 +4470,19 @@ Casablanca 八种阿拉伯语方言
 
 CV 24.0 阿拉伯语 dev/test
 
-语言：ar · 任务：语音识别
+语言：ar · 任务：语音识别、热词增强语音识别
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [common_voice_ar@ar-eval-v1-20261127](../../catalog/ar_eval_v1.yaml#L2) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_ar/` |
 | [common_voice_ar@ar-train-v1-20261128](../../catalog/ar_train_v1.yaml#L2) | 37.3 | 已登记 | 没有 |
+| [common_voice_ar@ar-train-v1-20261128-hwconf-v1-20261207](../../catalog/ar_train_v1.yaml#L1191) | 6.4 | 已登记 | 没有 |
 | [common_voice_ar@hf-8262c16bf297](../../catalog/multilingual_asr_sources.yaml#L336) | 60.3 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_ar/` |
 | [common_voice_ar@legacy](../../catalog/legacy_multilingual.yaml#L1) | 58.2 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_ar/` |
 
 - `common_voice_ar@ar-eval-v1-20261127`：阿拉伯语评测用的 Common Voice 24.0 官方 dev / test 划分的 Lhotse 清单（common_voice_ar@legacy 的同名划分，音频为 mp3 原件，文本为原句，部分句子带元音符号，未清洗、未改写）。dev（64 人）与 test（1,016 人）一起供 TS-ASR、跨语言注册与背景人声评测集取说话人，test 供普通 ASR 与热词评测集取目标句。说话人与 CV 24.0 train 零重叠，dev 与 test 说话人不重叠；去元音符号后有部分句子与 train 相同，数目记在版本目录 overlap.json，阿拉伯语训练版本须去掉这些说话人和句子。只用于评测，不进训练
 - `common_voice_ar@ar-train-v1-20261128`：Common Voice 阿拉伯语训练版本：CV 24.0 train 加 CV 17.0 other（录了音、投票未满）。去掉阿拉伯语评测集（ar-eval-v1-20261127）的 Common Voice 24.0 / 17.0 dev+test 说话人（1,081 人），以及去元音符号、统一 alef / ya / ta marbuta、去标点后与评测句相同的句子（37,204 句：CV 24.0 dev/test、MGB-2 dev/test、FLEURS test、Casablanca、CV 17.0 test）；时长 0.3–30 秒。Qwen3-ASR-1.7B + whisper-large-v3 双引擎清洗（consensus-v9：阿拉伯语按 AmphionEval 原生打分口径统一写法后再比较），先抽样试跑、看过被拒样本。训练文本 ar-v1：去元音符号与延长符、东阿拉伯数字改西式、阿拉伯标点（، ؛ ؟）且句末有标点，与 AmphionEval 原生打分口径一致；含波斯 / 乌尔都字母的行（ar-4）和含阿拉伯、拉丁以外文字的行（ar-5）去掉。保留 32,353 句 / 37.27 h（源 32,793 句 / 37.7 h）。只含清洗通过的行；custom.hotwords 是 Qwen3.8-27B 标的热词（5,615 句有），custom.source_text 是规整前的原文。规则、试跑与质检见 run_dir README 和 finalize.json
+- `common_voice_ar@ar-train-v1-20261128-hwconf-v1-20261207`：common_voice_ar@ar-train-v1-20261128 里有热词的行（5,615 条）的热词训练版本，做法同 es-train-hwconf-v1：每行一条 asr_hotwords 记录，记录 ID、文本、热词与父版本相同，metadata.confusable_hotwords 为干扰词（训练时按 hotword_confusable_prob 放进列表），metadata.confusable_kinds 标明来源。每个热词最多 3 个，两种来源交替取： sound 为读音相近的真实阿语热词（hotword_bench 的阿语读音键与编辑距离，词库是各训练集的热词标注、至少出现两次，35,979 个）；neighbor 为检索器文本近邻表里的词，先删掉评测正确词 16,502 个、其他文字乱码 56,192 个、只差标点空格大小写和重音（元音符号、hamza 写法）的 10,591 个、互相包含的 264,777 个、简单词形变化（冠词与前缀、复数与阴性词尾）的 14,262 个、读音键相同的拼写变体 10,161 个、缩写 31 个；再由 LLM 判断（judge_confusables.py：qwen-plus 判每个词的前 8 个候选，可用的不足 3 个时补判下一批 8 个，qwen3.7-plus 复核 qwen-plus 留下的），任一轮判为同指、同义或译名的 82,841 个、同一个词换形式的 165,614 个、不是真实词的 285,623 个删掉，没送 LLM 判过的 532,469 个不用，留下 198,953 个（各数字是全部来源合计的候选次数）；sound 候选做同样的检查。逐行再删与本行热词只是写法不同的、出现在本行文本里的。评测正确词（hotword_bench@ar-v1-20261127、ts_asr_hotwords@ar-v1-20261127）不进候选，重叠 0。5,168 条（92.0%）有干扰词，平均每条 2.887 个。录音不复制，audio_index 指向父版本的源文件。open-audio-llm-b2 第十轮热词抗干扰实验（Flow AF-474）要求。质检与 20 条样例见 qc.yaml
 - `common_voice_ar@hf-8262c16bf297`：Common Voice 17.0 ar 的非官方 HF 镜像（官方 Mozilla 仓库需要授权），与 common_voice_pt@hf-8262c16bf297 同一修订。2026-11-10 只下载了 test；2026-11-28 补下 other（录了音、投票未满的录音）的音频，以及 other / dev / train / validated 表，给阿拉伯语训练补充说话人（common_voice_ar@ar-train-v1-20261128）。dev、train、validated 只有表、没有音频（train 音频用 Common Voice 24.0，即 common_voice_ar@legacy）。other 音频解包在 versions/ar-train-v1-20261128/audio/，不在本快照目录内
 - 有含标点版本
 - 含派生版本（与源数据可能重叠）
@@ -4618,7 +4628,7 @@ CV 24.0 韩语 dev/test
 
 Common Voice 17 葡语朗读
 
-语言：pt · 任务：语音识别
+语言：pt · 任务：语音识别、热词增强语音识别
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
@@ -4626,11 +4636,13 @@ Common Voice 17 葡语朗读
 | [common_voice_pt@mdc-27.0](../../catalog/common_voice_27.yaml#L83) | 93.8 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_pt/` |
 | [common_voice_pt@pt-eval-v1-20261117](../../catalog/pt_eval_v1.yaml#L2) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_pt/` |
 | [common_voice_pt@pt-train-v3-20261204](../../catalog/pt_train_v3.yaml#L660) | 93.8 | 已登记 | 没有 |
+| [common_voice_pt@pt-train-v3-20261204-hwconf-v1-20261207](../../catalog/pt_train_v3.yaml#L1383) | 26.2 | 已登记 | 没有 |
 
 - `common_voice_pt@hf-8262c16bf297`：Common Voice 17.0 葡语的非官方 HF 镜像（官方 Mozilla 仓库需要授权）。口音字段大多为空，填写的几乎都是巴西口音。镜像另含 validated / other / invalidated（172.6 / 29.0 / 9.4 h），未登记为划分
 - `common_voice_pt@mdc-27.0`：Common Voice Scripted Speech 27.0 葡语（Mozilla Data Collective cmu5wui2w00e8nq07idithpm6）训练版本：validated + other（未投票够的录音）， 去掉 27.0 与 CV 17.0 dev/test 的说话人和句子后 82,417 句 / 94.34 h，经 Qwen3-ASR-1.7B + whisper-large-v3 双引擎清洗（consensus-v7）保留 81,960 句 / 93.82 h（validated 78.10 h、other 15.72 h）。包含 CV 17.0 镜像的全部 train 内容，可替代它用于训练。 试跑、被拒样本和误杀率见 run_dir README
 - `common_voice_pt@pt-eval-v1-20261117`：葡语评测用的 Common Voice 27.0 官方 dev / test 划分的 Lhotse 清单（音频为 mdc-27.0 解包的 mp3 原件，文本为原句，未清洗、未改写）。dev 供 TS-ASR、跨语言注册与背景人声评测集取说话人，test 供普通 ASR、热词与背景人声评测集取目标句。与训练版本 common_voice_pt / mls_pt @pt-train-v1-20261117 说话人、句子（小写去标点后完全相同）均零重叠，dev 与 test 说话人不重叠；核验见版本目录 overlap.json。只用于评测，不进训练
 - `common_voice_pt@pt-train-v3-20261204`：Common Voice 朗读提示句。文本和行数与 common_voice_pt@pt-train-v1-20261117 相同，只给 2,459 条清洗时因太短直接放行、没有引擎读对的行标上 custom.short_unverified = true（朗读提示句，读不对的多是地名，如 Bertolínia、Xambioá；训练配方可按标记排除）。括号是朗读原文，不动。起因：open-audio-llm-23 12-04 反馈葡语第一轮训练后，模型在没有人声的片段上输出 aham、não、Riso.、(Risos) (Aplausos) 等，和这两类训练行的文本一致。录音清单沿用上一版。被删、被改的每一行见 revision_log；抽检与误杀估计见运行目录 README
+- `common_voice_pt@pt-train-v3-20261204-hwconf-v1-20261207`：common_voice_pt@pt-train-v3-20261204 里有热词的行（24,395 条）的热词训练版本，做法同 es-train-hwconf-v1：每行一条 asr_hotwords 记录，记录 ID、文本、热词与父版本相同，metadata.confusable_hotwords 为干扰词（训练时按 hotword_confusable_prob 放进列表），metadata.confusable_kinds 标明来源。每个热词最多 3 个，两种来源交替取： sound 为读音相近的真实葡语热词（hotword_bench 的葡语读音键与编辑距离，词库是各训练集的热词标注、至少出现两次，42,667 个）；neighbor 为检索器文本近邻表里的词，先删掉评测正确词 41,778 个、其他文字乱码 633 个、只差标点空格大小写和重音（重音）的 4,778 个、互相包含的 246,732 个、简单词形变化（复数词尾）的 1,194 个、读音键相同的拼写变体 11,692 个、缩写 505 个；再由 LLM 判断（judge_confusables.py：qwen-plus 判每个词的前 8 个候选，可用的不足 3 个时补判下一批 8 个，qwen3.7-plus 复核 qwen-plus 留下的），任一轮判为同指、同义或译名的 61,543 个、同一个词换形式的 77,696 个、不是真实词的 268,066 个删掉，没送 LLM 判过的 787,318 个不用，留下 386,924 个（各数字是全部来源合计的候选次数）；sound 候选做同样的检查。逐行再删与本行热词只是写法不同的、出现在本行文本里的。评测正确词（hotword_bench@pt-v1-20261117）不进候选，重叠 0。23,952 条（98.2%）有干扰词，平均每条 4.119 个。录音不复制，audio_index 指向父版本的源文件。open-audio-llm-b2 第十轮热词抗干扰实验（Flow AF-474）要求。质检与 20 条样例见 qc.yaml
 - 含派生版本（与源数据可能重叠）
 - 已并入的旧版本：`common_voice_pt@pt-train-v1-20261117`（COS：`amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_pt/`）
 
@@ -4674,17 +4686,19 @@ Common Voice 17 泰语朗读
 
 巴西葡语多来源语音（CORAA v1.1）
 
-语言：pt · 任务：语音识别
+语言：pt · 任务：语音识别、热词增强语音识别
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [coraa@clean-v1-20261114](../../catalog/es_pt_spont_clean.yaml#L512) | 268.5 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/coraa/` |
 | [coraa@hf-719c91226a79](../../catalog/coraa.yaml#L1) | 290.5 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/coraa/` |
 | [coraa@pt-train-v3-20261204](../../catalog/pt_train_v3.yaml#L124) | 261.1 | 已登记 | 没有 |
+| [coraa@pt-train-v3-20261204-hwconf-v1-20261207](../../catalog/pt_train_v3.yaml#L760) | 29.1 | 已登记 | 没有 |
 
 - `coraa@clean-v1-20261114`：CORAA v1.1 巴西葡语 train（ALIP、C-ORAL-BRASIL I、NURC-Recife、SP2010、TEDx）。源音频为 32 位浮点 WAV，已转 16 位 PCM。与 mTEDx pt 测试集重叠的演讲 h5mWwJJ2drU（2 句）已去掉；TEDx 子集有 60 个演讲也在 mtedx@clean-v1-20261114 的 pt 部分，不要重复累计。382,258 句 / 273.38 h 经 Qwen3-ASR-1.7B + whisper-large-v3 双引擎清洗（consensus-v8：西/葡数字拼写、por que/porque 统一后比较）保留 371,998 句 / 268.52 h，丢弃 10,260 句 / 4.86 h（1.8% 时长）。首轮 Qwen 未固定语言，被拒句子用固定语言的 Qwen 复核后按同一规则重判。试跑、抽检和误杀估计见 run_dir README
 - `coraa@hf-719c91226a79`：CORAA v1.1：NURC-Recife、ALIP、SP2010、C-ORAL-BRASIL、TEDx 葡语五个来源的人工校对语音，绝大多数为巴西葡语，少量葡萄牙葡语（metadata 的 variety=pt_pt）。train 是 5 个分卷 rar，需整体解压。CC BY-NC-ND，仅限非商用
 - `coraa@pt-train-v3-20261204`：CORAA v1.1（ALIP / C-ORAL / NURC-Recife / SP2010 / TEDx）人工转写。在 coraa@pt-train-v2-20261129 上删去 13,258 条、6.45 h，改写 97 条，保留 356,423 条 / 261.07 h。删去：清洗时因太短直接放行、没有引擎与标注完全一致的行；只剩事件标注的行；v2 已登记的与 mTEDx 重复的 TEDx 演讲 1,827 条；删完标注后不到 2 个词、又没有引擎读对的行；删完标注后与葡语评测句（≥3 词）相同的行。改写：删去括号里的事件标注（(Risos)、(Aplausos)、(Música) 等），以及句末单独成句、引擎都没听到的标注词（如演讲结尾的 "Aplausos."）。改过的行在 custom.text_revision 里保留原文和删掉的内容。起因：open-audio-llm-23 12-04 反馈葡语第一轮训练后，模型在没有人声的片段上输出 aham、não、Riso.、(Risos) (Aplausos) 等，和这两类训练行的文本一致。录音清单沿用上一版。被删、被改的每一行见 revision_log；抽检与误杀估计见运行目录 README
+- `coraa@pt-train-v3-20261204-hwconf-v1-20261207`：coraa@pt-train-v3-20261204 里有热词的行（28,238 条）的热词训练版本，做法同 es-train-hwconf-v1：每行一条 asr_hotwords 记录，记录 ID、文本、热词与父版本相同，metadata.confusable_hotwords 为干扰词（训练时按 hotword_confusable_prob 放进列表），metadata.confusable_kinds 标明来源。每个热词最多 3 个，两种来源交替取： sound 为读音相近的真实葡语热词（hotword_bench 的葡语读音键与编辑距离，词库是各训练集的热词标注、至少出现两次，42,667 个）；neighbor 为检索器文本近邻表里的词，先删掉评测正确词 41,778 个、其他文字乱码 633 个、只差标点空格大小写和重音（重音）的 4,778 个、互相包含的 246,732 个、简单词形变化（复数词尾）的 1,194 个、读音键相同的拼写变体 11,692 个、缩写 505 个；再由 LLM 判断（judge_confusables.py：qwen-plus 判每个词的前 8 个候选，可用的不足 3 个时补判下一批 8 个，qwen3.7-plus 复核 qwen-plus 留下的），任一轮判为同指、同义或译名的 61,543 个、同一个词换形式的 77,696 个、不是真实词的 268,066 个删掉，没送 LLM 判过的 787,318 个不用，留下 386,924 个（各数字是全部来源合计的候选次数）；sound 候选做同样的检查。逐行再删与本行热词只是写法不同的、出现在本行文本里的。评测正确词（hotword_bench@pt-v1-20261117）不进候选，重叠 0。26,974 条（95.5%）有干扰词，平均每条 2.836 个。录音不复制，audio_index 指向父版本的源文件。open-audio-llm-b2 第十轮热词抗干扰实验（Flow AF-474）要求。质检与 20 条样例见 qc.yaml
 - 含派生版本（与源数据可能重叠）
 - 已并入的旧版本：`coraa@pt-train-v2-20261129`（COS：没有）
 
@@ -4692,17 +4706,19 @@ Common Voice 17 泰语朗读
 
 巴西葡语生活访谈（CORAA MUPE）
 
-语言：pt · 任务：语音识别
+语言：pt · 任务：语音识别、热词增强语音识别
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [coraa_mupe@clean-v1-20261114](../../catalog/es_pt_spont_clean.yaml#L442) | 317.7 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/coraa_mupe/` |
 | [coraa_mupe@hf-437966f103b3](../../catalog/coraa_mupe.yaml#L1) | 365.2 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/coraa_mupe/` |
 | [coraa_mupe@pt-train-v3-20261204](../../catalog/pt_train_v3.yaml#L231) | 316.7 | 已登记 | 没有 |
+| [coraa_mupe@pt-train-v3-20261204-hwconf-v1-20261207](../../catalog/pt_train_v3.yaml#L883) | 67.6 | 已登记 | 没有 |
 
 - `coraa_mupe@clean-v1-20261114`：CORAA-MUPE 博物馆口述史访谈 train。文本用 original_text 并删掉转写标记（括号里的停顿、笑声等，带 < > 的截断词）；34 句源文本残缺丢弃。276,861 句 / 319.98 h 经 Qwen3-ASR-1.7B + whisper-large-v3 双引擎清洗（consensus-v8：西/葡数字拼写、por que/porque 统一后比较）保留 273,080 句 / 317.73 h，丢弃 3,781 句 / 2.25 h（0.7% 时长）。首轮 Qwen 未固定语言，被拒句子用固定语言的 Qwen 复核后按同一规则重判。试跑、抽检和误杀估计见 run_dir README
 - `coraa_mupe@hf-437966f103b3`：巴西葡语人生经历访谈（Museu da Pessoa），官方 train/validation/test 三个划分完整下载
 - `coraa_mupe@pt-train-v3-20261204`：CORAA-MUPE 访谈人工转写。在 coraa_mupe@pt-train-v2-20261129 上删去 2,222 条、0.52 h，改写 2 条，保留 269,238 条 / 316.7 h。删去：清洗时因太短直接放行、没有引擎与标注完全一致的行；只剩事件标注的行；删完标注后不到 2 个词、又没有引擎读对的行；删完标注后与葡语评测句（≥3 词）相同的行。改写：删去括号里的事件标注（(Risos)、(Aplausos)、(Música) 等），以及句末单独成句、引擎都没听到的标注词（如演讲结尾的 "Aplausos."）。改过的行在 custom.text_revision 里保留原文和删掉的内容。起因：open-audio-llm-23 12-04 反馈葡语第一轮训练后，模型在没有人声的片段上输出 aham、não、Riso.、(Risos) (Aplausos) 等，和这两类训练行的文本一致。录音清单沿用上一版。被删、被改的每一行见 revision_log；抽检与误杀估计见运行目录 README
+- `coraa_mupe@pt-train-v3-20261204-hwconf-v1-20261207`：coraa_mupe@pt-train-v3-20261204 里有热词的行（38,938 条）的热词训练版本，做法同 es-train-hwconf-v1：每行一条 asr_hotwords 记录，记录 ID、文本、热词与父版本相同，metadata.confusable_hotwords 为干扰词（训练时按 hotword_confusable_prob 放进列表），metadata.confusable_kinds 标明来源。每个热词最多 3 个，两种来源交替取： sound 为读音相近的真实葡语热词（hotword_bench 的葡语读音键与编辑距离，词库是各训练集的热词标注、至少出现两次，42,667 个）；neighbor 为检索器文本近邻表里的词，先删掉评测正确词 41,778 个、其他文字乱码 633 个、只差标点空格大小写和重音（重音）的 4,778 个、互相包含的 246,732 个、简单词形变化（复数词尾）的 1,194 个、读音键相同的拼写变体 11,692 个、缩写 505 个；再由 LLM 判断（judge_confusables.py：qwen-plus 判每个词的前 8 个候选，可用的不足 3 个时补判下一批 8 个，qwen3.7-plus 复核 qwen-plus 留下的），任一轮判为同指、同义或译名的 61,543 个、同一个词换形式的 77,696 个、不是真实词的 268,066 个删掉，没送 LLM 判过的 787,318 个不用，留下 386,924 个（各数字是全部来源合计的候选次数）；sound 候选做同样的检查。逐行再删与本行热词只是写法不同的、出现在本行文本里的。评测正确词（hotword_bench@pt-v1-20261117）不进候选，重叠 0。37,048 条（95.2%）有干扰词，平均每条 3.325 个。录音不复制，audio_index 指向父版本的源文件。open-audio-llm-b2 第十轮热词抗干扰实验（Flow AF-474）要求。质检与 20 条样例见 qc.yaml
 - 含派生版本（与源数据可能重叠）
 - 已并入的旧版本：`coraa_mupe@pt-train-v2-20261129`（COS：没有）
 
@@ -4710,17 +4726,19 @@ Common Voice 17 泰语朗读
 
 圣保罗口音葡语自发语音（NURC-SP）
 
-语言：pt · 任务：语音识别
+语言：pt · 任务：语音识别、热词增强语音识别
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [coraa_nurc_sp@clean-v1-20261114](../../catalog/es_pt_spont_clean.yaml#L373) | 219.8 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/coraa_nurc_sp/` |
 | [coraa_nurc_sp@hf-c02be121ec19](../../catalog/coraa_nurc_sp.yaml#L1) | 239.3 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/coraa_nurc_sp/` |
 | [coraa_nurc_sp@pt-train-v3-20261204](../../catalog/pt_train_v3.yaml#L337) | 218.7 | 已登记 | 没有 |
+| [coraa_nurc_sp@pt-train-v3-20261204-hwconf-v1-20261207](../../catalog/pt_train_v3.yaml#L1004) | 42.0 | 已登记 | 没有 |
 
 - `coraa_nurc_sp@clean-v1-20261114`：CORAA NURC-SP 圣保罗老录音（filtered train）。丢弃以老录音上两引擎都识别不出（ambiguous）为主。166,971 句 / 224.47 h 经 Qwen3-ASR-1.7B + whisper-large-v3 双引擎清洗（consensus-v8：西/葡数字拼写、por que/porque 统一后比较）保留 161,652 句 / 219.78 h，丢弃 5,319 句 / 4.69 h（2.1% 时长）。首轮 Qwen 未固定语言，被拒句子用固定语言的 Qwen 复核后按同一规则重判。试跑、抽检和误杀估计见 run_dir README
 - `coraa_nurc_sp@hf-c02be121ec19`：CORAA NURC-SP：圣保罗城市口音的巴西葡语自发语音（对话、访谈、讲座），人工校对转写。只下了 filtered 这套 Parquet（已去掉空转写）和全部 CSV 元数据；original 这套 Parquet（同样的句子外加空转写行）和旧版 WAV tar.gz（与 Parquet 同一批音频）内容重复，到 HF 的链路只有约 2 MB/s，没有下载。speaker_id、num_speakers 由 WhisperX 自动生成，不一定准。test 就是 tarsila_asr 里的 NURC-SP 部分（10.23 h），不要一起累计；与 nurc_sp_corpus_minimo 的 21 段录音按录音编号核对没有重合。CC BY-NC-ND，仅限非商用
 - `coraa_nurc_sp@pt-train-v3-20261204`：NURC-SP 人工转写（标注词不带括号：tosse、pausa、riso 等直接写在句中）。在 coraa_nurc_sp@pt-train-v2-20261129 上删去 2,758 条、0.83 h，改写 2,553 条，保留 158,299 条 / 218.73 h。删去：清洗时因太短直接放行、没有引擎与标注完全一致的行；只剩事件标注的行；删完标注后不到 2 个词、又没有引擎读对的行；删完标注后与葡语评测句（≥3 词）相同的行。改写：删去括号里的事件标注（(Risos)、(Aplausos)、(Música) 等），以及句中引擎都没听到的不带括号标注词（tosse、pausa、riso、risada、gargalhada、suspiro 等，按引擎听到的次数删多出来的）。改过的行在 custom.text_revision 里保留原文和删掉的内容。起因：open-audio-llm-23 12-04 反馈葡语第一轮训练后，模型在没有人声的片段上输出 aham、não、Riso.、(Risos) (Aplausos) 等，和这两类训练行的文本一致。录音清单沿用上一版。被删、被改的每一行见 revision_log；抽检与误杀估计见运行目录 README
+- `coraa_nurc_sp@pt-train-v3-20261204-hwconf-v1-20261207`：coraa_nurc_sp@pt-train-v3-20261204 里有热词的行（21,756 条）的热词训练版本，做法同 es-train-hwconf-v1：每行一条 asr_hotwords 记录，记录 ID、文本、热词与父版本相同，metadata.confusable_hotwords 为干扰词（训练时按 hotword_confusable_prob 放进列表），metadata.confusable_kinds 标明来源。每个热词最多 3 个，两种来源交替取： sound 为读音相近的真实葡语热词（hotword_bench 的葡语读音键与编辑距离，词库是各训练集的热词标注、至少出现两次，42,667 个）；neighbor 为检索器文本近邻表里的词，先删掉评测正确词 41,778 个、其他文字乱码 633 个、只差标点空格大小写和重音（重音）的 4,778 个、互相包含的 246,732 个、简单词形变化（复数词尾）的 1,194 个、读音键相同的拼写变体 11,692 个、缩写 505 个；再由 LLM 判断（judge_confusables.py：qwen-plus 判每个词的前 8 个候选，可用的不足 3 个时补判下一批 8 个，qwen3.7-plus 复核 qwen-plus 留下的），任一轮判为同指、同义或译名的 61,543 个、同一个词换形式的 77,696 个、不是真实词的 268,066 个删掉，没送 LLM 判过的 787,318 个不用，留下 386,924 个（各数字是全部来源合计的候选次数）；sound 候选做同样的检查。逐行再删与本行热词只是写法不同的、出现在本行文本里的。评测正确词（hotword_bench@pt-v1-20261117）不进候选，重叠 0。20,819 条（95.7%）有干扰词，平均每条 3.193 个。录音不复制，audio_index 指向父版本的源文件。open-audio-llm-b2 第十轮热词抗干扰实验（Flow AF-474）要求。质检与 20 条样例见 qc.yaml
 - 含派生版本（与源数据可能重叠）
 - 已并入的旧版本：`coraa_nurc_sp@pt-train-v2-20261129`（COS：没有）
 
@@ -4792,17 +4810,19 @@ Emilia 韩语野外语音
 
 FLEURS 阿拉伯语 test
 
-语言：ar · 任务：语音识别
+语言：ar · 任务：语音识别、热词增强语音识别
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [fleurs_ar@ar-eval-v1-20261127](../../catalog/ar_eval_v1.yaml#L182) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/fleurs_ar/` |
 | [fleurs_ar@ar-train-v1-20261128](../../catalog/ar_train_v1.yaml#L114) | 6.0 | 已登记 | 没有 |
+| [fleurs_ar@ar-train-v1-20261128-hwconf-v1-20261207](../../catalog/ar_train_v1.yaml#L1317) | 2.8 | 已登记 | 没有 |
 | [fleurs_ar@hf-70bb2e84b976](../../catalog/multilingual_asr_sources.yaml#L273) | 1.3 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/fleurs_ar/` |
 | [fleurs_ar@legacy](../../catalog/legacy_multilingual.yaml#L71) | 8.2 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/fleurs_ar/` |
 
 - `fleurs_ar@ar-eval-v1-20261127`：FLEURS ar_eg 官方 test 划分的 Lhotse 清单，音频与文本取自 multilingual_asr_bench@v1-20261110:fleurs-ar（16 kHz wav，同一来源）。朗读维基句子，没有说话人编号。句子与 FLEURS train / validation 零重叠；核验见版本目录 overlap.json。只用于评测，不进训练
 - `fleurs_ar@ar-train-v1-20261128`：FLEURS ar_eg train（埃及口音标准语朗读）训练版本。去掉阿拉伯语评测集（ar-eval-v1-20261127）的 Common Voice 24.0 / 17.0 dev+test 说话人（1,081 人），以及去元音符号、统一 alef / ya / ta marbuta、去标点后与评测句相同的句子（37,204 句：CV 24.0 dev/test、MGB-2 dev/test、FLEURS test、Casablanca、CV 17.0 test）；时长 0.3–30 秒。Qwen3-ASR-1.7B + whisper-large-v3 双引擎清洗（consensus-v9：阿拉伯语按 AmphionEval 原生打分口径统一写法后再比较），先抽样试跑、看过被拒样本。训练文本 ar-v1：去元音符号与延长符、东阿拉伯数字改西式、阿拉伯标点（، ؛ ؟）且句末有标点，与 AmphionEval 原生打分口径一致；含波斯 / 乌尔都字母的行（ar-4）和含阿拉伯、拉丁以外文字的行（ar-5）去掉。保留 2,088 句 / 5.98 h（源 2,102 句 / 6.04 h）。只含清洗通过的行；custom.hotwords 是 Qwen3.8-27B 标的热词（918 句有），custom.source_text 是规整前的原文。规则、试跑与质检见 run_dir README 和 finalize.json
+- `fleurs_ar@ar-train-v1-20261128-hwconf-v1-20261207`：fleurs_ar@ar-train-v1-20261128 里有热词的行（918 条）的热词训练版本，做法同 es-train-hwconf-v1：每行一条 asr_hotwords 记录，记录 ID、文本、热词与父版本相同，metadata.confusable_hotwords 为干扰词（训练时按 hotword_confusable_prob 放进列表），metadata.confusable_kinds 标明来源。每个热词最多 3 个，两种来源交替取： sound 为读音相近的真实阿语热词（hotword_bench 的阿语读音键与编辑距离，词库是各训练集的热词标注、至少出现两次，35,979 个）；neighbor 为检索器文本近邻表里的词，先删掉评测正确词 16,502 个、其他文字乱码 56,192 个、只差标点空格大小写和重音（元音符号、hamza 写法）的 10,591 个、互相包含的 264,777 个、简单词形变化（冠词与前缀、复数与阴性词尾）的 14,262 个、读音键相同的拼写变体 10,161 个、缩写 31 个；再由 LLM 判断（judge_confusables.py：qwen-plus 判每个词的前 8 个候选，可用的不足 3 个时补判下一批 8 个，qwen3.7-plus 复核 qwen-plus 留下的），任一轮判为同指、同义或译名的 82,841 个、同一个词换形式的 165,614 个、不是真实词的 285,623 个删掉，没送 LLM 判过的 532,469 个不用，留下 198,953 个（各数字是全部来源合计的候选次数）；sound 候选做同样的检查。逐行再删与本行热词只是写法不同的、出现在本行文本里的。评测正确词（hotword_bench@ar-v1-20261127、ts_asr_hotwords@ar-v1-20261127）不进候选，重叠 0。672 条（73.2%）有干扰词，平均每条 2.975 个。录音不复制，audio_index 指向父版本的源文件。open-audio-llm-b2 第十轮热词抗干扰实验（Flow AF-474）要求。质检与 20 条样例见 qc.yaml
 - `fleurs_ar@hf-70bb2e84b976`：Google FLEURS 的 ar_eg 子集（音频归档和 TSV 转写），只下载了 test，与 fleurs_pt 同一修订
 - 有含标点版本
 - 含派生版本（与源数据可能重叠）
@@ -4934,17 +4954,19 @@ FLEURS 韩语 test
 
 FLEURS 巴西葡语朗读
 
-语言：pt · 任务：语音识别
+语言：pt · 任务：语音识别、热词增强语音识别
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [fleurs_pt@hf-70bb2e84b976](../../catalog/fleurs_pt.yaml#L1) | 14.7 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/fleurs_pt/` |
 | [fleurs_pt@pt-eval-v1-20261117](../../catalog/pt_eval_v1.yaml#L166) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/fleurs_pt/` |
 | [fleurs_pt@pt-train-v2-20261129](../../catalog/pt_train_v2.yaml#L602) | 10.2 | 已登记 | 没有 |
+| [fleurs_pt@pt-train-v2-20261129-hwconf-v1-20261207](../../catalog/pt_train_v3.yaml#L1734) | 5.3 | 已登记 | 没有 |
 
 - `fleurs_pt@hf-70bb2e84b976`：Google FLEURS 的 pt_br 子集（音频归档和 TSV 转写），其余语种未下载
 - `fleurs_pt@pt-eval-v1-20261117`：FLEURS pt_br 官方 test 划分的 Lhotse 清单，音频与文本取自 multilingual_asr_bench@v1-20261110:fleurs-pt（16 kHz wav，同一来源）。FLEURS 没有说话人编号。句子与葡语训练版本零重叠；核验见版本目录 overlap.json。只用于评测，不进训练
 - `fleurs_pt@pt-train-v2-20261129`：FLEURS pt_br train 训练版本（朗读维基句，音频由 train.tar.gz 解出后转成 16 位 FLAC：原文件是 32 位浮点 WAV，清洗的 http 后端读错，第一次清洗两个引擎在 2,786 / 2,793 句上都只听出同一句话；scripts/build_manifests_pt.py）。文本是原始转写（标点和大小写照原样），按 prepare_text.tidy 整理。Qwen3-ASR-1.7B + whisper-large-v3 双引擎清洗（consensus-v9，2026-11-29），只用清洗通过的行。去掉文本与葡语评测句相同的行（NFKC、小写、去掉标点符号和空格后整句相同；评测句至少 3 个含字母或数字的词，否则会误伤“não”“sim”这类单词句）：pt-eval-v1-20261117 的 CV 27.0 dev/test、MLS dev/test、FLEURS test，CV 17.0 test，mTEDx pt test，CORAA / MUPE / NURC-SP 的 test（scripts/pt_eval_text.py）；含拉丁、希腊以外文字（希伯来、西里尔、孟加拉、阿拉伯等，多为引擎串语种）的行去掉。保留 2,793 句 / 10.18 h（源 2,793 句 / 10.18 h）。custom.hotwords 是 Qwen3.8-27B 标的热词（amphiondata extract_hotword 提示词，12 句一批，不复核），只保留在文本里以整词出现的（1,388 句有）。葡语第二轮（用户 2026-11-29 确认全部来源都用，许可按原样登记）；规则、核对与质检见 run_dir README 和 finalize.json。评测隔离检查（open-audio-llm PR #175 规则，scripts/pt_eval_overlap.py）没有命中，无 exclude 名单
+- `fleurs_pt@pt-train-v2-20261129-hwconf-v1-20261207`：fleurs_pt@pt-train-v2-20261129 里有热词的行（1,388 条）的热词训练版本，做法同 es-train-hwconf-v1：每行一条 asr_hotwords 记录，记录 ID、文本、热词与父版本相同，metadata.confusable_hotwords 为干扰词（训练时按 hotword_confusable_prob 放进列表），metadata.confusable_kinds 标明来源。每个热词最多 3 个，两种来源交替取： sound 为读音相近的真实葡语热词（hotword_bench 的葡语读音键与编辑距离，词库是各训练集的热词标注、至少出现两次，42,667 个）；neighbor 为检索器文本近邻表里的词，先删掉评测正确词 41,778 个、其他文字乱码 633 个、只差标点空格大小写和重音（重音）的 4,778 个、互相包含的 246,732 个、简单词形变化（复数词尾）的 1,194 个、读音键相同的拼写变体 11,692 个、缩写 505 个；再由 LLM 判断（judge_confusables.py：qwen-plus 判每个词的前 8 个候选，可用的不足 3 个时补判下一批 8 个，qwen3.7-plus 复核 qwen-plus 留下的），任一轮判为同指、同义或译名的 61,543 个、同一个词换形式的 77,696 个、不是真实词的 268,066 个删掉，没送 LLM 判过的 787,318 个不用，留下 386,924 个（各数字是全部来源合计的候选次数）；sound 候选做同样的检查。逐行再删与本行热词只是写法不同的、出现在本行文本里的。评测正确词（hotword_bench@pt-v1-20261117）不进候选，重叠 0。1,013 条（73.0%）有干扰词，平均每条 3.967 个。录音不复制，audio_index 指向父版本的源文件。open-audio-llm-b2 第十轮热词抗干扰实验（Flow AF-474）要求。质检与 20 条样例见 qc.yaml
 - 含派生版本（与源数据可能重叠）
 
 ### fleurs_ru
@@ -5131,15 +5153,17 @@ LibriVox 西语有声书
 
 1,000 小时多方言阿拉伯语网络视频语音（MASC）
 
-语言：ar · 任务：语音识别
+语言：ar · 任务：语音识别、热词增强语音识别
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [masc@ar-train-lid-20261130](../../catalog/ar_train_v1.yaml#L1062) | 788.8 | 已登记 | 没有 |
+| [masc@ar-train-lid-20261130-hwconf-v1-20261207](../../catalog/ar_train_v1.yaml#L1695) | 123.4 | 已登记 | 没有 |
 | [masc@ar-train-v1-20261128](../../catalog/ar_train_v1.yaml#L552) | 795.5 | 已登记 | 没有 |
 | [masc@hf-cb7f1f0618bd](../../catalog/masc.yaml#L1) | 907.4 | 已登记 | 没有 |
 
 - `masc@ar-train-lid-20261130`：masc@ar-train-v1-20261128 只留阿拉伯语语音的版本（2026-11-30）。ar-train-v1 的清洗让 Qwen3-ASR 与 whisper 都按 language=ar 强制解码，英文等外语语音被直接“翻”成阿语，与翻译字幕对得上而通过；open-audio-llm-71 在阶段 2 定位（英文普通识别 8.07→28.15，英文口语三分之一被判成阿语并整句翻译）时发现。这里用不强制语种的两个判据重判全部 799,866 条：原版 Qwen3-ASR-1.7B 自动语种（与 71 的探针同一请求）和 whisper-large-v3 的语种概率；规则先在 71 的 300 条抽样上校准，每种拒绝原因抽样看过（run_dir README.md）。MASC 的转写是人写的阿语，歌曲和方言会让单个判据判错（Qwen3 会把阿语歌曲译成英文或写成拉丁字母），所以只有两个判据判为同一种外语（whisper ≥0.6）且时长 ≥2 秒，或没有语音时才去掉；两个判据说的外语不同、或更短的片段，看过多是阿语歌曲、方言和语气词。去掉 7,964 条 / 6.68 h：foreign speech (Qwen3 and whisper same language >= 0.6, >= 2 s) 4,674 条 / 4.73 h、no speech (Qwen3 empty, whisper p(ar) < 0.5) 3,290 条 / 1.94 h；保留 791,902 句 / 788.81 h。复查：按 71 的探针（同模型、同请求、种子 20261130）在新版本抽 300 条，279 条 Qwen3 标签为 Arabic（93.0%），输出为阿语文本 285/300；其余 15 条逐条看过都是阿语歌曲或方言（Qwen3 译成英文或写成拉丁字母，如 Paznina makshun 对 حزننا مكشوف；whisper 多判阿语 ≥0.85），没有英文语音。其余行与原版本逐字相同（文本、热词、custom 字段不变）；评测隔离 exclude 名单只保留仍在的行。 原版本说明：MASC train（YouTube 多方言阿拉伯语，c 干净 / n 嘈杂两类）训练版本，音频由 masc@hf-cb7f1f0618bd 的 parquet 解出为 16 kHz FLAC。去掉阿拉伯语评测集（ar-eval-v1-20261127）的 Common Voice 24.0 / 17.0 dev+test 说话人（1,081 人），以及去元音符号、统一 alef / ya / ta marbuta、去标点后与评测句相同的句子（37,204 句：CV 24.0 dev/test、MGB-2 dev/test、FLEURS test、Casablanca、CV 17.0 test）；时长 0.3–30 秒。Qwen3-ASR-1.7B + whisper-large-v3 双引擎清洗（consensus-v9：阿拉伯语按 AmphionEval 原生打分口径统一写法后再比较），先抽样试跑、看过被拒样本。MASC 原标注把 hamza 写成光 alef、词尾 ة 写成 ه：先按两个引擎的写法还原拼写再按同一规则重判（还原 1,048,716 个词，重判后多保留 22,515 句），没有引擎依据的词尾 ه 按全语料词表改为 ة（74,544 处）。训练文本 ar-v1：去元音符号与延长符、东阿拉伯数字改西式、阿拉伯标点（، ؛ ؟）且句末有标点，与 AmphionEval 原生打分口径一致；含波斯 / 乌尔都字母的行（ar-4）和含阿拉伯、拉丁以外文字的行（ar-5）去掉。保留 799,866 句 / 795.49 h（源 866,174 句 / 860.57 h）。只含清洗通过的行；custom.hotwords 是 Qwen3.8-27B 标的热词（117,296 句有），custom.source_text 是规整前的原文。规则、试跑与质检见 run_dir README 和 finalize.json
+- `masc@ar-train-lid-20261130-hwconf-v1-20261207`：masc@ar-train-lid-20261130 里有热词的行（115,987 条）的热词训练版本，做法同 es-train-hwconf-v1：每行一条 asr_hotwords 记录，记录 ID、文本、热词与父版本相同，metadata.confusable_hotwords 为干扰词（训练时按 hotword_confusable_prob 放进列表），metadata.confusable_kinds 标明来源。每个热词最多 3 个，两种来源交替取： sound 为读音相近的真实阿语热词（hotword_bench 的阿语读音键与编辑距离，词库是各训练集的热词标注、至少出现两次，35,979 个）；neighbor 为检索器文本近邻表里的词，先删掉评测正确词 16,502 个、其他文字乱码 56,192 个、只差标点空格大小写和重音（元音符号、hamza 写法）的 10,591 个、互相包含的 264,777 个、简单词形变化（冠词与前缀、复数与阴性词尾）的 14,262 个、读音键相同的拼写变体 10,161 个、缩写 31 个；再由 LLM 判断（judge_confusables.py：qwen-plus 判每个词的前 8 个候选，可用的不足 3 个时补判下一批 8 个，qwen3.7-plus 复核 qwen-plus 留下的），任一轮判为同指、同义或译名的 82,841 个、同一个词换形式的 165,614 个、不是真实词的 285,623 个删掉，没送 LLM 判过的 532,469 个不用，留下 198,953 个（各数字是全部来源合计的候选次数）；sound 候选做同样的检查。逐行再删与本行热词只是写法不同的、出现在本行文本里的。评测正确词（hotword_bench@ar-v1-20261127、ts_asr_hotwords@ar-v1-20261127）不进候选，重叠 0。96,513 条（83.2%）有干扰词，平均每条 2.748 个。录音不复制，audio_index 指向父版本的源文件。open-audio-llm-b2 第十轮热词抗干扰实验（Flow AF-474）要求。质检与 20 条样例见 qc.yaml
 - `masc@ar-train-v1-20261128`：MASC train（YouTube 多方言阿拉伯语，c 干净 / n 嘈杂两类）训练版本，音频由 masc@hf-cb7f1f0618bd 的 parquet 解出为 16 kHz FLAC。去掉阿拉伯语评测集（ar-eval-v1-20261127）的 Common Voice 24.0 / 17.0 dev+test 说话人（1,081 人），以及去元音符号、统一 alef / ya / ta marbuta、去标点后与评测句相同的句子（37,204 句：CV 24.0 dev/test、MGB-2 dev/test、FLEURS test、Casablanca、CV 17.0 test）；时长 0.3–30 秒。Qwen3-ASR-1.7B + whisper-large-v3 双引擎清洗（consensus-v9：阿拉伯语按 AmphionEval 原生打分口径统一写法后再比较），先抽样试跑、看过被拒样本。MASC 原标注把 hamza 写成光 alef、词尾 ة 写成 ه：先按两个引擎的写法还原拼写再按同一规则重判（还原 1,048,716 个词，重判后多保留 22,515 句），没有引擎依据的词尾 ه 按全语料词表改为 ة（74,544 处）。训练文本 ar-v1：去元音符号与延长符、东阿拉伯数字改西式、阿拉伯标点（، ؛ ؟）且句末有标点，与 AmphionEval 原生打分口径一致；含波斯 / 乌尔都字母的行（ar-4）和含阿拉伯、拉丁以外文字的行（ar-5）去掉。保留 799,866 句 / 795.49 h（源 866,174 句 / 860.57 h）。只含清洗通过的行；custom.hotwords 是 Qwen3.8-27B 标的热词（117,296 句有），custom.source_text 是规整前的原文。规则、试跑与质检见 run_dir README 和 finalize.json
 - `masc@hf-cb7f1f0618bd`：MASC（Massive Arabic Speech Corpus，原发布在 IEEE DataPort，开放获取）的 Hugging Face 转存：16 kHz 阿拉伯语，取自 700 多个 YouTube 频道，覆盖多个地区、方言和节目类型。分 train 875,873 段 / 867.2 h、validation 19,521 段 / 20.8 h、test 18,006 段 / 19.4 h，每段带 video_id 和 type（c 为 clean，n 为 noisy），音频是嵌在 parquet 里的 32 位浮点 WAV，没有说话人标注。转写是规整过的写法：去了元音符号，hamza 写成 ا（اول、ارادنا），词尾 ta marbuta 写成 ه（دوله）；AmphionEval 打分口径版本 5 区分 ة 与 ه，训练版本（masc@ar-train-v1-20261128）按引擎输出恢复写法。2026-11-28 为阿拉伯语训练数据下载全部 421 个文件，按上游 LFS sha256 逐个校验。CC BY 4.0（可商用，须署名）
 - 含派生版本（与源数据可能重叠）
@@ -5160,16 +5184,18 @@ LibriVox 西语有声书
 
 MGB-2 半岛电视台广播 dev/test
 
-语言：ar · 任务：语音识别
+语言：ar · 任务：语音识别、热词增强语音识别
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [mgb2@ar-eval-v1-20261127](../../catalog/ar_eval_v1.yaml#L94) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/mgb2/` |
 | [mgb2@ar-train-v1-20261128](../../catalog/ar_train_v1.yaml#L208) | 914.1 | 已登记 | 没有 |
+| [mgb2@ar-train-v1-20261128-hwconf-v1-20261207](../../catalog/ar_train_v1.yaml#L1424) | 583.6 | 已登记 | 没有 |
 | [mgb2@legacy](../../catalog/legacy_multilingual.yaml#L141) | 1,215.5 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/mgb2/` |
 
 - `mgb2@ar-eval-v1-20261127`：MGB-2 官方 dev / test 划分的 Lhotse 清单（mgb2@legacy 的同名划分，半岛电视台节目长录音按分段切出，以标准阿拉伯语为主，夹杂方言）。没有说话人编号。与 MGB-2 train 只有少量寒暄短句文本相同，数目记在版本目录 overlap.json，训练版本须去掉。只用于评测，不进训练
 - `mgb2@ar-train-v1-20261128`：MGB-2 train（半岛电视台节目，轻监督对齐的分段）训练版本；≥30 秒的分段不进。去掉阿拉伯语评测集（ar-eval-v1-20261127）的 Common Voice 24.0 / 17.0 dev+test 说话人（1,081 人），以及去元音符号、统一 alef / ya / ta marbuta、去标点后与评测句相同的句子（37,204 句：CV 24.0 dev/test、MGB-2 dev/test、FLEURS test、Casablanca、CV 17.0 test）；时长 0.3–30 秒。Qwen3-ASR-1.7B + whisper-large-v3 双引擎清洗（consensus-v9：阿拉伯语按 AmphionEval 原生打分口径统一写法后再比较），先抽样试跑、看过被拒样本。训练文本 ar-v1：去元音符号与延长符、东阿拉伯数字改西式、阿拉伯标点（، ؛ ؟）且句末有标点，与 AmphionEval 原生打分口径一致；含波斯 / 乌尔都字母的行（ar-4）和含阿拉伯、拉丁以外文字的行（ar-5）去掉。保留 352,186 句 / 914.13 h（源 358,845 句 / 924.35 h）。许可是 QCRI-ALT 研究许可，商用须另与 QCRI 签协议。只含清洗通过的行；custom.hotwords 是 Qwen3.8-27B 标的热词（195,343 句有），custom.source_text 是规整前的原文。规则、试跑与质检见 run_dir README 和 finalize.json
+- `mgb2@ar-train-v1-20261128-hwconf-v1-20261207`：mgb2@ar-train-v1-20261128 里有热词的行（195,343 条）的热词训练版本，做法同 es-train-hwconf-v1：每行一条 asr_hotwords 记录，记录 ID、文本、热词与父版本相同，metadata.confusable_hotwords 为干扰词（训练时按 hotword_confusable_prob 放进列表），metadata.confusable_kinds 标明来源。每个热词最多 3 个，两种来源交替取： sound 为读音相近的真实阿语热词（hotword_bench 的阿语读音键与编辑距离，词库是各训练集的热词标注、至少出现两次，35,979 个）；neighbor 为检索器文本近邻表里的词，先删掉评测正确词 16,502 个、其他文字乱码 56,192 个、只差标点空格大小写和重音（元音符号、hamza 写法）的 10,591 个、互相包含的 264,777 个、简单词形变化（冠词与前缀、复数与阴性词尾）的 14,262 个、读音键相同的拼写变体 10,161 个、缩写 31 个；再由 LLM 判断（judge_confusables.py：qwen-plus 判每个词的前 8 个候选，可用的不足 3 个时补判下一批 8 个，qwen3.7-plus 复核 qwen-plus 留下的），任一轮判为同指、同义或译名的 82,841 个、同一个词换形式的 165,614 个、不是真实词的 285,623 个删掉，没送 LLM 判过的 532,469 个不用，留下 198,953 个（各数字是全部来源合计的候选次数）；sound 候选做同样的检查。逐行再删与本行热词只是写法不同的、出现在本行文本里的。评测正确词（hotword_bench@ar-v1-20261127、ts_asr_hotwords@ar-v1-20261127）不进候选，重叠 0。174,870 条（89.5%）有干扰词，平均每条 3.905 个。录音不复制，audio_index 指向父版本的源文件。open-audio-llm-b2 第十轮热词抗干扰实验（Flow AF-474）要求。质检与 20 条样例见 qc.yaml
 - 有无标点版本
 - 含派生版本（与源数据可能重叠）
 
@@ -5233,17 +5259,19 @@ MIT 日常环境实测冲激响应（270 条）
 
 MLS 葡语有声书朗读
 
-语言：pt · 任务：语音识别
+语言：pt · 任务：语音识别、热词增强语音识别
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [mls_pt@openslr-94](../../catalog/mls_pt.yaml#L1) | 168.3 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/mls_pt/` |
 | [mls_pt@pt-eval-v1-20261117](../../catalog/pt_eval_v1.yaml#L84) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/mls_pt/` |
 | [mls_pt@pt-train-v1-20261117](../../catalog/pt_train_v1.yaml#L88) | 154.9 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/mls_pt/` |
+| [mls_pt@pt-train-v1-20261117-hwconf-v1-20261207](../../catalog/pt_train_v3.yaml#L1514) | 76.8 | 已登记 | 没有 |
 
 - `mls_pt@openslr-94`：Multilingual LibriSpeech 葡语完整 FLAC 归档（含 train/dev/test），LibriVox 有声书；未按巴西/葡萄牙口音区分。OpenSLR 镜像没有这个文件，从官方地址直连下载
 - `mls_pt@pt-eval-v1-20261117`：MLS 葡语官方 dev / test 划分的 Lhotse 清单（与 mls_pt@pt-train-v1-20261117 一同从 openslr-94 解包建立，原标注全小写无标点，未清洗）。dev / test 各 10 人，与训练 42 人不重叠，句子与训练零重叠；核验见版本目录 overlap.json。只用于评测，不进训练
 - `mls_pt@pt-train-v1-20261117`：MLS 葡语 train（LibriVox 有声书，42 人）的训练版本，同 mls_es@es-train-v1-20261108：解包 openslr-94 建 Lhotse 清单（dev/test 20 人与 train 无重合），双引擎清洗（consensus-v7），另丢弃两个引擎彼此一致却都与原标注不符的行（label_mismatch_consensus）和含 Google Books 页脚的行（label_footer），保留 36,140 句 / 154.86 h（源 37,533 句 / 160.96 h）。原标注全小写无标点（旧正字法），文本换成 Qwen3.8-27B 按 pt-v1 规范加的书面化标点和大小写（只插标点、改大小写、补重音；改了词的退回原标注加句号，约 5.9%）；custom.hotwords 是热词（17,485 句有）。只含清洗通过的行。规则、抽样核对和误杀率见 run_dir README
+- `mls_pt@pt-train-v1-20261117-hwconf-v1-20261207`：mls_pt@pt-train-v1-20261117 里有热词的行（17,485 条）的热词训练版本，做法同 es-train-hwconf-v1：每行一条 asr_hotwords 记录，记录 ID、文本、热词与父版本相同，metadata.confusable_hotwords 为干扰词（训练时按 hotword_confusable_prob 放进列表），metadata.confusable_kinds 标明来源。每个热词最多 3 个，两种来源交替取： sound 为读音相近的真实葡语热词（hotword_bench 的葡语读音键与编辑距离，词库是各训练集的热词标注、至少出现两次，42,667 个）；neighbor 为检索器文本近邻表里的词，先删掉评测正确词 41,778 个、其他文字乱码 633 个、只差标点空格大小写和重音（重音）的 4,778 个、互相包含的 246,732 个、简单词形变化（复数词尾）的 1,194 个、读音键相同的拼写变体 11,692 个、缩写 505 个；再由 LLM 判断（judge_confusables.py：qwen-plus 判每个词的前 8 个候选，可用的不足 3 个时补判下一批 8 个，qwen3.7-plus 复核 qwen-plus 留下的），任一轮判为同指、同义或译名的 61,543 个、同一个词换形式的 77,696 个、不是真实词的 268,066 个删掉，没送 LLM 判过的 787,318 个不用，留下 386,924 个（各数字是全部来源合计的候选次数）；sound 候选做同样的检查。逐行再删与本行热词只是写法不同的、出现在本行文本里的。评测正确词（hotword_bench@pt-v1-20261117）不进候选，重叠 0。13,494 条（77.2%）有干扰词，平均每条 3.396 个。录音不复制，audio_index 指向父版本的源文件。open-audio-llm-b2 第十轮热词抗干扰实验（Flow AF-474）要求。质检与 20 条样例见 qc.yaml
 - 含派生版本（与源数据可能重叠）
 
 ### musan
@@ -5500,16 +5528,18 @@ WHAM! 噪声训练划分
 
 YouTube 多语语音阿拉伯语部分（YODAS）
 
-语言：ar · 任务：语音识别
+语言：ar · 任务：语音识别、热词增强语音识别
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [yodas_ar@ar-train-lid-20261130](../../catalog/ar_train_v1.yaml#L931) | 91.6 | 已登记 | 没有 |
+| [yodas_ar@ar-train-lid-20261130-hwconf-v1-20261207](../../catalog/ar_train_v1.yaml#L1819) | 20.6 | 已登记 | 没有 |
 | [yodas_ar@ar-train-v1-20261128](../../catalog/ar_train_v1.yaml#L321) | 203.4 | 已登记 | 没有 |
 | [yodas_ar@ar-train-v1.1-20261128](../../catalog/ar_train_v1.yaml#L428) | 203.0 | 已登记 | 没有 |
 | [yodas_ar@legacy](../../catalog/legacy_multilingual.yaml#L211) | 289.7 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/yodas_ar/` |
 
 - `yodas_ar@ar-train-lid-20261130`：yodas_ar@ar-train-v1.1-20261128 只留阿拉伯语语音的版本（2026-11-30）。ar-train-v1 的清洗让 Qwen3-ASR 与 whisper 都按 language=ar 强制解码，英文等外语语音被直接“翻”成阿语，与翻译字幕对得上而通过；open-audio-llm-71 在阶段 2 定位（英文普通识别 8.07→28.15，英文口语三分之一被判成阿语并整句翻译）时发现。这里用不强制语种的两个判据重判全部 195,696 条：原版 Qwen3-ASR-1.7B 自动语种（与 71 的探针同一请求）和 whisper-large-v3 的语种概率；规则先在 71 的 300 条抽样上校准，每种拒绝原因抽样看过（run_dir README.md）。YODAS 的字幕常是翻译，所以 Qwen3 判为阿语才保留（输出是阿拉伯文、标签不是 Persian/Urdu、whisper 也判阿语 ≥0.5 的也保留，只是标签打错）；whisper 单独否决会误杀阿语短句，没有用。去掉 122,418 条 / 111.42 h：foreign speech (Qwen3 not Arabic) 116,984 条 / 107.51 h、no speech (Qwen3 empty) 5,434 条 / 3.90 h；保留 73,278 句 / 91.57 h。复查：按 71 的探针（同模型、同请求、种子 20261130）在新版本抽 300 条，297 条 Qwen3 标签为 Arabic（99.0%），输出为阿语文本 300/300；其余 3 条标签为 English 但输出是阿拉伯文（如 وعليكم السلام ورحمة الله وبركاته）。其余行与原版本逐字相同（文本、热词、custom 字段不变）；评测隔离 exclude 名单只保留仍在的行。 原版本说明：yodas_ar@ar-train-v1-20261128 的修正版：去掉 wav 文件被截短的 377 条（0.467 h），其余行与 ar-train-v1-20261128 逐字相同。ar-train-v1-20261128 有 377 条（共 196,073 条）的 wav 文件比录音清单声明的短（中位数短 1.014 秒，最多 9.759 秒），转写却是整句：Lhotse 读取时报 AudioLoadingError，标注也不对。2026-11-28 构建阿拉伯语 TS 干扰人池时发现；其余 v1 版本逐条核对，文件长度与清单一致。 原版本说明：YODAS 阿拉伯语（YouTube 字幕）训练版本。去掉阿拉伯语评测集（ar-eval-v1-20261127）的 Common Voice 24.0 / 17.0 dev+test 说话人（1,081 人），以及去元音符号、统一 alef / ya / ta marbuta、去标点后与评测句相同的句子（37,204 句：CV 24.0 dev/test、MGB-2 dev/test、FLEURS test、Casablanca、CV 17.0 test）；时长 0.3–30 秒。Qwen3-ASR-1.7B + whisper-large-v3 双引擎清洗（consensus-v9：阿拉伯语按 AmphionEval 原生打分口径统一写法后再比较），先抽样试跑、看过被拒样本；约四分之一被拒，主要是翻译字幕、音乐和片头。训练文本 ar-v1：去元音符号与延长符、东阿拉伯数字改西式、阿拉伯标点（، ؛ ؟）且句末有标点，与 AmphionEval 原生打分口径一致；含波斯 / 乌尔都字母的行（ar-4）和含阿拉伯、拉丁以外文字的行（ar-5）去掉。保留 196,073 句 / 203.45 h（源 269,419 句 / 284.07 h）。只含清洗通过的行；custom.hotwords 是 Qwen3.8-27B 标的热词（36,612 句有），custom.source_text 是规整前的原文。规则、试跑与质检见 run_dir README 和 finalize.json
+- `yodas_ar@ar-train-lid-20261130-hwconf-v1-20261207`：yodas_ar@ar-train-lid-20261130 里有热词的行（14,421 条）的热词训练版本，做法同 es-train-hwconf-v1：每行一条 asr_hotwords 记录，记录 ID、文本、热词与父版本相同，metadata.confusable_hotwords 为干扰词（训练时按 hotword_confusable_prob 放进列表），metadata.confusable_kinds 标明来源。每个热词最多 3 个，两种来源交替取： sound 为读音相近的真实阿语热词（hotword_bench 的阿语读音键与编辑距离，词库是各训练集的热词标注、至少出现两次，35,979 个）；neighbor 为检索器文本近邻表里的词，先删掉评测正确词 16,502 个、其他文字乱码 56,192 个、只差标点空格大小写和重音（元音符号、hamza 写法）的 10,591 个、互相包含的 264,777 个、简单词形变化（冠词与前缀、复数与阴性词尾）的 14,262 个、读音键相同的拼写变体 10,161 个、缩写 31 个；再由 LLM 判断（judge_confusables.py：qwen-plus 判每个词的前 8 个候选，可用的不足 3 个时补判下一批 8 个，qwen3.7-plus 复核 qwen-plus 留下的），任一轮判为同指、同义或译名的 82,841 个、同一个词换形式的 165,614 个、不是真实词的 285,623 个删掉，没送 LLM 判过的 532,469 个不用，留下 198,953 个（各数字是全部来源合计的候选次数）；sound 候选做同样的检查。逐行再删与本行热词只是写法不同的、出现在本行文本里的。评测正确词（hotword_bench@ar-v1-20261127、ts_asr_hotwords@ar-v1-20261127）不进候选，重叠 0。11,243 条（78.0%）有干扰词，平均每条 2.79 个。录音不复制，audio_index 指向父版本的源文件。open-audio-llm-b2 第十轮热词抗干扰实验（Flow AF-474）要求。质检与 20 条样例见 qc.yaml
 - `yodas_ar@ar-train-v1-20261128`：YODAS 阿拉伯语（YouTube 字幕）训练版本。去掉阿拉伯语评测集（ar-eval-v1-20261127）的 Common Voice 24.0 / 17.0 dev+test 说话人（1,081 人），以及去元音符号、统一 alef / ya / ta marbuta、去标点后与评测句相同的句子（37,204 句：CV 24.0 dev/test、MGB-2 dev/test、FLEURS test、Casablanca、CV 17.0 test）；时长 0.3–30 秒。Qwen3-ASR-1.7B + whisper-large-v3 双引擎清洗（consensus-v9：阿拉伯语按 AmphionEval 原生打分口径统一写法后再比较），先抽样试跑、看过被拒样本；约四分之一被拒，主要是翻译字幕、音乐和片头。训练文本 ar-v1：去元音符号与延长符、东阿拉伯数字改西式、阿拉伯标点（، ؛ ؟）且句末有标点，与 AmphionEval 原生打分口径一致；含波斯 / 乌尔都字母的行（ar-4）和含阿拉伯、拉丁以外文字的行（ar-5）去掉。保留 196,073 句 / 203.45 h（源 269,419 句 / 284.07 h）。只含清洗通过的行；custom.hotwords 是 Qwen3.8-27B 标的热词（36,612 句有），custom.source_text 是规整前的原文。规则、试跑与质检见 run_dir README 和 finalize.json
 - `yodas_ar@ar-train-v1.1-20261128`：yodas_ar@ar-train-v1-20261128 的修正版：去掉 wav 文件被截短的 377 条（0.467 h），其余行与 ar-train-v1-20261128 逐字相同。ar-train-v1-20261128 有 377 条（共 196,073 条）的 wav 文件比录音清单声明的短（中位数短 1.014 秒，最多 9.759 秒），转写却是整句：Lhotse 读取时报 AudioLoadingError，标注也不对。2026-11-28 构建阿拉伯语 TS 干扰人池时发现；其余 v1 版本逐条核对，文件长度与清单一致。 原版本说明：YODAS 阿拉伯语（YouTube 字幕）训练版本。去掉阿拉伯语评测集（ar-eval-v1-20261127）的 Common Voice 24.0 / 17.0 dev+test 说话人（1,081 人），以及去元音符号、统一 alef / ya / ta marbuta、去标点后与评测句相同的句子（37,204 句：CV 24.0 dev/test、MGB-2 dev/test、FLEURS test、Casablanca、CV 17.0 test）；时长 0.3–30 秒。Qwen3-ASR-1.7B + whisper-large-v3 双引擎清洗（consensus-v9：阿拉伯语按 AmphionEval 原生打分口径统一写法后再比较），先抽样试跑、看过被拒样本；约四分之一被拒，主要是翻译字幕、音乐和片头。训练文本 ar-v1：去元音符号与延长符、东阿拉伯数字改西式、阿拉伯标点（، ؛ ؟）且句末有标点，与 AmphionEval 原生打分口径一致；含波斯 / 乌尔都字母的行（ar-4）和含阿拉伯、拉丁以外文字的行（ar-5）去掉。保留 196,073 句 / 203.45 h（源 269,419 句 / 284.07 h）。只含清洗通过的行；custom.hotwords 是 Qwen3.8-27B 标的热词（36,612 句有），custom.source_text 是规整前的原文。规则、试跑与质检见 run_dir README 和 finalize.json
 - 有含标点版本

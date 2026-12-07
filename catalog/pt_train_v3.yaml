@@ -757,3 +757,1090 @@
     - /workspace/workspace/mingdong/data/amphiondata/pt-train-20261129/scripts/scan_events_v3_1204.py
     eval_isolation: '文本未改，沿用 pt-train-v1 的隔离（已去掉 CV 27.0 与 17.0 dev/test 的说话人和句子）；按 v2 的 ≥3 词规则另有 74 条与葡语评测句相同，多是常用短句（Foi
       muito legal.、Pelo amor de Deus!），v1 起就在，未处理；check_text.py（open-audio-llm PR #175 规则，≥6 词）命中 0 条，见 run_dir v3-1204/eval-overlap'
+- schema_version: dataset-catalog/2.0
+  dataset_id: coraa
+  version: pt-train-v3-20261204-hwconf-v1-20261207
+  languages:
+  - pt
+  tasks:
+  - asr_hotwords
+  aliases: []
+  derived_from: coraa@pt-train-v3-20261204
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/coraa/versions/pt-train-v3-20261204-hwconf-v1-20261207/state.json
+    expected_bytes: 294
+    sha256: f990bd983ab769ee00502b6332bbe06fe46eed346a1d0e8bb98ac50e5f5b90a5
+  - name: train
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/coraa/versions/pt-train-v3-20261204-hwconf-v1-20261207/records/train.jsonl.gz
+    expected_bytes: 2138500
+    sha256: c211caacf6db15a41947522fb63ab3c66d375634e5c6f9b7aa9d9710121d1c6b
+    metadata:
+      record_count: 28238
+  - name: audio_index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/coraa/versions/pt-train-v3-20261204-hwconf-v1-20261207/audio_index/audio-index.jsonl.gz
+    expected_bytes: 398830
+    sha256: 637a7af6e1ea9ba2dad917988792c284023e7f2130787549af734c5b5ebf4461
+    metadata:
+      record_count: 28238
+      audio: source files of coraa@pt-train-v3-20261204, not copied
+  - name: confusables
+    kind: jsonl-metadata
+    root_alias: aidc_data
+    relative_path: datasets/coraa/versions/pt-train-v3-20261204-hwconf-v1-20261207/mined/confusables.jsonl.gz
+    expected_bytes: 586482
+    sha256: e6acfb43ec343ac5b8902cbcd067b7ea118a3b562f369508e01d179564693dbf
+  - name: qc
+    kind: quality-report
+    root_alias: aidc_data
+    relative_path: datasets/coraa/versions/pt-train-v3-20261204-hwconf-v1-20261207/qc.yaml
+    expected_bytes: 11426
+    sha256: 987e63da33e149db9f1ddf0709fb61bd1ca804a48e05335ae59626cc524b43b6
+    metadata:
+      passed: true
+  splits:
+    train:
+      artifacts:
+        records:
+        - train
+        audio_index:
+        - audio_index
+        preparation_state:
+        - preparation_state
+      statistics:
+        records: 28238
+        duration_hours: 29.14
+        hotwords: 32252
+        records_with_confusables: 26974
+        records_with_confusables_fraction: 0.9552
+        confusables: 76506
+        confusables_by_kind:
+          neighbor: 50195
+          sound: 26311
+        mean_confusables_when_any: 2.836
+        confusables_per_hotword: 2.372
+        confusables_per_record:
+          '0': 1264
+          '1': 3955
+          '2': 4343
+          '3': 15908
+          '4': 537
+          '5': 570
+          '6': 1292
+          '7': 61
+          '8': 83
+          '9': 141
+          '10': 21
+          '11': 16
+          '12': 24
+          '13': 4
+          '14': 4
+          '15': 9
+          '17': 1
+          '18': 2
+          '19': 1
+          '21': 2
+        duration_basis: sum of supervision durations
+      provenance:
+        preparation_status: prepared
+  recipe_parameters:
+    confusables_per_word: 3
+    reading_key: scripts/hotword_bench/build_pt.py reading_key
+    max_reading_distance: &id001
+    - - 6
+      - 1
+    - - 10
+      - 2
+    - - 999
+      - 3
+    min_key_length: 4
+    vocabulary: 42667 training hotword labels minus every held-out gold word
+    neighbor_table: /workspace/workspace/mingdong/repo/RAG-ASR/exp/retrieval/hardneg/tables/pt.tsv
+    llm_judgements: &id002
+    - /workspace/workspace/mingdong/data/amphiondata/hwconf-20261207/judged-pt.jsonl
+    - /workspace/workspace/mingdong/data/amphiondata/hwconf-20261207/judged-pt-r2.jsonl
+    - /workspace/workspace/mingdong/data/amphiondata/hwconf-20261207/judged-pt-p2.jsonl
+  provenance:
+    preparation_status: prepared
+    owner: mingdong
+    description: coraa@pt-train-v3-20261204 里有热词的行（28,238 条）的热词训练版本，做法同 es-train-hwconf-v1：每行一条 asr_hotwords 记录，记录 ID、文本、热词与父版本相同，metadata.confusable_hotwords 为干扰词（训练时按 hotword_confusable_prob 放进列表），metadata.confusable_kinds 标明来源。每个热词最多 3 个，两种来源交替取： sound 为读音相近的真实葡语热词（hotword_bench 的葡语读音键与编辑距离，词库是各训练集的热词标注、至少出现两次，42,667 个）；neighbor 为检索器文本近邻表里的词，先删掉评测正确词 41,778 个、其他文字乱码 633 个、只差标点空格大小写和重音（重音）的 4,778 个、互相包含的 246,732 个、简单词形变化（复数词尾）的 1,194 个、读音键相同的拼写变体 11,692 个、缩写 505 个；再由 LLM 判断（judge_confusables.py：qwen-plus 判每个词的前
+      8 个候选，可用的不足 3 个时补判下一批 8 个，qwen3.7-plus 复核 qwen-plus 留下的），任一轮判为同指、同义或译名的 61,543 个、同一个词换形式的 77,696 个、不是真实词的 268,066 个删掉，没送 LLM 判过的 787,318 个不用，留下 386,924 个（各数字是全部来源合计的候选次数）；sound 候选做同样的检查。逐行再删与本行热词只是写法不同的、出现在本行文本里的。评测正确词（hotword_bench@pt-v1-20261117）不进候选，重叠 0。26,974 条（95.5%）有干扰词，平均每条 2.836 个。录音不复制，audio_index 指向父版本的源文件。open-audio-llm-b2 第十轮热词抗干扰实验（Flow AF-474）要求。质检与 20 条样例见 qc.yaml。
+    sources:
+    - coraa@pt-train-v3-20261204
+    - hotword_bench@pt-v1-20261117 (gold words excluded)
+    - /workspace/workspace/mingdong/repo/RAG-ASR/exp/retrieval/hardneg/tables/pt.tsv
+    scripts:
+    - scripts/hotword_bench/build_ml_train_confusables.py
+    - scripts/hotword_bench/judge_confusables.py
+    - scripts/hotword_bench/recipe-pt-train-hwconf-v1.yaml
+    limitations: 近音按拼写推出的读音键检索，不是声学相似度；近邻表是检索器的文本相似度，过滤规则（包含、词形、缩写）是启发式的，同义、变形与乱码靠 LLM 判断，会有漏网（复核抽样里 qwen-plus 留下的约一成被 qwen3.7-plus 删掉）；热词是 LLM 抽取、未经人工核对。
+- schema_version: dataset-catalog/2.0
+  dataset_id: coraa_mupe
+  version: pt-train-v3-20261204-hwconf-v1-20261207
+  languages:
+  - pt
+  tasks:
+  - asr_hotwords
+  aliases: []
+  derived_from: coraa_mupe@pt-train-v3-20261204
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/coraa_mupe/versions/pt-train-v3-20261204-hwconf-v1-20261207/state.json
+    expected_bytes: 299
+    sha256: fd744ccc5c9a876b23ac93f1c6624f1c894a70adc6af005c22cc875eb1b25be2
+  - name: train
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/coraa_mupe/versions/pt-train-v3-20261204-hwconf-v1-20261207/records/train.jsonl.gz
+    expected_bytes: 3700212
+    sha256: 3a29cfe136dbeadd1170bb4f2c70ed7f749095eb8970af178f03291c7be9ec38
+    metadata:
+      record_count: 38938
+  - name: audio_index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/coraa_mupe/versions/pt-train-v3-20261204-hwconf-v1-20261207/audio_index/audio-index.jsonl.gz
+    expected_bytes: 913679
+    sha256: 25cee10943214728c9e8141e639985ab8188158448bcd2a924240fa544be42f4
+    metadata:
+      record_count: 38938
+      audio: source files of coraa_mupe@pt-train-v3-20261204, not copied
+  - name: confusables
+    kind: jsonl-metadata
+    root_alias: aidc_data
+    relative_path: datasets/coraa_mupe/versions/pt-train-v3-20261204-hwconf-v1-20261207/mined/confusables.jsonl.gz
+    expected_bytes: 741552
+    sha256: d0c0e65c34e48e287e9ee4bbf017fc6a623aaecc1e7a2584d62456e6e302d8cf
+  - name: qc
+    kind: quality-report
+    root_alias: aidc_data
+    relative_path: datasets/coraa_mupe/versions/pt-train-v3-20261204-hwconf-v1-20261207/qc.yaml
+    expected_bytes: 13440
+    sha256: 1d8457b325f06b9fa6b2887696f59579e28e5eb0217da2060f7d6532259a2a51
+    metadata:
+      passed: true
+  splits:
+    train:
+      artifacts:
+        records:
+        - train
+        audio_index:
+        - audio_index
+        preparation_state:
+        - preparation_state
+      statistics:
+        records: 38938
+        duration_hours: 67.57
+        hotwords: 50481
+        records_with_confusables: 37048
+        records_with_confusables_fraction: 0.9515
+        confusables: 123188
+        confusables_by_kind:
+          sound: 41776
+          neighbor: 81412
+        mean_confusables_when_any: 3.325
+        confusables_per_hotword: 2.44
+        confusables_per_record:
+          '0': 1890
+          '1': 3119
+          '2': 5597
+          '3': 21122
+          '4': 911
+          '5': 1397
+          '6': 3326
+          '7': 235
+          '8': 326
+          '9': 578
+          '10': 79
+          '11': 95
+          '12': 143
+          '13': 16
+          '14': 27
+          '15': 35
+          '16': 11
+          '17': 12
+          '18': 3
+          '19': 3
+          '20': 3
+          '21': 1
+          '22': 4
+          '23': 2
+          '25': 1
+          '36': 1
+          '40': 1
+        duration_basis: sum of supervision durations
+      provenance:
+        preparation_status: prepared
+  recipe_parameters:
+    confusables_per_word: 3
+    reading_key: scripts/hotword_bench/build_pt.py reading_key
+    max_reading_distance: *id001
+    min_key_length: 4
+    vocabulary: 42667 training hotword labels minus every held-out gold word
+    neighbor_table: /workspace/workspace/mingdong/repo/RAG-ASR/exp/retrieval/hardneg/tables/pt.tsv
+    llm_judgements: *id002
+  provenance:
+    preparation_status: prepared
+    owner: mingdong
+    description: coraa_mupe@pt-train-v3-20261204 里有热词的行（38,938 条）的热词训练版本，做法同 es-train-hwconf-v1：每行一条 asr_hotwords 记录，记录 ID、文本、热词与父版本相同，metadata.confusable_hotwords 为干扰词（训练时按 hotword_confusable_prob 放进列表），metadata.confusable_kinds 标明来源。每个热词最多 3 个，两种来源交替取： sound 为读音相近的真实葡语热词（hotword_bench 的葡语读音键与编辑距离，词库是各训练集的热词标注、至少出现两次，42,667 个）；neighbor 为检索器文本近邻表里的词，先删掉评测正确词 41,778 个、其他文字乱码 633 个、只差标点空格大小写和重音（重音）的 4,778 个、互相包含的 246,732 个、简单词形变化（复数词尾）的 1,194 个、读音键相同的拼写变体 11,692 个、缩写 505 个；再由 LLM 判断（judge_confusables.py：qwen-plus
+      判每个词的前 8 个候选，可用的不足 3 个时补判下一批 8 个，qwen3.7-plus 复核 qwen-plus 留下的），任一轮判为同指、同义或译名的 61,543 个、同一个词换形式的 77,696 个、不是真实词的 268,066 个删掉，没送 LLM 判过的 787,318 个不用，留下 386,924 个（各数字是全部来源合计的候选次数）；sound 候选做同样的检查。逐行再删与本行热词只是写法不同的、出现在本行文本里的。评测正确词（hotword_bench@pt-v1-20261117）不进候选，重叠 0。37,048 条（95.2%）有干扰词，平均每条 3.325 个。录音不复制，audio_index 指向父版本的源文件。open-audio-llm-b2 第十轮热词抗干扰实验（Flow AF-474）要求。质检与 20 条样例见 qc.yaml。
+    sources:
+    - coraa_mupe@pt-train-v3-20261204
+    - hotword_bench@pt-v1-20261117 (gold words excluded)
+    - /workspace/workspace/mingdong/repo/RAG-ASR/exp/retrieval/hardneg/tables/pt.tsv
+    scripts:
+    - scripts/hotword_bench/build_ml_train_confusables.py
+    - scripts/hotword_bench/judge_confusables.py
+    - scripts/hotword_bench/recipe-pt-train-hwconf-v1.yaml
+    limitations: 近音按拼写推出的读音键检索，不是声学相似度；近邻表是检索器的文本相似度，过滤规则（包含、词形、缩写）是启发式的，同义、变形与乱码靠 LLM 判断，会有漏网（复核抽样里 qwen-plus 留下的约一成被 qwen3.7-plus 删掉）；热词是 LLM 抽取、未经人工核对。
+- schema_version: dataset-catalog/2.0
+  dataset_id: coraa_nurc_sp
+  version: pt-train-v3-20261204-hwconf-v1-20261207
+  languages:
+  - pt
+  tasks:
+  - asr_hotwords
+  aliases: []
+  derived_from: coraa_nurc_sp@pt-train-v3-20261204
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/coraa_nurc_sp/versions/pt-train-v3-20261204-hwconf-v1-20261207/state.json
+    expected_bytes: 302
+    sha256: 55b0960106de1e6e91c58714a0f7f55d02b6328ec933ccc4db368fbedcc507bb
+  - name: train
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/coraa_nurc_sp/versions/pt-train-v3-20261204-hwconf-v1-20261207/records/train.jsonl.gz
+    expected_bytes: 2239268
+    sha256: 5c11e5238cb26f32b0df1cb8668d3d4d88a6fffc4770bbe94b90668f546e271e
+    metadata:
+      record_count: 21756
+  - name: audio_index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/coraa_nurc_sp/versions/pt-train-v3-20261204-hwconf-v1-20261207/audio_index/audio-index.jsonl.gz
+    expected_bytes: 548237
+    sha256: 91d7383f2acf6374ec3e4de1a90fdc9101d4f55cf10273d5f52ea4d56268cabf
+    metadata:
+      record_count: 21756
+      audio: source files of coraa_nurc_sp@pt-train-v3-20261204, not copied
+  - name: confusables
+    kind: jsonl-metadata
+    root_alias: aidc_data
+    relative_path: datasets/coraa_nurc_sp/versions/pt-train-v3-20261204-hwconf-v1-20261207/mined/confusables.jsonl.gz
+    expected_bytes: 455376
+    sha256: 008a65b1b46a67d03f1fd5cf6a66d061082be7597a55c95ac1c5ea0b145cb7c3
+  - name: qc
+    kind: quality-report
+    root_alias: aidc_data
+    relative_path: datasets/coraa_nurc_sp/versions/pt-train-v3-20261204-hwconf-v1-20261207/qc.yaml
+    expected_bytes: 13195
+    sha256: 7ec41add1ef04a0c3b1388c73fe262ee5f7014173e52ec188f2059f0fdf501f7
+    metadata:
+      passed: true
+  splits:
+    train:
+      artifacts:
+        records:
+        - train
+        audio_index:
+        - audio_index
+        preparation_state:
+        - preparation_state
+      statistics:
+        records: 21756
+        duration_hours: 41.96
+        hotwords: 27934
+        records_with_confusables: 20819
+        records_with_confusables_fraction: 0.9569
+        confusables: 66485
+        confusables_by_kind:
+          sound: 22506
+          neighbor: 43979
+        mean_confusables_when_any: 3.193
+        confusables_per_hotword: 2.38
+        confusables_per_record:
+          '0': 937
+          '1': 2199
+          '2': 3581
+          '3': 11320
+          '4': 563
+          '5': 744
+          '6': 1615
+          '7': 145
+          '8': 178
+          '9': 261
+          '10': 40
+          '11': 46
+          '12': 60
+          '13': 12
+          '14': 15
+          '15': 17
+          '16': 2
+          '17': 5
+          '18': 5
+          '20': 4
+          '21': 1
+          '23': 2
+          '24': 1
+          '25': 1
+          '31': 1
+          '33': 1
+        duration_basis: sum of supervision durations
+      provenance:
+        preparation_status: prepared
+  recipe_parameters:
+    confusables_per_word: 3
+    reading_key: scripts/hotword_bench/build_pt.py reading_key
+    max_reading_distance: *id001
+    min_key_length: 4
+    vocabulary: 42667 training hotword labels minus every held-out gold word
+    neighbor_table: /workspace/workspace/mingdong/repo/RAG-ASR/exp/retrieval/hardneg/tables/pt.tsv
+    llm_judgements: *id002
+  provenance:
+    preparation_status: prepared
+    owner: mingdong
+    description: coraa_nurc_sp@pt-train-v3-20261204 里有热词的行（21,756 条）的热词训练版本，做法同 es-train-hwconf-v1：每行一条 asr_hotwords 记录，记录 ID、文本、热词与父版本相同，metadata.confusable_hotwords 为干扰词（训练时按 hotword_confusable_prob 放进列表），metadata.confusable_kinds 标明来源。每个热词最多 3 个，两种来源交替取： sound 为读音相近的真实葡语热词（hotword_bench 的葡语读音键与编辑距离，词库是各训练集的热词标注、至少出现两次，42,667 个）；neighbor 为检索器文本近邻表里的词，先删掉评测正确词 41,778 个、其他文字乱码 633 个、只差标点空格大小写和重音（重音）的 4,778 个、互相包含的 246,732 个、简单词形变化（复数词尾）的 1,194 个、读音键相同的拼写变体 11,692 个、缩写 505 个；再由 LLM 判断（judge_confusables.py：qwen-plus
+      判每个词的前 8 个候选，可用的不足 3 个时补判下一批 8 个，qwen3.7-plus 复核 qwen-plus 留下的），任一轮判为同指、同义或译名的 61,543 个、同一个词换形式的 77,696 个、不是真实词的 268,066 个删掉，没送 LLM 判过的 787,318 个不用，留下 386,924 个（各数字是全部来源合计的候选次数）；sound 候选做同样的检查。逐行再删与本行热词只是写法不同的、出现在本行文本里的。评测正确词（hotword_bench@pt-v1-20261117）不进候选，重叠 0。20,819 条（95.7%）有干扰词，平均每条 3.193 个。录音不复制，audio_index 指向父版本的源文件。open-audio-llm-b2 第十轮热词抗干扰实验（Flow AF-474）要求。质检与 20 条样例见 qc.yaml。
+    sources:
+    - coraa_nurc_sp@pt-train-v3-20261204
+    - hotword_bench@pt-v1-20261117 (gold words excluded)
+    - /workspace/workspace/mingdong/repo/RAG-ASR/exp/retrieval/hardneg/tables/pt.tsv
+    scripts:
+    - scripts/hotword_bench/build_ml_train_confusables.py
+    - scripts/hotword_bench/judge_confusables.py
+    - scripts/hotword_bench/recipe-pt-train-hwconf-v1.yaml
+    limitations: 近音按拼写推出的读音键检索，不是声学相似度；近邻表是检索器的文本相似度，过滤规则（包含、词形、缩写）是启发式的，同义、变形与乱码靠 LLM 判断，会有漏网（复核抽样里 qwen-plus 留下的约一成被 qwen3.7-plus 删掉）；热词是 LLM 抽取、未经人工核对。
+- schema_version: dataset-catalog/2.0
+  dataset_id: mtedx
+  version: pt-train-v3-20261204-hwconf-v1-20261207
+  languages:
+  - pt
+  tasks:
+  - asr_hotwords
+  aliases: []
+  derived_from: mtedx@pt-train-v3-20261204
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/mtedx/versions/pt-train-v3-20261204-hwconf-v1-20261207/state.json
+    expected_bytes: 294
+    sha256: 2e7117181cc7beb477e3e3e990e5639620454ff9b8122cfc8c83222b88d584ff
+  - name: train
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/mtedx/versions/pt-train-v3-20261204-hwconf-v1-20261207/records/train.jsonl.gz
+    expected_bytes: 1680384
+    sha256: d1bdb70baca56b1061102abd85bc256c9cad3859212f23e70a3b8d33d2b4269b
+    metadata:
+      record_count: 15928
+  - name: audio_index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/mtedx/versions/pt-train-v3-20261204-hwconf-v1-20261207/audio_index/audio-index.jsonl.gz
+    expected_bytes: 230523
+    sha256: 2488a478877d7325a407198f1b11a23a71114053a941cacacd64dd1109f7bb30
+    metadata:
+      record_count: 15928
+      audio: source files of mtedx@pt-train-v3-20261204, not copied
+  - name: confusables
+    kind: jsonl-metadata
+    root_alias: aidc_data
+    relative_path: datasets/mtedx/versions/pt-train-v3-20261204-hwconf-v1-20261207/mined/confusables.jsonl.gz
+    expected_bytes: 428040
+    sha256: 60336dafacf37f9a5ad68686704aeaf3433b6c05a9c1faba344f3c031c2d4a19
+  - name: qc
+    kind: quality-report
+    root_alias: aidc_data
+    relative_path: datasets/mtedx/versions/pt-train-v3-20261204-hwconf-v1-20261207/qc.yaml
+    expected_bytes: 13282
+    sha256: 503fdd938a7679cda832bef5b5090375e40ed7ddbcc946a6aa7d9e92e39814b0
+    metadata:
+      passed: true
+  splits:
+    train:
+      artifacts:
+        records:
+        - train
+        audio_index:
+        - audio_index
+        preparation_state:
+        - preparation_state
+      statistics:
+        records: 15928
+        duration_hours: 39.27
+        hotwords: 22333
+        records_with_confusables: 14912
+        records_with_confusables_fraction: 0.9362
+        confusables: 52075
+        confusables_by_kind:
+          sound: 13979
+          neighbor: 38096
+        mean_confusables_when_any: 3.492
+        confusables_per_hotword: 2.332
+        confusables_per_record:
+          '0': 1016
+          '1': 1643
+          '2': 1507
+          '3': 8258
+          '4': 559
+          '5': 570
+          '6': 1489
+          '7': 151
+          '8': 167
+          '9': 289
+          '10': 56
+          '11': 52
+          '12': 74
+          '13': 12
+          '14': 23
+          '15': 26
+          '16': 5
+          '17': 7
+          '18': 9
+          '20': 1
+          '21': 1
+          '22': 1
+          '23': 4
+          '25': 1
+          '26': 2
+          '28': 2
+          '30': 1
+          '31': 1
+          '32': 1
+        duration_basis: sum of supervision durations
+      provenance:
+        preparation_status: prepared
+  recipe_parameters:
+    confusables_per_word: 3
+    reading_key: scripts/hotword_bench/build_pt.py reading_key
+    max_reading_distance: *id001
+    min_key_length: 4
+    vocabulary: 42667 training hotword labels minus every held-out gold word
+    neighbor_table: /workspace/workspace/mingdong/repo/RAG-ASR/exp/retrieval/hardneg/tables/pt.tsv
+    llm_judgements: *id002
+  provenance:
+    preparation_status: prepared
+    owner: mingdong
+    description: mtedx@pt-train-v3-20261204 里有热词的行（15,928 条）的热词训练版本，做法同 es-train-hwconf-v1：每行一条 asr_hotwords 记录，记录 ID、文本、热词与父版本相同，metadata.confusable_hotwords 为干扰词（训练时按 hotword_confusable_prob 放进列表），metadata.confusable_kinds 标明来源。每个热词最多 3 个，两种来源交替取： sound 为读音相近的真实葡语热词（hotword_bench 的葡语读音键与编辑距离，词库是各训练集的热词标注、至少出现两次，42,667 个）；neighbor 为检索器文本近邻表里的词，先删掉评测正确词 41,778 个、其他文字乱码 633 个、只差标点空格大小写和重音（重音）的 4,778 个、互相包含的 246,732 个、简单词形变化（复数词尾）的 1,194 个、读音键相同的拼写变体 11,692 个、缩写 505 个；再由 LLM 判断（judge_confusables.py：qwen-plus 判每个词的前
+      8 个候选，可用的不足 3 个时补判下一批 8 个，qwen3.7-plus 复核 qwen-plus 留下的），任一轮判为同指、同义或译名的 61,543 个、同一个词换形式的 77,696 个、不是真实词的 268,066 个删掉，没送 LLM 判过的 787,318 个不用，留下 386,924 个（各数字是全部来源合计的候选次数）；sound 候选做同样的检查。逐行再删与本行热词只是写法不同的、出现在本行文本里的。评测正确词（hotword_bench@pt-v1-20261117）不进候选，重叠 0。14,912 条（93.6%）有干扰词，平均每条 3.492 个。录音不复制，audio_index 指向父版本的源文件。open-audio-llm-b2 第十轮热词抗干扰实验（Flow AF-474）要求。质检与 20 条样例见 qc.yaml。
+    sources:
+    - mtedx@pt-train-v3-20261204
+    - hotword_bench@pt-v1-20261117 (gold words excluded)
+    - /workspace/workspace/mingdong/repo/RAG-ASR/exp/retrieval/hardneg/tables/pt.tsv
+    scripts:
+    - scripts/hotword_bench/build_ml_train_confusables.py
+    - scripts/hotword_bench/judge_confusables.py
+    - scripts/hotword_bench/recipe-pt-train-hwconf-v1.yaml
+    limitations: 近音按拼写推出的读音键检索，不是声学相似度；近邻表是检索器的文本相似度，过滤规则（包含、词形、缩写）是启发式的，同义、变形与乱码靠 LLM 判断，会有漏网（复核抽样里 qwen-plus 留下的约一成被 qwen3.7-plus 删掉）；热词是 LLM 抽取、未经人工核对。
+- schema_version: dataset-catalog/2.0
+  dataset_id: yodas_granary_es_pt
+  version: pt-train-v3-20261204-hwconf-v1-20261207
+  languages:
+  - pt
+  tasks:
+  - asr_hotwords
+  aliases: []
+  derived_from: yodas_granary_es_pt@pt-train-v3-20261204
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/yodas_granary_es_pt/versions/pt-train-v3-20261204-hwconf-v1-20261207/state.json
+    expected_bytes: 310
+    sha256: d06adab67cb59065a971214eb2be1bfc1ef89a25e3d6cf4eb47d11345b37890b
+  - name: train
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/yodas_granary_es_pt/versions/pt-train-v3-20261204-hwconf-v1-20261207/records/train.jsonl.gz
+    expected_bytes: 20732970
+    sha256: 56e283877f4a69afb5fbb696bf8e9f198eb0004247a6422773ba22f2fa4c214f
+    metadata:
+      record_count: 153437
+  - name: audio_index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/yodas_granary_es_pt/versions/pt-train-v3-20261204-hwconf-v1-20261207/audio_index/audio-index.jsonl.gz
+    expected_bytes: 2914117
+    sha256: 33bb9fab7fb2d4b020790ed53d9783449a20854c8cb8c488486498a5506affd9
+    metadata:
+      record_count: 153437
+      audio: source files of yodas_granary_es_pt@pt-train-v3-20261204, not copied
+  - name: confusables
+    kind: jsonl-metadata
+    root_alias: aidc_data
+    relative_path: datasets/yodas_granary_es_pt/versions/pt-train-v3-20261204-hwconf-v1-20261207/mined/confusables.jsonl.gz
+    expected_bytes: 3113022
+    sha256: 5f6947e2953139b7905e14928d317c55838b4ea23a59cb4fa57aefd15f3db978
+  - name: qc
+    kind: quality-report
+    root_alias: aidc_data
+    relative_path: datasets/yodas_granary_es_pt/versions/pt-train-v3-20261204-hwconf-v1-20261207/qc.yaml
+    expected_bytes: 14800
+    sha256: 8bf24468dc63e0e249ec5d1eba731937dd25d3f426d9f109c523c28bab9d9bd1
+    metadata:
+      passed: true
+  splits:
+    train:
+      artifacts:
+        records:
+        - train
+        audio_index:
+        - audio_index
+        preparation_state:
+        - preparation_state
+      statistics:
+        records: 153437
+        duration_hours: 524.97
+        hotwords: 252747
+        records_with_confusables: 143335
+        records_with_confusables_fraction: 0.9342
+        confusables: 570792
+        confusables_by_kind:
+          neighbor: 414949
+          sound: 155843
+        mean_confusables_when_any: 3.982
+        confusables_per_hotword: 2.258
+        confusables_per_record:
+          '0': 10102
+          '1': 12884
+          '2': 14486
+          '3': 70745
+          '4': 5524
+          '5': 6362
+          '6': 17934
+          '7': 2139
+          '8': 2555
+          '9': 5031
+          '10': 854
+          '11': 1006
+          '12': 1634
+          '13': 427
+          '14': 400
+          '15': 493
+          '16': 133
+          '17': 161
+          '18': 196
+          '19': 69
+          '20': 76
+          '21': 78
+          '22': 23
+          '23': 30
+          '24': 23
+          '25': 12
+          '26': 15
+          '27': 9
+          '28': 8
+          '29': 2
+          '30': 5
+          '31': 3
+          '32': 5
+          '33': 1
+          '34': 1
+          '35': 4
+          '36': 1
+          '37': 2
+          '43': 1
+          '47': 1
+          '51': 1
+          '53': 1
+        duration_basis: sum of supervision durations
+      provenance:
+        preparation_status: prepared
+  recipe_parameters:
+    confusables_per_word: 3
+    reading_key: scripts/hotword_bench/build_pt.py reading_key
+    max_reading_distance: *id001
+    min_key_length: 4
+    vocabulary: 42667 training hotword labels minus every held-out gold word
+    neighbor_table: /workspace/workspace/mingdong/repo/RAG-ASR/exp/retrieval/hardneg/tables/pt.tsv
+    llm_judgements: *id002
+  provenance:
+    preparation_status: prepared
+    owner: mingdong
+    description: yodas_granary_es_pt@pt-train-v3-20261204 里有热词的行（153,437 条）的热词训练版本，做法同 es-train-hwconf-v1：每行一条 asr_hotwords 记录，记录 ID、文本、热词与父版本相同，metadata.confusable_hotwords 为干扰词（训练时按 hotword_confusable_prob 放进列表），metadata.confusable_kinds 标明来源。每个热词最多 3 个，两种来源交替取： sound 为读音相近的真实葡语热词（hotword_bench 的葡语读音键与编辑距离，词库是各训练集的热词标注、至少出现两次，42,667 个）；neighbor 为检索器文本近邻表里的词，先删掉评测正确词 41,778 个、其他文字乱码 633 个、只差标点空格大小写和重音（重音）的 4,778 个、互相包含的 246,732 个、简单词形变化（复数词尾）的 1,194 个、读音键相同的拼写变体 11,692 个、缩写 505 个；再由 LLM 判断（judge_confusables.py：qwen-plus
+      判每个词的前 8 个候选，可用的不足 3 个时补判下一批 8 个，qwen3.7-plus 复核 qwen-plus 留下的），任一轮判为同指、同义或译名的 61,543 个、同一个词换形式的 77,696 个、不是真实词的 268,066 个删掉，没送 LLM 判过的 787,318 个不用，留下 386,924 个（各数字是全部来源合计的候选次数）；sound 候选做同样的检查。逐行再删与本行热词只是写法不同的、出现在本行文本里的。评测正确词（hotword_bench@pt-v1-20261117）不进候选，重叠 0。143,335 条（93.4%）有干扰词，平均每条 3.982 个。录音不复制，audio_index 指向父版本的源文件。open-audio-llm-b2 第十轮热词抗干扰实验（Flow AF-474）要求。质检与 20 条样例见 qc.yaml。
+    sources:
+    - yodas_granary_es_pt@pt-train-v3-20261204
+    - hotword_bench@pt-v1-20261117 (gold words excluded)
+    - /workspace/workspace/mingdong/repo/RAG-ASR/exp/retrieval/hardneg/tables/pt.tsv
+    scripts:
+    - scripts/hotword_bench/build_ml_train_confusables.py
+    - scripts/hotword_bench/judge_confusables.py
+    - scripts/hotword_bench/recipe-pt-train-hwconf-v1.yaml
+    limitations: 近音按拼写推出的读音键检索，不是声学相似度；近邻表是检索器的文本相似度，过滤规则（包含、词形、缩写）是启发式的，同义、变形与乱码靠 LLM 判断，会有漏网（复核抽样里 qwen-plus 留下的约一成被 qwen3.7-plus 删掉）；热词是 LLM 抽取、未经人工核对。
+- schema_version: dataset-catalog/2.0
+  dataset_id: common_voice_pt
+  version: pt-train-v3-20261204-hwconf-v1-20261207
+  languages:
+  - pt
+  tasks:
+  - asr_hotwords
+  aliases: []
+  derived_from: common_voice_pt@pt-train-v3-20261204
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/common_voice_pt/versions/pt-train-v3-20261204-hwconf-v1-20261207/state.json
+    expected_bytes: 304
+    sha256: 1063dcd28fbe8b63e487c70bff47f807508f8ffa9d326973c8976113c5316ee3
+  - name: train
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/common_voice_pt/versions/pt-train-v3-20261204-hwconf-v1-20261207/records/train.jsonl.gz
+    expected_bytes: 2140430
+    sha256: 980af5ece869c7644dd1c3b29e33d1e924a1d84611b0f47bf0248f1b65a47938
+    metadata:
+      record_count: 24395
+  - name: audio_index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/common_voice_pt/versions/pt-train-v3-20261204-hwconf-v1-20261207/audio_index/audio-index.jsonl.gz
+    expected_bytes: 265141
+    sha256: da315bd65b1bf4a58596c722581116611d9392d6c9fd7cd1d9dbdf79cb49e80c
+    metadata:
+      record_count: 24395
+      audio: source files of common_voice_pt@pt-train-v3-20261204, not copied
+  - name: confusables
+    kind: jsonl-metadata
+    root_alias: aidc_data
+    relative_path: datasets/common_voice_pt/versions/pt-train-v3-20261204-hwconf-v1-20261207/mined/confusables.jsonl.gz
+    expected_bytes: 569744
+    sha256: d6d8dadc55148eacb79173a6c4e7c7de3638292a1bd4615911846864b2ac1935
+  - name: qc
+    kind: quality-report
+    root_alias: aidc_data
+    relative_path: datasets/common_voice_pt/versions/pt-train-v3-20261204-hwconf-v1-20261207/qc.yaml
+    expected_bytes: 12792
+    sha256: caefd6d20d4d5eafe5a0adc0e142c57498ce8e1132a6ef10076daaef5506f34a
+    metadata:
+      passed: true
+  splits:
+    train:
+      artifacts:
+        records:
+        - train
+        audio_index:
+        - audio_index
+        preparation_state:
+        - preparation_state
+      statistics:
+        records: 24395
+        duration_hours: 26.18
+        hotwords: 36144
+        records_with_confusables: 23952
+        records_with_confusables_fraction: 0.9818
+        confusables: 98669
+        confusables_by_kind:
+          sound: 23396
+          neighbor: 75273
+        mean_confusables_when_any: 4.119
+        confusables_per_hotword: 2.73
+        confusables_per_record:
+          '0': 443
+          '1': 692
+          '2': 1674
+          '3': 17753
+          '4': 212
+          '5': 312
+          '6': 1141
+          '7': 85
+          '8': 125
+          '9': 379
+          '10': 69
+          '11': 127
+          '12': 238
+          '13': 71
+          '14': 97
+          '15': 204
+          '16': 41
+          '17': 62
+          '18': 122
+          '19': 32
+          '20': 77
+          '21': 104
+          '22': 42
+          '23': 46
+          '24': 73
+          '25': 27
+          '26': 30
+          '27': 55
+          '28': 11
+          '29': 12
+          '30': 9
+          '31': 9
+          '32': 6
+          '33': 3
+          '34': 6
+          '35': 2
+          '36': 4
+        duration_basis: sum of supervision durations
+      provenance:
+        preparation_status: prepared
+  recipe_parameters:
+    confusables_per_word: 3
+    reading_key: scripts/hotword_bench/build_pt.py reading_key
+    max_reading_distance: *id001
+    min_key_length: 4
+    vocabulary: 42667 training hotword labels minus every held-out gold word
+    neighbor_table: /workspace/workspace/mingdong/repo/RAG-ASR/exp/retrieval/hardneg/tables/pt.tsv
+    llm_judgements: *id002
+  provenance:
+    preparation_status: prepared
+    owner: mingdong
+    description: common_voice_pt@pt-train-v3-20261204 里有热词的行（24,395 条）的热词训练版本，做法同 es-train-hwconf-v1：每行一条 asr_hotwords 记录，记录 ID、文本、热词与父版本相同，metadata.confusable_hotwords 为干扰词（训练时按 hotword_confusable_prob 放进列表），metadata.confusable_kinds 标明来源。每个热词最多 3 个，两种来源交替取： sound 为读音相近的真实葡语热词（hotword_bench 的葡语读音键与编辑距离，词库是各训练集的热词标注、至少出现两次，42,667 个）；neighbor 为检索器文本近邻表里的词，先删掉评测正确词 41,778 个、其他文字乱码 633 个、只差标点空格大小写和重音（重音）的 4,778 个、互相包含的 246,732 个、简单词形变化（复数词尾）的 1,194 个、读音键相同的拼写变体 11,692 个、缩写 505 个；再由 LLM 判断（judge_confusables.py：qwen-plus
+      判每个词的前 8 个候选，可用的不足 3 个时补判下一批 8 个，qwen3.7-plus 复核 qwen-plus 留下的），任一轮判为同指、同义或译名的 61,543 个、同一个词换形式的 77,696 个、不是真实词的 268,066 个删掉，没送 LLM 判过的 787,318 个不用，留下 386,924 个（各数字是全部来源合计的候选次数）；sound 候选做同样的检查。逐行再删与本行热词只是写法不同的、出现在本行文本里的。评测正确词（hotword_bench@pt-v1-20261117）不进候选，重叠 0。23,952 条（98.2%）有干扰词，平均每条 4.119 个。录音不复制，audio_index 指向父版本的源文件。open-audio-llm-b2 第十轮热词抗干扰实验（Flow AF-474）要求。质检与 20 条样例见 qc.yaml。
+    sources:
+    - common_voice_pt@pt-train-v3-20261204
+    - hotword_bench@pt-v1-20261117 (gold words excluded)
+    - /workspace/workspace/mingdong/repo/RAG-ASR/exp/retrieval/hardneg/tables/pt.tsv
+    scripts:
+    - scripts/hotword_bench/build_ml_train_confusables.py
+    - scripts/hotword_bench/judge_confusables.py
+    - scripts/hotword_bench/recipe-pt-train-hwconf-v1.yaml
+    limitations: 近音按拼写推出的读音键检索，不是声学相似度；近邻表是检索器的文本相似度，过滤规则（包含、词形、缩写）是启发式的，同义、变形与乱码靠 LLM 判断，会有漏网（复核抽样里 qwen-plus 留下的约一成被 qwen3.7-plus 删掉）；热词是 LLM 抽取、未经人工核对。
+- schema_version: dataset-catalog/2.0
+  dataset_id: mls_pt
+  version: pt-train-v1-20261117-hwconf-v1-20261207
+  languages:
+  - pt
+  tasks:
+  - asr_hotwords
+  aliases: []
+  derived_from: mls_pt@pt-train-v1-20261117
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/mls_pt/versions/pt-train-v1-20261117-hwconf-v1-20261207/state.json
+    expected_bytes: 295
+    sha256: e5c6beef779ae6797aa78e224399c291c4f0c0e94c0bb6929eb757276282cba0
+  - name: train
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/mls_pt/versions/pt-train-v1-20261117-hwconf-v1-20261207/records/train.jsonl.gz
+    expected_bytes: 2280499
+    sha256: 177a98d73a980aafcdd981b5639e6e3c3894563191975bd9a58c2b33000b36e3
+    metadata:
+      record_count: 17485
+  - name: audio_index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/mls_pt/versions/pt-train-v1-20261117-hwconf-v1-20261207/audio_index/audio-index.jsonl.gz
+    expected_bytes: 202684
+    sha256: b99de5509390c66faf7ad1ab97c27aafcc2e916a908bd8f079adbf3449d15a31
+    metadata:
+      record_count: 17485
+      audio: source files of mls_pt@pt-train-v1-20261117, not copied
+  - name: confusables
+    kind: jsonl-metadata
+    root_alias: aidc_data
+    relative_path: datasets/mls_pt/versions/pt-train-v1-20261117-hwconf-v1-20261207/mined/confusables.jsonl.gz
+    expected_bytes: 276382
+    sha256: a5362264184be5c7a2247cd9c270d686b5ac3b7f69cbc70419f61a23accfc3bf
+  - name: qc
+    kind: quality-report
+    root_alias: aidc_data
+    relative_path: datasets/mls_pt/versions/pt-train-v1-20261117-hwconf-v1-20261207/qc.yaml
+    expected_bytes: 14668
+    sha256: bbd8ec55bf994423f6064789cfa4f2d9c4f04b445cb33213f6986df980278619
+    metadata:
+      passed: true
+  splits:
+    train:
+      artifacts:
+        records:
+        - train
+        audio_index:
+        - audio_index
+        preparation_state:
+        - preparation_state
+      statistics:
+        records: 17485
+        duration_hours: 76.8
+        hotwords: 28743
+        records_with_confusables: 13494
+        records_with_confusables_fraction: 0.7717
+        confusables: 45820
+        confusables_by_kind:
+          sound: 28220
+          neighbor: 17600
+        mean_confusables_when_any: 3.396
+        confusables_per_hotword: 1.594
+        confusables_per_record:
+          '0': 3991
+          '1': 1737
+          '2': 2181
+          '3': 5792
+          '4': 898
+          '5': 891
+          '6': 1206
+          '7': 237
+          '8': 170
+          '9': 183
+          '10': 71
+          '11': 39
+          '12': 35
+          '13': 12
+          '14': 15
+          '15': 12
+          '16': 2
+          '18': 7
+          '19': 2
+          '21': 1
+          '22': 1
+          '25': 1
+          '27': 1
+        duration_basis: sum of supervision durations
+      provenance:
+        preparation_status: prepared
+  recipe_parameters:
+    confusables_per_word: 3
+    reading_key: scripts/hotword_bench/build_pt.py reading_key
+    max_reading_distance: *id001
+    min_key_length: 4
+    vocabulary: 42667 training hotword labels minus every held-out gold word
+    neighbor_table: /workspace/workspace/mingdong/repo/RAG-ASR/exp/retrieval/hardneg/tables/pt.tsv
+    llm_judgements: *id002
+  provenance:
+    preparation_status: prepared
+    owner: mingdong
+    description: mls_pt@pt-train-v1-20261117 里有热词的行（17,485 条）的热词训练版本，做法同 es-train-hwconf-v1：每行一条 asr_hotwords 记录，记录 ID、文本、热词与父版本相同，metadata.confusable_hotwords 为干扰词（训练时按 hotword_confusable_prob 放进列表），metadata.confusable_kinds 标明来源。每个热词最多 3 个，两种来源交替取： sound 为读音相近的真实葡语热词（hotword_bench 的葡语读音键与编辑距离，词库是各训练集的热词标注、至少出现两次，42,667 个）；neighbor 为检索器文本近邻表里的词，先删掉评测正确词 41,778 个、其他文字乱码 633 个、只差标点空格大小写和重音（重音）的 4,778 个、互相包含的 246,732 个、简单词形变化（复数词尾）的 1,194 个、读音键相同的拼写变体 11,692 个、缩写 505 个；再由 LLM 判断（judge_confusables.py：qwen-plus 判每个词的前
+      8 个候选，可用的不足 3 个时补判下一批 8 个，qwen3.7-plus 复核 qwen-plus 留下的），任一轮判为同指、同义或译名的 61,543 个、同一个词换形式的 77,696 个、不是真实词的 268,066 个删掉，没送 LLM 判过的 787,318 个不用，留下 386,924 个（各数字是全部来源合计的候选次数）；sound 候选做同样的检查。逐行再删与本行热词只是写法不同的、出现在本行文本里的。评测正确词（hotword_bench@pt-v1-20261117）不进候选，重叠 0。13,494 条（77.2%）有干扰词，平均每条 3.396 个。录音不复制，audio_index 指向父版本的源文件。open-audio-llm-b2 第十轮热词抗干扰实验（Flow AF-474）要求。质检与 20 条样例见 qc.yaml。
+    sources:
+    - mls_pt@pt-train-v1-20261117
+    - hotword_bench@pt-v1-20261117 (gold words excluded)
+    - /workspace/workspace/mingdong/repo/RAG-ASR/exp/retrieval/hardneg/tables/pt.tsv
+    scripts:
+    - scripts/hotword_bench/build_ml_train_confusables.py
+    - scripts/hotword_bench/judge_confusables.py
+    - scripts/hotword_bench/recipe-pt-train-hwconf-v1.yaml
+    limitations: 近音按拼写推出的读音键检索，不是声学相似度；近邻表是检索器的文本相似度，过滤规则（包含、词形、缩写）是启发式的，同义、变形与乱码靠 LLM 判断，会有漏网（复核抽样里 qwen-plus 留下的约一成被 qwen3.7-plus 删掉）；热词是 LLM 抽取、未经人工核对。
+- schema_version: dataset-catalog/2.0
+  dataset_id: cetuc
+  version: pt-train-v2-20261129-hwconf-v1-20261207
+  languages:
+  - pt
+  tasks:
+  - asr_hotwords
+  aliases: []
+  derived_from: cetuc@pt-train-v2-20261129
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/cetuc/versions/pt-train-v2-20261129-hwconf-v1-20261207/state.json
+    expected_bytes: 294
+    sha256: c8d9d041ebe3bacf809533397ac06aefbc3b5fa5b65711cbb49b552427d9bc63
+  - name: train
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/cetuc/versions/pt-train-v2-20261129-hwconf-v1-20261207/records/train.jsonl.gz
+    expected_bytes: 2336799
+    sha256: 9f0e02cf0a8ae525d9d54c682599eaba890752d7c7441bd30c0c174ea3ccb5c9
+    metadata:
+      record_count: 30767
+  - name: audio_index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/cetuc/versions/pt-train-v2-20261129-hwconf-v1-20261207/audio_index/audio-index.jsonl.gz
+    expected_bytes: 367962
+    sha256: 368146b393e0bdc73a43a7b9024a9876850a56de1fa7bd0a80fe8e022ba8fca3
+    metadata:
+      record_count: 30767
+      audio: source files of cetuc@pt-train-v2-20261129, not copied
+  - name: confusables
+    kind: jsonl-metadata
+    root_alias: aidc_data
+    relative_path: datasets/cetuc/versions/pt-train-v2-20261129-hwconf-v1-20261207/mined/confusables.jsonl.gz
+    expected_bytes: 13205
+    sha256: 6519ab05c80172616b4b119b43c9886a7b9c208f8ad20ddd2e16ed0ccadc01fd
+  - name: qc
+    kind: quality-report
+    root_alias: aidc_data
+    relative_path: datasets/cetuc/versions/pt-train-v2-20261129-hwconf-v1-20261207/qc.yaml
+    expected_bytes: 11475
+    sha256: baa8d1c9440b95e3e00064ba51448fc084f20eb0e36c7018fec9a86ed3f3500d
+    metadata:
+      passed: true
+  splits:
+    train:
+      artifacts:
+        records:
+        - train
+        audio_index:
+        - audio_index
+        preparation_state:
+        - preparation_state
+      statistics:
+        records: 30767
+        duration_hours: 44.91
+        hotwords: 37929
+        records_with_confusables: 26024
+        records_with_confusables_fraction: 0.8458
+        confusables: 74735
+        confusables_by_kind:
+          sound: 36909
+          neighbor: 37826
+        mean_confusables_when_any: 2.872
+        confusables_per_hotword: 1.97
+        confusables_per_record:
+          '0': 4743
+          '1': 2927
+          '2': 5247
+          '3': 14321
+          '4': 1009
+          '5': 1209
+          '6': 1109
+          '7': 101
+          '9': 101
+        duration_basis: sum of supervision durations
+      provenance:
+        preparation_status: prepared
+  recipe_parameters:
+    confusables_per_word: 3
+    reading_key: scripts/hotword_bench/build_pt.py reading_key
+    max_reading_distance: *id001
+    min_key_length: 4
+    vocabulary: 42667 training hotword labels minus every held-out gold word
+    neighbor_table: /workspace/workspace/mingdong/repo/RAG-ASR/exp/retrieval/hardneg/tables/pt.tsv
+    llm_judgements: *id002
+  provenance:
+    preparation_status: prepared
+    owner: mingdong
+    description: cetuc@pt-train-v2-20261129 里有热词的行（30,767 条）的热词训练版本，做法同 es-train-hwconf-v1：每行一条 asr_hotwords 记录，记录 ID、文本、热词与父版本相同，metadata.confusable_hotwords 为干扰词（训练时按 hotword_confusable_prob 放进列表），metadata.confusable_kinds 标明来源。每个热词最多 3 个，两种来源交替取： sound 为读音相近的真实葡语热词（hotword_bench 的葡语读音键与编辑距离，词库是各训练集的热词标注、至少出现两次，42,667 个）；neighbor 为检索器文本近邻表里的词，先删掉评测正确词 41,778 个、其他文字乱码 633 个、只差标点空格大小写和重音（重音）的 4,778 个、互相包含的 246,732 个、简单词形变化（复数词尾）的 1,194 个、读音键相同的拼写变体 11,692 个、缩写 505 个；再由 LLM 判断（judge_confusables.py：qwen-plus 判每个词的前
+      8 个候选，可用的不足 3 个时补判下一批 8 个，qwen3.7-plus 复核 qwen-plus 留下的），任一轮判为同指、同义或译名的 61,543 个、同一个词换形式的 77,696 个、不是真实词的 268,066 个删掉，没送 LLM 判过的 787,318 个不用，留下 386,924 个（各数字是全部来源合计的候选次数）；sound 候选做同样的检查。逐行再删与本行热词只是写法不同的、出现在本行文本里的。评测正确词（hotword_bench@pt-v1-20261117）不进候选，重叠 0。26,024 条（84.6%）有干扰词，平均每条 2.872 个。录音不复制，audio_index 指向父版本的源文件。open-audio-llm-b2 第十轮热词抗干扰实验（Flow AF-474）要求。质检与 20 条样例见 qc.yaml。
+    sources:
+    - cetuc@pt-train-v2-20261129
+    - hotword_bench@pt-v1-20261117 (gold words excluded)
+    - /workspace/workspace/mingdong/repo/RAG-ASR/exp/retrieval/hardneg/tables/pt.tsv
+    scripts:
+    - scripts/hotword_bench/build_ml_train_confusables.py
+    - scripts/hotword_bench/judge_confusables.py
+    - scripts/hotword_bench/recipe-pt-train-hwconf-v1.yaml
+    limitations: 近音按拼写推出的读音键检索，不是声学相似度；近邻表是检索器的文本相似度，过滤规则（包含、词形、缩写）是启发式的，同义、变形与乱码靠 LLM 判断，会有漏网（复核抽样里 qwen-plus 留下的约一成被 qwen3.7-plus 删掉）；热词是 LLM 抽取、未经人工核对。
+- schema_version: dataset-catalog/2.0
+  dataset_id: fleurs_pt
+  version: pt-train-v2-20261129-hwconf-v1-20261207
+  languages:
+  - pt
+  tasks:
+  - asr_hotwords
+  aliases: []
+  derived_from: fleurs_pt@pt-train-v2-20261129
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/fleurs_pt/versions/pt-train-v2-20261129-hwconf-v1-20261207/state.json
+    expected_bytes: 296
+    sha256: 41e3011f892f830b6e3bb77883d51753d4efb5747fada5f449b3a22b33c5d209
+  - name: train
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/fleurs_pt/versions/pt-train-v2-20261129-hwconf-v1-20261207/records/train.jsonl.gz
+    expected_bytes: 187835
+    sha256: b48b7355fcf1495ed055485ca82365cbd46212ab3fb6147ff8e4b5f50a06069b
+    metadata:
+      record_count: 1388
+  - name: audio_index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/fleurs_pt/versions/pt-train-v2-20261129-hwconf-v1-20261207/audio_index/audio-index.jsonl.gz
+    expected_bytes: 29052
+    sha256: 5456d780c190ee295fd8ad15bf11fca9b2d678460e8418d2d80ee6fc539d5912
+    metadata:
+      record_count: 1388
+      audio: source files of fleurs_pt@pt-train-v2-20261129, not copied
+  - name: confusables
+    kind: jsonl-metadata
+    root_alias: aidc_data
+    relative_path: datasets/fleurs_pt/versions/pt-train-v2-20261129-hwconf-v1-20261207/mined/confusables.jsonl.gz
+    expected_bytes: 42562
+    sha256: 627697fecdfa77b7f0491da2ced11fe11eb70a77659f9ad0e3a4e174fe668936
+  - name: qc
+    kind: quality-report
+    root_alias: aidc_data
+    relative_path: datasets/fleurs_pt/versions/pt-train-v2-20261129-hwconf-v1-20261207/qc.yaml
+    expected_bytes: 13390
+    sha256: 7254531c0e700a2fabee382301fb0920f6f7fed90f1457081661d5f523346d13
+    metadata:
+      passed: true
+  splits:
+    train:
+      artifacts:
+        records:
+        - train
+        audio_index:
+        - audio_index
+        preparation_state:
+        - preparation_state
+      statistics:
+        records: 1388
+        duration_hours: 5.35
+        hotwords: 2673
+        records_with_confusables: 1013
+        records_with_confusables_fraction: 0.7298
+        confusables: 4019
+        confusables_by_kind:
+          sound: 1664
+          neighbor: 2355
+        mean_confusables_when_any: 3.967
+        confusables_per_hotword: 1.504
+        confusables_per_record:
+          '0': 375
+          '1': 86
+          '2': 76
+          '3': 492
+          '4': 61
+          '5': 66
+          '6': 141
+          '7': 16
+          '8': 16
+          '9': 32
+          '10': 8
+          '11': 5
+          '12': 4
+          '13': 3
+          '16': 1
+          '17': 3
+          '19': 1
+          '23': 1
+          '26': 1
+        duration_basis: sum of supervision durations
+      provenance:
+        preparation_status: prepared
+  recipe_parameters:
+    confusables_per_word: 3
+    reading_key: scripts/hotword_bench/build_pt.py reading_key
+    max_reading_distance: *id001
+    min_key_length: 4
+    vocabulary: 42667 training hotword labels minus every held-out gold word
+    neighbor_table: /workspace/workspace/mingdong/repo/RAG-ASR/exp/retrieval/hardneg/tables/pt.tsv
+    llm_judgements: *id002
+  provenance:
+    preparation_status: prepared
+    owner: mingdong
+    description: fleurs_pt@pt-train-v2-20261129 里有热词的行（1,388 条）的热词训练版本，做法同 es-train-hwconf-v1：每行一条 asr_hotwords 记录，记录 ID、文本、热词与父版本相同，metadata.confusable_hotwords 为干扰词（训练时按 hotword_confusable_prob 放进列表），metadata.confusable_kinds 标明来源。每个热词最多 3 个，两种来源交替取： sound 为读音相近的真实葡语热词（hotword_bench 的葡语读音键与编辑距离，词库是各训练集的热词标注、至少出现两次，42,667 个）；neighbor 为检索器文本近邻表里的词，先删掉评测正确词 41,778 个、其他文字乱码 633 个、只差标点空格大小写和重音（重音）的 4,778 个、互相包含的 246,732 个、简单词形变化（复数词尾）的 1,194 个、读音键相同的拼写变体 11,692 个、缩写 505 个；再由 LLM 判断（judge_confusables.py：qwen-plus
+      判每个词的前 8 个候选，可用的不足 3 个时补判下一批 8 个，qwen3.7-plus 复核 qwen-plus 留下的），任一轮判为同指、同义或译名的 61,543 个、同一个词换形式的 77,696 个、不是真实词的 268,066 个删掉，没送 LLM 判过的 787,318 个不用，留下 386,924 个（各数字是全部来源合计的候选次数）；sound 候选做同样的检查。逐行再删与本行热词只是写法不同的、出现在本行文本里的。评测正确词（hotword_bench@pt-v1-20261117）不进候选，重叠 0。1,013 条（73.0%）有干扰词，平均每条 3.967 个。录音不复制，audio_index 指向父版本的源文件。open-audio-llm-b2 第十轮热词抗干扰实验（Flow AF-474）要求。质检与 20 条样例见 qc.yaml。
+    sources:
+    - fleurs_pt@pt-train-v2-20261129
+    - hotword_bench@pt-v1-20261117 (gold words excluded)
+    - /workspace/workspace/mingdong/repo/RAG-ASR/exp/retrieval/hardneg/tables/pt.tsv
+    scripts:
+    - scripts/hotword_bench/build_ml_train_confusables.py
+    - scripts/hotword_bench/judge_confusables.py
+    - scripts/hotword_bench/recipe-pt-train-hwconf-v1.yaml
+    limitations: 近音按拼写推出的读音键检索，不是声学相似度；近邻表是检索器的文本相似度，过滤规则（包含、词形、缩写）是启发式的，同义、变形与乱码靠 LLM 判断，会有漏网（复核抽样里 qwen-plus 留下的约一成被 qwen3.7-plus 删掉）；热词是 LLM 抽取、未经人工核对。

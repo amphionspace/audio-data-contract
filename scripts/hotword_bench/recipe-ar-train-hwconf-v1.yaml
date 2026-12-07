@@ -1,0 +1,82 @@
+# ar 热词训练记录 hwconf-v1：给第九轮配方在用的训练版本里有热词的行加干扰词（近音 + 检索器近邻），open-audio-llm-b2 第十轮热词抗干扰实验（Flow AF-474）。
+# 脚本 build_ml_train_confusables.py，做法同 recipe-es-train-hwconf-v1.yaml（每词 3 个、质检门槛相同）。
+version_suffix: hwconf-v1-20261207
+seed: 20261207
+language: ar
+catalog: ar_train_v1.yaml
+confusables_per_word: 3
+sources:
+  common_voice_ar:
+    parent: ar-train-v1-20261128
+    recordings: common_voice_ar/versions/ar-train-v1-20261128/cv-ar_recordings_train.jsonl.gz
+    supervisions: common_voice_ar/versions/ar-train-v1-20261128/cv-ar_supervisions_train.jsonl.gz
+    rows_with_hotwords: 5615
+    exclude_records: common_voice_ar/versions/ar-train-v1-20261128/exclude-records-eval-isolation.txt
+  fleurs_ar:
+    parent: ar-train-v1-20261128
+    recordings: fleurs_ar/versions/ar-train-v1-20261128/fleurs-ar_recordings_train.jsonl.gz
+    supervisions: fleurs_ar/versions/ar-train-v1-20261128/fleurs-ar_supervisions_train.jsonl.gz
+    rows_with_hotwords: 918
+  mgb2:
+    parent: ar-train-v1-20261128
+    recordings: mgb2/versions/ar-train-v1-20261128/mgb2_recordings_train.jsonl.gz
+    supervisions: mgb2/versions/ar-train-v1-20261128/mgb2_supervisions_train.jsonl.gz
+    rows_with_hotwords: 195343
+    exclude_records: mgb2/versions/ar-train-v1-20261128/exclude-records-eval-isolation.txt
+  opendatalab_multilingual:
+    parent: ar-train-v1-20261128
+    recordings: opendatalab_multilingual/versions/ar-train-v1-20261128/opendatalab-ar_recordings_train.jsonl.gz
+    supervisions: opendatalab_multilingual/versions/ar-train-v1-20261128/opendatalab-ar_supervisions_train.jsonl.gz
+    rows_with_hotwords: 92192
+    exclude_records: opendatalab_multilingual/versions/ar-train-v1-20261128/exclude-records-eval-isolation.txt
+  masc:
+    parent: ar-train-lid-20261130
+    recordings: masc/versions/ar-train-lid-20261130/masc_recordings_train.jsonl.gz
+    supervisions: masc/versions/ar-train-lid-20261130/masc_supervisions_train.jsonl.gz
+    rows_with_hotwords: 115987
+    exclude_records: masc/versions/ar-train-lid-20261130/exclude-records-eval-isolation.txt
+  yodas_ar:
+    parent: ar-train-lid-20261130
+    recordings: yodas_ar/versions/ar-train-lid-20261130/yodas-ar_recordings_train.jsonl.gz
+    supervisions: yodas_ar/versions/ar-train-lid-20261130/yodas-ar_supervisions_train.jsonl.gz
+    rows_with_hotwords: 14421
+    exclude_records: yodas_ar/versions/ar-train-lid-20261130/exclude-records-eval-isolation.txt
+confusables:
+  min_count: 2
+  min_candidate_count: 2
+  min_key_length: 4
+  max_distance:
+  - - 6
+    - 1
+  - - 10
+    - 2
+  - - 999
+    - 3
+  vocabulary:
+  - common_voice_ar/versions/ar-train-v1-20261128/cv-ar_supervisions_train.jsonl.gz
+  - fleurs_ar/versions/ar-train-v1-20261128/fleurs-ar_supervisions_train.jsonl.gz
+  - mgb2/versions/ar-train-v1-20261128/mgb2_supervisions_train.jsonl.gz
+  - opendatalab_multilingual/versions/ar-train-v1-20261128/opendatalab-ar_supervisions_train.jsonl.gz
+  - masc/versions/ar-train-lid-20261130/masc_supervisions_train.jsonl.gz
+  - yodas_ar/versions/ar-train-lid-20261130/yodas-ar_supervisions_train.jsonl.gz
+neighbors:
+  table: /workspace/workspace/mingdong/repo/RAG-ASR/exp/retrieval/hardneg/tables/ar.tsv
+  synonym_judgements:
+  - /workspace/workspace/mingdong/data/amphiondata/hwconf-20261207/judged-ar.jsonl
+  - /workspace/workspace/mingdong/data/amphiondata/hwconf-20261207/judged-ar-r2.jsonl
+  - /workspace/workspace/mingdong/data/amphiondata/hwconf-20261207/judged-ar-p2.jsonl
+heldout:
+  datasets:
+  - hotword_bench@ar-v1-20261127
+  - ts_asr_hotwords@ar-v1-20261127
+  records:
+  - hotword_bench/versions/ar-v1-20261127/records/cv_ar.jsonl.gz
+  - hotword_bench/versions/ar-v1-20261127/records/fleurs_ar.jsonl.gz
+  - hotword_bench/versions/ar-v1-20261127/records/mgb2_ar.jsonl.gz
+  - ts_asr_hotwords/versions/ar-v1-20261127/records/ar-synthetic.jsonl.gz
+qc:
+  min_records_with_confusables: 0.4
+  confusables_per_hotword_range:
+  - 0.5
+  - 3.0
+  max_forbidden: 0
