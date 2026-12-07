@@ -2293,7 +2293,7 @@ TAL 中文语音识别数据
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [ts_asr_nearfar@firstother-pair-v1-20261207](../../catalog/ts_asr_nearfar.yaml#L3797) | 135.8 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_nearfar/` |
-| [ts_asr_nearfar@firstother-simband-v1-20261207](../../catalog/ts_asr_nearfar.yaml#L3981) | 18.3 | 已登记 | 没有 |
+| [ts_asr_nearfar@firstother-simband-v1-20261207](../../catalog/ts_asr_nearfar.yaml#L3981) | 18.3 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_nearfar/` |
 | [ts_asr_nearfar@firstother-v1-20261104](../../catalog/ts_asr_nearfar.yaml#L2474) | 18.1 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_nearfar/` |
 | [ts_asr_nearfar@firstother-v2-20261105](../../catalog/ts_asr_nearfar.yaml#L2741) | 33.6 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_nearfar/` |
 | [ts_asr_nearfar@firstother-v3-20261105](../../catalog/ts_asr_nearfar.yaml#L3368) | 91.4 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_nearfar/` |
@@ -3399,6 +3399,7 @@ Open ASR 榜公开测试集的 HF 快照
 | [ts_asr_benchmark@pt-v1-20261117](../../catalog/ts_asr_benchmark.yaml#L11513) | 42.4 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_benchmark/` |
 | [ts_asr_benchmark@ru-v1-20261203](../../catalog/ts_asr_benchmark.yaml#L24372) | 42.5 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_benchmark/` |
 | [ts_asr_benchmark@th-v1-20261203](../../catalog/ts_asr_benchmark.yaml#L17941) | 42.5 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_benchmark/` |
+| [ts_asr_benchmark@tts-enroll-v1-20261207](../../catalog/ts_asr_benchmark.yaml#L26515) | 2.0 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_benchmark/` |
 | [ts_asr_benchmark@v1-20261013](../../catalog/ts_asr_benchmark.yaml#L1) | 25.0 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_benchmark/` |
 | [ts_asr_benchmark@v2-20261013](../../catalog/ts_asr_benchmark.yaml#L1228) | 26.9 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_benchmark/` |
 | [ts_asr_benchmark@v3-20261013](../../catalog/ts_asr_benchmark.yaml#L2534) | 43.9 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_benchmark/` |
@@ -3416,6 +3417,7 @@ Open ASR 榜公开测试集的 HF 快照
 - `ts_asr_benchmark@pt-v1-20261117`：葡萄牙语目标说话人 ASR 评测集（ts_asr_benchmark）：与西语版 es-v1-20261110、英文版 en-v1-20261031 同一配方与随机种子，说话人换成 Common Voice 27.0 pt dev（众包朗读，多为巴西口音，各自设备）；与西语版一样没有英文版的手机对话（CS-Dialogue）与录音棚（VCTK）两组设备场景和 dyn-short。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe-pt.yaml
 - `ts_asr_benchmark@ru-v1-20261203`：俄语目标说话人 ASR 评测集（ts_asr_benchmark）：与阿拉伯语版 ar-v1-20261127、葡语版 pt-v1-20261117、西语版、英文版 en-v1-20261031 同一配方与随机种子，说话人换成 Common Voice 24.0 ru dev+test（众包朗读，各自设备）；与西语版一样没有英文版的手机对话（CS-Dialogue）与录音棚（VCTK）两组设备场景和 dyn-short。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe-ru.yaml
 - `ts_asr_benchmark@th-v1-20261203`：泰语目标说话人 ASR 评测集（ts_asr_benchmark）：与阿拉伯语版 ar-v1-20261127、葡语版 pt-v1-20261117、西语版、英文版 en-v1-20261031 同一配方与随机种子，说话人换成 Common Voice 17.0 th dev+test（众包朗读，各自设备）；与西语版一样没有英文版的手机对话（CS-Dialogue）与录音棚（VCTK）两组设备场景和 dyn-short。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe-th.yaml
+- `ts_asr_benchmark@tts-enroll-v1-20261207`：TTS 克隆注册 TS-ASR 评测补充：混合段为测试划分真人录音，注册分别取本人真实录音（对照）或 Qwen3-TTS 克隆本人音色的合成语句，场景逐条相同；含目标在场（单人、1 个干扰人）与目标缺席。只用于评测，不进训练。配方见 scripts/ts_benchmark/recipe-tts-enroll.yaml
 - `ts_asr_benchmark@v1-20261013`、`ts_asr_benchmark@v2-20261013`、`ts_asr_benchmark@v3-20261013`、`ts_asr_benchmark@v4-20261022`：目标说话人 ASR 评测集：由 AISHELL-3、KeSpeech、MagicData、AISHELL-2、AISHELL-1 的官方 test 划分合成，覆盖注册音频劣化、目标说话人进场离场与缺席、纯噪声、环境与设备。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe.yaml
 - `ts_asr_benchmark@v4-hotword-labels-20261102`：ts_asr_benchmark@v4-20261022 的全部记录，附目标转写和其他说话人转写的热词标注（metadata.hotword_labels：target 为目标转写的标注，others 按顺序对应合成记录的 metadata.interferers[*].utts[*] 或真实记录 metadata.window_utts 里非目标说话人的段落；每条含文本、最终热词、模型抽取、复核结果）。这些标注是评测集 ts_asr_hotwords@v1-20261102 的来源。只是标注载体：除 metadata.hotword_labels 外记录不变，音频索引沿用源版本；评测集仍固定引用源版本。脚本 scripts/ts_hotwords/register_eval_hotword_labels.py
 
@@ -3586,7 +3588,7 @@ Open ASR 榜公开测试集的 HF 快照
 | [ts_asr_noise@v1-20261013](../../catalog/ts_asr_noise.yaml#L1) | 5.9 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_noise/` |
 | [ts_asr_noise@v2-20261022](../../catalog/ts_asr_noise.yaml#L368) | 5.9 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_noise/` |
 | [ts_asr_noise@v2-hotword-labels-20261102](../../catalog/ts_benchmark_hotword_labels.yaml#L4356) | 5.9 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_noise/` |
-| [ts_asr_noise@vocal-events-v1-20261207](../../catalog/ts_asr_noise.yaml#L2883) | 0.4 | 已登记 | 没有 |
+| [ts_asr_noise@vocal-events-v1-20261207](../../catalog/ts_asr_noise.yaml#L2883) | 0.4 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_noise/` |
 
 - `ts_asr_noise@ar-v1-20261127`：阿拉伯语目标说话人 ASR 评测集（ts_asr_noise）：与葡语版 pt-v1-20261117、西语版 es-v1-20261111、英文版 en-v1-20261031 同一配方与随机种子，说话人换成 Common Voice 24.0 ar dev+test（众包朗读，句子以标准阿拉伯语为主，各自设备）；与西语版一样没有英文版的背景人声（babble）各列：已登记的背景人声里没有阿拉伯语评测版（阿拉伯语背景人声评测见 asr_babble_bench@ar-v1-20261127，说话人与本集目标同为 CV ar dev，不混用）；不含业务真实注册录音条件。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe-noise-ar.yaml
 - `ts_asr_noise@en-v1-20261031`：英文目标说话人 ASR 评测集（ts_asr_noise）：与中文版同一配方与随机种子，说话人换成 VCTK、CS-Dialogue 英文 test、LibriSpeech test-clean/test-other；不含业务真实注册录音条件。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe-noise-en.yaml
@@ -3613,6 +3615,7 @@ Open ASR 榜公开测试集的 HF 快照
 | [ts_asr_real@dev-v1-20261017](../../catalog/ts_asr_real.yaml#L1085) | 6.2 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_real/` |
 | [ts_asr_real@en-v2-20261031](../../catalog/ts_asr_real.yaml#L2942) | 6.0 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_real/` |
 | [ts_asr_real@en-v2-hotword-labels-20261102](../../catalog/ts_benchmark_hotword_labels.yaml#L9266) | 6.0 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_real/` |
+| [ts_asr_real@filler-v1-20261207](../../catalog/ts_asr_real.yaml#L4894) | 0.1 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_real/` |
 | [ts_asr_real@listening-review-v1-20261022](../../catalog/listening_review.yaml#L667) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_real/` |
 | [ts_asr_real@listening-review-v1-20261026](../../catalog/listening_review.yaml#L849) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_real/` |
 | [ts_asr_real@meeting-v3-20261117](../../catalog/ts_asr_real.yaml#L4297) | 60.2 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_real/` |
@@ -3627,6 +3630,7 @@ Open ASR 榜公开测试集的 HF 快照
 - `ts_asr_real@dev-v1-20261017`：真实对话的目标说话人开发集（选模型和阈值用）：从 AliMeeting 远场、MagicData-RAMC 手机通话的人工标注 dev 划分里 以目标说话人为锚切窗口，按目标被重叠的比例分档（RAMC 标注没有重叠，只有 o0），去掉在 train 划分出现过的说话人所在的录音； 同一窗口配一条目标在场和一条目标缺席的样本。不进训练，也不作最终评测
 - `ts_asr_real@en-v2-20261031`：英文真实对话的目标说话人窗口（ts_asr_real 中文版的英文对照，规则相同）：从 AMI 单远场麦、NOTSOFAR-1 单通道设备、 CHiME-6 家庭聚会（所在房间参考阵列通道 1，窗口内所有人在同一房间）、DiPCo 晚宴（远场设备通道 1，时间轴按近讲麦对齐）的 人工标注 test/eval 划分，以及 ICSI 会议测试会议（官方近讲耳麦混音，不是远场）里按完整语句切出 8–22 秒窗口，不做任何混合； 同一窗口配一条目标在场（注册取窗外同一人的语句）和一条目标缺席的样本。参考文本为目标在窗口内各句按时间顺序用空格拼接， 去掉了笑声、噪声、截断词等标注；含听不清、外语、被消音或数字朗读的语句算作有人说话，但不作目标、不作注册。注册存 10 秒、 客户端取前 5 秒，前 5 秒里他人说话不少于 0.3 秒的在 -enrollmix 划分；每条注册都过声纹核对（与本人在本录音其他语句比 与其他人更像，有近讲麦的语料用近讲麦之和），不过的换一句或剔除，见 source/<版本>/report.json。只用于评测，不进训练
 - `ts_asr_real@en-v2-hotword-labels-20261102`：ts_asr_real@en-v2-20261031 的全部记录，附目标转写和其他说话人转写的热词标注（metadata.hotword_labels：target 为目标转写的标注，others 按顺序对应合成记录的 metadata.interferers[*].utts[*] 或真实记录 metadata.window_utts 里非目标说话人的段落；每条含文本、最终热词、模型抽取、复核结果）。这些标注是评测集 ts_asr_hotwords@v1-20261102 的来源。只是标注载体：除 metadata.hotword_labels 外记录不变，音频索引沿用源版本；评测集仍固定引用源版本。脚本 scripts/ts_hotwords/register_eval_hotword_labels.py
+- `ts_asr_real@filler-v1-20261207`：目标模式下注册人没说话时应输出为空；ts-asr-benchmark v15 没有“别人只说语气词”的划分。取 AliMeeting test 与 dev、AISHELL-4 test、MagicData-RAMC test 人工标注里整句只有语气词（嗯、啊、呃、哦、哎等）的语句，前后各留 0.2 秒（不足 0.8 秒时补足），窗口前后 0.2 秒内没有任何其他标注语音；音频为其他 ts_asr_real 集所用的通道（会议为远场通道 0），不做混合。注册：同一录音里另一个在窗口前后 0.5 秒内没说话的人，注册规则同 meeting-v1（最早可作注册的语句、过声纹核对、存 10 秒、客户端取前 5 秒），注册片段不碰窗口；候选人里取 5 秒注册与说语气词的人会上声纹（ECAPA）最像的一个（labels.impostor_sim）。录音里有说话人出现在对应语料 train 划分的整场排除。期望输出为空。只用于评测，不进训练。生成脚本 scripts/ts_real/filler_absent.py
 - `ts_asr_real@listening-review-v1-20261022`：ts_asr_real@v2-20261013 中被人工听审过的 12 条数据行（父版本数据行原样照抄，录音和音频索引沿用父版本），每行的 metadata.listening_review（Lhotse custom.listening_review）是关于这条记录的听审答案列表：问题、选项、回答、备注、回答日期、听审名称、片段起止和选项含义（resolved_to）。共 12 条答案（listen-1021-vs-1022 12 条），12 条已挂到数据行。证据文件 listening_review.jsonl.gz 含该版本全部答案。只含被听过的记录，不是完整数据版本，不用于训练。脚本 scripts/label_registration/register_listening_review.py
 - `ts_asr_real@listening-review-v1-20261026`：ts_asr_real@v4-20261022 中被人工听审过的 1 条数据行（父版本数据行原样照抄，录音和音频索引沿用父版本），每行的 metadata.listening_review（Lhotse custom.listening_review）是关于这条记录的听审答案列表：问题、选项、回答、备注、回答日期、听审名称、片段起止和选项含义（resolved_to）。共 1 条答案（ts-asr-hard-cases-20261026 1 条），1 条已挂到数据行。证据文件 listening_review.jsonl.gz 含该版本全部答案。只含被听过的记录，不是完整数据版本，不用于训练。脚本 scripts/label_registration/register_listening_review.py
 - `ts_asr_real@meeting-v3-20261117`：ts_asr_real@meeting-v2-20261117 去掉落在别人话里的插话段（该段上的全部请求），其余记录、ID 与音频不变（音频索引指向 meeting-v1-20261117 的文件）。按人分段时，别人长句中间的短插话也成了单独一段，同一段音频被发两次；下游 speaker-enroll 的 MOSS 分段沿一条时间轴、互不重叠，不会这样发。规则：段内另一个人的某一句话占本段时长 ≥0.5，就去掉这段（下游 badcase 包 344 段里只有 4 段达到，没有一段达到 0.7）。插话本身仍在外层长段里，作为插话人在场的请求保留。去掉的段见 source/<版本>/nested.jsonl，统计见 source/<版本>/report.json。只用于评测，不进训练。生成脚本 scripts/ts_real/meeting_nested.py

@@ -166,7 +166,7 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [ts004](data-versions.md#ts004) | zh | 语音合成 | 1.4 | — | 没有 |
 | [ts_asr_dev](data-versions.md#ts_asr_dev) | zh | 目标说话人语音识别 | 10.7 | 合成的中文目标说话人 ASR 开发集 | `备份桶:audio-data-contract/datasets/ts_asr_dev/` |
 | [ts_asr_enroll_len](data-versions.md#ts_asr_enroll_len) | zh | 目标说话人语音识别 | 1.5 | 目标说话人评测：注册音频长度 | `备份桶:audio-data-contract/datasets/ts_asr_enroll_len/` |
-| [ts_asr_nearfar](data-versions.md#ts_asr_nearfar) | zh | 目标说话人语音识别 | 135.8 | 目标说话人评测：同一窗口换注册换人（成对） | 部分版本：`备份桶:audio-data-contract/datasets/ts_asr_nearfar/` |
+| [ts_asr_nearfar](data-versions.md#ts_asr_nearfar) | zh | 目标说话人语音识别 | 135.8 | 目标说话人评测：同一窗口换注册换人（成对） | `备份桶:audio-data-contract/datasets/ts_asr_nearfar/` |
 | [ts_asr_playback](data-versions.md#ts_asr_playback) | zh | 目标说话人语音识别 | 3.4 | 目标说话人评测：外放播放的干扰声 | `备份桶:audio-data-contract/datasets/ts_asr_playback/` |
 | [tsasr_cross_speaker_diag](data-versions.md#tsasr_cross_speaker_diag) | zh | 目标说话人语音识别 | — | 目标说话人识别串人诊断集 | 没有 |
 | [vitw_zh_far_asr](data-versions.md#vitw_zh_far_asr) | zh | 语音识别 | 49.6 | VITW 中文远场转写训练数据 | `备份桶:audio-data-contract/datasets/zh_far_replay/` |
@@ -240,7 +240,7 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [ts_asr_handover](data-versions.md#ts_asr_handover) | ar、en、es、id、ja、ko、pt、ru、th、zh | 目标说话人语音识别 | 3.8 | 目标说话人评测：与他人交替说话 | `备份桶:audio-data-contract/datasets/ts_asr_handover/` |
 | [ts_asr_hotwords](data-versions.md#ts_asr_hotwords) | ar、en、es、id、ja、ko、pt、ru、th、zh | 目标说话人语音识别 | — | — | 部分版本：`备份桶:audio-data-contract/datasets/ts_asr_hotwords/` |
 | [ts_asr_nearshort](data-versions.md#ts_asr_nearshort) | en、zh | 目标说话人语音识别 | 2.5 | 目标说话人评测：他人只说一句约 1 秒短话 | `备份桶:audio-data-contract/datasets/ts_asr_nearshort/` |
-| [ts_asr_noise](data-versions.md#ts_asr_noise) | ar、en、es、id、ja、ko、pt、ru、th、zh | 目标说话人语音识别 | 5.9 | 目标说话人评测：噪声与背景人声 | 部分版本：`备份桶:audio-data-contract/datasets/ts_asr_noise/` |
+| [ts_asr_noise](data-versions.md#ts_asr_noise) | ar、en、es、id、ja、ko、pt、ru、th、zh | 目标说话人语音识别 | 5.9 | 目标说话人评测：噪声与背景人声 | `备份桶:audio-data-contract/datasets/ts_asr_noise/` |
 | [ts_asr_real](data-versions.md#ts_asr_real) | en、zh | 目标说话人语音识别 | 96.5 | 真实会议对话的目标说话人评测集 | `备份桶:audio-data-contract/datasets/ts_asr_real/` |
 | [ts_asr_shortseg](data-versions.md#ts_asr_shortseg) | ar、en、es、id、ja、ko、pt、ru、th、zh | 目标说话人语音识别 | 0.8 | 目标说话人评测：他人说话的 1–6 秒短片段 | `备份桶:audio-data-contract/datasets/ts_asr_shortseg/` |
 | [ts_asr_singing](data-versions.md#ts_asr_singing) | ar、en、es、id、ja、ko、pt、ru、th、zh | 目标说话人语音识别 | 0.3 | 目标说话人评测：歌声干扰 | `备份桶:audio-data-contract/datasets/ts_asr_singing/` |

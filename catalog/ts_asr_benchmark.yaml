@@ -26512,3 +26512,148 @@
     sources:
     - common_voice_ru@ru-eval-v1-20261203:dev
     - common_voice_ru@ru-eval-v1-20261203:test
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_asr_benchmark
+  version: tts-enroll-v1-20261207
+  languages:
+  - zh
+  tasks:
+  - ts_asr
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: ts_asr_benchmark
+    relative_path: versions/tts-enroll-v1-20261207/audio-index.jsonl.gz
+    sha256: afb6e94fafa1de17495e2faca011f59ebcf8e04356c761e5d3c3b5b0dd6e90d0
+    metadata:
+      record_count: 1440
+  - name: ttsenroll-solo-real-records
+    kind: audio-records
+    root_alias: ts_asr_benchmark
+    relative_path: versions/tts-enroll-v1-20261207/records/ttsenroll-solo-real.jsonl.gz
+    sha256: 12b903e08f7440a2562671007451c277f7b7e7e03077b85171d28807a1404090
+    metadata:
+      record_count: 120
+  - name: ttsenroll-solo-clone-records
+    kind: audio-records
+    root_alias: ts_asr_benchmark
+    relative_path: versions/tts-enroll-v1-20261207/records/ttsenroll-solo-clone.jsonl.gz
+    sha256: e98acb467f9b30f33643c1bd8f0fae16ea347fe0538e8242ce0409f48677d787
+    metadata:
+      record_count: 120
+  - name: ttsenroll-k1-real-records
+    kind: audio-records
+    root_alias: ts_asr_benchmark
+    relative_path: versions/tts-enroll-v1-20261207/records/ttsenroll-k1-real.jsonl.gz
+    sha256: 61698b27a9d05830bb1f811cab293521f22cf993944892379012db5ef3c89c61
+    metadata:
+      record_count: 120
+  - name: ttsenroll-k1-clone-records
+    kind: audio-records
+    root_alias: ts_asr_benchmark
+    relative_path: versions/tts-enroll-v1-20261207/records/ttsenroll-k1-clone.jsonl.gz
+    sha256: e1d96760de6de5b7c8b8a6e3442ef33693918f801d0870606ddcb4b989fa157d
+    metadata:
+      record_count: 120
+  - name: ttsenroll-abs1-real-records
+    kind: audio-records
+    root_alias: ts_asr_benchmark
+    relative_path: versions/tts-enroll-v1-20261207/records/ttsenroll-abs1-real.jsonl.gz
+    sha256: 319291e3843448f3e42b703b858fdbd3c781b8c3c8e6d9e1e076d78671db1f0e
+    metadata:
+      record_count: 120
+  - name: ttsenroll-abs1-clone-records
+    kind: audio-records
+    root_alias: ts_asr_benchmark
+    relative_path: versions/tts-enroll-v1-20261207/records/ttsenroll-abs1-clone.jsonl.gz
+    sha256: fd3e61304dee47fc5ec44d57671c6776ead6850eb0065ce654e07e878213fece
+    metadata:
+      record_count: 120
+  splits:
+    ttsenroll-solo-real:
+      artifacts:
+        records:
+        - ttsenroll-solo-real-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.2934
+        duration_basis: Mixture duration
+      provenance:
+        description: 'tts-enroll-solo: {"kind": "pos", "schedule": "full", "k": 0, "duration": [4, 12], "target_pool": "real", "interferer_pool": "interferer", "enroll_pool": "real", "pair": "ttsenroll-solo", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "zh"}'
+    ttsenroll-solo-clone:
+      artifacts:
+        records:
+        - ttsenroll-solo-clone-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.2914
+        duration_basis: Mixture duration
+      provenance:
+        description: 'tts-enroll-solo: {"kind": "pos", "schedule": "full", "k": 0, "duration": [4, 12], "target_pool": "real", "interferer_pool": "interferer", "enroll_pool": "clone", "pair": "ttsenroll-solo", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "zh"}'
+    ttsenroll-k1-real:
+      artifacts:
+        records:
+        - ttsenroll-k1-real-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.358
+        duration_basis: Mixture duration
+      provenance:
+        description: 'tts-enroll-k1: {"kind": "pos", "schedule": "full", "k": 1, "duration": [6, 15], "sir_db": [-3, 3], "target_pool": "real", "interferer_pool": "interferer", "enroll_pool": "real", "pair": "ttsenroll-k1", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "zh"}'
+    ttsenroll-k1-clone:
+      artifacts:
+        records:
+        - ttsenroll-k1-clone-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.36
+        duration_basis: Mixture duration
+      provenance:
+        description: 'tts-enroll-k1: {"kind": "pos", "schedule": "full", "k": 1, "duration": [6, 15], "sir_db": [-3, 3], "target_pool": "real", "interferer_pool": "interferer", "enroll_pool": "clone", "pair": "ttsenroll-k1", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "zh"}'
+    ttsenroll-abs1-real:
+      artifacts:
+        records:
+        - ttsenroll-abs1-real-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.3548
+        duration_basis: Mixture duration
+      provenance:
+        description: 'tts-enroll-abs1: {"kind": "neg", "k": 1, "duration": [6, 15], "target_pool": "real", "interferer_pool": "interferer", "enroll_pool": "real", "pair": "ttsenroll-abs1", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "zh"}'
+    ttsenroll-abs1-clone:
+      artifacts:
+        records:
+        - ttsenroll-abs1-clone-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.3517
+        duration_basis: Mixture duration
+      provenance:
+        description: 'tts-enroll-abs1: {"kind": "neg", "k": 1, "duration": [6, 15], "target_pool": "real", "interferer_pool": "interferer", "enroll_pool": "clone", "pair": "ttsenroll-abs1", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "zh"}'
+  provenance:
+    status: complete
+    synthetic: full
+    description: TTS 克隆注册 TS-ASR 评测补充：混合段为测试划分真人录音，注册分别取本人真实录音（对照）或 Qwen3-TTS 克隆本人音色的合成语句，场景逐条相同；含目标在场（单人、1 个干扰人）与目标缺席。只用于评测，不进训练。配方见 scripts/ts_benchmark/recipe-tts-enroll.yaml。
+    sources:
+    - ctxvoice@v1-20261207:real
+    - ctxvoice@v1-20261207:clone
+    - aishell@legacy-20260804:test
+    - magicdata@legacy-20260804:test
