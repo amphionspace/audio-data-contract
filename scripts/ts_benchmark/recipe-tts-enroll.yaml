@@ -1,0 +1,53 @@
+# 目标说话人评测集补充（ts_asr_benchmark）：用 TTS 克隆音当注册音。混合段是真人录音（AISHELL-3 / KeSpeech 测试划分说话人），
+# 每个场景出两份：注册取本人另一句真实录音（-real，对照），或 Qwen3-TTS-12Hz-1.7B-Base 克隆本人音色合成的一句（-clone）；
+# 两份共用 pair，场景逐条相同、只换注册。克隆音取自 context_correction_zh@v1-20261018 的合成题（只用于评测、不进训练）。
+# 说话人：上下文纠偏评测集的 60 个音色中，去掉在 train 划分也出现过的 16 个 AISHELL-3 说话人，剩 44 人；
+# 混合段语句去掉克隆提示句、上下文纠偏注册句，以及与对应语料 train 划分文本相同的句子。干扰人取 AISHELL-1、MagicData 测试划分。
+# 池导出脚本：data/amphiondata/ts-v16-20261207/scripts/export_clone_pools.py（同目录 clone-pools 的统计）。
+version: tts-enroll-v1-20261207
+enroll_store_seconds: 10
+dataset_id: ts_asr_benchmark
+language: zh
+description: TTS 克隆注册 TS-ASR 评测补充：混合段为测试划分真人录音，注册分别取本人真实录音（对照）或 Qwen3-TTS 克隆本人音色的合成语句，场景逐条相同；含目标在场（单人、1 个干扰人）与目标缺席。只用于评测，不进训练。配方见 scripts/ts_benchmark/recipe-tts-enroll.yaml。
+seed: 20261207
+sample_rate: 16000
+
+pools:
+  real:
+    description: 44 个克隆音色本人的测试划分真实语句（去掉克隆提示句、与 train 文本相同的句子）
+    sources:
+      - {dataset: ctxvoice, version: v1-20261207, split: real, manifest: {alias: aidc_data, path: datasets/ts_asr_benchmark/source/pools/ctxvoice-v1-20261207/ctxvoice-real.jsonl.gz}}
+  clone:
+    description: 同一批说话人的 Qwen3-TTS 克隆合成语句（context_correction_zh@v1-20261018 synthetic）
+    sources:
+      - {dataset: ctxvoice, version: v1-20261207, split: clone, manifest: {alias: aidc_data, path: datasets/ts_asr_benchmark/source/pools/ctxvoice-v1-20261207/ctxvoice-clone.jsonl.gz}}
+  interferer:
+    description: AISHELL-1 test 与 MagicData test（与目标不同的人）
+    sources:
+      - {dataset: aishell, version: legacy-20260804, split: test}
+      - {dataset: magicdata, version: legacy-20260804, split: test}
+utterance_seconds: [1.5, 12.0]
+short_utterance_seconds: [0.5, 1.6]
+min_utterances_per_speaker: 2
+
+noise:
+  musan_noise: {dataset: musan, version: legacy-20260804, split: noise}
+  musan_music: {dataset: musan, version: legacy-20260804, split: music}
+  traffic: {dataset: audioset_road_traffic, version: legacy-20260804, split: all}
+rir:
+  archive: /workspace/data/DATA-TTS/dns5/datasets_fullband.impulse_responses_000.tar.bz2
+  count: 300
+
+default_n: 120
+noise_floor:
+  dbfs: [-65, -35]
+  kinds: {white: 0.15, pink: 0.15, real: 0.70}
+  real_pools: [wham, dns5_audioset, dns5_freesound]
+
+splits:
+  - {group: tts-enroll-solo, name: ttsenroll-solo-real, kind: pos, schedule: full, k: 0, duration: [4, 12], target_pool: real, interferer_pool: interferer, enroll_pool: real, pair: ttsenroll-solo}
+  - {group: tts-enroll-solo, name: ttsenroll-solo-clone, kind: pos, schedule: full, k: 0, duration: [4, 12], target_pool: real, interferer_pool: interferer, enroll_pool: clone, pair: ttsenroll-solo}
+  - {group: tts-enroll-k1, name: ttsenroll-k1-real, kind: pos, schedule: full, k: 1, duration: [6, 15], sir_db: [-3, 3], target_pool: real, interferer_pool: interferer, enroll_pool: real, pair: ttsenroll-k1}
+  - {group: tts-enroll-k1, name: ttsenroll-k1-clone, kind: pos, schedule: full, k: 1, duration: [6, 15], sir_db: [-3, 3], target_pool: real, interferer_pool: interferer, enroll_pool: clone, pair: ttsenroll-k1}
+  - {group: tts-enroll-abs1, name: ttsenroll-abs1-real, kind: neg, k: 1, duration: [6, 15], target_pool: real, interferer_pool: interferer, enroll_pool: real, pair: ttsenroll-abs1}
+  - {group: tts-enroll-abs1, name: ttsenroll-abs1-clone, kind: neg, k: 1, duration: [6, 15], target_pool: real, interferer_pool: interferer, enroll_pool: clone, pair: ttsenroll-abs1}

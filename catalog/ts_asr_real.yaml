@@ -818,7 +818,7 @@
     holdout:
     - namespace: emilia2
       artifact: emilia2-holdout-recordings
-      pattern: '^[0-9a-f]{16}'
+      pattern: ^[0-9a-f]{16}
 - schema_version: dataset-catalog/2.0
   dataset_id: ts_asr_real
   version: overlap-v1-20261017
@@ -4891,3 +4891,89 @@
     description: ts_asr_real@meeting-v4-20261125 去掉文本核对判定标注漏字的段（该段在所有对照里的全部请求），其余记录、ID 与音频不变（音频索引指向 meeting-v4-20261125 的文件）。核对同 meeting_quarantine.py：AmphionASR 11.17 交付包普通识别模式（temperature 0）转写每段，段内只标了一个人时，转写里有连续 ≥3 个字标注里没有（只比字母、数字和汉字），判为标注漏了说话。输入在 source/<版本>/qc/，去掉的段与原因见 quarantine.jsonl，统计见 report.json。说话人核对已在 meeting-v4 生成时做过。只用于评测，不进训练。生成脚本 scripts/ts_real/meeting_text_check.py。
     sources:
     - ts_asr_real@meeting-v4-20261125
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_asr_real
+  version: filler-v1-20261207
+  languages:
+  - zh
+  tasks:
+  - ts_asr
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: ts_asr_real
+    relative_path: versions/filler-v1-20261207/audio-index.jsonl.gz
+    sha256: 9d6c16f68b403b1b69067126751196b31ec3cfb8e7e039fe67b3c9856cf2592b
+    metadata:
+      record_count: 360
+  - name: filler-aishell4-neg-records
+    kind: audio-records
+    root_alias: ts_asr_real
+    relative_path: versions/filler-v1-20261207/records/filler-aishell4-neg.jsonl.gz
+    sha256: 1f0bf7a882d9e9b204d43868e2e72fc82028cae4a22b3abff3e1f73a6ae25e9f
+    metadata:
+      record_count: 52
+  - name: filler-alimeeting-neg-records
+    kind: audio-records
+    root_alias: ts_asr_real
+    relative_path: versions/filler-v1-20261207/records/filler-alimeeting-neg.jsonl.gz
+    sha256: 2e97bbfc0e82c21178b62b6d1bf10554db3af1acb17fbe966892c7ba95d01b3f
+    metadata:
+      record_count: 72
+  - name: filler-ramc-neg-records
+    kind: audio-records
+    root_alias: ts_asr_real
+    relative_path: versions/filler-v1-20261207/records/filler-ramc-neg.jsonl.gz
+    sha256: 5e400c25c93b4b2e0319781bc2fb5d3a4474caa1340e2771bf65bd93a1c1f975
+    metadata:
+      record_count: 133
+  splits:
+    filler-aishell4-neg:
+      artifacts:
+        records:
+        - filler-aishell4-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 52
+        duration_hours: 0.0219
+        duration_basis: Mixture duration
+      provenance:
+        description: AISHELL-4：另一个人只说了一个语气词（窗口里没有别的标注语音），注册人没说话，期望输出为空
+    filler-alimeeting-neg:
+      artifacts:
+        records:
+        - filler-alimeeting-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 72
+        duration_hours: 0.0207
+        duration_basis: Mixture duration
+      provenance:
+        description: AliMeeting：另一个人只说了一个语气词（窗口里没有别的标注语音），注册人没说话，期望输出为空
+    filler-ramc-neg:
+      artifacts:
+        records:
+        - filler-ramc-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 133
+        duration_hours: 0.0397
+        duration_basis: Mixture duration
+      provenance:
+        description: MagicData-RAMC：另一个人只说了一个语气词（窗口里没有别的标注语音），注册人没说话，期望输出为空
+  provenance:
+    summary: 目标说话人评测：别人只说一个语气词、注册人没说话
+    status: complete
+    synthetic: none
+    description: 目标模式下注册人没说话时应输出为空；ts-asr-benchmark v15 没有“别人只说语气词”的划分。取 AliMeeting test 与 dev、AISHELL-4 test、MagicData-RAMC test 人工标注里整句只有语气词（嗯、啊、呃、哦、哎等）的语句，前后各留 0.2 秒（不足 0.8 秒时补足），窗口前后 0.2 秒内没有任何其他标注语音；音频为其他 ts_asr_real 集所用的通道（会议为远场通道 0），不做混合。注册：同一录音里另一个在窗口前后 0.5 秒内没说话的人，注册规则同 meeting-v1（最早可作注册的语句、过声纹核对、存 10 秒、客户端取前 5 秒），注册片段不碰窗口；候选人里取 5 秒注册与说语气词的人会上声纹（ECAPA）最像的一个（labels.impostor_sim）。录音里有说话人出现在对应语料 train 划分的整场排除。期望输出为空。只用于评测，不进训练。生成脚本 scripts/ts_real/filler_absent.py。
+    sources:
+    - alimeeting_sdm@icefall-20260908:test
+    - alimeeting_sdm@icefall-20260908:dev
+    - aishell4@icefall-20260908:test
+    - magicdata_ramc@icefall-20260908:test
