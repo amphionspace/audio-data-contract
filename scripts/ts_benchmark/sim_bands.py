@@ -36,6 +36,11 @@ def sha256(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def count_lines(path):
+    with gzip.open(path, "rt") as stream:
+        return sum(1 for _ in stream)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--roots", type=Path, required=True)
@@ -49,16 +54,17 @@ def main():
         raise FileExistsError(out)
     rows = []
     for path in sorted((source / "records").glob("*.jsonl.gz")):
-        for line in gzip.open(path, "rt"):
-            r = json.loads(line)
-            if r["labels"]["target_present"] and r["labels"].get("target_sim") is not None:
-                rows.append(r)
+        with gzip.open(path, "rt") as stream:
+            for line in stream:
+                r = json.loads(line)
+                if r["labels"]["target_present"] and r["labels"].get("target_sim") is not None:
+                    rows.append(r)
     (out / "records").mkdir(parents=True)
     shutil.copy(source / "audio-index.jsonl.gz", out / "audio-index.jsonl.gz")
     artifacts = [{"name": "audio-index", "kind": "audio-index", "root_alias": DATASET,
                   "relative_path": f"versions/{args.version}/audio-index.jsonl.gz",
                   "sha256": sha256(out / "audio-index.jsonl.gz"),
-                  "metadata": {"record_count": sum(1 for _ in gzip.open(out / "audio-index.jsonl.gz", "rt"))}}]
+                  "metadata": {"record_count": count_lines(out / "audio-index.jsonl.gz")}}]
     splits = {}
     for split, (lo, hi) in BANDS.items():
         band = [r for r in rows if (lo is None or r["labels"]["target_sim"] >= lo)
