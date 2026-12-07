@@ -201,12 +201,12 @@
     - name: train_exclude_records
       kind: record-id-list
       root_alias: opendialog
-      relative_path: versions/train-label-v1-20261203/exclude-records-eval-isolation.txt
-      expected_bytes: 6793
-      sha256: 8227de5b6c70cdc2ca7bbc2e38ca5d1e10c1aeaa00e9c08726b6f201bb49c407
+      relative_path: versions/train-label-v1-20261203/exclude-records-v2.txt
+      expected_bytes: 6991
+      sha256: d30091d3fdead8cbf44e0a57522bbd2ae2b705284c9b4374a50d4cfde6a5cac9
       metadata:
-        record_count: 77
-        description: 训练时的 exclude_records 名单（77 段）：英文段与 ≥13 词的评测句有连续 13 词相同（34 段），中文段与 ≥20 字的评测句有连续 20 字相同（43 段），见 provenance.eval_isolation
+        record_count: 79
+        description: 训练时的 exclude_records 名单（79 段；取代 2026-12-03 的 77 段名单 exclude-records-eval-isolation.txt，多出 2 段 train_en 上游文本的解码循环，见 provenance.label_loops）：原 77 段为英文段与 ≥13 词的评测句有连续 13 词相同（34 段），中文段与 ≥20 字的评测句有连续 20 字相同（43 段），见 provenance.eval_isolation
   splits:
     train_en:
       artifacts:
@@ -272,7 +272,8 @@
       OpenDialog（ZipVoice-Dialog 的双人对话片段，每段不超过 30 秒，共 1,045,350 段 / 6,832.5 h：en 5,073.9 h、zh 1,758.6 h）逐段按音频核对上游文本。上游是 WhisperD 模型转写（不是人工），带 [S1]/[S2] 说话人轮次。每段用 Qwen3-ASR-1.7B（en/zh）转写。zh：上游与 Qwen 统一写法后比无调拼音，CER ≤15 保留上游。en：上游是逐字转写（重复、截断词、叠说附和），先去掉不流畅成分（丢截断词、合并重复、whisper 规整器），替换加插入 ≤10% 且总编辑 ≤30% 保留上游；试跑 1,000 段直接按 WER 比，被拒的约七成是误杀。没过的段跑第二引擎（en whisper-large-v3，zh FireRedASR2-AED）：en 上游与 whisper 通过同一检验仍保留上游；否则 Qwen 与第二引擎 ≤10 改用 Qwen 文本（train_en_qwen、train_zh_qwen，不分说话人，metadata 留上游原文和第二引擎文本）；都不过的丢。保留：train_en 751,484 段 / 4,986.7 h，train_en_qwen 3,480 / 18.6 h，train_zh 250,245 / 1,584.2 h，train_zh_qwen 19,008 / 115.5 h。丢弃 en 68.6 h、zh 58.8 h。各抽 20 条：en 约 8 条是上游真错，约 7 条误杀（人名列表、’em/them 等口语缩写、叠说顺序）；zh 多是上游漏写半段、方言听错，或外语教学片段把外语写成中文音译，约 4 条误杀。说话人轮次在 metadata.turns，未核对。自动语种抽查保留段各 2,000 段：zh 有 20 段判英语，都是中英夹杂的英语教学；en 有 1 段法语。en 文本约 0.02% 是法语、德语教学对话，照写外语原文，未处理。文本：去掉 [LAUGHS] 等事件标记。英文截断连字符改逗号，按规则 2 标点集合确定性规整，词不改，含非拉丁字母的段丢。中文繁转简，做规则 7（空格）、5（字母连写）、9（阿拉伯数字），句末补句号。音频是版本目录 audio/ 下从上游 tar 原样取出的 24 kHz 单声道 mp3。CC BY-NC 4.0，用户 2026-12-01 确认所有授权都可用于训练。
     source: opendialog@hf-be9e48fbc34b
     method: upstream vs Qwen3-ASR (en disfluency-normalised sub+ins<=10 and all<=30; zh pinyin CER<=15) keeps upstream; else Qwen3-ASR vs second engine (whisper-large-v3 / FireRedASR2-AED) <=10 uses Qwen3-ASR; else drop
-    training_exclusions: exclude_records exclude-records-eval-isolation.txt in this version directory (train_exclude_records, 77 records, eval isolation)
+    training_exclusions: exclude_records exclude-records-v2.txt in this version directory (train_exclude_records, 79 records = 77 eval isolation + 2 decoding loops; replaces the 77-record exclude-records-eval-isolation.txt)
+    label_loops: 2026-12-06 补查训练文本里的解码循环（run_dir opensource-label-20261201 的 UPS 预演发现：Qwen3-ASR 偶尔在真话后面把一个字词重复几百遍，去掉口头重复再比较的核对会把它当成一致）：规范化后同一个 1–3 词（中文按字）单位连续重复 ≥50 次即判为循环。同批 UPS 段里真实重复最多 20 次（布道、“no, no, no”）。本版本 2 段，都在 train_en，来自上游 WhisperD 文本（同一 2–3 词片段连续 62、76 次），列入 exclude-records-v2.txt，不删记录。
     eval_isolation: 同句规则（check_text.py，amphion-eval 内置评测集）4 个划分都是 0 条。按词包含检查：英文看 6–12 词的评测句整句出现，或 ≥13 词的评测句有连续 13 词相同，参照另加 TED-LIUM、Earnings-21/22 整通文本。train_en 命中 5,032 处，其中 ≥13 词 41 处 / 34 段，多是同源音频：GigaSpeech test 的同一批 YouTube 视频和播客（广告口播、访谈）、Earnings-21/22 电话会开场、TED 演讲，另有 Common Voice 朗读过的名言；train_en_qwen 只有 6–12 词的常用短句 16 处。中文看 8–19 字整句出现，或 ≥20 字连续相同。train_zh 命中 943 处，其中 ≥20 字 50 处 / 43 段：hotword_bench real_zh 是同一档播客（创业内幕）的开场白，context_correction_zh mined_real 是同一批播客的长段原文，WenetSpeech test_net 2 段；train_zh_qwen 只有 8–19 字的短句 40 处。≥13 词、≥20 字的 77 段列入 exclude_records，不删记录；更短的多是常用短句，不排除。
     run_dir: /workspace/workspace/mingdong/data/amphiondata/opensource-label-20261201
     snapshot_date: '2026-12-03'
