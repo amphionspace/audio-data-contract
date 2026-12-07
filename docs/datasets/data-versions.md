@@ -747,6 +747,18 @@ LibriSpeech 混合的目标说话人数据
 - `notsofar_sdm@meeting-windows-v1-20261008`：NOTSOFAR-1 真实会议（单通道 SC 设备 ch0，每个设备算一条录音，因为设备间采样不同步）的说话人归属 ASR 窗口（aligned_utterance_timestamps_v1）：人工标注的说话人和时间，转写为源清单文字，只去空白。按 30 / 120 / 300 / 600 s 切窗，每个 split 的 records 一行一个窗口，turns 在 metadata；train / dev / test 都有。音频由 audio-index 指向源数据集里的 ch0.wav，不复制。没有窗口被排除。脚本 scripts/diarization_raw_labels/register_raw_labels.py
 - `notsofar_sdm@teacher-calibration-v1-20261009`：说话人日志老师校准（2026-10-09）：在有人工标注的 NOTSOFAR train 单通道 ch0 39 场 / 4.02 h 上比较本机 MOSS 0.9B、MOSS Pro、百炼 qwen-audio-3.1-asr-flash 三个老师，并用 Qwen3-ASR 对本机 MOSS 的每个片段做文本校验；付费调用经用户批准，仅用于这次校准。每个 *_records 文件一个老师，每行一条录音，target 是按时间排序的 [说话人][起-止] 文本，教师返回的分块、说话人链接、身份断点留在 metadata.<老师>；teacher_agreement_records 每行一个人工标注片段，metadata.teacher_agreement 记各老师的说话人、边界和字错误率（analysis/segments.jsonl，用于确定多老师一致性过滤门槛）。NOTSOFAR 的 qwen3_asr_records 是第一版，误用 to_language=zh 把英文部分译成中文，已被 qwen3_asr_en_records 更正，保留原始输出。录音沿用 notsofar_sdm@icefall-20260908 train_rec_0（只用其中被抽中的录音），不复制音频。脚本 scripts/diarization_raw_labels/register_raw_labels.py
 
+### nptel2020
+
+印度英语理工科课程讲课（NPTEL2020）
+
+语言：en · 任务：语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [nptel2020@zenodo-2021-03](../../catalog/nptel2020.yaml#L1) | 13,358.3 | 已登记 | 没有 |
+
+- `nptel2020@zenodo-2021-03`：AI4Bharat 2020 年 4 月从 NPTEL-HRD YouTube 频道抓取的讲课视频（只取有人工上传字幕的视频）：印度口音英语，覆盖工程、计算机、数学、自然科学等课程，术语密集。 按 LibriSpeech 格式切成短句，每条一个 16 kHz 单声道 wav、一个 txt 文本和一个 json 元数据。实测 train 5,001,549 条 10,687.9 小时、valid 624,968 条 1,334.7 小时、test 625,152 条 1,335.7 小时，共 6,251,669 条 13,358.3 小时，少于项目 README 说的约 15,700 小时。文本来自视频的人工上传字幕，不是逐字转写， 切分对齐质量不一（作者另给出 Pure-Set 小样本，不在本次下载内）；valid 和 train 各有 1 条 txt 为空、1 条 wav 没有 json。原视频以 YouTube Creative Commons（CC BY）发布。 压缩 1,210.3 GB，Zenodo 上 26 个 .tar.gz 分卷（train 20 个、valid 3 个、test 3 个），同一 split 的分卷按顺序拼接后才是完整的 tar.gz
+
 ### open_clinical_conversations
 
 英文模拟问诊录音合集（含 OSCE 272 场）
