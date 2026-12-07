@@ -3978,3 +3978,86 @@
     sources:
     - ts_asr_nearfar@firstother-v3-20261105
     run_dir: /workspace/workspace/mingdong/data/amphiondata/ts-pair-20261207
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_asr_nearfar
+  version: firstother-simband-v1-20261207
+  languages:
+  - zh
+  tasks:
+  - ts_asr
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: ts_asr_nearfar
+    relative_path: versions/firstother-simband-v1-20261207/audio-index.jsonl.gz
+    sha256: 94350510013eb6dc13fc45e751260444b30d3a52791c4ae3eb4401dc035fc179
+    metadata:
+      record_count: 15149
+  - name: sim-lt045-pos-records
+    kind: audio-records
+    root_alias: ts_asr_nearfar
+    relative_path: versions/firstother-simband-v1-20261207/records/sim-lt045-pos.jsonl.gz
+    sha256: 350b93823667aa8b70f0e313e343befd80f25199e411bd65857f486de49ca9e1
+    metadata:
+      record_count: 600
+  - name: sim-045-065-pos-records
+    kind: audio-records
+    root_alias: ts_asr_nearfar
+    relative_path: versions/firstother-simband-v1-20261207/records/sim-045-065-pos.jsonl.gz
+    sha256: 7c5033d1bc419092fa7d9e93aa2bf73663b99db81c366865661f39dd6ed1b443
+    metadata:
+      record_count: 600
+  - name: sim-ge065-pos-records
+    kind: audio-records
+    root_alias: ts_asr_nearfar
+    relative_path: versions/firstother-simband-v1-20261207/records/sim-ge065-pos.jsonl.gz
+    sha256: 5596f6e7f334d33dd5294de8d58bc61dff8ef433a7fbdf340c31a9750f4ccd6f
+    metadata:
+      record_count: 600
+  splits:
+    sim-lt045-pos:
+      artifacts:
+        records:
+        - sim-lt045-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 600
+        duration_hours: 6.0622
+        duration_basis: Mixture duration
+      provenance:
+        description: 注册与本人声纹余弦 <0.45（labels.target_sim）：firstother-pair-v1-20261207 的目标在场样本（两种 pair_role）中按记录编号哈希取 600 条（该档共 2024 条）；来自 8 个窗口 × 注册组合
+    sim-045-065-pos:
+      artifacts:
+        records:
+        - sim-045-065-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 600
+        duration_hours: 6.0959
+        duration_basis: Mixture duration
+      provenance:
+        description: 注册与本人声纹余弦 0.45–0.65（labels.target_sim）：firstother-pair-v1-20261207 的目标在场样本（两种 pair_role）中按记录编号哈希取 600 条（该档共 5082 条）；来自 8 个窗口 × 注册组合
+    sim-ge065-pos:
+      artifacts:
+        records:
+        - sim-ge065-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 600
+        duration_hours: 6.115
+        duration_basis: Mixture duration
+      provenance:
+        description: 注册与本人声纹余弦 ≥0.65（labels.target_sim）：firstother-pair-v1-20261207 的目标在场样本（两种 pair_role）中按记录编号哈希取 600 条（该档共 4511 条）；来自 8 个窗口 × 注册组合
+  provenance:
+    summary: 目标说话人评测：按注册与本人声纹相似度分档（目标在场）
+    status: complete
+    synthetic: partial
+    description: 交付线 open-audio-llm-18 2026-12-07 要求（ts-asr-benchmark v16）：注册音和本人不太像时模型是否判成“不在”（TTS 克隆注册的余弦在 0.48–0.64）。取 firstother-pair-v1-20261207 的目标在场样本，按 labels.target_sim（ECAPA 注册前 5 秒与该人在远场混合里独自说话部分的余弦，同 firstother-v3）分三档，每档按记录编号哈希取 600 条；没有 target_sim 的样本不用。记录原样复制，只改 id、音频引用的版本与划分，metadata.source_record 为原编号；音频与 firstother-pair-v1-20261207 相同。脚本 scripts/ts_benchmark/sim_bands.py。
+    sources:
+    - ts_asr_nearfar@firstother-pair-v1-20261207
