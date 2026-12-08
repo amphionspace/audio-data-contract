@@ -1,0 +1,77 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: vystadial
+  version: openslr-6
+  languages:
+    - en
+  tasks:
+    - asr
+  aliases:
+    - vystadial-2013-en
+    - slr6-en
+  artifacts:
+    - name: source
+      kind: source-archive
+      root_alias: vystadial
+      relative_path: source/openslr-6/data_voip_en.tgz
+      expected_bytes: 2793418303
+      sha256: 39fc17e18244d3644f83f5b27b0b58f81460e0318eded5307bbe9a04e2ffbd96
+      metadata:
+        url: https://openslr.trmal.net/resources/6/data_voip_en.tgz
+    - name: download_state
+      kind: dataset-state
+      root_alias: vystadial
+      relative_path: versions/openslr-6/download_state/state.json
+      expected_bytes: 916
+      sha256: f11ea180a6dfad6bf8df1687d773a46504d5a1917400becf52345ac24319c7e6
+  splits:
+    train:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 47462
+        duration_hours: 41.5034
+        duration_basis: soundfile header duration of the data/*.wav files that data_voip_en/train/ symlinks to (the README table says 47,463 sentences / 41:30)
+        sample_formats:
+          1ch/16000Hz/PCM_16: 47462
+    dev:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 2000
+        duration_hours: 1.7512
+        duration_basis: soundfile header duration of the data/*.wav files that data_voip_en/dev/ symlinks to
+        sample_formats:
+          1ch/16000Hz/PCM_16: 2000
+    test:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 2000
+        duration_hours: 1.7639
+        duration_basis: soundfile header duration of the data/*.wav files that data_voip_en/test/ symlinks to
+        sample_formats:
+          1ch/16000Hz/PCM_16: 2000
+  provenance:
+    summary: 英语用户打电话给餐馆查询对话系统
+    source: OpenSLR
+    source_id: SLR6
+    url: https://www.openslr.org/6/
+    download_mirror: https://openslr.trmal.net (through the configured proxy)
+    release_date: '2014-02-15'
+    license:
+      - cc-by-sa-3.0
+    description: >-
+      查理大学 Vystadial 2013 电话语音语料的英语部分（Korvas 等，LREC 2014）：用户通过 VoIP 电话和剑桥餐馆信息查询对话系统交谈时说的话，
+      按句切开，共 51,463 句、45.02 小时，16 kHz 单声道 WAV，每句一个 .wav.trn 人工转写（全大写，如 I'M LOOKING FOR A MODERATELY PRICED RESTAURANT）。
+      说话内容是对机器的简短查询，口语、窄带、有噪声，适合电话场景识别。data/ 存全部音频，train/dev/test 目录用符号链接定义划分
+      （47,462 / 2,000 / 2,000 句，README 写 train 47,463）；另附一个 bigram 语言模型。原始发布还有捷克语包，不在 AmphionASR 支持语种里，
+      下载核对后已于 2026-12-08 删除，所以本条只含英语。CC BY-SA 3.0。
+    download_scope: data_voip_en.tgz of OpenSLR 6 (data_voip_cs.tgz was downloaded, verified and then deleted as outside the AmphionASR language list)
+    expected_download_files: 1
+    expected_download_bytes: 2793418303
+    integrity: verified
+    integrity_method: gzip/tar stream read end to end with every WAV header decoded; sha256 computed locally because OpenSLR publishes no checksum, and re-checked after the Czech archive was deleted
+    local_scan_date: '2026-12-08'

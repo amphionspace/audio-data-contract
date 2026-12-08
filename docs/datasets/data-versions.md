@@ -1081,6 +1081,18 @@ VoxPopuli 英语欧洲议会发言
 - `voxpopuli_unlabelled_en@train-label-v1-20261203`：VoxPopuli 欧洲议会英语频道整场录音，上游没有任何转写，共 22,107 场。和 VoxPopuli 有标注版 test、validation 同场的 762 场整场排除，不进本版本。源 Ogg 的时间戳有回退，按偏移读会和顺序解码错开几十到几百毫秒，所以每场按顺序解码写成 16 kHz 单声道 FLAC（版本目录 audio16k/），切段、识别、导出都只用 FLAC。fsmn-vad 找人声，相邻人声间隔小于 2 秒就合并，每段不超过 25 秒（长段在最安静的 25 ms 处切开），丢掉不到 1 秒的段。每段用 Qwen3-ASR-1.7B 自动判语种并转写，再用 whisper-large-v3 转写。规则：Qwen 判为英语，且两边统一写法后的 WER ≤10 才保留，标签用 Qwen 文本；比较时忽略碰到段两端、每端不超过 3 个词的多写或少写（切点上被切开的词、whisper 段首段尾多写的 And、Thank you）。规则以 VoxPopuli 有人工文本的 train 抽 400 段为参照定：直接比 WER 时丢弃的段约七成是误杀，改成忽略两端后保留 97.0% 时长，保留段 Qwen 与人工 WER 中位 2.8%。全部 231 块、21,345 场识别完（20,181 场有保留段），分两次登记：第一部分 156 块（2026-12-04，records/train.jsonl.gz、audio-index.jsonl.gz），第二部分 75 块（2026-12-06，records/train-part2.jsonl.gz、audio-index-part2.jsonl.gz，场次与第一部分不重复）；train 划分同时用两部分，Lance 索引 record_index-v2/ 覆盖两部分（旧的 record_index/ 只有第一部分）。合计保留 4,248,771 段 / 21,659.1 h（按时长 89.0%）；丢文字对不上 2,423.1 h，第一部分抽 20 段约一半 Qwen 文字可用（whisper 漏写段尾主持人的话，或整段只写 Thank you very much.），约 3 段该丢，其余难判，误杀不占多数，规则不改；丢语种 258.2 h，抽 20 段约 19 段该丢（没有同传时漏出的希腊语、瑞典语、波兰语等原声）；其中判成中文的抽 20 段都该丢（噪声、掌声上 Qwen 编出中文语气词），没判出语种的抽 20 段 19 段该丢（Qwen 没写出文字）；含非拉丁字母 3.1 h。按段长保留：<2 秒 66%、2–5 秒 71%、5–15 秒 84%、≥15 秒 90%，短于 15 秒的段在时长上约占 13%。按会议类型保留：委员会 15,653.6 h、全体会议 3,213.6 h、特别会议 2,784.5 h，两部分各类型保留率都在 88–89%；按年份（2009–2020）每年保留 88.0–89.7%，没有系统性丢掉某类会议或年份。同一天的 SPECIAL、DEBATE、PLENARY-widetrim 录音会重复全体会议的发言，所以版本内有少量重复语音（未去重）。文本按规则 2 标点集合确定性规整，词不改。每条记录按 start/duration 引用整场 FLAC 里的一段。CC0，用户 2026-12-01 确认所有授权都可用于训练
 - 含派生版本（与源数据可能重叠）
 
+### vystadial
+
+英语用户打电话给餐馆查询对话系统
+
+语言：en · 任务：语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [vystadial@openslr-6](../../catalog/vystadial.yaml#L1) | 45.0 | 已登记 | 没有 |
+
+- `vystadial@openslr-6`：查理大学 Vystadial 2013 电话语音语料的英语部分（Korvas 等，LREC 2014）：用户通过 VoIP 电话和剑桥餐馆信息查询对话系统交谈时说的话， 按句切开，共 51,463 句、45.02 小时，16 kHz 单声道 WAV，每句一个 .wav.trn 人工转写（全大写，如 I'M LOOKING FOR A MODERATELY PRICED RESTAURANT）。 说话内容是对机器的简短查询，口语、窄带、有噪声，适合电话场景识别。data/ 存全部音频，train/dev/test 目录用符号链接定义划分 （47,462 / 2,000 / 2,000 句，README 写 train 47,463）；另附一个 bigram 语言模型。原始发布还有捷克语包，不在 AmphionASR 支持语种里， 下载核对后已于 2026-12-08 删除，所以本条只含英语。CC BY-SA 3.0
+
 ## 中文及粤语数据
 
 ### 3dspeaker
@@ -2787,6 +2799,18 @@ WenetSpeech L 中的 YouTube 部分
 - `babble_noise_train@v1-20261017`：训练用合成背景人声（babble）：babble_noise_synth 的 zh、en 训练划分（每种语言 2,600 条，30 秒，5–20 位说话人同时说，16 kHz 单声道 FLAC），按 Lhotse 录音清单登记，可作为 noise_sources 或空目标的 nonspeech_sources。评测的 babble 用 dev/test 说话人，与训练说话人互不重叠。脚本 scripts/ts_robust/register_babble_noise.py
 - `babble_noise_train@v2-20261024`：训练用房间背景人声（babble）：按 asr_babble_bench@v2-20261023 的合成方法（同一个渲染函数）用训练划分的说话人生成，每段 30 秒、16–24 人同时连续说话、每人站在 SLR28 中/大模拟房间的不同位置，听不出某一个人说的内容；中文说话人取自 AISHELL-2、KeSpeech train，英文取自 LibriSpeech train，与评测的背景人声和目标说话人互不重叠。按 Lhotse 录音清单登记，可作为 noise_sources、nonspeech_sources 或普通 ASR 空目标片段的来源。v1-20261017 是 5–20 人、无混响，可能听得清某句话。脚本 scripts/ts_robust/build_babble_noise_room.py
 
+### basque_parliament
+
+巴斯克议会全会西语/巴斯克语发言
+
+语言：es、eu · 任务：语音识别、语码转换语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [basque_parliament@hf-46208b3001c5](../../catalog/basque_parliament.yaml#L1) | 1,462.3 | 已登记 | 没有 |
+
+- `basque_parliament@hf-46208b3001c5`：巴斯克大学 GTTS 组整理的巴斯克议会全会录音（Basque Parliament Speech Corpus 1.0，论文 doi:10.3390/app14051951）：2013–2022 年 全会发言切成 3–10 秒的段，共 759,192 段、约 1,462 小时，MP3。以西班牙语为主（train 1,018.6 h），巴斯克语 409.5 h， 两种语言夹着说的约 17 h；每段带语种标签（es / eu / bi）、说话人编号和 PRR（转写和音频的音素匹配率，作者用来筛可靠段）。 train 来自 2013–2021 年 725 场会议、189 位说话人，转写由议会会议记录对齐而来；train_clean 是其中 PRR ≥ 95 的子集（661,871 段、1,315.5 h， 只是 train.tsv 的子集，音频不另存）；dev、test 取自 2022 年 2 月，转写经人工核对。tar 里另有 445 段 MP3（train 441、dev 1、test 3）在 TSV 里没有记录，按 TSV 使用即可。 AmphionASR 只用西语：按 language 列取 es（必要时加 bi），巴斯克语不在支持语种里，和西语打在同一批 tar 里无法单独删除。CC0
+
 ### cs_dialogue_meeting_sot
 
 CS-Dialogue 中英对话切窗的按人转写数据
@@ -3136,6 +3160,18 @@ TS 在线混合用的相近说话人查表
 
 - `lookalike_table@v1-20261108`：每条注册音频在干扰人片段池里余弦最高的 32 个片段，供 open-audio-llm 在线 TS 混合挑"声音相近的干扰人"（训练配置的 lookalike_table，按文件路径引用，所以文件留在 /workspace/data/lookalike/v1-20261108/ 原处）。注册音频来自 librimix@960-current-audio-record-20260910-punc-20261102 与 aishellmix@pack3-current-audio-record-20260910-punc-20261102 的 train_1spk；候选来自 ts_interference_pool@v3-20261018 的 en / zh 划分（干扰人片段池）。嵌入用 WeSpeaker ECAPA-TDNN512-LM（ONNX，TS 评测集挑相近负样本用的同一模型），每段最多取前 6 秒；余弦 ≥ 0.75 的候选多半是同一人，跳过，避免目标缺席的混合被标错。构建脚本 open-audio-llm scripts/build_lookalike_table.py，读取代码 open_audio_llm.data.lookalike。2026-11-08 构建，2026-11-28 补登记；同目录 SHA256SUMS 与登记的 sha256 一致
 - `lookalike_table@v2-samecorpus-20261108`：每条注册音频在同一语料其他说话人里余弦最高的 32 个片段，供 open-audio-llm 在线 TS 混合挑"声音相近的干扰人"（训练配置的 lookalike_table，按文件路径引用，所以文件留在 /workspace/data/lookalike/v2-samecorpus-20261108/ 原处）。注册音频来自 librimix@960-current-audio-record-20260910-punc-20261102 与 aishellmix@pack3-current-audio-record-20260910-punc-20261102 的 train_1spk；候选来自 同一语料本身（librimix / aishellmix train_1spk 的其他说话人，说话人按 `^([^_-]+)` 取）。嵌入用 WeSpeaker ECAPA-TDNN512-LM（ONNX，TS 评测集挑相近负样本用的同一模型），每段最多取前 6 秒；余弦 ≥ 0.75 的候选多半是同一人，跳过，避免目标缺席的混合被标错。构建脚本 open-audio-llm scripts/build_lookalike_table.py，读取代码 open_audio_llm.data.lookalike。2026-11-08 构建，2026-11-28 补登记；同目录 SHA256SUMS 与登记的 sha256 一致
+
+### mediaspeech
+
+阿/西语 YouTube 媒体语音评测集
+
+语言：ar、es · 任务：语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [mediaspeech@openslr-108](../../catalog/mediaspeech.yaml#L1) | 20.0 | 已登记 | 没有 |
+
+- `mediaspeech@openslr-108`：NTR Lab 发布的多语种 ASR 评测集 MediaSpeech（arXiv 2103.16193）：从 YouTube 上的新闻、访谈等媒体视频里自动切出短段，再人工转写， 每种语言约 10 小时。这里只保留阿拉伯语（2,505 段、10.00 h）和西班牙语（2,507 段、10.00 h），16 kHz 单声道 FLAC，每段一个同名 txt 转写， 小写、无标点，阿拉伯语未加音符。没有说话人和节目信息，也没有划分训练集，作者定位是评测用。 原始发布还有法语和土耳其语两个包，不在 AmphionASR 支持语种里，下载核对后已于 2026-12-08 删除，不在本版本内。原始音频版权归视频发布者，标注 CC BY 4.0
 
 ### meeting_benchmark
 

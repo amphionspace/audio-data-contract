@@ -1,0 +1,96 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: basque_parliament
+  version: hf-46208b3001c5
+  languages:
+    - es
+    - eu
+  tasks:
+    - asr
+    - code_switch_asr
+  aliases:
+    - basque_parliament_1
+  artifacts:
+    - name: source
+      kind: hf-dataset-snapshot
+      root_alias: basque_parliament
+      relative_path: source/hf-46208b3001c5
+      metadata:
+        file_count: 22
+        expected_bytes: 17017768993
+        tree_sha256: 29037d6ad915c3daa5dc3a1d7fc7a6ca7c07c4d0a790fc858290c242f03acdfe
+    - name: download_state
+      kind: dataset-state
+      root_alias: basque_parliament
+      relative_path: versions/hf-46208b3001c5/download_state/state.json
+      expected_bytes: 942
+      sha256: 64d4135ab253b56069be8d5a9c2c2c041fd34b0bca71969f32baf6846d0b2c1a
+  splits:
+    train:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 749945
+        speakers: 189
+        duration_hours: 1445.0619
+        duration_basis: sum of the length column of metadata/train.tsv (749,945 rows, every path present in audio/train_*.tar); soundfile headers of all 750,386 MP3 members of the 11 train tar shard(s) sum to 1445.8511 h (none undecodable), including 441 member(s) not listed in train.tsv
+        by_language:
+          es: {records: 524942, hours: 1018.56}
+          eu: {records: 216201, hours: 409.51}
+          bi: {records: 8802, hours: 16.99}
+        clean_subset: {name: train_clean, records: 661871, hours: 1315.52, rule: 'PRR >= 95', file: metadata/train_clean.tsv}
+        sample_formats:
+          1ch/16000Hz/MPEG_LAYER_III: 750386
+    dev:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 4095
+        speakers: 48
+        duration_hours: 7.5913
+        duration_basis: sum of the length column of metadata/dev.tsv (4,095 rows, every path present in audio/dev_*.tar); soundfile headers of all 4,096 MP3 members of the 1 dev tar shard(s) sum to 7.5924 h (none undecodable), including 1 member(s) not listed in dev.tsv
+        by_language:
+          es: {records: 2567, hours: 4.75}
+          eu: {records: 1397, hours: 2.58}
+          bi: {records: 131, hours: 0.26}
+        sample_formats:
+          1ch/16000Hz/MPEG_LAYER_III: 4096
+    test:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 5152
+        speakers: 43
+        duration_hours: 9.6427
+        duration_basis: sum of the length column of metadata/test.tsv (5,152 rows, every path present in audio/test_*.tar); soundfile headers of all 5,155 MP3 members of the 1 test tar shard(s) sum to 9.6487 h (none undecodable), including 3 member(s) not listed in test.tsv
+        by_language:
+          es: {records: 3450, hours: 6.48}
+          eu: {records: 1521, hours: 2.81}
+          bi: {records: 181, hours: 0.36}
+        sample_formats:
+          1ch/16000Hz/MPEG_LAYER_III: 5155
+  provenance:
+    summary: 巴斯克议会全会西语/巴斯克语发言
+    source: Hugging Face
+    source_id: gttsehu/basque_parliament_1
+    revision: 46208b3001c500aa53ddb5f4a9da81493bbb8067
+    url: https://huggingface.co/datasets/gttsehu/basque_parliament_1
+    download_mirror: https://hf-mirror.com
+    release_date: '2024-01-12'
+    license:
+      - cc0-1.0
+    description: >-
+      巴斯克大学 GTTS 组整理的巴斯克议会全会录音（Basque Parliament Speech Corpus 1.0，论文 doi:10.3390/app14051951）：2013–2022 年
+      全会发言切成 3–10 秒的段，共 759,192 段、约 1,462 小时，MP3。以西班牙语为主（train 1,018.6 h），巴斯克语 409.5 h，
+      两种语言夹着说的约 17 h；每段带语种标签（es / eu / bi）、说话人编号和 PRR（转写和音频的音素匹配率，作者用来筛可靠段）。
+      train 来自 2013–2021 年 725 场会议、189 位说话人，转写由议会会议记录对齐而来；train_clean 是其中 PRR ≥ 95 的子集（661,871 段、1,315.5 h，
+      只是 train.tsv 的子集，音频不另存）；dev、test 取自 2022 年 2 月，转写经人工核对。tar 里另有 445 段 MP3（train 441、dev 1、test 3）在 TSV 里没有记录，按 TSV 使用即可。
+      AmphionASR 只用西语：按 language 列取 es（必要时加 bi），巴斯克语不在支持语种里，和西语打在同一批 tar 里无法单独删除。CC0。
+    download_scope: Full repository at the pinned revision (13 audio tar shards, 4 metadata TSVs, loader scripts, README)
+    expected_download_files: 22
+    expected_download_bytes: 17017768993
+    integrity: verified
+    integrity_method: pinned upstream LFS sha256 per file (git blob sha1 for the small non-LFS files)
+    local_scan_date: '2026-12-08'
