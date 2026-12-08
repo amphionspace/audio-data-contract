@@ -191,6 +191,6 @@ provenance:
 
 登记新版本时，在能访问数据的机器上运行 `audio-data-contract check-registration catalog <dataset_id> <version> --roots roots.json`。CI 没有数据，这一步只能在数据机器上做；检查项见 `--help`。
 
-`check-dangling` 对所有未停用版本做同样的存在性检查（不校验哈希），用于清理数据后确认没有索引指向空地址；删除或移动已登记数据前必须按[固定流程](../docs/guides/retire-data.md)先跑 `find-dependents`、停用或替换依赖方。
+`check-dangling` 对所有未停用版本做同样的存在性检查（不校验哈希），用于清理数据后确认没有索引指向空地址；删除或移动已登记数据：先在数据机器上跑 `find-dependents --roots`（会扫描 audio-index 的每一行），确认替代版本里确实是同一份内容（不能只凭名字），再给不能继续读的版本写 `provenance.retired`（`date`、`reason`，确有同内容替代时才写 `superseded_by`）；合入后再动文件，最后跑 `check-dangling`。
 
 修改 catalog（含 `backups/`）后运行 `audio-data-contract generate-overview`，同步 `docs/datasets/data-overview.md`、版本明细 `data-versions.md` 及同目录 `assets/` 下的两张 SVG 图。`--check` 同时校验这些 Markdown 和图表，缺失或过期都会失败。

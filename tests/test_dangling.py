@@ -57,7 +57,13 @@ def test_check_dangling_skips_retired_versions(tmp_path):
 
 def test_superseded_by_must_be_registered():
     with pytest.raises(ContractError, match="superseded_by"):
-        DatasetCatalog([_spec("1", {"superseded_by": "demo@9", "reason": "x"})])
+        DatasetCatalog([_spec("1", {"superseded_by": "demo@9", "date": "2026-11-04", "reason": "x"})])
+
+
+@pytest.mark.parametrize("retired", [{"reason": "x"}, {"date": "2026-11-04"}, "gone"])
+def test_retired_needs_date_and_reason(retired):
+    with pytest.raises(ContractError, match="needs date and reason"):
+        DatasetCatalog([_spec("1", retired)])
 
 
 def test_find_dependents_by_artifact_path_and_index_rows(tmp_path):
