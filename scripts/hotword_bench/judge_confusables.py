@@ -41,12 +41,22 @@ text) that looks or sounds similar or is related, but would be a wrong transcrip
 Answer with JSON only: {{"items": [{{"target": "...", "verdicts": {{"<candidate>": "<label>", ...}}}}, ...]}}, one entry per
 item, every candidate copied exactly."""
 
+# Chinese: the pilot (zh-hotword-20261207) had qwen-plus call homophone names with other characters (张明 / 章明)
+# "variant" and real rare words or names (英子 / 影子, 东北 / 冬梅) "garbled"; those are the distractors wanted.
+ZH_NOTE = """
+For Chinese: the target may also be an ordinary word of the sentence; candidates are judged the same way.
+A candidate written with DIFFERENT characters that sound the same or similar is a different word or name: "keep"
+(张明 / 章明, 杨东 / 杨冬, 腾讯 / 腾信, 故事 / 股市). "variant" is only the same characters in traditional / simplified
+form, with 儿 / 子 / 们 added or removed, or a written variant of the very same name. Rare personal names, place names,
+brands and classical terms are real terms; "garbled" is only for strings no Chinese reader would take as a word or
+name (truncated pieces, random character mixes)."""
+
 
 def ask(client, model, lang, batch):
     items = [{"target": r["word"], "candidates": r["candidates"]} for r in batch]
     msg = client.chat.completions.create(
         model=model, temperature=0, response_format={"type": "json_object"},
-        messages=[{"role": "system", "content": SYSTEM.format(lang=LANGS[lang])},
+        messages=[{"role": "system", "content": SYSTEM.format(lang=LANGS[lang]) + (ZH_NOTE if lang == "zh" else "")},
                   {"role": "user", "content": json.dumps({"items": items}, ensure_ascii=False)}],
         extra_body={"enable_thinking": False})
     data = json.loads(msg.choices[0].message.content)

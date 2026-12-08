@@ -1,0 +1,67 @@
+# 中文通用热词训练记录 zh hwconf-v1：wenetspeech_clean@final-v6 口语录音里有热词的行，加热词标注与两类干扰词。
+# 脚本 build_zh_train_hotwords.py（CPU）；open-audio-llm-b2 第十轮热词抗干扰实验（Flow AF-474）要求。
+dataset_id: wenetspeech_clean
+version_suffix: hwconf-v1-20261207
+seed: 20261207
+catalog: text_final_v6.yaml
+run_dir: /workspace/workspace/mingdong/data/amphiondata/zh-hotword-20261207
+source:
+  parent: train-punc-v1-20261102-final-v6-20261201
+  recordings: wenetspeech_clean/versions/train-punc-v1-20261102-ctxclean-20261110/recordings/train.jsonl.gz
+  supervisions: wenetspeech_clean/versions/train-punc-v1-20261102-final-v6-20261201/text/train_supervisions_punc_0.jsonl.gz
+selection: "run_dir select_rows.py: recordings with >= 20 rows whose share of rows with a filler / discourse marker is >= 0.3; <= 100 random rows per recording with >= 10 Han characters; v6 eval-isolation list excluded; shuffled, first 1,000,000 labelled"
+
+labels:
+  method: "Qwen3.8-27B (vLLM, temperature 0, thinking off), amphiondata extract_hotword prompt, 12 rows a request, no review (ts_hotwords/label_hotwords.py, as hotwords-v1); words kept only when they occur in the text"
+  files:
+    - /workspace/workspace/mingdong/data/amphiondata/zh-hotword-20261207/labels.jsonl
+
+# 每个热词最多几个近似词（同西语 / 阿语 / 葡语）；每句最多几个非热词片段干扰词（每个片段 1 个）
+confusables_per_word: 3
+span_confusables_per_row: 3
+
+# 读音近似词库：训练热词标注（本次标注 + 中文 hotwords-v1）至少出现在这么多行的汉字词（近邻表自己的词表噪声大，不并入）
+vocabulary:
+  min_candidate_count: 2
+  label_files:
+    - aishell2/versions/hotwords-v1-20261102/aishell2_supervisions_train_punc_hotwords.jsonl.gz
+    - kespeech/versions/hotwords-v1-20261102/kespeech-asr_supervisions_train_phase1_punc_hotwords.jsonl.gz
+    - kespeech/versions/hotwords-v1-20261102/kespeech-asr_supervisions_train_phase2_punc_hotwords.jsonl.gz
+    - magicdata/versions/hotwords-v1-20261102/magicdata_supervisions_train_punc_written_hotwords.jsonl.gz
+
+# 拼音代价上限（按音节数；更长按 0.5 × 音节数）
+sound:
+  max_cost: {2: 1.0, 3: 1.5, 4: 2.0}
+
+neighbors:
+  table: /workspace/workspace/mingdong/repo/RAG-ASR/exp/retrieval/hardneg/tables/zh.tsv
+
+# 非热词片段：jieba 词典（复制到 run_dir）里词频 >= min_freq 的 2-4 字词做最大匹配；去掉最常用的 stop_top 个词与含虚词字的词
+spans:
+  dictionary: /workspace/workspace/mingdong/data/amphiondata/zh-hotword-20261207/vocab/jieba_dict.txt
+  min_freq: 20
+  stop_top: 300
+  function_chars: "的了吗呢吧啊呀嘛哦嗯呃哎诶欸么着过们这那哪我你他她它咱"
+
+# 评测正确词（run_dir heldout/：collect_gold.py 收集，sources.json 列出文件与字段），候选里一个都不能有
+heldout:
+  datasets: [hotword_bench 中文各 split（v1/v2/v3，含 SpeechIO）, ts_asr_hotwords, ts_benchmark_hotword_labels, tdtech_customer_bench（客户热词与警务词表）, RAG-ASR CV 中文端到端 hotwords_real]
+  files:
+    - /workspace/workspace/mingdong/data/amphiondata/zh-hotword-20261207/heldout/heldout_all.txt
+
+# LLM 判定（judge_confusables.py zh），先 --dump-pairs 再判
+judgements:
+  - /workspace/workspace/mingdong/data/amphiondata/zh-hotword-20261207/judge/judged-r1-37-hotword.jsonl
+  - /workspace/workspace/mingdong/data/amphiondata/zh-hotword-20261207/judge/judged-r1-37-span.jsonl
+  - /workspace/workspace/mingdong/data/amphiondata/zh-hotword-20261207/judge/judged-r1-plus-hotword.jsonl
+  - /workspace/workspace/mingdong/data/amphiondata/zh-hotword-20261207/judge/judged-r1-plus-span.jsonl
+  - /workspace/workspace/mingdong/data/amphiondata/zh-hotword-20261207/judge/judged-r2-37-hotword.jsonl
+  - /workspace/workspace/mingdong/data/amphiondata/zh-hotword-20261207/judge/judged-r2-37-span.jsonl
+  - /workspace/workspace/mingdong/data/amphiondata/zh-hotword-20261207/judge/judged-r2-plus-hotword.jsonl
+  - /workspace/workspace/mingdong/data/amphiondata/zh-hotword-20261207/judge/judged-r2-plus-span.jsonl
+
+qc:
+  min_records_with_hotword_confusables: 0.4
+  min_records_with_span_confusables: 0.4
+  hotword_confusables_per_hotword_range: [0.5, 3.0]
+  max_forbidden: 0
