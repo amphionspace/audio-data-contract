@@ -1,0 +1,67 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: thai_isan_dialect
+  version: hf-dfc7e495b306
+  languages:
+    - th
+  tasks:
+    - asr
+  aliases:
+    - thai-dialect-isan-dataset
+  artifacts:
+    - name: source
+      kind: hf-dataset-snapshot
+      root_alias: thai_isan_dialect
+      relative_path: source/hf-dfc7e495b306
+      metadata:
+        file_count: 43
+        expected_bytes: 8839979786
+        tree_sha256: d26d6125a472a6994e35dc19fb80408c23decb55b4d3a5f86ab604e163ed5bd8
+    - name: download_state
+      kind: dataset-state
+      root_alias: thai_isan_dialect
+      relative_path: versions/hf-dfc7e495b306/download_state/state.json
+      expected_bytes: 960
+      sha256: f34fe5fe3919b2de77d73fbc613744a2d5721a92943907b468d57d97a8e85d72
+  splits:
+    train:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 9987
+        duration_hours: 27.7987
+        duration_basis: length of the embedded float sample array divided by sampling_rate for every row in data/train-*.parquet (9,987 rows, none empty); the audio column stores decoded arrays, not encoded bytes
+        sample_formats:
+          1ch/48000Hz/float-array: 9987
+    test:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 500
+        duration_hours: 1.2904
+        duration_basis: length of the embedded float sample array divided by sampling_rate for every row in data/test-*.parquet (500 rows, none empty)
+        sample_formats:
+          1ch/48000Hz/float-array: 500
+  provenance:
+    summary: 泰国东北伊桑方言问答式自发语音
+    source: Hugging Face
+    source_id: typhoon-ai/thai-dialect-isan-dataset
+    revision: dfc7e495b3069940880d184f0acfcc6b3cd4f364
+    url: https://huggingface.co/datasets/typhoon-ai/thai-dialect-isan-dataset
+    download_mirror: https://hf-mirror.com
+    release_date: '2025-11-26'
+    license:
+      - cc-by-4.0
+    description: >-
+      SCB 10X（Typhoon 团队）发布的泰国东北部伊桑方言语音：说话人听到一个问题后用伊桑话自由作答，不是照稿朗读，共 10,487 段、29.09 小时，
+      train 9,987 段、test 500 段，48 kHz 单声道。问题分通用（3,295 段）和金融（7,192 段）两类，共 968 个问题。按文件名里的说话人编号约 149 人，
+      16–63 岁，来自孔敬（约一半）、黎逸、乌汶、乌隆、猜也蓬、玛哈沙拉堪等府，性别标注女多男少、约四分之一未标。
+      每段有三种转写：伊桑拼写、标准泰语拼写，以及标出方言词和对应标准泰语的原始格式（如 [เฮา]<เรา>），可用于方言识别和方言转标准泰语。
+      parquet 里的音频列存的是解码后的浮点数组而不是 WAV 字节，读取时要按数组处理。
+    download_scope: Full repository at the pinned revision (41 parquet shards, README, .gitattributes)
+    expected_download_files: 43
+    expected_download_bytes: 8839979786
+    integrity: verified
+    integrity_method: pinned upstream LFS sha256 per file (git blob sha1 for the small non-LFS files)
+    local_scan_date: '2026-12-08'

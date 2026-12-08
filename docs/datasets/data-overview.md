@@ -1,6 +1,6 @@
 # 数据总览
 
-当前登记 **315 个数据集**；另有 **33 个下载来源声明**和 **1 个训练混合配方**。登记不代表本机文件已齐备。
+当前登记 **316 个数据集**；另有 **33 个下载来源声明**和 **1 个训练混合配方**。登记不代表本机文件已齐备。
 
 时长取单个版本的最大值，不跨版本相加；≈ 为参考表或估算值，— 为暂无完整时长。各版本的时长、说明、COS 地址和质量证据见[版本明细](data-versions.md)。
 
@@ -337,6 +337,7 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [tarsila_asr](data-versions.md#tarsila_asr) | pt | 语音识别 | 72.5 | 巴西葡语 ASR 合并测试集（TARSILA） | `备份桶:audio-data-contract/datasets/tarsila_asr/` |
 | [tedx_spanish](data-versions.md#tedx_spanish) | es | 语音识别 | 24.5 | TEDx 西语演讲（仅限非商用） | `备份桶:audio-data-contract/datasets/tedx_spanish/` |
 | [tele_con_ciencia](data-versions.md#tele_con_ciencia) | es | 语音识别 | 28.3 | 墨西哥西语科普电视节目 | `备份桶:audio-data-contract/datasets/tele_con_ciencia/` |
+| [thai_isan_dialect](data-versions.md#thai_isan_dialect) | th | 语音识别 | 29.1 | 泰国东北伊桑方言问答式自发语音 | 没有 |
 | [treble10_rir](data-versions.md#treble10_rir) | und | rir | 1.5 | 10 个带家具房间的模拟房间冲激响应（Treble10） | 没有 |
 | [voices_noise](data-versions.md#voices_noise) | und | noise | 128.3 | VOiCES 真实房间噪声与背景人声 | `备份桶:audio-data-contract/datasets/voices/` |
 | [voxconverse](data-versions.md#voxconverse) | und | 说话人分段与归属 | 43.5 | YouTube 视频说话人日志评测（VoxConverse） | 没有 |
