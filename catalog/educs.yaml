@@ -1,0 +1,60 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: educs
+  version: modelscope-b6c52cbad94d
+  languages:
+    - zh
+    - en
+  tasks:
+    - asr
+    - code_switch_asr
+  aliases: []
+  artifacts:
+    - name: source
+      kind: source-directory
+      root_alias: educs
+      relative_path: source/modelscope-b6c52cbad94d
+      metadata:
+        file_count: 176
+        expected_bytes: 90463311181
+        tree_sha256: 397d9d7a2668d8ab4226e7f5af8c89ec617bcd68e1406c84b91c05ce961e6f45
+    - name: download_state
+      kind: dataset-state
+      root_alias: educs
+      relative_path: versions/modelscope-b6c52cbad94d/download_state/state.json
+      expected_bytes: 1081
+      sha256: 1934d82eec054b11348430b0de863087dead9e23bc88419d1fd7d0bf6c947e20
+  splits:
+    all:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 306055
+        duration_hours: 1456.6505
+        speakers: 21
+        duration_basis: soundfile header duration of the embedded Ogg/Opus audio of every row in the 169 train/*.parquet shards (306,055 rows, unique ids, none undecodable); equals the sum of the duration column
+        sample_formats:
+          1ch/48000Hz/OPUS: 306055
+  provenance:
+    summary: 网络英语教学课中英混说讲解（EduCS）
+    source: ModelScope
+    source_id: ryuclc/EduCS
+    revision: b6c52cbad94d972325596b9fc11700e846f6f8ff
+    url: https://www.modelscope.cn/datasets/ryuclc/EduCS
+    paper: https://arxiv.org/abs/2612.05123
+    release_date: '2026-10-26'
+    license:
+      - cc-by-nc-4.0
+    description: >-
+      EduCS Batch 1：网络英语教学视频里老师用中文讲解英文单词、句子和读音的录音，中英混说密集，部分转写带国际音标（IPA）。
+      共 306,055 段、1,456.7 小时，每段 4–37 秒，只有 train 一个划分。音频是 48 kHz 单声道 Ogg/Opus（128 kbps VBR），整段文件字节直接存在
+      169 个 Parquet 分片的 audio 列里；另有 text、duration、speaker、language（全部写成 zh-CN，不代表每句只有中文）和 extra_json（原始音频的 DNSMOS P.808
+      预测分，2.18–4.49，中位数 3.73，未据此过滤）。文本是 Gemini 生成后检查过的转写（gemini_checked_text），不是人工转写，全部非空；约 81% 的句子同时含汉字和英文单词，
+      16% 只有汉字，3% 只有英文。说话人标签只有 21 个，都是网络英语老师（最多的一位 175.3 小时，前 5 位合计约 49%），说话人多样性有限。CC BY-NC 4.0，原始音频和视频的版权仍归原权利人；
+      README 写明仅用于学术交流、严禁商用，申请即视为同意。ModelScope 上需要申请访问，由用户本人账号申请获批后下载。
+    download_scope: Full ModelScope dataset ryuclc/EduCS at revision b6c52cbad94d (169 train parquet shards with embedded audio plus README, pa_SCHEMA.md, summary.json, id_count_validation.json, train.data.list, dataset_infos.json, .gitattributes)
+    expected_download_files: 176
+    expected_download_bytes: 90463311181
+    integrity: verified
+    integrity_method: sha256 per file from the ModelScope repo tree API
+    local_scan_date: '2026-12-07'
