@@ -1,0 +1,117 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: magicdata_ja_conversation
+  version: hf-fb1c2d9cc879
+  languages:
+    - ja
+  tasks:
+    - asr
+    - speaker_attributed_asr
+  aliases: []
+  artifacts:
+    - name: source
+      kind: hf-dataset-snapshot
+      root_alias: magicdata_ja_conversation
+      relative_path: source/hf-fb1c2d9cc879
+      metadata:
+        file_count: 45
+        expected_bytes: 1193138649
+        tree_sha256: b67dd354bfe69c4acad0cc6b16d5e252b857cc8c6f1eb12928f0f5eec9b50f7d
+    - name: download_state
+      kind: dataset-state
+      root_alias: magicdata_ja_conversation
+      relative_path: versions/hf-fb1c2d9cc879/download_state/state.json
+      expected_bytes: 1041
+      sha256: cecd2e478d869ac03b2091c62565401c6a8e4b8cadc0b11d52ca7cf33616e76b
+  splits:
+    all:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 10
+        tracks: 20
+        speakers: 10
+        duration_hours: 5.1755
+        duration_basis: soundfile header duration of each conversation (both per-speaker WAV tracks have the same length; counted once per conversation, 10.35 h of track audio); pinned upstream file hashes verified
+        segments: 7508
+        sample_formats:
+          1ch/16000Hz/PCM_16: 20
+  provenance:
+    summary: 日语双人手机自然对话分轨（MagicData 样本）
+    source: Hugging Face
+    source_id: MagicDataTech/Japanese_Spontaneous_Conversation_Training_Dataset
+    revision: fb1c2d9cc8792527e5a5762a6a16110be8b0ab53
+    url: https://huggingface.co/datasets/MagicDataTech/Japanese_Spontaneous_Conversation_Training_Dataset
+    download_mirror: https://hf-mirror.com
+    release_date: '2026-06-10'
+    license:
+      - academic-research-only
+    description: >-
+      MagicData 日语双工对话数据的开源样本（MagicHub 上名为 Japanese Duplex Conversation Training Dataset）：10 段两人用 iPhone 在室内自由对话，
+      每段约 26–35 分钟，每人一条独立音轨（16 kHz 单声道 WAV），话题有媒体、性格、体育、人际关系、娱乐、教育、艺术等。
+      逐句人工转写带起止时间，共 7,508 句，标出 [+] 重叠、[LAUGHTER]、[SONANT]、[ENS] 噪声、[PII] 等。10 位说话人 20–40 岁，女 6 男 4，
+      来自东京、大阪、丰中、广岛、长崎等地。HF 卡片 YAML 写 apache-2.0，但正文限定仅供学术研究、不得商用，README.txt 还写明未经许可不得再分发，
+      以更严的条款为准。
+    download_scope: Complete Japanese conversation sample (WAV, TXT, speaker and utterance info, card)
+    expected_download_files: 45
+    expected_download_bytes: 1193138649
+    integrity: verified
+    integrity_method: pinned upstream LFS sha256 per file (git blob sha1 for the small non-LFS files)
+    local_scan_date: '2026-12-08'
+- schema_version: dataset-catalog/2.0
+  dataset_id: magichub_ko_conversation
+  version: hf-364fb908b14b
+  languages:
+    - ko
+  tasks:
+    - asr
+  aliases:
+    - asr-kcsc
+  artifacts:
+    - name: source
+      kind: hf-dataset-snapshot
+      root_alias: magichub_ko_conversation
+      relative_path: source/hf-364fb908b14b
+      metadata:
+        file_count: 49
+        expected_bytes: 619084828
+        tree_sha256: dfdad908d1d61355d3f28d5d9aea8d20ba966b2fc478d8c14a9ad2633cf001b7
+    - name: download_state
+      kind: dataset-state
+      root_alias: magichub_ko_conversation
+      relative_path: versions/hf-364fb908b14b/download_state/state.json
+      expected_bytes: 1008
+      sha256: a40ad6810043569bef4ae9076283c85e709136a1f54f693837d6b59e48312ee0
+  splits:
+    all:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 22
+        speakers: 14
+        duration_hours: 5.3713
+        duration_basis: soundfile header duration of the 22 WAV/*.wav conversations; pinned upstream file hashes verified
+        segments: 4642
+        sample_formats:
+          1ch/16000Hz/PCM_16: 22
+  provenance:
+    summary: 韩语双人手机话题对话（MagicHub ASR-KCSC）
+    source: Hugging Face
+    source_id: MagicHub/korean-conversational-speech-corpus
+    revision: 364fb908b14b9e8383ef6bf9f7ebf5088ffddaf3
+    url: https://huggingface.co/datasets/MagicHub/korean-conversational-speech-corpus
+    download_mirror: https://hf-mirror.com
+    release_date: '2026-06-09'
+    license:
+      - academic-research-only
+    description: >-
+      MagicData 在 MagicHub 开源的 ASR-KCSC 韩语对话语料：7 对说话人围绕指定话题在室内用手机（Galaxy S4、Note4、iPhone 等）对话，共 22 段、5.37 小时，
+      每段一个单声道文件（16 kHz WAV），逐句人工转写带起止时间和说话人，共 4,642 句。14 位说话人 22–39 岁，男 10 女 4，13 人来自首尔、1 人来自大邱，
+      SPKINFO.txt 记录性别、年龄、地区和设备。卡片限定仅供学术研究、不得商用。
+    download_scope: Complete repository at the pinned revision (WAV, TXT, speaker and audio info, card)
+    expected_download_files: 49
+    expected_download_bytes: 619084828
+    integrity: verified
+    integrity_method: pinned upstream LFS sha256 per file (git blob sha1 for the small non-LFS files)
+    local_scan_date: '2026-12-08'

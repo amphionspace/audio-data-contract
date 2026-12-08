@@ -53,6 +53,18 @@ AMI 英文会议的近讲耳麦版
 - `ami_ihm@hf-edinburghcstr-20261023-final-v3-20261125-musci-kd-v1-20261127`：A 线序列级蒸馏：ami_ihm@hf-edinburghcstr-20261023-final-v3-20261125 的随机子集，目标换成 Musci 的贪心解码（与参考的榜单归一化 WER > 0.3 的丢弃，按 A 线去重清单排除），音频不变
 - 含派生版本（与源数据可能重叠）
 
+### apollo_telephony
+
+阿波罗任务真实空地通话（8 kHz）
+
+语言：en · 任务：语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [apollo_telephony@hf-b9d3a68a9faa](../../catalog/apollo_telephony.yaml#L1) | 38.4 | 已登记 | 没有 |
+
+- `apollo_telephony@hf-b9d3a68a9faa`：NASA 阿波罗任务中任务控制中心和空地之间的真实通话录音，取自 Fearless Steps Challenge 第 4 期 ASR track 2（原始音频来自 NASA 公开档案， 由德州大学达拉斯分校 CRSS 整理和人工转写）。这一份是第三方（BrunoHays）的处理版：统一成 8 kHz 单声道（卡片写 Ogg/Opus，实际内嵌的是 16 位 PCM WAV），沿用上游 train / dev 划分， 共 48,068 段、38.39 小时，段长多为几秒。转写是上游的人工转写，全大写，字母和数字按航天口令逐个拼读（如 ONE ZERO、NINER）， 只把 [unk] 改成 <unintelligible>（4,810 行）；original_transcription 列保留上游原文。窄带、背景噪声明显，说话人是 1960 年代的美国宇航员和任务控制员。 Fearless Steps 原始语料不在本仓库，这份按 CC BY 4.0 发布
+
 ### apptek_callcenter
 
 英文多口音客服长对话评测（AppTek）
@@ -231,6 +243,18 @@ CS-Dialogue 对话中的纯英文语句
 | [disfluencyspeech@tts-unified-v0.1](../../catalog/tts_unified.yaml#L86) | 9.5 | 已登记 | 没有 |
 
 - `disfluencyspeech@tts-unified-v0.1`：音频编码字节存放在 Lance 表内；原始划分在 metadata_json.original_split，统一输出全部为 train。ASR 用 tts_lance.iter_asr_samples（tts-asr-rules/v1）读取，会排除原始 dev/test 等
+
+### duplex_cue
+
+英语双人自然对话分轨（Duplex Cue）
+
+语言：en · 任务：语音识别、带说话人标注的语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [duplex_cue@hf-a9c305ca39a8](../../catalog/duplex_cue.yaml#L1) | 2.0 | 已登记 | 没有 |
+
+- `duplex_cue@hf-a9c305ca39a8`：Besimple AI 发布的话轮转换评测集的公开部分：8 段不给脚本的英语双人自然闲聊，每段约 15 分钟，共 2 小时 0 分 6 秒、12 位化名说话人， 话题有电影、摄影、科技、节日、复古游戏等。每段有两人各自的分轨（track_0/1.wav）和混音（mix.wav），均为 48 kHz； 另有用 ElevenLabs Voice Changer 把一方换成固定音色的合成版本（speech_altered/，24 kHz），不是真实录音。 逐词带时间的转写由 ElevenLabs Scribe v2 自动生成，不是人工转写；另有插话提示的人工标注和 15 条评测题。 论文全量 80 段，这里只放出 8 段。参与者录音前签署了服务条款和数据使用协议，卡片要求不得识别说话人或克隆声音。数据 CC BY-NC 4.0，代码另有许可
 
 ### earnings21
 
@@ -5177,6 +5201,30 @@ LibriVox 西语有声书
 - `librivox_spanish@hf-ef936a31638d`：LibriVox 西语有声书人工切分转写（LDC2020S01 的 HF 版本），讲者口音未标注
 - 含派生版本（与源数据可能重叠）
 
+### magicdata_ja_conversation
+
+日语双人手机自然对话分轨（MagicData 样本）
+
+语言：ja · 任务：语音识别、带说话人标注的语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [magicdata_ja_conversation@hf-fb1c2d9cc879](../../catalog/magicdata_ja_ko_conversation.yaml#L1) | 5.2 | 已登记 | 没有 |
+
+- `magicdata_ja_conversation@hf-fb1c2d9cc879`：MagicData 日语双工对话数据的开源样本（MagicHub 上名为 Japanese Duplex Conversation Training Dataset）：10 段两人用 iPhone 在室内自由对话， 每段约 26–35 分钟，每人一条独立音轨（16 kHz 单声道 WAV），话题有媒体、性格、体育、人际关系、娱乐、教育、艺术等。 逐句人工转写带起止时间，共 7,508 句，标出 [+] 重叠、[LAUGHTER]、[SONANT]、[ENS] 噪声、[PII] 等。10 位说话人 20–40 岁，女 6 男 4， 来自东京、大阪、丰中、广岛、长崎等地。HF 卡片 YAML 写 apache-2.0，但正文限定仅供学术研究、不得商用，README.txt 还写明未经许可不得再分发， 以更严的条款为准
+
+### magichub_ko_conversation
+
+韩语双人手机话题对话（MagicHub ASR-KCSC）
+
+语言：ko · 任务：语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [magichub_ko_conversation@hf-364fb908b14b](../../catalog/magicdata_ja_ko_conversation.yaml#L61) | 5.4 | 已登记 | 没有 |
+
+- `magichub_ko_conversation@hf-364fb908b14b`：MagicData 在 MagicHub 开源的 ASR-KCSC 韩语对话语料：7 对说话人围绕指定话题在室内用手机（Galaxy S4、Note4、iPhone 等）对话，共 22 段、5.37 小时， 每段一个单声道文件（16 kHz WAV），逐句人工转写带起止时间和说话人，共 4,642 句。14 位说话人 22–39 岁，男 10 女 4，13 人来自首尔、1 人来自大邱， SPKINFO.txt 记录性别、年龄、地区和设备。卡片限定仅供学术研究、不得商用
+
 ### masc
 
 1,000 小时多方言阿拉伯语网络视频语音（MASC）
@@ -5364,6 +5412,18 @@ MLS 葡语有声书朗读
 - 有含标点版本
 - 含派生版本（与源数据可能重叠）
 
+### seoul_corpus
+
+首尔方言韩语自发口语访谈（Seoul Corpus）
+
+语言：ko · 任务：语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [seoul_corpus@openslr-113](../../catalog/seoul_corpus.yaml#L1) | 42.8 | 已登记 | 没有 |
+
+- `seoul_corpus@openslr-113`：韩国国家研究基金资助的韩语自发口语语料（Korean Corpus of Spontaneous Speech，俗称 Seoul Corpus，Yun 等 2015）：40 位首尔本地人 各接受约 1 小时的访谈式自由谈话，按 10 多岁、20 多岁、30 多岁、40 多岁分四组，每组男女各 5 人；文件名记录说话人编号、性别、年龄和访谈者性别。 每人切成 6 个约 10 分钟的文件，共 240 个、42.75 小时（22.05 kHz 单声道 FLAC），每个文件配一个人工标注的 Praat TextGrid，有音素、词（读音和正字法两套）和整句（读音和正字法）几层。 三个 tgz 里各套一个 zip（sound-flac.zip、label-TextGrid.zip、readme.zip），readme 里有语料手册 PDF 和 Praat 检索脚本。 录音是一对一访谈形式。OpenSLR 未公布哈希，sha256 为本地计算。CC BY-NC 2.0
+
 ### sim_rir_slr26
 
 模拟房间冲激响应（OpenSLR 26）
@@ -5437,6 +5497,18 @@ TEDx 西语演讲（仅限非商用）
 - `tele_con_ciencia@clean-v1-20261114`：墨西哥科普电视 Tele con Ciencia（源里 1 句空音频剔除）。丢弃以标注截断、与音频错位和错别字为主。12,072 句 / 28.28 h 经 Qwen3-ASR-1.7B + whisper-large-v3 双引擎清洗（consensus-v8：西/葡数字拼写、por que/porque 统一后比较）保留 11,845 句 / 27.74 h，丢弃 227 句 / 0.54 h（1.9% 时长）。首轮 Qwen 未固定语言，被拒句子用固定语言的 Qwen 复核后按同一规则重判。试跑、抽检和误杀估计见 run_dir README
 - `tele_con_ciencia@hf-d870d927f530`：墨西哥科普电视节目 TELEconCIENCIA 的语音，墨西哥口音
 - 含派生版本（与源数据可能重叠）
+
+### thai_isan_dialect
+
+泰国东北伊桑方言问答式自发语音
+
+语言：th · 任务：语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [thai_isan_dialect@hf-dfc7e495b306](../../catalog/thai_isan_dialect.yaml#L1) | 29.1 | 已登记 | 没有 |
+
+- `thai_isan_dialect@hf-dfc7e495b306`：SCB 10X（Typhoon 团队）发布的泰国东北部伊桑方言语音：说话人听到一个问题后用伊桑话自由作答，不是照稿朗读，共 10,487 段、29.09 小时， train 9,987 段、test 500 段，48 kHz 单声道。问题分通用（3,295 段）和金融（7,192 段）两类，共 968 个问题。按文件名里的说话人编号约 149 人， 16–63 岁，来自孔敬（约一半）、黎逸、乌汶、乌隆、猜也蓬、玛哈沙拉堪等府，性别标注女多男少、约四分之一未标。 每段有三种转写：伊桑拼写、标准泰语拼写，以及标出方言词和对应标准泰语的原始格式（如 [เฮา]<เรา>），可用于方言识别和方言转标准泰语。 parquet 里的音频列存的是解码后的浮点数组而不是 WAV 字节，读取时要按数组处理
 
 ### treble10_rir
 

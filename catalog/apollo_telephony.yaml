@@ -1,0 +1,67 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: apollo_telephony
+  version: hf-b9d3a68a9faa
+  languages:
+    - en
+  tasks:
+    - asr
+  aliases:
+    - apollo-telephony-en
+  artifacts:
+    - name: source
+      kind: hf-dataset-snapshot
+      root_alias: apollo_telephony
+      relative_path: source/hf-b9d3a68a9faa
+      metadata:
+        file_count: 8
+        expected_bytes: 2218622281
+        tree_sha256: d7766be33f3f196242beb5298c3492c429b89e645653496aed8d65d477992050
+    - name: download_state
+      kind: dataset-state
+      root_alias: apollo_telephony
+      relative_path: versions/hf-b9d3a68a9faa/download_state/state.json
+      expected_bytes: 941
+      sha256: 7a4cf2ae17893275a8986c3ec8d1c7011bf31f83b0f1b97a619e7849ec23d020
+  splits:
+    train:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 36320
+        duration_hours: 29.757
+        duration_basis: soundfile header duration of the embedded audio of every row in data/train-*.parquet (36,320 rows, unique ids, none undecodable)
+        sample_formats:
+          1ch/8000Hz/PCM_16: 36320
+    dev:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 11748
+        duration_hours: 8.6313
+        duration_basis: soundfile header duration of the embedded audio of every row in data/dev-*.parquet (11,748 rows, unique ids, none undecodable)
+        sample_formats:
+          1ch/8000Hz/PCM_16: 11748
+  provenance:
+    summary: 阿波罗任务真实空地通话（8 kHz）
+    source: Hugging Face
+    source_id: BrunoHays/apollo-telephony-en
+    revision: b9d3a68a9faa550ae1f2069eb1eb7634cdc8966c
+    url: https://huggingface.co/datasets/BrunoHays/apollo-telephony-en
+    download_mirror: https://hf-mirror.com
+    release_date: '2026-09-25'
+    license:
+      - cc-by-4.0
+    description: >-
+      NASA 阿波罗任务中任务控制中心和空地之间的真实通话录音，取自 Fearless Steps Challenge 第 4 期 ASR track 2（原始音频来自 NASA 公开档案，
+      由德州大学达拉斯分校 CRSS 整理和人工转写）。这一份是第三方（BrunoHays）的处理版：统一成 8 kHz 单声道（卡片写 Ogg/Opus，实际内嵌的是 16 位 PCM WAV），沿用上游 train / dev 划分，
+      共 48,068 段、38.39 小时，段长多为几秒。转写是上游的人工转写，全大写，字母和数字按航天口令逐个拼读（如 ONE ZERO、NINER），
+      只把 [unk] 改成 <unintelligible>（4,810 行）；original_transcription 列保留上游原文。窄带、背景噪声明显，说话人是 1960 年代的美国宇航员和任务控制员。
+      Fearless Steps 原始语料不在本仓库，这份按 CC BY 4.0 发布。
+    download_scope: Full repository at the pinned revision (6 parquet shards with embedded audio, README)
+    expected_download_files: 8
+    expected_download_bytes: 2218622281
+    integrity: verified
+    integrity_method: pinned upstream LFS sha256 per file (git blob sha1 for the small non-LFS files)
+    local_scan_date: '2026-12-08'
