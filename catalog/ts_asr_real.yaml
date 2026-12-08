@@ -4977,3 +4977,89 @@
     - alimeeting_sdm@icefall-20260908:dev
     - aishell4@icefall-20260908:test
     - magicdata_ramc@icefall-20260908:test
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_asr_real
+  version: filler-own-v1-20261208
+  languages:
+  - zh
+  tasks:
+  - ts_asr
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: ts_asr_real
+    relative_path: versions/filler-own-v1-20261208/audio-index.jsonl.gz
+    sha256: 80addc8bfa9608e060e1f0510840be4249a11beb8ec7ff07521ef93a16329ded
+    metadata:
+      record_count: 369
+  - name: filler-aishell4-pos-records
+    kind: audio-records
+    root_alias: ts_asr_real
+    relative_path: versions/filler-own-v1-20261208/records/filler-aishell4-pos.jsonl.gz
+    sha256: 5a61f474ca12f8267269e55f3ded8a63390ad199b9948ef5da4700585aa1299f
+    metadata:
+      record_count: 52
+  - name: filler-alimeeting-pos-records
+    kind: audio-records
+    root_alias: ts_asr_real
+    relative_path: versions/filler-own-v1-20261208/records/filler-alimeeting-pos.jsonl.gz
+    sha256: 9e0cf5f245fd0e84a78535693f5baf4c75205533686c35dde2cdbc1b8d5eff94
+    metadata:
+      record_count: 72
+  - name: filler-ramc-pos-records
+    kind: audio-records
+    root_alias: ts_asr_real
+    relative_path: versions/filler-own-v1-20261208/records/filler-ramc-pos.jsonl.gz
+    sha256: 877de360d6ab36e04375d2c58d0eea1567fb94d73f70e277b86386b7f4b1bfb9
+    metadata:
+      record_count: 133
+  splits:
+    filler-aishell4-pos:
+      artifacts:
+        records:
+        - filler-aishell4-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 52
+        duration_hours: 0.0219
+        duration_basis: Mixture duration
+      provenance:
+        description: AISHELL-4：注册人自己只说了一个语气词（窗口里没有别的标注语音），期望输出这个语气词
+    filler-alimeeting-pos:
+      artifacts:
+        records:
+        - filler-alimeeting-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 72
+        duration_hours: 0.0207
+        duration_basis: Mixture duration
+      provenance:
+        description: AliMeeting：注册人自己只说了一个语气词（窗口里没有别的标注语音），期望输出这个语气词
+    filler-ramc-pos:
+      artifacts:
+        records:
+        - filler-ramc-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 133
+        duration_hours: 0.0397
+        duration_basis: Mixture duration
+      provenance:
+        description: MagicData-RAMC：注册人自己只说了一个语气词（窗口里没有别的标注语音），期望输出这个语气词
+  provenance:
+    summary: 目标说话人评测：注册人自己只说一个语气词
+    status: complete
+    synthetic: none
+    description: filler-v1-20261207 的同一批窗口（labels.pair_id 相同，可与之成对比较），注册换成说语气词的人本人：注册规则同 meeting-v1（最早可作注册的语句、过声纹核对、存 10 秒、客户端取前 5 秒），注册片段不碰窗口，没有这样的注册的窗口不收。参考文本是人工标注的语气词（去掉标点）：目标模式下注册人说了语气词也应转写出来，主要看漏输出率（miss rate）；打分会删掉“呃、啊”，所以这两个字的错误率不计。只用于评测，不进训练。生成脚本 scripts/ts_real/filler_absent.py --own。
+    sources:
+    - alimeeting_sdm@icefall-20260908:test
+    - alimeeting_sdm@icefall-20260908:dev
+    - aishell4@icefall-20260908:test
+    - magicdata_ramc@icefall-20260908:test
