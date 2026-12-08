@@ -1,6 +1,6 @@
 # 数据总览
 
-当前登记 **310 个数据集**；另有 **33 个下载来源声明**和 **1 个训练混合配方**。登记不代表本机文件已齐备。
+当前登记 **315 个数据集**；另有 **33 个下载来源声明**和 **1 个训练混合配方**。登记不代表本机文件已齐备。
 
 时长取单个版本的最大值，不跨版本相加；≈ 为参考表或估算值，— 为暂无完整时长。各版本的时长、说明、COS 地址和质量证据见[版本明细](data-versions.md)。
 
@@ -27,6 +27,7 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 |---|---|---|---:|---|---|
 | [afrispeech_dialog](data-versions.md#afrispeech_dialog) | en | 语音识别 | 7.0 | 非洲口音英语双人对话（含模拟问诊） | 没有 |
 | [ami_ihm](data-versions.md#ami_ihm) | en | 语音识别 | 95.5 | AMI 英文会议的近讲耳麦版 | 部分版本：`备份桶:audio-data-contract/datasets/ami_ihm/` |
+| [apollo_telephony](data-versions.md#apollo_telephony) | en | 语音识别 | 38.4 | 阿波罗任务真实空地通话（8 kHz） | 没有 |
 | [apptek_callcenter](data-versions.md#apptek_callcenter) | en | 语音识别、带说话人标注的语音识别、说话人分段与归属 | 151.1 | 英文多口音客服长对话评测（AppTek） | 没有 |
 | [audioset_esc_test](data-versions.md#audioset_esc_test) | en | 背景声场景描述 | 6.8 | AudioSet 背景声场景描述评测集 | 快照 20260914、`备份桶:audio-data-contract/datasets/audioset_esc_test/` |
 | [chime4](data-versions.md#chime4) | en | 语音识别 | 10.1 | 四种噪声环境的英文朗读评测集（CHiME-4） | `备份桶:audio-data-contract/datasets/chime4/` |
@@ -37,6 +38,7 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [datahive_en_conversations](data-versions.md#datahive_en_conversations) | en | 语音识别、带说话人标注的语音识别、说话人分段与归属 | 5.0 | 美式英语熟人双声道通话（DataHive 公开样本） | 没有 |
 | [dipco](data-versions.md#dipco) | en | 语音识别、带说话人标注的语音识别、说话人分段与归属 | 6.5 | 家庭晚宴英文对话，近讲与远场阵列（DiPCo） | `备份桶:audio-data-contract/datasets/dipco/` |
 | [disfluencyspeech](data-versions.md#disfluencyspeech) | en | 语音合成 | 9.5 | — | 没有 |
+| [duplex_cue](data-versions.md#duplex_cue) | en | 语音识别、带说话人标注的语音识别 | 2.0 | 英语双人自然对话分轨（Duplex Cue） | 没有 |
 | [earnings21](data-versions.md#earnings21) | en | 语音识别、带说话人标注的语音识别 | 39.3 | 英文上市公司财报电话会议（Earnings-21） | `备份桶:audio-data-contract/datasets/earnings21/` |
 | [earnings22](data-versions.md#earnings22) | en | 语音识别、带说话人标注的语音识别 | 119.9 | 多国口音英文财报电话会议（Earnings-22） | 部分版本：`备份桶:audio-data-contract/datasets/earnings22/` |
 | [earnings25](data-versions.md#earnings25) | en | 语音识别、带说话人标注的语音识别 | 543.8 | 美股财报电话会议英语（Earnings25） | 没有 |
@@ -313,6 +315,8 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [kathbath](data-versions.md#kathbath) | hi | 语音识别 | — | Kathbath 印地语手机朗读评测划分 | `备份桶:audio-data-contract/datasets/kathbath/` |
 | [koreaspeech](data-versions.md#koreaspeech) | ko | 语音识别 | 3,828.3 | 韩语语音识别数据（KoreaSpeech） | 快照 20260914 |
 | [librivox_spanish](data-versions.md#librivox_spanish) | es | 语音识别 | 73.0 | LibriVox 西语有声书 | `备份桶:audio-data-contract/datasets/librivox_spanish/` |
+| [magicdata_ja_conversation](data-versions.md#magicdata_ja_conversation) | ja | 语音识别、带说话人标注的语音识别 | 5.2 | 日语双人手机自然对话分轨（MagicData 样本） | 没有 |
+| [magichub_ko_conversation](data-versions.md#magichub_ko_conversation) | ko | 语音识别 | 5.4 | 韩语双人手机话题对话（MagicHub ASR-KCSC） | 没有 |
 | [masc](data-versions.md#masc) | ar | 语音识别、热词增强语音识别 | 907.4 | 1,000 小时多方言阿拉伯语网络视频语音（MASC） | 没有 |
 | [meeting_room_noise](data-versions.md#meeting_room_noise) | und | noise | 2.5 | 真实会议室底噪（AliMeeting、AISHELL-4） | `备份桶:audio-data-contract/datasets/meeting_room_noise/` |
 | [mgb2](data-versions.md#mgb2) | ar | 语音识别、热词增强语音识别 | 1,215.5 | MGB-2 半岛电视台广播 dev/test | 部分版本：快照 20260914、`备份桶:audio-data-contract/datasets/mgb2/` |
@@ -326,6 +330,7 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [open_large_bn](data-versions.md#open_large_bn) | bn | 语音识别 | 5,045.8 | 孟加拉语大规模语音识别数据 | 快照 20260914 |
 | [real_rir_slr28](data-versions.md#real_rir_slr28) | und | 音频增强、rir | 0.1 | 真实房间冲激响应（OpenSLR 28） | 快照 20260914、`备份桶:audio-data-contract/datasets/real_rir_slr28/` |
 | [rulibrispeech_ru](data-versions.md#rulibrispeech_ru) | ru | 语音识别 | 98.2 | 俄语有声书朗读（Russian LibriSpeech） | 部分版本：快照 20260914、`备份桶:audio-data-contract/datasets/rulibrispeech_ru/` |
+| [seoul_corpus](data-versions.md#seoul_corpus) | ko | 语音识别 | 42.8 | 首尔方言韩语自发口语访谈（Seoul Corpus） | 没有 |
 | [sim_rir_slr26](data-versions.md#sim_rir_slr26) | und | rir | — | 模拟房间冲激响应（OpenSLR 26） | 快照 20260914、`备份桶:audio-data-contract/datasets/sim_rir_slr26/` |
 | [sim_rir_slr28](data-versions.md#sim_rir_slr28) | und | rir | — | 模拟房间冲激响应（OpenSLR 28） | 快照 20260914、`备份桶:audio-data-contract/datasets/sim_rir_slr28/` |
 | [slr37_bn](data-versions.md#slr37_bn) | bn | 语音识别 | 5.0 | 孟加拉语高质量 TTS 朗读（OpenSLR 37） | 快照 20260914、`备份桶:audio-data-contract/datasets/slr37_bn/` |

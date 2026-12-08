@@ -1,0 +1,76 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: seoul_corpus
+  version: openslr-113
+  languages:
+    - ko
+  tasks:
+    - asr
+  aliases:
+    - korean-corpus-of-spontaneous-speech
+    - slr113
+  artifacts:
+    - name: sound
+      kind: source-archive
+      root_alias: seoul_corpus
+      relative_path: source/openslr-113/sound.tgz
+      expected_bytes: 2589900202
+      sha256: 62809cbc76651c857f0d1042f7d8678eb53eaf070bd19c91430a4db5b4eb2e30
+      metadata:
+        url: https://openslr.trmal.net/resources/113/sound.tgz
+    - name: label
+      kind: source-archive
+      root_alias: seoul_corpus
+      relative_path: source/openslr-113/label.tgz
+      expected_bytes: 57779067
+      sha256: 63c3f8ffa6976307a732689d6c5be7b2db4ec20f14bf276faf98c886add0d24b
+      metadata:
+        url: https://openslr.trmal.net/resources/113/label.tgz
+    - name: readme
+      kind: source-archive
+      root_alias: seoul_corpus
+      relative_path: source/openslr-113/readme.tgz
+      expected_bytes: 27530017
+      sha256: bc925df3d72adbefab6909af518a90c113a1e841874da735f34ea46f73c21d27
+      metadata:
+        url: https://openslr.trmal.net/resources/113/readme.tgz
+    - name: download_state
+      kind: dataset-state
+      root_alias: seoul_corpus
+      relative_path: versions/openslr-113/download_state/state.json
+      expected_bytes: 889
+      sha256: bbf5a14f94f3cbe0c4d072d3581e8cdc65c782637416dd5cb2eb036710c51806
+  splits:
+    all:
+      artifacts:
+        source:
+          - sound
+          - label
+          - readme
+      statistics:
+        count: 240
+        speakers: 40
+        duration_hours: 42.7515
+        duration_basis: soundfile header duration of all 240 FLAC members of sound-flac.zip inside sound.tgz (zip CRC test passed, none undecodable); label-TextGrid.zip holds the 240 matching TextGrid files plus __MACOSX copies
+        sample_formats:
+          1ch/22050Hz/PCM_16: 240
+  provenance:
+    summary: 首尔方言韩语自发口语访谈（Seoul Corpus）
+    source: OpenSLR
+    source_id: SLR113
+    url: https://www.openslr.org/113/
+    download_mirror: https://openslr.trmal.net and https://openslr.elda.org (through the configured proxy)
+    release_date: '2021-07-29'
+    license:
+      - cc-by-nc-2.0
+    description: >-
+      韩国国家研究基金资助的韩语自发口语语料（Korean Corpus of Spontaneous Speech，俗称 Seoul Corpus，Yun 等 2015）：40 位首尔本地人
+      各接受约 1 小时的访谈式自由谈话，按 10 多岁、20 多岁、30 多岁、40 多岁分四组，每组男女各 5 人；文件名记录说话人编号、性别、年龄和访谈者性别。
+      每人切成 6 个约 10 分钟的文件，共 240 个、42.75 小时（22.05 kHz 单声道 FLAC），每个文件配一个人工标注的 Praat TextGrid，有音素、词（读音和正字法两套）和整句（读音和正字法）几层。
+      三个 tgz 里各套一个 zip（sound-flac.zip、label-TextGrid.zip、readme.zip），readme 里有语料手册 PDF 和 Praat 检索脚本。
+      录音是一对一访谈形式。OpenSLR 未公布哈希，sha256 为本地计算。CC BY-NC 2.0。
+    download_scope: All three OpenSLR 113 archives (sound, TextGrid labels, readme and manual)
+    expected_download_files: 3
+    expected_download_bytes: 2675209286
+    integrity: verified
+    integrity_method: zip CRC test of sound-flac.zip and full FLAC header read; sha256 computed locally because OpenSLR publishes no checksum
+    local_scan_date: '2026-12-08'
