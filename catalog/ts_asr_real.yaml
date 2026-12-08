@@ -4968,6 +4968,7 @@
       provenance:
         description: MagicData-RAMC：另一个人只说了一个语气词（窗口里没有别的标注语音），注册人没说话，期望输出为空
   provenance:
+    superseded_by: ts_asr_real@filler-v2-20261208
     summary: 目标说话人评测：别人只说一个语气词、注册人没说话
     status: complete
     synthetic: none
@@ -5054,6 +5055,7 @@
       provenance:
         description: MagicData-RAMC：注册人自己只说了一个语气词（窗口里没有别的标注语音），期望输出这个语气词
   provenance:
+    superseded_by: ts_asr_real@filler-own-v2-20261208
     summary: 目标说话人评测：注册人自己只说一个语气词
     status: complete
     synthetic: none
@@ -5063,3 +5065,169 @@
     - alimeeting_sdm@icefall-20260908:dev
     - aishell4@icefall-20260908:test
     - magicdata_ramc@icefall-20260908:test
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_asr_real
+  version: filler-v2-20261208
+  languages:
+  - zh
+  tasks:
+  - ts_asr
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: ts_asr_real
+    relative_path: versions/filler-v2-20261208/audio-index.jsonl.gz
+    sha256: 40840fc71d8f1d216000b7a66621fbec59557d0fea543f8dbce982f489ac59b3
+    metadata:
+      record_count: 325
+  - name: filler-aishell4-neg-records
+    kind: audio-records
+    root_alias: ts_asr_real
+    relative_path: versions/filler-v2-20261208/records/filler-aishell4-neg.jsonl.gz
+    sha256: 9ef8766d7b7f9487b93efab09357993a01c3e48447dea0e322339e6df729a3ec
+    metadata:
+      record_count: 51
+  - name: filler-alimeeting-neg-records
+    kind: audio-records
+    root_alias: ts_asr_real
+    relative_path: versions/filler-v2-20261208/records/filler-alimeeting-neg.jsonl.gz
+    sha256: bc0690acd5fa597bf209ae134bb59c752be3e7a2fcd467e4ec1987b6c5ce7504
+    metadata:
+      record_count: 51
+  - name: filler-ramc-neg-records
+    kind: audio-records
+    root_alias: ts_asr_real
+    relative_path: versions/filler-v2-20261208/records/filler-ramc-neg.jsonl.gz
+    sha256: 66658edcd657a625f18919e66b6241748493308dcb258171d8918321b4ecb1b3
+    metadata:
+      record_count: 126
+  splits:
+    filler-aishell4-neg:
+      artifacts:
+        records:
+        - filler-aishell4-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 51
+        duration_hours: 0.0216
+        duration_basis: Mixture duration
+      provenance:
+        description: AISHELL-4：另一个人只说了一个语气词（窗口里没有别的标注语音），注册人没说话，期望输出为空；去掉了听不到语气词、有标注外说话或听不出的窗口
+    filler-alimeeting-neg:
+      artifacts:
+        records:
+        - filler-alimeeting-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 51
+        duration_hours: 0.0153
+        duration_basis: Mixture duration
+      provenance:
+        description: AliMeeting：另一个人只说了一个语气词（窗口里没有别的标注语音），注册人没说话，期望输出为空；去掉了听不到语气词、有标注外说话或听不出的窗口
+    filler-ramc-neg:
+      artifacts:
+        records:
+        - filler-ramc-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 126
+        duration_hours: 0.0378
+        duration_basis: Mixture duration
+      provenance:
+        description: MagicData-RAMC：另一个人只说了一个语气词（窗口里没有别的标注语音），注册人没说话，期望输出为空；去掉了听不到语气词、有标注外说话或听不出的窗口
+  provenance:
+    summary: 目标说话人评测：别人只说一个语气词、注册人没说话
+    status: complete
+    synthetic: none
+    description: ts_asr_real@filler-v1-20261207 去掉 29 个有问题的窗口（filler-v2 与 filler-own-v2 共用窗口，两边同时去掉），其余记录、ID 与音频不变（音频索引指向 filler-v1-20261207 的文件）。人工听审 54 个窗口后定的规则：听不到语气词（远场混合音频 Silero VAD 峰值 < 0.1 且 RMS < -53.5 dBFS；说话人耳麦里有，远场录不到）、有标注外的说话（Qwen3-ASR-1.7B 转写里有语气词以外的汉字；很小声的背景说话抓不到）、听审听不出；听过的窗口以人工判断为准。输入在 source/filler-v2-20261208/qc/，去掉的窗口与证据见 source/filler-v2-20261208/quarantine.jsonl，统计见 report.json。只用于评测，不进训练。生成脚本 scripts/ts_real/filler_screen.py。
+    sources:
+    - ts_asr_real@filler-v1-20261207
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_asr_real
+  version: filler-own-v2-20261208
+  languages:
+  - zh
+  tasks:
+  - ts_asr
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: ts_asr_real
+    relative_path: versions/filler-own-v2-20261208/audio-index.jsonl.gz
+    sha256: b04089cadbd09e3515cd9494dd3e865665b7afe3ea772d0aa5e5d9e4b47f90ba
+    metadata:
+      record_count: 333
+  - name: filler-aishell4-pos-records
+    kind: audio-records
+    root_alias: ts_asr_real
+    relative_path: versions/filler-own-v2-20261208/records/filler-aishell4-pos.jsonl.gz
+    sha256: f2fbbf2635877923a65c18f9b54acf37e5685b91ac588cc07b7cf37464dc8907
+    metadata:
+      record_count: 51
+  - name: filler-alimeeting-pos-records
+    kind: audio-records
+    root_alias: ts_asr_real
+    relative_path: versions/filler-own-v2-20261208/records/filler-alimeeting-pos.jsonl.gz
+    sha256: e5fb2b7776dec75236ba8b9965e402c2c4044897f905ad988c91eb6a0c221ce2
+    metadata:
+      record_count: 51
+  - name: filler-ramc-pos-records
+    kind: audio-records
+    root_alias: ts_asr_real
+    relative_path: versions/filler-own-v2-20261208/records/filler-ramc-pos.jsonl.gz
+    sha256: 8fb643a6333dcb67b81ce17f3b657d77ac9da1b3751f575231b71e0a4e982fc9
+    metadata:
+      record_count: 126
+  splits:
+    filler-aishell4-pos:
+      artifacts:
+        records:
+        - filler-aishell4-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 51
+        duration_hours: 0.0216
+        duration_basis: Mixture duration
+      provenance:
+        description: AISHELL-4：注册人自己只说了一个语气词（窗口里没有别的标注语音），期望输出这个语气词；去掉了听不到语气词、有标注外说话或听不出的窗口
+    filler-alimeeting-pos:
+      artifacts:
+        records:
+        - filler-alimeeting-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 51
+        duration_hours: 0.0153
+        duration_basis: Mixture duration
+      provenance:
+        description: AliMeeting：注册人自己只说了一个语气词（窗口里没有别的标注语音），期望输出这个语气词；去掉了听不到语气词、有标注外说话或听不出的窗口
+    filler-ramc-pos:
+      artifacts:
+        records:
+        - filler-ramc-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 126
+        duration_hours: 0.0378
+        duration_basis: Mixture duration
+      provenance:
+        description: MagicData-RAMC：注册人自己只说了一个语气词（窗口里没有别的标注语音），期望输出这个语气词；去掉了听不到语气词、有标注外说话或听不出的窗口
+  provenance:
+    summary: 目标说话人评测：注册人自己只说一个语气词
+    status: complete
+    synthetic: none
+    description: ts_asr_real@filler-own-v1-20261208 去掉 29 个有问题的窗口（filler-v2 与 filler-own-v2 共用窗口，两边同时去掉），其余记录、ID 与音频不变（音频索引指向 filler-own-v1-20261208 的文件）。人工听审 54 个窗口后定的规则：听不到语气词（远场混合音频 Silero VAD 峰值 < 0.1 且 RMS < -53.5 dBFS；说话人耳麦里有，远场录不到）、有标注外的说话（Qwen3-ASR-1.7B 转写里有语气词以外的汉字；很小声的背景说话抓不到）、听审听不出；听过的窗口以人工判断为准。输入在 source/filler-v2-20261208/qc/，去掉的窗口与证据见 source/filler-v2-20261208/quarantine.jsonl，统计见 report.json。只用于评测，不进训练。生成脚本 scripts/ts_real/filler_screen.py。
+    sources:
+    - ts_asr_real@filler-own-v1-20261208
