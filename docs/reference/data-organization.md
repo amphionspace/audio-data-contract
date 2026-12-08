@@ -22,8 +22,7 @@ Dataset 和 View 声明分别保存在 `catalog/*.yaml`、`views/*.yaml`。每�
 
 ### Dataset
 
-`dataset_id` 只表示数据来源，例如 `wenetspeech`、`aishell2`。新数据不得再创建
-`wenetspeech_clean`、`wenetspeech_hotwords` 这类把变换写进 Dataset ID 的身份。
+`dataset_id` 只表示数据来源，例如 `wenetspeech`、`aishell2`；把变换写进 ID 的新身份（如 `wenetspeech_clean`）由测试拒绝。
 
 Dataset 使用不可变版本：
 

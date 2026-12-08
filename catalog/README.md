@@ -29,19 +29,19 @@
 
 | 字段 | 含义 |
 |---|---|
-| `artifacts` | 必填。按用途列出产物名，如 `recordings`、`supervisions`、`cuts`、`records`、`audio_index`，值总是列表；每个名字都必须在 `artifacts` 中登记 |
+| `artifacts` | 必填。按用途列出产物名，如 `recordings`、`supervisions`、`cuts`、`records`、`audio_index`，值总是列表 |
 | `group` | 可选。子划分所属的上级划分，如 `test` |
-| `task` | 可选。该划分对应的任务，必须是 `tasks` 之一 |
+| `task` | 可选。该划分对应的任务 |
 | `statistics` | 可选。时长、条数等统计 |
 | `provenance` | 可选。只作说明的附加信息 |
 
 有标点和无标点版本分别登记为 `supervisions` 与 `punctuated_supervisions`（cuts 同理），清洗版本登记为 `clean_supervisions` / `clean_no_punc_supervisions`；读取方按用途选择，不靠文件名推断。代码中用 `resolve_split(catalog, dataset_id, version, split, role, roots)` 取得绝对路径。
 
-`root_alias` 在本机 `roots.json` 中配置，`relative_path` 相对于该根目录。版本号、日期和数字样式的 ID 若表示字符串，需要加引号，如 `'1.0'`、`'2026-09-22'`。完整字段定义见 [dataset-catalog Schema](../src/audio_data_contract/schemas/dataset-catalog-2.0.json)。
+`root_alias` 在本机 `roots.json` 中配置，`relative_path` 相对于该根目录。完整字段定义见 [dataset-catalog Schema](../src/audio_data_contract/schemas/dataset-catalog-2.0.json)。
 
 `views/` 同样使用 YAML 列表；参见 [View 声明](../views/local_lhotse_views.yaml)和[数据组织规范](../docs/reference/data-organization.md)。样本清单和文件级索引仍使用 JSONL 或 JSONL.gz，Schema 与备份回执保留 JSON。
 
-读取器加载目录顶层的 `.yaml`、`.yml`，也支持旧 `.jsonl` 声明，以便读取历史快照。同一数据版本只能登记一次。时长回填和注册脚本写入 YAML 时保留已有注释。
+读取器加载目录顶层的 `.yaml`、`.yml`，也支持旧 `.jsonl` 声明，以便读取历史快照。时长回填和注册脚本写入 YAML 时保留已有注释。
 
 ## 现有文件
 
@@ -72,7 +72,7 @@
 ## 总览的统计规则
 
 - 同一 `dataset_id` 的版本合并展示；派生身份沿 `derived_from` 归入源数据。历史评测别名、单通道版本等没有完整血缘时，用 `provenance.dataset_family` 明确展示归属，不按文件名猜测，也不改变解析 ID。
-- 旧版本已并入合并版本时，在 provenance 写 `superseded_by: <dataset_id>@<version>`。总览不再列出这些旧版本，但仍可按原 ID 和版本解析；引用的版本必须已登记。
+- 旧版本已并入合并版本时，在 provenance 写 `superseded_by: <dataset_id>@<version>`。总览不再列出这些旧版本，但仍可按原 ID 和版本解析。
 - 不同语言子集保留独立条目，便于选数据。任务列取各已登记版本的并集，不表示每个版本都支持全部任务。
 - `provenance.inventory_status=download_planned` 单列下载来源声明；它表示登记用途，不代替运行状态。下载、校验和准备进度由 `dataset-state` 表达。
 - `provenance.inventory_category=training_mixture` 单列训练混合配方，不计为源数据集。
@@ -86,7 +86,7 @@
 
 | 信息 | 登记位置 |
 |---|---|
-| 一句话简介 | `provenance.summary`：总览“简介”列，不超过 30 字，说明数据是什么；同一数据集写在一个版本上即可，版本细节写进 `description` |
+| 一句话简介 | `provenance.summary`：总览“简介”列，说明数据是什么；同一数据集写在一个版本上即可，版本细节写进 `description` |
 | COS 地址 | 备份快照和目录镜像读 `catalog/backups/*.json`；其他 COS 副本写 `provenance.cos_locations`，每项 `uri: cos://桶/路径/` 加 `content`：`files`（本版本文件的副本）或 `source`（版本所依据的原始数据） |
 | 语言、支持任务 | `languages`、`tasks` |
 | 当前版本时长 | 顶层 split 的 `statistics.duration_hours`，并用 `duration_basis` 说明计时对象 |
@@ -189,10 +189,8 @@ provenance:
 
 ## 登记检查
 
-登记新版本时，在能访问数据的机器上运行 `audio-data-contract check-registration catalog <dataset_id> <version> --roots roots.json`。它检查：`audio-index` 中出现的每个 `root_alias` 都已在 `roots.json` 配置；每个索引按固定种子抽样 `--sample` 条（默认 20），确认文件存在且能读到头部；声明了 `sha256` 或 `metadata.tree_sha256` 的产物校验值一致。有问题时逐条列出并以非零状态退出。只检查当次新增的版本，必须指定数据集和版本。
+登记新版本时，在能访问数据的机器上运行 `audio-data-contract check-registration catalog <dataset_id> <version> --roots roots.json`。CI 没有数据，这一步只能在数据机器上做；检查项见 `--help`。
 
 `check-dangling` 对所有未停用版本做同样的存在性检查（不校验哈希），用于清理数据后确认没有索引指向空地址；删除或移动已登记数据前必须按[固定流程](../docs/guides/retire-data.md)先跑 `find-dependents`、停用或替换依赖方。
 
 修改 catalog（含 `backups/`）后运行 `audio-data-contract generate-overview`，同步 `docs/datasets/data-overview.md`、版本明细 `data-versions.md` 及同目录 `assets/` 下的两张 SVG 图。`--check` 同时校验这些 Markdown 和图表，缺失或过期都会失败。
-
-Top 20 每个数据集只取最大的单项完整版本登记、参考或估算时长，不累加版本，不纳入部分划分和过滤前时长；覆盖图按“至少一个版本有完整登记 / 仅参考、估算或部分时长 / 未登记”互斥分类。两图均排除下载来源声明和训练混合配方。

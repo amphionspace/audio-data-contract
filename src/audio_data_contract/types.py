@@ -299,6 +299,12 @@ class DatasetSpec:
                 raise ContractError(
                     f"split {split_name} task {split.task!r} is not a dataset task"
                 )
+        summary = (self.provenance or {}).get("summary")
+        if summary is not None and (not isinstance(summary, str) or len(summary) > 30):
+            raise ContractError(
+                f"{self.key}: provenance.summary must be a string of at most 30 "
+                "characters (one line for the overview; put details in description)"
+            )
 
     @property
     def key(self) -> str:

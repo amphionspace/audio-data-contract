@@ -17,8 +17,7 @@ $AB_PY scripts/cos_mirror.py push plan.json --state state.json --ledger ab-mirro
 ```
 
 - `plan.json` 由 `scripts/cos_mirror.py plan` 从 registry 生成；日常由 `deploy/cos-mirror.sh` 循环调用，已登记的数据不需要手动传。
-- 默认值：`--pack-below 8MiB`、`--shard-size 4GiB`、`--part-size 32MiB`。大于 8 MiB 的文件仍单独上传。
-- `--pack-below 0` 会被拒绝；确实要逐个传小文件，必须加 `--allow-small-files` 并说明理由。
+- 参数默认值和限制见 `--help`；`--allow-small-files` 需要说明理由。
 - 内存占用约 `packers × (part-inflight + 1) × part-size`，默认约 2.5 GiB，本机不落盘。
 - 幂等：重跑只补传缺的文件；已在分片索引里的文件算已存在。
 
