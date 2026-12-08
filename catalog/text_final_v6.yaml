@@ -95,3 +95,137 @@
     changed_records: 6623
     build_script: scripts/text_final/build_v6.py
     eval_isolation: 按 catalog/README.md“评测隔离：同句检查”查了一遍（注册表 catalog，2,028 个评测条目里 34 个读不到，都是同一测试集的 contract-v1 副本）：1,323 条与评测参考同句，最多的是 wenetspeech test_net 569、ntuml2021 eval-zhen test 288、aishell3 test 171、magicdata test 83、wenetspeech_chuan test_easy 42；名单见 train_exclude_records，配方用作 exclude_records，不删记录。比 v5 少 1 条：v3 把“不好意思，不好意思。”改成了“boys，不好意思。”，不再同句；本版改动的行不在名单里
+- schema_version: dataset-catalog/2.0
+  dataset_id: wenetspeech_clean
+  version: train-punc-v1-20261102-final-v6-20261201-hwconf-v1-20261207
+  languages:
+  - zh
+  tasks:
+  - asr_hotwords
+  aliases: []
+  derived_from: wenetspeech_clean@train-punc-v1-20261102-final-v6-20261201
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/wenetspeech_clean/versions/train-punc-v1-20261102-final-v6-20261201-hwconf-v1-20261207/state.json
+    expected_bytes: 298
+    sha256: 6fef9f4860b84e224f5756d25fe20a1c8af8d5c3ec4deb810b1492fbcd081350
+  - name: train
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/wenetspeech_clean/versions/train-punc-v1-20261102-final-v6-20261201-hwconf-v1-20261207/records/train.jsonl.gz
+    expected_bytes: 24643699
+    sha256: d9d3b7c9ece7b0a6521c1c81af460bbfda12767e326c7a2eff7bf7c56e21d075
+    metadata:
+      record_count: 198164
+  - name: audio_index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/wenetspeech_clean/versions/train-punc-v1-20261102-final-v6-20261201-hwconf-v1-20261207/audio_index/audio-index.jsonl.gz
+    expected_bytes: 1308102
+    sha256: bcfcedd3bab70fdf80f6eb99ff7476c701b07158e064c479b31612038a96aee3
+    metadata:
+      record_count: 198164
+      audio: source files of wenetspeech_clean@train-punc-v1-20261102-final-v6-20261201, not copied
+  - name: hotword_labels
+    kind: jsonl-metadata
+    root_alias: aidc_data
+    relative_path: datasets/wenetspeech_clean/versions/train-punc-v1-20261102-final-v6-20261201-hwconf-v1-20261207/labels/hotword-labels.jsonl.gz
+    expected_bytes: 5619458
+    sha256: 8d6cc0ee6a0a70b6073f59b43b49b95c4b431735574f5bf2482fb86b75a242b7
+    metadata:
+      record_count: 1000000
+      description: 全部送标的行（含没有热词的）：id、hotwords（模型抽取并在文本中出现的词）、extracted（模型原始输出）
+  - name: confusables
+    kind: jsonl-metadata
+    root_alias: aidc_data
+    relative_path: datasets/wenetspeech_clean/versions/train-punc-v1-20261102-final-v6-20261201-hwconf-v1-20261207/mined/confusables.jsonl.gz
+    expected_bytes: 1913433
+    sha256: 1dcfe60fb9968726f2300ef1a04032f568c09b6022dc11e57eea729201d6a35b
+  - name: qc
+    kind: quality-report
+    root_alias: aidc_data
+    relative_path: datasets/wenetspeech_clean/versions/train-punc-v1-20261102-final-v6-20261201-hwconf-v1-20261207/qc.yaml
+    expected_bytes: 16236
+    sha256: 867573fc58f7b925a7ab25d315dbde3b0bb3c5bec75330ad73f7e338d6faf756
+    metadata:
+      passed: true
+  splits:
+    train:
+      artifacts:
+        records:
+        - train
+        audio_index:
+        - audio_index
+        preparation_state:
+        - preparation_state
+      statistics:
+        records: 198164
+        duration_hours: 270.35
+        hotwords: 253901
+        records_with_hotword_confusables: 159767
+        records_with_hotword_confusables_fraction: 0.8062
+        hotword_confusables: 542547
+        hotword_confusables_per_hotword: 2.137
+        records_with_span_confusables: 175488
+        records_with_span_confusables_fraction: 0.8856
+        span_confusables: 386545
+        span_confusables_per_record: 1.951
+        confusables_by_kind:
+          sound: 339319
+          neighbor: 203228
+          span_sound: 373772
+          span_neighbor: 12773
+        rows_labelled: 1000000
+        rows_with_hotwords: 198164
+        duration_basis: sum of supervision durations
+      provenance:
+        preparation_status: prepared
+  recipe_parameters:
+    row_selection: 'run_dir select_rows.py: recordings with >= 20 rows whose share of rows with a filler / discourse marker is >= 0.3; <= 100 random rows per recording with >= 10 Han characters; v6 eval-isolation list excluded; shuffled, first 1,000,000 labelled'
+    hotword_labels: Qwen3.8-27B (vLLM, temperature 0, thinking off), amphiondata extract_hotword prompt, 12 rows a request, no review (ts_hotwords/label_hotwords.py, as hotwords-v1); words kept only when they occur in the text
+    confusables_per_word: 3
+    span_confusables_per_row: 3
+    sound_max_cost:
+      2: 1.0
+      3: 1.5
+      4: 2.0
+    vocabulary: '77654 terms: training hotword labels (>= 2 rows), minus every held-out gold word'
+    neighbor_table: /workspace/workspace/mingdong/repo/RAG-ASR/exp/retrieval/hardneg/tables/zh.tsv
+    span_segmentation:
+      dictionary: /workspace/workspace/mingdong/data/amphiondata/zh-hotword-20261207/vocab/jieba_dict.txt
+      min_freq: 20
+      stop_top: 300
+      function_chars: 的了吗呢吧啊呀嘛哦嗯呃哎诶欸么着过们这那哪我你他她它咱
+    llm_judgements:
+    - /workspace/workspace/mingdong/data/amphiondata/zh-hotword-20261207/judge/judged-r1-37-hotword.jsonl
+    - /workspace/workspace/mingdong/data/amphiondata/zh-hotword-20261207/judge/judged-r1-37-span.jsonl
+    - /workspace/workspace/mingdong/data/amphiondata/zh-hotword-20261207/judge/judged-r1-plus-hotword.jsonl
+    - /workspace/workspace/mingdong/data/amphiondata/zh-hotword-20261207/judge/judged-r1-plus-span.jsonl
+    - /workspace/workspace/mingdong/data/amphiondata/zh-hotword-20261207/judge/judged-r2-37-hotword.jsonl
+    - /workspace/workspace/mingdong/data/amphiondata/zh-hotword-20261207/judge/judged-r2-37-span.jsonl
+    - /workspace/workspace/mingdong/data/amphiondata/zh-hotword-20261207/judge/judged-r2-plus-hotword.jsonl
+    - /workspace/workspace/mingdong/data/amphiondata/zh-hotword-20261207/judge/judged-r2-plus-span.jsonl
+  provenance:
+    preparation_status: prepared
+    owner: mingdong
+    description: wenetspeech_clean@train-punc-v1-20261102-final-v6-20261201 口语录音里有热词的行（198,164 条，270.35 h）的热词训练版本。选句：按录音统计含语气词或口头禅（啊、呃、嗯、吧、呢、就是、然后、那个等）的句子占比，取占比不低于 0.3 的录音（播客、访谈、热线、影视对白，不含新闻播报和朗读），每段录音最多 100 句、每句至少 10 个汉字，随机取 1,000,000 句送标；文本沿用父版本（保留语气词和数字写法，不书面化），v6 的评测隔离名单里的行不选。热词：Qwen3.8-27B 用 amphiondata 的 extract_hotword 提示词抽取（12 句一请求，不复核，同 hotwords-v1），只保留文本里出现的词，198,164 句有热词。metadata.confusable_hotwords 是两类干扰词，metadata.confusable_kinds 标明类别和来源，metadata.confusable_targets 记它模仿的词： (a) 热词的近似词（sound / neighbor），每个热词最多
+      3 个，542,547 个；(b) 句中非热词片段的近似词（span_sound / span_neighbor），片段是按 jieba 词典最大匹配切出的 2–4 字词（去掉最常用的 300 个词和含虚词字的词），每句最多 3 个片段、每个片段 1 个（从最近的 3 个里随机取），386,545 个。两类候选都是术语而不是普通词：sound 为拼音近似的训练热词（各训练集热词标注里至少出现在两行的词，77,654 个；同音不同字保留，声调、平翘舌、前后鼻音、n/l 按代价计），neighbor 为检索器文本近邻表 zh.tsv。规则删去评测正确词 41,370 个、文字混杂 6,984 个、只差简繁写法的 6 个、只差标点空格大小写的 4 个、互相包含的 55,439 个、缩写 11,367 个；LLM 判为同指或同义的 10,190 个、同一个词换形式的 8,688 个、不是真实词的 67,817 个，没判过的 329,588 个不用（候选次数）。逐行再删与本行热词相同或出现在本行文本里的。评测正确词（hotword_bench 中文各 split（v1/v2/v3，含 SpeechIO）、ts_asr_hotwords、ts_benchmark_hotword_labels、tdtech_customer_bench（客户热词与警务词表）、RAG-ASR
+      CV 中文端到端 hotwords_real）不进候选，重叠 0。录音不复制，audio_index 指向父版本的源文件。open-audio-llm-b2 第十轮热词抗干扰实验（Flow AF-474）要求。质检与 20 条样例见 qc.yaml。
+    sources:
+    - wenetspeech_clean@train-punc-v1-20261102-final-v6-20261201
+    - hotword_bench 中文各 split（v1/v2/v3，含 SpeechIO） (gold words excluded)
+    - ts_asr_hotwords (gold words excluded)
+    - ts_benchmark_hotword_labels (gold words excluded)
+    - tdtech_customer_bench（客户热词与警务词表） (gold words excluded)
+    - RAG-ASR CV 中文端到端 hotwords_real (gold words excluded)
+    - /workspace/workspace/mingdong/repo/RAG-ASR/exp/retrieval/hardneg/tables/zh.tsv
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/zh-hotword-20261207
+    scripts:
+    - scripts/hotword_bench/build_zh_train_hotwords.py
+    - scripts/hotword_bench/judge_confusables.py
+    - scripts/ts_hotwords/label_hotwords.py
+    - scripts/hotword_bench/recipe-zh-train-hwconf-v1.yaml
+    - /workspace/workspace/mingdong/data/amphiondata/zh-hotword-20261207/select_rows.py
+    limitations: 口语判定按语气词占比，是启发式；热词为 LLM 抽取、未经人工核对；近音按拼音推出（多音字靠 pypinyin 词组判断），不是声学相似度；片段切词用 jieba 词典最大匹配，不是分词模型；同义、变形与乱码靠 LLM 判断，会有漏网。
