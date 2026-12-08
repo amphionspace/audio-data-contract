@@ -9,7 +9,6 @@
 - [COS 恢复](guides/cos-restore.md)：查询备份位置、恢复文件、迁移清单路径。
 - [评测集数据镜像](guides/eval-data-mirror.md)：用 ab 把评测集用到的数据集镜像到 COS，并在别处拉取完整评测集。
 - [Lance 记录索引](guides/record-index.md)：把记录元数据和音频位置做成 Lance 表，训练启动直接读取。
-- [清理或移动已登记数据](guides/retire-data.md)：删除、移动前先找依赖、停用旧版本，之后做空地址检查的固定流程。
 
 ## 数据集
 
@@ -35,7 +34,7 @@
 
 ## 协议与框架接入
 
-- [数据声明格式](../catalog/README.md)：YAML 文件结构、字段和统计规则。
+- [数据声明格式](../catalog/README.md)：声明写法、评测留出、同句检查和构造记录。
 - [数据组织规范](reference/data-organization.md)：Dataset、Layer、View 的身份、血缘和发布规则。
 - [中英混说转写规范](reference/zh-en-transcription.md)：中文里夹英文时英文、缩写和"字母+数字"的写法，以及中英混说评测的计分方式。
 - [JSON Schema](../src/audio_data_contract/schemas/)：数据声明、View、样本与运行状态的字段定义。

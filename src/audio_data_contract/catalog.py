@@ -38,6 +38,14 @@ class DatasetCatalog:
             versions.sort(key=lambda item: item.version)
         for spec in self._by_key.values():
             validate_declarations(spec)
+            retired = spec.provenance.get("retired")
+            if retired is not None and not (
+                isinstance(retired, dict) and retired.get("date") and retired.get("reason")
+            ):
+                raise ContractError(
+                    f"{spec.key}: provenance.retired needs date and reason "
+                    "(and optionally superseded_by: <dataset_id>@<version>)"
+                )
             target = (retirement(spec) or {}).get("superseded_by")
             if target is not None and target not in self._by_key:
                 raise ContractError(

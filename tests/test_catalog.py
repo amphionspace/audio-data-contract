@@ -1,7 +1,9 @@
 import gzip
 import hashlib
 import json
+import re
 from importlib.resources import files
+from pathlib import Path
 
 import pytest
 from jsonschema import Draft202012Validator
@@ -67,6 +69,76 @@ def test_split_references_and_fields_are_validated(split, message):
     data["splits"] = {"train": split}
     with pytest.raises(ContractError, match=message):
         DatasetSpec.from_dict(data)
+
+
+@pytest.mark.parametrize("summary", ["一" * 31, ["list"]])
+def test_summary_is_one_short_line(summary):
+    data = _spec().to_dict()
+    data["provenance"] = {"summary": summary}
+    with pytest.raises(ContractError, match="at most 30"):
+        DatasetSpec.from_dict(data)
+
+
+# Legacy IDs that encode a transform. New processing results must be new versions
+# (or Layers/Views) of the source dataset_id, never a new ``<source>_clean`` ID.
+LEGACY_TRANSFORM_IDS = {
+    "aidatatang_hotwords",
+    "aishell2_clean",
+    "aishell2_hotwords",
+    "aishell3_hotwords",
+    "aishell_clean",
+    "aishell_hotwords",
+    "commonvoice_en_clean",
+    "commonvoice_en_hotwords",
+    "commonvoice_zh_clean",
+    "commonvoice_zh_hotwords",
+    "cv_en_noise_audioset_esc_hotwords",
+    "cv_en_noise_audioset_traffic_hotwords",
+    "cv_en_noise_dns_hotwords",
+    "cv_en_noise_musan_music_hotwords",
+    "cv_en_noise_musan_noise_hotwords",
+    "cv_en_noise_musan_speech_hotwords",
+    "cv_en_noise_wham_hotwords",
+    "cv_en_rir_rirmega_hotwords",
+    "cv_en_rir_slr26_hotwords",
+    "cv_en_rir_slr28_real_hotwords",
+    "cv_en_rir_slr28_sim_hotwords",
+    "cv_zh_noise_audioset_esc_hotwords",
+    "cv_zh_noise_audioset_traffic_hotwords",
+    "cv_zh_noise_dns_hotwords",
+    "cv_zh_noise_musan_music_hotwords",
+    "cv_zh_noise_musan_noise_hotwords",
+    "cv_zh_noise_musan_speech_hotwords",
+    "cv_zh_noise_wham_hotwords",
+    "cv_zh_rir_rirmega_hotwords",
+    "cv_zh_rir_slr26_hotwords",
+    "cv_zh_rir_slr28_real_hotwords",
+    "cv_zh_rir_slr28_sim_hotwords",
+    "gigaspeech2_id_hotwords",
+    "kespeech_clean",
+    "kespeech_hotwords",
+    "librispeech_test_clean",
+    "librispeech_test_clean_hotwords",
+    "librispeech_test_other_hotwords",
+    "magicdata_hotwords",
+    "talcs_hotwords",
+    "thchs30_hotwords",
+    "ts_asr_hotwords",
+    "wenetspeech_clean",
+}
+TRANSFORM_ID = re.compile(r"_(clean|cleaned|hotwords|punc|punctuated|denoised|filtered)$")
+
+
+def test_new_dataset_ids_do_not_encode_transforms():
+    catalog = load_catalog(Path(__file__).parents[1] / "catalog")
+    offending = {
+        spec.dataset_id for spec in catalog if TRANSFORM_ID.search(spec.dataset_id)
+    } - LEGACY_TRANSFORM_IDS
+    assert not offending, (
+        f"{sorted(offending)}: dataset_id names the source only; register the processed "
+        "result as a new version of the source ID (or a Layer + View), see "
+        "docs/reference/data-organization.md"
+    )
 
 
 def test_resolve_split_returns_role_paths_in_order(tmp_path):

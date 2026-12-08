@@ -83,7 +83,7 @@ ab pull amphion-audio-backup-1373259071:audio-data-contract/datasets/emilia2/ /d
 $AB_PY scripts/cos_mirror.py unpack datasets/emilia2 --target /data/datasets/emilia2
 ```
 
-一个目录里可能两种都有，两条命令都要跑。完整规则和命令见 [skills/cos-pack-sync/SKILL.md](../../skills/cos-pack-sync/SKILL.md)。
+一个目录里可能两种都有，两条命令都要跑。参数和限制见 `scripts/cos_mirror.py push --help`、`unpack --help`。
 
 ### DATA-TTS-UNIFIED 是归档存储
 
