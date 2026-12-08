@@ -34,7 +34,7 @@
 
 ## 协议与框架接入
 
-- [数据声明格式](../catalog/README.md)：YAML 文件结构、字段和统计规则。
+- [数据声明格式](../catalog/README.md)：声明写法、评测留出、同句检查和构造记录。
 - [数据组织规范](reference/data-organization.md)：Dataset、Layer、View 的身份、血缘和发布规则。
 - [中英混说转写规范](reference/zh-en-transcription.md)：中文里夹英文时英文、缩写和"字母+数字"的写法，以及中英混说评测的计分方式。
 - [JSON Schema](../src/audio_data_contract/schemas/)：数据声明、View、样本与运行状态的字段定义。

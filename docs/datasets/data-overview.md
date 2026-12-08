@@ -408,7 +408,7 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 
 ## 数据声明与维护
 
-- [目录说明](../../catalog/README.md)：声明格式、字段和统计规则。
+- [目录说明](../../catalog/README.md)：声明写法、评测留出、同句检查和构造记录。
 - [组织规范](../reference/data-organization.md)：数据身份、版本、处理层与视图。
 - 新增数据时登记任务、语言、`provenance.summary`（一句话简介）和顶层 split 的 `statistics.duration_hours`；未知时长留空，不填 0。
 - 更新 catalog（含 `catalog/backups/`）或 views 后运行 `audio-data-contract generate-overview`；CI 用 `--check` 检查本页、版本明细和图表同步。

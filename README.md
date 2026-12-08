@@ -159,7 +159,7 @@ ruff check .
 pytest -q
 ```
 
-改完数据声明要重新生成总览；CI 用 `generate-overview --check` 检查 Markdown 和图表是否同步。登记字段及统计口径见 [catalog/README.md](catalog/README.md)。
+改完数据声明要重新生成总览；CI 用 `generate-overview --check` 检查 Markdown 和图表是否同步。登记写法见 [catalog/README.md](catalog/README.md)。
 
 > [!WARNING]
 > Schema 位于 `src/audio_data_contract/schemas/`。新增必填字段、删除字段或改变字段含义需要新版本；同一版本只接受向后兼容的修改。
