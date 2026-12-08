@@ -179,5 +179,6 @@
   "nptel2020": "/workspace/data/datasets/nptel2020",
   "seamless_interaction": "/workspace/data/datasets/seamless_interaction",
   "unsupervised_peoples_speech": "/workspace/data/datasets/unsupervised_peoples_speech",
-  "voicearena_meetings": "/workspace/data/datasets/voicearena_meetings"
+  "voicearena_meetings": "/workspace/data/datasets/voicearena_meetings",
+  "educs": "/workspace/data/datasets/educs"
 }
