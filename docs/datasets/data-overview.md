@@ -1,6 +1,6 @@
 # 数据总览
 
-当前登记 **316 个数据集**；另有 **33 个下载来源声明**和 **1 个训练混合配方**。登记不代表本机文件已齐备。
+当前登记 **319 个数据集**；另有 **33 个下载来源声明**和 **1 个训练混合配方**。登记不代表本机文件已齐备。
 
 时长取单个版本的最大值，不跨版本相加；≈ 为参考表或估算值，— 为暂无完整时长。各版本的时长、说明、COS 地址和质量证据见[版本明细](data-versions.md)。
 
@@ -95,6 +95,7 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [voices](data-versions.md#voices) | en | 语音识别 | 27.9 | 真实房间外放的英文远场评测（VOiCES） | `备份桶:audio-data-contract/datasets/voices/` |
 | [voxpopuli_en](data-versions.md#voxpopuli_en) | en | 语音识别 | 532.5 | VoxPopuli 英语欧洲议会发言 | 部分版本：`备份桶:audio-data-contract/datasets/voxpopuli_en/` |
 | [voxpopuli_unlabelled_en](data-versions.md#voxpopuli_unlabelled_en) | en | 语音识别 | 28,127.5 | 欧洲议会英语会议录音无标注（VoxPopuli） | 没有 |
+| [vystadial](data-versions.md#vystadial) | en | 语音识别 | 45.0 | 英语用户打电话给餐馆查询对话系统 | 没有 |
 
 ## 中文及粤语数据
 
@@ -197,6 +198,7 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [asr_distant_talk_pool](data-versions.md#asr_distant_talk_pool) | en、zh | 语音识别 | 55.2 | — | 部分版本：`备份桶:audio-data-contract/datasets/asr_distant_talk_pool/` |
 | [babble_noise_synth](data-versions.md#babble_noise_synth) | en、zh | noise | 50.0 | 合成中英背景人声噪声（5–20 人叠加） | `备份桶:audio-data-contract/datasets/noise_open/` |
 | [babble_noise_train](data-versions.md#babble_noise_train) | ar、en、es、id、ja、ko、pt、ru、th、zh | noise | 50.0 | 训练用合成背景人声噪声（中英） | 部分版本：`备份桶:audio-data-contract/datasets/babble_noise_train/` |
+| [basque_parliament](data-versions.md#basque_parliament) | es、eu | 语音识别、语码转换语音识别 | 1,462.3 | 巴斯克议会全会西语/巴斯克语发言 | 没有 |
 | [cs_dialogue_meeting_sot](data-versions.md#cs_dialogue_meeting_sot) | zh、zh-en | 带说话人标注的语音识别 | — | CS-Dialogue 中英对话切窗的按人转写数据 | `备份桶:audio-data-contract/datasets/cs_dialogue_meeting_sot/` |
 | [cs_dialogue_mix](data-versions.md#cs_dialogue_mix) | en、zh | 语音识别 | 31.0 | CS-Dialogue 对话中的中英混说语句 | 快照 20260914、`备份桶:audio-data-contract/datasets/cs_dialogue_mix/` |
 | [cumix2017](data-versions.md#cumix2017) | en、yue | 语音识别 | 10.9 | 粤英语码转换语音（CUMIX2017） | 快照 20260914、`备份桶:audio-data-contract/datasets/cumix2017/` |
@@ -218,6 +220,7 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [hw_sft](data-versions.md#hw_sft) | en、zh | 语音识别、热词增强语音识别 | 2,636.5 | 热词 SFT 数据（ShareGPT 格式），含普通转写 | 部分版本：`备份桶:audio-data-contract/datasets/hw_sft/` |
 | [indicvoices](data-versions.md#indicvoices) | as、bn、brx、doi、gu、hi、kn、kok、ks、mai、ml、mni、mr、ne、or、pa、sa、sat、sd、ta、te、ur | 语音识别 | — | 22 种印度语言自然语音（IndicVoices） | 快照 20260914 |
 | [lookalike_table](data-versions.md#lookalike_table) | en、zh | 目标说话人语音识别 | — | TS 在线混合用的相近说话人查表 | 没有 |
+| [mediaspeech](data-versions.md#mediaspeech) | ar、es | 语音识别 | 20.0 | 阿/西语 YouTube 媒体语音评测集 | 没有 |
 | [meeting_benchmark](data-versions.md#meeting_benchmark) | en、zh、zh-en | 带说话人标注的语音识别 | 21.2 | 约 180 秒长度的中英会议转写评测集 | `备份桶:audio-data-contract/datasets/meeting_180s_benchmark/` |
 | [meeting_selection_panel](data-versions.md#meeting_selection_panel) | en、zh | 带说话人标注的语音识别 | 12.4 | 会议模型选模面板（中英真实会议） | `备份桶:audio-data-contract/datasets/meeting_selection_panel/` |
 | [meli](data-versions.md#meli) | en、zh | 语音识别 | 42.5 | 普英双语者访谈与朗读（MELI） | 没有 |

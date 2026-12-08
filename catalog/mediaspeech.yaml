@@ -1,0 +1,74 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: mediaspeech
+  version: openslr-108
+  languages:
+    - ar
+    - es
+  tasks:
+    - asr
+  aliases:
+    - slr108
+  artifacts:
+    - name: ar
+      kind: source-archive
+      root_alias: mediaspeech
+      relative_path: source/openslr-108/AR.tgz
+      expected_bytes: 611387427
+      sha256: f876866ff2090d4de4a18faacedd67608c4d8b8b5dfaf03f9e46844e5b3cb117
+      metadata:
+        url: https://openslr.trmal.net/resources/108/AR.tgz
+    - name: es
+      kind: source-archive
+      root_alias: mediaspeech
+      relative_path: source/openslr-108/ES.tgz
+      expected_bytes: 582251553
+      sha256: 07917baf12467f1467dd525d1f4747a807ba938e36156382ae5229a89d76bf52
+      metadata:
+        url: https://openslr.trmal.net/resources/108/ES.tgz
+    - name: download_state
+      kind: dataset-state
+      root_alias: mediaspeech
+      relative_path: versions/openslr-108/download_state/state.json
+      expected_bytes: 920
+      sha256: 94ebf94bfe360d69e2cc8cd8b0f44202b714f60d5c57d3c3b4f094ed6a129086
+  splits:
+    test_ar:
+      artifacts:
+        source:
+          - ar
+      statistics:
+        count: 2505
+        duration_hours: 10.0014
+        duration_basis: soundfile header duration of all 2,505 FLAC members of AR.tgz (none undecodable); each has a same-named .txt transcript, none empty
+        sample_formats:
+          1ch/16000Hz/PCM_16: 2505
+    test_es:
+      artifacts:
+        source:
+          - es
+      statistics:
+        count: 2507
+        duration_hours: 10.0033
+        duration_basis: soundfile header duration of all 2,507 FLAC members of ES.tgz (none undecodable); each has a same-named .txt transcript, none empty
+        sample_formats:
+          1ch/16000Hz/PCM_16: 2507
+  provenance:
+    summary: 阿/西语 YouTube 媒体语音评测集
+    source: OpenSLR
+    source_id: SLR108
+    url: https://www.openslr.org/108/
+    download_mirror: https://openslr.trmal.net (through the configured proxy)
+    release_date: '2021-05-16'
+    license:
+      - cc-by-4.0
+    description: >-
+      NTR Lab 发布的多语种 ASR 评测集 MediaSpeech（arXiv 2103.16193）：从 YouTube 上的新闻、访谈等媒体视频里自动切出短段，再人工转写，
+      每种语言约 10 小时。这里只保留阿拉伯语（2,505 段、10.00 h）和西班牙语（2,507 段、10.00 h），16 kHz 单声道 FLAC，每段一个同名 txt 转写，
+      小写、无标点，阿拉伯语未加音符。没有说话人和节目信息，也没有划分训练集，作者定位是评测用。
+      原始发布还有法语和土耳其语两个包，不在 AmphionASR 支持语种里，下载核对后已于 2026-12-08 删除，不在本版本内。原始音频版权归视频发布者，标注 CC BY 4.0。
+    download_scope: AR.tgz and ES.tgz of OpenSLR 108 (FR.tgz and TR.tgz were downloaded, verified and then deleted as outside the AmphionASR language list)
+    expected_download_files: 2
+    expected_download_bytes: 1193638980
+    integrity: verified
+    integrity_method: gzip/tar stream read end to end with every FLAC header decoded; sha256 computed locally because OpenSLR publishes no checksum, and re-checked after the other two archives were deleted
+    local_scan_date: '2026-12-08'

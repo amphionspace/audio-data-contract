@@ -186,5 +186,8 @@
   "magicdata_ja_conversation": "/workspace/data/datasets/magicdata_ja_conversation",
   "magichub_ko_conversation": "/workspace/data/datasets/magichub_ko_conversation",
   "seoul_corpus": "/workspace/data/datasets/seoul_corpus",
-  "thai_isan_dialect": "/workspace/data/datasets/thai_isan_dialect"
+  "thai_isan_dialect": "/workspace/data/datasets/thai_isan_dialect",
+  "mediaspeech": "/workspace/data/datasets/mediaspeech",
+  "vystadial": "/workspace/data/datasets/vystadial",
+  "basque_parliament": "/workspace/data/datasets/basque_parliament"
 }
