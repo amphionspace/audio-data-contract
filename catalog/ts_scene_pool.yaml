@@ -2691,6 +2691,7 @@
         overlap_share: 0.0418
         overlap_utt_share: 0.169
   provenance:
+    superseded_by: ts_scene_pool@realoverlap-pair-v1-20261209
     status: complete
     synthetic: none
     snapshot_date: '2026-12-09'
@@ -2720,3 +2721,141 @@
       seed: 20261209
       determinism: statistical
       note: 负样本声纹重抽用 GPU 上的 ERes2NetV2（种子 11），重跑条数一致、个别负样本注册人可能不同；评测隔离 check.py + build_refs.py，名单按命中整窗展开；产物从 run_dir work/build 复制到版本目录
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_scene_pool
+  version: realoverlap-pair-v1-20261209
+  languages:
+  - zh
+  - en
+  tasks:
+  - ts_asr
+  aliases: []
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/realoverlap-pair-v1-20261209/state.json
+  - name: zh-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/realoverlap-pair-v1-20261209/records_zh.jsonl.gz
+    expected_bytes: 3682969
+    sha256: 80dff3fc9ff86d7615286212de6f936baa558b7b3474a9842e16a0bc6f4c9037
+    metadata:
+      record_count: 16297
+  - name: zh-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/realoverlap-pair-v1-20261209/audio_index_zh.jsonl.gz
+    expected_bytes: 72073
+    sha256: 5c15e49089efda2b4ab14ad93dc58b00211b40201d6dc9127ec82aa92704daaf
+    metadata:
+      record_count: 4486
+      description: 引用 duplexconv@train-label-v1-20261201 的 audio16k_mix 录音级混音（各声道直接相加、整段统一限峰），不复制音频
+  - name: en-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/realoverlap-pair-v1-20261209/records_en.jsonl.gz
+    expected_bytes: 1502802
+    sha256: 4d8f5049df913bcc2c655502e5120316fc50ca89fc72c8134dc881107d8081bf
+    metadata:
+      record_count: 4718
+  - name: en-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/realoverlap-pair-v1-20261209/audio_index_en.jsonl.gz
+    expected_bytes: 9142
+    sha256: 2327412f386c4584b0af5df4a00094cb6c9a8ca3e97d19d240fb11bb3c752d65
+    metadata:
+      record_count: 810
+      description: 引用 seamless_interaction@train-label-v1-20261203 的 audio16k_mix（两位参与者音轨直接相加），不复制音频
+  - name: zh_exclude_records
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/realoverlap-pair-v1-20261209/exclude-records-eval-isolation.txt
+    expected_bytes: 3894
+    sha256: e0bb614fb2a7a031f5c50b41728989c76667d674337485a07931f4e7e63fa73f
+    metadata:
+      record_count: 177
+      description: 训练时的 exclude_records 名单（73 窗 177 条，整窗）：窗口里有一句与 TS 评测参考文本整句相同（5–6 字口头语）；长句包含 0 条，见 provenance.eval_isolation
+  - name: record_index
+    kind: lance-record-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/realoverlap-pair-v1-20261209/record_index/index.json
+    expected_bytes: 1070
+    sha256: aefe5ed81103e8f2bec3f66d095e3aef1e720aa290b1672e726a1f3fe0769430
+    metadata:
+      snapshot_version: 13
+      rows: 21015
+      schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  splits:
+    zh:
+      artifacts:
+        records:
+        - zh-records
+        audio_index:
+        - zh-audio-index
+        records_lance:
+        - record_index
+      task: ts_asr
+      statistics:
+        records: 16297
+        duration_hours: 149.982
+        duration_basis: sum of mixture durations over records (each window counted once per record)
+        windows: 6963
+        positive_records: 14185
+        negative_records: 2112
+        mixture_hours: 64.029
+        overlap_share: 0.0559
+        overlap_utt_share: 0.3083
+    en:
+      artifacts:
+        records:
+        - en-records
+        audio_index:
+        - en-audio-index
+        records_lance:
+        - record_index
+      task: ts_asr
+      statistics:
+        records: 4718
+        duration_hours: 48.921
+        duration_basis: sum of mixture durations over records (each window counted once per record)
+        windows: 2045
+        positive_records: 4090
+        negative_records: 628
+        mixture_hours: 21.172
+        overlap_share: 0.0611
+        overlap_utt_share: 0.2145
+  provenance:
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-12-09'
+    owner: mingdong
+    summary: 真实重叠成对 TS 训练样本（全量，≤45 秒）
+    derived_from_trial: ts_scene_pool@realoverlap-pair-trial-20261209
+    description: >-
+      realoverlap-pair-trial-20261209 的全量版，应 open-audio-llm-55 要求混合音限长 ≤45 秒（与 firstother 窗口一致）。规则同试跑：每个说话人单独一轨、文本已核对的两份对话数据，混合音取原录音各轨直接相加的混音（audio16k_mix），
+      保留真实重叠、不重新对齐；每个源窗口里避开注册片段的语句段，在所有人都不说话的空隙处依次切成 8–45 秒的段（空隙中点，离语音不超过 1 秒；单个不间断语音块超过 45 秒的切不开，整块不用，约占 duplexconv 语音时长 13%），
+      每段要求 ≥2 人说话、能量口径重叠（两轨在各自语句内同时有声）≥1 秒、每人说话时比别人轨中位高 ≥6 dB。同一录音可出多段（试跑每段录音只取 1 窗）。目标文本是目标说话人那一轨在这一段里的已核对语句（zh 直接拼接，en 空格拼接）；
+      注册音取同一录音里该说话人前 4 段候选单人片段（3–10 秒，语句前后 0.3 秒内没有别人的语句）中最早一段通过音频检查的（本人轨有声帧 ≥40%，别人轨响度 >−50 dBFS 且不低于本人 10 dB 的帧 ≤10%），从混音本身截取，和混合音不重叠；
+      正好是首句的 29%/32%（zh/en），注册在混合音之前的 68%/87%。成对：同一段每个在场说话人各出一条正样本（labels.pair_window 相同，pair_role 为 first / other，pair_size 为在场人数），zh 6963/6963、en 2045/2045 段成对完整。
+      负样本约 30% 的段各 1 条（zh 13.0%、en 13.3%）：注册换成另一段录音的说话人，target 为空；seamless 按参与者编号排除段里的人，duplexconv 用 ERes2NetV2 声纹与段内各人余弦 ≥0.5 即重抽（重抽 165 次，最终最大余弦中位 0.28）。
+      能量口径重叠占混合音时长 zh 5.6%、en 6.1%（语句边界口径 30.8% / 21.4%，含句内停顿，是上限）。duplexconv 文本去掉了上游残留的孤立 “the”（同试跑），删空的语句整句不用。
+      音频、文本都引用来源版本；metadata.window_utts 是段内所有人的语句（相对混合音起点），metadata.source_window 是源窗口，metadata.enrollment 是注册片段在源录音里的位置和音频检查值。
+    sources:
+    - duplexconv@train-label-v1-20261201-ctxclean-20261202-nolyrics-20261203
+    - seamless_interaction@train-label-v1-20261203
+    source_exclusions: duplexconv 歌词去除动过的窗口（metadata.lyrics_removal，14,159 窗）和解码循环名单（exclude-records-label-loops.txt，21 窗）不进候选；父版本评测隔离的 24 窗在 ctxclean 版本里已去掉
+    language_check: 试跑（realoverlap-pair-trial-20261209）已做不指定语种的抽查，来源和规则相同：zh 150 条 148 条判中文、2 条中英混说判英文（不是译文），en 100 条全判英文
+    eval_isolation: 参考文本为 ts-asr-benchmark v17、v18 全部 split，ts_asr_nearfar 全部 firstother* 版本，ts_asr_real filler-v2 / filler-own-v2（388 个 split，53,222 句）；被查文本是每段里所有人的语句。同句（≥5 字）命中 73 窗 177 条，都是口头语，整窗列入 zh_exclude_records；长句包含（≥20 字连续相同）0 条
+    training_exclusions: exclude_records exclude-records-eval-isolation.txt in this version directory (zh_exclude_records, 177 records = 73 windows)
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ts-real-overlap-20261209
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: fe7d4038abf755664bb34aa96e38534a4a8efb4b
+      script: scripts/run_records/ts-real-overlap-20261209/build.py
+      command: python -I plan.py --out work/candidates.jsonl.gz; python -I pick_full.py --cands work/candidates.jsonl.gz --max-mix 45 --out work/full/selected.jsonl; python neg_voice.py work/full/selected.jsonl --out work/full/selected_neg.jsonl; python -I build.py work/full/selected_neg.jsonl --out-dir work/full/build
+      seed: 20261209
+      determinism: statistical
+      note: 负样本声纹重抽用 GPU 上的 ERes2NetV2（种子 11），重跑条数一致、个别负样本注册人可能不同；评测隔离 check.py + build_refs.py，名单按命中整窗展开；产物从 run_dir work/full/build 复制到版本目录
