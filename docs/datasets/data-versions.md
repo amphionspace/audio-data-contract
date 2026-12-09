@@ -596,6 +596,18 @@ LibriSpeech 混合的目标说话人数据
 - 含派生版本（与源数据可能重叠）
 - 已并入的旧版本：`librimix@960-current-audio-record-20260910-punc-20261102`（COS：`amphion-audio-backup-1373259071:audio-data-contract/datasets/librimix/`）
 
+### librimix_test
+
+LibriMix 官方测试 + SpeakerBeam 注册
+
+语言：en · 任务：目标说话人语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [librimix_test@speakerbeam-v1-20261209](../../catalog/librimix_test.yaml#L2) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/librimix_test/` |
+
+- `librimix_test@speakerbeam-v1-20261209`：LibriMix（Cosentino 等 2020）test 的 2 人、3 人混音各 3,000 段，按官方 metadata 与 create_librimix_from_metadata.py 的 16 kHz、max、mix_clean 配方从 LibriSpeech test-clean 生成（float32 读取、乘增益、末尾补零、相加，16 位 WAV），全部与本机已有的 LibriMix 官方生成（librimix 源目录 LibriMix_960-e58e26ef/Libri{2,3}Mix/wav16k/max/test/mix_clean）逐样本相同。每段混音里每个说话人轮流当目标；注册音频按 BUT SpeakerBeam 的 map_mixture2enrollment（TSE 通用列表，TCP、SQ-Whisper 等 TS-ASR 论文沿用）取同一测试集另一段混音里此人的源信号（同一配方的 16 kHz max 源，增益相同、末尾补零到那段混音的长度）。参考文本为 LibriSpeech 原文（大写、无标点），取自 OpenSLR 官方 test-clean 包的 *.trans.txt；本机 LibriSpeech test-clean 的 2,620 个 flac 与该官方包逐字节相同。只用于评测，不进训练
+
 ### librispeech
 
 英文有声书朗读（LibriSpeech）；含热词和加噪版
@@ -633,6 +645,18 @@ LibriSpeech 混合的目标说话人数据
 - `librispeech@train-punc-v1-20261102-final-v1-20261120`：librispeech@train-punc-v1-20261102（交付配方 v7set34 训练用的版本）的训练文本终版，按 audio-data-contract docs/reference/training-text.md（v1） 应用全部已执行的文本修正，替代配方原来的版本和中间修正版本。起点 librispeech@train-punc-v1-20261102；已含修正：无（各轮修正对本数据都没有改动）。其余字段、录音清单和音频照旧，引用起点版本的产物
 - 含派生版本（与源数据可能重叠）
 - 已并入的旧版本：`librispeech@train-punc-v1-20261102`（COS：`amphion-audio-backup-1373259071:audio-data-contract/datasets/librispeech/`）
+
+### librispeechmix
+
+LibriSpeechMix 官方 TS 测试
+
+语言：en · 任务：目标说话人语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [librispeechmix@official-test-v1-20261209](../../catalog/librispeechmix.yaml#L2) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/librispeechmix/` |
+
+- `librispeechmix@official-test-v1-20261209`：Kanda 等 2020 年发布的 LibriSpeechMix（SOT、SA-ASR 论文的评测集），按官方 list/test-clean-{1,2,3}mix.jsonl 与 utils/mix_wavs.py 从 LibriSpeech test-clean 生成：float64 读取、按 int(delay×16000) 前补零、末尾补零对齐后直接相加，16 kHz 16 位 WAV。每段混音里每个说话人轮流当目标（与 CONF-TSASR、Maeda 2025 等 TS-ASR 论文一致），注册音频为该目标的官方 speaker_profile（同一人另 2 句，不与混音里的句子重复），两句之间补 0.5 秒静音拼成一段；评测按客户端口径截取前 N 秒。参考文本为 LibriSpeech 原文（大写、无标点）。只用于评测，不进训练
 
 ### libritts_r
 
