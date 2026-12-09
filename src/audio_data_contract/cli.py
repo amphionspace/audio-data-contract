@@ -9,13 +9,14 @@ from pathlib import Path
 from .catalog import (
     check_dangling,
     check_registration,
+    disk_status,
     find_dependents,
     load_catalog,
     resolve_artifact,
     resolve_split,
     verify_artifact_file,
 )
-from .overview import update_data_overview
+from .overview import dataset_families, update_data_overview
 from .records import load_records
 from .roots import load_roots
 from .state import DownloadState, inspect_download, load_state, write_state_atomic
@@ -99,6 +100,12 @@ def _parser() -> argparse.ArgumentParser:
     dangling.add_argument("--roots", required=True)
     dangling.add_argument("--sample", type=int, default=20)
     dangling.add_argument("--seed", type=int, default=0)
+
+    disk = commands.add_parser(
+        "disk-status", help="report whether each version's files exist on this machine"
+    )
+    disk.add_argument("catalog")
+    disk.add_argument("--roots", required=True)
 
     dependents = commands.add_parser("find-dependents")
     dependents.add_argument("catalog")
@@ -314,6 +321,14 @@ def main(argv: list[str] | None = None) -> int:
         )
         print(json.dumps({"ok": not broken, "broken": broken}, ensure_ascii=False, sort_keys=True))
         return 1 if broken else 0
+    if args.command == "disk-status":
+        catalog = load_catalog(args.catalog)
+        families = dataset_families(list(catalog))
+        versions = disk_status(catalog, load_roots(args.roots))
+        for spec in catalog:
+            versions[spec.key]["family"] = families[spec.dataset_id]
+        print(json.dumps({"versions": versions}, ensure_ascii=False, sort_keys=True))
+        return 0
     if args.command == "find-dependents":
         roots = load_roots(args.roots) if args.roots else None
         found = find_dependents(load_catalog(args.catalog), args.prefix, roots)

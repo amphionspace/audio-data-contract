@@ -7,6 +7,7 @@ from audio_data_contract import ArtifactRef, DatasetSpec, Split
 from audio_data_contract.catalog import (
     DatasetCatalog,
     check_dangling,
+    disk_status,
     find_dependents,
 )
 from audio_data_contract.errors import ContractError
@@ -88,3 +89,33 @@ def test_check_dangling_skips_planned_downloads(tmp_path):
     )
     assert check_dangling(DatasetCatalog([planned]), {"managed": tmp_path}) == {}
     assert list(check_dangling(DatasetCatalog([spec]), {"managed": tmp_path})) == ["demo@1"]
+
+
+def test_disk_status_reports_each_version_state(tmp_path):
+    _write_index(tmp_path, "1", [])
+    planned = _spec("3")
+    planned = DatasetSpec(
+        dataset_id=planned.dataset_id,
+        version=planned.version,
+        languages=planned.languages,
+        tasks=planned.tasks,
+        artifacts=planned.artifacts,
+        splits=planned.splits,
+        provenance={"inventory_status": "download_planned"},
+    )
+    catalog = DatasetCatalog(
+        [_spec("1"), _spec("2"), planned, _spec("4", {"date": "2026-11-04", "reason": "gone"})]
+    )
+    status = disk_status(catalog, {"managed": tmp_path})
+    assert {key: item["state"] for key, item in status.items()} == {
+        "demo@1": "present",
+        "demo@2": "absent",
+        "demo@3": "planned",
+        "demo@4": "retired",
+    }
+    assert status["demo@1"] == {"state": "present", "artifacts": 1, "present": 1}
+
+
+def test_disk_status_counts_unconfigured_root_as_missing(tmp_path):
+    status = disk_status(DatasetCatalog([_spec("1")]), {})
+    assert status["demo@1"] == {"state": "absent", "artifacts": 1, "present": 0}

@@ -5,9 +5,11 @@ from __future__ import annotations
 import gzip
 import hashlib
 import json
+import os
 import random
 import zlib
 from collections.abc import Iterable, Mapping
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from .declarations import declaration_files, read_declarations
@@ -295,6 +297,50 @@ def check_dangling(
         if problems:
             broken[spec.key] = problems
     return broken
+
+
+def disk_status(
+    catalog: DatasetCatalog,
+    roots: Mapping[str, str | Path],
+    *,
+    workers: int = 32,
+) -> dict[str, dict]:
+    """Whether each version's registered artifacts exist on this machine.
+
+    ``state`` is ``present`` (every artifact exists), ``partial``, ``absent``
+    (none exist: the version lives in COS or on another machine), ``retired``
+    or ``planned`` (a download plan, files not expected). An artifact whose
+    root alias is not configured here counts as missing. Only artifact paths
+    are checked, not index rows or digests (see ``check_dangling``).
+    """
+
+    def exists(item: tuple[str, ArtifactRef]) -> bool:
+        key, artifact = item
+        try:
+            path = resolve_root_path(artifact.root_alias, artifact.relative_path, roots, key)
+        except ContractError:
+            return False
+        return os.path.lexists(path)
+
+    items = [(spec.key, artifact) for spec in catalog for artifact in spec.artifacts]
+    # Shared storage answers each stat slowly (resolving a path stats every
+    # component); check in parallel.
+    with ThreadPoolExecutor(workers) as pool:
+        found = dict(zip(((key, a.name) for key, a in items), pool.map(exists, items)))
+    result = {}
+    for spec in catalog:
+        present = sum(found[spec.key, artifact.name] for artifact in spec.artifacts)
+        total = len(spec.artifacts)
+        if retirement(spec) is not None:
+            state = "retired"
+        elif spec.provenance.get("inventory_status") == "download_planned":
+            state = "planned"
+        elif present == total:
+            state = "present"
+        else:
+            state = "partial" if present else "absent"
+        result[spec.key] = {"state": state, "artifacts": total, "present": present}
+    return result
 
 
 def find_dependents(
