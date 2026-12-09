@@ -193,7 +193,7 @@ def _superseded(specs: list[DatasetSpec]) -> set[str]:
     return result
 
 
-def _dataset_families(specs: list[DatasetSpec]) -> dict[str, str]:
+def dataset_families(specs: list[DatasetSpec]) -> dict[str, str]:
     """Group presentation identities using declared family and lineage only."""
     parents = {}
     for spec in specs:
@@ -217,7 +217,7 @@ def _dataset_families(specs: list[DatasetSpec]) -> dict[str, str]:
 
 def _inventory(specs: list[DatasetSpec]):
     """Split current versions into dataset families, download plans and mixtures."""
-    families = _dataset_families(specs)
+    families = dataset_families(specs)
     superseded = _superseded(specs)
     groups = defaultdict(list)
     planned = []
