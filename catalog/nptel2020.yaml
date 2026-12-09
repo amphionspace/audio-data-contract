@@ -52,3 +52,34 @@
     integrity: verified
     integrity_method: md5 per part from the Zenodo record API
     local_scan_date: '2026-12-06'
+
+# 占位登记：NPTEL2020 印度英语讲课的双引擎伪标签，2026-12-09 开始，开源数据打标线（amphiondata）。构建中，进度见状态文件。
+- schema_version: dataset-catalog/2.0
+  dataset_id: nptel2020
+  version: train-label-v1-20261209
+  languages:
+    - en
+  tasks:
+    - asr
+  aliases: []
+  derived_from: nptel2020@zenodo-2021-03
+  artifacts:
+    - name: preparation_state
+      kind: dataset-state
+      root_alias: nptel2020
+      relative_path: versions/train-label-v1-20261209/state.json
+  splits:
+    train:
+      artifacts:
+        preparation_state:
+          - preparation_state
+      provenance:
+        preparation_status: building
+  provenance:
+    preparation_status: building
+    owner: mingdong
+    summary: NPTEL2020 印度英语讲课的双引擎伪标签
+    description: >-
+      NPTEL2020 印度英语理工科讲课（train/valid/test 三个划分都用，评测集里没有 NPTEL），按上传字幕切好的短句，字幕全大写、无标点，且常漏词、错词或与音频错位，不直接当标签。每句用 Qwen3-ASR-1.7B（自动判语种）和 whisper-large-v3 转写；Qwen 判为英语、无卡住重复，且 Qwen 与 whisper 或 Qwen 与字幕的 WER ≤10 时用 Qwen 文本，其余丢弃（valid 抽 2,076 句试跑，按时长保留约 77%）。 构建中。
+    source: nptel2020@zenodo-2021-03
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/opensource-label-20261201
