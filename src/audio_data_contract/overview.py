@@ -25,6 +25,7 @@ TASK_NAMES = {
     "continuous_speech_separation": "连续语音分离",
     "esc": "背景声场景描述",
     "overlap_speech": "重叠语音检测",
+    "s2st": "语音到语音翻译",
     "sec": "说话人情感分类",
     "sepc": "情感与说话风格描述",
     "ser": "语音情感识别",
