@@ -242,5 +242,6 @@
   "magicdata_dialect_tts_lite_wu": "/workspace/data/datasets/magicdata_dialect_tts_lite_wu",
   "magicdata_dialect_tts_lite_sichuanese": "/workspace/data/datasets/magicdata_dialect_tts_lite_sichuanese",
   "perit_duplex_support": "/workspace/data/datasets/perit_duplex_support",
-  "shalcas22a": "/workspace/data/datasets/shalcas22a"
+  "shalcas22a": "/workspace/data/datasets/shalcas22a",
+  "tedlium3": "/workspace/data/datasets/tedlium3"
 }
