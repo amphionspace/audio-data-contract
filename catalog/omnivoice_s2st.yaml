@@ -1,0 +1,89 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: omnivoice_s2st
+  version: hf-f46908c3bb79
+  languages:
+    - en
+    - zh
+  tasks:
+    - ast
+    - s2st
+  aliases:
+    - omnivoice-s2st-1.4kh
+    - simuls2st_omni
+  artifacts:
+    - name: source
+      kind: hf-dataset-snapshot
+      root_alias: omnivoice_s2st
+      relative_path: source/hf-f46908c3bb79
+      metadata:
+        file_count: 440
+        expected_bytes: 202469799255
+        tree_sha256: f271c24cbfbd9aa9fc34302611944a30f3dccd83950300b8f457139b90322c07
+    - name: download_state
+      kind: dataset-state
+      root_alias: omnivoice_s2st
+      relative_path: versions/hf-f46908c3bb79/download_state/state.json
+      expected_bytes: 1366
+      sha256: 1095fe578bf2ae53159ae272fa28e407832b313d4c5f6d59ed86fbcdecc7633d
+  splits:
+    en-zh:
+      task: s2st
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 556875
+        duration_hours: 874.0703
+        duration_basis: synthesized Chinese target speech inside target_vad (end_frame - start_frame at 24 kHz) of every row in data/en-zh/train/*.parquet; equals the card's effective target hours. Source audio is not in the snapshot
+        source_hours_reference: 983.79
+        parquet_shards: 272
+        corpora:
+          covost: {source_dataset: common_voice, pairs: 185126, target_hours: 206.77}
+          emilia: {source_dataset: Emilia-101k, pairs: 174439, target_hours: 378.10}
+          gigast: {source_dataset: GigaSpeech, pairs: 197310, target_hours: 289.20}
+    zh-en:
+      task: s2st
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 337352
+        duration_hours: 538.1106
+        duration_basis: synthesized English target speech inside target_vad (end_frame - start_frame at 24 kHz) of every row in data/zh-en/train/*.parquet; equals the card's effective target hours. Source audio is not in the snapshot
+        source_hours_reference: 510.73
+        parquet_shards: 165
+        corpora:
+          covost: {source_dataset: common_voice, pairs: 2872, target_hours: 4.17}
+          emilia: {source_dataset: Emilia-101k, pairs: 149783, target_hours: 352.06}
+          wenetspeech: {source_dataset: WenetSpeech, pairs: 184697, target_hours: 181.88}
+  provenance:
+    summary: 中英双向同传语音翻译对（只含合成译文语音）
+    source: Hugging Face
+    source_id: HA-SA-ki/Omnivoice-S2ST-1.4kh
+    revision: f46908c3bb79e6a86b3de29638a880362f7f1775
+    url: https://huggingface.co/datasets/HA-SA-ki/Omnivoice-S2ST-1.4kh
+    paper: https://aclanthology.org/2026.emnlp-main.1135/
+    code: https://github.com/hasaki321/SimulS2ST-Omni
+    download_mirror: https://hf-mirror.com
+    release_date: '2026-11-19'
+    description: >-
+      SimulS2ST-Omni（EMNLP 2026）配套的中英双向流式语音到语音翻译数据：en-zh 556,875 对、zh-en 337,352 对。每行有源文本、
+      译文、OmniVoice 合成的 24 kHz 译文语音（parquet 内嵌整段 WAV，用 target_vad 取有效段）、两侧 Qwen3-ForcedAligner
+      80 ms 时间戳、双语对齐（alignment_edges 与单调化后的 monotonic_alignment_edges）和 streaming_events（源侧切点 →
+      译文单元区间与译文音频区间），以及译文 ASR 质检分。快照里没有源语音：按每行 source_ref（dataset + sample_id，
+      GigaSpeech / WenetSpeech / 少量 Emilia 另带 segment 帧区间）到上游语料取，en-zh 来自 CoVoST（Common Voice en）、
+      Emilia-101k EN、GigaST（GigaSpeech），zh-en 来自 CoVoST（Common Voice zh-CN）、Emilia-101k ZH、WenetSpeech；
+      源侧有效时长 984 h / 511 h 取自数据卡。target_synthesis.reference_mode 为空，卡片未说明译文语音的克隆参考，
+      是否与源说话人同音色需自行核对。这一版在论文实验后重新清洗、对齐和过滤，与论文报告结果所用数据不完全相同；
+      数据生成流程未开源。
+    license:
+      - other
+    license_notes: >-
+      卡片 license: other，按语料分别适用（LICENSES.md）：Emilia 原版、GigaST 译文为 CC BY-NC 4.0，OmniVoice 权重为
+      CC BY-NC，合成译文语音的再分发条款上游自己也写明尚未确认；CoVoST 译文为 CC0，Common Voice、GigaSpeech、
+      WenetSpeech 按各自协议。按非商用研究数据使用。
+    download_scope: Complete repository at this revision (437 train parquet shards for en-zh and zh-en, README.md, LICENSES.md, .gitattributes)
+    expected_download_files: 440
+    expected_download_bytes: 202469799255
+    integrity: verified
+    local_scan_date: '2026-12-09'

@@ -3816,6 +3816,18 @@ AISHELL-1、LibriSpeech 合成的多人对话
 - `ntuml2021@hf-1e121cc419e8`：台湾大学李宏毅 2021 年机器学习课的课堂录音（ICASSPW 2024 论文发布，作者含李宏毅），台湾普通话讲课，夹大量英文机器学习术语， 如 network、gradient、self-attention、discriminator、reward；每段带繁体中文转写和英文翻译，可做中英混说识别和语音翻译。 共 35,692 段、21.5 小时，几乎都是同一位讲者；转写里汉字之间以空格分隔，英文小写。约四成中文句子含英文词（train 39.6%、 test 39.0%）。train 20 讲、test 14 讲互不重叠；dev 的 2,997 段全部也在 test 里（同一批片段，不是独立划分），评测时只用 test 即可。音频是 16 kHz 双声道 float WAV。数据卡未说明转写方式。数据集信息标 MIT
 - 含派生版本（与源数据可能重叠）
 
+### omnivoice_s2st
+
+中英双向同传语音翻译对（只含合成译文语音）
+
+语言：en、zh · 任务：语音翻译、语音到语音翻译
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [omnivoice_s2st@hf-f46908c3bb79](../../catalog/omnivoice_s2st.yaml#L1) | 1,412.2 | 已登记 | 没有 |
+
+- `omnivoice_s2st@hf-f46908c3bb79`：SimulS2ST-Omni（EMNLP 2026）配套的中英双向流式语音到语音翻译数据：en-zh 556,875 对、zh-en 337,352 对。每行有源文本、 译文、OmniVoice 合成的 24 kHz 译文语音（parquet 内嵌整段 WAV，用 target_vad 取有效段）、两侧 Qwen3-ForcedAligner 80 ms 时间戳、双语对齐（alignment_edges 与单调化后的 monotonic_alignment_edges）和 streaming_events（源侧切点 → 译文单元区间与译文音频区间），以及译文 ASR 质检分。快照里没有源语音：按每行 source_ref（dataset + sample_id， GigaSpeech / WenetSpeech / 少量 Emilia 另带 segment 帧区间）到上游语料取，en-zh 来自 CoVoST（Common Voice en）、 Emilia-101k EN、GigaST（GigaSpeech），zh-en 来自 CoVoST（Common Voice zh-CN）、Emilia-101k ZH、WenetSpeech； 源侧有效时长 984 h / 511 h 取自数据卡。target_synthesis.reference_mode 为空，卡片未说明译文语音的克隆参考， 是否与源说话人同音色需自行核对。这一版在论文实验后重新清洗、对齐和过滤，与论文报告结果所用数据不完全相同； 数据生成流程未开源
+
 ### open_asr_leaderboard
 
 Open ASR 榜公开测试集的 HF 快照
