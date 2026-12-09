@@ -809,15 +809,18 @@ LibriSpeech 混合的目标说话人数据
 
 ### nptel2020
 
-印度英语理工科课程讲课（NPTEL2020）
+NPTEL2020 印度英语讲课的双引擎伪标签
 
 语言：en · 任务：语音识别
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
+| [nptel2020@train-label-v1-20261209](../../catalog/nptel2020.yaml#L57) | — | 未登记 | 没有 |
 | [nptel2020@zenodo-2021-03](../../catalog/nptel2020.yaml#L1) | 13,358.3 | 已登记 | 没有 |
 
+- `nptel2020@train-label-v1-20261209`：NPTEL2020 印度英语理工科讲课（train/valid/test 三个划分都用，评测集里没有 NPTEL），按上传字幕切好的短句，字幕全大写、无标点，且常漏词、错词或与音频错位，不直接当标签。每句用 Qwen3-ASR-1.7B（自动判语种）和 whisper-large-v3 转写；Qwen 判为英语、无卡住重复，且 Qwen 与 whisper 或 Qwen 与字幕的 WER ≤10 时用 Qwen 文本，其余丢弃（valid 抽 2,076 句试跑，按时长保留约 77%）。 构建中
 - `nptel2020@zenodo-2021-03`：AI4Bharat 2020 年 4 月从 NPTEL-HRD YouTube 频道抓取的讲课视频（只取有人工上传字幕的视频）：印度口音英语，覆盖工程、计算机、数学、自然科学等课程，术语密集。 按 LibriSpeech 格式切成短句，每条一个 16 kHz 单声道 wav、一个 txt 文本和一个 json 元数据。实测 train 5,001,549 条 10,687.9 小时、valid 624,968 条 1,334.7 小时、test 625,152 条 1,335.7 小时，共 6,251,669 条 13,358.3 小时，少于项目 README 说的约 15,700 小时。文本来自视频的人工上传字幕，不是逐字转写， 切分对齐质量不一（作者另给出 Pure-Set 小样本，不在本次下载内）；valid 和 train 各有 1 条 txt 为空、1 条 wav 没有 json。原视频以 YouTube Creative Commons（CC BY）发布。 压缩 1,210.3 GB，Zenodo 上 26 个 .tar.gz 分卷（train 20 个、valid 3 个、test 3 个），同一 split 的分卷按顺序拼接后才是完整的 tar.gz
+- 含派生版本（与源数据可能重叠）
 
 ### open_clinical_conversations
 
