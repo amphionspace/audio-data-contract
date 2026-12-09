@@ -6,6 +6,7 @@
 
 - [本地音频准备](guides/audio-preparation.md)：提取归档中的音频，按清单生成本地副本。
 - [时长统计](guides/duration-statistics.md)：统计清单或音频目录，补齐 catalog 中的缺失时长。
+- [数据入库](guides/data-intake.md)：把训练、评测数据放到 AIDC：上传到 COS 待入库目录，在 Flow 提交请求，由 AI 登记。
 - [COS 恢复](guides/cos-restore.md)：查询备份位置、恢复文件、迁移清单路径。
 - [评测集数据镜像](guides/eval-data-mirror.md)：用 ab 把评测集用到的数据集镜像到 COS，并在别处拉取完整评测集。
 - [Lance 记录索引](guides/record-index.md)：把记录元数据和音频位置做成 Lance 表，训练启动直接读取。
