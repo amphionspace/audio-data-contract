@@ -73,6 +73,14 @@
       "alias": "hotword_bench",
       "synced": "2026-11-27"
     },
+    "librimix_test@speakerbeam-v1-20261209": {
+      "alias": "librimix_test",
+      "synced": "2026-12-09"
+    },
+    "librispeechmix@official-test-v1-20261209": {
+      "alias": "librispeechmix",
+      "synced": "2026-12-09"
+    },
     "meeting_180s_benchmark@v1-20261008": {
       "alias": "meeting_180s_benchmark",
       "synced": "2026-10-27"

@@ -1,0 +1,130 @@
+# LibriSpeechMix test-clean 官方 TS-ASR 评测记录（scripts/public_ts_asr/build.py 生成）。
+- schema_version: dataset-catalog/2.0
+  dataset_id: librispeechmix
+  version: official-test-v1-20261209
+  languages:
+  - en
+  tasks:
+  - ts_asr
+  aliases: []
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: librispeechmix
+    relative_path: versions/official-test-v1-20261209/audio-index.jsonl.gz
+    sha256: a712765031dd6ec58aafa9e37028b61ad6f7f15ab4d060409879622b67362e83
+    metadata:
+      record_count: 22875
+  - name: test-clean-1mix-records
+    kind: audio-records
+    root_alias: librispeechmix
+    relative_path: versions/official-test-v1-20261209/records/test-clean-1mix.jsonl.gz
+    sha256: 87bc654b5ebf13b29f6dde4a7757339742b2335b22dca0087252c09833679392
+    metadata:
+      record_count: 2620
+  - name: test-clean-2mix-records
+    kind: audio-records
+    root_alias: librispeechmix
+    relative_path: versions/official-test-v1-20261209/records/test-clean-2mix.jsonl.gz
+    sha256: 15c8c4f0ea553125510dda4a3d2b2f38e25ec9fbf5357faf26afc2456de980f9
+    metadata:
+      record_count: 5240
+  - name: test-clean-3mix-records
+    kind: audio-records
+    root_alias: librispeechmix
+    relative_path: versions/official-test-v1-20261209/records/test-clean-3mix.jsonl.gz
+    sha256: 7017abeafd3c03a3f43bbf6bc489118a200a425a0a35b4de7661bb25dd68eb19
+    metadata:
+      record_count: 7860
+  - name: upstream-test-clean-1mix
+    kind: upstream-list
+    root_alias: librispeechmix
+    relative_path: source/official-test-v1-20261209/lists/test-clean-1mix.jsonl
+    sha256: 7c5a40322f7e578cc6e47eb8d68cfd6b7cb20944a980f2a6afdc7ac7db9b1076
+    expected_bytes: 3007792
+  - name: upstream-test-clean-2mix
+    kind: upstream-list
+    root_alias: librispeechmix
+    relative_path: source/official-test-v1-20261209/lists/test-clean-2mix.jsonl
+    sha256: 95a01945c855c1ec7d1dc6105beff70e6d35e3372a5e2bec40bcaa4b372d216d
+    expected_bytes: 3528019
+  - name: upstream-test-clean-3mix
+    kind: upstream-list
+    root_alias: librispeechmix
+    relative_path: source/official-test-v1-20261209/lists/test-clean-3mix.jsonl
+    sha256: b98134a8c5e5739c53d12a0e920242ee380c3be00dce6e5b77331d7d26db695e
+    expected_bytes: 4047936
+  splits:
+    test-clean-1mix:
+      artifacts:
+        records:
+        - test-clean-1mix-records
+        audio_index:
+        - audio-index
+      group: test
+      task: ts_asr
+      statistics:
+        records: 2620
+        duration_hours: 5.4035
+        duration_basis: sum of mixture durations over records (each mixture once per target)
+        unique_mixture_count: 2620
+        unique_mixture_duration_hours: 5.4035
+      provenance:
+        description: LibriSpeechMix test-clean 1mix：官方列表 2620 段混音（单人，无干扰），每个说话人轮流当目标，共 2620 条；注册为官方 speaker_profile 的 2 句。
+    test-clean-2mix:
+      artifacts:
+        records:
+        - test-clean-2mix-records
+        audio_index:
+        - audio-index
+      group: test
+      task: ts_asr
+      statistics:
+        records: 5240
+        duration_hours: 17.4404
+        duration_basis: sum of mixture durations over records (each mixture once per target)
+        unique_mixture_count: 2620
+        unique_mixture_duration_hours: 8.7202
+      provenance:
+        description: LibriSpeechMix test-clean 2mix：官方列表 2620 段混音（部分重叠，随机延迟），每个说话人轮流当目标，共 5240 条；注册为官方 speaker_profile 的 2 句。
+    test-clean-3mix:
+      artifacts:
+        records:
+        - test-clean-3mix-records
+        audio_index:
+        - audio-index
+      group: test
+      task: ts_asr
+      statistics:
+        records: 7860
+        duration_hours: 35.429
+        duration_basis: sum of mixture durations over records (each mixture once per target)
+        unique_mixture_count: 2620
+        unique_mixture_duration_hours: 11.8097
+      provenance:
+        description: LibriSpeechMix test-clean 3mix：官方列表 2620 段混音（部分重叠，随机延迟），每个说话人轮流当目标，共 7860 条；注册为官方 speaker_profile 的 2 句。
+  provenance:
+    status: complete
+    synthetic: full
+    snapshot_date: '2026-12-09'
+    owner: mingdong
+    summary: LibriSpeechMix 官方 TS 测试
+    description: Kanda 等 2020 年发布的 LibriSpeechMix（SOT、SA-ASR 论文的评测集），按官方 list/test-clean-{1,2,3}mix.jsonl 与 utils/mix_wavs.py 从 LibriSpeech test-clean 生成：float64 读取、按 int(delay×16000) 前补零、末尾补零对齐后直接相加，16 kHz 16 位 WAV。每段混音里每个说话人轮流当目标（与 CONF-TSASR、Maeda 2025 等 TS-ASR 论文一致），注册音频为该目标的官方 speaker_profile（同一人另 2 句，不与混音里的句子重复），两句之间补 0.5 秒静音拼成一段；评测按客户端口径截取前 N 秒。参考文本为 LibriSpeech 原文（大写、无标点）。只用于评测，不进训练。
+    sources:
+    - librispeech@legacy-20260804:test_clean
+    upstream:
+    - repository: https://github.com/NaoyukiKanda/LibriSpeechMix
+      commit: 869aa26ab37b60418898549447ff62d596c73ec6
+      license: MIT
+      files:
+      - path: list/test-clean-1mix.jsonl
+        local: source/official-test-v1-20261209/lists/test-clean-1mix.jsonl
+        sha256: 7c5a40322f7e578cc6e47eb8d68cfd6b7cb20944a980f2a6afdc7ac7db9b1076
+      - path: list/test-clean-2mix.jsonl
+        local: source/official-test-v1-20261209/lists/test-clean-2mix.jsonl
+        sha256: 95a01945c855c1ec7d1dc6105beff70e6d35e3372a5e2bec40bcaa4b372d216d
+      - path: list/test-clean-3mix.jsonl
+        local: source/official-test-v1-20261209/lists/test-clean-3mix.jsonl
+        sha256: b98134a8c5e5739c53d12a0e920242ee380c3be00dce6e5b77331d7d26db695e
+    license: 列表 MIT；音频 LibriSpeech CC BY 4.0
+    build_script: scripts/public_ts_asr/build.py

@@ -1,0 +1,137 @@
+# Libri2Mix / Libri3Mix test 官方 TS-ASR 评测记录（SpeakerBeam 注册）（scripts/public_ts_asr/build.py 生成）。
+- schema_version: dataset-catalog/2.0
+  dataset_id: librimix_test
+  version: speakerbeam-v1-20261209
+  languages:
+  - en
+  tasks:
+  - ts_asr
+  aliases: []
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: librimix_test
+    relative_path: versions/speakerbeam-v1-20261209/audio-index.jsonl.gz
+    sha256: aeb59e0a1bcda1a0dc590e23d5572ddfbbddfb533d7a500405d18182d901b62e
+    metadata:
+      record_count: 13656
+  - name: libri2mix-test-records
+    kind: audio-records
+    root_alias: librimix_test
+    relative_path: versions/speakerbeam-v1-20261209/records/libri2mix-test.jsonl.gz
+    sha256: dc2102d9ad6f2e58dcc1f30f1ef8d9db87a83859cba02296986c72de0979ed05
+    metadata:
+      record_count: 6000
+  - name: libri3mix-test-records
+    kind: audio-records
+    root_alias: librimix_test
+    relative_path: versions/speakerbeam-v1-20261209/records/libri3mix-test.jsonl.gz
+    sha256: c5e5edb3f2de9280331e52d9e09acc6d9bdb16d0a97dfff85f95008967edcdc4
+    metadata:
+      record_count: 9000
+  - name: upstream-libri2mix_test-clean
+    kind: upstream-list
+    root_alias: librimix_test
+    relative_path: source/speakerbeam-v1-20261209/lists/libri2mix_test-clean.csv
+    sha256: e3d4dc64a03fbbb00ba807a821df2994dbc0c3a9c6fe6a176cfa14949bd8624e
+    expected_bytes: 646465
+  - name: upstream-libri3mix_test-clean
+    kind: upstream-list
+    root_alias: librimix_test
+    relative_path: source/speakerbeam-v1-20261209/lists/libri3mix_test-clean.csv
+    sha256: 83c7e053c6741b2d6268a4b03ca8344c5a23c51ea5560450baeed574fd59cbb8
+    expected_bytes: 880457
+  - name: upstream-libri2mix_test_map_mixture2enrollment
+    kind: upstream-list
+    root_alias: librimix_test
+    relative_path: source/speakerbeam-v1-20261209/lists/libri2mix_test_map_mixture2enrollment
+    sha256: ed57375b97e2e82f04692251b9a53084f0d6a6e476cca4f4f809437554052ae6
+    expected_bytes: 497673
+  - name: upstream-libri3mix_test_map_mixture2enrollment
+    kind: upstream-list
+    root_alias: librimix_test
+    relative_path: source/speakerbeam-v1-20261209/lists/libri3mix_test_map_mixture2enrollment
+    sha256: 175c34f78e4a85f9d20c0f0917666f9d4b07b4c27af26f04918f0250b79d93f3
+    expected_bytes: 1034334
+  - name: upstream-librispeech_test-clean.trans
+    kind: upstream-list
+    root_alias: librimix_test
+    relative_path: source/speakerbeam-v1-20261209/lists/librispeech_test-clean.trans.txt
+    sha256: c4d2e8a4813c6f9af34b88c7a81e690691d06e7c71c64a4aa8b70e19ac38d19c
+    expected_bytes: 326134
+  splits:
+    libri2mix-test:
+      artifacts:
+        records:
+        - libri2mix-test-records
+        audio_index:
+        - audio-index
+      group: test
+      task: ts_asr
+      statistics:
+        records: 6000
+        duration_hours: 14.0248
+        duration_basis: sum of mixture durations over records (each mixture once per target)
+        unique_mixture_count: 3000
+        unique_mixture_duration_hours: 7.0124
+        enroll_same_utterance: 71
+      provenance:
+        description: Libri2Mix test（16 kHz、max、mix_clean）官方 3,000 段，每个说话人轮流当目标，共 6000 条；注册为 SpeakerBeam map_mixture2enrollment 指定的同一人在另一段混音里的源信号（其中 71 条注册句与目标句是同一句，照原列表保留）。
+    libri3mix-test:
+      artifacts:
+        records:
+        - libri3mix-test-records
+        audio_index:
+        - audio-index
+      group: test
+      task: ts_asr
+      statistics:
+        records: 9000
+        duration_hours: 22.5068
+        duration_basis: sum of mixture durations over records (each mixture once per target)
+        unique_mixture_count: 3000
+        unique_mixture_duration_hours: 7.5023
+        enroll_same_utterance: 0
+      provenance:
+        description: Libri3Mix test（16 kHz、max、mix_clean）官方 3,000 段，每个说话人轮流当目标，共 9000 条；注册为 SpeakerBeam map_mixture2enrollment 指定的同一人在另一段混音里的源信号。
+  provenance:
+    status: complete
+    synthetic: full
+    snapshot_date: '2026-12-09'
+    owner: mingdong
+    summary: LibriMix 官方测试 + SpeakerBeam 注册
+    description: LibriMix（Cosentino 等 2020）test 的 2 人、3 人混音各 3,000 段，按官方 metadata 与 create_librimix_from_metadata.py 的 16 kHz、max、mix_clean 配方从 LibriSpeech test-clean 生成（float32 读取、乘增益、末尾补零、相加，16 位 WAV），全部与本机已有的 LibriMix 官方生成（librimix 源目录 LibriMix_960-e58e26ef/Libri{2,3}Mix/wav16k/max/test/mix_clean）逐样本相同。每段混音里每个说话人轮流当目标；注册音频按 BUT SpeakerBeam 的 map_mixture2enrollment（TSE 通用列表，TCP、SQ-Whisper 等 TS-ASR 论文沿用）取同一测试集另一段混音里此人的源信号（同一配方的 16 kHz max 源，增益相同、末尾补零到那段混音的长度）。参考文本为 LibriSpeech 原文（大写、无标点），取自 OpenSLR 官方 test-clean 包的 *.trans.txt；本机 LibriSpeech test-clean 的 2,620 个 flac 与该官方包逐字节相同。只用于评测，不进训练。
+    sources:
+    - librispeech@legacy-20260804:test_clean
+    upstream:
+    - repository: https://github.com/JorisCos/LibriMix
+      commit: b898ca375c03e4039cdb3dbe3dd485aad58ec7d1
+      license: MIT
+      files:
+      - path: metadata/Libri2Mix/libri2mix_test-clean.csv
+        local: source/speakerbeam-v1-20261209/lists/libri2mix_test-clean.csv
+        sha256: e3d4dc64a03fbbb00ba807a821df2994dbc0c3a9c6fe6a176cfa14949bd8624e
+      - path: metadata/Libri3Mix/libri3mix_test-clean.csv
+        local: source/speakerbeam-v1-20261209/lists/libri3mix_test-clean.csv
+        sha256: 83c7e053c6741b2d6268a4b03ca8344c5a23c51ea5560450baeed574fd59cbb8
+    - repository: https://github.com/BUTSpeechFIT/speakerbeam
+      commit: 91af02cc617afa35fedfbdbf32533012cd0a8672
+      license: BUT/NTT Software Evaluation License（仅限内部测试与评估，不得对外分发）
+      files:
+      - path: egs/libri2mix/data/wav8k/min/test/map_mixture2enrollment
+        local: source/speakerbeam-v1-20261209/lists/libri2mix_test_map_mixture2enrollment
+        sha256: ed57375b97e2e82f04692251b9a53084f0d6a6e476cca4f4f809437554052ae6
+      - path: egs/libri3mix/data/wav8k/min/test/map_mixture2enrollment
+        local: source/speakerbeam-v1-20261209/lists/libri3mix_test_map_mixture2enrollment
+        sha256: 175c34f78e4a85f9d20c0f0917666f9d4b07b4c27af26f04918f0250b79d93f3
+    - repository: https://www.openslr.org/12
+      commit: test-clean.tar.gz md5 32fa31d27d2e1cad72775fee3f4849a9
+      license: CC BY 4.0
+      files:
+      - path: LibriSpeech/test-clean/*/*/*.trans.txt（87 个文件按行排序合并）
+        local: source/speakerbeam-v1-20261209/lists/librispeech_test-clean.trans.txt
+        sha256: c4d2e8a4813c6f9af34b88c7a81e690691d06e7c71c64a4aa8b70e19ac38d19c
+    license: LibriMix 元数据 MIT；SpeakerBeam 列表为 BUT/NTT Software Evaluation License（仅限内部测试与评估，不得对外分发）；音频 LibriSpeech CC BY 4.0
+    known_issues:
+    - SpeakerBeam 的 Libri2Mix test 列表有 71 条注册句与目标句是同一 LibriSpeech 句（来自另一段混音、增益不同），照原列表保留并在 labels.enroll_same_utterance 标出。
+    build_script: scripts/public_ts_asr/build.py
