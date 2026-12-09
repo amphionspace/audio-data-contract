@@ -73,6 +73,10 @@
       "alias": "hotword_bench",
       "synced": "2026-11-27"
     },
+    "hotword_bench@gsb-vd-v1-20261209": {
+      "alias": "hotword_bench",
+      "synced": "2026-12-09"
+    },
     "meeting_180s_benchmark@v1-20261008": {
       "alias": "meeting_180s_benchmark",
       "synced": "2026-10-27"
