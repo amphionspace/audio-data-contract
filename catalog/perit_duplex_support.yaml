@@ -1,0 +1,57 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: perit_duplex_support
+  version: hf-2b280ef13753
+  languages:
+    - en
+  tasks:
+    - asr
+    - speaker_attributed_asr
+  aliases:
+    - perit-duplex-support-en
+  artifacts:
+    - name: source
+      kind: hf-dataset-snapshot
+      root_alias: perit_duplex_support
+      relative_path: source/hf-2b280ef13753
+      metadata:
+        file_count: 48
+        expected_bytes: 3523847993
+        tree_sha256: d36511f8eef43a0d74be0dccaaacbccc4619b39709ff11be536ab320939644ec
+    - name: download_state
+      kind: dataset-state
+      root_alias: perit_duplex_support
+      relative_path: versions/hf-2b280ef13753/download_state/state.json
+      expected_bytes: 961
+      sha256: 59d9bda8f92c86160dd24a661ad9d44da510ad6fd7fa529133b3aace3a770493
+  splits:
+    all:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 45
+        speakers: 8
+        duration_hours: 5.0981
+        duration_basis: 'soundfile header duration of all 45 stereo WAV conversations (one speaker per channel; none undecodable); pinned upstream file hashes verified'
+        sample_formats:
+          2ch/48000Hz/PCM_16: 45
+  provenance:
+    summary: 英语客服角色扮演对话双声道（Perit）
+    source: Hugging Face
+    source_id: perit-ai/perit-duplex-support-en
+    revision: 2b280ef137530d682212d33916c3b6986d0d72ab
+    url: https://huggingface.co/datasets/perit-ai/perit-duplex-support-en
+    download_mirror: https://hf-mirror.com
+    release_date: '2026-10-15'
+    license:
+      - cc-by-4.0
+    description: >-
+      Perit 2026-10 在 HF 发布的英语客服对话：8 位美国英语母语表演者分 4 组搭档，按脚本或场景扮演客服和顾客，共 45 段、5.10 小时，涵盖医疗预约、账单支付、航旅、保险理赔、
+      IT 支持等；每段双声道 48 kHz WAV，一人一个声道，重叠、插话、附和照原样保留，整段做过 -16 LUFS 响度归一化（两个声道联合处理）。metadata.csv 给出角色、场景、
+      脚本编号、原始采样率和各声道首次发声时间（哪一声道是客服不固定）。没有转写，需要打标。属照稿/情景表演，不是真实来电。CC BY 4.0。
+    download_scope: Complete repository at the pinned revision (45 WAV, metadata.csv, card)
+    expected_download_files: 48
+    expected_download_bytes: 3523847993
+    integrity: verified
+    integrity_method: pinned upstream LFS sha256 per file (git blob sha1 for the small non-LFS files)
+    local_scan_date: '2026-12-08'

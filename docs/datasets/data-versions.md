@@ -670,6 +670,42 @@ LibriSpeech 混合的目标说话人数据
 
 - `magicdata_multistream_en@hf-6b3e11aea621`：MagicData 多声道自然对话数据的英文开源样本：8 段两人手机自由对话（消费、人文、金融、娱乐、情感等话题），8 位美国说话人 （纽约和加州，5 男 3 女），每人一条独立音轨，16 kHz 单声道 WAV，逐句人工转写带起止时间和事件标记，格式与中文样本相同。 规模很小，适合作分轨对话和全双工流程的小样本检查。卡片正文限定仅供学术研究、不得商用（YAML 未写许可证）
 
+### magichub_en_children_read
+
+中国儿童英语朗读（MagicHub）
+
+语言：en · 任务：语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [magichub_en_children_read@magichub-20210319](../../catalog/magichub_read.yaml#L606) | 1.7 | 已登记 | 没有 |
+
+- `magichub_en_children_read@magichub-20210319`：MagicHub 开源的 ASR-SCEChilSC 中国儿童英语朗读语料：10 名 7 岁及以下的中国儿童（男女各 5）用手机读英语单词、短语和日常句子，共 2,266 句，室内录制。每句一个 WAV， UTTRANSINFO/UTTERANCEINFO.txt 给出人工转写，SPKINFO.txt 记录说话人性别、年龄、籍贯和设备。属照稿朗读。许可 CC BY-NC-ND 4.0（Magic Data 开源许可， 非商用、不得改编），README 另写明未经许可不得再分发
+
+### magichub_en_pakistani_read
+
+巴基斯坦口音英语朗读（MagicHub）
+
+语言：en · 任务：语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [magichub_en_pakistani_read@magichub-20210819](../../catalog/magichub_read.yaml#L661) | 4.0 | 已登记 | 没有 |
+
+- `magichub_en_pakistani_read@magichub-20210819`：MagicHub 开源的 ASR-SPakEDuSC 巴基斯坦口音英语朗读语料：7 人（男 4 女 3）用手机读英语日常句子，共 2,191 句，室内录制。每句一个 WAV，UTTRANSINFO/UTTERANCEINFO.txt 给出人工转写， SPKINFO.txt 记录说话人性别、年龄、籍贯和设备。属照稿朗读。许可 CC BY-NC-ND 4.0（Magic Data 开源许可，非商用、不得改编），README 另写明未经许可不得再分发
+
+### magichub_en_telephony_conversation
+
+英语电话对话 8 kHz（MagicHub）
+
+语言：en · 任务：语音识别、带说话人标注的语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [magichub_en_telephony_conversation@magichub-20210319](../../catalog/magichub_conversation.yaml#L1394) | 5.1 | 已登记 | 没有 |
+
+- `magichub_en_telephony_conversation@magichub-20210319`：MagicHub 开源的 ASR-ETeleCSC 英语电话对话：13 通电话、5.08 小时，8 kHz 单声道，每通两人在同一文件里（文件名 G201-1 等，同组号是同一组说话人的多通电话） 。逐句人工转写带起止时间、说话人编号和性别，标注 [*] 听不清、+ 重叠、[LAUGHTER]、[SONANT]、[MUSIC]、[ENS] 等。许可 CC BY-NC-ND 4.0（Magic Data 开源许可， 非商用、不得改编），README 另写明未经许可不得再分发
+
 ### maryland_bill_hearings
 
 马里兰州议会委员会听证英语
@@ -809,6 +845,18 @@ LibriSpeech 混合的目标说话人数据
 - `open_yap@hf-a08b1c80e501`：The Agentic Data Company 2026-09 发布的 Open Yap 1K 的公开样本：16 段、8.92 小时、8 位说话人的英文自然对话， 双方是朋友或家人，用自己的设备在真实环境里通话，每人一条 48 kHz 单声道 FLAC 音轨，保留重叠、附和、笑声。 每段一个 JSON：两侧词级时间戳转写、话题、轮次统计、说话人自报的年龄段/性别/口音、响度和底噪等测量值。 转写是 Deepgram Nova-3 自动生成，未经人工核对。仓库里 open-yap-1k-sample.tar 与 shard-00000/00001.tar 是同样的 16 段， 不要重复计数。样本为 CC BY 4.0（可商用），附带请求：不要识别说话人、不要克隆具体某人的声音。完整 1,000 小时语料需按 Open Yap 1K 数据使用协议向发布方申请，不在 Hugging Face 上
 - `open_yap@train-label-v1-20261201`：Open Yap 1K 公开样本（16 段、8.92 h，每人一条音轨）。说话人按音轨定；上游 Deepgram Nova-3 词级转写按 0.6 秒间隔拼成语句，在两轨都没人说话的停顿处切 30–120 秒窗口，每条音轨只取本人发言片段拼起来用 Qwen3-ASR-1.7B 转写比对，窗口内总编辑数 / 参照词数 ≤30% 保留：300 窗全部通过（中位 5%，p99 15%）。文本按规则 2 标点集合确定性规整。整窗用长静音时 Qwen 会编句子，所以核对用裁剪拼接的音频。样本附带请求：不要识别说话人、不要克隆具体某人的声音
 - 含派生版本（与源数据可能重叠）
+
+### perit_duplex_support
+
+英语客服角色扮演对话双声道（Perit）
+
+语言：en · 任务：语音识别、带说话人标注的语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [perit_duplex_support@hf-2b280ef13753](../../catalog/perit_duplex_support.yaml#L1) | 5.1 | 已登记 | 没有 |
+
+- `perit_duplex_support@hf-2b280ef13753`：Perit 2026-10 在 HF 发布的英语客服对话：8 位美国英语母语表演者分 4 组搭档，按脚本或场景扮演客服和顾客，共 45 段、5.10 小时，涵盖医疗预约、账单支付、航旅、保险理赔、 IT 支持等；每段双声道 48 kHz WAV，一人一个声道，重叠、插话、附和照原样保留，整段做过 -16 LUFS 响度归一化（两个声道联合处理）。metadata.csv 给出角色、场景、 脚本编号、原始采样率和各声道首次发声时间（哪一声道是客服不固定）。没有转写，需要打标。属照稿/情景表演，不是真实来电。CC BY 4.0
 
 ### podcast_fillers
 
@@ -1855,6 +1903,66 @@ GRPO 热词挖掘候选（未背过的中文热词提示，含近音易混词）
 - 含派生版本（与源数据可能重叠）
 - 已并入的旧版本：`magicdata@legacy-20260804-final-v2-20261123`（COS：`amphion-audio-backup-1373259071:audio-data-contract/datasets/magicdata/`）
 
+### magicdata_dialect_tts_lite_cantonese
+
+广州粤语 TTS 录音小样本（MagicData）
+
+语言：yue · 任务：语音识别、语音合成
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [magicdata_dialect_tts_lite_cantonese@hf-3921e83fae9f](../../catalog/magicdata_dialect_tts_lite.yaml#L58) | 0.2 | 已登记 | 没有 |
+
+- `magicdata_dialect_tts_lite_cantonese@hf-3921e83fae9f`：Magic Data 2026-06 在 HF 发布的广州粤语语音合成录音样本（目录名 Guangzhou Cantonese Speech Corpus for TTS）：本地人用广州粤语读日常口语化句子 54 句、 0.22 小时，48 kHz 单声道 WAV，ProsodyLabeling/txt.txt 给出每句的方言汉字转写。量很小，主要用来看方言口语风格。属照稿朗读。HF 卡片写 apache-2.0， MagicHub 同名页面写 CC BY-NC-ND 4.0，以更严的为准
+
+### magicdata_dialect_tts_lite_henan
+
+河南话 TTS 录音小样本（MagicData）
+
+语言：zh · 任务：语音识别、语音合成
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [magicdata_dialect_tts_lite_henan@hf-843b6239fcd9](../../catalog/magicdata_dialect_tts_lite.yaml#L1) | 0.2 | 已登记 | 没有 |
+
+- `magicdata_dialect_tts_lite_henan@hf-843b6239fcd9`：Magic Data 2026-06 在 HF 发布的河南话语音合成录音样本（目录名 Henan Dialect Speech Corpus for TTS）：本地人用河南话读日常口语化句子 74 句、 0.24 小时，48 kHz 单声道 WAV，ProsodyLabeling/txt.txt 给出每句的方言汉字转写。量很小，主要用来看方言口语风格。属照稿朗读。HF 卡片写 apache-2.0， MagicHub 同名页面写 CC BY-NC-ND 4.0，以更严的为准
+
+### magicdata_dialect_tts_lite_northeastern
+
+东北话 TTS 录音小样本（MagicData）
+
+语言：zh · 任务：语音识别、语音合成
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [magicdata_dialect_tts_lite_northeastern@hf-f103c01a3cc6](../../catalog/magicdata_dialect_tts_lite.yaml#L115) | 0.2 | 已登记 | 没有 |
+
+- `magicdata_dialect_tts_lite_northeastern@hf-f103c01a3cc6`：Magic Data 2026-06 在 HF 发布的东北话语音合成录音样本（目录名 Dongbei Dialect Speech Corpus for TTS）：本地人用东北话读日常口语化句子 75 句、 0.21 小时，48 kHz 单声道 WAV，ProsodyLabeling/txt.txt 给出每句的方言汉字转写。量很小，主要用来看方言口语风格。属照稿朗读。HF 卡片写 apache-2.0， MagicHub 同名页面写 CC BY-NC-ND 4.0，以更严的为准
+
+### magicdata_dialect_tts_lite_sichuanese
+
+四川话 TTS 录音小样本（MagicData）
+
+语言：zh · 任务：语音识别、语音合成
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [magicdata_dialect_tts_lite_sichuanese@hf-1e22581096ca](../../catalog/magicdata_dialect_tts_lite.yaml#L229) | 0.2 | 已登记 | 没有 |
+
+- `magicdata_dialect_tts_lite_sichuanese@hf-1e22581096ca`：Magic Data 2026-06 在 HF 发布的四川话语音合成录音样本（目录名 Sichuan Dialect Speech Corpus for TTS）：本地人用四川话读日常口语化句子 77 句、 0.19 小时，48 kHz 单声道 WAV，ProsodyLabeling/txt.txt 给出每句的方言汉字转写。量很小，主要用来看方言口语风格。属照稿朗读。HF 卡片写 apache-2.0， MagicHub 同名页面写 CC BY-NC-ND 4.0，以更严的为准
+
+### magicdata_dialect_tts_lite_wu
+
+吴语 TTS 录音小样本（MagicData）
+
+语言：zh · 任务：语音识别、语音合成
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [magicdata_dialect_tts_lite_wu@hf-5e55f1a7feec](../../catalog/magicdata_dialect_tts_lite.yaml#L172) | 0.2 | 已登记 | 没有 |
+
+- `magicdata_dialect_tts_lite_wu@hf-5e55f1a7feec`：Magic Data 2026-06 在 HF 发布的吴语（江苏）语音合成录音样本（目录名 Jiangsu Dialect Speech Corpus for TTS）：本地人用吴语（江苏） 读日常口语化句子 102 句、0.23 小时，48 kHz 单声道 WAV，ProsodyLabeling/txt.txt 给出每句的方言汉字转写。量很小，主要用来看方言口语风格。属照稿朗读。 HF 卡片写 apache-2.0，MagicHub 同名页面写 CC BY-NC-ND 4.0，以更严的为准
+
 ### magicdata_multistream_zh
 
 中文双人自然对话分轨录音（MagicData 样本）
@@ -1943,6 +2051,354 @@ MagicData-RAMC 对话切窗的按人转写数据
 | [magicdata_ramc_meeting_sot@similar-voice-v1-20261014](../../catalog/similar_voice.yaml#L269) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/magicdata_ramc_meeting_sot/` |
 
 - `magicdata_ramc_meeting_sot@similar-voice-v1-20261014`：magicdata_ramc_meeting_sot@real-meetings-v2-20261010 的“音色相近”子集：每个训练窗口里最相近两位说话人的声纹余弦相似度，各划分（窗口长度）取前 1/3。声纹模型 ERes2NetV2（iic/speech_eres2netv2_sv_zh-cn_16k-common），每人取不与他人重叠的语音（片段 ≥0.3 秒，合计 ≥1.5 秒，最多 10 秒）；30/300/600 秒窗口用对应 120 秒窗口里同一说话人的声纹均值。少于两个有声纹说话人的窗口不入选。标注不改，记录逐行照抄源版本，音频仍指向源版本。源版本训练排除名单里的记录（选模留出集、目标为空窗口）已剔除。用途：下一轮训练额外加采相近音色的窗口
+
+### magichub_cantonese_conversation
+
+广州粤语双人对话（MagicHub）
+
+语言：yue · 任务：语音识别、带说话人标注的语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [magichub_cantonese_conversation@magichub-20210319](../../catalog/magichub_conversation.yaml#L558) | 4.4 | 已登记 | 没有 |
+
+- `magichub_cantonese_conversation@magichub-20210319`：MagicHub 开源的 ASR-CCantCSC 广州粤语对话语料：10 对说话人（男 14 女 6）围绕话题对话 10 段，两人在同一个单声道文件里，室内手机录制（16 kHz 单声道 WAV） 。逐句人工转写带起止时间、说话人和性别，标注 [*] 听不清、+ 重叠、[LAUGHTER]、[SONANT]、[MUSIC]、[ENS] 等，SPKINFO.txt 记录说话人信息。许可 CC BY-NC-ND 4.0（Magic Data 开源许可， 非商用、不得改编），README 另写明未经许可不得再分发
+
+### magichub_cantonese_read
+
+广州粤语日常句子朗读（MagicHub）
+
+语言：yue · 任务：语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [magichub_cantonese_read@magichub-20210319](../../catalog/magichub_read.yaml#L388) | 4.1 | 已登记 | 没有 |
+
+- `magichub_cantonese_read@magichub-20210319`：MagicHub 开源的 ASR-SCCantDuSC 广州粤语日常句子朗读语料：10 人（男女各 5）用手机读日常句子，共 4,060 句，室内录制。每句一个 WAV，UTTRANSINFO/UTTERANCEINFO.txt 给出人工转写， SPKINFO.txt 记录说话人性别、年龄、籍贯和设备。属照稿朗读。许可 CC BY-NC-ND 4.0（Magic Data 开源许可，非商用、不得改编），README 另写明未经许可不得再分发
+
+### magichub_cantonese_read_in_vehicle
+
+广州粤语车内指令朗读（MagicHub）
+
+语言：yue · 任务：语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [magichub_cantonese_read_in_vehicle@magichub-20210910](../../catalog/magichub_read.yaml#L442) | 5.8 | 已登记 | 没有 |
+
+- `magichub_cantonese_read_in_vehicle@magichub-20210910`：MagicHub 开源的 ASR-SCCantCabSC 广州粤语车内指令朗读语料：10 人（女 7 男 3）在车内读数字、指令和查询句，双声道 16 kHz，共 6,219 句，室内录制。 每句一个 WAV，UTTRANSINFO/UTTERANCEINFO.txt 给出人工转写，SPKINFO.txt 记录说话人性别、年龄、籍贯和设备。属照稿朗读。许可 CC BY-NC-ND 4.0（Magic Data 开源许可， 非商用、不得改编），README 另写明未经许可不得再分发
+
+### magichub_changsha_dialect_conversation
+
+长沙话双人对话分轨（MagicHub）
+
+语言：zh · 任务：语音识别、带说话人标注的语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [magichub_changsha_dialect_conversation@magichub-20210813](../../catalog/magichub_conversation.yaml#L674) | 2.1 | 已登记 | 没有 |
+
+- `magichub_changsha_dialect_conversation@magichub-20210813`：MagicHub 开源的 ASR-CChshDiaCSC 长沙话对话语料：同一对说话人（男女各 1）围绕话题对话 6 段，室内手机录制，每人一条独立音轨（16 kHz 单声道 WAV）。逐句人工转写带起止时间、 说话人和性别，标注 [*] 听不清、+ 重叠、[LAUGHTER]、[SONANT]、[MUSIC]、[ENS] 等，SPKINFO.txt 记录说话人信息。许可 CC BY-NC-ND 4.0（Magic Data 开源许可， 非商用、不得改编），README 另写明未经许可不得再分发
+
+### magichub_chuan_yu_dialect
+
+川渝 12 城方言朗读（MagicHub）
+
+语言：zh · 任务：语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [magichub_chuan_yu_dialect@magichub-20260626](../../catalog/magichub_read.yaml#L1) | 38.5 | 已登记 | 没有 |
+
+- `magichub_chuan_yu_dialect@magichub-20260626`：Magic Data 2026-06 在 MagicHub 开源的 Chuan-Yu 12-City Sub-dialect Speech Dataset（包名 Sichuan Dialect Scripted Speech Corpus.zip， 本地改为下划线文件名）：成都、重庆、乐山、宜宾、泸州、自贡、内江、雅安、西昌、南充、达州、广安 12 个城市的本地人用当地方言读日常句子，38 人（女 23 男 15），共 13,068 句、 38.47 小时（页面写 33 小时），16 kHz 单声道，多用手机小程序录制。每个城市一个目录，UTTERANCEINFO.txt 给出转写，SPKINFO.txt 记录籍贯和设备。属照稿朗读， 不是自然对话。MagicHub 页面写 CC BY-NC-ND 4.0，HF 同名仓库卡片写 CC BY 4.0（该仓库只有说明、没有数据），以更严的为准
+
+### magichub_nanchang_dialect_conversation
+
+南昌话双人对话分轨（MagicHub）
+
+语言：zh · 任务：语音识别、带说话人标注的语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [magichub_nanchang_dialect_conversation@magichub-20210813](../../catalog/magichub_conversation.yaml#L734) | 2.0 | 已登记 | 没有 |
+
+- `magichub_nanchang_dialect_conversation@magichub-20210813`：MagicHub 开源的 ASR-CNanDiaCSC 南昌话（赣语）对话语料：同一对说话人（男女各 1）围绕话题对话 6 段，室内手机录制，每人一条独立音轨（16 kHz 单声道 WAV） 。逐句人工转写带起止时间、说话人和性别，标注 [*] 听不清、+ 重叠、[LAUGHTER]、[SONANT]、[MUSIC]、[ENS] 等，SPKINFO.txt 记录说话人信息。许可 CC BY-NC-ND 4.0（Magic Data 开源许可， 非商用、不得改编），README 另写明未经许可不得再分发
+
+### magichub_shanghai_dialect_conversation
+
+上海话双人对话（MagicHub）
+
+语言：zh · 任务：语音识别、带说话人标注的语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [magichub_shanghai_dialect_conversation@magichub-20210319](../../catalog/magichub_conversation.yaml#L616) | 4.3 | 已登记 | 没有 |
+
+- `magichub_shanghai_dialect_conversation@magichub-20210319`：MagicHub 开源的 ASR-CShhiDiaCSC 上海话对话语料：10 对说话人（男 5 女 15）围绕话题对话 10 段，两人在同一个单声道文件里，室内手机录制（16 kHz 单声道 WAV） 。逐句人工转写带起止时间、说话人和性别，标注 [*] 听不清、+ 重叠、[LAUGHTER]、[SONANT]、[MUSIC]、[ENS] 等，SPKINFO.txt 记录说话人信息。许可 CC BY-NC-ND 4.0（Magic Data 开源许可， 非商用、不得改编），README 另写明未经许可不得再分发
+
+### magichub_shanghai_dialect_read
+
+上海话日常句子朗读（MagicHub）
+
+语言：zh · 任务：语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [magichub_shanghai_dialect_read@magichub-20210319](../../catalog/magichub_read.yaml#L334) | 4.4 | 已登记 | 没有 |
+
+- `magichub_shanghai_dialect_read@magichub-20210319`：MagicHub 开源的 ASR-SCShhiDiaDuSC 上海话日常句子朗读语料：10 人（男女各 5）用手机读日常句子，共 4,819 句，室内录制。每句一个 WAV，UTTRANSINFO/UTTERANCEINFO.txt 给出人工转写， SPKINFO.txt 记录说话人性别、年龄、籍贯和设备。属照稿朗读。许可 CC BY-NC-ND 4.0（Magic Data 开源许可，非商用、不得改编），README 另写明未经许可不得再分发
+
+### magichub_sichuan_dialect_conversation
+
+四川话双人对话（MagicHub）
+
+语言：zh · 任务：语音识别、带说话人标注的语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [magichub_sichuan_dialect_conversation@magichub-20210319](../../catalog/magichub_conversation.yaml#L500) | 4.9 | 已登记 | 没有 |
+
+- `magichub_sichuan_dialect_conversation@magichub-20210319`：MagicHub 开源的 ASR-CSichDiaCSC 四川话对话语料：12 对说话人（男 11 女 13）围绕话题对话 12 段，两人在同一个单声道文件里，室内手机录制（16 kHz 单声道 WAV） 。逐句人工转写带起止时间、说话人和性别，标注 [*] 听不清、+ 重叠、[LAUGHTER]、[SONANT]、[MUSIC]、[ENS] 等，SPKINFO.txt 记录说话人信息。许可 CC BY-NC-ND 4.0（Magic Data 开源许可， 非商用、不得改编），README 另写明未经许可不得再分发
+
+### magichub_sichuan_dialect_read
+
+四川话日常句子朗读（MagicHub）
+
+语言：zh · 任务：语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [magichub_sichuan_dialect_read@magichub-20210319](../../catalog/magichub_read.yaml#L280) | 7.1 | 已登记 | 没有 |
+
+- `magichub_sichuan_dialect_read@magichub-20210319`：MagicHub 开源的 ASR-SCSichDiaDuSC 四川话日常句子朗读语料：10 人（男女各 5）用手机读日常句子，共 6,522 句，室内录制。每句一个 WAV，UTTRANSINFO/UTTERANCEINFO.txt 给出人工转写， SPKINFO.txt 记录说话人性别、年龄、籍贯和设备。属照稿朗读。许可 CC BY-NC-ND 4.0（Magic Data 开源许可，非商用、不得改编），README 另写明未经许可不得再分发
+
+### magichub_singapore_mandarin_conversation
+
+新加坡华语双人对话分轨（MagicHub）
+
+语言：zh · 任务：语音识别、带说话人标注的语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [magichub_singapore_mandarin_conversation@magichub-20220913](../../catalog/magichub_conversation.yaml#L854) | 4.1 | 已登记 | 没有 |
+
+- `magichub_singapore_mandarin_conversation@magichub-20220913`：MagicHub 开源的 ASR-SgpCCSC 新加坡华语对话语料：4 位说话人（女 3 男 1）对话 12 段，室内手机录制，每人一条独立音轨（16 kHz 单声道 WAV）。逐句人工转写带起止时间、 说话人和性别，标注 [*] 听不清、+ 重叠、[LAUGHTER]、[SONANT]、[MUSIC]、[ENS] 等，SPKINFO.txt 记录说话人信息。许可 CC BY-NC-ND 4.0（Magic Data 开源许可， 非商用、不得改编），README 另写明未经许可不得再分发
+
+### magichub_tianjin_dialect_conversation
+
+天津话双人对话分轨（MagicHub）
+
+语言：zh · 任务：语音识别、带说话人标注的语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [magichub_tianjin_dialect_conversation@magichub-20211111](../../catalog/magichub_conversation.yaml#L440) | 4.0 | 已登记 | 没有 |
+
+- `magichub_tianjin_dialect_conversation@magichub-20211111`：MagicHub 开源的 ASR-CTjDiaCSC 天津话对话语料：3 对说话人（女 4 男 2）围绕话题对话 11 段，室内手机录制，每人一条独立音轨（16 kHz 单声道 WAV）。逐句人工转写带起止时间、 说话人和性别，标注 [*] 听不清、+ 重叠、[LAUGHTER]、[SONANT]、[MUSIC]、[ENS] 等，SPKINFO.txt 记录说话人信息。许可 CC BY-NC-ND 4.0（Magic Data 开源许可， 非商用、不得改编）
+
+### magichub_wu_accent_mandarin_conversation
+
+吴语口音普通话对话分轨（MagicHub）
+
+语言：zh · 任务：语音识别、带说话人标注的语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [magichub_wu_accent_mandarin_conversation@magichub-20210709](../../catalog/magichub_conversation.yaml#L914) | 1.5 | 已登记 | 没有 |
+
+- `magichub_wu_accent_mandarin_conversation@magichub-20210709`：MagicHub 开源的 ASR-CWAcstCSC 吴语口音普通话对话语料：4 位说话人（女 3 男 1）围绕话题对话 4 段，室内手机录制，每人一条独立音轨（16 kHz 单声道 WAV） 。逐句人工转写带起止时间、说话人和性别，标注 [*] 听不清、+ 重叠、[LAUGHTER]、[SONANT]、[MUSIC]、[ENS] 等，SPKINFO.txt 记录说话人信息。许可 CC BY-NC-ND 4.0（Magic Data 开源许可， 非商用、不得改编），README 另写明未经许可不得再分发
+
+### magichub_wuhan_dialect_read
+
+武汉话日常句子朗读（MagicHub）
+
+语言：zh · 任务：语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [magichub_wuhan_dialect_read@magichub-20210709](../../catalog/magichub_read.yaml#L551) | 5.1 | 已登记 | 没有 |
+
+- `magichub_wuhan_dialect_read@magichub-20210709`：MagicHub 开源的 ASR-SCWuhDiaDuSC 武汉话日常句子朗读语料：10 人（男女各 5，页面写 4 人，以 SPKINFO 为准）用手机读日常句子，共 5,082 句，室内录制。 每句一个 WAV，UTTRANSINFO/UTTERANCEINFO.txt 给出人工转写，SPKINFO.txt 记录说话人性别、年龄、籍贯和设备。属照稿朗读。许可 CC BY-NC-ND 4.0（Magic Data 开源许可， 非商用、不得改编），README 另写明未经许可不得再分发
+
+### magichub_zh_conversation
+
+普通话面对面对话（MagicHub）
+
+语言：zh · 任务：语音识别、带说话人标注的语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [magichub_zh_conversation@magichub-20211213](../../catalog/magichub_conversation.yaml#L383) | 4.0 | 已登记 | 没有 |
+
+- `magichub_zh_conversation@magichub-20211213`：MagicHub 开源的 ASR-CCSC 普通话面对面对话：手机在室内录制，30 个文件、4.04 小时，16 kHz 单声道（文件名 CTS-CN-F2F-日期）。逐句人工转写带起止时间、 说话人和性别，标注 [*] 听不清、+ 重叠、[LAUGHTER]、[SONANT]、[MUSIC]、[ENS] 等。许可 CC BY-NC-ND 4.0（Magic Data 开源许可，非商用、 不得改编）
+
+### magichub_zh_conversation_multidevice
+
+普通话话题对话六路多设备同录（MagicHub）
+
+语言：zh · 任务：语音识别、带说话人标注的语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [magichub_zh_conversation_multidevice@magichub-20210813](../../catalog/magichub_conversation.yaml#L150) | 10.4 | 已登记 | 没有 |
+
+- `magichub_zh_conversation_multidevice@magichub-20210813`：MagicHub 开源的 ASR-MultiDeviCCSC：30 对说话人围绕指定话题对话，共 60 段、10.39 小时；每段同时用 6 路录：安卓手机、iPhone、录音笔、TESCOM 双声道， 以及两人各自的近讲音轨，共 360 个 WAV、62.31 小时音频。每人一个 Praat TextGrid 人工转写，共 15,081 个有文字的区间（9.67 h）；另附 MDT Data Collection.xls 记录采集信息。 适合做远近场、跨设备对比。许可 CC BY-NC-ND 4.0（Magic Data 开源许可，非商用、不得改编）
+
+### magichub_zh_emotional_read
+
+普通话多人情感朗读（MagicHub）
+
+语言：zh · 任务：语音识别、语音情感识别、语音合成
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [magichub_zh_emotional_read@magichub-20250919](../../catalog/magichub_read.yaml#L1151) | 1.7 | 已登记 | 没有 |
+
+- `magichub_zh_emotional_read@magichub-20250919`：Magic Data 2025-09 在 MagicHub 开源的多人情感语音数据（包名 Chinese_Emotional_Reading_Audio_Dataset.zip）：10 人（男女各 5） 在录音棚按标注的情绪（【高兴】等）读与情绪对应的句子，每人 120 句，共 1,200 句、1.74 小时，16 kHz 单声道（20 个文件为 24 位）。每人一个 UTTRANSINFO.txt， 给出情绪标签和转写。面向情感语音合成和情感识别。许可 CC BY-NC-ND 4.0（Magic Data 开源许可，非商用、不得改编）
+
+### magichub_zh_heavy_accent_conversation
+
+重口音普通话双人对话分轨（MagicHub）
+
+语言：zh · 任务：语音识别、带说话人标注的语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [magichub_zh_heavy_accent_conversation@magichub-20220801](../../catalog/magichub_conversation.yaml#L89) | 43.9 | 已登记 | 没有 |
+
+- `magichub_zh_heavy_accent_conversation@magichub-20220801`：MagicHub 开源的 ASR-CStrMAcstCSC 重口音普通话对话语料：41 位 16–42 岁说话人（男 20 女 21；籍贯四川 17、广东 13、河南 10、山西 1）两两在室内用手机对话， 每人一条独立音轨，共 138 条音轨、58.78 小时音频；按会话编号合并为 102 段、43.87 小时，其中 36 段两条音轨齐全。逐句人工转写带起止时间、说话人和性别，标注 [*] 听不清、 + 重叠、[LAUGHTER]、[SONANT]、[MUSIC]、[ENS] 等，SPKINFO.txt 记录说话人信息。许可 CC BY-NC-ND 4.0（Magic Data 开源许可， 非商用、不得改编），README 另写明未经许可不得再分发
+
+### magichub_zh_interview_conversation
+
+普通话访谈与自媒体口播（MagicHub）
+
+语言：zh · 任务：语音识别、带说话人标注的语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [magichub_zh_interview_conversation@magichub-20220825](../../catalog/magichub_conversation.yaml#L211) | 8.3 | 已登记 | 没有 |
+
+- `magichub_zh_interview_conversation@magichub-20220825`：MagicHub 开源的 ASR-CIntervCSC 普通话访谈与自媒体测试集（原包名“访谈 & 自媒体 public测试集.zip”，本地改为 ASCII 文件名）：访谈 7 段 4.23 小时、 自媒体 19 段 4.04 小时（文件名是 B 站视频 BV 号，内容如科普口播），共 26 段 8.27 小时，16 kHz 单声道。逐句人工转写带起止时间、说话人和性别，标注 [*] 听不清、 + 重叠、[LAUGHTER]、[SONANT]、[MUSIC]、[ENS] 等。许可 CC BY-NC-ND 4.0（Magic Data 开源许可，非商用、不得改编） 
+
+### magichub_zh_read_in_vehicle
+
+普通话车内指令朗读双麦（MagicHub）
+
+语言：zh · 任务：语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [magichub_zh_read_in_vehicle@magichub-20210421](../../catalog/magichub_read.yaml#L59) | 6.2 | 已登记 | 没有 |
+
+- `magichub_zh_read_in_vehicle@magichub-20210421`：MagicHub 开源的 ASR-SCCabSC 普通话车内指令朗读语料：10 人（男女各 5）在车内读车载指令和查询句，遮阳板和嘴边各一支麦克风同步录制，WAV 为双声道 44.1 kHz， 共 5,948 句，室内录制。每句一个 WAV，UTTRANSINFO/UTTERANCEINFO.txt 给出人工转写，SPKINFO.txt 记录说话人性别、年龄、籍贯和设备。属照稿朗读。 许可 CC BY-NC-ND 4.0（Magic Data 开源许可，非商用、不得改编），README 另写明未经许可不得再分发
+
+### magichub_zh_read_in_vehicle_2
+
+普通话车载场景句子朗读（MagicHub）
+
+语言：zh · 任务：语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [magichub_zh_read_in_vehicle_2@magichub-20210910](../../catalog/magichub_read.yaml#L114) | 8.5 | 已登记 | 没有 |
+
+- `magichub_zh_read_in_vehicle_2@magichub-20210910`：MagicHub 开源的 ASR-SCCabSC 普通话车载场景多领域句子朗读语料：38 人（女 21 男 17）在室内用手机读车载相关的多领域句子，共 8,480 句，室内录制。每句一个 WAV， UTTRANSINFO/UTTERANCEINFO.txt 给出人工转写，SPKINFO.txt 记录说话人性别、年龄、籍贯和设备。属照稿朗读。许可 CC BY-NC-ND 4.0（Magic Data 开源许可， 非商用、不得改编），README 另写明未经许可不得再分发
+
+### magichub_zh_read_keyword_spotting
+
+普通话唤醒词三语速朗读（MagicHub）
+
+语言：zh · 任务：语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [magichub_zh_read_keyword_spotting@magichub-20211111](../../catalog/magichub_read.yaml#L169) | 3.2 | 已登记 | 没有 |
+
+- `magichub_zh_read_keyword_spotting@magichub-20211111`：MagicHub 开源的 ASR-SCKwsptSC 普通话唤醒词朗读语料：101 人（女 54 男 47）用麦克风按快、中、慢三种语速读唤醒词和短指令，48 kHz，共 4,545 句，室内录制。 每句一个 WAV，UTTRANSINFO/UTTERANCEINFO.txt 给出人工转写，SPKINFO.txt 记录说话人性别、年龄、籍贯和设备。属照稿朗读。许可 CC BY-NC-ND 4.0（Magic Data 开源许可， 非商用、不得改编），README 另写明未经许可不得再分发
+
+### magichub_zh_read_keyword_spotting_2
+
+普通话唤醒词三语速朗读二（MagicHub）
+
+语言：zh · 任务：语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [magichub_zh_read_keyword_spotting_2@magichub-20211213](../../catalog/magichub_read.yaml#L224) | 6.8 | 已登记 | 没有 |
+
+- `magichub_zh_read_keyword_spotting_2@magichub-20211213`：MagicHub 开源的 ASR-SCKwsptSC 普通话小型唤醒词朗读语料：37 人（女 24 男 13）用麦克风按快、中、慢三种语速读唤醒词，48 kHz，共 11,030 句（包名 Mandarin_Chinese_Scripted_Speech_Corpus(small-footprint_keyword） .zip，本地改为 ASCII 文件名），室内录制。每句一个 WAV，UTTRANSINFO/UTTERANCEINFO.txt 给出人工转写，SPKINFO.txt 记录说话人性别、年龄、 籍贯和设备。属照稿朗读。许可 CC BY-NC-ND 4.0（Magic Data 开源许可，非商用、不得改编），README 另写明未经许可不得再分发
+
+### magichub_zh_telephony_conversation
+
+普通话话题电话对话 8 kHz（MagicHub）
+
+语言：zh · 任务：语音识别、带说话人标注的语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [magichub_zh_telephony_conversation@magichub-20221121](../../catalog/magichub_conversation.yaml#L327) | 5.1 | 已登记 | 没有 |
+
+- `magichub_zh_telephony_conversation@magichub-20221121`：MagicHub 开源的 ASR-CTeleCSC 普通话电话对话：围绕指定话题的通话 15 个文件、5.09 小时，8 kHz 单声道。逐句人工转写带起止时间、说话人和性别，标注 [*] 听不清、 + 重叠、[LAUGHTER]、[SONANT]、[MUSIC]、[ENS] 等。许可 CC BY-NC-ND 4.0（Magic Data 开源许可，非商用、不得改编），README 另写明未经许可不得再分发
+
+### magichub_zh_tts_customer_service
+
+普通话客服场景女声 TTS 录音（MagicHub）
+
+语言：zh · 任务：语音识别、语音合成
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [magichub_zh_tts_customer_service@magichub-20210319](../../catalog/magichub_read.yaml#L1039) | 0.4 | 已登记 | 没有 |
+
+- `magichub_zh_tts_customer_service@magichub-20210319`：MagicHub 开源的 TTS-SCCusSerFSC：一位 22 岁女性在录音棚（Neumann U87、Neve 1073、RME Fireface）读金融、旅游、教育、保险和通用五类客服话术 250 句， 48 kHz 单声道，0.38 小时；ProsodyLabeling 下按领域给出带韵律分级的文本和拼音（英文词给音素）。许可 CC BY-NC-ND 4.0（Magic Data 开源许可， 非商用、不得改编）
+
+### magichub_zh_tts_daily_use
+
+普通话女声 TTS 录音电脑手机同录（MagicHub）
+
+语言：zh · 任务：语音识别、语音合成
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [magichub_zh_tts_daily_use@magichub-20211213](../../catalog/magichub_read.yaml#L1095) | 2.3 | 已登记 | 没有 |
+
+- `magichub_zh_tts_daily_use@magichub-20211213`：MagicHub 开源的 TTS-SCDuFSC：6 位女性（F001–F006）在录音棚各读 200 句日常句子，每句同时用电脑和手机录制（Wave-PC、Wave-mobile），共 1,200 句 × 2 路 = 2,400 个 48 kHz 单声道 WAV、 2.26 小时（每路约 1.13 小时）；Proofreading 下给出带韵律分级的文本和拼音。许可 CC BY-NC-ND 4.0（Magic Data 开源许可，非商用、不得改编）
+
+### magichub_zh_web_meeting
+
+普通话网络会议 8 kHz（MagicHub）
+
+语言：zh · 任务：语音识别、带说话人标注的语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [magichub_zh_web_meeting@magichub-20210608](../../catalog/magichub_conversation.yaml#L270) | 5.2 | 已登记 | 没有 |
+
+- `magichub_zh_web_meeting@magichub-20210608`：MagicHub 开源的 ASR-CCMeetingSC：笔记本与手机之间的普通话网络会议录音 10 段、5.20 小时，8 kHz 单声道（文件名带会议人数和设备，如 2P_lenovo_iphonexr） 。逐句人工转写带起止时间、说话人和性别，标注 [*] 听不清、+ 重叠、[LAUGHTER]、[SONANT]、[MUSIC]、[ENS] 等。许可 CC BY-NC-ND 4.0（Magic Data 开源许可， 非商用、不得改编），README 另写明未经许可不得再分发
+
+### magichub_zhengzhou_dialect_conversation
+
+郑州话双人对话分轨（MagicHub）
+
+语言：zh · 任务：语音识别、带说话人标注的语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [magichub_zhengzhou_dialect_conversation@magichub-20210608](../../catalog/magichub_conversation.yaml#L794) | 2.0 | 已登记 | 没有 |
+
+- `magichub_zhengzhou_dialect_conversation@magichub-20210608`：MagicHub 开源的 ASR-CZDiaCSC 郑州话对话语料：同一对说话人（男女各 1）围绕话题对话 6 段，室内手机录制，每人一条独立音轨（16 kHz 单声道 WAV）。逐句人工转写带起止时间、 说话人和性别，标注 [*] 听不清、+ 重叠、[LAUGHTER]、[SONANT]、[MUSIC]、[ENS] 等，SPKINFO.txt 记录说话人信息。许可 CC BY-NC-ND 4.0（Magic Data 开源许可， 非商用、不得改编），README 另写明未经许可不得再分发
+
+### magichub_zhengzhou_dialect_read
+
+郑州话日常句子朗读（MagicHub）
+
+语言：zh · 任务：语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [magichub_zhengzhou_dialect_read@magichub-20210608](../../catalog/magichub_read.yaml#L497) | 5.0 | 已登记 | 没有 |
+
+- `magichub_zhengzhou_dialect_read@magichub-20210608`：MagicHub 开源的 ASR-SCZDiaDuSC 郑州话日常句子朗读语料：10 人（男女各 5）用手机读日常句子，共 5,132 句，室内录制。每句一个 WAV，UTTRANSINFO/UTTERANCEINFO.txt 给出人工转写， SPKINFO.txt 记录说话人性别、年龄、籍贯和设备。属照稿朗读。许可 CC BY-NC-ND 4.0（Magic Data 开源许可，非商用、不得改编），README 另写明未经许可不得再分发
 
 ### mdcc
 
@@ -2163,6 +2619,18 @@ RealMAN 远场中文转写训练数据
 | [seniortalk@hf-d1ddfa691c4b](../../catalog/seniortalk.yaml#L1) | 55.5 | 已登记 | 没有 |
 
 - `seniortalk@hf-d1ddfa691c4b`：智源研究院与南开大学发布的超高龄老人中文对话语料：202 位 75–85 岁老人（来自 16 个省份，男女约 7:13），两两自由对话， 手机在安静室内录制，110 段、55.5 小时，16 kHz，以双声道 WAV 内嵌在 Parquet 中。dialogue_data 每段的 text 是逐行 TSV： 起止时间、说话人编号、性别、省份、口音轻重、转写，带 [NOISE]、[SONANT] 等事件标记，重叠处用 [+]…[+] 标出，可用于说话人日志 和带说话人的转写；少数说话人编号格式不规范（如 38、035搁），读取时要规整成三位数。sentence_data 是按句切出的 ASR 子集 （37.8 小时，60,029 句，平均 2.3 秒），音频取自同一批对话录音，但说话人划分和对话子集不同：抽查不少于 8 字的句子， sentence_test 里 2,735/3,287 句出现在 dialogue_train 的转写中，sentence_train 里 2,769/25,221 句出现在 dialogue_test 中， 两套划分不能混用。仓库根目录另有一个 0 字节的 test 空文件。CC BY-NC-SA 4.0，仅限学术和非商业研究，发布方条款还要求 不得再分发、参与者要求删除时须配合删除
+
+### shalcas22a
+
+普通话高保真朗读口令短词长句（SHALCAS22A）
+
+语言：zh · 任务：语音识别、声纹验证
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [shalcas22a@openslr-138](../../catalog/shalcas22a.yaml#L1) | 20.0 | 已登记 | 没有 |
+
+- `shalcas22a@openslr-138`：中科院声学所上海声学实验室与无锡三度智能 2022 年发布的普通话语料 SHALCAS22A：60 人在安静环境用高保真麦克风录制，每人 243 句，共 14,580 句、19.99 小时， 44.1 kHz 单声道 WAV。内容是数字口令（按不同分组读出）、中文短词和长句，content.txt 给出每个内容编号对应的文本，filename_info.txt 说明文件名各字段。 作者定位是文本相关/无关的声纹验证，也可用于朗读 ASR。release_date 取 OpenSLR 归档的 Last-Modified。CC BY-NC-ND 4.0
 
 ### smiip_nv
 
@@ -3162,6 +3630,18 @@ TS 在线混合用的相近说话人查表
 
 - `lookalike_table@v1-20261108`：每条注册音频在干扰人片段池里余弦最高的 32 个片段，供 open-audio-llm 在线 TS 混合挑"声音相近的干扰人"（训练配置的 lookalike_table，按文件路径引用，所以文件留在 /workspace/data/lookalike/v1-20261108/ 原处）。注册音频来自 librimix@960-current-audio-record-20260910-punc-20261102 与 aishellmix@pack3-current-audio-record-20260910-punc-20261102 的 train_1spk；候选来自 ts_interference_pool@v3-20261018 的 en / zh 划分（干扰人片段池）。嵌入用 WeSpeaker ECAPA-TDNN512-LM（ONNX，TS 评测集挑相近负样本用的同一模型），每段最多取前 6 秒；余弦 ≥ 0.75 的候选多半是同一人，跳过，避免目标缺席的混合被标错。构建脚本 open-audio-llm scripts/build_lookalike_table.py，读取代码 open_audio_llm.data.lookalike。2026-11-08 构建，2026-11-28 补登记；同目录 SHA256SUMS 与登记的 sha256 一致
 - `lookalike_table@v2-samecorpus-20261108`：每条注册音频在同一语料其他说话人里余弦最高的 32 个片段，供 open-audio-llm 在线 TS 混合挑"声音相近的干扰人"（训练配置的 lookalike_table，按文件路径引用，所以文件留在 /workspace/data/lookalike/v2-samecorpus-20261108/ 原处）。注册音频来自 librimix@960-current-audio-record-20260910-punc-20261102 与 aishellmix@pack3-current-audio-record-20260910-punc-20261102 的 train_1spk；候选来自 同一语料本身（librimix / aishellmix train_1spk 的其他说话人，说话人按 `^([^_-]+)` 取）。嵌入用 WeSpeaker ECAPA-TDNN512-LM（ONNX，TS 评测集挑相近负样本用的同一模型），每段最多取前 6 秒；余弦 ≥ 0.75 的候选多半是同一人，跳过，避免目标缺席的混合被标错。构建脚本 open-audio-llm scripts/build_lookalike_table.py，读取代码 open_audio_llm.data.lookalike。2026-11-08 构建，2026-11-28 补登记；同目录 SHA256SUMS 与登记的 sha256 一致
+
+### magichub_zh_en_codemix_conversation
+
+中英混说双人自然对话分轨（MagicHub）
+
+语言：en、zh · 任务：语音识别、语码转换语音识别、带说话人标注的语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [magichub_zh_en_codemix_conversation@magichub-20220926](../../catalog/magichub_conversation.yaml#L1) | 11.5 | 已登记 | 没有 |
+
+- `magichub_zh_en_codemix_conversation@magichub-20220926`：Magic Data 在 MagicHub 开源的中英混说自然对话语料 ASR-SECoMiCSC：10 位 21–25 岁说话人（女 6 男 4）两两在室内用手机自由聊天，普通话夹英语词和短语， 每人一条独立音轨（16 kHz 单声道 WAV）。官方把全量约 22.5 小时分成 DEV（ASR-DevCECoMiCSC，12 段对话）和 TEST（9 段）两次发布，这里两部分都收：dev 6.32 小时对话（24 条音轨 12.44 h） 、test 5.20 小时对话（18 条音轨 10.10 h）。逐句人工转写带起止时间、说话人和性别，标注 [*] 听不清、+ 重叠、[LAUGHTER]、[SONANT]、[MUSIC]、 [ENS] 等，SPKINFO.txt 记录说话人信息。官方称词正确率 99% 以上。许可 CC BY-NC-ND 4.0（Magic Data 开源许可，非商用、不得改编）。 页面推荐用途为 ASR、对话机器人、TTS 和低资源研究
 
 ### mediaspeech
 
@@ -5253,6 +5733,102 @@ LibriVox 西语有声书
 
 - `magicdata_ja_conversation@hf-fb1c2d9cc879`：MagicData 日语双工对话数据的开源样本（MagicHub 上名为 Japanese Duplex Conversation Training Dataset）：10 段两人用 iPhone 在室内自由对话， 每段约 26–35 分钟，每人一条独立音轨（16 kHz 单声道 WAV），话题有媒体、性格、体育、人际关系、娱乐、教育、艺术等。 逐句人工转写带起止时间，共 7,508 句，标出 [+] 重叠、[LAUGHTER]、[SONANT]、[ENS] 噪声、[PII] 等。10 位说话人 20–40 岁，女 6 男 4， 来自东京、大阪、丰中、广岛、长崎等地。HF 卡片 YAML 写 apache-2.0，但正文限定仅供学术研究、不得商用，README.txt 还写明未经许可不得再分发， 以更严的条款为准
 
+### magichub_ar_egyptian_conversation
+
+埃及阿语双人对话分轨（MagicHub）
+
+语言：ar · 任务：语音识别、带说话人标注的语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [magichub_ar_egyptian_conversation@magichub-20210813](../../catalog/magichub_conversation.yaml#L1152) | 2.6 | 已登记 | 没有 |
+
+- `magichub_ar_egyptian_conversation@magichub-20210813`：MagicHub 开源的 ASR-EgArbCSC 埃及阿拉伯语对话语料：2 对说话人（男女各 2）围绕话题对话 8 段，室内手机录制，每人一条独立音轨（16 kHz 单声道 WAV）。逐句人工转写带起止时间、 说话人和性别，标注 [*] 听不清、+ 重叠、[LAUGHTER]、[SONANT]、[MUSIC]、[ENS] 等，SPKINFO.txt 记录说话人信息。许可 CC BY-NC-ND 4.0（Magic Data 开源许可， 非商用、不得改编），README 另写明未经许可不得再分发
+
+### magichub_ar_yemeni_conversation
+
+也门阿语双人对话分轨（MagicHub）
+
+语言：ar · 任务：语音识别、带说话人标注的语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [magichub_ar_yemeni_conversation@magichub-20210323](../../catalog/magichub_conversation.yaml#L1092) | 5.4 | 已登记 | 没有 |
+
+- `magichub_ar_yemeni_conversation@magichub-20210323`：MagicHub 开源的 ASR-YeArCSC 也门阿拉伯语对话语料：5 对说话人（男女各 5）围绕话题对话 15 段，室内手机录制，每人一条独立音轨（16 kHz 单声道 WAV）。逐句人工转写带起止时间、 说话人和性别，标注 [*] 听不清、+ 重叠、[LAUGHTER]、[SONANT]、[MUSIC]、[ENS] 等，SPKINFO.txt 记录说话人信息。许可 CC BY-NC-ND 4.0（Magic Data 开源许可， 非商用、不得改编），README 另写明未经许可不得再分发
+
+### magichub_es_conversation
+
+西班牙本土西语双人对话（MagicHub）
+
+语言：es · 任务：语音识别、带说话人标注的语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [magichub_es_conversation@magichub-20210319](../../catalog/magichub_conversation.yaml#L1034) | 5.9 | 已登记 | 没有 |
+
+- `magichub_es_conversation@magichub-20210319`：MagicHub 开源的 ASR-SpCSC 西班牙本土西语对话语料：4 对说话人（男女各 4）围绕话题对话 17 段，两人在同一个单声道文件里，室内手机录制（16 kHz 单声道 WAV） 。逐句人工转写带起止时间、说话人和性别，标注 [*] 听不清、+ 重叠、[LAUGHTER]、[SONANT]、[MUSIC]、[ENS] 等，SPKINFO.txt 记录说话人信息。许可 CC BY-NC-ND 4.0（Magic Data 开源许可， 非商用、不得改编），README 另写明未经许可不得再分发
+
+### magichub_es_duplex_conversation
+
+西语双工自然对话分轨（MagicHub）
+
+语言：es · 任务：语音识别、带说话人标注的语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [magichub_es_duplex_conversation@magichub-20261014](../../catalog/magichub_conversation.yaml#L1272) | 5.4 | 已登记 | 没有 |
+
+- `magichub_es_duplex_conversation@magichub-20261014`：Magic Data 2026-10 在 MagicHub 开源的 MAGICDATA-DUPLEX-SPANISH 双工对话训练样本（包名 Spanish_Spontaneous_Speech_Corpus.zip） ：20 位说话人（女 12 男 8）自由对话 14 段，手机室内录制，每人一条独立音轨（16 kHz 单声道 WAV），保留打断、重叠、附和与迟疑，面向全双工对话模型。逐句人工转写带起止时间、 说话人和性别，标注 [*] 听不清、+ 重叠、[LAUGHTER]、[SONANT]、[MUSIC]、[ENS] 等，SPKINFO.txt 记录说话人信息。许可 CC BY-NC-ND 4.0（Magic Data 开源许可， 非商用、不得改编），README 另写明未经许可不得再分发
+
+### magichub_es_latam_read
+
+拉美西语日常句子朗读（MagicHub）
+
+语言：es · 任务：语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [magichub_es_latam_read@magichub-20210319](../../catalog/magichub_read.yaml#L715) | 4.1 | 已登记 | 没有 |
+
+- `magichub_es_latam_read@magichub-20210319`：MagicHub 开源的 ASR-SASpDuSC 拉美西语日常句子朗读语料：10 人（男女各 5）用手机读日常句子，共 5,159 句，室内录制。每句一个 WAV，UTTRANSINFO/UTTERANCEINFO.txt 给出人工转写， SPKINFO.txt 记录说话人性别、年龄、籍贯和设备。属照稿朗读。许可 CC BY-NC-ND 4.0（Magic Data 开源许可，非商用、不得改编），README 另写明未经许可不得再分发
+
+### magichub_id_conversation
+
+印尼语双人对话分轨（MagicHub）
+
+语言：id · 任务：语音识别、带说话人标注的语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [magichub_id_conversation@magichub-20210514](../../catalog/magichub_conversation.yaml#L1212) | 2.5 | 已登记 | 没有 |
+
+- `magichub_id_conversation@magichub-20210514`：MagicHub 开源的 ASR-IndoCSC 印尼语对话语料：2 对说话人（男女各 2）围绕话题对话 7 段，室内手机录制，每人一条独立音轨（16 kHz 单声道 WAV）。逐句人工转写带起止时间、 说话人和性别，标注 [*] 听不清、+ 重叠、[LAUGHTER]、[SONANT]、[MUSIC]、[ENS] 等，SPKINFO.txt 记录说话人信息。许可 CC BY-NC-ND 4.0（Magic Data 开源许可， 非商用、不得改编），README 另写明未经许可不得再分发
+
+### magichub_id_read
+
+印尼语日常句子朗读（MagicHub）
+
+语言：id · 任务：语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [magichub_id_read@magichub-20210319](../../catalog/magichub_read.yaml#L931) | 3.6 | 已登记 | 没有 |
+
+- `magichub_id_read@magichub-20210319`：MagicHub 开源的 ASR-SIndoDuSC 印尼语日常句子朗读语料：10 人（男女各 5）用手机读日常句子，共 3,296 句，室内录制。每句一个 WAV，UTTRANSINFO/UTTERANCEINFO.txt 给出人工转写， SPKINFO.txt 记录说话人性别、年龄、籍贯和设备。属照稿朗读。许可 CC BY-NC-ND 4.0（Magic Data 开源许可，非商用、不得改编），README 另写明未经许可不得再分发
+
+### magichub_ja_read
+
+日语日常句子朗读（MagicHub）
+
+语言：ja · 任务：语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [magichub_ja_read@magichub-20210319](../../catalog/magichub_read.yaml#L769) | 18.8 | 已登记 | 没有 |
+
+- `magichub_ja_read@magichub-20210319`：MagicHub 开源的 ASR-SJapDuSC 日语日常句子朗读语料：37 人（女 19 男 18）用手机读日常句子，共 17,372 句，室内录制。每句一个 WAV，UTTRANSINFO/UTTERANCEINFO.txt 给出人工转写， SPKINFO.txt 记录说话人性别、年龄、籍贯和设备。属照稿朗读。许可 CC BY-NC-ND 4.0（Magic Data 开源许可，非商用、不得改编），README 另写明未经许可不得再分发
+
 ### magichub_ko_conversation
 
 韩语双人手机话题对话（MagicHub ASR-KCSC）
@@ -5264,6 +5840,66 @@ LibriVox 西语有声书
 | [magichub_ko_conversation@hf-364fb908b14b](../../catalog/magicdata_ja_ko_conversation.yaml#L61) | 5.4 | 已登记 | 没有 |
 
 - `magichub_ko_conversation@hf-364fb908b14b`：MagicData 在 MagicHub 开源的 ASR-KCSC 韩语对话语料：7 对说话人围绕指定话题在室内用手机（Galaxy S4、Note4、iPhone 等）对话，共 22 段、5.37 小时， 每段一个单声道文件（16 kHz WAV），逐句人工转写带起止时间和说话人，共 4,642 句。14 位说话人 22–39 岁，男 10 女 4，13 人来自首尔、1 人来自大邱， SPKINFO.txt 记录性别、年龄、地区和设备。卡片限定仅供学术研究、不得商用
+
+### magichub_ko_duplex_conversation
+
+韩语双工自然对话分轨（MagicHub）
+
+语言：ko · 任务：语音识别、带说话人标注的语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [magichub_ko_duplex_conversation@magichub-20261014](../../catalog/magichub_conversation.yaml#L1333) | 5.4 | 已登记 | 没有 |
+
+- `magichub_ko_duplex_conversation@magichub-20261014`：Magic Data 2026-10 在 MagicHub 开源的 MAGICDATA-DUPLEX-KOREAN 双工对话训练样本（包名 Korean_Spontaneous_Speech_Corpus.zip） ：22 位说话人（女 14 男 8）自由对话 12 段，手机室内录制，每人一条独立音轨（16 kHz 单声道 WAV），保留打断、重叠、附和与迟疑，面向全双工对话模型。逐句人工转写带起止时间、 说话人和性别，标注 [*] 听不清、+ 重叠、[LAUGHTER]、[SONANT]、[MUSIC]、[ENS] 等，SPKINFO.txt 记录说话人信息。许可 CC BY-NC-ND 4.0（Magic Data 开源许可， 非商用、不得改编），README 另写明未经许可不得再分发
+
+### magichub_ko_read
+
+韩语日常句子朗读（MagicHub）
+
+语言：ko · 任务：语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [magichub_ko_read@magichub-20210319](../../catalog/magichub_read.yaml#L823) | 3.9 | 已登记 | 没有 |
+
+- `magichub_ko_read@magichub-20210319`：MagicHub 开源的 ASR-SKDuSC 韩语日常句子朗读语料：10 人（男女各 5）用手机读日常句子，共 5,240 句，室内录制。每句一个 WAV，UTTRANSINFO/UTTERANCEINFO.txt 给出人工转写， SPKINFO.txt 记录说话人性别、年龄、籍贯和设备。属照稿朗读。许可 CC BY-NC-ND 4.0（Magic Data 开源许可，非商用、不得改编），README 另写明未经许可不得再分发
+
+### magichub_pt_br_conversation
+
+巴西葡语双人对话分轨（MagicHub）
+
+语言：pt · 任务：语音识别、带说话人标注的语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [magichub_pt_br_conversation@magichub-20210319](../../catalog/magichub_conversation.yaml#L974) | 5.5 | 已登记 | 没有 |
+
+- `magichub_pt_br_conversation@magichub-20210319`：MagicHub 开源的 ASR-BPCSC 巴西葡语对话语料：5 对说话人（女 6 男 4）围绕话题对话 15 段，室内手机录制，每人一条独立音轨（16 kHz 单声道 WAV）。逐句人工转写带起止时间、 说话人和性别，标注 [*] 听不清、+ 重叠、[LAUGHTER]、[SONANT]、[MUSIC]、[ENS] 等，SPKINFO.txt 记录说话人信息。许可 CC BY-NC-ND 4.0（Magic Data 开源许可， 非商用、不得改编），README 另写明未经许可不得再分发
+
+### magichub_ru_read
+
+俄语日常句子朗读（MagicHub）
+
+语言：ru · 任务：语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [magichub_ru_read@magichub-20210709](../../catalog/magichub_read.yaml#L985) | 7.0 | 已登记 | 没有 |
+
+- `magichub_ru_read@magichub-20210709`：MagicHub 开源的 ASR-SRusDuSC 俄语日常句子朗读语料：10 人（男女各 5）用手机读日常句子和指令，共 3,842 句，室内录制。每句一个 WAV，UTTRANSINFO/UTTERANCEINFO.txt 给出人工转写， SPKINFO.txt 记录说话人性别、年龄、籍贯和设备。属照稿朗读。许可 CC BY-NC-ND 4.0（Magic Data 开源许可，非商用、不得改编），README 另写明未经许可不得再分发
+
+### magichub_th_read
+
+泰语日常句子朗读（MagicHub）
+
+语言：th · 任务：语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [magichub_th_read@magichub-20210319](../../catalog/magichub_read.yaml#L877) | 4.9 | 已登记 | 没有 |
+
+- `magichub_th_read@magichub-20210319`：MagicHub 开源的 ASR-STiDuSC 泰语日常句子朗读语料：10 人（男女各 5）用手机读日常句子，共 5,431 句，室内录制。每句一个 WAV，UTTRANSINFO/UTTERANCEINFO.txt 给出人工转写， SPKINFO.txt 记录说话人性别、年龄、籍贯和设备。属照稿朗读。许可 CC BY-NC-ND 4.0（Magic Data 开源许可，非商用、不得改编），README 另写明未经许可不得再分发
 
 ### masc
 

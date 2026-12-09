@@ -1,0 +1,56 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: shalcas22a
+  version: openslr-138
+  languages:
+    - zh
+  tasks:
+    - asr
+    - speaker_verification
+  aliases:
+    - slr138
+  artifacts:
+    - name: source
+      kind: source-archive
+      root_alias: shalcas22a
+      relative_path: source/openslr-138/SHALCAS22A.tgz
+      expected_bytes: 3972239860
+      sha256: b30de78389d3595186a2a01291183b0843acb318c74f8e56e301aa80ac48e297
+      metadata:
+        url: https://openslr.trmal.net/resources/138/SHALCAS22A.tgz
+    - name: download_state
+      kind: dataset-state
+      root_alias: shalcas22a
+      relative_path: versions/openslr-138/download_state/state.json
+      expected_bytes: 861
+      sha256: 3e27c6966097cd0bacb8eef8480b4403abe01d8bc37c69f81bf9a17e3b15907d
+  splits:
+    all:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 14580
+        speakers: 60
+        duration_hours: 19.9859
+        duration_basis: 'soundfile header duration of all 14,580 WAV members of SHALCAS22A.tgz (none undecodable); gzip/tar stream read end to end'
+        sample_formats:
+          1ch/44100Hz/PCM_16: 14580
+  provenance:
+    summary: 普通话高保真朗读口令短词长句（SHALCAS22A）
+    source: OpenSLR
+    source_id: SLR138
+    url: https://www.openslr.org/138/
+    download_mirror: https://openslr.trmal.net (through the configured proxy)
+    release_date: '2023-04-06'
+    license:
+      - cc-by-nc-nd-4.0
+    description: >-
+      中科院声学所上海声学实验室与无锡三度智能 2022 年发布的普通话语料 SHALCAS22A：60 人在安静环境用高保真麦克风录制，每人 243 句，共 14,580 句、19.99 小时，
+      44.1 kHz 单声道 WAV。内容是数字口令（按不同分组读出）、中文短词和长句，content.txt 给出每个内容编号对应的文本，filename_info.txt 说明文件名各字段。
+      作者定位是文本相关/无关的声纹验证，也可用于朗读 ASR。release_date 取 OpenSLR 归档的 Last-Modified。CC BY-NC-ND 4.0。
+    download_scope: SHALCAS22A.tgz of OpenSLR 138 (the only archive)
+    expected_download_files: 1
+    expected_download_bytes: 3972239860
+    integrity: verified
+    integrity_method: gzip/tar stream read end to end with every WAV header decoded; sha256 computed locally because OpenSLR publishes no checksum
+    local_scan_date: '2026-12-08'

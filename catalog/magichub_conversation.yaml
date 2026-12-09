@@ -1,0 +1,1450 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: magichub_zh_en_codemix_conversation
+  version: magichub-20220926
+  languages:
+    - zh
+    - en
+  tasks:
+    - asr
+    - code_switch_asr
+    - speaker_attributed_asr
+  aliases:
+    - asr-secomicsc
+    - asr-devcecomicsc
+  artifacts:
+    - name: test
+      kind: source-archive
+      root_alias: magichub_zh_en_codemix_conversation
+      relative_path: source/magichub-20220926/test.zip
+      expected_bytes: 607625059
+      sha256: 0fe98cf4b720f4cd396e1b60bc13ed1f5d8ab24df071e5bd6f2376e9b2271d32
+      metadata:
+        url: 'https://freedata.oss-cn-beijing.aliyuncs.com/Competition/202209/test.zip'
+    - name: dev
+      kind: source-archive
+      root_alias: magichub_zh_en_codemix_conversation
+      relative_path: source/magichub-20220926/development.zip
+      expected_bytes: 749974815
+      sha256: 3f830f3fa3fc99fa9657d0d65d1c4c884e071c37d2c31da200d1bc54f7154083
+      metadata:
+        url: 'https://freedata.oss-cn-beijing.aliyuncs.com/Competition/202209/development.zip'
+    - name: download_state
+      kind: dataset-state
+      root_alias: magichub_zh_en_codemix_conversation
+      relative_path: versions/magichub-20220926/download_state/state.json
+      expected_bytes: 1133
+      sha256: 54e7bc6be07330d073bb5b82a956c2c1a18a7589fe2d03049c8970ba103b1fd2
+  splits:
+    dev:
+      artifacts:
+        source:
+          - dev
+      statistics:
+        count: 12
+        tracks: 24
+        speakers: 10
+        duration_hours: 6.3205
+        duration_basis: 'soundfile header duration of each conversation counted once (longest of its per-speaker WAV tracks); 24 tracks hold 12.44 h of audio; zip CRC verified'
+        track_hours: 12.4395
+        segments: 8824
+        segment_hours: 5.2713
+        sample_formats:
+          1ch/16000Hz/PCM_16: 24
+    test:
+      artifacts:
+        source:
+          - test
+      statistics:
+        count: 9
+        tracks: 18
+        speakers: 10
+        duration_hours: 5.197
+        duration_basis: 'soundfile header duration of each conversation counted once (longest of its per-speaker WAV tracks); 18 tracks hold 10.10 h of audio; zip CRC verified'
+        track_hours: 10.0956
+        segments: 6889
+        segment_hours: 4.306
+        sample_formats:
+          1ch/16000Hz/PCM_16: 18
+  provenance:
+    summary: 中英混说双人自然对话分轨（MagicHub）
+    source: MagicHub
+    source_id: dev-set-of-chinese-english-code-mixing-conversational-speech-corpus,chinese-english-code-mixing-conversational-speech-corpus
+    url: https://magichub.com/datasets/dev-set-of-chinese-english-code-mixing-conversational-speech-corpus/
+    download_mirror: public object storage behind the MagicHub sign-in page (link obtained by the user while signed in)
+    release_date: '2022-09-26'
+    license:
+      - cc-by-nc-nd-4.0
+    description: >-
+      Magic Data 在 MagicHub 开源的中英混说自然对话语料 ASR-SECoMiCSC：10 位 21–25 岁说话人（女 6 男 4）两两在室内用手机自由聊天，普通话夹英语词和短语，
+      每人一条独立音轨（16 kHz 单声道 WAV）。官方把全量约 22.5 小时分成 DEV（ASR-DevCECoMiCSC，12 段对话）和 TEST（9 段）两次发布，这里两部分都收：dev 6.32 小时对话（24 条音轨 12.44 h）
+      、test 5.20 小时对话（18 条音轨 10.10 h）。逐句人工转写带起止时间、说话人和性别，标注 [*] 听不清、+ 重叠、[LAUGHTER]、[SONANT]、[MUSIC]、
+      [ENS] 等，SPKINFO.txt 记录说话人信息。官方称词正确率 99% 以上。许可 CC BY-NC-ND 4.0（Magic Data 开源许可，非商用、不得改编）。
+      页面推荐用途为 ASR、对话机器人、TTS 和低资源研究。
+    download_scope: Complete zip as published on MagicHub (both DEV and TEST releases)
+    expected_download_files: 2
+    expected_download_bytes: 1357599874
+    integrity: verified
+    integrity_method: size matched the MagicHub download link and every zip member passed its CRC check; sha256 computed locally because MagicHub publishes no checksum
+    local_scan_date: '2026-12-08'
+- schema_version: dataset-catalog/2.0
+  dataset_id: magichub_zh_heavy_accent_conversation
+  version: magichub-20220801
+  languages:
+    - zh
+  tasks:
+    - asr
+    - speaker_attributed_asr
+  aliases:
+    - asr-cstrmacstcsc
+  artifacts:
+    - name: source
+      kind: source-archive
+      root_alias: magichub_zh_heavy_accent_conversation
+      relative_path: source/magichub-20220801/Mandarin_Heavy_Accent_Conversational_Speech_Corpus.zip
+      expected_bytes: 3521627218
+      sha256: 59d2fa818daf272bfe66523e7035a37bcb9c6bb7bccd1c59db5a3dc498eb8e37
+      metadata:
+        url: 'https://freedata.oss-cn-beijing.aliyuncs.com/magichub/Mandarin_Heavy_Accent_Conversational_Speech_Corpus.zip'
+    - name: download_state
+      kind: dataset-state
+      root_alias: magichub_zh_heavy_accent_conversation
+      relative_path: versions/magichub-20220801/download_state/state.json
+      expected_bytes: 1064
+      sha256: 8770bfd09a068b8dcb310671018dd00d5dac14ee8057cc184f4999903b8c03d4
+  splits:
+    all:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 102
+        tracks: 138
+        speakers: 41
+        duration_hours: 43.8747
+        duration_basis: 'soundfile header duration of each conversation counted once (longest of its per-speaker WAV tracks); 138 tracks hold 58.78 h of audio; zip CRC verified'
+        track_hours: 58.782
+        segments: 36509
+        segment_hours: 24.939
+        sample_formats:
+          1ch/16000Hz/PCM_16: 138
+  provenance:
+    summary: 重口音普通话双人对话分轨（MagicHub）
+    source: MagicHub
+    source_id: mandarin-heavy-accent-conversational-speech-corpus
+    url: https://magichub.com/datasets/mandarin-heavy-accent-conversational-speech-corpus/
+    download_mirror: public object storage behind the MagicHub sign-in page (link obtained by the user while signed in)
+    release_date: '2022-08-01'
+    license:
+      - cc-by-nc-nd-4.0
+    description: >-
+      MagicHub 开源的 ASR-CStrMAcstCSC 重口音普通话对话语料：41 位 16–42 岁说话人（男 20 女 21；籍贯四川 17、广东 13、河南 10、山西 1）两两在室内用手机对话，
+      每人一条独立音轨，共 138 条音轨、58.78 小时音频；按会话编号合并为 102 段、43.87 小时，其中 36 段两条音轨齐全。逐句人工转写带起止时间、说话人和性别，标注 [*] 听不清、
+      + 重叠、[LAUGHTER]、[SONANT]、[MUSIC]、[ENS] 等，SPKINFO.txt 记录说话人信息。许可 CC BY-NC-ND 4.0（Magic Data 开源许可，
+      非商用、不得改编），README 另写明未经许可不得再分发。
+    download_scope: Complete zip as published on MagicHub
+    expected_download_files: 1
+    expected_download_bytes: 3521627218
+    integrity: verified
+    integrity_method: size matched the MagicHub download link and every zip member passed its CRC check; sha256 computed locally because MagicHub publishes no checksum
+    local_scan_date: '2026-12-08'
+- schema_version: dataset-catalog/2.0
+  dataset_id: magichub_zh_conversation_multidevice
+  version: magichub-20210813
+  languages:
+    - zh
+  tasks:
+    - asr
+    - speaker_attributed_asr
+  aliases:
+    - asr-multideviccsc
+  artifacts:
+    - name: source
+      kind: source-archive
+      root_alias: magichub_zh_conversation_multidevice
+      relative_path: source/magichub-20210813/Mandarin_Chinese_Conversational_Speech_Corpus_Mutiple_Devices.zip
+      expected_bytes: 5779320040
+      sha256: 3caa648bf2fd49655a8cdfb2f8a125d118d027cff04f69c983e629026fbaf42c
+      metadata:
+        url: 'https://freedata.oss-cn-beijing.aliyuncs.com/magichub/Mandarin_Chinese_Conversational_Speech_Corpus_Mutiple_Devices.zip'
+    - name: download_state
+      kind: dataset-state
+      root_alias: magichub_zh_conversation_multidevice
+      relative_path: versions/magichub-20210813/download_state/state.json
+      expected_bytes: 1072
+      sha256: 9632f8a4e20c3544a5e1c56d73dabd62ec74cf57eda2ee2042815b475a54c697
+  splits:
+    all:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 60
+        tracks: 360
+        speakers: 60
+        duration_hours: 10.3853
+        duration_basis: 'soundfile header duration of each conversation counted once (longest of its 6 device recordings); all 360 WAV files hold 62.31 h of audio; zip CRC verified'
+        track_hours: 62.3101
+        segments: 15081
+        segment_hours: 9.6681
+        sample_formats:
+          1ch/16000Hz/PCM_16: 300
+          2ch/16000Hz/PCM_16: 60
+  provenance:
+    summary: 普通话话题对话六路多设备同录（MagicHub）
+    source: MagicHub
+    source_id: mandarin-chinese-conversational-speech-corpus-mutiple-devices
+    url: https://magichub.com/datasets/mandarin-chinese-conversational-speech-corpus-mutiple-devices/
+    download_mirror: public object storage behind the MagicHub sign-in page (link obtained by the user while signed in)
+    release_date: '2021-08-13'
+    license:
+      - cc-by-nc-nd-4.0
+    description: >-
+      MagicHub 开源的 ASR-MultiDeviCCSC：30 对说话人围绕指定话题对话，共 60 段、10.39 小时；每段同时用 6 路录：安卓手机、iPhone、录音笔、TESCOM 双声道，
+      以及两人各自的近讲音轨，共 360 个 WAV、62.31 小时音频。每人一个 Praat TextGrid 人工转写，共 15,081 个有文字的区间（9.67 h）；另附 MDT Data Collection.xls 记录采集信息。
+      适合做远近场、跨设备对比。许可 CC BY-NC-ND 4.0（Magic Data 开源许可，非商用、不得改编）。
+    download_scope: Complete zip as published on MagicHub
+    expected_download_files: 1
+    expected_download_bytes: 5779320040
+    integrity: verified
+    integrity_method: size matched the MagicHub download link and every zip member passed its CRC check; sha256 computed locally because MagicHub publishes no checksum
+    local_scan_date: '2026-12-08'
+- schema_version: dataset-catalog/2.0
+  dataset_id: magichub_zh_interview_conversation
+  version: magichub-20220825
+  languages:
+    - zh
+  tasks:
+    - asr
+    - speaker_attributed_asr
+  aliases:
+    - asr-cintervcsc
+  artifacts:
+    - name: source
+      kind: source-archive
+      root_alias: magichub_zh_interview_conversation
+      relative_path: source/magichub-20220825/interview_selfmedia_public_test.zip
+      expected_bytes: 817651677
+      sha256: aefbeef4d680d67c20be646b02a1431026525965887b2b5cb5006b9c3d8a448c
+      metadata:
+        url: 'https://freedata.oss-cn-beijing.aliyuncs.com/magichub/%E8%AE%BF%E8%B0%88%20%26%20%20%E8%87%AA%E5%AA%92%E4%BD%93%20public%E6%B5%8B%E8%AF%95%E9%9B%86.zip'
+        upstream_file_name: '访谈 &  自媒体 public测试集.zip'
+    - name: download_state
+      kind: dataset-state
+      root_alias: magichub_zh_interview_conversation
+      relative_path: versions/magichub-20220825/download_state/state.json
+      expected_bytes: 1057
+      sha256: 6f8b282c4ef7344b5b64ba0c5d5392f82125f62ff90594a3ff7502f80740aa78
+  splits:
+    all:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 26
+        duration_hours: 8.2652
+        duration_basis: 'soundfile header duration of all 26 WAV files (none undecodable); zip CRC verified'
+        segments: 7470
+        segment_hours: 7.2841
+        sample_formats:
+          1ch/16000Hz/PCM_16: 26
+  provenance:
+    summary: 普通话访谈与自媒体口播（MagicHub）
+    source: MagicHub
+    source_id: mandarin-chinese-conversational-speech-corpus-test-set
+    url: https://magichub.com/datasets/mandarin-chinese-conversational-speech-corpus-test-set/
+    download_mirror: public object storage behind the MagicHub sign-in page (link obtained by the user while signed in)
+    release_date: '2022-08-25'
+    license:
+      - cc-by-nc-nd-4.0
+    description: >-
+      MagicHub 开源的 ASR-CIntervCSC 普通话访谈与自媒体测试集（原包名“访谈 & 自媒体 public测试集.zip”，本地改为 ASCII 文件名）：访谈 7 段 4.23 小时、
+      自媒体 19 段 4.04 小时（文件名是 B 站视频 BV 号，内容如科普口播），共 26 段 8.27 小时，16 kHz 单声道。逐句人工转写带起止时间、说话人和性别，标注 [*] 听不清、
+      + 重叠、[LAUGHTER]、[SONANT]、[MUSIC]、[ENS] 等。许可 CC BY-NC-ND 4.0（Magic Data 开源许可，非商用、不得改编）
+      。
+    download_scope: Complete zip as published on MagicHub
+    expected_download_files: 1
+    expected_download_bytes: 817651677
+    integrity: verified
+    integrity_method: size matched the MagicHub download link and every zip member passed its CRC check; sha256 computed locally because MagicHub publishes no checksum
+    local_scan_date: '2026-12-08'
+- schema_version: dataset-catalog/2.0
+  dataset_id: magichub_zh_web_meeting
+  version: magichub-20210608
+  languages:
+    - zh
+  tasks:
+    - asr
+    - speaker_attributed_asr
+  aliases:
+    - asr-ccmeetingsc
+  artifacts:
+    - name: source
+      kind: source-archive
+      root_alias: magichub_zh_web_meeting
+      relative_path: source/magichub-20210608/Mandarin_Chinese_Conversational_Speech_Corpus_Web_Meeting.zip
+      expected_bytes: 212560800
+      sha256: d7eaeb0b50171d019b8484d044887df62beadd19e5bf84a8d89e39c945964c69
+      metadata:
+        url: 'https://freedata.oss-cn-beijing.aliyuncs.com/magichub/Mandarin_Chinese_Conversational_Speech_Corpus_Web_Meeting.zip'
+    - name: download_state
+      kind: dataset-state
+      root_alias: magichub_zh_web_meeting
+      relative_path: versions/magichub-20210608/download_state/state.json
+      expected_bytes: 1027
+      sha256: f340fed36f842409ecad3b67ef28a2fbf74ff95e389cd65e631a852cede5059b
+  splits:
+    all:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 10
+        duration_hours: 5.2044
+        duration_basis: 'soundfile header duration of all 10 WAV files (none undecodable); zip CRC verified'
+        segments: 5241
+        segment_hours: 3.4684
+        sample_formats:
+          1ch/8000Hz/PCM_16: 10
+  provenance:
+    summary: 普通话网络会议 8 kHz（MagicHub）
+    source: MagicHub
+    source_id: mandarin-chinese-conversational-speech-corpus-web-meeting
+    url: https://magichub.com/datasets/mandarin-chinese-conversational-speech-corpus-web-meeting/
+    download_mirror: public object storage behind the MagicHub sign-in page (link obtained by the user while signed in)
+    release_date: '2021-06-08'
+    license:
+      - cc-by-nc-nd-4.0
+    description: >-
+      MagicHub 开源的 ASR-CCMeetingSC：笔记本与手机之间的普通话网络会议录音 10 段、5.20 小时，8 kHz 单声道（文件名带会议人数和设备，如 2P_lenovo_iphonexr）
+      。逐句人工转写带起止时间、说话人和性别，标注 [*] 听不清、+ 重叠、[LAUGHTER]、[SONANT]、[MUSIC]、[ENS] 等。许可 CC BY-NC-ND 4.0（Magic Data 开源许可，
+      非商用、不得改编），README 另写明未经许可不得再分发。
+    download_scope: Complete zip as published on MagicHub
+    expected_download_files: 1
+    expected_download_bytes: 212560800
+    integrity: verified
+    integrity_method: size matched the MagicHub download link and every zip member passed its CRC check; sha256 computed locally because MagicHub publishes no checksum
+    local_scan_date: '2026-12-08'
+- schema_version: dataset-catalog/2.0
+  dataset_id: magichub_zh_telephony_conversation
+  version: magichub-20221121
+  languages:
+    - zh
+  tasks:
+    - asr
+    - speaker_attributed_asr
+  aliases:
+    - asr-ctelecsc
+  artifacts:
+    - name: source
+      kind: source-archive
+      root_alias: magichub_zh_telephony_conversation
+      relative_path: source/magichub-20221121/Mandarin_Chinese_Conversational_Speech_Corpus_Telephony.zip
+      expected_bytes: 201736517
+      sha256: 94fd6e16c05aa805160aec8537064be913aea7c3b1c4cef8ae4d3f537bfa0ea7
+      metadata:
+        url: 'https://freedata.oss-cn-beijing.aliyuncs.com/magichub/Mandarin_Chinese_Conversational_Speech_Corpus_Telephony.zip'
+    - name: download_state
+      kind: dataset-state
+      root_alias: magichub_zh_telephony_conversation
+      relative_path: versions/magichub-20221121/download_state/state.json
+      expected_bytes: 1058
+      sha256: 2e2c0def830afeeb591cc00c80c369771e6f470a88b8af43449620a647847483
+  splits:
+    all:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 15
+        duration_hours: 5.0938
+        duration_basis: 'soundfile header duration of all 15 WAV files (none undecodable); zip CRC verified'
+        segments: 4300
+        segment_hours: 3.9635
+        sample_formats:
+          1ch/8000Hz/PCM_16: 15
+  provenance:
+    summary: 普通话话题电话对话 8 kHz（MagicHub）
+    source: MagicHub
+    source_id: mandarin-chinese-conversational-speech-corpus-telephony
+    url: https://magichub.com/datasets/mandarin-chinese-conversational-speech-corpus-telephony/
+    download_mirror: public object storage behind the MagicHub sign-in page (link obtained by the user while signed in)
+    release_date: '2022-11-21'
+    license:
+      - cc-by-nc-nd-4.0
+    description: >-
+      MagicHub 开源的 ASR-CTeleCSC 普通话电话对话：围绕指定话题的通话 15 个文件、5.09 小时，8 kHz 单声道。逐句人工转写带起止时间、说话人和性别，标注 [*] 听不清、
+      + 重叠、[LAUGHTER]、[SONANT]、[MUSIC]、[ENS] 等。许可 CC BY-NC-ND 4.0（Magic Data 开源许可，非商用、不得改编），README 另写明未经许可不得再分发。
+    download_scope: Complete zip as published on MagicHub
+    expected_download_files: 1
+    expected_download_bytes: 201736517
+    integrity: verified
+    integrity_method: size matched the MagicHub download link and every zip member passed its CRC check; sha256 computed locally because MagicHub publishes no checksum
+    local_scan_date: '2026-12-08'
+- schema_version: dataset-catalog/2.0
+  dataset_id: magichub_zh_conversation
+  version: magichub-20211213
+  languages:
+    - zh
+  tasks:
+    - asr
+    - speaker_attributed_asr
+  aliases:
+    - asr-ccsc
+  artifacts:
+    - name: source
+      kind: source-archive
+      root_alias: magichub_zh_conversation
+      relative_path: source/magichub-20211213/Mandarin_Chinese_Conversational_Speech_Corpus.zip
+      expected_bytes: 353143006
+      sha256: 4527069006be6dd2a99c217139237887f6d5e3548b2dd068a1b4f22670f36e4f
+      metadata:
+        url: 'https://freedata.oss-cn-beijing.aliyuncs.com/magichub/Mandarin_Chinese_Conversational_Speech_Corpus.zip'
+    - name: download_state
+      kind: dataset-state
+      root_alias: magichub_zh_conversation
+      relative_path: versions/magichub-20211213/download_state/state.json
+      expected_bytes: 1018
+      sha256: c0a1cec493700e31786afa2b6c4a1233f95851f729482495dbb52836ded62fd9
+  splits:
+    all:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 30
+        duration_hours: 4.037
+        duration_basis: 'soundfile header duration of all 30 WAV files (none undecodable); zip CRC verified'
+        segments: 5054
+        segment_hours: 3.0216
+        sample_formats:
+          1ch/16000Hz/PCM_16: 30
+  provenance:
+    summary: 普通话面对面对话（MagicHub）
+    source: MagicHub
+    source_id: mandarin-chinese-conversational-speech-corpus
+    url: https://magichub.com/datasets/mandarin-chinese-conversational-speech-corpus/
+    download_mirror: public object storage behind the MagicHub sign-in page (link obtained by the user while signed in)
+    release_date: '2021-12-13'
+    license:
+      - cc-by-nc-nd-4.0
+    description: >-
+      MagicHub 开源的 ASR-CCSC 普通话面对面对话：手机在室内录制，30 个文件、4.04 小时，16 kHz 单声道（文件名 CTS-CN-F2F-日期）。逐句人工转写带起止时间、
+      说话人和性别，标注 [*] 听不清、+ 重叠、[LAUGHTER]、[SONANT]、[MUSIC]、[ENS] 等。许可 CC BY-NC-ND 4.0（Magic Data 开源许可，非商用、
+      不得改编）。
+    download_scope: Complete zip as published on MagicHub
+    expected_download_files: 1
+    expected_download_bytes: 353143006
+    integrity: verified
+    integrity_method: size matched the MagicHub download link and every zip member passed its CRC check; sha256 computed locally because MagicHub publishes no checksum
+    local_scan_date: '2026-12-08'
+- schema_version: dataset-catalog/2.0
+  dataset_id: magichub_tianjin_dialect_conversation
+  version: magichub-20211111
+  languages:
+    - zh
+  tasks:
+    - asr
+    - speaker_attributed_asr
+  aliases:
+    - asr-ctjdiacsc
+  artifacts:
+    - name: source
+      kind: source-archive
+      root_alias: magichub_tianjin_dialect_conversation
+      relative_path: source/magichub-20211111/Tianjin_Dialect_Conversational_Speech_Corpus.zip
+      expected_bytes: 500882827
+      sha256: 1f3680556153029de9ede2ed35590a0d2ba91ad47f23043bdf776f43d9c74c9b
+      metadata:
+        url: 'https://freedata.oss-cn-beijing.aliyuncs.com/magichub/Tianjin_Dialect_Conversational_Speech_Corpus.zip'
+    - name: download_state
+      kind: dataset-state
+      root_alias: magichub_tianjin_dialect_conversation
+      relative_path: versions/magichub-20211111/download_state/state.json
+      expected_bytes: 1058
+      sha256: 937ce85cabf688627848d82f3b0abb3619f95c8686f676737aaaaae615e9e64d
+  splits:
+    all:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 11
+        tracks: 22
+        speakers: 6
+        duration_hours: 3.9705
+        duration_basis: 'soundfile header duration of each conversation counted once (longest of its per-speaker WAV tracks); 22 tracks hold 7.94 h of audio; zip CRC verified'
+        track_hours: 7.9404
+        segments: 8727
+        segment_hours: 3.9377
+        sample_formats:
+          1ch/16000Hz/PCM_16: 22
+  provenance:
+    summary: 天津话双人对话分轨（MagicHub）
+    source: MagicHub
+    source_id: tianjin-dialect-conversational-speech-corpus-2
+    url: https://magichub.com/datasets/tianjin-dialect-conversational-speech-corpus-2/
+    download_mirror: public object storage behind the MagicHub sign-in page (link obtained by the user while signed in)
+    release_date: '2021-11-11'
+    license:
+      - cc-by-nc-nd-4.0
+    description: >-
+      MagicHub 开源的 ASR-CTjDiaCSC 天津话对话语料：3 对说话人（女 4 男 2）围绕话题对话 11 段，室内手机录制，每人一条独立音轨（16 kHz 单声道 WAV）。逐句人工转写带起止时间、
+      说话人和性别，标注 [*] 听不清、+ 重叠、[LAUGHTER]、[SONANT]、[MUSIC]、[ENS] 等，SPKINFO.txt 记录说话人信息。许可 CC BY-NC-ND 4.0（Magic Data 开源许可，
+      非商用、不得改编）。
+    download_scope: Complete zip as published on MagicHub
+    expected_download_files: 1
+    expected_download_bytes: 500882827
+    integrity: verified
+    integrity_method: size matched the MagicHub download link and every zip member passed its CRC check; sha256 computed locally because MagicHub publishes no checksum
+    local_scan_date: '2026-12-08'
+- schema_version: dataset-catalog/2.0
+  dataset_id: magichub_sichuan_dialect_conversation
+  version: magichub-20210319
+  languages:
+    - zh
+  tasks:
+    - asr
+    - speaker_attributed_asr
+  aliases:
+    - asr-csichdiacsc
+  artifacts:
+    - name: source
+      kind: source-archive
+      root_alias: magichub_sichuan_dialect_conversation
+      relative_path: source/magichub-20210319/Sichuan_Dialect_Conversational_Speech_Corpus.zip
+      expected_bytes: 447566111
+      sha256: 256ec3182cbe0110ba7c745169d5f233bfb6a38b203f1a33cff5b16535ecd369
+      metadata:
+        url: 'https://freedata.oss-cn-beijing.aliyuncs.com/magichub/Sichuan_Dialect_Conversational_Speech_Corpus.zip'
+    - name: download_state
+      kind: dataset-state
+      root_alias: magichub_sichuan_dialect_conversation
+      relative_path: versions/magichub-20210319/download_state/state.json
+      expected_bytes: 1056
+      sha256: 67982a5294ec2971b4e86b24fe415e180ab3a48303d5ea925ad117b94f0d2ffa
+  splits:
+    all:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 12
+        speakers: 24
+        duration_hours: 4.8882
+        duration_basis: 'soundfile header duration of all 12 WAV files (none undecodable); zip CRC verified'
+        segments: 5298
+        segment_hours: 4.2107
+        sample_formats:
+          1ch/16000Hz/PCM_16: 12
+  provenance:
+    summary: 四川话双人对话（MagicHub）
+    source: MagicHub
+    source_id: sichuan-dialect-conversational-speech-corpus
+    url: https://magichub.com/datasets/sichuan-dialect-conversational-speech-corpus/
+    download_mirror: public object storage behind the MagicHub sign-in page (link obtained by the user while signed in)
+    release_date: '2021-03-19'
+    license:
+      - cc-by-nc-nd-4.0
+    description: >-
+      MagicHub 开源的 ASR-CSichDiaCSC 四川话对话语料：12 对说话人（男 11 女 13）围绕话题对话 12 段，两人在同一个单声道文件里，室内手机录制（16 kHz 单声道 WAV）
+      。逐句人工转写带起止时间、说话人和性别，标注 [*] 听不清、+ 重叠、[LAUGHTER]、[SONANT]、[MUSIC]、[ENS] 等，SPKINFO.txt 记录说话人信息。许可 CC BY-NC-ND 4.0（Magic Data 开源许可，
+      非商用、不得改编），README 另写明未经许可不得再分发。
+    download_scope: Complete zip as published on MagicHub
+    expected_download_files: 1
+    expected_download_bytes: 447566111
+    integrity: verified
+    integrity_method: size matched the MagicHub download link and every zip member passed its CRC check; sha256 computed locally because MagicHub publishes no checksum
+    local_scan_date: '2026-12-08'
+- schema_version: dataset-catalog/2.0
+  dataset_id: magichub_cantonese_conversation
+  version: magichub-20210319
+  languages:
+    - yue
+  tasks:
+    - asr
+    - speaker_attributed_asr
+  aliases:
+    - asr-ccantcsc
+  artifacts:
+    - name: source
+      kind: source-archive
+      root_alias: magichub_cantonese_conversation
+      relative_path: source/magichub-20210319/Guangzhou_Cantonese_Conversational_Speech_Corpus.zip
+      expected_bytes: 396766129
+      sha256: fa2cdfb0ca55a28a9ee7193b58380cd9340749136c02633e924964cbf73bf6df
+      metadata:
+        url: 'https://freedata.oss-cn-beijing.aliyuncs.com/magichub/Guangzhou_Cantonese_Conversational_Speech_Corpus.zip'
+    - name: download_state
+      kind: dataset-state
+      root_alias: magichub_cantonese_conversation
+      relative_path: versions/magichub-20210319/download_state/state.json
+      expected_bytes: 1042
+      sha256: 9d1802f72eb5624f33a2e47feabaf58022d896dc6ea5cd2e696287f209bf0adb
+  splits:
+    all:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 10
+        speakers: 20
+        duration_hours: 4.417
+        duration_basis: 'soundfile header duration of all 10 WAV files (none undecodable); zip CRC verified'
+        segments: 4844
+        segment_hours: 3.8732
+        sample_formats:
+          1ch/16000Hz/PCM_16: 10
+  provenance:
+    summary: 广州粤语双人对话（MagicHub）
+    source: MagicHub
+    source_id: guangzhou-cantonese-conversational-speech-corpus
+    url: https://magichub.com/datasets/guangzhou-cantonese-conversational-speech-corpus/
+    download_mirror: public object storage behind the MagicHub sign-in page (link obtained by the user while signed in)
+    release_date: '2021-03-19'
+    license:
+      - cc-by-nc-nd-4.0
+    description: >-
+      MagicHub 开源的 ASR-CCantCSC 广州粤语对话语料：10 对说话人（男 14 女 6）围绕话题对话 10 段，两人在同一个单声道文件里，室内手机录制（16 kHz 单声道 WAV）
+      。逐句人工转写带起止时间、说话人和性别，标注 [*] 听不清、+ 重叠、[LAUGHTER]、[SONANT]、[MUSIC]、[ENS] 等，SPKINFO.txt 记录说话人信息。许可 CC BY-NC-ND 4.0（Magic Data 开源许可，
+      非商用、不得改编），README 另写明未经许可不得再分发。
+    download_scope: Complete zip as published on MagicHub
+    expected_download_files: 1
+    expected_download_bytes: 396766129
+    integrity: verified
+    integrity_method: size matched the MagicHub download link and every zip member passed its CRC check; sha256 computed locally because MagicHub publishes no checksum
+    local_scan_date: '2026-12-08'
+- schema_version: dataset-catalog/2.0
+  dataset_id: magichub_shanghai_dialect_conversation
+  version: magichub-20210319
+  languages:
+    - zh
+  tasks:
+    - asr
+    - speaker_attributed_asr
+  aliases:
+    - asr-cshhidiacsc
+  artifacts:
+    - name: source
+      kind: source-archive
+      root_alias: magichub_shanghai_dialect_conversation
+      relative_path: source/magichub-20210319/Shanghai_Dialect_Conversational_Speech_Corpus.zip
+      expected_bytes: 389581311
+      sha256: 197dece417e807ec098bef99be85d8c4b21861e5bdcee875fb5fe16ac3e8037a
+      metadata:
+        url: 'https://freedata.oss-cn-beijing.aliyuncs.com/magichub/Shanghai_Dialect_Conversational_Speech_Corpus.zip'
+    - name: download_state
+      kind: dataset-state
+      root_alias: magichub_shanghai_dialect_conversation
+      relative_path: versions/magichub-20210319/download_state/state.json
+      expected_bytes: 1060
+      sha256: e895bc66835f865165f07454d0678c5ecbfc088630b23f8b37b4f94c3151a6a2
+  splits:
+    all:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 10
+        speakers: 20
+        duration_hours: 4.3212
+        duration_basis: 'soundfile header duration of all 10 WAV files (none undecodable); zip CRC verified'
+        segments: 4476
+        segment_hours: 3.9334
+        sample_formats:
+          1ch/16000Hz/PCM_16: 10
+  provenance:
+    summary: 上海话双人对话（MagicHub）
+    source: MagicHub
+    source_id: shanghai-dialect-conversational-speech-corpus
+    url: https://magichub.com/datasets/shanghai-dialect-conversational-speech-corpus/
+    download_mirror: public object storage behind the MagicHub sign-in page (link obtained by the user while signed in)
+    release_date: '2021-03-19'
+    license:
+      - cc-by-nc-nd-4.0
+    description: >-
+      MagicHub 开源的 ASR-CShhiDiaCSC 上海话对话语料：10 对说话人（男 5 女 15）围绕话题对话 10 段，两人在同一个单声道文件里，室内手机录制（16 kHz 单声道 WAV）
+      。逐句人工转写带起止时间、说话人和性别，标注 [*] 听不清、+ 重叠、[LAUGHTER]、[SONANT]、[MUSIC]、[ENS] 等，SPKINFO.txt 记录说话人信息。许可 CC BY-NC-ND 4.0（Magic Data 开源许可，
+      非商用、不得改编），README 另写明未经许可不得再分发。
+    download_scope: Complete zip as published on MagicHub
+    expected_download_files: 1
+    expected_download_bytes: 389581311
+    integrity: verified
+    integrity_method: size matched the MagicHub download link and every zip member passed its CRC check; sha256 computed locally because MagicHub publishes no checksum
+    local_scan_date: '2026-12-08'
+- schema_version: dataset-catalog/2.0
+  dataset_id: magichub_changsha_dialect_conversation
+  version: magichub-20210813
+  languages:
+    - zh
+  tasks:
+    - asr
+    - speaker_attributed_asr
+  aliases:
+    - asr-cchshdiacsc
+  artifacts:
+    - name: source
+      kind: source-archive
+      root_alias: magichub_changsha_dialect_conversation
+      relative_path: source/magichub-20210813/Changsha_Dialect_Conversational_Speech_Corpus.zip
+      expected_bytes: 371675584
+      sha256: cdeb39dd31744341caa7c470b8fa963620a2ca9680816c3a131a58b26923ed75
+      metadata:
+        url: 'https://freedata.oss-cn-beijing.aliyuncs.com/magichub/Changsha_Dialect_Conversational_Speech_Corpus.zip'
+    - name: download_state
+      kind: dataset-state
+      root_alias: magichub_changsha_dialect_conversation
+      relative_path: versions/magichub-20210813/download_state/state.json
+      expected_bytes: 1060
+      sha256: 0bf396519c3d0833a5d88b888a2225504743479abe889e3ba8de9ea165a3be54
+  splits:
+    all:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 6
+        tracks: 12
+        speakers: 2
+        duration_hours: 2.0866
+        duration_basis: 'soundfile header duration of each conversation counted once (longest of its per-speaker WAV tracks); 12 tracks hold 4.17 h of audio; zip CRC verified'
+        track_hours: 4.1733
+        segments: 2237
+        segment_hours: 1.985
+        sample_formats:
+          1ch/16000Hz/PCM_16: 12
+  provenance:
+    summary: 长沙话双人对话分轨（MagicHub）
+    source: MagicHub
+    source_id: changsha-dialect-conversational-speech-corpus
+    url: https://magichub.com/datasets/changsha-dialect-conversational-speech-corpus/
+    download_mirror: public object storage behind the MagicHub sign-in page (link obtained by the user while signed in)
+    release_date: '2021-08-13'
+    license:
+      - cc-by-nc-nd-4.0
+    description: >-
+      MagicHub 开源的 ASR-CChshDiaCSC 长沙话对话语料：同一对说话人（男女各 1）围绕话题对话 6 段，室内手机录制，每人一条独立音轨（16 kHz 单声道 WAV）。逐句人工转写带起止时间、
+      说话人和性别，标注 [*] 听不清、+ 重叠、[LAUGHTER]、[SONANT]、[MUSIC]、[ENS] 等，SPKINFO.txt 记录说话人信息。许可 CC BY-NC-ND 4.0（Magic Data 开源许可，
+      非商用、不得改编），README 另写明未经许可不得再分发。
+    download_scope: Complete zip as published on MagicHub
+    expected_download_files: 1
+    expected_download_bytes: 371675584
+    integrity: verified
+    integrity_method: size matched the MagicHub download link and every zip member passed its CRC check; sha256 computed locally because MagicHub publishes no checksum
+    local_scan_date: '2026-12-08'
+- schema_version: dataset-catalog/2.0
+  dataset_id: magichub_nanchang_dialect_conversation
+  version: magichub-20210813
+  languages:
+    - zh
+  tasks:
+    - asr
+    - speaker_attributed_asr
+  aliases:
+    - asr-cnandiacsc
+  artifacts:
+    - name: source
+      kind: source-archive
+      root_alias: magichub_nanchang_dialect_conversation
+      relative_path: source/magichub-20210813/Nanchang_Dialect_Conversational_Speech_Corpus.zip
+      expected_bytes: 321984041
+      sha256: fd9c65a8ef45d1ad4107019071f7b60dc62ef2d1ded8ba335885e7e73acea3a3
+      metadata:
+        url: 'https://freedata.oss-cn-beijing.aliyuncs.com/magichub/Nanchang_Dialect_Conversational_Speech_Corpus.zip'
+    - name: download_state
+      kind: dataset-state
+      root_alias: magichub_nanchang_dialect_conversation
+      relative_path: versions/magichub-20210813/download_state/state.json
+      expected_bytes: 1060
+      sha256: 2c3438932b5b8dcd90d065cd4516a9897be0df9842d60c2648ae1db523b5cea6
+  splits:
+    all:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 6
+        tracks: 12
+        speakers: 2
+        duration_hours: 1.9998
+        duration_basis: 'soundfile header duration of each conversation counted once (longest of its per-speaker WAV tracks); 12 tracks hold 3.99 h of audio; zip CRC verified'
+        track_hours: 3.9858
+        segments: 2691
+        segment_hours: 1.4976
+        sample_formats:
+          1ch/16000Hz/PCM_16: 12
+  provenance:
+    summary: 南昌话双人对话分轨（MagicHub）
+    source: MagicHub
+    source_id: nanchang-dialect-conversational-speech-corpus
+    url: https://magichub.com/datasets/nanchang-dialect-conversational-speech-corpus/
+    download_mirror: public object storage behind the MagicHub sign-in page (link obtained by the user while signed in)
+    release_date: '2021-08-13'
+    license:
+      - cc-by-nc-nd-4.0
+    description: >-
+      MagicHub 开源的 ASR-CNanDiaCSC 南昌话（赣语）对话语料：同一对说话人（男女各 1）围绕话题对话 6 段，室内手机录制，每人一条独立音轨（16 kHz 单声道 WAV）
+      。逐句人工转写带起止时间、说话人和性别，标注 [*] 听不清、+ 重叠、[LAUGHTER]、[SONANT]、[MUSIC]、[ENS] 等，SPKINFO.txt 记录说话人信息。许可 CC BY-NC-ND 4.0（Magic Data 开源许可，
+      非商用、不得改编），README 另写明未经许可不得再分发。
+    download_scope: Complete zip as published on MagicHub
+    expected_download_files: 1
+    expected_download_bytes: 321984041
+    integrity: verified
+    integrity_method: size matched the MagicHub download link and every zip member passed its CRC check; sha256 computed locally because MagicHub publishes no checksum
+    local_scan_date: '2026-12-08'
+- schema_version: dataset-catalog/2.0
+  dataset_id: magichub_zhengzhou_dialect_conversation
+  version: magichub-20210608
+  languages:
+    - zh
+  tasks:
+    - asr
+    - speaker_attributed_asr
+  aliases:
+    - asr-czdiacsc
+  artifacts:
+    - name: source
+      kind: source-archive
+      root_alias: magichub_zhengzhou_dialect_conversation
+      relative_path: source/magichub-20210608/Zhengzhou_Dialect_Conversational_Speech_Corpus.zip
+      expected_bytes: 323186321
+      sha256: f583f5181f231ef466b205b288f14d254c82e99b03b1070741d531d6a8c2177f
+      metadata:
+        url: 'https://freedata.oss-cn-beijing.aliyuncs.com/magichub/Zhengzhou_Dialect_Conversational_Speech_Corpus.zip'
+    - name: download_state
+      kind: dataset-state
+      root_alias: magichub_zhengzhou_dialect_conversation
+      relative_path: versions/magichub-20210608/download_state/state.json
+      expected_bytes: 1064
+      sha256: 898bc21b72ca9f8ae91ba9339dca04a395b072a6c221045bc3b921515bcde5d6
+  splits:
+    all:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 6
+        tracks: 12
+        speakers: 2
+        duration_hours: 2.0323
+        duration_basis: 'soundfile header duration of each conversation counted once (longest of its per-speaker WAV tracks); 12 tracks hold 4.06 h of audio; zip CRC verified'
+        track_hours: 4.0646
+        segments: 2420
+        segment_hours: 1.6416
+        sample_formats:
+          1ch/16000Hz/PCM_16: 12
+  provenance:
+    summary: 郑州话双人对话分轨（MagicHub）
+    source: MagicHub
+    source_id: zhengzhou-dialect-conversational-speech-corpus
+    url: https://magichub.com/datasets/zhengzhou-dialect-conversational-speech-corpus/
+    download_mirror: public object storage behind the MagicHub sign-in page (link obtained by the user while signed in)
+    release_date: '2021-06-08'
+    license:
+      - cc-by-nc-nd-4.0
+    description: >-
+      MagicHub 开源的 ASR-CZDiaCSC 郑州话对话语料：同一对说话人（男女各 1）围绕话题对话 6 段，室内手机录制，每人一条独立音轨（16 kHz 单声道 WAV）。逐句人工转写带起止时间、
+      说话人和性别，标注 [*] 听不清、+ 重叠、[LAUGHTER]、[SONANT]、[MUSIC]、[ENS] 等，SPKINFO.txt 记录说话人信息。许可 CC BY-NC-ND 4.0（Magic Data 开源许可，
+      非商用、不得改编），README 另写明未经许可不得再分发。
+    download_scope: Complete zip as published on MagicHub
+    expected_download_files: 1
+    expected_download_bytes: 323186321
+    integrity: verified
+    integrity_method: size matched the MagicHub download link and every zip member passed its CRC check; sha256 computed locally because MagicHub publishes no checksum
+    local_scan_date: '2026-12-08'
+- schema_version: dataset-catalog/2.0
+  dataset_id: magichub_singapore_mandarin_conversation
+  version: magichub-20220913
+  languages:
+    - zh
+  tasks:
+    - asr
+    - speaker_attributed_asr
+  aliases:
+    - asr-sgpccsc
+  artifacts:
+    - name: source
+      kind: source-archive
+      root_alias: magichub_singapore_mandarin_conversation
+      relative_path: source/magichub-20220913/Republic_of_Singapore_Chinese_Conversational_Speech_Corpus.zip
+      expected_bytes: 529290205
+      sha256: b322f7254db2f12cc7db6d57c8bbf3a2a23bda31c6cb187b0d0ec8d8db5a66ca
+      metadata:
+        url: 'https://freedata.oss-cn-beijing.aliyuncs.com/magichub/Republic_of_Singapore_Chinese_Conversational_Speech_Corpus.zip'
+    - name: download_state
+      kind: dataset-state
+      root_alias: magichub_singapore_mandarin_conversation
+      relative_path: versions/magichub-20220913/download_state/state.json
+      expected_bytes: 1069
+      sha256: 052875fc2b1a827460edf102b001bf98b1d4fdb492429927625d953596b39a66
+  splits:
+    all:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 12
+        tracks: 24
+        speakers: 4
+        duration_hours: 4.1346
+        duration_basis: 'soundfile header duration of each conversation counted once (longest of its per-speaker WAV tracks); 24 tracks hold 8.27 h of audio; zip CRC verified'
+        track_hours: 8.2656
+        segments: 6080
+        segment_hours: 3.5127
+        sample_formats:
+          1ch/16000Hz/PCM_16: 24
+  provenance:
+    summary: 新加坡华语双人对话分轨（MagicHub）
+    source: MagicHub
+    source_id: singaporean-chinese-conversational-speech-corpus
+    url: https://magichub.com/datasets/singaporean-chinese-conversational-speech-corpus/
+    download_mirror: public object storage behind the MagicHub sign-in page (link obtained by the user while signed in)
+    release_date: '2022-09-13'
+    license:
+      - cc-by-nc-nd-4.0
+    description: >-
+      MagicHub 开源的 ASR-SgpCCSC 新加坡华语对话语料：4 位说话人（女 3 男 1）对话 12 段，室内手机录制，每人一条独立音轨（16 kHz 单声道 WAV）。逐句人工转写带起止时间、
+      说话人和性别，标注 [*] 听不清、+ 重叠、[LAUGHTER]、[SONANT]、[MUSIC]、[ENS] 等，SPKINFO.txt 记录说话人信息。许可 CC BY-NC-ND 4.0（Magic Data 开源许可，
+      非商用、不得改编），README 另写明未经许可不得再分发。
+    download_scope: Complete zip as published on MagicHub
+    expected_download_files: 1
+    expected_download_bytes: 529290205
+    integrity: verified
+    integrity_method: size matched the MagicHub download link and every zip member passed its CRC check; sha256 computed locally because MagicHub publishes no checksum
+    local_scan_date: '2026-12-08'
+- schema_version: dataset-catalog/2.0
+  dataset_id: magichub_wu_accent_mandarin_conversation
+  version: magichub-20210709
+  languages:
+    - zh
+  tasks:
+    - asr
+    - speaker_attributed_asr
+  aliases:
+    - asr-cwacstcsc
+  artifacts:
+    - name: source
+      kind: source-archive
+      root_alias: magichub_wu_accent_mandarin_conversation
+      relative_path: source/magichub-20210709/Wu_Accented_Mandarin_Conversational_Speech_Corpus.zip
+      expected_bytes: 165797693
+      sha256: b9356ed102116f5a205bd7cdb981a01a365481e1376079a9bfb333fc438e2465
+      metadata:
+        url: 'https://freedata.oss-cn-beijing.aliyuncs.com/magichub/Wu_Accented_Mandarin_Conversational_Speech_Corpus.zip'
+    - name: download_state
+      kind: dataset-state
+      root_alias: magichub_wu_accent_mandarin_conversation
+      relative_path: versions/magichub-20210709/download_state/state.json
+      expected_bytes: 1070
+      sha256: be95fac8e8b67dd10e36786b09aea1ccae6c2ec9d4dee93ddd0bb6d3d13cfa28
+  splits:
+    all:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 4
+        tracks: 8
+        speakers: 4
+        duration_hours: 1.4595
+        duration_basis: 'soundfile header duration of each conversation counted once (longest of its per-speaker WAV tracks); 8 tracks hold 2.92 h of audio; zip CRC verified'
+        track_hours: 2.9186
+        segments: 2326
+        segment_hours: 1.2667
+        sample_formats:
+          1ch/16000Hz/PCM_16: 8
+  provenance:
+    summary: 吴语口音普通话对话分轨（MagicHub）
+    source: MagicHub
+    source_id: wu-accented-mandarin-conversational-speech-corpus
+    url: https://magichub.com/datasets/wu-accented-mandarin-conversational-speech-corpus/
+    download_mirror: public object storage behind the MagicHub sign-in page (link obtained by the user while signed in)
+    release_date: '2021-07-09'
+    license:
+      - cc-by-nc-nd-4.0
+    description: >-
+      MagicHub 开源的 ASR-CWAcstCSC 吴语口音普通话对话语料：4 位说话人（女 3 男 1）围绕话题对话 4 段，室内手机录制，每人一条独立音轨（16 kHz 单声道 WAV）
+      。逐句人工转写带起止时间、说话人和性别，标注 [*] 听不清、+ 重叠、[LAUGHTER]、[SONANT]、[MUSIC]、[ENS] 等，SPKINFO.txt 记录说话人信息。许可 CC BY-NC-ND 4.0（Magic Data 开源许可，
+      非商用、不得改编），README 另写明未经许可不得再分发。
+    download_scope: Complete zip as published on MagicHub
+    expected_download_files: 1
+    expected_download_bytes: 165797693
+    integrity: verified
+    integrity_method: size matched the MagicHub download link and every zip member passed its CRC check; sha256 computed locally because MagicHub publishes no checksum
+    local_scan_date: '2026-12-08'
+- schema_version: dataset-catalog/2.0
+  dataset_id: magichub_pt_br_conversation
+  version: magichub-20210319
+  languages:
+    - pt
+  tasks:
+    - asr
+    - speaker_attributed_asr
+  aliases:
+    - asr-bpcsc
+  artifacts:
+    - name: source
+      kind: source-archive
+      root_alias: magichub_pt_br_conversation
+      relative_path: source/magichub-20210319/Brazilian_Portuguese_Conversational_Speech_Corpus.zip
+      expected_bytes: 847406887
+      sha256: a14009a431f9321dce875efdefc0a49c8f66cf1be4d02b8c875ed665d870605f
+      metadata:
+        url: 'https://freedata.oss-cn-beijing.aliyuncs.com/magichub/Brazilian_Portuguese_Conversational_Speech_Corpus.zip'
+    - name: download_state
+      kind: dataset-state
+      root_alias: magichub_pt_br_conversation
+      relative_path: versions/magichub-20210319/download_state/state.json
+      expected_bytes: 1031
+      sha256: 85b3ba09158574d308273eb04255a84c134bcb8f0caa1c2fd295307c9d6a24af
+  splits:
+    all:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 15
+        tracks: 30
+        speakers: 10
+        duration_hours: 5.4877
+        duration_basis: 'soundfile header duration of each conversation counted once (longest of its per-speaker WAV tracks); 30 tracks hold 10.98 h of audio; zip CRC verified'
+        track_hours: 10.9754
+        segments: 7780
+        segment_hours: 5.9453
+        sample_formats:
+          1ch/16000Hz/PCM_16: 30
+  provenance:
+    summary: 巴西葡语双人对话分轨（MagicHub）
+    source: MagicHub
+    source_id: brazilian-portuguese-conversational-speech-corpus
+    url: https://magichub.com/datasets/brazilian-portuguese-conversational-speech-corpus/
+    download_mirror: public object storage behind the MagicHub sign-in page (link obtained by the user while signed in)
+    release_date: '2021-03-19'
+    license:
+      - cc-by-nc-nd-4.0
+    description: >-
+      MagicHub 开源的 ASR-BPCSC 巴西葡语对话语料：5 对说话人（女 6 男 4）围绕话题对话 15 段，室内手机录制，每人一条独立音轨（16 kHz 单声道 WAV）。逐句人工转写带起止时间、
+      说话人和性别，标注 [*] 听不清、+ 重叠、[LAUGHTER]、[SONANT]、[MUSIC]、[ENS] 等，SPKINFO.txt 记录说话人信息。许可 CC BY-NC-ND 4.0（Magic Data 开源许可，
+      非商用、不得改编），README 另写明未经许可不得再分发。
+    download_scope: Complete zip as published on MagicHub
+    expected_download_files: 1
+    expected_download_bytes: 847406887
+    integrity: verified
+    integrity_method: size matched the MagicHub download link and every zip member passed its CRC check; sha256 computed locally because MagicHub publishes no checksum
+    local_scan_date: '2026-12-08'
+- schema_version: dataset-catalog/2.0
+  dataset_id: magichub_es_conversation
+  version: magichub-20210319
+  languages:
+    - es
+  tasks:
+    - asr
+    - speaker_attributed_asr
+  aliases:
+    - asr-spcsc
+  artifacts:
+    - name: source
+      kind: source-archive
+      root_alias: magichub_es_conversation
+      relative_path: source/magichub-20210319/Spanish_Conversational_Speech_Corpus.zip
+      expected_bytes: 538647364
+      sha256: cce604103c32f86c495f49a125f83f51cb4820e971f676674900b26d32703c9e
+      metadata:
+        url: 'https://freedata.oss-cn-beijing.aliyuncs.com/magichub/Spanish_Conversational_Speech_Corpus.zip'
+    - name: download_state
+      kind: dataset-state
+      root_alias: magichub_es_conversation
+      relative_path: versions/magichub-20210319/download_state/state.json
+      expected_bytes: 1009
+      sha256: c2b7f1d424e106f7ed7cdc91e2f2adc6fd857c13e9534624c3526725d123a872
+  splits:
+    all:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 17
+        speakers: 8
+        duration_hours: 5.9488
+        duration_basis: 'soundfile header duration of all 17 WAV files (none undecodable); zip CRC verified'
+        segments: 4618
+        segment_hours: 5.3753
+        sample_formats:
+          1ch/16000Hz/PCM_16: 17
+  provenance:
+    summary: 西班牙本土西语双人对话（MagicHub）
+    source: MagicHub
+    source_id: spanish-conversational-speech-corpus
+    url: https://magichub.com/datasets/spanish-conversational-speech-corpus/
+    download_mirror: public object storage behind the MagicHub sign-in page (link obtained by the user while signed in)
+    release_date: '2021-03-19'
+    license:
+      - cc-by-nc-nd-4.0
+    description: >-
+      MagicHub 开源的 ASR-SpCSC 西班牙本土西语对话语料：4 对说话人（男女各 4）围绕话题对话 17 段，两人在同一个单声道文件里，室内手机录制（16 kHz 单声道 WAV）
+      。逐句人工转写带起止时间、说话人和性别，标注 [*] 听不清、+ 重叠、[LAUGHTER]、[SONANT]、[MUSIC]、[ENS] 等，SPKINFO.txt 记录说话人信息。许可 CC BY-NC-ND 4.0（Magic Data 开源许可，
+      非商用、不得改编），README 另写明未经许可不得再分发。
+    download_scope: Complete zip as published on MagicHub
+    expected_download_files: 1
+    expected_download_bytes: 538647364
+    integrity: verified
+    integrity_method: size matched the MagicHub download link and every zip member passed its CRC check; sha256 computed locally because MagicHub publishes no checksum
+    local_scan_date: '2026-12-08'
+- schema_version: dataset-catalog/2.0
+  dataset_id: magichub_ar_yemeni_conversation
+  version: magichub-20210323
+  languages:
+    - ar
+  tasks:
+    - asr
+    - speaker_attributed_asr
+  aliases:
+    - asr-yearcsc
+  artifacts:
+    - name: source
+      kind: source-archive
+      root_alias: magichub_ar_yemeni_conversation
+      relative_path: source/magichub-20210323/Yemeni_Arabic_Conversational_Speech_Corpus.zip
+      expected_bytes: 772812393
+      sha256: 52b2f422cf31ead978b1eba76159562dee36327105f5d7e8d630e746608b18d4
+      metadata:
+        url: 'https://freedata.oss-cn-beijing.aliyuncs.com/magichub/Yemeni_Arabic_Conversational_Speech_Corpus.zip'
+    - name: download_state
+      kind: dataset-state
+      root_alias: magichub_ar_yemeni_conversation
+      relative_path: versions/magichub-20210323/download_state/state.json
+      expected_bytes: 1036
+      sha256: c858f240d993dfd91a769ff4089ca2779175e4f85cf1d06c0582681ce42d5dcc
+  splits:
+    all:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 15
+        tracks: 30
+        speakers: 10
+        duration_hours: 5.353
+        duration_basis: 'soundfile header duration of each conversation counted once (longest of its per-speaker WAV tracks); 30 tracks hold 10.71 h of audio; zip CRC verified'
+        track_hours: 10.7061
+        segments: 7252
+        segment_hours: 4.7562
+        sample_formats:
+          1ch/16000Hz/PCM_16: 30
+  provenance:
+    summary: 也门阿语双人对话分轨（MagicHub）
+    source: MagicHub
+    source_id: yemeni-arabic-conversational-speech-corpus
+    url: https://magichub.com/datasets/yemeni-arabic-conversational-speech-corpus/
+    download_mirror: public object storage behind the MagicHub sign-in page (link obtained by the user while signed in)
+    release_date: '2021-03-23'
+    license:
+      - cc-by-nc-nd-4.0
+    description: >-
+      MagicHub 开源的 ASR-YeArCSC 也门阿拉伯语对话语料：5 对说话人（男女各 5）围绕话题对话 15 段，室内手机录制，每人一条独立音轨（16 kHz 单声道 WAV）。逐句人工转写带起止时间、
+      说话人和性别，标注 [*] 听不清、+ 重叠、[LAUGHTER]、[SONANT]、[MUSIC]、[ENS] 等，SPKINFO.txt 记录说话人信息。许可 CC BY-NC-ND 4.0（Magic Data 开源许可，
+      非商用、不得改编），README 另写明未经许可不得再分发。
+    download_scope: Complete zip as published on MagicHub
+    expected_download_files: 1
+    expected_download_bytes: 772812393
+    integrity: verified
+    integrity_method: size matched the MagicHub download link and every zip member passed its CRC check; sha256 computed locally because MagicHub publishes no checksum
+    local_scan_date: '2026-12-08'
+- schema_version: dataset-catalog/2.0
+  dataset_id: magichub_ar_egyptian_conversation
+  version: magichub-20210813
+  languages:
+    - ar
+  tasks:
+    - asr
+    - speaker_attributed_asr
+  aliases:
+    - asr-egarbcsc
+  artifacts:
+    - name: source
+      kind: source-archive
+      root_alias: magichub_ar_egyptian_conversation
+      relative_path: source/magichub-20210813/Egyptian_Arabic_Conversational_Speech_Corpus.zip
+      expected_bytes: 266320794
+      sha256: 6b19d7888561aa0d28d907f170959445dfe47661f5ae5d69db90c07d2fcfbda1
+      metadata:
+        url: 'https://freedata.oss-cn-beijing.aliyuncs.com/magichub/Egyptian_Arabic_Conversational_Speech_Corpus.zip'
+    - name: download_state
+      kind: dataset-state
+      root_alias: magichub_ar_egyptian_conversation
+      relative_path: versions/magichub-20210813/download_state/state.json
+      expected_bytes: 1044
+      sha256: dd35e72e3b87961ab18238ac6ee2696f90908a7cd6ac11db2bc5a1988e3e505e
+  splits:
+    all:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 8
+        tracks: 16
+        speakers: 4
+        duration_hours: 2.5801
+        duration_basis: 'soundfile header duration of each conversation counted once (longest of its per-speaker WAV tracks); 16 tracks hold 5.16 h of audio; zip CRC verified'
+        track_hours: 5.1596
+        segments: 3058
+        segment_hours: 2.0936
+        sample_formats:
+          1ch/16000Hz/PCM_16: 16
+  provenance:
+    summary: 埃及阿语双人对话分轨（MagicHub）
+    source: MagicHub
+    source_id: egyptian-arabic-conversational-speech-corpus
+    url: https://magichub.com/datasets/egyptian-arabic-conversational-speech-corpus/
+    download_mirror: public object storage behind the MagicHub sign-in page (link obtained by the user while signed in)
+    release_date: '2021-08-13'
+    license:
+      - cc-by-nc-nd-4.0
+    description: >-
+      MagicHub 开源的 ASR-EgArbCSC 埃及阿拉伯语对话语料：2 对说话人（男女各 2）围绕话题对话 8 段，室内手机录制，每人一条独立音轨（16 kHz 单声道 WAV）。逐句人工转写带起止时间、
+      说话人和性别，标注 [*] 听不清、+ 重叠、[LAUGHTER]、[SONANT]、[MUSIC]、[ENS] 等，SPKINFO.txt 记录说话人信息。许可 CC BY-NC-ND 4.0（Magic Data 开源许可，
+      非商用、不得改编），README 另写明未经许可不得再分发。
+    download_scope: Complete zip as published on MagicHub
+    expected_download_files: 1
+    expected_download_bytes: 266320794
+    integrity: verified
+    integrity_method: size matched the MagicHub download link and every zip member passed its CRC check; sha256 computed locally because MagicHub publishes no checksum
+    local_scan_date: '2026-12-08'
+- schema_version: dataset-catalog/2.0
+  dataset_id: magichub_id_conversation
+  version: magichub-20210514
+  languages:
+    - id
+  tasks:
+    - asr
+    - speaker_attributed_asr
+  aliases:
+    - asr-indocsc
+  artifacts:
+    - name: source
+      kind: source-archive
+      root_alias: magichub_id_conversation
+      relative_path: source/magichub-20210514/Indonesian_Conversational_Speech_Corpus.zip
+      expected_bytes: 337407463
+      sha256: eea4e68ed3200c3d28c875844cf6adf41b6477c3a49834487fcb6a889eb25013
+      metadata:
+        url: 'https://freedata.oss-cn-beijing.aliyuncs.com/magichub/Indonesian_Conversational_Speech_Corpus.zip'
+    - name: download_state
+      kind: dataset-state
+      root_alias: magichub_id_conversation
+      relative_path: versions/magichub-20210514/download_state/state.json
+      expected_bytes: 1012
+      sha256: f1c353f0c22ae4d478ad9f60cd5e77be2f4dbfda83a0d59a0f1c5b4f5a9b9534
+  splits:
+    all:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 7
+        tracks: 14
+        speakers: 4
+        duration_hours: 2.4548
+        duration_basis: 'soundfile header duration of each conversation counted once (longest of its per-speaker WAV tracks); 14 tracks hold 4.91 h of audio; zip CRC verified'
+        track_hours: 4.9083
+        segments: 2887
+        segment_hours: 2.1017
+        sample_formats:
+          1ch/16000Hz/PCM_16: 14
+  provenance:
+    summary: 印尼语双人对话分轨（MagicHub）
+    source: MagicHub
+    source_id: indonesian-conversational-speech-corpus
+    url: https://magichub.com/datasets/indonesian-conversational-speech-corpus/
+    download_mirror: public object storage behind the MagicHub sign-in page (link obtained by the user while signed in)
+    release_date: '2021-05-14'
+    license:
+      - cc-by-nc-nd-4.0
+    description: >-
+      MagicHub 开源的 ASR-IndoCSC 印尼语对话语料：2 对说话人（男女各 2）围绕话题对话 7 段，室内手机录制，每人一条独立音轨（16 kHz 单声道 WAV）。逐句人工转写带起止时间、
+      说话人和性别，标注 [*] 听不清、+ 重叠、[LAUGHTER]、[SONANT]、[MUSIC]、[ENS] 等，SPKINFO.txt 记录说话人信息。许可 CC BY-NC-ND 4.0（Magic Data 开源许可，
+      非商用、不得改编），README 另写明未经许可不得再分发。
+    download_scope: Complete zip as published on MagicHub
+    expected_download_files: 1
+    expected_download_bytes: 337407463
+    integrity: verified
+    integrity_method: size matched the MagicHub download link and every zip member passed its CRC check; sha256 computed locally because MagicHub publishes no checksum
+    local_scan_date: '2026-12-08'
+- schema_version: dataset-catalog/2.0
+  dataset_id: magichub_es_duplex_conversation
+  version: magichub-20261014
+  languages:
+    - es
+  tasks:
+    - asr
+    - speaker_attributed_asr
+  aliases:
+    - magicdata-duplex-spanish
+  artifacts:
+    - name: source
+      kind: source-archive
+      root_alias: magichub_es_duplex_conversation
+      relative_path: source/magichub-20261014/Spanish_Spontaneous_Speech_Corpus.zip
+      expected_bytes: 664148100
+      sha256: 943284108f91d0443718ef173da09db238830c3bf9c8ca6bc2bd92e5636c6ffb
+      metadata:
+        url: 'https://magicdata.blob.core.chinacloudapi.cn/opensource/202610/Spanish_Spontaneous_Speech_Corpus.zip (signed read-only query string from the MagicHub download link omitted)'
+    - name: download_state
+      kind: dataset-state
+      root_alias: magichub_es_duplex_conversation
+      relative_path: versions/magichub-20261014/download_state/state.json
+      expected_bytes: 1029
+      sha256: 4397bd09a3a021e43b7ed46cd7d62be577a74ab4dd17d0b8508ddf427bcec342
+  splits:
+    all:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 14
+        tracks: 28
+        speakers: 20
+        duration_hours: 5.3546
+        duration_basis: 'soundfile header duration of each conversation counted once (longest of its per-speaker WAV tracks); 28 tracks hold 10.71 h of audio; zip CRC verified'
+        track_hours: 10.7093
+        segments: 3966
+        segment_hours: 5.3625
+        sample_formats:
+          1ch/16000Hz/PCM_16: 28
+  provenance:
+    summary: 西语双工自然对话分轨（MagicHub）
+    source: MagicHub
+    source_id: mdt-duplex-spanish-training-dataset
+    url: https://magichub.com/datasets/mdt-duplex-spanish-training-dataset/
+    download_mirror: public object storage behind the MagicHub sign-in page (link obtained by the user while signed in)
+    release_date: '2026-10-14'
+    license:
+      - cc-by-nc-nd-4.0
+    description: >-
+      Magic Data 2026-10 在 MagicHub 开源的 MAGICDATA-DUPLEX-SPANISH 双工对话训练样本（包名 Spanish_Spontaneous_Speech_Corpus.zip）
+      ：20 位说话人（女 12 男 8）自由对话 14 段，手机室内录制，每人一条独立音轨（16 kHz 单声道 WAV），保留打断、重叠、附和与迟疑，面向全双工对话模型。逐句人工转写带起止时间、
+      说话人和性别，标注 [*] 听不清、+ 重叠、[LAUGHTER]、[SONANT]、[MUSIC]、[ENS] 等，SPKINFO.txt 记录说话人信息。许可 CC BY-NC-ND 4.0（Magic Data 开源许可，
+      非商用、不得改编），README 另写明未经许可不得再分发。
+    download_scope: Complete zip as published on MagicHub
+    expected_download_files: 1
+    expected_download_bytes: 664148100
+    integrity: verified
+    integrity_method: size matched the MagicHub download link and every zip member passed its CRC check; sha256 computed locally because MagicHub publishes no checksum
+    local_scan_date: '2026-12-08'
+- schema_version: dataset-catalog/2.0
+  dataset_id: magichub_ko_duplex_conversation
+  version: magichub-20261014
+  languages:
+    - ko
+  tasks:
+    - asr
+    - speaker_attributed_asr
+  aliases:
+    - magicdata-duplex-korean
+  artifacts:
+    - name: source
+      kind: source-archive
+      root_alias: magichub_ko_duplex_conversation
+      relative_path: source/magichub-20261014/Korean_Spontaneous_Speech_Corpus.zip
+      expected_bytes: 653397922
+      sha256: 51765bf225abfd738fff13223f25577d531d25d26790657cc305906dcebc1edd
+      metadata:
+        url: 'https://magicdata.blob.core.chinacloudapi.cn/opensource/202610/Korean_Spontaneous_Speech_Corpus.zip (signed read-only query string from the MagicHub download link omitted)'
+    - name: download_state
+      kind: dataset-state
+      root_alias: magichub_ko_duplex_conversation
+      relative_path: versions/magichub-20261014/download_state/state.json
+      expected_bytes: 1028
+      sha256: 4561264356d0243ee729dae17b62aefea5b154d3429d945c93e1ceb63afe0bfb
+  splits:
+    all:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 12
+        tracks: 24
+        speakers: 22
+        duration_hours: 5.3773
+        duration_basis: 'soundfile header duration of each conversation counted once (longest of its per-speaker WAV tracks); 24 tracks hold 10.75 h of audio; zip CRC verified'
+        track_hours: 10.7546
+        segments: 5623
+        segment_hours: 5.3339
+        sample_formats:
+          1ch/16000Hz/PCM_16: 24
+  provenance:
+    summary: 韩语双工自然对话分轨（MagicHub）
+    source: MagicHub
+    source_id: mdt-duplex-korean-training-dataset
+    url: https://magichub.com/datasets/mdt-duplex-korean-training-dataset/
+    download_mirror: public object storage behind the MagicHub sign-in page (link obtained by the user while signed in)
+    release_date: '2026-10-14'
+    license:
+      - cc-by-nc-nd-4.0
+    description: >-
+      Magic Data 2026-10 在 MagicHub 开源的 MAGICDATA-DUPLEX-KOREAN 双工对话训练样本（包名 Korean_Spontaneous_Speech_Corpus.zip）
+      ：22 位说话人（女 14 男 8）自由对话 12 段，手机室内录制，每人一条独立音轨（16 kHz 单声道 WAV），保留打断、重叠、附和与迟疑，面向全双工对话模型。逐句人工转写带起止时间、
+      说话人和性别，标注 [*] 听不清、+ 重叠、[LAUGHTER]、[SONANT]、[MUSIC]、[ENS] 等，SPKINFO.txt 记录说话人信息。许可 CC BY-NC-ND 4.0（Magic Data 开源许可，
+      非商用、不得改编），README 另写明未经许可不得再分发。
+    download_scope: Complete zip as published on MagicHub
+    expected_download_files: 1
+    expected_download_bytes: 653397922
+    integrity: verified
+    integrity_method: size matched the MagicHub download link and every zip member passed its CRC check; sha256 computed locally because MagicHub publishes no checksum
+    local_scan_date: '2026-12-08'
+- schema_version: dataset-catalog/2.0
+  dataset_id: magichub_en_telephony_conversation
+  version: magichub-20210319
+  languages:
+    - en
+  tasks:
+    - asr
+    - speaker_attributed_asr
+  aliases:
+    - asr-etelecsc
+  artifacts:
+    - name: source
+      kind: source-archive
+      root_alias: magichub_en_telephony_conversation
+      relative_path: source/magichub-20210319/English_Conversational_Speech_Corpus_Telephony.zip
+      expected_bytes: 224715037
+      sha256: 6f5558ba0069aa8b5b3971a44971e1e0ce23b9ea5163ba3534e5bdec65277161
+      metadata:
+        url: 'https://freedata.oss-cn-beijing.aliyuncs.com/magichub/English_Conversational_Speech_Corpus_Telephony.zip'
+    - name: download_state
+      kind: dataset-state
+      root_alias: magichub_en_telephony_conversation
+      relative_path: versions/magichub-20210319/download_state/state.json
+      expected_bytes: 1049
+      sha256: 33c453ef78bb087ceb55cf912e0dc4667fc74e994a0e06eba4e8f1d7a25454f2
+  splits:
+    all:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 13
+        duration_hours: 5.08
+        duration_basis: 'soundfile header duration of all 13 WAV files (none undecodable); zip CRC verified'
+        segments: 6809
+        segment_hours: 4.2864
+        sample_formats:
+          1ch/8000Hz/PCM_16: 13
+  provenance:
+    summary: 英语电话对话 8 kHz（MagicHub）
+    source: MagicHub
+    source_id: english-conversational-speech-corpus-telephony
+    url: https://magichub.com/datasets/english-conversational-speech-corpus-telephony/
+    download_mirror: public object storage behind the MagicHub sign-in page (link obtained by the user while signed in)
+    release_date: '2021-03-19'
+    license:
+      - cc-by-nc-nd-4.0
+    description: >-
+      MagicHub 开源的 ASR-ETeleCSC 英语电话对话：13 通电话、5.08 小时，8 kHz 单声道，每通两人在同一文件里（文件名 G201-1 等，同组号是同一组说话人的多通电话）
+      。逐句人工转写带起止时间、说话人编号和性别，标注 [*] 听不清、+ 重叠、[LAUGHTER]、[SONANT]、[MUSIC]、[ENS] 等。许可 CC BY-NC-ND 4.0（Magic Data 开源许可，
+      非商用、不得改编），README 另写明未经许可不得再分发。
+    download_scope: Complete zip as published on MagicHub
+    expected_download_files: 1
+    expected_download_bytes: 224715037
+    integrity: verified
+    integrity_method: size matched the MagicHub download link and every zip member passed its CRC check; sha256 computed locally because MagicHub publishes no checksum
+    local_scan_date: '2026-12-08'

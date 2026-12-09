@@ -1,0 +1,285 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: magicdata_dialect_tts_lite_henan
+  version: hf-843b6239fcd9
+  languages:
+    - zh
+  tasks:
+    - tts
+    - asr
+  aliases:
+    - magicdata-dialect-henan-dialect-tts-lite
+  artifacts:
+    - name: source
+      kind: hf-dataset-snapshot
+      root_alias: magicdata_dialect_tts_lite_henan
+      relative_path: source/hf-843b6239fcd9
+      metadata:
+        file_count: 77
+        expected_bytes: 81628454
+        tree_sha256: 6122910ec352833e6c0f2fedf695f43743ac0089633d22037bace836747bffce
+    - name: download_state
+      kind: dataset-state
+      root_alias: magicdata_dialect_tts_lite_henan
+      relative_path: versions/hf-843b6239fcd9/download_state/state.json
+      expected_bytes: 1075
+      sha256: 7963e130a602e2998dd785d52720f121f462cb81320bbb3ff5aed2056051ec7b
+  splits:
+    all:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 74
+        duration_hours: 0.2357
+        duration_basis: 'soundfile header duration of all 74 WAV files (none undecodable); pinned upstream file hashes verified'
+        sample_formats:
+          1ch/48000Hz/PCM_16: 74
+  provenance:
+    summary: 河南话 TTS 录音小样本（MagicData）
+    source: Hugging Face
+    source_id: MagicDataTech/magicdata-dialect-henan-dialect-tts-lite
+    revision: 843b6239fcd9927a508c11a0c08bae01273cff23
+    url: https://huggingface.co/datasets/MagicDataTech/magicdata-dialect-henan-dialect-tts-lite
+    download_mirror: https://hf-mirror.com
+    release_date: '2026-06-10'
+    license:
+      - cc-by-nc-nd-4.0
+      - apache-2.0
+    description: >-
+      Magic Data 2026-06 在 HF 发布的河南话语音合成录音样本（目录名 Henan Dialect Speech Corpus for TTS）：本地人用河南话读日常口语化句子 74 句、
+      0.24 小时，48 kHz 单声道 WAV，ProsodyLabeling/txt.txt 给出每句的方言汉字转写。量很小，主要用来看方言口语风格。属照稿朗读。HF 卡片写 apache-2.0，
+      MagicHub 同名页面写 CC BY-NC-ND 4.0，以更严的为准。
+    download_scope: Complete repository at the pinned revision (WAV, prosody/transcript text; .DS_Store skipped)
+    expected_download_files: 77
+    expected_download_bytes: 81628454
+    integrity: verified
+    integrity_method: pinned upstream LFS sha256 per file (git blob sha1 for the small non-LFS files)
+    local_scan_date: '2026-12-08'
+- schema_version: dataset-catalog/2.0
+  dataset_id: magicdata_dialect_tts_lite_cantonese
+  version: hf-3921e83fae9f
+  languages:
+    - yue
+  tasks:
+    - tts
+    - asr
+  aliases:
+    - magicdata-dialect-cantonese-tts-lite
+  artifacts:
+    - name: source
+      kind: hf-dataset-snapshot
+      root_alias: magicdata_dialect_tts_lite_cantonese
+      relative_path: source/hf-3921e83fae9f
+      metadata:
+        file_count: 57
+        expected_bytes: 77672105
+        tree_sha256: a9a32c60f0d4ff6a479f9693a4a1cf01b32123f6eebdbf2ba8c90615f562b6b3
+    - name: download_state
+      kind: dataset-state
+      root_alias: magicdata_dialect_tts_lite_cantonese
+      relative_path: versions/hf-3921e83fae9f/download_state/state.json
+      expected_bytes: 1089
+      sha256: fbb75e9d67e220358ac8bca0fac98d4c27200c81fc91f27eb383dd6b241656a5
+  splits:
+    all:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 54
+        duration_hours: 0.2247
+        duration_basis: 'soundfile header duration of all 54 WAV files (none undecodable); pinned upstream file hashes verified'
+        sample_formats:
+          1ch/48000Hz/PCM_16: 54
+  provenance:
+    summary: 广州粤语 TTS 录音小样本（MagicData）
+    source: Hugging Face
+    source_id: MagicDataTech/magicdata-dialect-cantonese-tts-lite
+    revision: 3921e83fae9f0ca8cd45125b7d4efe697aab6e83
+    url: https://huggingface.co/datasets/MagicDataTech/magicdata-dialect-cantonese-tts-lite
+    download_mirror: https://hf-mirror.com
+    release_date: '2026-06-10'
+    license:
+      - cc-by-nc-nd-4.0
+      - apache-2.0
+    description: >-
+      Magic Data 2026-06 在 HF 发布的广州粤语语音合成录音样本（目录名 Guangzhou Cantonese Speech Corpus for TTS）：本地人用广州粤语读日常口语化句子 54 句、
+      0.22 小时，48 kHz 单声道 WAV，ProsodyLabeling/txt.txt 给出每句的方言汉字转写。量很小，主要用来看方言口语风格。属照稿朗读。HF 卡片写 apache-2.0，
+      MagicHub 同名页面写 CC BY-NC-ND 4.0，以更严的为准。
+    download_scope: Complete repository at the pinned revision (WAV, prosody/transcript text; .DS_Store skipped)
+    expected_download_files: 57
+    expected_download_bytes: 77672105
+    integrity: verified
+    integrity_method: pinned upstream LFS sha256 per file (git blob sha1 for the small non-LFS files)
+    local_scan_date: '2026-12-08'
+- schema_version: dataset-catalog/2.0
+  dataset_id: magicdata_dialect_tts_lite_northeastern
+  version: hf-f103c01a3cc6
+  languages:
+    - zh
+  tasks:
+    - tts
+    - asr
+  aliases:
+    - magicdata-dialect-northeastern-chinese-tts-lite
+  artifacts:
+    - name: source
+      kind: hf-dataset-snapshot
+      root_alias: magicdata_dialect_tts_lite_northeastern
+      relative_path: source/hf-f103c01a3cc6
+      metadata:
+        file_count: 78
+        expected_bytes: 71538904
+        tree_sha256: f4198f737b96afb2df2aba35c5db2316756b72812d949bd452ab2fe224d3812c
+    - name: download_state
+      kind: dataset-state
+      root_alias: magicdata_dialect_tts_lite_northeastern
+      relative_path: versions/hf-f103c01a3cc6/download_state/state.json
+      expected_bytes: 1120
+      sha256: 99eba376a1b5444f722f7c8c7e38a754f5c760ed3e16af59f31f49928a481eef
+  splits:
+    all:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 75
+        duration_hours: 0.2059
+        duration_basis: 'soundfile header duration of all 75 WAV files (none undecodable); pinned upstream file hashes verified'
+        sample_formats:
+          1ch/48000Hz/PCM_16: 75
+  provenance:
+    summary: 东北话 TTS 录音小样本（MagicData）
+    source: Hugging Face
+    source_id: MagicDataTech/magicdata-dialect-northeastern-chinese-tts-lite
+    revision: f103c01a3cc620b44a4d849e45030139dbf59fd5
+    url: https://huggingface.co/datasets/MagicDataTech/magicdata-dialect-northeastern-chinese-tts-lite
+    download_mirror: https://hf-mirror.com
+    release_date: '2026-06-10'
+    license:
+      - cc-by-nc-nd-4.0
+      - apache-2.0
+    description: >-
+      Magic Data 2026-06 在 HF 发布的东北话语音合成录音样本（目录名 Dongbei Dialect Speech Corpus for TTS）：本地人用东北话读日常口语化句子 75 句、
+      0.21 小时，48 kHz 单声道 WAV，ProsodyLabeling/txt.txt 给出每句的方言汉字转写。量很小，主要用来看方言口语风格。属照稿朗读。HF 卡片写 apache-2.0，
+      MagicHub 同名页面写 CC BY-NC-ND 4.0，以更严的为准。
+    download_scope: Complete repository at the pinned revision (WAV, prosody/transcript text; .DS_Store skipped)
+    expected_download_files: 78
+    expected_download_bytes: 71538904
+    integrity: verified
+    integrity_method: pinned upstream LFS sha256 per file (git blob sha1 for the small non-LFS files)
+    local_scan_date: '2026-12-08'
+- schema_version: dataset-catalog/2.0
+  dataset_id: magicdata_dialect_tts_lite_wu
+  version: hf-5e55f1a7feec
+  languages:
+    - zh
+  tasks:
+    - tts
+    - asr
+  aliases:
+    - magicdata-dialect-wu-chinese-tts-lite
+  artifacts:
+    - name: source
+      kind: hf-dataset-snapshot
+      root_alias: magicdata_dialect_tts_lite_wu
+      relative_path: source/hf-5e55f1a7feec
+      metadata:
+        file_count: 105
+        expected_bytes: 79441233
+        tree_sha256: 64dffd3fdec28f8b155cb57e7f43fb5cb41fead51c767c816bcf19f7123e2dc3
+    - name: download_state
+      kind: dataset-state
+      root_alias: magicdata_dialect_tts_lite_wu
+      relative_path: versions/hf-5e55f1a7feec/download_state/state.json
+      expected_bytes: 1072
+      sha256: 3f60c382301585bb543172c825b7f90558925182a9f3533a31190664833afd99
+  splits:
+    all:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 102
+        duration_hours: 0.2282
+        duration_basis: 'soundfile header duration of all 102 WAV files (none undecodable); pinned upstream file hashes verified'
+        sample_formats:
+          1ch/48000Hz/PCM_16: 102
+  provenance:
+    summary: 吴语 TTS 录音小样本（MagicData）
+    source: Hugging Face
+    source_id: MagicDataTech/magicdata-dialect-wu-chinese-tts-lite
+    revision: 5e55f1a7feec3376d3768c1a215eed68684a90cd
+    url: https://huggingface.co/datasets/MagicDataTech/magicdata-dialect-wu-chinese-tts-lite
+    download_mirror: https://hf-mirror.com
+    release_date: '2026-06-10'
+    license:
+      - cc-by-nc-nd-4.0
+      - apache-2.0
+    description: >-
+      Magic Data 2026-06 在 HF 发布的吴语（江苏）语音合成录音样本（目录名 Jiangsu Dialect Speech Corpus for TTS）：本地人用吴语（江苏）
+      读日常口语化句子 102 句、0.23 小时，48 kHz 单声道 WAV，ProsodyLabeling/txt.txt 给出每句的方言汉字转写。量很小，主要用来看方言口语风格。属照稿朗读。
+      HF 卡片写 apache-2.0，MagicHub 同名页面写 CC BY-NC-ND 4.0，以更严的为准。
+    download_scope: Complete repository at the pinned revision (WAV, prosody/transcript text; .DS_Store skipped)
+    expected_download_files: 105
+    expected_download_bytes: 79441233
+    integrity: verified
+    integrity_method: pinned upstream LFS sha256 per file (git blob sha1 for the small non-LFS files)
+    local_scan_date: '2026-12-08'
+- schema_version: dataset-catalog/2.0
+  dataset_id: magicdata_dialect_tts_lite_sichuanese
+  version: hf-1e22581096ca
+  languages:
+    - zh
+  tasks:
+    - tts
+    - asr
+  aliases:
+    - magicdata-dialect-sichuanese-tts-lite
+  artifacts:
+    - name: source
+      kind: hf-dataset-snapshot
+      root_alias: magicdata_dialect_tts_lite_sichuanese
+      relative_path: source/hf-1e22581096ca
+      metadata:
+        file_count: 80
+        expected_bytes: 66973922
+        tree_sha256: c2402efddcf7ddf336a15cb3f47cce4c34838ab6a80145242d4fbadf8bd56275
+    - name: download_state
+      kind: dataset-state
+      root_alias: magicdata_dialect_tts_lite_sichuanese
+      relative_path: versions/hf-1e22581096ca/download_state/state.json
+      expected_bytes: 1089
+      sha256: cb5328f5ae8b8e09110f70518c9728e49c2e2492eb9faa68d9457e84a33ffecc
+  splits:
+    all:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 77
+        duration_hours: 0.1925
+        duration_basis: 'soundfile header duration of all 77 WAV files (none undecodable); pinned upstream file hashes verified'
+        sample_formats:
+          1ch/48000Hz/PCM_16: 77
+  provenance:
+    summary: 四川话 TTS 录音小样本（MagicData）
+    source: Hugging Face
+    source_id: MagicDataTech/magicdata-dialect-sichuanese-tts-lite
+    revision: 1e22581096caf436dd5a6afc95b775ba83c9efc2
+    url: https://huggingface.co/datasets/MagicDataTech/magicdata-dialect-sichuanese-tts-lite
+    download_mirror: https://hf-mirror.com
+    release_date: '2026-06-10'
+    license:
+      - cc-by-nc-nd-4.0
+      - apache-2.0
+    description: >-
+      Magic Data 2026-06 在 HF 发布的四川话语音合成录音样本（目录名 Sichuan Dialect Speech Corpus for TTS）：本地人用四川话读日常口语化句子 77 句、
+      0.19 小时，48 kHz 单声道 WAV，ProsodyLabeling/txt.txt 给出每句的方言汉字转写。量很小，主要用来看方言口语风格。属照稿朗读。HF 卡片写 apache-2.0，
+      MagicHub 同名页面写 CC BY-NC-ND 4.0，以更严的为准。
+    download_scope: Complete repository at the pinned revision (WAV, prosody/transcript text; .DS_Store skipped)
+    expected_download_files: 80
+    expected_download_bytes: 66973922
+    integrity: verified
+    integrity_method: pinned upstream LFS sha256 per file (git blob sha1 for the small non-LFS files)
+    local_scan_date: '2026-12-08'

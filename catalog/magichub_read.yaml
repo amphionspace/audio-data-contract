@@ -1,0 +1,1208 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: magichub_chuan_yu_dialect
+  version: magichub-20260626
+  languages:
+    - zh
+  tasks:
+    - asr
+  aliases:
+    - chuan-yu-12-city
+  artifacts:
+    - name: source
+      kind: source-archive
+      root_alias: magichub_chuan_yu_dialect
+      relative_path: source/magichub-20260626/Sichuan_Dialect_Scripted_Speech_Corpus.zip
+      expected_bytes: 3485824088
+      sha256: 5c00c5a0ec76d27d233a6ac57d9d0c93c45dc70ba4422cd23fcf50d23380087c
+      metadata:
+        url: 'https://magicdata.blob.core.chinacloudapi.cn/opensource/Sichuan%20Dialect%20Scripted%20Speech%20Corpus.zip (signed read-only query string from the MagicHub download link omitted)'
+        upstream_file_name: 'Sichuan Dialect Scripted Speech Corpus.zip'
+    - name: download_state
+      kind: dataset-state
+      root_alias: magichub_chuan_yu_dialect
+      relative_path: versions/magichub-20260626/download_state/state.json
+      expected_bytes: 1015
+      sha256: b355b83f5fef9b96bc61509971df85af29c4f49ba6fda1496b345addd4955219
+  splits:
+    all:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 13068
+        speakers: 38
+        duration_hours: 38.4724
+        duration_basis: 'soundfile header duration of all 13068 WAV utterances (none undecodable); zip CRC verified'
+        sample_formats:
+          1ch/16000Hz/PCM_16: 13068
+  provenance:
+    summary: 川渝 12 城方言朗读（MagicHub）
+    source: MagicHub
+    source_id: chuan-yu-12-city-sub-dialect-speech-dataset
+    url: https://magichub.com/datasets/chuan-yu-12-city-sub-dialect-speech-dataset/
+    download_mirror: public object storage behind the MagicHub sign-in page (link obtained by the user while signed in)
+    release_date: '2026-06-26'
+    license:
+      - cc-by-nc-nd-4.0
+      - cc-by-4.0
+    description: >-
+      Magic Data 2026-06 在 MagicHub 开源的 Chuan-Yu 12-City Sub-dialect Speech Dataset（包名 Sichuan Dialect Scripted Speech Corpus.zip，
+      本地改为下划线文件名）：成都、重庆、乐山、宜宾、泸州、自贡、内江、雅安、西昌、南充、达州、广安 12 个城市的本地人用当地方言读日常句子，38 人（女 23 男 15），共 13,068 句、
+      38.47 小时（页面写 33 小时），16 kHz 单声道，多用手机小程序录制。每个城市一个目录，UTTERANCEINFO.txt 给出转写，SPKINFO.txt 记录籍贯和设备。属照稿朗读，
+      不是自然对话。MagicHub 页面写 CC BY-NC-ND 4.0，HF 同名仓库卡片写 CC BY 4.0（该仓库只有说明、没有数据），以更严的为准。
+    download_scope: Complete zip as published on MagicHub
+    expected_download_files: 1
+    expected_download_bytes: 3485824088
+    integrity: verified
+    integrity_method: size matched the MagicHub download link and every zip member passed its CRC check; sha256 computed locally because MagicHub publishes no checksum
+    local_scan_date: '2026-12-08'
+- schema_version: dataset-catalog/2.0
+  dataset_id: magichub_zh_read_in_vehicle
+  version: magichub-20210421
+  languages:
+    - zh
+  tasks:
+    - asr
+  aliases:
+    - asr-sccabsc
+  artifacts:
+    - name: source
+      kind: source-archive
+      root_alias: magichub_zh_read_in_vehicle
+      relative_path: source/magichub-20210421/Mandarin_Chinese_Scripted_Speech_Corpus_in_Vehicle.zip
+      expected_bytes: 3317325693
+      sha256: 2e58f31b94e69975fec8623bde1a950796ea45bc774b39f60c8fbb312971a997
+      metadata:
+        url: 'https://freedata.oss-cn-beijing.aliyuncs.com/magichub/Mandarin_Chinese_Scripted_Speech_Corpus_in_Vehicle.zip'
+    - name: download_state
+      kind: dataset-state
+      root_alias: magichub_zh_read_in_vehicle
+      relative_path: versions/magichub-20210421/download_state/state.json
+      expected_bytes: 1040
+      sha256: 9859f538aef6582b99cab1567f2ca1fecfc6ee040456e047974a129c1958b871
+  splits:
+    all:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 5948
+        speakers: 10
+        duration_hours: 6.2241
+        duration_basis: 'soundfile header duration of all 5948 WAV utterances (none undecodable); zip CRC verified'
+        sample_formats:
+          2ch/44100Hz/PCM_16: 5948
+  provenance:
+    summary: 普通话车内指令朗读双麦（MagicHub）
+    source: MagicHub
+    source_id: mandarin-chinese-scripted-speech-corpus-in-vehicle-scene
+    url: https://magichub.com/datasets/mandarin-chinese-scripted-speech-corpus-in-vehicle-scene/
+    download_mirror: public object storage behind the MagicHub sign-in page (link obtained by the user while signed in)
+    release_date: '2021-04-21'
+    license:
+      - cc-by-nc-nd-4.0
+    description: >-
+      MagicHub 开源的 ASR-SCCabSC 普通话车内指令朗读语料：10 人（男女各 5）在车内读车载指令和查询句，遮阳板和嘴边各一支麦克风同步录制，WAV 为双声道 44.1 kHz，
+      共 5,948 句，室内录制。每句一个 WAV，UTTRANSINFO/UTTERANCEINFO.txt 给出人工转写，SPKINFO.txt 记录说话人性别、年龄、籍贯和设备。属照稿朗读。
+      许可 CC BY-NC-ND 4.0（Magic Data 开源许可，非商用、不得改编），README 另写明未经许可不得再分发。
+    download_scope: Complete zip as published on MagicHub
+    expected_download_files: 1
+    expected_download_bytes: 3317325693
+    integrity: verified
+    integrity_method: size matched the MagicHub download link and every zip member passed its CRC check; sha256 computed locally because MagicHub publishes no checksum
+    local_scan_date: '2026-12-08'
+- schema_version: dataset-catalog/2.0
+  dataset_id: magichub_zh_read_in_vehicle_2
+  version: magichub-20210910
+  languages:
+    - zh
+  tasks:
+    - asr
+  aliases:
+    - asr-sccabsc-2
+  artifacts:
+    - name: source
+      kind: source-archive
+      root_alias: magichub_zh_read_in_vehicle_2
+      relative_path: source/magichub-20210910/Mandarin_Chinese_Scripted_Speech_Corpus_In_Vehicle.zip
+      expected_bytes: 748229530
+      sha256: 783d2a8e92d6a2347ec51b48ff87ae216d61d943d7bb0ff30f823776f99854d5
+      metadata:
+        url: 'https://freedata.oss-cn-beijing.aliyuncs.com/magichub/Mandarin_Chinese_Scripted_Speech_Corpus_In_Vehicle.zip'
+    - name: download_state
+      kind: dataset-state
+      root_alias: magichub_zh_read_in_vehicle_2
+      relative_path: versions/magichub-20210910/download_state/state.json
+      expected_bytes: 1046
+      sha256: 768b6efd1343786701d83097be293d43f93b418a547e423b7bf48a39b9c86829
+  splits:
+    all:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 8480
+        speakers: 38
+        duration_hours: 8.4725
+        duration_basis: 'soundfile header duration of all 8480 WAV utterances (none undecodable); zip CRC verified'
+        sample_formats:
+          1ch/16000Hz/PCM_16: 8480
+  provenance:
+    summary: 普通话车载场景句子朗读（MagicHub）
+    source: MagicHub
+    source_id: mandarin-chinese-scripted-speech-corpus-in-vehicle-scene-2
+    url: https://magichub.com/datasets/mandarin-chinese-scripted-speech-corpus-in-vehicle-scene-2/
+    download_mirror: public object storage behind the MagicHub sign-in page (link obtained by the user while signed in)
+    release_date: '2021-09-10'
+    license:
+      - cc-by-nc-nd-4.0
+    description: >-
+      MagicHub 开源的 ASR-SCCabSC 普通话车载场景多领域句子朗读语料：38 人（女 21 男 17）在室内用手机读车载相关的多领域句子，共 8,480 句，室内录制。每句一个 WAV，
+      UTTRANSINFO/UTTERANCEINFO.txt 给出人工转写，SPKINFO.txt 记录说话人性别、年龄、籍贯和设备。属照稿朗读。许可 CC BY-NC-ND 4.0（Magic Data 开源许可，
+      非商用、不得改编），README 另写明未经许可不得再分发。
+    download_scope: Complete zip as published on MagicHub
+    expected_download_files: 1
+    expected_download_bytes: 748229530
+    integrity: verified
+    integrity_method: size matched the MagicHub download link and every zip member passed its CRC check; sha256 computed locally because MagicHub publishes no checksum
+    local_scan_date: '2026-12-08'
+- schema_version: dataset-catalog/2.0
+  dataset_id: magichub_zh_read_keyword_spotting
+  version: magichub-20211111
+  languages:
+    - zh
+  tasks:
+    - asr
+  aliases:
+    - asr-sckwsptsc
+  artifacts:
+    - name: source
+      kind: source-archive
+      root_alias: magichub_zh_read_keyword_spotting
+      relative_path: source/magichub-20211111/Mandarin_Chinese_Scripted_Speech_Corpus_Keyword_Spotting.zip
+      expected_bytes: 727303593
+      sha256: 00830229bfcd4d756cfbe0aedf03164ff82d09ba6e03b0e5dfe387e4f7e5d15b
+      metadata:
+        url: 'https://freedata.oss-cn-beijing.aliyuncs.com/magichub/Mandarin_Chinese_Scripted_Speech_Corpus_Keyword_Spotting.zip'
+    - name: download_state
+      kind: dataset-state
+      root_alias: magichub_zh_read_keyword_spotting
+      relative_path: versions/magichub-20211111/download_state/state.json
+      expected_bytes: 1056
+      sha256: 29f5b09c4ed3123aada2bcf297b13344205ff28bd21db030988be4325298cd81
+  splits:
+    all:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 4545
+        speakers: 101
+        duration_hours: 3.2328
+        duration_basis: 'soundfile header duration of all 4545 WAV utterances (none undecodable); zip CRC verified'
+        sample_formats:
+          1ch/48000Hz/PCM_16: 4545
+  provenance:
+    summary: 普通话唤醒词三语速朗读（MagicHub）
+    source: MagicHub
+    source_id: mandarin-chinese-scripted-speech-corpus-keyword-spotting
+    url: https://magichub.com/datasets/mandarin-chinese-scripted-speech-corpus-keyword-spotting/
+    download_mirror: public object storage behind the MagicHub sign-in page (link obtained by the user while signed in)
+    release_date: '2021-11-11'
+    license:
+      - cc-by-nc-nd-4.0
+    description: >-
+      MagicHub 开源的 ASR-SCKwsptSC 普通话唤醒词朗读语料：101 人（女 54 男 47）用麦克风按快、中、慢三种语速读唤醒词和短指令，48 kHz，共 4,545 句，室内录制。
+      每句一个 WAV，UTTRANSINFO/UTTERANCEINFO.txt 给出人工转写，SPKINFO.txt 记录说话人性别、年龄、籍贯和设备。属照稿朗读。许可 CC BY-NC-ND 4.0（Magic Data 开源许可，
+      非商用、不得改编），README 另写明未经许可不得再分发。
+    download_scope: Complete zip as published on MagicHub
+    expected_download_files: 1
+    expected_download_bytes: 727303593
+    integrity: verified
+    integrity_method: size matched the MagicHub download link and every zip member passed its CRC check; sha256 computed locally because MagicHub publishes no checksum
+    local_scan_date: '2026-12-08'
+- schema_version: dataset-catalog/2.0
+  dataset_id: magichub_zh_read_keyword_spotting_2
+  version: magichub-20211213
+  languages:
+    - zh
+  tasks:
+    - asr
+  aliases:
+    - asr-sckwsptsc-2
+  artifacts:
+    - name: source
+      kind: source-archive
+      root_alias: magichub_zh_read_keyword_spotting_2
+      relative_path: source/magichub-20211213/Mandarin_Chinese_Scripted_Speech_Corpus_small-footprint_keyword.zip
+      expected_bytes: 1498643066
+      sha256: 6194bac87e20c073e49a4c030b24d3635bb4a53e957fc9eac6ec21562b7c0ad8
+      metadata:
+        url: 'https://freedata.oss-cn-beijing.aliyuncs.com/magichub/Mandarin_Chinese_Scripted_Speech_Corpus%28small-footprint_keyword%EF%BC%89.zip'
+        upstream_file_name: 'Mandarin_Chinese_Scripted_Speech_Corpus(small-footprint_keyword）.zip'
+    - name: download_state
+      kind: dataset-state
+      root_alias: magichub_zh_read_keyword_spotting_2
+      relative_path: versions/magichub-20211213/download_state/state.json
+      expected_bytes: 1066
+      sha256: 4c7cf6e974f0155d2a5ef305a16b529eacdf2e5c970975271a749967b4b31620
+  splits:
+    all:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 11030
+        speakers: 37
+        duration_hours: 6.829
+        duration_basis: 'soundfile header duration of all 11030 WAV utterances (none undecodable); zip CRC verified'
+        sample_formats:
+          1ch/48000Hz/PCM_16: 11030
+  provenance:
+    summary: 普通话唤醒词三语速朗读二（MagicHub）
+    source: MagicHub
+    source_id: mandarin-chinese-scripted-speech-corpus-keyword-spotting-2
+    url: https://magichub.com/datasets/mandarin-chinese-scripted-speech-corpus-keyword-spotting-2/
+    download_mirror: public object storage behind the MagicHub sign-in page (link obtained by the user while signed in)
+    release_date: '2021-12-13'
+    license:
+      - cc-by-nc-nd-4.0
+    description: >-
+      MagicHub 开源的 ASR-SCKwsptSC 普通话小型唤醒词朗读语料：37 人（女 24 男 13）用麦克风按快、中、慢三种语速读唤醒词，48 kHz，共 11,030 句（包名 Mandarin_Chinese_Scripted_Speech_Corpus(small-footprint_keyword）
+      .zip，本地改为 ASCII 文件名），室内录制。每句一个 WAV，UTTRANSINFO/UTTERANCEINFO.txt 给出人工转写，SPKINFO.txt 记录说话人性别、年龄、
+      籍贯和设备。属照稿朗读。许可 CC BY-NC-ND 4.0（Magic Data 开源许可，非商用、不得改编），README 另写明未经许可不得再分发。
+    download_scope: Complete zip as published on MagicHub
+    expected_download_files: 1
+    expected_download_bytes: 1498643066
+    integrity: verified
+    integrity_method: size matched the MagicHub download link and every zip member passed its CRC check; sha256 computed locally because MagicHub publishes no checksum
+    local_scan_date: '2026-12-08'
+- schema_version: dataset-catalog/2.0
+  dataset_id: magichub_sichuan_dialect_read
+  version: magichub-20210319
+  languages:
+    - zh
+  tasks:
+    - asr
+  aliases:
+    - asr-scsichdiadusc
+  artifacts:
+    - name: source
+      kind: source-archive
+      root_alias: magichub_sichuan_dialect_read
+      relative_path: source/magichub-20210319/Sichuan_Dialect_Scripted_Speech_Corpus_Daily_Use_Sentence.zip
+      expected_bytes: 618738907
+      sha256: 1af590c34aa873c27162b26502de08426ef3d563a94e5fc2007b83a1b25f59d7
+      metadata:
+        url: 'https://freedata.oss-cn-beijing.aliyuncs.com/magichub/Sichuan_Dialect_Scripted_Speech_Corpus_Daily_Use_Sentence.zip'
+    - name: download_state
+      kind: dataset-state
+      root_alias: magichub_sichuan_dialect_read
+      relative_path: versions/magichub-20210319/download_state/state.json
+      expected_bytes: 1045
+      sha256: e04136add69330dc9bdad0e4d39b402c031f7e9463653259cd4515c7caeb9f65
+  splits:
+    all:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 6522
+        speakers: 10
+        duration_hours: 7.0585
+        duration_basis: 'soundfile header duration of all 6522 WAV utterances (none undecodable); zip CRC verified'
+        sample_formats:
+          1ch/16000Hz/PCM_16: 6522
+  provenance:
+    summary: 四川话日常句子朗读（MagicHub）
+    source: MagicHub
+    source_id: sichuan-dialect-scripted-speech-corpus-daily-use-sentence
+    url: https://magichub.com/datasets/sichuan-dialect-scripted-speech-corpus-daily-use-sentence/
+    download_mirror: public object storage behind the MagicHub sign-in page (link obtained by the user while signed in)
+    release_date: '2021-03-19'
+    license:
+      - cc-by-nc-nd-4.0
+    description: >-
+      MagicHub 开源的 ASR-SCSichDiaDuSC 四川话日常句子朗读语料：10 人（男女各 5）用手机读日常句子，共 6,522 句，室内录制。每句一个 WAV，UTTRANSINFO/UTTERANCEINFO.txt 给出人工转写，
+      SPKINFO.txt 记录说话人性别、年龄、籍贯和设备。属照稿朗读。许可 CC BY-NC-ND 4.0（Magic Data 开源许可，非商用、不得改编），README 另写明未经许可不得再分发。
+    download_scope: Complete zip as published on MagicHub
+    expected_download_files: 1
+    expected_download_bytes: 618738907
+    integrity: verified
+    integrity_method: size matched the MagicHub download link and every zip member passed its CRC check; sha256 computed locally because MagicHub publishes no checksum
+    local_scan_date: '2026-12-08'
+- schema_version: dataset-catalog/2.0
+  dataset_id: magichub_shanghai_dialect_read
+  version: magichub-20210319
+  languages:
+    - zh
+  tasks:
+    - asr
+  aliases:
+    - asr-scshhidiadusc
+  artifacts:
+    - name: source
+      kind: source-archive
+      root_alias: magichub_shanghai_dialect_read
+      relative_path: source/magichub-20210319/Shanghai_Dialect_Scripted_Speech_Corpus_Daily_Use_Sentence.zip
+      expected_bytes: 404063637
+      sha256: a277443c40aa9326ba55fe9db5b6166fe9e3393720ec97ee69a13939f5613bc4
+      metadata:
+        url: 'https://freedata.oss-cn-beijing.aliyuncs.com/magichub/Shanghai_Dialect_Scripted_Speech_Corpus_Daily_Use_Sentence.zip'
+    - name: download_state
+      kind: dataset-state
+      root_alias: magichub_shanghai_dialect_read
+      relative_path: versions/magichub-20210319/download_state/state.json
+      expected_bytes: 1049
+      sha256: 7a53aa3cc7c328dba39a70fb6547b3b07a5646b824584a30b1e1328fbd016f5a
+  splits:
+    all:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 4819
+        speakers: 10
+        duration_hours: 4.3959
+        duration_basis: 'soundfile header duration of all 4819 WAV utterances (none undecodable); zip CRC verified'
+        sample_formats:
+          1ch/16000Hz/PCM_16: 4819
+  provenance:
+    summary: 上海话日常句子朗读（MagicHub）
+    source: MagicHub
+    source_id: shanghai-dialect-scripted-speech-corpus-daily-use-sentence
+    url: https://magichub.com/datasets/shanghai-dialect-scripted-speech-corpus-daily-use-sentence/
+    download_mirror: public object storage behind the MagicHub sign-in page (link obtained by the user while signed in)
+    release_date: '2021-03-19'
+    license:
+      - cc-by-nc-nd-4.0
+    description: >-
+      MagicHub 开源的 ASR-SCShhiDiaDuSC 上海话日常句子朗读语料：10 人（男女各 5）用手机读日常句子，共 4,819 句，室内录制。每句一个 WAV，UTTRANSINFO/UTTERANCEINFO.txt 给出人工转写，
+      SPKINFO.txt 记录说话人性别、年龄、籍贯和设备。属照稿朗读。许可 CC BY-NC-ND 4.0（Magic Data 开源许可，非商用、不得改编），README 另写明未经许可不得再分发。
+    download_scope: Complete zip as published on MagicHub
+    expected_download_files: 1
+    expected_download_bytes: 404063637
+    integrity: verified
+    integrity_method: size matched the MagicHub download link and every zip member passed its CRC check; sha256 computed locally because MagicHub publishes no checksum
+    local_scan_date: '2026-12-08'
+- schema_version: dataset-catalog/2.0
+  dataset_id: magichub_cantonese_read
+  version: magichub-20210319
+  languages:
+    - yue
+  tasks:
+    - asr
+  aliases:
+    - asr-sccantdusc
+  artifacts:
+    - name: source
+      kind: source-archive
+      root_alias: magichub_cantonese_read
+      relative_path: source/magichub-20210319/Guangzhou_Cantonese_Scripted_Speech_Corpus_Daily_Use_Sentence.zip
+      expected_bytes: 372124792
+      sha256: 9d784a17f3e446105f8982ac201bcd907e892ab7ff3a2ec94480a37a37051576
+      metadata:
+        url: 'https://freedata.oss-cn-beijing.aliyuncs.com/magichub/Guangzhou_Cantonese_Scripted_Speech_Corpus_Daily_Use_Sentence.zip'
+    - name: download_state
+      kind: dataset-state
+      root_alias: magichub_cantonese_read
+      relative_path: versions/magichub-20210319/download_state/state.json
+      expected_bytes: 1031
+      sha256: 940ad3465c92ade258b019885bb4bc11aff6efa6ba0712e061025071cc29784f
+  splits:
+    all:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 4060
+        speakers: 10
+        duration_hours: 4.1069
+        duration_basis: 'soundfile header duration of all 4060 WAV utterances (none undecodable); zip CRC verified'
+        sample_formats:
+          1ch/16000Hz/PCM_16: 4060
+  provenance:
+    summary: 广州粤语日常句子朗读（MagicHub）
+    source: MagicHub
+    source_id: guangzhou-cantonese-scripted-speech-corpus-daily-use-sentence
+    url: https://magichub.com/datasets/guangzhou-cantonese-scripted-speech-corpus-daily-use-sentence/
+    download_mirror: public object storage behind the MagicHub sign-in page (link obtained by the user while signed in)
+    release_date: '2021-03-19'
+    license:
+      - cc-by-nc-nd-4.0
+    description: >-
+      MagicHub 开源的 ASR-SCCantDuSC 广州粤语日常句子朗读语料：10 人（男女各 5）用手机读日常句子，共 4,060 句，室内录制。每句一个 WAV，UTTRANSINFO/UTTERANCEINFO.txt 给出人工转写，
+      SPKINFO.txt 记录说话人性别、年龄、籍贯和设备。属照稿朗读。许可 CC BY-NC-ND 4.0（Magic Data 开源许可，非商用、不得改编），README 另写明未经许可不得再分发。
+    download_scope: Complete zip as published on MagicHub
+    expected_download_files: 1
+    expected_download_bytes: 372124792
+    integrity: verified
+    integrity_method: size matched the MagicHub download link and every zip member passed its CRC check; sha256 computed locally because MagicHub publishes no checksum
+    local_scan_date: '2026-12-08'
+- schema_version: dataset-catalog/2.0
+  dataset_id: magichub_cantonese_read_in_vehicle
+  version: magichub-20210910
+  languages:
+    - yue
+  tasks:
+    - asr
+  aliases:
+    - asr-sccantcabsc
+  artifacts:
+    - name: source
+      kind: source-archive
+      root_alias: magichub_cantonese_read_in_vehicle
+      relative_path: source/magichub-20210910/Guangzhou_Cantonese_Scripted_Speech_Corpus_in_Vehicle.zip
+      expected_bytes: 1212176861
+      sha256: 671ccb7c4c77aa7727cbe32251a14ea2134f05958bab59703c303bc8066a83f1
+      metadata:
+        url: 'https://freedata.oss-cn-beijing.aliyuncs.com/magichub/Guangzhou_Cantonese_Scripted_Speech_Corpus_in_Vehicle.zip'
+    - name: download_state
+      kind: dataset-state
+      root_alias: magichub_cantonese_read_in_vehicle
+      relative_path: versions/magichub-20210910/download_state/state.json
+      expected_bytes: 1062
+      sha256: eb4d85b3b9d363030eadf9b5734af402bc803c529f8302b9d7b05469ef6bb791
+  splits:
+    all:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 6219
+        speakers: 10
+        duration_hours: 5.7946
+        duration_basis: 'soundfile header duration of all 6219 WAV utterances (none undecodable); zip CRC verified'
+        sample_formats:
+          2ch/16000Hz/PCM_16: 6219
+  provenance:
+    summary: 广州粤语车内指令朗读（MagicHub）
+    source: MagicHub
+    source_id: guangzhou-cantonese-scripted-speech-corpus-in-the-vehicle
+    url: https://magichub.com/datasets/guangzhou-cantonese-scripted-speech-corpus-in-the-vehicle/
+    download_mirror: public object storage behind the MagicHub sign-in page (link obtained by the user while signed in)
+    release_date: '2021-09-10'
+    license:
+      - cc-by-nc-nd-4.0
+    description: >-
+      MagicHub 开源的 ASR-SCCantCabSC 广州粤语车内指令朗读语料：10 人（女 7 男 3）在车内读数字、指令和查询句，双声道 16 kHz，共 6,219 句，室内录制。
+      每句一个 WAV，UTTRANSINFO/UTTERANCEINFO.txt 给出人工转写，SPKINFO.txt 记录说话人性别、年龄、籍贯和设备。属照稿朗读。许可 CC BY-NC-ND 4.0（Magic Data 开源许可，
+      非商用、不得改编），README 另写明未经许可不得再分发。
+    download_scope: Complete zip as published on MagicHub
+    expected_download_files: 1
+    expected_download_bytes: 1212176861
+    integrity: verified
+    integrity_method: size matched the MagicHub download link and every zip member passed its CRC check; sha256 computed locally because MagicHub publishes no checksum
+    local_scan_date: '2026-12-08'
+- schema_version: dataset-catalog/2.0
+  dataset_id: magichub_zhengzhou_dialect_read
+  version: magichub-20210608
+  languages:
+    - zh
+  tasks:
+    - asr
+  aliases:
+    - asr-sczdiadusc
+  artifacts:
+    - name: source
+      kind: source-archive
+      root_alias: magichub_zhengzhou_dialect_read
+      relative_path: source/magichub-20210608/Zhengzhou_Dialect_Scripted_Speech_Corpus_Daily_Use_Sentence.zip
+      expected_bytes: 458535288
+      sha256: d24ee0ea74ffd58087c45b8df8a9234757c85119e6190c33a1641c7e9fb603b9
+      metadata:
+        url: 'https://freedata.oss-cn-beijing.aliyuncs.com/magichub/Zhengzhou_Dialect_Scripted_Speech_Corpus_Daily_Use_Sentence.zip'
+    - name: download_state
+      kind: dataset-state
+      root_alias: magichub_zhengzhou_dialect_read
+      relative_path: versions/magichub-20210608/download_state/state.json
+      expected_bytes: 1053
+      sha256: d4df193d750d3ced6814c04efd16b12cf56a9f5af73c914857280d241c0d25a4
+  splits:
+    all:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 5132
+        speakers: 10
+        duration_hours: 5.0392
+        duration_basis: 'soundfile header duration of all 5132 WAV utterances (none undecodable); zip CRC verified'
+        sample_formats:
+          1ch/16000Hz/PCM_16: 5132
+  provenance:
+    summary: 郑州话日常句子朗读（MagicHub）
+    source: MagicHub
+    source_id: zhengzhou-dialect-scripted-speech-corpus-daily-use-sentence
+    url: https://magichub.com/datasets/zhengzhou-dialect-scripted-speech-corpus-daily-use-sentence/
+    download_mirror: public object storage behind the MagicHub sign-in page (link obtained by the user while signed in)
+    release_date: '2021-06-08'
+    license:
+      - cc-by-nc-nd-4.0
+    description: >-
+      MagicHub 开源的 ASR-SCZDiaDuSC 郑州话日常句子朗读语料：10 人（男女各 5）用手机读日常句子，共 5,132 句，室内录制。每句一个 WAV，UTTRANSINFO/UTTERANCEINFO.txt 给出人工转写，
+      SPKINFO.txt 记录说话人性别、年龄、籍贯和设备。属照稿朗读。许可 CC BY-NC-ND 4.0（Magic Data 开源许可，非商用、不得改编），README 另写明未经许可不得再分发。
+    download_scope: Complete zip as published on MagicHub
+    expected_download_files: 1
+    expected_download_bytes: 458535288
+    integrity: verified
+    integrity_method: size matched the MagicHub download link and every zip member passed its CRC check; sha256 computed locally because MagicHub publishes no checksum
+    local_scan_date: '2026-12-08'
+- schema_version: dataset-catalog/2.0
+  dataset_id: magichub_wuhan_dialect_read
+  version: magichub-20210709
+  languages:
+    - zh
+  tasks:
+    - asr
+  aliases:
+    - asr-scwuhdiadusc
+  artifacts:
+    - name: source
+      kind: source-archive
+      root_alias: magichub_wuhan_dialect_read
+      relative_path: source/magichub-20210709/Wuhan_Dialect_Scripted_Speech_Corpus.zip
+      expected_bytes: 457322151
+      sha256: 150b92a3ddd9743f2f042b562c720e57b47e0a408505cec908cff52f03e7f7f3
+      metadata:
+        url: 'https://freedata.oss-cn-beijing.aliyuncs.com/magichub/Wuhan_Dialect_Scripted_Speech_Corpus.zip'
+    - name: download_state
+      kind: dataset-state
+      root_alias: magichub_wuhan_dialect_read
+      relative_path: versions/magichub-20210709/download_state/state.json
+      expected_bytes: 1037
+      sha256: e59c441420e889b8066e813bae45e659ff0cea171bfbd419daf7d39eb692b830
+  splits:
+    all:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 5082
+        speakers: 10
+        duration_hours: 5.14
+        duration_basis: 'soundfile header duration of all 5082 WAV utterances (none undecodable); zip CRC verified'
+        sample_formats:
+          1ch/16000Hz/PCM_16: 5082
+  provenance:
+    summary: 武汉话日常句子朗读（MagicHub）
+    source: MagicHub
+    source_id: wuhan-dialect-scripted-speech-corpus-daily-use-sentence
+    url: https://magichub.com/datasets/wuhan-dialect-scripted-speech-corpus-daily-use-sentence/
+    download_mirror: public object storage behind the MagicHub sign-in page (link obtained by the user while signed in)
+    release_date: '2021-07-09'
+    license:
+      - cc-by-nc-nd-4.0
+    description: >-
+      MagicHub 开源的 ASR-SCWuhDiaDuSC 武汉话日常句子朗读语料：10 人（男女各 5，页面写 4 人，以 SPKINFO 为准）用手机读日常句子，共 5,082 句，室内录制。
+      每句一个 WAV，UTTRANSINFO/UTTERANCEINFO.txt 给出人工转写，SPKINFO.txt 记录说话人性别、年龄、籍贯和设备。属照稿朗读。许可 CC BY-NC-ND 4.0（Magic Data 开源许可，
+      非商用、不得改编），README 另写明未经许可不得再分发。
+    download_scope: Complete zip as published on MagicHub
+    expected_download_files: 1
+    expected_download_bytes: 457322151
+    integrity: verified
+    integrity_method: size matched the MagicHub download link and every zip member passed its CRC check; sha256 computed locally because MagicHub publishes no checksum
+    local_scan_date: '2026-12-08'
+- schema_version: dataset-catalog/2.0
+  dataset_id: magichub_en_children_read
+  version: magichub-20210319
+  languages:
+    - en
+  tasks:
+    - asr
+  aliases:
+    - asr-scechilsc
+  artifacts:
+    - name: source
+      kind: source-archive
+      root_alias: magichub_en_children_read
+      relative_path: source/magichub-20210319/Chinese_English_Scripted_Speech_Corpus_Children.zip
+      expected_bytes: 158816661
+      sha256: 58d03b3ea7da1063d978159998e1b1fec066f7db5dd1e096aa7b953ad7d1f2e6
+      metadata:
+        url: 'https://freedata.oss-cn-beijing.aliyuncs.com/magichub/Chinese_English_Scripted_Speech_Corpus_Children.zip'
+    - name: download_state
+      kind: dataset-state
+      root_alias: magichub_en_children_read
+      relative_path: versions/magichub-20210319/download_state/state.json
+      expected_bytes: 1023
+      sha256: ee6293ef1ed4c68ecff838bd36bca027454f01ce06499118231f97b0faf2ae84
+  splits:
+    all:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 2266
+        speakers: 10
+        duration_hours: 1.7414
+        duration_basis: 'soundfile header duration of all 2266 WAV utterances (none undecodable); zip CRC verified'
+        sample_formats:
+          1ch/16000Hz/PCM_16: 2266
+  provenance:
+    summary: 中国儿童英语朗读（MagicHub）
+    source: MagicHub
+    source_id: chinese-english-scripted-speech-corpus-children
+    url: https://magichub.com/datasets/chinese-english-scripted-speech-corpus-children/
+    download_mirror: public object storage behind the MagicHub sign-in page (link obtained by the user while signed in)
+    release_date: '2021-03-19'
+    license:
+      - cc-by-nc-nd-4.0
+    description: >-
+      MagicHub 开源的 ASR-SCEChilSC 中国儿童英语朗读语料：10 名 7 岁及以下的中国儿童（男女各 5）用手机读英语单词、短语和日常句子，共 2,266 句，室内录制。每句一个 WAV，
+      UTTRANSINFO/UTTERANCEINFO.txt 给出人工转写，SPKINFO.txt 记录说话人性别、年龄、籍贯和设备。属照稿朗读。许可 CC BY-NC-ND 4.0（Magic Data 开源许可，
+      非商用、不得改编），README 另写明未经许可不得再分发。
+    download_scope: Complete zip as published on MagicHub
+    expected_download_files: 1
+    expected_download_bytes: 158816661
+    integrity: verified
+    integrity_method: size matched the MagicHub download link and every zip member passed its CRC check; sha256 computed locally because MagicHub publishes no checksum
+    local_scan_date: '2026-12-08'
+- schema_version: dataset-catalog/2.0
+  dataset_id: magichub_en_pakistani_read
+  version: magichub-20210819
+  languages:
+    - en
+  tasks:
+    - asr
+  aliases:
+    - asr-spakedusc
+  artifacts:
+    - name: source
+      kind: source-archive
+      root_alias: magichub_en_pakistani_read
+      relative_path: source/magichub-20210819/Pakistani_English_Scripted_Speech_Corpus_Daily_Use_Sentence.zip
+      expected_bytes: 321323073
+      sha256: ca309a773afcebd5ed2e81cf38d4b10da7f283e535524505f595c677fc21f22e
+      metadata:
+        url: 'https://freedata.oss-cn-beijing.aliyuncs.com/magichub/Pakistani_English_Scripted_Speech_Corpus_Daily_Use_Sentence.zip'
+    - name: download_state
+      kind: dataset-state
+      root_alias: magichub_en_pakistani_read
+      relative_path: versions/magichub-20210819/download_state/state.json
+      expected_bytes: 1038
+      sha256: 4bc9458278b115ec1bfce00c58e3221314fd9dcc0696bb3c593a549583bbfcba
+  splits:
+    all:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 2191
+        speakers: 7
+        duration_hours: 4.0013
+        duration_basis: 'soundfile header duration of all 2191 WAV utterances (none undecodable); zip CRC verified'
+        sample_formats:
+          1ch/16000Hz/PCM_16: 2191
+  provenance:
+    summary: 巴基斯坦口音英语朗读（MagicHub）
+    source: MagicHub
+    source_id: pakistani-english-scripted-speech-corpus-daily-use-sentence
+    url: https://magichub.com/datasets/pakistani-english-scripted-speech-corpus-daily-use-sentence/
+    download_mirror: public object storage behind the MagicHub sign-in page (link obtained by the user while signed in)
+    release_date: '2021-08-19'
+    license:
+      - cc-by-nc-nd-4.0
+    description: >-
+      MagicHub 开源的 ASR-SPakEDuSC 巴基斯坦口音英语朗读语料：7 人（男 4 女 3）用手机读英语日常句子，共 2,191 句，室内录制。每句一个 WAV，UTTRANSINFO/UTTERANCEINFO.txt 给出人工转写，
+      SPKINFO.txt 记录说话人性别、年龄、籍贯和设备。属照稿朗读。许可 CC BY-NC-ND 4.0（Magic Data 开源许可，非商用、不得改编），README 另写明未经许可不得再分发。
+    download_scope: Complete zip as published on MagicHub
+    expected_download_files: 1
+    expected_download_bytes: 321323073
+    integrity: verified
+    integrity_method: size matched the MagicHub download link and every zip member passed its CRC check; sha256 computed locally because MagicHub publishes no checksum
+    local_scan_date: '2026-12-08'
+- schema_version: dataset-catalog/2.0
+  dataset_id: magichub_es_latam_read
+  version: magichub-20210319
+  languages:
+    - es
+  tasks:
+    - asr
+  aliases:
+    - asr-saspdusc
+  artifacts:
+    - name: source
+      kind: source-archive
+      root_alias: magichub_es_latam_read
+      relative_path: source/magichub-20210319/American_Spanish_Scripted_Speech_Corpus_Daily_Use_Sentence.zip
+      expected_bytes: 375109920
+      sha256: 1954d186d7713d3b3f6458c6bf7e672223680b873cea4bc814e919fcd2eceed9
+      metadata:
+        url: 'https://freedata.oss-cn-beijing.aliyuncs.com/magichub/American_Spanish_Scripted_Speech_Corpus_Daily_Use_Sentence.zip'
+    - name: download_state
+      kind: dataset-state
+      root_alias: magichub_es_latam_read
+      relative_path: versions/magichub-20210319/download_state/state.json
+      expected_bytes: 1025
+      sha256: 15edd7fcd6af8b0bf1e49a77dad51c674baa5bd3fbcd17d118b3a7049c51a36a
+  splits:
+    all:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 5159
+        speakers: 10
+        duration_hours: 4.1349
+        duration_basis: 'soundfile header duration of all 5159 WAV utterances (none undecodable); zip CRC verified'
+        sample_formats:
+          1ch/16000Hz/PCM_16: 5159
+  provenance:
+    summary: 拉美西语日常句子朗读（MagicHub）
+    source: MagicHub
+    source_id: american-spanish-scripted-speech-corpus-daily-use-sentence
+    url: https://magichub.com/datasets/american-spanish-scripted-speech-corpus-daily-use-sentence/
+    download_mirror: public object storage behind the MagicHub sign-in page (link obtained by the user while signed in)
+    release_date: '2021-03-19'
+    license:
+      - cc-by-nc-nd-4.0
+    description: >-
+      MagicHub 开源的 ASR-SASpDuSC 拉美西语日常句子朗读语料：10 人（男女各 5）用手机读日常句子，共 5,159 句，室内录制。每句一个 WAV，UTTRANSINFO/UTTERANCEINFO.txt 给出人工转写，
+      SPKINFO.txt 记录说话人性别、年龄、籍贯和设备。属照稿朗读。许可 CC BY-NC-ND 4.0（Magic Data 开源许可，非商用、不得改编），README 另写明未经许可不得再分发。
+    download_scope: Complete zip as published on MagicHub
+    expected_download_files: 1
+    expected_download_bytes: 375109920
+    integrity: verified
+    integrity_method: size matched the MagicHub download link and every zip member passed its CRC check; sha256 computed locally because MagicHub publishes no checksum
+    local_scan_date: '2026-12-08'
+- schema_version: dataset-catalog/2.0
+  dataset_id: magichub_ja_read
+  version: magichub-20210319
+  languages:
+    - ja
+  tasks:
+    - asr
+  aliases:
+    - asr-sjapdusc
+  artifacts:
+    - name: source
+      kind: source-archive
+      root_alias: magichub_ja_read
+      relative_path: source/magichub-20210319/Japanese_Scripted_Speech_Corpus_Daily_Use_Sentence.zip
+      expected_bytes: 1760256438
+      sha256: 9077d45e79dec86051fd8f08a8e1fe727203fe53ae7e0377f67df62770bae463
+      metadata:
+        url: 'https://freedata.oss-cn-beijing.aliyuncs.com/magichub/Japanese_Scripted_Speech_Corpus_Daily_Use_Sentence.zip'
+    - name: download_state
+      kind: dataset-state
+      root_alias: magichub_ja_read
+      relative_path: versions/magichub-20210319/download_state/state.json
+      expected_bytes: 1001
+      sha256: 3aa0c82b118744e2b89a79d032942c594d831960b7f4b538a43ebc0399a7c486
+  splits:
+    all:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 17372
+        speakers: 37
+        duration_hours: 18.7764
+        duration_basis: 'soundfile header duration of all 17372 WAV utterances (none undecodable); zip CRC verified'
+        sample_formats:
+          1ch/16000Hz/PCM_16: 17372
+  provenance:
+    summary: 日语日常句子朗读（MagicHub）
+    source: MagicHub
+    source_id: japanese-scripted-speech-corpus-daily-use-sentence
+    url: https://magichub.com/datasets/japanese-scripted-speech-corpus-daily-use-sentence/
+    download_mirror: public object storage behind the MagicHub sign-in page (link obtained by the user while signed in)
+    release_date: '2021-03-19'
+    license:
+      - cc-by-nc-nd-4.0
+    description: >-
+      MagicHub 开源的 ASR-SJapDuSC 日语日常句子朗读语料：37 人（女 19 男 18）用手机读日常句子，共 17,372 句，室内录制。每句一个 WAV，UTTRANSINFO/UTTERANCEINFO.txt 给出人工转写，
+      SPKINFO.txt 记录说话人性别、年龄、籍贯和设备。属照稿朗读。许可 CC BY-NC-ND 4.0（Magic Data 开源许可，非商用、不得改编），README 另写明未经许可不得再分发。
+    download_scope: Complete zip as published on MagicHub
+    expected_download_files: 1
+    expected_download_bytes: 1760256438
+    integrity: verified
+    integrity_method: size matched the MagicHub download link and every zip member passed its CRC check; sha256 computed locally because MagicHub publishes no checksum
+    local_scan_date: '2026-12-08'
+- schema_version: dataset-catalog/2.0
+  dataset_id: magichub_ko_read
+  version: magichub-20210319
+  languages:
+    - ko
+  tasks:
+    - asr
+  aliases:
+    - asr-skdusc
+  artifacts:
+    - name: source
+      kind: source-archive
+      root_alias: magichub_ko_read
+      relative_path: source/magichub-20210319/Korean_Scripted_Speech_Corpus_Daily_Use_Sentence.zip
+      expected_bytes: 355259991
+      sha256: 9431871c7243580d4a8517087e43817e9e1d6c371de6ae4d4f78c44fd0a6e0bd
+      metadata:
+        url: 'https://freedata.oss-cn-beijing.aliyuncs.com/magichub/Korean_Scripted_Speech_Corpus_Daily_Use_Sentence.zip'
+    - name: download_state
+      kind: dataset-state
+      root_alias: magichub_ko_read
+      relative_path: versions/magichub-20210319/download_state/state.json
+      expected_bytes: 997
+      sha256: e836c7d0e7f6936ad364f96ac1c6c9538e1d9416fe1a7bb9ed50851e125c1629
+  splits:
+    all:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 5240
+        speakers: 10
+        duration_hours: 3.904
+        duration_basis: 'soundfile header duration of all 5240 WAV utterances (none undecodable); zip CRC verified'
+        sample_formats:
+          1ch/16000Hz/PCM_16: 5240
+  provenance:
+    summary: 韩语日常句子朗读（MagicHub）
+    source: MagicHub
+    source_id: korean-scripted-speech-corpus-daily-use-sentence
+    url: https://magichub.com/datasets/korean-scripted-speech-corpus-daily-use-sentence/
+    download_mirror: public object storage behind the MagicHub sign-in page (link obtained by the user while signed in)
+    release_date: '2021-03-19'
+    license:
+      - cc-by-nc-nd-4.0
+    description: >-
+      MagicHub 开源的 ASR-SKDuSC 韩语日常句子朗读语料：10 人（男女各 5）用手机读日常句子，共 5,240 句，室内录制。每句一个 WAV，UTTRANSINFO/UTTERANCEINFO.txt 给出人工转写，
+      SPKINFO.txt 记录说话人性别、年龄、籍贯和设备。属照稿朗读。许可 CC BY-NC-ND 4.0（Magic Data 开源许可，非商用、不得改编），README 另写明未经许可不得再分发。
+    download_scope: Complete zip as published on MagicHub
+    expected_download_files: 1
+    expected_download_bytes: 355259991
+    integrity: verified
+    integrity_method: size matched the MagicHub download link and every zip member passed its CRC check; sha256 computed locally because MagicHub publishes no checksum
+    local_scan_date: '2026-12-08'
+- schema_version: dataset-catalog/2.0
+  dataset_id: magichub_th_read
+  version: magichub-20210319
+  languages:
+    - th
+  tasks:
+    - asr
+  aliases:
+    - asr-stidusc
+  artifacts:
+    - name: source
+      kind: source-archive
+      root_alias: magichub_th_read
+      relative_path: source/magichub-20210319/Thai_Scripted_Speech_Corpus_Daily_Use_Sentence.zip
+      expected_bytes: 440097884
+      sha256: 6a81a6a34655bfff00efed0982835f1dda52e1208f0bf432d1dcd4cc9c082889
+      metadata:
+        url: 'https://freedata.oss-cn-beijing.aliyuncs.com/magichub/Thai_Scripted_Speech_Corpus_Daily_Use_Sentence.zip'
+    - name: download_state
+      kind: dataset-state
+      root_alias: magichub_th_read
+      relative_path: versions/magichub-20210319/download_state/state.json
+      expected_bytes: 995
+      sha256: 5208d4a9d72d370d596ba34f321f531f22d16fbef22924551df6177d71cd2d0a
+  splits:
+    all:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 5431
+        speakers: 10
+        duration_hours: 4.9334
+        duration_basis: 'soundfile header duration of all 5431 WAV utterances (none undecodable); zip CRC verified'
+        sample_formats:
+          1ch/16000Hz/PCM_16: 5431
+  provenance:
+    summary: 泰语日常句子朗读（MagicHub）
+    source: MagicHub
+    source_id: thai-scripted-speech-corpus-daily-use-sentence
+    url: https://magichub.com/datasets/thai-scripted-speech-corpus-daily-use-sentence/
+    download_mirror: public object storage behind the MagicHub sign-in page (link obtained by the user while signed in)
+    release_date: '2021-03-19'
+    license:
+      - cc-by-nc-nd-4.0
+    description: >-
+      MagicHub 开源的 ASR-STiDuSC 泰语日常句子朗读语料：10 人（男女各 5）用手机读日常句子，共 5,431 句，室内录制。每句一个 WAV，UTTRANSINFO/UTTERANCEINFO.txt 给出人工转写，
+      SPKINFO.txt 记录说话人性别、年龄、籍贯和设备。属照稿朗读。许可 CC BY-NC-ND 4.0（Magic Data 开源许可，非商用、不得改编），README 另写明未经许可不得再分发。
+    download_scope: Complete zip as published on MagicHub
+    expected_download_files: 1
+    expected_download_bytes: 440097884
+    integrity: verified
+    integrity_method: size matched the MagicHub download link and every zip member passed its CRC check; sha256 computed locally because MagicHub publishes no checksum
+    local_scan_date: '2026-12-08'
+- schema_version: dataset-catalog/2.0
+  dataset_id: magichub_id_read
+  version: magichub-20210319
+  languages:
+    - id
+  tasks:
+    - asr
+  aliases:
+    - asr-sindodusc
+  artifacts:
+    - name: source
+      kind: source-archive
+      root_alias: magichub_id_read
+      relative_path: source/magichub-20210319/Indonesian_Scripted_Speech_Corpus_Daily_Use_Sentence.zip
+      expected_bytes: 325969037
+      sha256: f2796566df13721f983233a5566b3f7803e376fc1e7be5cfceed3c2f9d498458
+      metadata:
+        url: 'https://freedata.oss-cn-beijing.aliyuncs.com/magichub/Indonesian_Scripted_Speech_Corpus_Daily_Use_Sentence.zip'
+    - name: download_state
+      kind: dataset-state
+      root_alias: magichub_id_read
+      relative_path: versions/magichub-20210319/download_state/state.json
+      expected_bytes: 1001
+      sha256: cf451f3de434b6b9a1e54f9b38ed2e9631acd3a48df32ef9122685a4e7725c9a
+  splits:
+    all:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 3296
+        speakers: 10
+        duration_hours: 3.6173
+        duration_basis: 'soundfile header duration of all 3296 WAV utterances (none undecodable); zip CRC verified'
+        sample_formats:
+          1ch/16000Hz/PCM_16: 3296
+  provenance:
+    summary: 印尼语日常句子朗读（MagicHub）
+    source: MagicHub
+    source_id: indonesian-scripted-speech-corpus-daily-use-sentence
+    url: https://magichub.com/datasets/indonesian-scripted-speech-corpus-daily-use-sentence/
+    download_mirror: public object storage behind the MagicHub sign-in page (link obtained by the user while signed in)
+    release_date: '2021-03-19'
+    license:
+      - cc-by-nc-nd-4.0
+    description: >-
+      MagicHub 开源的 ASR-SIndoDuSC 印尼语日常句子朗读语料：10 人（男女各 5）用手机读日常句子，共 3,296 句，室内录制。每句一个 WAV，UTTRANSINFO/UTTERANCEINFO.txt 给出人工转写，
+      SPKINFO.txt 记录说话人性别、年龄、籍贯和设备。属照稿朗读。许可 CC BY-NC-ND 4.0（Magic Data 开源许可，非商用、不得改编），README 另写明未经许可不得再分发。
+    download_scope: Complete zip as published on MagicHub
+    expected_download_files: 1
+    expected_download_bytes: 325969037
+    integrity: verified
+    integrity_method: size matched the MagicHub download link and every zip member passed its CRC check; sha256 computed locally because MagicHub publishes no checksum
+    local_scan_date: '2026-12-08'
+- schema_version: dataset-catalog/2.0
+  dataset_id: magichub_ru_read
+  version: magichub-20210709
+  languages:
+    - ru
+  tasks:
+    - asr
+  aliases:
+    - asr-srusdusc
+  artifacts:
+    - name: source
+      kind: source-archive
+      root_alias: magichub_ru_read
+      relative_path: source/magichub-20210709/Russian_Scripted_Speech_Corpus.zip
+      expected_bytes: 655976509
+      sha256: f02cdfa9201238efc6bd578ba3635dad61adb2c80c4b6c6f2678f5c422fb3e30
+      metadata:
+        url: 'https://freedata.oss-cn-beijing.aliyuncs.com/magichub/Russian_Scripted_Speech_Corpus.zip'
+    - name: download_state
+      kind: dataset-state
+      root_alias: magichub_ru_read
+      relative_path: versions/magichub-20210709/download_state/state.json
+      expected_bytes: 997
+      sha256: 316158f97a0e5f2ff67703f94b5a5e4887d441f26d1e878d2fab3355f687ef37
+  splits:
+    all:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 3842
+        speakers: 10
+        duration_hours: 6.9533
+        duration_basis: 'soundfile header duration of all 3842 WAV utterances (none undecodable); zip CRC verified'
+        sample_formats:
+          1ch/16000Hz/PCM_16: 3842
+  provenance:
+    summary: 俄语日常句子朗读（MagicHub）
+    source: MagicHub
+    source_id: russian-scripted-speech-corpus-command-and-query
+    url: https://magichub.com/datasets/russian-scripted-speech-corpus-command-and-query/
+    download_mirror: public object storage behind the MagicHub sign-in page (link obtained by the user while signed in)
+    release_date: '2021-07-09'
+    license:
+      - cc-by-nc-nd-4.0
+    description: >-
+      MagicHub 开源的 ASR-SRusDuSC 俄语日常句子朗读语料：10 人（男女各 5）用手机读日常句子和指令，共 3,842 句，室内录制。每句一个 WAV，UTTRANSINFO/UTTERANCEINFO.txt 给出人工转写，
+      SPKINFO.txt 记录说话人性别、年龄、籍贯和设备。属照稿朗读。许可 CC BY-NC-ND 4.0（Magic Data 开源许可，非商用、不得改编），README 另写明未经许可不得再分发。
+    download_scope: Complete zip as published on MagicHub
+    expected_download_files: 1
+    expected_download_bytes: 655976509
+    integrity: verified
+    integrity_method: size matched the MagicHub download link and every zip member passed its CRC check; sha256 computed locally because MagicHub publishes no checksum
+    local_scan_date: '2026-12-08'
+- schema_version: dataset-catalog/2.0
+  dataset_id: magichub_zh_tts_customer_service
+  version: magichub-20210319
+  languages:
+    - zh
+  tasks:
+    - tts
+    - asr
+  aliases:
+    - tts-sccusserfsc
+  artifacts:
+    - name: source
+      kind: source-archive
+      root_alias: magichub_zh_tts_customer_service
+      relative_path: source/magichub-20210319/Mandarin_Chinese_Speech_Corpus_for_TTS_Customer_Service_Scene.zip
+      expected_bytes: 98401745
+      sha256: d45c09c2b08092ef7793e5cf0a9c0ead57898a9566a75f1a859a90a70088dacb
+      metadata:
+        url: 'https://freedata.oss-cn-beijing.aliyuncs.com/magichub/Mandarin_Chinese_Speech_Corpus_for_TTS_Customer_Service_Scene.zip'
+    - name: download_state
+      kind: dataset-state
+      root_alias: magichub_zh_tts_customer_service
+      relative_path: versions/magichub-20210319/download_state/state.json
+      expected_bytes: 1056
+      sha256: 14ccaaeda2b6ad2b298c5a37991236ab23cce1983d0fac616d5f0d7357371ad6
+  splits:
+    all:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 250
+        speakers: 1
+        duration_hours: 0.3772
+        duration_basis: 'soundfile header duration of all 250 WAV utterances (none undecodable); zip CRC verified'
+        sample_formats:
+          1ch/48000Hz/PCM_16: 250
+  provenance:
+    summary: 普通话客服场景女声 TTS 录音（MagicHub）
+    source: MagicHub
+    source_id: mandarin-chinese-speech-corpus-for-tts-customer-service-scene
+    url: https://magichub.com/datasets/mandarin-chinese-speech-corpus-for-tts-customer-service-scene/
+    download_mirror: public object storage behind the MagicHub sign-in page (link obtained by the user while signed in)
+    release_date: '2021-03-19'
+    license:
+      - cc-by-nc-nd-4.0
+    description: >-
+      MagicHub 开源的 TTS-SCCusSerFSC：一位 22 岁女性在录音棚（Neumann U87、Neve 1073、RME Fireface）读金融、旅游、教育、保险和通用五类客服话术 250 句，
+      48 kHz 单声道，0.38 小时；ProsodyLabeling 下按领域给出带韵律分级的文本和拼音（英文词给音素）。许可 CC BY-NC-ND 4.0（Magic Data 开源许可，
+      非商用、不得改编）。
+    download_scope: Complete zip as published on MagicHub
+    expected_download_files: 1
+    expected_download_bytes: 98401745
+    integrity: verified
+    integrity_method: size matched the MagicHub download link and every zip member passed its CRC check; sha256 computed locally because MagicHub publishes no checksum
+    local_scan_date: '2026-12-08'
+- schema_version: dataset-catalog/2.0
+  dataset_id: magichub_zh_tts_daily_use
+  version: magichub-20211213
+  languages:
+    - zh
+  tasks:
+    - tts
+    - asr
+  aliases:
+    - tts-scdufsc
+  artifacts:
+    - name: source
+      kind: source-archive
+      root_alias: magichub_zh_tts_daily_use
+      relative_path: source/magichub-20211213/Mandarin_Chinese_Speech_Corpus_for_TTS.zip
+      expected_bytes: 470648790
+      sha256: ee937ae81f79553d7e0fcec3817e5e27aa95d05be84d2a315ef97e7de43fbf9a
+      metadata:
+        url: 'https://freedata.oss-cn-beijing.aliyuncs.com/magichub/Mandarin_Chinese_Speech_Corpus_for_TTS.zip'
+    - name: download_state
+      kind: dataset-state
+      root_alias: magichub_zh_tts_daily_use
+      relative_path: versions/magichub-20211213/download_state/state.json
+      expected_bytes: 1033
+      sha256: 2d569ac2a5533f3058258351a7b28bbee7c8a61c49e9f9a383e177e0e625bb0d
+  splits:
+    all:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 2400
+        utterances: 1200
+        speakers: 6
+        duration_hours: 2.2604
+        duration_basis: 'soundfile header duration of all 2,400 WAV files (1,200 sentences, each recorded by PC and by phone; none undecodable); zip CRC verified'
+        sample_formats:
+          1ch/48000Hz/PCM_16: 2400
+  provenance:
+    summary: 普通话女声 TTS 录音电脑手机同录（MagicHub）
+    source: MagicHub
+    source_id: mandarin-chinese-speech-corpus-for-tts-daily-use-sentence
+    url: https://magichub.com/datasets/mandarin-chinese-speech-corpus-for-tts-daily-use-sentence/
+    download_mirror: public object storage behind the MagicHub sign-in page (link obtained by the user while signed in)
+    release_date: '2021-12-13'
+    license:
+      - cc-by-nc-nd-4.0
+    description: >-
+      MagicHub 开源的 TTS-SCDuFSC：6 位女性（F001–F006）在录音棚各读 200 句日常句子，每句同时用电脑和手机录制（Wave-PC、Wave-mobile），共 1,200 句 × 2 路 = 2,400 个 48 kHz 单声道 WAV、
+      2.26 小时（每路约 1.13 小时）；Proofreading 下给出带韵律分级的文本和拼音。许可 CC BY-NC-ND 4.0（Magic Data 开源许可，非商用、不得改编）。
+    download_scope: Complete zip as published on MagicHub
+    expected_download_files: 1
+    expected_download_bytes: 470648790
+    integrity: verified
+    integrity_method: size matched the MagicHub download link and every zip member passed its CRC check; sha256 computed locally because MagicHub publishes no checksum
+    local_scan_date: '2026-12-08'
+- schema_version: dataset-catalog/2.0
+  dataset_id: magichub_zh_emotional_read
+  version: magichub-20250919
+  languages:
+    - zh
+  tasks:
+    - tts
+    - ser
+    - asr
+  aliases:
+    - chinese-emotional-reading-audio-dataset
+  artifacts:
+    - name: source
+      kind: source-archive
+      root_alias: magichub_zh_emotional_read
+      relative_path: source/magichub-20250919/Chinese_Emotional_Reading_Audio_Dataset.zip
+      expected_bytes: 149761481
+      sha256: dea2e81e55197efce32fa5801d04f4e12df5788e419c3fb43acacfda3c77985f
+      metadata:
+        url: 'https://freedata.oss-cn-beijing.aliyuncs.com/Chinese_Emotional_Reading_Audio_Dataset.zip'
+    - name: download_state
+      kind: dataset-state
+      root_alias: magichub_zh_emotional_read
+      relative_path: versions/magichub-20250919/download_state/state.json
+      expected_bytes: 1017
+      sha256: f5b774aa11aef95354d864a69f2d2ea7bb768a7b438a37f56fcdb3001ff180f1
+  splits:
+    all:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 1200
+        speakers: 10
+        duration_hours: 1.7373
+        duration_basis: 'soundfile header duration of all 1,200 WAV utterances (none undecodable); zip CRC verified'
+        sample_formats:
+          1ch/16000Hz/PCM_16: 1180
+          1ch/16000Hz/PCM_24: 20
+  provenance:
+    summary: 普通话多人情感朗读（MagicHub）
+    source: MagicHub
+    source_id: multi-speaker-emotional-speech-dataset
+    url: https://magichub.com/datasets/multi-speaker-emotional-speech-dataset/
+    download_mirror: public object storage behind the MagicHub sign-in page (link obtained by the user while signed in)
+    release_date: '2025-09-19'
+    license:
+      - cc-by-nc-nd-4.0
+    description: >-
+      Magic Data 2025-09 在 MagicHub 开源的多人情感语音数据（包名 Chinese_Emotional_Reading_Audio_Dataset.zip）：10 人（男女各 5）
+      在录音棚按标注的情绪（【高兴】等）读与情绪对应的句子，每人 120 句，共 1,200 句、1.74 小时，16 kHz 单声道（20 个文件为 24 位）。每人一个 UTTRANSINFO.txt，
+      给出情绪标签和转写。面向情感语音合成和情感识别。许可 CC BY-NC-ND 4.0（Magic Data 开源许可，非商用、不得改编）。
+    download_scope: Complete zip as published on MagicHub
+    expected_download_files: 1
+    expected_download_bytes: 149761481
+    integrity: verified
+    integrity_method: size matched the MagicHub download link and every zip member passed its CRC check; sha256 computed locally because MagicHub publishes no checksum
+    local_scan_date: '2026-12-08'

@@ -1,6 +1,6 @@
 # 数据总览
 
-当前登记 **319 个数据集**；另有 **33 个下载来源声明**和 **1 个训练混合配方**。登记不代表本机文件已齐备。
+当前登记 **372 个数据集**；另有 **33 个下载来源声明**和 **1 个训练混合配方**。登记不代表本机文件已齐备。
 
 时长取单个版本的最大值，不跨版本相加；≈ 为参考表或估算值，— 为暂无完整时长。各版本的时长、说明、COS 地址和质量证据见[版本明细](data-versions.md)。
 
@@ -66,6 +66,9 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [libritts_r](data-versions.md#libritts_r) | en | 语音识别、语音合成 | 583.1 | 英文有声书 TTS 语料，音频经修复（LibriTTS-R） | `备份桶:audio-data-contract/DATA-TTS-UNIFIED/datasets/libritts_r/`、`TTS 桶:LibriTTS-R/`（原始数据） |
 | [ljspeech](data-versions.md#ljspeech) | en | 语音识别、语音合成 | 23.9 | 单人英文朗读（LJSpeech） | `备份桶:audio-data-contract/DATA-TTS-UNIFIED/datasets/ljspeech/`、`TTS 桶:LJSpeech/`（原始数据） |
 | [magicdata_multistream_en](data-versions.md#magicdata_multistream_en) | en | 语音识别、带说话人标注的语音识别 | 2.8 | 英文双人自然对话分轨录音（MagicData 样本） | 没有 |
+| [magichub_en_children_read](data-versions.md#magichub_en_children_read) | en | 语音识别 | 1.7 | 中国儿童英语朗读（MagicHub） | 没有 |
+| [magichub_en_pakistani_read](data-versions.md#magichub_en_pakistani_read) | en | 语音识别 | 4.0 | 巴基斯坦口音英语朗读（MagicHub） | 没有 |
+| [magichub_en_telephony_conversation](data-versions.md#magichub_en_telephony_conversation) | en | 语音识别、带说话人标注的语音识别 | 5.1 | 英语电话对话 8 kHz（MagicHub） | 没有 |
 | [maryland_bill_hearings](data-versions.md#maryland_bill_hearings) | en | 语音识别 | 95.7 | 马里兰州议会委员会听证英语 | 没有 |
 | [meetingbank](data-versions.md#meetingbank) | en | 语音识别、说话人分段与归属 | 3,416.7 | 美国六城市议会会议录音（MeetingBank） | 没有 |
 | [meld_ser](data-versions.md#meld_ser) | en | 语音情感识别 | 2.3 | 美剧《老友记》对话情感识别评测（MELD） | 快照 20260914、`备份桶:audio-data-contract/datasets/meld_ser/` |
@@ -76,6 +79,7 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [nptel2020](data-versions.md#nptel2020) | en | 语音识别 | 13,358.3 | 印度英语理工科课程讲课（NPTEL2020） | 没有 |
 | [open_clinical_conversations](data-versions.md#open_clinical_conversations) | en | 语音识别 | 51.9 | 英文模拟问诊录音合集（含 OSCE 272 场） | 没有 |
 | [open_yap](data-versions.md#open_yap) | en | 语音识别、带说话人标注的语音识别 | 8.9 | 熟人之间的英文双声道自然对话样本（Open Yap 1K） | 没有 |
+| [perit_duplex_support](data-versions.md#perit_duplex_support) | en | 语音识别、带说话人标注的语音识别 | 5.1 | 英语客服角色扮演对话双声道（Perit） | 没有 |
 | [podcast_fillers](data-versions.md#podcast_fillers) | en | 语音识别、带说话人标注的语音识别 | 145.2 | 英语播客整集（PodcastFillers 音频） | 没有 |
 | [primock57](data-versions.md#primock57) | en | 语音识别、带说话人标注的语音识别 | 8.6 | 英文全科医生模拟问诊分轨录音（PriMock57） | 没有 |
 | [sbcsae](data-versions.md#sbcsae) | en | 语音识别、带说话人标注的语音识别 | 23.3 | 美式英语自然口语对话（SBCSAE） | 没有 |
@@ -140,10 +144,44 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [legco_speech](data-versions.md#legco_speech) | yue | 语音识别 | 20,227.2 | 香港立法会会议粤语 | 快照 20260914、`备份桶:audio-data-contract/datasets/legco_speech/` |
 | [m3ed_ser](data-versions.md#m3ed_ser) | zh | 语音情感识别 | 1.7 | 中文电视剧对话情感识别评测（M3ED） | 快照 20260914、`备份桶:audio-data-contract/datasets/m3ed_ser/` |
 | [magicdata](data-versions.md#magicdata) | zh | 语音识别、热词增强语音识别 | 754.7 | 中文手机朗读（MAGICDATA）；含清洗和热词版 | 部分版本：快照 20260914、`备份桶:audio-data-contract/datasets/magicdata/`、`备份桶:audio-data-contract/datasets/magicdata_hotwords/` |
+| [magicdata_dialect_tts_lite_cantonese](data-versions.md#magicdata_dialect_tts_lite_cantonese) | yue | 语音识别、语音合成 | 0.2 | 广州粤语 TTS 录音小样本（MagicData） | 没有 |
+| [magicdata_dialect_tts_lite_henan](data-versions.md#magicdata_dialect_tts_lite_henan) | zh | 语音识别、语音合成 | 0.2 | 河南话 TTS 录音小样本（MagicData） | 没有 |
+| [magicdata_dialect_tts_lite_northeastern](data-versions.md#magicdata_dialect_tts_lite_northeastern) | zh | 语音识别、语音合成 | 0.2 | 东北话 TTS 录音小样本（MagicData） | 没有 |
+| [magicdata_dialect_tts_lite_sichuanese](data-versions.md#magicdata_dialect_tts_lite_sichuanese) | zh | 语音识别、语音合成 | 0.2 | 四川话 TTS 录音小样本（MagicData） | 没有 |
+| [magicdata_dialect_tts_lite_wu](data-versions.md#magicdata_dialect_tts_lite_wu) | zh | 语音识别、语音合成 | 0.2 | 吴语 TTS 录音小样本（MagicData） | 没有 |
 | [magicdata_multistream_zh](data-versions.md#magicdata_multistream_zh) | zh | 语音识别、带说话人标注的语音识别 | 5.2 | 中文双人自然对话分轨录音（MagicData 样本） | 没有 |
 | [magicdata_ramc](data-versions.md#magicdata_ramc) | zh | 语音识别、diarization、带说话人标注的语音识别、说话人分段与归属、目标说话人语音识别 | 403.5 | 中文手机通话自然对话（MagicData-RAMC） | 部分版本：快照 20260914、`备份桶:audio-data-contract/datasets/magicdata_ramc/` |
 | [magicdata_ramc_farsim_meeting_sot](data-versions.md#magicdata_ramc_farsim_meeting_sot) | zh | 带说话人标注的语音识别 | 566.6 | RAMC 对话加混响噪声模拟远场的窗口 | `备份桶:audio-data-contract/datasets/magicdata_ramc_farsim_meeting_sot/` |
 | [magicdata_ramc_meeting_sot](data-versions.md#magicdata_ramc_meeting_sot) | zh | 带说话人标注的语音识别 | — | MagicData-RAMC 对话切窗的按人转写数据 | `备份桶:audio-data-contract/datasets/magicdata_ramc_meeting_sot/` |
+| [magichub_cantonese_conversation](data-versions.md#magichub_cantonese_conversation) | yue | 语音识别、带说话人标注的语音识别 | 4.4 | 广州粤语双人对话（MagicHub） | 没有 |
+| [magichub_cantonese_read](data-versions.md#magichub_cantonese_read) | yue | 语音识别 | 4.1 | 广州粤语日常句子朗读（MagicHub） | 没有 |
+| [magichub_cantonese_read_in_vehicle](data-versions.md#magichub_cantonese_read_in_vehicle) | yue | 语音识别 | 5.8 | 广州粤语车内指令朗读（MagicHub） | 没有 |
+| [magichub_changsha_dialect_conversation](data-versions.md#magichub_changsha_dialect_conversation) | zh | 语音识别、带说话人标注的语音识别 | 2.1 | 长沙话双人对话分轨（MagicHub） | 没有 |
+| [magichub_chuan_yu_dialect](data-versions.md#magichub_chuan_yu_dialect) | zh | 语音识别 | 38.5 | 川渝 12 城方言朗读（MagicHub） | 没有 |
+| [magichub_nanchang_dialect_conversation](data-versions.md#magichub_nanchang_dialect_conversation) | zh | 语音识别、带说话人标注的语音识别 | 2.0 | 南昌话双人对话分轨（MagicHub） | 没有 |
+| [magichub_shanghai_dialect_conversation](data-versions.md#magichub_shanghai_dialect_conversation) | zh | 语音识别、带说话人标注的语音识别 | 4.3 | 上海话双人对话（MagicHub） | 没有 |
+| [magichub_shanghai_dialect_read](data-versions.md#magichub_shanghai_dialect_read) | zh | 语音识别 | 4.4 | 上海话日常句子朗读（MagicHub） | 没有 |
+| [magichub_sichuan_dialect_conversation](data-versions.md#magichub_sichuan_dialect_conversation) | zh | 语音识别、带说话人标注的语音识别 | 4.9 | 四川话双人对话（MagicHub） | 没有 |
+| [magichub_sichuan_dialect_read](data-versions.md#magichub_sichuan_dialect_read) | zh | 语音识别 | 7.1 | 四川话日常句子朗读（MagicHub） | 没有 |
+| [magichub_singapore_mandarin_conversation](data-versions.md#magichub_singapore_mandarin_conversation) | zh | 语音识别、带说话人标注的语音识别 | 4.1 | 新加坡华语双人对话分轨（MagicHub） | 没有 |
+| [magichub_tianjin_dialect_conversation](data-versions.md#magichub_tianjin_dialect_conversation) | zh | 语音识别、带说话人标注的语音识别 | 4.0 | 天津话双人对话分轨（MagicHub） | 没有 |
+| [magichub_wu_accent_mandarin_conversation](data-versions.md#magichub_wu_accent_mandarin_conversation) | zh | 语音识别、带说话人标注的语音识别 | 1.5 | 吴语口音普通话对话分轨（MagicHub） | 没有 |
+| [magichub_wuhan_dialect_read](data-versions.md#magichub_wuhan_dialect_read) | zh | 语音识别 | 5.1 | 武汉话日常句子朗读（MagicHub） | 没有 |
+| [magichub_zh_conversation](data-versions.md#magichub_zh_conversation) | zh | 语音识别、带说话人标注的语音识别 | 4.0 | 普通话面对面对话（MagicHub） | 没有 |
+| [magichub_zh_conversation_multidevice](data-versions.md#magichub_zh_conversation_multidevice) | zh | 语音识别、带说话人标注的语音识别 | 10.4 | 普通话话题对话六路多设备同录（MagicHub） | 没有 |
+| [magichub_zh_emotional_read](data-versions.md#magichub_zh_emotional_read) | zh | 语音识别、语音情感识别、语音合成 | 1.7 | 普通话多人情感朗读（MagicHub） | 没有 |
+| [magichub_zh_heavy_accent_conversation](data-versions.md#magichub_zh_heavy_accent_conversation) | zh | 语音识别、带说话人标注的语音识别 | 43.9 | 重口音普通话双人对话分轨（MagicHub） | 没有 |
+| [magichub_zh_interview_conversation](data-versions.md#magichub_zh_interview_conversation) | zh | 语音识别、带说话人标注的语音识别 | 8.3 | 普通话访谈与自媒体口播（MagicHub） | 没有 |
+| [magichub_zh_read_in_vehicle](data-versions.md#magichub_zh_read_in_vehicle) | zh | 语音识别 | 6.2 | 普通话车内指令朗读双麦（MagicHub） | 没有 |
+| [magichub_zh_read_in_vehicle_2](data-versions.md#magichub_zh_read_in_vehicle_2) | zh | 语音识别 | 8.5 | 普通话车载场景句子朗读（MagicHub） | 没有 |
+| [magichub_zh_read_keyword_spotting](data-versions.md#magichub_zh_read_keyword_spotting) | zh | 语音识别 | 3.2 | 普通话唤醒词三语速朗读（MagicHub） | 没有 |
+| [magichub_zh_read_keyword_spotting_2](data-versions.md#magichub_zh_read_keyword_spotting_2) | zh | 语音识别 | 6.8 | 普通话唤醒词三语速朗读二（MagicHub） | 没有 |
+| [magichub_zh_telephony_conversation](data-versions.md#magichub_zh_telephony_conversation) | zh | 语音识别、带说话人标注的语音识别 | 5.1 | 普通话话题电话对话 8 kHz（MagicHub） | 没有 |
+| [magichub_zh_tts_customer_service](data-versions.md#magichub_zh_tts_customer_service) | zh | 语音识别、语音合成 | 0.4 | 普通话客服场景女声 TTS 录音（MagicHub） | 没有 |
+| [magichub_zh_tts_daily_use](data-versions.md#magichub_zh_tts_daily_use) | zh | 语音识别、语音合成 | 2.3 | 普通话女声 TTS 录音电脑手机同录（MagicHub） | 没有 |
+| [magichub_zh_web_meeting](data-versions.md#magichub_zh_web_meeting) | zh | 语音识别、带说话人标注的语音识别 | 5.2 | 普通话网络会议 8 kHz（MagicHub） | 没有 |
+| [magichub_zhengzhou_dialect_conversation](data-versions.md#magichub_zhengzhou_dialect_conversation) | zh | 语音识别、带说话人标注的语音识别 | 2.0 | 郑州话双人对话分轨（MagicHub） | 没有 |
+| [magichub_zhengzhou_dialect_read](data-versions.md#magichub_zhengzhou_dialect_read) | zh | 语音识别 | 5.0 | 郑州话日常句子朗读（MagicHub） | 没有 |
 | [mdcc](data-versions.md#mdcc) | yue | 语音识别 | 73.6 | 香港粤语有声书朗读（MDCC）；含加噪版 | 快照 20260914、`备份桶:audio-data-contract/datasets/` 下 6 个目录 |
 | [meeting_synth_zh](data-versions.md#meeting_synth_zh) | zh | 带说话人标注的语音识别 | — | 在线合成会议的模板与素材库 | 没有 |
 | [mir1k](data-versions.md#mir1k) | zh | noise | 2.2 | 中文流行歌卡拉 OK 片段，人声伴奏分轨（MIR-1K） | `备份桶:audio-data-contract/datasets/mir1k/` |
@@ -158,6 +196,7 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [realman](data-versions.md#realman) | zh | 语音识别、noise、sound_source_localization、speech_enhancement | 83.7 | 真实录制的中文多通道阵列语音（RealMAN） | 快照 20260914、`备份桶:audio-data-contract/datasets/realman/` |
 | [realman_zh_far_asr](data-versions.md#realman_zh_far_asr) | zh | 语音识别 | 64.0 | RealMAN 远场中文转写训练数据 | `备份桶:audio-data-contract/datasets/zh_far_replay/` |
 | [seniortalk](data-versions.md#seniortalk) | zh | 语音识别、带说话人标注的语音识别、说话人分段与归属 | 55.5 | 75–85 岁老人普通话对话（SeniorTalk） | 没有 |
+| [shalcas22a](data-versions.md#shalcas22a) | zh | 语音识别、声纹验证 | 20.0 | 普通话高保真朗读口令短词长句（SHALCAS22A） | 没有 |
 | [smiip_nv](data-versions.md#smiip_nv) | zh | 语音合成 | 33.1 | — | `备份桶:audio-data-contract/DATA-TTS-UNIFIED/datasets/smiip_nv/` |
 | [smoothconv](data-versions.md#smoothconv) | zh | 语音识别、带说话人标注的语音识别、说话人分段与归属 | 100.5 | 中文多人自然对话，多声道人工精标（SmoothConv） | 没有 |
 | [speechio](data-versions.md#speechio) | zh | 语音识别 | 63.8 | SpeechIO 中文 ASR 排行榜评测集 | 快照 20260914、`备份桶:audio-data-contract/datasets/speechio/` |
@@ -220,6 +259,7 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [hw_sft](data-versions.md#hw_sft) | en、zh | 语音识别、热词增强语音识别 | 2,636.5 | 热词 SFT 数据（ShareGPT 格式），含普通转写 | 部分版本：`备份桶:audio-data-contract/datasets/hw_sft/` |
 | [indicvoices](data-versions.md#indicvoices) | as、bn、brx、doi、gu、hi、kn、kok、ks、mai、ml、mni、mr、ne、or、pa、sa、sat、sd、ta、te、ur | 语音识别 | — | 22 种印度语言自然语音（IndicVoices） | 快照 20260914 |
 | [lookalike_table](data-versions.md#lookalike_table) | en、zh | 目标说话人语音识别 | — | TS 在线混合用的相近说话人查表 | 没有 |
+| [magichub_zh_en_codemix_conversation](data-versions.md#magichub_zh_en_codemix_conversation) | en、zh | 语音识别、语码转换语音识别、带说话人标注的语音识别 | 11.5 | 中英混说双人自然对话分轨（MagicHub） | 没有 |
 | [mediaspeech](data-versions.md#mediaspeech) | ar、es | 语音识别 | 20.0 | 阿/西语 YouTube 媒体语音评测集 | 没有 |
 | [meeting_benchmark](data-versions.md#meeting_benchmark) | en、zh、zh-en | 带说话人标注的语音识别 | 21.2 | 约 180 秒长度的中英会议转写评测集 | `备份桶:audio-data-contract/datasets/meeting_180s_benchmark/` |
 | [meeting_selection_panel](data-versions.md#meeting_selection_panel) | en、zh | 带说话人标注的语音识别 | 12.4 | 会议模型选模面板（中英真实会议） | `备份桶:audio-data-contract/datasets/meeting_selection_panel/` |
@@ -319,7 +359,20 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [koreaspeech](data-versions.md#koreaspeech) | ko | 语音识别 | 3,828.3 | 韩语语音识别数据（KoreaSpeech） | 快照 20260914 |
 | [librivox_spanish](data-versions.md#librivox_spanish) | es | 语音识别 | 73.0 | LibriVox 西语有声书 | `备份桶:audio-data-contract/datasets/librivox_spanish/` |
 | [magicdata_ja_conversation](data-versions.md#magicdata_ja_conversation) | ja | 语音识别、带说话人标注的语音识别 | 5.2 | 日语双人手机自然对话分轨（MagicData 样本） | 没有 |
+| [magichub_ar_egyptian_conversation](data-versions.md#magichub_ar_egyptian_conversation) | ar | 语音识别、带说话人标注的语音识别 | 2.6 | 埃及阿语双人对话分轨（MagicHub） | 没有 |
+| [magichub_ar_yemeni_conversation](data-versions.md#magichub_ar_yemeni_conversation) | ar | 语音识别、带说话人标注的语音识别 | 5.4 | 也门阿语双人对话分轨（MagicHub） | 没有 |
+| [magichub_es_conversation](data-versions.md#magichub_es_conversation) | es | 语音识别、带说话人标注的语音识别 | 5.9 | 西班牙本土西语双人对话（MagicHub） | 没有 |
+| [magichub_es_duplex_conversation](data-versions.md#magichub_es_duplex_conversation) | es | 语音识别、带说话人标注的语音识别 | 5.4 | 西语双工自然对话分轨（MagicHub） | 没有 |
+| [magichub_es_latam_read](data-versions.md#magichub_es_latam_read) | es | 语音识别 | 4.1 | 拉美西语日常句子朗读（MagicHub） | 没有 |
+| [magichub_id_conversation](data-versions.md#magichub_id_conversation) | id | 语音识别、带说话人标注的语音识别 | 2.5 | 印尼语双人对话分轨（MagicHub） | 没有 |
+| [magichub_id_read](data-versions.md#magichub_id_read) | id | 语音识别 | 3.6 | 印尼语日常句子朗读（MagicHub） | 没有 |
+| [magichub_ja_read](data-versions.md#magichub_ja_read) | ja | 语音识别 | 18.8 | 日语日常句子朗读（MagicHub） | 没有 |
 | [magichub_ko_conversation](data-versions.md#magichub_ko_conversation) | ko | 语音识别 | 5.4 | 韩语双人手机话题对话（MagicHub ASR-KCSC） | 没有 |
+| [magichub_ko_duplex_conversation](data-versions.md#magichub_ko_duplex_conversation) | ko | 语音识别、带说话人标注的语音识别 | 5.4 | 韩语双工自然对话分轨（MagicHub） | 没有 |
+| [magichub_ko_read](data-versions.md#magichub_ko_read) | ko | 语音识别 | 3.9 | 韩语日常句子朗读（MagicHub） | 没有 |
+| [magichub_pt_br_conversation](data-versions.md#magichub_pt_br_conversation) | pt | 语音识别、带说话人标注的语音识别 | 5.5 | 巴西葡语双人对话分轨（MagicHub） | 没有 |
+| [magichub_ru_read](data-versions.md#magichub_ru_read) | ru | 语音识别 | 7.0 | 俄语日常句子朗读（MagicHub） | 没有 |
+| [magichub_th_read](data-versions.md#magichub_th_read) | th | 语音识别 | 4.9 | 泰语日常句子朗读（MagicHub） | 没有 |
 | [masc](data-versions.md#masc) | ar | 语音识别、热词增强语音识别 | 907.4 | 1,000 小时多方言阿拉伯语网络视频语音（MASC） | 没有 |
 | [meeting_room_noise](data-versions.md#meeting_room_noise) | und | noise | 2.5 | 真实会议室底噪（AliMeeting、AISHELL-4） | `备份桶:audio-data-contract/datasets/meeting_room_noise/` |
 | [mgb2](data-versions.md#mgb2) | ar | 语音识别、热词增强语音识别 | 1,215.5 | MGB-2 半岛电视台广播 dev/test | 部分版本：快照 20260914、`备份桶:audio-data-contract/datasets/mgb2/` |
