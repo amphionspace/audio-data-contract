@@ -56,7 +56,7 @@
     integrity_method: pinned upstream LFS sha256 per file (git blob sha1 for the small non-LFS files)
     local_scan_date: '2026-12-03'
 
-# 占位登记：UPS Archive.org 英语长音频的伪标签，2026-12-05 开始，开源数据打标线（amphiondata-58）。构建中，进度见状态文件。
+# 开源数据打标线（amphiondata）：UPS Archive.org 英语长音频的双引擎伪标签，2026-12-05 占位，2026-12-09 转正。
 - schema_version: dataset-catalog/2.0
   dataset_id: unsupervised_peoples_speech
   version: train-label-v1-20261205
@@ -71,18 +71,90 @@
       kind: dataset-state
       root_alias: unsupervised_peoples_speech
       relative_path: versions/train-label-v1-20261205/state.json
+    - name: train-audio-index
+      kind: audio-index
+      root_alias: unsupervised_peoples_speech
+      relative_path: versions/train-label-v1-20261205/audio-index.jsonl.gz
+      expected_bytes: 570993
+      sha256: 99ca405f11b8f3a4fe91245f7d37ead9d0b60db98b9667174b1da0a27b1d71e7
+      metadata:
+        record_count: 19641
+        description: cut_id → 版本目录 audio16k/ 下每个文件从上游 tar 顺序解码写成的 16 kHz 单声道 FLAC
+    - name: train-records
+      kind: audio-records
+      root_alias: unsupervised_peoples_speech
+      relative_path: versions/train-label-v1-20261205/records/train.jsonl.gz
+      expected_bytes: 228477415
+      sha256: e915cca3a23d9733e9f8be5f80441ddb45203a8a5899ca11369866f14b7af5f5
+      metadata:
+        record_count: 1655747
+    - name: segment_verdicts
+      kind: jsonl-metadata
+      root_alias: unsupervised_peoples_speech
+      relative_path: versions/train-label-v1-20261205/segment_verdicts.jsonl.gz
+      expected_bytes: 36082484
+      sha256: 16e0de7cd1e1742c547a3f2a682f4d7b9b00936b253b8bacb5fe9d6c9f88dbe3
+      metadata:
+        description: 全部 87 块所有语音段的去留（keep / drop_disagree / drop_lang / drop_non_latin / drop_loop / drop_duplicate_file）、去重复后的边缘容忍 WER 和 Qwen 语种
+    - name: export_stats
+      kind: json-metadata
+      root_alias: unsupervised_peoples_speech
+      relative_path: versions/train-label-v1-20261205/stats.json
+      expected_bytes: 1486
+      sha256: fda3c76f23c54e6b9c4c5f114a77a9f206c6a76130c8d674e1c6ea26b49f1a8b
+      metadata:
+        description: 导出统计（块数、文件数、各去留的段数和小时数、保留小时数最多的节目）
+    - name: duplicate_files
+      kind: json-metadata
+      root_alias: unsupervised_peoples_speech
+      relative_path: versions/train-label-v1-20261205/duplicate_files.json
+      expected_bytes: 101362
+      sha256: 78a07764a2730875da759e67b9b7dbbfe1fd9c431ebc8e1a07835adf64f3d4f2
+      metadata:
+        description: 按文本判为同一录音重复上传而整份丢掉的 272 个文件及其保留的那一份
+    - name: record_index
+      kind: lance-record-index
+      root_alias: unsupervised_peoples_speech
+      relative_path: versions/train-label-v1-20261205/record_index/index.json
+      expected_bytes: 764
+      sha256: 90efc2bbb6b510b66ab54632fc0f507a7b7aa786f4853acfcde5ba38ceee5722
+      metadata:
+        snapshot_version: 13
+        rows: 1655747
+        schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+    - name: train_exclude_records
+      kind: record-id-list
+      root_alias: unsupervised_peoples_speech
+      relative_path: versions/train-label-v1-20261205/exclude-records-eval-isolation.txt
+      expected_bytes: 6899
+      sha256: 8a2a2ba6b5a5801a8a7f1df7e2abde2c3915ee1704bca6fa34cd54cda1f103bb
+      metadata:
+        record_count: 70
+        description: 训练时的 exclude_records 名单（70 段）：同句规则命中 19 段、按词包含 ≥13 词命中 51 段，见 provenance.eval_isolation
   splits:
     train:
       artifacts:
-        preparation_state:
-          - preparation_state
+        records:
+          - train-records
+        audio_index:
+          - train-audio-index
+        records_lance:
+          - record_index
+      statistics:
+        records: 1655747
+        duration_hours: 8247.302
+        duration_basis: sum of record audio_slots durations
       provenance:
-        preparation_status: building
+        training_use: train
   provenance:
-    preparation_status: building
+    preparation_status: prepared
     owner: mingdong
-    summary: UPS Archive.org 英语长音频的伪标签
+    summary: UPS 英语长音频的双引擎伪标签
     description: >-
-      Archive.org 英语长音频（UPS 前 300 包），上游只有 Whisper 语种判断和 Silero VAD，没有转写。只取上游判为英语的文件，按人声区间切成 30 秒以内的语音段，用 Qwen3-ASR-1.7B（自动判语种）和 whisper-large-v3 双引擎转写，两者一致的段采用 Qwen 文本，其余丢弃。内容很杂（有声书、电台节目、广播剧、法庭录音、音乐），先试跑：按节目查出音乐、合成语音等不适合的内容整个去掉，同一节目设时长上限，门槛在试跑集上定。LibriVox 有声书和 LibriSpeech 测试集同源，按整个文件做评测隔离。 构建中。
+      Archive.org 英语长音频（UPS 前 300 包），上游只有 Whisper 语种判断和 Silero VAD，没有转写。只取上游判为英语的文件；按节目筛：不收 LibriVox 有声书（87 个条目，与 MLS 英语、LibriSpeech 测试集同源）、合成语音节目（2 个）和仇恨团体的广播和布道（33 个），同一节目（条目名去掉数字和分集）最多取 300 小时，共选 21,166 个文件；其中 882 个（316 h）是同一录音在不同条目下的重复上传（上游 VAD 时间完全相同），只留一份，另有 9 个文件解码后与上游时间轴对不上，丢掉。mp3 从 tar 顺序解码写成 16 kHz 单声道 FLAC（版本目录 audio16k/，libsndfile 解不了或长度不符的用 ffmpeg），20,275 个文件分 87 块识别。沿用上游 VAD 人声区间，相邻间隔小于 2 秒合并，每段不超过 25 秒。每段用 Qwen3-ASR-1.7B 自动判语种并转写，再用 whisper-large-v3 转写。规则（试跑 770 段，分层抽 193 个文件）：Qwen 判为英语，同一个 1–3 词单位连续重复不到 50 次（识别卡住重复的段丢掉，真实说话在同批数据里最多重复 20 次），且两边去掉口头重复和半截词、统一写法后的边缘容忍 WER ≤10，才保留，标签用 Qwen 文本。试跑按时长保留 85.3%；被丢的抽 25 段约 7–8 段是误杀，接近门槛的保留段每段约 1–3 个词不对，作伪标签可用；判为非英语的抽 15 段都是音乐、音效；音乐类节目里偶有歌词被收下（抽 30 段有 1 段）。识别完后按保留段 Qwen 文本的 13 词片段比对文件，与另一个文件共有 ≥10 个且占本文件 ≥30%、两者保留时长相差不超过 1% 的，判为同一录音（编码不同的重复上传、同一节目的重播），整份丢掉 272 个文件（duplicate_files.json）。全部 87 块识别完，19,641 个文件有保留段，731 个节目。保留 1,655,747 段 / 8,247.3 h（按时长 83.1%）；丢文字对不上 1,624.9 h、语种 59.8 h、识别卡住重复 3.5 h、含非拉丁字母 4.9 h、重复上传 56.5 h。内容很杂：电台节目和广播剧、最高法院口头辩论、布道、讲座、播客、新闻等。文本按规则 2 标点集合确定性规整，词不改。每条记录按 start/duration 引用整个文件的 FLAC 里的一段（757 段末尾越过文件末尾不超过 30 ms，截到末尾）。上游许可 CC BY 4.0 / CC BY-SA 4.0（逐文件见源目录 licenses.jsonl），用户 2026-12-01 确认所有授权都可用于训练。
     source: unsupervised_peoples_speech@hf-d917e17e86f6
+    method: upstream Silero VAD segments <=25 s; Qwen3-ASR-1.7B auto-LID English, no 1-3 word unit repeated >=50 times, and disfluency-collapsed edge-tolerant WER(Qwen3-ASR, whisper-large-v3)<=10 keeps Qwen3-ASR text; else drop; whole-file text dedup across items
+    training_exclusions: exclude_records exclude-records-eval-isolation.txt in this version directory (train_exclude_records, eval isolation)
+    eval_isolation: 节目筛选时去掉全部 LibriVox 有声书条目（与 LibriSpeech、MLS 同源，按条目名、标题和合集名匹配，共 87 个条目），所以没有与 LibriSpeech 测试集同一录音的文件。同句规则（check_text.py，amphion-eval 内置评测集）19 段，多是 Common Voice、GigaSpeech 测试集里的常用短句（eval-overlap/check-ups/）。按词包含检查（6–12 词的评测句整句出现，或 ≥13 词的评测句有连续 13 词相同；参照另加 TED-LIUM、Earnings-21/22 整通文本）命中 7,692 处 / 7,554 段，其中 7,639 处是 6–12 词常用短句，不排除；≥13 词 53 处 / 51 段逐条读过，都不是同一段音频：41 处是钦定本圣经朗读和布道里的经文（LibriSpeech 测试集的书引用了同样的经文），其余是《独立宣言》开头、to be or not to be、you can lead a horse to water 等名句和电话会主持语，按惯例都列入（eval-overlap/contain-b3-ups-full/）。两项合并为 train_exclude_records（exclude-records-eval-isolation.txt，70 段）。
     run_dir: /workspace/workspace/mingdong/data/amphiondata/opensource-label-20261201
+    snapshot_date: '2026-12-09'
