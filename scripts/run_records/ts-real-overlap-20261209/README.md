@@ -1,4 +1,4 @@
-# 真实重叠成对 TS 训练样本（试跑，2026-12-09）
+# 真实重叠成对 TS 训练样本（试跑 + 全量，2026-12-09）
 
 请求方 open-audio-llm-55（交付线第十一轮对照方案）。先做 1,000 窗试跑，55 dry-run 加载核对后再定全量。
 
@@ -65,6 +65,45 @@
 - 试跑时实际检查过的窗口里，最终合格比例：Edu 35%、edu 31%、none_Edu 29%、seamless 51%。不合格的主要原因有两个：能量重叠不到 1 秒，或注册片段音频没通过检查（none_Edu 别人轨常有背景音乐）。
 - 预计全量约 zh 6,000 窗 / 1.4 万条、en 1,300 窗 / 3,000 条。全量时同一段录音可以出多窗。
 - duplexconv 的主要损失是“有一方在整段录音里没有 ≥3 秒的单人片段”（约 4.8 万窗）。放宽到拼接多段（类似 firstother-pair 的 enrollment_pieces）可以多拿。
+
+## 全量（12-09，55 预检通过后）
+
+55 的要求：混合音 ≤45 秒（和 firstother 一致）、负样本约 13%。其余规则同试跑。
+
+版本 `ts_scene_pool@realoverlap-pair-v1-20261209`，存放于 `/workspace/data/datasets/ts_scene_pool/versions/realoverlap-pair-v1-20261209/`。试跑版本写了 `superseded_by` 指向它，两个版本不要同时用。
+
+| split | 段 | 记录 | 正 / 负（负占比） | 成对完整 | 混合音 | 重叠占比（能量 / 语句边界） |
+|---|---|---|---|---|---|---|
+| zh | 6,963 | 16,297 | 14,185 / 2,112（13.0%） | 6,963/6,963 | 64.03 h | 5.6% / 30.8% |
+| en | 2,045 | 4,718 | 4,090 / 628（13.3%） | 2,045/2,045 | 21.17 h | 6.1% / 21.5% |
+
+**和试跑不同的地方**
+- **切段**（`scripts/pick_full.py`，`intervals.chunk_intervals`）：每个源窗口里，避开注册片段的语句段在无人说话的空隙处依次切成 8–45 秒。
+  - 空隙取中点，离语音不超过 1 秒。
+  - 不间断的语音块超过 45 秒时切不开，整块不用。这部分约占 duplexconv 语音时长的 13%。
+- 同一段录音可以出多段；不再抽样，全部合格段都收。
+- 每人从前 4 段候选单人片段里取第一段合格的做注册（试跑是前 3 段）。
+- **修了一个边界问题**：注册片段可能把本人隔着不到 0.8 秒停顿的两句连在一起，尾部落进空隙，越过空隙中点。
+  - 第一次全量有 22 段和这种注册尾部重叠了几十毫秒静音。
+  - 现在段边界会让开注册片段。修后 0 段；试跑数据复查也是 0。
+- 注册正好是首句的：zh 29%、en 32%。注册在混合音之前的：zh 68%、en 87%。
+- 负样本声纹重抽 165 次，没有丢弃；最大余弦中位 0.28。
+- **评测隔离**：同句命中 73 段 177 条，都是口头语（如“嗯，我也不知道”“差不多差不多”），整段列入 `zh_exclude_records`。长句包含 0 条。
+- 不强制语种的抽查沿用试跑结果，来源和规则相同。
+
+**合格比例**（分母是有注册、语句边界重叠 ≥1 秒、进入能量检查的段）
+- zh：6,963 / 26,370（26%）。主要损失是能量重叠不到 1 秒，共 18,574 段；Edu 只有 22% 合格：辅导课按语句边界算有重叠，但两轨实际同时出声的不多。
+- en：2,045 / 4,352（47%）。能量重叠不到 1 秒的 1,954 段。
+- 更早的损失：zh 有 75,761 个候选段里有人在整段录音里找不到合格注册片段，其中 none_Edu 占 45,316 段（注册候选片段里别人轨响度高，多半是背景音乐或噪声）。
+
+**命令**
+```
+$PY -I scripts/pick_full.py --cands work/candidates.jsonl.gz --max-mix 45 --workers 48 --out work/full/selected.jsonl
+CUDA_VISIBLE_DEVICES=6 $PY scripts/neg_voice.py work/full/selected.jsonl --out work/full/selected_neg.jsonl
+$PY -I scripts/build.py work/full/selected_neg.jsonl --out-dir work/full/build
+python3 isolation/check.py isolation/input_full.jsonl --refs isolation/refs.jsonl --out isolation/hits_full.jsonl
+$PY -I scripts/catalog_entry.py <版本目录> --commit <sha> ...   # 登记条目
+```
 
 ## 脚本和命令（`scripts/`，同一份收在 adc `scripts/run_records/ts-real-overlap-20261209/`）
 

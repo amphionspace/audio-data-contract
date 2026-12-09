@@ -47,6 +47,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("selected")
     ap.add_argument("--out-dir", type=Path, required=True)
+    ap.add_argument("--id-digits", type=int, default=5)
     args = ap.parse_args()
     sel = [json.loads(l) for l in open(args.selected)]
     index = {}
@@ -57,11 +58,11 @@ def main():
     recs, cuts = defaultdict(list), defaultdict(dict)
     st = Counter()
     counters = Counter()
-    for w in sorted(sel, key=lambda x: (x["lang"], x["stratum"], x["record_id"])):
+    for w in sorted(sel, key=lambda x: (x["lang"], x["stratum"], x["record_id"], x["interval"][0])):
         lang, corpus = w["lang"], w["corpus"]
         split = SPLIT[lang]
         counters[split] += 1
-        wid = f"{split}:realpair-{counters[split]:05d}"
+        wid = f"{split}:realpair-{counters[split]:0{args.id_digits}d}"
         a, b = w["interval"]
         dur = round(b - a, 3)
         utts = [{"speaker": k, "start": round(s - a, 3), "end": round(e - a, 3), "text": t} for s, e, k, t in w["turns"]]
@@ -73,7 +74,7 @@ def main():
                   "overlap_s": w["overlap_energy_s"], "overlap_ratio": round(w["overlap_energy_s"] / dur, 4),
                   "overlap_utt_s": w["overlap_utt_s"], "overlap_utt_ratio": round(w["overlap_utt_s"] / dur, 4)}
         meta_common = {"source_dataset": corpus, "source_record": w["record_id"], "recording": w["recording"],
-                       "mixture_start": a, "mixture_end": b, "window_utts": utts, "speech_db": w["speech_db"],
+                       "mixture_start": a, "mixture_end": b, "source_window": [w["window_start"], w["window_end"]], "window_utts": utts, "speech_db": w["speech_db"],
                        "tor_db": w["tor_db"], "text_rules": TEXT_RULES[lang]}
         for s in w["present"]:
             sp = w["enroll"][s]
@@ -124,12 +125,12 @@ def main():
             for cut in sorted(cuts[split]):
                 f.write(json.dumps(cuts[split][cut], ensure_ascii=False) + "\n")
         wins = {r["labels"]["pair_window"]: r["labels"] for r in rows}
+        npos = Counter(r["labels"]["pair_window"] for r in rows if r["labels"]["kind"] == "pos")
         mix_s = sum(v["duration_s"] for v in wins.values())
         stats[split] = {
             "windows": len(wins), "records": len(rows), "pos": st[f"{split}:pos"], "neg": st[f"{split}:neg"],
             "neg_share": round(st[f"{split}:neg"] / len(rows), 4),
-            "windows_fully_paired": sum(1 for k, v in wins.items()
-                                        if sum(1 for r in rows if r["labels"]["pair_window"] == k and r["labels"]["kind"] == "pos") == v["pair_size"]),
+            "windows_fully_paired": sum(1 for k, v in wins.items() if npos[k] == v["pair_size"]),
             "pos_enroll_first_utt": st[f"{split}:pos_enroll_first_utt"],
             "mixture_hours": round(mix_s / 3600, 3),
             "record_hours": round(sum(r["labels"]["duration_s"] for r in rows) / 3600, 3),

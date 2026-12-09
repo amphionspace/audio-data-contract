@@ -63,3 +63,54 @@ def choose_interval(c, enroll):
     if best is None or best[1] - best[0] < MIN_MIX:
         return None
     return best
+
+
+PAD_MAX = 1.0  # at most this much silence kept before the first / after the last block of a chunk
+
+
+def chunk_intervals(c, enroll, max_len, min_len=MIN_MIX):
+    """Full run: tile every run of busy blocks that avoids all enrollment spans into consecutive chunks of at most
+    `max_len` seconds, cut only in silent gaps (gap midpoints, at most PAD_MAX from speech). A single busy block
+    longer than `max_len` cannot be cut without splitting an utterance and is skipped. Returns [(a, b), ...]."""
+    w0, w1 = c["window_start"], c["window_end"]
+    blocks = busy_blocks(c["turns"], w0, w1)
+    bad = [any(s < sp[1] + 0.1 and e > sp[0] - 0.1 for sp in enroll.values() if sp) for s, e in blocks]
+    out, i = [], 0
+    while i < len(blocks):
+        if bad[i]:
+            i += 1
+            continue
+        j = i
+        while j + 1 < len(blocks) and not bad[j + 1]:
+            j += 1
+
+        def before(k):
+            edge = w0 if k == 0 else (blocks[k - 1][1] + blocks[k][0]) / 2
+            return max(edge, blocks[k][0] - PAD_MAX)
+
+        def after(k):
+            edge = w1 if k == len(blocks) - 1 else (blocks[k][1] + blocks[k + 1][0]) / 2
+            return min(edge, blocks[k][1] + PAD_MAX)
+
+        k = i
+        while k <= j:
+            a = before(k)
+            if after(k) - a > max_len:
+                k += 1
+                continue
+            e = k
+            while e + 1 <= j and after(e + 1) - a <= max_len:
+                e += 1
+            b = after(e)
+            # an enrollment span can run into the silent gap next to the chunk (own turns joined across a short
+            # pause): keep the chunk boundary outside it
+            for sp in enroll.values():
+                if sp and blocks[k][0] >= sp[1] > a:
+                    a = sp[1]
+                if sp and blocks[e][1] <= sp[0] < b:
+                    b = sp[0]
+            if b - a >= min_len:
+                out.append((round(a, 3), round(b, 3)))
+            k = e + 1
+        i = j + 1
+    return out

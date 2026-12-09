@@ -49,8 +49,9 @@ def main():
             cache[key] = e / (np.linalg.norm(e) + 1e-9)
         return cache[key]
 
-    by_rec = {w["record_id"]: w for w in sel}
-    pool = {lang: [(w["record_id"], s) for w in sel if w["lang"] == lang for s in w["present"]] for lang in ("zh", "en")}
+    key = lambda w: w.get("chunk_id") or w["record_id"]  # noqa: E731  (full run: several chunks per source record)
+    by_rec = {key(w): w for w in sel}
+    pool = {lang: [(key(w), s) for w in sel if w["lang"] == lang for s in w["present"]] for lang in ("zh", "en")}
     rng = random.Random(11)
     stats = {"neg": 0, "redrawn": 0, "dropped": 0}
     for w in sel:
@@ -65,7 +66,7 @@ def main():
                 e = emb(src, cand[1], [src["enroll"][cand[1]][:2]])
                 cos = {s: round(float(e @ v), 4) for s, v in own.items()}
                 if max(cos.values()) < MAX_COS:
-                    w["neg"] = {"from_record": src["record_id"], "recording": src["recording"], "speaker": cand[1],
+                    w["neg"] = {"from_record": src["record_id"], "from_chunk": key(src), "recording": src["recording"], "speaker": cand[1],
                                 "span": src["enroll"][cand[1]], "mix_cut": src["mix_cut"], "mix_version": src["mix_version"],
                                 "corpus": src["corpus"], "cos": cos, "draws": t + 1}
                     stats["redrawn"] += t > 0
