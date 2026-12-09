@@ -1,6 +1,6 @@
 # 数据总览
 
-当前登记 **372 个数据集**；另有 **33 个下载来源声明**和 **1 个训练混合配方**。登记不代表本机文件已齐备。
+当前登记 **373 个数据集**；另有 **33 个下载来源声明**和 **1 个训练混合配方**。登记不代表本机文件已齐备。
 
 时长取单个版本的最大值，不跨版本相加；≈ 为参考表或估算值，— 为暂无完整时长。各版本的时长、说明、COS 地址和质量证据见[版本明细](data-versions.md)。
 
@@ -90,6 +90,7 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [spgispeech](data-versions.md#spgispeech) | en | 语音识别 | — | SPGISpeech 1.0 开发集（dev 三分之一） | 没有 |
 | [spgispeech2](data-versions.md#spgispeech2) | en | 语音识别、带说话人标注的语音识别 | 3,649.2 | 财报电话会议多说话人英语（SPGISpeech 2.0） | 部分版本：`备份桶:audio-data-contract/datasets/spgispeech2/` |
 | [tal100_en](data-versions.md#tal100_en) | en | 语音识别 | 4.8 | TAL 英语语音识别数据 | 快照 20260914、`备份桶:audio-data-contract/datasets/tal100_en/` |
+| [tedlium3](data-versions.md#tedlium3) | en | 语音识别 | 458.6 | 英语 TED 演讲第 3 版（TED-LIUM 3） | 没有 |
 | [unsupervised_peoples_speech](data-versions.md#unsupervised_peoples_speech) | en | 语音识别 | 32,287.2 | UPS 无标注英语音频（前 300 包） | 没有 |
 | [urgent2024](data-versions.md#urgent2024) | en | 语音识别 | — | URGENT 2024 官方验证集（加噪与干净） | 没有 |
 | [uwb_atcc](data-versions.md#uwb_atcc) | en | 语音识别 | 13.0 | 捷克空域真实空管通话英语（UWB-ATCC） | 没有 |

@@ -1006,6 +1006,18 @@ TAL 英语语音识别数据
 
 - 含派生版本（与源数据可能重叠）
 
+### tedlium3
+
+英语 TED 演讲第 3 版（TED-LIUM 3）
+
+语言：en · 任务：语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [tedlium3@hf-8083dbe64f82](../../catalog/tedlium3.yaml#L1) | 458.6 | 已登记 | 没有 |
+
+- `tedlium3@hf-8083dbe64f82`：LIUM 发布的 TED-LIUM 第 3 版英语 TED 演讲语料（Hernandez 等，SPECOM 2018），HF 上 sanchit-gandhi/tedlium-data 是官方 release3 的 parquet 转存， 音频按句切好嵌在 parquet 里（16 kHz 单声道），每行带转写、讲者、性别和原 .sph 文件名。train 2,351 场演讲，已包含第 1、2 版的训练数据；validation 8 场、 test 11 场是沿用第 1、2 版的标准开发集和测试集（legacy 划分），不能混进训练，也是评测隔离检查里用的 TED-LIUM 参考。test 里有 314 行 inter_segment_gap（文本为 ignore_time_segment_in_scoring， 0.44 h），评分时跳过。转写是对齐后的字幕文本，全小写、缩写拆开（it 's），生词记为 <unk>，不是严格逐字。原发布许可 CC BY-NC-ND 3.0，HF 转存卡片没写许可， 以原发布为准。TED-LIUM 1/2 和第 3 版的 OpenSLR 下载链接都已失效（404），release_date 取论文 arXiv 1805.04699 的月份
+
 ### unsupervised_peoples_speech
 
 UPS 无标注英语音频（前 300 包）

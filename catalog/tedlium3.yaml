@@ -1,0 +1,81 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: tedlium3
+  version: hf-8083dbe64f82
+  languages:
+    - en
+  tasks:
+    - asr
+  aliases:
+    - ted-lium-3
+    - tedlium-data
+  artifacts:
+    - name: source
+      kind: hf-dataset-snapshot
+      root_alias: tedlium3
+      relative_path: source/hf-8083dbe64f82
+      metadata:
+        file_count: 109
+        expected_bytes: 52658649500
+        tree_sha256: 21899ce35a091d2c8873c7785a4501e8794431d8be7ce3d05b210c3db63e23f4
+    - name: download_state
+      kind: dataset-state
+      root_alias: tedlium3
+      relative_path: versions/hf-8083dbe64f82/download_state/state.json
+      expected_bytes: 1059
+      sha256: 43dd02cc207586124478280411a737f867154ef1384c25276cd7ad1eae6735cf
+  splits:
+    train:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 268263
+        talks: 2351
+        duration_hours: 453.8129
+        duration_basis: 'soundfile header duration of every embedded WAV in data/train-*.parquet (105 files); pinned upstream file hashes verified'
+        sample_formats:
+          1ch/16000Hz/PCM_16: 268263
+    validation:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 591
+        talks: 8
+        duration_hours: 1.7147
+        duration_basis: 'soundfile header duration of every embedded WAV in data/validation-00000-of-00001.parquet; pinned upstream file hashes verified'
+        sample_formats:
+          1ch/16000Hz/PCM_16: 591
+    test:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 1469
+        talks: 11
+        duration_hours: 3.0575
+        duration_basis: 'soundfile header duration of every embedded WAV in data/test-00000-of-00001.parquet; pinned upstream file hashes verified; includes 314 inter_segment_gap rows (0.4403 h, text ignore_time_segment_in_scoring) between scored segments'
+        sample_formats:
+          1ch/16000Hz/PCM_16: 1469
+  provenance:
+    summary: 英语 TED 演讲第 3 版（TED-LIUM 3）
+    source: Hugging Face
+    source_id: sanchit-gandhi/tedlium-data
+    revision: 8083dbe64f82e17b6be070a02b9239e9b847b6ce
+    url: https://huggingface.co/datasets/sanchit-gandhi/tedlium-data
+    download_mirror: https://huggingface.co (through the configured proxy)
+    release_date: '2018-05'
+    license:
+      - cc-by-nc-nd-3.0
+    description: >-
+      LIUM 发布的 TED-LIUM 第 3 版英语 TED 演讲语料（Hernandez 等，SPECOM 2018），HF 上 sanchit-gandhi/tedlium-data 是官方 release3 的 parquet 转存，
+      音频按句切好嵌在 parquet 里（16 kHz 单声道），每行带转写、讲者、性别和原 .sph 文件名。train 2,351 场演讲，已包含第 1、2 版的训练数据；validation 8 场、
+      test 11 场是沿用第 1、2 版的标准开发集和测试集（legacy 划分），不能混进训练，也是评测隔离检查里用的 TED-LIUM 参考。test 里有 314 行 inter_segment_gap（文本为 ignore_time_segment_in_scoring，
+      0.44 h），评分时跳过。转写是对齐后的字幕文本，全小写、缩写拆开（it 's），生词记为 <unk>，不是严格逐字。原发布许可 CC BY-NC-ND 3.0，HF 转存卡片没写许可，
+      以原发布为准。TED-LIUM 1/2 和第 3 版的 OpenSLR 下载链接都已失效（404），release_date 取论文 arXiv 1805.04699 的月份。
+    download_scope: Complete repository at the pinned revision (train/validation/test parquet, card)
+    expected_download_files: 109
+    expected_download_bytes: 52658649500
+    integrity: verified
+    integrity_method: pinned upstream LFS sha256 per file (git blob sha1 for the small non-LFS files)
+    local_scan_date: '2026-12-09'
