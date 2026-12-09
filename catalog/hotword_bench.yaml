@@ -2373,3 +2373,157 @@
     - ts_asr_hotwords/versions/th-v1-20261203/hotword-labels.jsonl (Qwen3.8-27B hotword labels)
     - hotword_bench/source/th-v1-20261203-vocabulary/th-train-hotwords.jsonl.gz (confusable vocabulary only)
     limitations: 热词来自 LLM 抽取与复核，未经人工核对；没有中文 v3 的 hotword_types；没有泰语现网词库，不做 pool50；近音词按拼写推出的读音键检索，不是声学相似度，也不覆盖外来专名的原语读法；FLEURS 同一句话有多个说话人；日语、韩语、泰语按字比较（AmphionEval 须按字打分，见 ml-benchmarks-20261203 README）；GigaSpeechBench 只标注了按 sha256(id) 抽的 8,000 段。
+- schema_version: dataset-catalog/2.0
+  dataset_id: hotword_bench
+  version: gsb-vd-v1-20261209
+  languages:
+  - en
+  - zh
+  tasks:
+  - asr_hotwords
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/hotword_bench/versions/gsb-vd-v1-20261209/audio-index.jsonl.gz
+    sha256: 50200e10271806b18b823114280e8bb7ed3a27efdba48cb1727b69f8332694ee
+    metadata:
+      record_count: 6000
+  - name: hotword-pools
+    kind: jsonl-metadata
+    root_alias: aidc_data
+    relative_path: datasets/hotword_bench/versions/gsb-vd-v1-20261209/hotword-pools.jsonl.gz
+    sha256: 77646d028674ac20eef8a258bdd7edcbfa3d3149cf3acaf4a45c7ea485e12665
+    metadata:
+      record_count: 2
+      zh_words: 10211
+      en_words: 34296
+  - name: qc
+    kind: quality-report
+    root_alias: aidc_data
+    relative_path: datasets/hotword_bench/versions/gsb-vd-v1-20261209/qc.yaml
+    sha256: 50f12635924fdecfe447a7222fa9e6c4504ab96365b4b309ffeaa15284fde7be
+    metadata:
+      passed: true
+  - name: gsb_vd_en-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/hotword_bench/versions/gsb-vd-v1-20261209/records/gsb_vd_en.jsonl.gz
+    sha256: f3dd8c850bf1cb8d21e0569734b3ae172277c403f17442b0694fea6b7f8c0fd8
+    metadata:
+      record_count: 2000
+  - name: gsb_vd_en_long-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/hotword_bench/versions/gsb-vd-v1-20261209/records/gsb_vd_en_long.jsonl.gz
+    sha256: 72731e7df40aea121302b2c735bc89a056fe3e45fe3a46642240a0e9600f4559
+    metadata:
+      record_count: 1000
+  - name: gsb_vd_zh-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/hotword_bench/versions/gsb-vd-v1-20261209/records/gsb_vd_zh.jsonl.gz
+    sha256: efffb9e0a59bc82c17b5c7de37cf335370e3837f251b1878e478be237b29146c
+    metadata:
+      record_count: 2000
+  - name: gsb_vd_zh_long-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/hotword_bench/versions/gsb-vd-v1-20261209/records/gsb_vd_zh_long.jsonl.gz
+    sha256: ef30dc2f6ef723a7dd8f6ebdc15def914ecc824d0ed0f11a032f49d4a3fc188e
+    metadata:
+      record_count: 1000
+  splits:
+    gsb_vd_en:
+      artifacts:
+        records:
+        - gsb_vd_en-records
+        audio_index:
+        - audio-index
+      group: test
+      task: asr_hotwords
+      statistics:
+        records: 2000
+        duration_hours: 4.1342
+        duration_basis: recognized clip
+        records_with_hotwords: 2000
+        gold_words: 3997
+        conditions:
+          gold: 2000
+          pool50: 2000
+          pool50_no_gold: 2000
+        gold_per_record: 1.998
+      provenance:
+        description: GigaSpeechBench Vertical-Domain 英文 12 个领域的真实录音分段，上游实体作热词，带实体的段按 sha256(sid) 取前 2,000 段；labels.domain 为领域
+    gsb_vd_en_long:
+      artifacts:
+        records:
+        - gsb_vd_en_long-records
+        audio_index:
+        - audio-index
+      group: test
+      task: asr_hotwords
+      statistics:
+        records: 1000
+        duration_hours: 7.0363
+        duration_basis: recognized clip
+        records_with_hotwords: 1000
+        gold_words: 4960
+        conditions:
+          gold: 1000
+          pool50: 1000
+          pool50_no_gold: 1000
+        gold_per_record: 4.96
+      provenance:
+        description: 英文长段：同一录音相邻分段合并成不超过 30 秒的窗口（间隔超过 2 秒断开），至少 2 段、至少 2 个不同实体，按 sha256(窗口 id) 取前 1,000 个；考察一段长语音里召回多个热词
+    gsb_vd_zh:
+      artifacts:
+        records:
+        - gsb_vd_zh-records
+        audio_index:
+        - audio-index
+      group: test
+      task: asr_hotwords
+      statistics:
+        records: 2000
+        duration_hours: 5.3424
+        duration_basis: recognized clip
+        records_with_hotwords: 2000
+        gold_words: 2909
+        conditions:
+          gold: 2000
+          pool50: 2000
+          pool50_no_gold: 2000
+        gold_per_record: 1.454
+      provenance:
+        description: GigaSpeechBench Vertical-Domain 中文 12 个领域的真实录音分段，上游实体作热词，带实体的段按 sha256(sid) 取前 2,000 段；labels.domain 为领域
+    gsb_vd_zh_long:
+      artifacts:
+        records:
+        - gsb_vd_zh_long-records
+        audio_index:
+        - audio-index
+      group: test
+      task: asr_hotwords
+      statistics:
+        records: 1000
+        duration_hours: 6.767
+        duration_basis: recognized clip
+        records_with_hotwords: 1000
+        gold_words: 2899
+        conditions:
+          gold: 1000
+          pool50: 1000
+          pool50_no_gold: 1000
+        gold_per_record: 2.899
+      provenance:
+        description: 中文长段：同一录音相邻分段合并成不超过 30 秒的窗口（间隔超过 2 秒断开），至少 2 段、至少 2 个不同实体，按 sha256(窗口 id) 取前 1,000 个；考察一段长语音里召回多个热词
+  provenance:
+    status: complete
+    synthetic: none
+    usage: evaluation_only
+    description: GigaSpeechBench Vertical-Domain 热词评测集，只用于评测，不进训练。上游 12 个垂直领域（AGR、AIT、ART、BIO、ECM、ENG、ENT、FIN、HUM、LAW、MED、MIL）的中英文真实录音，人工转写，每段自带实体标注（口语写法，如“F 十六战机”“complementary D N A”），实体作热词，只保留出现在文本里的。短段 gsb_vd_zh / gsb_vd_en： 带实体的段按 sha256(sid) 各取前 2,000 段；长段 gsb_vd_zh_long / gsb_vd_en_long：同一录音相邻分段合并成不超过 30 秒的窗口（间隔超过 2 秒断开），至少 2 段、2 个不同实体，按 sha256(窗口 id) 各取前 1,000 个，热词为窗口内实体去重，目标为各段文本拼接（中文直接拼接，英文加空格）。labels.domain 为领域代码。每条记录存好固定的热词列表（metadata.bias_lists，已打乱顺序），评测器另跑不给列表的 none 条件：gold；pool50 = 正确词 + 从该语言词池检索出的干扰词，共
+      50 个；pool50_no_gold 为检索出的前 50 个干扰词。词池为该语言 Vertical-Domain 全部实体去重（中文 10,211 词、英文 34,296 词，见 hotword-pools.jsonl.gz）；以参考文本为查询，中文按 open-audio-llm 规则召回的打分公式（同 v2 pool.py），英文按其英文打分公式（子串加分改为整词匹配，否则拼读字母实体如“E R T”几乎总算子串命中）；过了该检索器自身门槛的近似词（中文得分大于 1.0，英文按其逐词校验）按得分在前，不够的按 sha256 随机补满，metadata.distractor_kinds 标出 retrieved / random。生成脚本 scripts/hotword_bench/build_gsb_vd.py，配方 recipe-gsb-vd-v1.yaml。
+    sources:
+    - GigaSpeechBench (speechcolab/GigaSpeechBench, CC BY 4.0) Vertical-Domain test, gigaspeech_bench/source/hf-55ce5222f21f/Vertical-Domain/data
+    limitations: 热词为上游实体标注，含普通术语（如 bacteria、vitamins），未按专名筛选；检索器是文本规则召回、以参考文本为查询，不是现网的音频双塔 RAG，召回失败由 pool50_no_gold 单独衡量；没有近音词挖掘；长段窗口内相邻两段之间不超过 2 秒的空隙可能有未转写的语音；同一条录音的多个段或窗口会同时入选。

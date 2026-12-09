@@ -1,0 +1,36 @@
+# GigaSpeechBench Vertical-Domain 热词评测集 gsb-vd-v1：12 个垂直领域的中英文真实录音，热词用上游每段自带的 entities（口语写法）。
+# 脚本 build_gsb_vd.py，只用 CPU，不调用外部服务。
+# 列表条件 gold / pool50 / pool50_no_gold 沿用中英 v2-v3 的 pool50（pool.py）：以参考文本为查询，在该语言 Vertical-Domain
+# 全部实体（去重）组成的词池里按 open-audio-llm 规则召回的打分公式检索（中文同 pool.py；英文为 _retrieve_en 的打分），
+# 过了该检索器自身门槛的近似词（中文得分大于 1.0，英文按其逐词校验）按得分在前，不够的按 sha256 随机补满。
+version: gsb-vd-v1-20261209
+dataset_id: hotword_bench
+seed: 20261209
+sample_rate: 16000
+list_size: 50
+
+# 相对 /workspace/data/datasets；<DOMAIN>-{CH,EN}/test/*.tar，WebDataset：<aid>.wav（整条录音）+ <aid>.json（segments）
+source: gigaspeech_bench/source/hf-55ce5222f21f/Vertical-Domain/data
+languages: {CH: zh, EN: en}
+
+# 短段：带实体（且实体出现在文本里）的段，每种语言按 sha256(sid) 取前 records 段
+short:
+  splits: {zh: gsb_vd_zh, en: gsb_vd_en}
+  records: 2000
+  min_seconds: 0.1
+  max_seconds: 120.0
+
+# 长段：同一录音里相邻的段按时间顺序合并成不超过 max_seconds 的窗口，相邻两段间隔超过 max_gap 秒就断开；
+# 窗口至少 min_segments 段、至少 min_hotwords 个不同的实体，每种语言按 sha256(窗口 id) 取前 records 个
+long:
+  splits: {zh: gsb_vd_zh_long, en: gsb_vd_en_long}
+  records: 1000
+  max_seconds: 30.0
+  max_gap: 2.0
+  min_segments: 2
+  min_hotwords: 2
+
+# 质检门槛（按 split）：不满足时非零退出、不登记
+qc:
+  max_quarantine_fraction: 0.02
+  max_duration_drift: 0.1

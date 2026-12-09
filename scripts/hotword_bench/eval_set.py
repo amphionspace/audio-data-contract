@@ -7,6 +7,7 @@
     python scripts/hotword_bench/eval_set.py --recipe scripts/hotword_bench/recipe-es-v1.yaml > data.yaml  # es-v1
     python scripts/hotword_bench/eval_set.py --recipe scripts/hotword_bench/recipe-pt-v1.yaml > data.yaml  # pt-v1
     python scripts/hotword_bench/eval_set.py --recipe scripts/hotword_bench/recipe-ar-v1.yaml > data.yaml  # ar-v1
+    python scripts/hotword_bench/eval_set.py --recipe scripts/hotword_bench/recipe-gsb-vd-v1.yaml > data.yaml  # gsb-vd-v1
     ae eval-sets publish data.yaml --project open-audio-llm --name hotword-bench --version <version>
 
 Run it with ``ae open-audio-llm after-training`` (evaluator ``hotwords``,
@@ -86,6 +87,41 @@ AR_NOTE = ("主条件 k50（正确词 + 按阿拉伯语读音键检索出的近�
            "k50_no_gold 看误触发率与 WER 变化")
 
 
+# gsb-vd-v1 (recipe-gsb-vd-v1.yaml): GigaSpeechBench Vertical-Domain, short segments and long windows per language
+GSB_VD_SOURCES = [
+    ("gsb_vd_zh", "gsb-vd-zh", ["zh"], "GSB 垂直领域 中文",
+     "GigaSpeechBench Vertical-Domain 中文 12 个领域的真实录音分段，上游实体作热词，带实体的段按 sha256(sid) 取 2,000 段；labels.domain 分领域"),
+    ("gsb_vd_zh_long", "gsb-vd-zh-long", ["zh"], "GSB 垂直领域 中文长段",
+     "同一录音相邻分段合并成不超过 30 秒的窗口（间隔超过 2 秒断开），至少 2 个不同实体，1,000 个，平均约 2.9 个热词；考察一段长语音里召回多个热词"),
+    ("gsb_vd_en", "gsb-vd-en", ["en"], "GSB 垂直领域 英文",
+     "GigaSpeechBench Vertical-Domain 英文 12 个领域的真实录音分段，上游实体作热词，带实体的段按 sha256(sid) 取 2,000 段；labels.domain 分领域"),
+    ("gsb_vd_en_long", "gsb-vd-en-long", ["en"], "GSB 垂直领域 英文长段",
+     "同一录音相邻分段合并成不超过 30 秒的窗口（间隔超过 2 秒断开），至少 2 个不同实体，1,000 个，平均约 5 个热词；考察一段长语音里召回多个热词"),
+]
+GSB_VD_NOTE = ("数据来自 GigaSpeechBench Vertical-Domain（12 个垂直领域的真实录音，人工转写，上游每段的实体标注作热词）；"
+               "短段为带实体的单段，长段为同一录音相邻分段拼成的不超过 30 秒的窗口。条件：none 不给列表；gold 只给正确词；"
+               "pool50 = 正确词 + 从该语言 Vertical-Domain 全部实体组成的词池里按规则召回检索出的干扰词，共 50 个，主条件，看 {metric} 与 F1；"
+               "pool50_no_gold = 只有检索出的 50 个干扰词，看误触发率与 {error} 变化")
+
+
+def gsb_vd_config(recipe):
+    def group(name, section, tag, metric):
+        return {"name": name, "section": section, "labels": [s[1] for s in GSB_VD_SOURCES if tag in s[2]],
+                "aggregate": "macro", "description": GSB_VD_NOTE.format(metric=f"B-{metric}", error=metric)}
+
+    return {
+        "task": "asr",
+        "tags": ["hotwords"],
+        "groups": [group("热词 · GSB 垂直领域中文", "中文", "zh", "CER"),
+                   group("热词 · GSB 垂直领域英文", "英文", "en", "WER")],
+        "sampling_rate": recipe["sample_rate"],
+        "evaluation": [{"dataset_id": recipe["dataset_id"], "version": recipe["version"], "split": split,
+                        "task": "asr_hotwords", "label": label, "tags": tags, "display": display,
+                        "description": description}
+                       for split, label, tags, display, description in GSB_VD_SOURCES],
+    }
+
+
 def es_config(recipe, sources=ES_SOURCES, note=ES_NOTE, name="热词 · 西语", section="西班牙语"):
     return {
         "task": "asr",
@@ -103,6 +139,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--recipe", type=Path, default=HERE / "recipe.yaml")
     recipe = yaml.safe_load(parser.parse_args().recipe.read_text())
+    if recipe["version"].startswith("gsb-vd-"):
+        print(yaml.safe_dump(gsb_vd_config(recipe), allow_unicode=True, sort_keys=False, width=200), end="")
+        return
     if recipe["version"].startswith("es-"):
         print(yaml.safe_dump(es_config(recipe), allow_unicode=True, sort_keys=False, width=200), end="")
         return

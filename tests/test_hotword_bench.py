@@ -171,3 +171,42 @@ def test_ml_japanese_homophones_stay_confusable_but_spellings_do_not():
     assert same_word(script, "ja", "大阪", "大阪府")
     assert not same_word(script, "ja", "橋", "箸")
     assert script["reading_key"]("橋") == script["reading_key"]("箸")
+
+
+def gsb_vd():
+    pytest.importorskip("pypinyin")
+    pytest.importorskip("rapidfuzz")
+    previous = {name: sys.modules.pop(name, None) for name in ("build", "build_es", "pool")}
+    try:
+        return runpy.run_path(str(REPO / "scripts/hotword_bench/build_gsb_vd.py"))
+    finally:
+        for name, module in previous.items():
+            sys.modules.pop(name, None)
+            if module is not None:
+                sys.modules[name] = module
+
+
+def test_gsb_vd_windows_break_at_long_gaps_and_30_seconds():
+    script = gsb_vd()
+    spec = {"max_gap": 2.0, "max_seconds": 30.0}
+    segments = [{"begin": b, "end": e} for b, e in [(0, 10), (11, 20), (21.5, 29), (29.5, 35), (40, 45), (45, 50)]]
+    spans = [[(s["begin"], s["end"]) for s in w] for w in script["windows"]({"segments": segments}, spec)]
+    assert spans == [[(0, 10), (11, 20), (21.5, 29)], [(29.5, 35)], [(40, 45), (45, 50)]]
+    assert script["unique"](["AI", "A I", "ai", "YouTube", "You Tube"]) == ["AI", "YouTube"]
+
+
+def test_gsb_vd_lists_retrieve_near_words_and_skip_spelled_letters():
+    script = gsb_vd()
+    words = ["CRISPR Cas Thirteen", "Cas Nine", "C nine", "CRISPR system", "H", "E R T", "You Tube",
+             "latent viral genomes", "whole genomes", "Paris", "ledger", "cardiology", "tax law", "violin"]
+    entries = [script["en_features"](w) for w in words]
+    script["G"].update({"en": (entries, [e[1] for e in entries], {w: w for w in words}), "seed": 1, "list_size": 6})
+    item = {"split": "gsb_vd_en", "id": "u1", "language": "en", "gold": ["Cas Nine", "YouTube"],
+            "text": "CRISPR Cas Thirteen and Cas Nine systems target viral genomes on YouTube."}
+    _, _, lists, kinds = script["item_lists"](item)
+    assert len(lists["pool50"]) == len(lists["pool50_no_gold"]) == 6
+    assert set(lists["gold"]) == {"Cas Nine", "YouTube"} <= set(lists["pool50"])
+    assert {"C nine", "CRISPR system", "whole genomes"} <= {w for w, k in kinds.items() if k == "retrieved"}
+    for word in ("CRISPR Cas Thirteen", "You Tube"):  # spoken in the reference / another spelling of a gold word
+        assert word not in lists["pool50"] + lists["pool50_no_gold"]
+    assert kinds.get("H") != "retrieved" and kinds.get("E R T") != "retrieved"
