@@ -77,6 +77,9 @@ def expand_splits(recipe):
             out.append({"name": name, "group": group, "n": entry.pop("n", n), "params": entry})
     if len({s["name"] for s in out}) != len(out):
         raise ValueError("duplicate split names in the recipe")
+    for split in out:  # parameters every split shares unless it sets its own
+        for key, value in (recipe.get("split_defaults") or {}).items():
+            split["params"].setdefault(key, value)
     if recipe.get("noise_floor"):
         for split in out:
             split["params"].setdefault("noise_floor", recipe["noise_floor"])
@@ -376,6 +379,13 @@ def describe(plan, split, index):
         labels["interferer_gain_db"] = round(float(np.mean([t.gain_db for t in interferers])), 2)
     if "hard_cosine" in plan:
         labels["hard_cosine"] = plan["hard_cosine"]
+    if params.get("max_talkers"):
+        labels["max_talkers"] = params["max_talkers"]
+    if "room" in plan:  # all talkers in one simulated room; the target's distance and measured RT60
+        room = plan["room"]
+        labels.update(scene=room["scene"], room_size_m=room["size"], rt60_s=room.get("rt60_measured"))
+        if target:
+            labels["target_distance_m"] = room["distances"][0]
     metadata = {
         "generator": GENERATOR_VERSION, "seed": G["recipe"]["seed"], "split": split["name"], "index": index,
         "enrollment_utt": _utt_json(plan["enroll_utt"], 0.0),
@@ -386,6 +396,8 @@ def describe(plan, split, index):
     }
     if plan.get("hard_anchor"):
         metadata["hard_anchor"] = plan["hard_anchor"]
+    if "room" in plan:  # positions in metres, in track order: target first (when present), then interferers
+        metadata["room"] = plan["room"]
     if "enroll_extra" in plan:
         metadata["enrollment_extra_utts"] = [{**_utt_json(u, 0.0), "gap_before_s": g} for u, g in plan["enroll_extra"]]
     if "enroll_other" in plan:
@@ -394,17 +406,25 @@ def describe(plan, split, index):
     return labels, metadata
 
 
-def plan_split(recipe, split, pools, similarity):
+def plan_split(recipe, split, pools, similarity, used=None):
+    """Plans of one split. ``used`` (recipe key ``unique_target_utterances``): target utterance ids taken by
+    earlier samples of the build; a draw that repeats one is redrawn, so no target sentence is in two samples."""
     plans = []
     for index in range(split["n"]):
         for attempt in range(ATTEMPTS):
             # Splits that share a pair key draw the same scene, so their differences are paired.
             rng = random.Random(f"{recipe['seed']}:{split['params'].get('pair', split['name'])}:{index}:{attempt}")
             try:
-                plans.append(mixer.plan_scene(rng, split["params"], pools, similarity))
-                break
+                plan = mixer.plan_scene(rng, split["params"], pools, similarity)
             except mixer.PlanError:
                 continue
+            target = {u.id for t in plan["tracks"] if t.role == "target" for u, _ in t.items}
+            if used is not None and target & used:
+                continue
+            if used is not None:
+                used |= target
+            plans.append(plan)
+            break
         else:
             raise RuntimeError(f"could not plan {split['name']}[{index}]")
     return plans
@@ -434,11 +454,13 @@ def render_job(job):
             return np.random.default_rng(0).standard_normal(SR * 30).astype(np.float32)
         return _cached_noise(path)
 
-    mix = mixer.render_mixture(plan, load, load_rir, noise_loader)
+    references = {} if G["recipe"].get("references") else None
+    mix = mixer.render_mixture(plan, load, load_rir, noise_loader, references)
     enroll = mixer.render_enrollment(plan, load, load_rir, noise_loader)
     base = f"{name}-{index:04d}"
     entries = []
-    for suffix, w in (("mix", mix), ("enroll", enroll)):
+    # references (recipe key ``references``): the target alone for intrusive TSE metrics, only when it is present
+    for suffix, w in (("mix", mix), ("enroll", enroll), *sorted((references or {}).items())):
         relative = f"audio/{name}/{base}-{suffix}.wav"
         path = out / relative
         write_wav(path, w)
@@ -486,7 +508,7 @@ def register(recipe, splits, results, data_root, alias):
         rows = sorted(by_split[split["name"]], key=lambda r: r["index"])
         records = []
         for r in rows:
-            mix, enroll = r["entries"]
+            mix, enroll, *refs = r["entries"]
             for entry in r["entries"]:
                 index_rows.append({**entry, "root_alias": alias, "sample_rate": SR, "channels": 1,
                                    "relative_path": f"source/{version}/{entry['relative_path']}"})
@@ -496,9 +518,11 @@ def register(recipe, splits, results, data_root, alias):
 
             records.append(AudioRecord.from_dict({
                 "schema_version": "audio-record/1.0", "id": f"{split['name']}:{r['index']:04d}",
-                "task": "ts_asr",
+                "task": recipe.get("task", "ts_asr"),
                 "audio_slots": [{"name": "enrollment", "purpose": "enrollment", "ref": ref(enroll)},
-                                {"name": "mixture", "purpose": "mixture", "ref": ref(mix)}],
+                                {"name": "mixture", "purpose": "mixture", "ref": ref(mix)},
+                                *({"name": e["cut_id"].rsplit("-", 1)[1], "purpose": "reference", "ref": ref(e)}
+                                  for e in refs)],
                 "target": r["target"], "language": language, "labels": r["labels"], "metadata": r["metadata"],
             }).to_dict())
         records_by_split[split["name"]] = records
@@ -524,14 +548,14 @@ def register(recipe, splits, results, data_root, alias):
                           "metadata": {"record_count": len(records_by_split[name])}})
         seconds = sum(r["audio_slots"][1]["ref"]["duration"] for r in records_by_split[name])
         split_decl[name] = {"artifacts": {"records": [f"{name}-records"], "audio_index": ["audio-index"]},
-                            "task": "ts_asr",
+                            "task": recipe.get("task", "ts_asr"),
                             "statistics": {"records": len(records_by_split[name]),
                                            "duration_hours": round(seconds / 3600, 4),
                                            "duration_basis": "Mixture duration"},
                             "provenance": {"description": f"{split['group']}: {json.dumps(split['params'], ensure_ascii=False)}"}}
     return {
         "schema_version": "dataset-catalog/2.0", "dataset_id": dataset_id, "version": version,
-        "languages": [language], "tasks": ["ts_asr"], "artifacts": artifacts, "splits": split_decl,
+        "languages": [language], "tasks": [recipe.get("task", "ts_asr")], "artifacts": artifacts, "splits": split_decl,
         "provenance": {
             "status": "complete", "synthetic": "full",
             "description": recipe.get("description") or (
@@ -610,8 +634,9 @@ def main():
         shutil.copy(args.embeddings, partial / "speaker-embeddings.npz")
     G.update(recipe=recipe, pools=pools)
     jobs = []
+    used = set() if recipe.get("unique_target_utterances") else None
     for split in splits:
-        plans = plan_split(recipe, split, pools, similarity)
+        plans = plan_split(recipe, split, pools, similarity, used)
         jobs.extend((split, i, p, partial) for i, p in enumerate(plans))
     print(f"{len(splits)} splits, {len(jobs)} samples", flush=True)
     with ProcessPoolExecutor(args.workers) as pool:

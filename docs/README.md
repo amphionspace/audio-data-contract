@@ -21,6 +21,7 @@
 | [远场与会议数据](datasets/farfield-data-preparation.md) | AliMeeting、AMI、NOTSOFAR、RealMAN、ViTW 的准备与使用 |
 | [Target-ASR](datasets/target-asr.md) | LibriMix、AISHELLMix 的版本、记录格式和音频读取 |
 | [公开 TS-ASR 评测集](datasets/public-ts-asr.md) | LibriSpeechMix、LibriMix 按论文通用测法的官方混音与注册列表，以及论文数字 |
+| [TSE 评测集](datasets/tse-benchmark.md) | 目标说话人提取评测：近讲、小/中/大房间、室外五类环境，合成部分带对齐的干净目标 |
 | [普通 ASR 背景人声评测集](datasets/asr-babble-bench.md) | 只有背景人声时的误输出率，以及一句话前后有背景人声时的字错率 |
 | [目标说话人训练素材池](datasets/ts-robust-pools.md) | 干扰人、非人声、多句场景、DNS5 训练噪声与房间响应，与评测集的隔离 |
 | [说话人数据](datasets/speaker-preparation.md) | CN-Celeb、3D-Speaker、HI-MIA、CHiME-6 的训练和评测入口 |
