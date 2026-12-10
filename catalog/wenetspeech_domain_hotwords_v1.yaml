@@ -1,0 +1,86 @@
+# WenetSpeech 中文领域热词（AF-349，热词检索线 Gemma 第三轮训练用），2026-12-10。运行目录 /workspace/workspace/mingdong/data/amphiondata/wenet-hotwords-20261210。
+- schema_version: dataset-catalog/2.0
+  dataset_id: wenetspeech_clean
+  version: train-punc-v1-20261102-final-v6-20261201-domainhw-v1-20261210
+  languages:
+  - zh
+  tasks:
+  - asr_hotwords
+  aliases: []
+  derived_from: wenetspeech_clean@train-punc-v1-20261102-final-v6-20261201
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/wenetspeech_clean/versions/train-punc-v1-20261102-final-v6-20261201-domainhw-v1-20261210/state.json
+  - name: train_recordings
+    kind: lhotse-recordings
+    root_alias: aidc_data
+    relative_path: datasets/wenetspeech_clean/versions/train-punc-v1-20261102-ctxclean-20261110/recordings/train.jsonl.gz
+    expected_bytes: 1437000
+    sha256: 792596fc3a2d6b0992ae95f7dbad715d85fae66efc748c0d1249c202bac9acd4
+    metadata:
+      record_count: 60937
+  - name: train_supervisions_hotwords_0
+    kind: lhotse-supervisions
+    root_alias: aidc_data
+    relative_path: datasets/wenetspeech_clean/versions/train-punc-v1-20261102-final-v6-20261201-domainhw-v1-20261210/text/train_supervisions_hotwords_0.jsonl.gz
+    expected_bytes: 95469248
+    sha256: 12e1a5c50970f590677a4179b7f74ee3ca70e3aed53db1b8aace3896c6bd06ad
+    metadata:
+      record_count: 1143726
+      punctuated: true
+  - name: gsb_isolation_matches
+    kind: jsonl-metadata
+    root_alias: aidc_data
+    relative_path: datasets/wenetspeech_clean/versions/train-punc-v1-20261102-final-v6-20261201-domainhw-v1-20261210/evidence/gsb_isolation_matches.jsonl
+    expected_bytes: 372484
+    sha256: ae3f3c021a55e579c11740f2947990d08c67e43c6d7ecf0d58ba1a33c19dfc5b
+    metadata:
+      record_count: 1833
+      description: 与 GigaSpeechBench Vertical-Domain 中文 524 条原始录音文本重合、未进入本版本的句子（10 字 n-gram 或 6–9 字整句包含）；recording_dropped 为真表示所在视频命中 3 句以上，整段未进入
+  splits:
+    train:
+      artifacts:
+        preparation_state:
+        - preparation_state
+        recordings:
+        - train_recordings
+        supervisions:
+        - train_supervisions_hotwords_0
+      statistics:
+        records: 1143726
+        records_with_hotwords: 647067
+        duration_hours: 2182.5
+        duration_hours_with_hotwords: 1265.5
+        duration_basis: sum of supervision durations
+  recipe_parameters:
+    adds:
+    - custom.hotwords
+    - custom.domain
+    - custom.hotword_labeling
+    rows: labelled utterances only (5-30 s)
+  provenance:
+    preparation_status: prepared
+    lineage_status: exact
+    materialization: full
+    owner: mingdong
+    source: wenetspeech_clean@train-punc-v1-20261102-final-v6-20261201
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/wenet-hotwords-20261210
+    summary: WenetSpeech 中文句子的领域热词标注
+    description: >-
+      父版本（当前训练文本 final-v6）中 5–30 秒的全部句子（114.4 万句），去掉父版本评测隔离名单的 1,323 句，并与 GigaSpeechBench
+      Vertical-Domain 中文 12 个领域的全部 524 条原始录音（gsb_vd_zh、gsb_vd_zh_long 的来源）做文本隔离：10 字 n-gram 或 6–9 字整句包含即去掉（1,833 句），
+      同一视频命中 3 句以上整段去掉（36 个视频，5,857 句）；GSB 录音 ID 是哈希，无法按视频 ID 比对。Qwen3.8-27B（不开思考，温度 0，每请求 10 句）
+      标 custom.hotwords（句中领域实体和专有词：领域术语、人名、机构、具体地名、品牌作品、中英混说术语；常用词、成语诗句不标；1–5 个，原样出现在文本里，
+      至少 2 个非空格字符）和 custom.domain（AGR AIT ART BIO ECM ENG ENT FIN HUM LAW MED MIL OTH，按句子话题判）；custom.hotword_labeling 记标注模型、
+      看到的文本和原始抽取。1,143,726 句中 647,067 句有热词（1,265.5 小时，105.6 万个词）。文本与父版本相同；录音沿用父版本，不复制音频。
+      脚本：运行目录 scripts/candidates.py（候选与隔离）、label_domain.py（标注）、build_version.py（生成）。
+    facts:
+      rows: 1143726
+      rows with hotwords: 647067
+      hotwords: 1056295
+      rows with hotwords by domain: HUM 155654, ENT 144428, OTH 129410, LAW 55502, MIL 34145, FIN 33580, MED 27945, ENG 16023, ART 15126, AIT 12569, ECM 8746, AGR 6965, BIO 6960, none 14
+      rows with hotwords by duration: 5-8 s 538707, 8-10 s 78547, 10-15 s 17228, 15-20 s 12427, 20-30 s 158
+      gsb text-match rows excluded: 1833
+      gsb recordings dropped whole: 36
