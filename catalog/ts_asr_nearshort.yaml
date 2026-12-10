@@ -1133,3 +1133,228 @@
     - magicdata@legacy-20260804:test
     - aishell2@legacy-20260804:test
     - aishell@legacy-20260804:test
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_asr_nearshort
+  version: en-v2-20261210
+  languages:
+  - en
+  tasks:
+  - ts_asr
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: ts_asr_nearshort
+    relative_path: versions/en-v2-20261210/audio-index.jsonl.gz
+    sha256: 25e279417be7820be9d1eafbcb8f43c7947eedd4ec07364dbbe899dbbb49a166
+    metadata:
+      record_count: 6000
+  - name: short-rand-neg-records
+    kind: audio-records
+    root_alias: ts_asr_nearshort
+    relative_path: versions/en-v2-20261210/records/short-rand-neg.jsonl.gz
+    sha256: 549713ecb28d87f2f9e5ca6f278cc66ffaf8b9224b2039fb8a103e1e58037c6d
+    metadata:
+      record_count: 300
+  - name: short-hard-neg-records
+    kind: audio-records
+    root_alias: ts_asr_nearshort
+    relative_path: versions/en-v2-20261210/records/short-hard-neg.jsonl.gz
+    sha256: f5935601fdbe59118f5250e2b35f32fc8a756d4b43ee5533fefa498fa8b470fb
+    metadata:
+      record_count: 300
+  - name: solo-short-pos-records
+    kind: audio-records
+    root_alias: ts_asr_nearshort
+    relative_path: versions/en-v2-20261210/records/solo-short-pos.jsonl.gz
+    sha256: e0c7447d30f2a3fd00f020b1de3647cfbb458b43fc1beb36d02bb8c1a02e2559
+    metadata:
+      record_count: 300
+  - name: solo-short-q20-pos-records
+    kind: audio-records
+    root_alias: ts_asr_nearshort
+    relative_path: versions/en-v2-20261210/records/solo-short-q20-pos.jsonl.gz
+    sha256: 400feb9ca2022bd44c28a6ca06fc361e0addaab9afcaf6279559febe6960d73e
+    metadata:
+      record_count: 300
+  - name: solo-short-wham40-pos-records
+    kind: audio-records
+    root_alias: ts_asr_nearshort
+    relative_path: versions/en-v2-20261210/records/solo-short-wham40-pos.jsonl.gz
+    sha256: 8d1bb00e4bf2e92f9bd629cf9e1c33a1c7905388d96bf9881ce6ab324e9f4f49
+    metadata:
+      record_count: 300
+  - name: solo-short-wham30-pos-records
+    kind: audio-records
+    root_alias: ts_asr_nearshort
+    relative_path: versions/en-v2-20261210/records/solo-short-wham30-pos.jsonl.gz
+    sha256: df61d389374b8085acbe26121c69c15d0c4cf659c6fa206bd60ec7e7751b00c9
+    metadata:
+      record_count: 300
+  - name: solo-short-babble10-pos-records
+    kind: audio-records
+    root_alias: ts_asr_nearshort
+    relative_path: versions/en-v2-20261210/records/solo-short-babble10-pos.jsonl.gz
+    sha256: d7ebd6e3048a128bacc2392f5f833ea1cb1bbaa19856b5441a37ccc0e724da65
+    metadata:
+      record_count: 300
+  - name: solo-short-far-pos-records
+    kind: audio-records
+    root_alias: ts_asr_nearshort
+    relative_path: versions/en-v2-20261210/records/solo-short-far-pos.jsonl.gz
+    sha256: 9c6120d67ba6a7464f75a2a5ecebd40779b988aa93c3837c1e02547bce728996
+    metadata:
+      record_count: 300
+  - name: solo-short-farfar-pos-records
+    kind: audio-records
+    root_alias: ts_asr_nearshort
+    relative_path: versions/en-v2-20261210/records/solo-short-farfar-pos.jsonl.gz
+    sha256: 68e364429027c48ee88fb66297c61df101c3803d6257cddfb908ab1502d311d1
+    metadata:
+      record_count: 300
+  - name: short-k1-pos-records
+    kind: audio-records
+    root_alias: ts_asr_nearshort
+    relative_path: versions/en-v2-20261210/records/short-k1-pos.jsonl.gz
+    sha256: c206e82175530e7ba503cb96aa65fa4b413a8eb509559f091af7aa5c3d17a48a
+    metadata:
+      record_count: 300
+  splits:
+    short-rand-neg:
+      artifacts:
+        records:
+        - short-rand-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 300
+        duration_hours: 0.1883
+        duration_basis: Mixture duration
+      provenance:
+        description: 'nearshort: {"kind": "neg", "k": 1, "duration": [1.5, 3.0], "interferer_utts": "single_short", "interferer_start": [0.1, 0.6], "pair": "short1", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "en"}'
+    short-hard-neg:
+      artifacts:
+        records:
+        - short-hard-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 300
+        duration_hours: 0.1883
+        duration_basis: Mixture duration
+      provenance:
+        description: 'nearshort: {"kind": "neg", "k": 1, "duration": [1.5, 3.0], "interferer_utts": "single_short", "interferer_start": [0.1, 0.6], "hard": true, "pair": "short1", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "en"}'
+    solo-short-pos:
+      artifacts:
+        records:
+        - solo-short-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 300
+        duration_hours: 0.1997
+        duration_basis: Mixture duration
+      provenance:
+        description: 'nearshort: {"kind": "pos", "schedule": "short", "k": 0, "duration": [1.5, 3.0], "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "en"}'
+    solo-short-q20-pos:
+      artifacts:
+        records:
+        - solo-short-q20-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 300
+        duration_hours: 0.1997
+        duration_basis: Mixture duration
+      provenance:
+        description: 'nearshort: {"kind": "pos", "schedule": "short", "k": 0, "duration": [1.5, 3.0], "mix_gain_db": -20, "pair": "solo-short-pos", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "en"}'
+    solo-short-wham40-pos:
+      artifacts:
+        records:
+        - solo-short-wham40-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 300
+        duration_hours: 0.1997
+        duration_basis: Mixture duration
+      provenance:
+        description: 'nearshort: {"kind": "pos", "schedule": "short", "k": 0, "duration": [1.5, 3.0], "noise_floor": {"dbfs": [-40, -40], "kinds": ["wham"]}, "pair": "solo-short-pos", "enroll_store_seconds": 10, "language": "en"}'
+    solo-short-wham30-pos:
+      artifacts:
+        records:
+        - solo-short-wham30-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 300
+        duration_hours: 0.1997
+        duration_basis: Mixture duration
+      provenance:
+        description: 'nearshort: {"kind": "pos", "schedule": "short", "k": 0, "duration": [1.5, 3.0], "noise_floor": {"dbfs": [-30, -30], "kinds": ["wham"]}, "pair": "solo-short-pos", "enroll_store_seconds": 10, "language": "en"}'
+    solo-short-babble10-pos:
+      artifacts:
+        records:
+        - solo-short-babble10-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 300
+        duration_hours: 0.1997
+        duration_basis: Mixture duration
+      provenance:
+        description: 'nearshort: {"kind": "pos", "schedule": "short", "k": 0, "duration": [1.5, 3.0], "noise": {"kind": "babble_en", "snr_db": [10, 10]}, "pair": "solo-short-pos", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "en"}'
+    solo-short-far-pos:
+      artifacts:
+        records:
+        - solo-short-far-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 300
+        duration_hours: 0.1997
+        duration_basis: Mixture duration
+      provenance:
+        description: 'nearshort: {"kind": "pos", "schedule": "short", "k": 0, "duration": [1.5, 3.0], "rir": {"target": "real"}, "pair": "solo-short-pos", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "en"}'
+    solo-short-farfar-pos:
+      artifacts:
+        records:
+        - solo-short-farfar-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 300
+        duration_hours: 0.1997
+        duration_basis: Mixture duration
+      provenance:
+        description: 'nearshort: {"kind": "pos", "schedule": "short", "k": 0, "duration": [1.5, 3.0], "rir": {"target": "real"}, "enroll": "reverb", "enroll_rir_pool": "real", "pair": "solo-short-pos", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "en"}'
+    short-k1-pos:
+      artifacts:
+        records:
+        - short-k1-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 300
+        duration_hours: 0.2013
+        duration_basis: Mixture duration
+      provenance:
+        description: 'nearshort: {"kind": "pos", "schedule": "short", "k": 1, "duration": [1.5, 3.0], "interferer_utts": "single_short", "interferer_start": [0.1, 0.6], "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "en"}'
+  provenance:
+    status: complete
+    synthetic: full
+    description: 英文目标说话人 ASR 评测集（ts_asr_nearshort）：与中文版同一配方与随机种子，说话人换成 VCTK、CS-Dialogue 英文 test、LibriSpeech test-clean/test-other；不含业务真实注册录音条件。en-v2 起短句按实际人声时长选（VCTK 短句去掉前后静音，短句池从 14 人约 30 句扩到 100 多人、上千句），并避开 12-10 质检查出的源数据问题。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe-nearshort-en.yaml。
+    sources:
+    - vctk@tts-unified-v0.1:train
+    - cs_dialogue_en@legacy-20260804:test
+    - librispeech@legacy-20260804:test_clean
+    - librispeech@legacy-20260804:test_other

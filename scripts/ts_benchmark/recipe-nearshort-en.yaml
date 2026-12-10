@@ -6,20 +6,24 @@
 # 探针（2026-10-21，AISHELL-3，ERes2NetV2 最近 3 人）：10.21 版本在相近声音短句上误输出 24%，随机声音短句 0%，相近声音长句 8%。
 # v2-20261022：v1 的 5 列逐条不变，加注册人说一句短话时目标声音弱、远场、有噪声和有人同时说短话的在场列（与 solo-short-pos 同一批场景），
 # 用来量出「短片段更倾向不出字」的漏识代价——v1 的在场对照只有干净的单人短句。
-version: en-v1-20261031
+# en-v2-20261210：短句池按实际人声时长选。VCTK 片段前后约有 0.9 / 0.3 秒静音，按片段时长取 0.5–1.6 秒几乎取不到 VCTK 句子，
+# en-v1 的 10 列短句只来自 14 人、约 30 句（「Yeah.」占四分之一），中文版是 80 人、211 句。VCTK 池换成 trim_short_pool.py
+# 去掉前后静音的短句版（105 人各有 2 句以上、1,191 句不同的短句；其余句子不变），并加 --exclude 避开 12-10 质检查出的源数据问题。
+# 配方、场景与随机种子不变，但池变了，全部 10 列重抽。
+version: en-v2-20261210
 enroll_store_seconds: 10
 dataset_id: ts_asr_nearshort
 language: en
-description: 英文目标说话人 ASR 评测集（ts_asr_nearshort）：与中文版同一配方与随机种子，说话人换成 VCTK、CS-Dialogue 英文 test、LibriSpeech test-clean/test-other；不含业务真实注册录音条件。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe-nearshort-en.yaml。
+description: 英文目标说话人 ASR 评测集（ts_asr_nearshort）：与中文版同一配方与随机种子，说话人换成 VCTK、CS-Dialogue 英文 test、LibriSpeech test-clean/test-other；不含业务真实注册录音条件。en-v2 起短句按实际人声时长选（VCTK 短句去掉前后静音，短句池从 14 人约 30 句扩到 100 多人、上千句），并避开 12-10 质检查出的源数据问题。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe-nearshort-en.yaml。
 seed: 20261021
 sample_rate: 16000
 
 # 说话人来自训练没有用过的英文语料：LibriSpeech、CS-Dialogue 取官方 test 划分；VCTK 训练从未使用（无官方划分）。
 pools:
   studio:
-    description: VCTK 棚内录音（mic1），109 位说话人、多种英语口音，每人取 80 句（export_tts_pool.py 导出）
+    description: VCTK 棚内录音（mic1），109 位说话人、多种英语口音，每人取 80 句（export_tts_pool.py 导出）；人声 0.5–1.6 秒的句子去掉前后静音（trim_short_pool.py）
     sources:
-      - {dataset: vctk, version: tts-unified-v0.1, split: train, manifest: {alias: aidc_data, path: datasets/ts_asr_benchmark/source/pools/vctk-tts-unified-v0.1-mic1/utterances.jsonl.gz}}
+      - {dataset: vctk, version: tts-unified-v0.1, split: train, manifest: {alias: aidc_data, path: datasets/ts_asr_benchmark/source/pools/vctk-tts-unified-v0.1-mic1-trimshort/utterances.jsonl.gz}}
   phone:
     description: CS-Dialogue 英文 test，中国说话人用英语自由对话、各自设备录音（有口音），27 位可用说话人
     sources:
