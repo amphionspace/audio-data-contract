@@ -298,7 +298,7 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [ts_nonspeech_pool](data-versions.md#ts_nonspeech_pool) | ar、en、es、id、ja、ko、pt、ru、th、zh | 语音识别 | 65.7 | 非人声与背景人声的空输出训练片段 | 部分版本：`备份桶:audio-data-contract/datasets/ts_nonspeech_pool/` |
 | [ts_real_train](data-versions.md#ts_real_train) | en、zh | 目标说话人语音识别 | 123.6 | 真实会议切出的目标说话人训练窗口 | 部分版本：`备份桶:audio-data-contract/datasets/ts_real_train/` |
 | [ts_scene_pool](data-versions.md#ts_scene_pool) | ar、en、es、id、ja、ko、pt、ru、th、zh | 目标说话人语音识别 | 513.8 | 目标说话人难例场景素材（相近声音、交接） | 部分版本：`备份桶:audio-data-contract/datasets/ts_scene_pool/` |
-| [tse_benchmark](data-versions.md#tse_benchmark) | en、zh | 目标说话人提取 | 6.0 | TSE 评测集：5 类声学环境，合成部分带干净目标 | `备份桶:audio-data-contract/datasets/tse_benchmark/` |
+| [tse_benchmark](data-versions.md#tse_benchmark) | en、zh | 目标说话人提取 | 6.0 | TSE 评测集：5 类声学环境，合成部分带干净目标 | 部分版本：`备份桶:audio-data-contract/datasets/tse_benchmark/` |
 | [tts_crosslingual_enroll](data-versions.md#tts_crosslingual_enroll) | en、zh | 目标说话人语音识别 | 10.9 | — | 部分版本：`备份桶:audio-data-contract/datasets/tts_crosslingual_enroll/` |
 | [verifier_calibration](data-versions.md#verifier_calibration) | ar、en、es、pt、zh | verifier-calibration | — | 核对模型校准集：已知答案的样本，测核对方判不判得准 | 部分版本：`备份桶:audio-data-contract/datasets/context_correction_zh/` |
 | [vitw](data-versions.md#vitw) | en、zh | 语音识别 | 1,085.4 | 真实场景中英语音（VITW）；含回声、远场等评测 | 部分版本：快照 20260914、`备份桶:audio-data-contract/datasets/` 下 18 个目录 |
