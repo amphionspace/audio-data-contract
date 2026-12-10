@@ -204,7 +204,7 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [smoothconv](data-versions.md#smoothconv) | zh | 语音识别、带说话人标注的语音识别、说话人分段与归属 | 100.5 | 中文多人自然对话，多声道人工精标（SmoothConv） | 没有 |
 | [speechio](data-versions.md#speechio) | zh | 语音识别 | 63.8 | SpeechIO 中文 ASR 排行榜评测集 | 快照 20260914、`备份桶:audio-data-contract/datasets/speechio/` |
 | [tal100_zh](data-versions.md#tal100_zh) | zh | 语音识别 | 5.5 | TAL 中文语音识别数据 | 快照 20260914、`备份桶:audio-data-contract/datasets/tal100_zh/` |
-| [tdtech_badcase](data-versions.md#tdtech_badcase) | zh | 热词增强语音识别 | 0.0 | 鼎桥反馈的识别回退样本（e警保 × 多种热词表），仅评测 | `备份桶:audio-data-contract/datasets/tdtech_badcase/` |
+| [tdtech_badcase](data-versions.md#tdtech_badcase) | zh | 热词增强语音识别、目标说话人语音识别 | 0.5 | 鼎桥反馈的识别回退样本（e警保 × 多种热词表），仅评测 | `备份桶:audio-data-contract/datasets/tdtech_badcase/` |
 | [tdtech_customer_bench](data-versions.md#tdtech_customer_bench) | zh | 语音识别、热词增强语音识别、目标说话人语音识别 | 0.1 | 鼎桥客户真实录音的语音识别评测，仅评测 | `备份桶:audio-data-contract/datasets/tdtech_customer_bench/` |
 | [thchs30](data-versions.md#thchs30) | zh | 语音识别、热词增强语音识别 | ≈35.0 | 清华中文朗读（THCHS-30）；含热词版 | 快照 20260914、`备份桶:audio-data-contract/datasets/thchs30/`、`备份桶:audio-data-contract/datasets/thchs30_hotwords/` |
 | [threed_speaker_zh_far_asr](data-versions.md#threed_speaker_zh_far_asr) | zh | 语音识别 | 75.5 | 3D-Speaker 远场普通话转写训练数据 | 部分版本：`备份桶:audio-data-contract/datasets/threed_speaker_zh_far_asr/`、`备份桶:audio-data-contract/datasets/zh_far_replay/` |

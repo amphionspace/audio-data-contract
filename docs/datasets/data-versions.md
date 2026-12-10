@@ -2731,17 +2731,19 @@ TAL 中文语音识别数据
 
 鼎桥反馈的识别回退样本（e警保 × 多种热词表），仅评测
 
-语言：zh · 任务：热词增强语音识别
+语言：zh · 任务：热词增强语音识别、目标说话人语音识别
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [tdtech_badcase@v1-20261104](../../catalog/tdtech_badcase.yaml#L1) | 0.0 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/tdtech_badcase/` |
 | [tdtech_badcase@v2-20261104](../../catalog/tdtech_badcase.yaml#L65) | 0.0 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/tdtech_badcase/` |
 | [tdtech_badcase@v3-20261104](../../catalog/tdtech_badcase.yaml#L149) | 0.0 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/tdtech_badcase/` |
+| [tdtech_badcase@v4-20261210](../../catalog/tdtech_badcase.yaml#L273) | 0.5 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/tdtech_badcase/` |
 
 - `tdtech_badcase@v1-20261104`：鼎桥反馈的识别回退样本，作为固定守门。v1：e警保 6 条（5 条客户真人采集，与 tdtech_customer_bench police-cmd 同 sha256；1 条 macOS 合成），参考一律为 e警保；客户在用的 10.26 版本（048 avg3）6/6，10.28 版本（054 avg3）3/6。两个切分音频相同，分别下发 audiollm-go 出厂内置热词表整表（1296 条）和只含 e警保 的表。只用于评测
 - `tdtech_badcase@v2-20261104`：鼎桥反馈的识别回退样本，作为固定守门。v1：e警保 6 条（5 条客户真人采集，与 tdtech_customer_bench police-cmd 同 sha256；1 条 macOS 合成），参考一律为 e警保；客户在用的 10.26 版本（048 avg3）6/6，10.28 版本（054 avg3）3/6。三个切分音频相同（在 source/v1-20261104），分别下发 audiollm-go 出厂内置热词表整表（1296 条）、只含 e警保 的表、只含 e警保 与 义警 的表（已知热词表带 义警 时 e警保 出错，这是触发它的最小表；v2 新增）。只用于评测
 - `tdtech_badcase@v3-20261104`：鼎桥反馈的识别回退样本，作为固定守门。v1：e警保 6 条（5 条客户真人采集，与 tdtech_customer_bench police-cmd 同 sha256；1 条 macOS 合成），参考一律为 e警保；客户在用的 10.26 版本（048 avg3）6/6，10.28 版本（054 avg3）3/6。五个切分音频相同（在 source/v1-20261104），分别下发 audiollm-go 出厂内置热词表整表（1296 条）、只含 e警保 的表、只含 e警保 与 义警 的表（v2 新增）；e警保 加词表里 44 条 3 字以内含“警”的近音词（v3 新增，规模同线上单次请求）、同一批近音词去掉 e警保（v3 新增）。只用于评测
+- `tdtech_badcase@v4-20261210`：鼎桥反馈的识别回退样本，作为固定守门。v4：鼎桥 12-10 反馈的 12.05 模型（amphionasr-1.7b-v3-ar-r7-confgate）相对现网（d0babe44）的回退用例，只含新切分，e警保 各切分仍在 v3-20261104。号码类（numtts、numfill、idpause、hotword-sweep）按号码整串是否出现在输出里打分；热词表从鼎桥出厂内置热词表（1300 条）中固定抽取，不在运行时随机。numtts 只收了两版结果不同的条目（254 条中的 38 条），不是完整集；“连续 6 个 1 少一位”（id-132/133/136/140）与热词无关，不带热词也会错。idpause 与 owner 的参考取现网模型输出（机器参考）。只用于评测
 
 ### tdtech_customer_bench
 

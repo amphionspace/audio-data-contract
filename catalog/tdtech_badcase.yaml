@@ -270,3 +270,129 @@
     sources:
     - dingqiao-ejingbao-20261102.zip (sha256 d18f785f77e8b50b396a90d1b5c958691f7fcc7e677e5eb302d4a5e83b98d591)
     - audiollm-go main-td providers/common/rag/vocabulary/builtin-hotwords-20261102.txt
+- schema_version: dataset-catalog/2.0
+  dataset_id: tdtech_badcase
+  version: v4-20261210
+  languages:
+  - zh
+  tasks:
+  - asr_hotwords
+  - ts_asr
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: tdtech_badcase
+    relative_path: versions/v4-20261210/audio-index.jsonl.gz
+    sha256: 93689cef7cd0b3d104b402da3b905e6010a0449cf270355d54aac12c008b6f89
+    metadata:
+      record_count: 77
+  - name: numtts-records
+    kind: audio-records
+    root_alias: tdtech_badcase
+    relative_path: versions/v4-20261210/records/numtts.jsonl.gz
+    sha256: 40d73af16342f907be16b3f4eaed2118922de37e17a26d1c6cbcab8f20692caa
+    metadata:
+      record_count: 37
+  - name: numfill-records
+    kind: audio-records
+    root_alias: tdtech_badcase
+    relative_path: versions/v4-20261210/records/numfill.jsonl.gz
+    sha256: ac1240e3ce604338ac36e10a5e5176f0622e15707f0d69b1167f5b1550773c99
+    metadata:
+      record_count: 4
+  - name: idpause-records
+    kind: audio-records
+    root_alias: tdtech_badcase
+    relative_path: versions/v4-20261210/records/idpause.jsonl.gz
+    sha256: a19f70c4fe6db6639e04e839ae2504945a9bc54a05a60a6712e34fc87a6e1ad9
+    metadata:
+      record_count: 18
+  - name: owner-records
+    kind: audio-records
+    root_alias: tdtech_badcase
+    relative_path: versions/v4-20261210/records/owner.jsonl.gz
+    sha256: a0c7ceff959631a083f442f8f6f543e4333e406fe553b01d2b32e0389964e408
+    metadata:
+      record_count: 17
+  - name: hotword-sweep-records
+    kind: audio-records
+    root_alias: tdtech_badcase
+    relative_path: versions/v4-20261210/records/hotword-sweep.jsonl.gz
+    sha256: dd007910845dca00bcd60b0047dfd616d91dd878e0d1f873579bcbab0a7e209b
+    metadata:
+      record_count: 24
+  splits:
+    numtts:
+      artifacts:
+        records:
+        - numtts-records
+        audio_index:
+        - audio-index
+      task: asr_hotwords
+      statistics:
+        records: 37
+        duration_hours: 0.0665
+        duration_basis: recording duration
+      provenance:
+        description: TTS 合成的手机号、身份证报读（带“电话”“我的手机号是”等前缀，“1”读“幺”或“一”）：鼎桥 254 条中两版结果不同的 37 段（12.05 变错 29、变对 9，phone-019 两种参数各一条）。参考为前缀加号码；每条另带 50 个与本条无关的出厂内置热词（builtin50）。
+    numfill:
+      artifacts:
+        records:
+        - numfill-records
+        audio_index:
+        - audio-index
+      task: asr_hotwords
+      statistics:
+        records: 4
+        duration_hours: 0.0108
+        duration_basis: recording duration
+      provenance:
+        description: 同类号码音频的填单场景（开角色）4 条，12.05 全部变错；3 段与 numtts 同一音频。热词表同 numtts。
+    idpause:
+      artifacts:
+        records:
+        - idpause-records
+        audio_index:
+        - audio-index
+      task: asr_hotwords
+      statistics:
+        records: 18
+        duration_hours: 0.0951
+        duration_basis: recording duration
+      provenance:
+        description: 身份证报读加不同比例与音量的背景人声 18 段（19 条用例，num-id1-r0 两次）。参考为现网模型在鼎桥链路的输出（机器参考，只看其余文字的变化），守门看身份证整串；12.05 身份证变错 2、其余文字变化 17。热词表同 numtts。
+    owner:
+      artifacts:
+        records:
+        - owner-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 17
+        duration_hours: 0.3077
+        duration_basis: mixture duration
+      provenance:
+        description: 机主模式：同一段 65 秒测试录音在 17 种条件下识别（10 种注册音 × 干净测试音，7 种测试音 × 干净注册音），注册音取该条件的 near.wav。参考为机主五句话（现网输出的多数写法，机器参考）；输出中有不少于 10 个字不在参考里即判为混入旁人。现网 0/17、12.05 7/17 混入。线上目标说话人服务不带热词，none 为线上条件。
+    hotword-sweep:
+      artifacts:
+        records:
+        - hotword-sweep-records
+        audio_index:
+        - audio-index
+      task: asr_hotwords
+      statistics:
+        records: 24
+        duration_hours: 0.0343
+        duration_basis: recording duration
+      provenance:
+        description: 鼎桥直调热词扫描：6 个号码 × 种子 0–3，每条带 k5、k10、k20、k30、k50 五张表（按鼎桥 direct3.py 的抽法固定），none 即 k=0。12.05 在 k=0/5/10/20/30/50 时号码整串正确 24/21/18/12/7/6，11.17 全部 24/24。音频同 numtts。
+      group: numtts
+  provenance:
+    status: complete
+    synthetic: partial
+    summary: 鼎桥反馈的识别回退样本（热词、号码、机主），仅评测
+    description: 鼎桥反馈的识别回退样本，作为固定守门。v4：鼎桥 12-10 反馈的 12.05 模型（amphionasr-1.7b-v3-ar-r7-confgate）相对现网（d0babe44）的回退用例，只含新切分，e警保 各切分仍在 v3-20261104。号码类（numtts、numfill、idpause、hotword-sweep）按号码整串是否出现在输出里打分；热词表从鼎桥出厂内置热词表（1300 条）中固定抽取，不在运行时随机。numtts 只收了两版结果不同的条目（254 条中的 38 条），不是完整集；“连续 6 个 1 少一位”（id-132/133/136/140）与热词无关，不带热词也会错。idpause 与 owner 的参考取现网模型输出（机器参考）。只用于评测。
+    sources:
+    - cos://amphion-delivery-1373259071/AmphionASR-1.7B/feedback/20261210-r7-confgate-regression/ (cases.jsonl sha256 f30cef4992980bc295c5e03450468cf3954f640522f9a4bc447d873224123902)
+    - cos://amphion-delivery-1373259071/AmphionASR-1.7B/feedback/20261210-r7-confgate-regression/hotword-sweep/builtin-hotwords.txt (sha256 c65e609e68918415c8ff4e619c09bdcd9f060be5896ce6e8966af6fbac5e46f8)
