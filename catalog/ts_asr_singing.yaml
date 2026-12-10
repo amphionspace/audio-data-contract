@@ -520,3 +520,176 @@
     sources:
     - common_voice_ru@ru-eval-v1-20261203:dev
     - common_voice_ru@ru-eval-v1-20261203:test
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_asr_singing
+  version: ar-v1-audit-20261210
+  languages:
+  - ar
+  tasks:
+  - ts_asr
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: ts_asr_singing
+    relative_path: versions/ar-v1-audit-20261210/audio-index.jsonl.gz
+    sha256: ba403caa3916016522af93ab5f5eb0ec9b60a377f769923bd9cdad5392a5a96f
+    metadata:
+      record_count: 240
+  - name: nonspeech-song-records
+    kind: audio-records
+    root_alias: ts_asr_singing
+    relative_path: versions/ar-v1-audit-20261210/records/nonspeech-song.jsonl.gz
+    sha256: 6890837bb3014ece149f2141e44c4de3dcaf3f685a0fb479d688c685c885fb49
+    metadata:
+      record_count: 120
+  splits:
+    nonspeech-song:
+      artifacts:
+        records:
+        - nonspeech-song-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.1694
+        duration_basis: Mixture duration
+      provenance:
+        description: 'singing: {"kind": "nonspeech", "duration": [1.5, 8.0], "noise": {"kind": "fsd_singing", "level_dbfs": [-30, -15]}, "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ar"}'
+  provenance:
+    status: complete
+    synthetic: full
+    description: ts_asr_singing ar-v1-20261127 的质检修正版（20261210）：只含下列拆分，未受影响的记录与 ar-v1-20261127（注册修正的拆分与 *-enroll-fix-20261209）逐条相同。受影响的记录用同一随机种子重抽场景，避开质检查出的源数据问题：一个说话人标签下其实是两个人、句子里没有人声、注册和目标句不是同一个声音、缺席样本里的干扰人疑似就是注册人（换了标签）；成对的拆分一起重抽，仍然共用场景。enroll-quiet 的 −25 dB 改在加底噪之后，与干净注册同样的信噪比（原来先降音量再加底噪，约四分之一的注册被底噪盖住）。新记录带 target_segments / target_silence。由 scripts/ts_benchmark/recipe-singing-ar.yaml（version 换成本版本）加 --exclude 和 --only 生成。只用于评测，不进训练。
+    sources:
+    - common_voice_ar@ar-eval-v1-20261127:dev
+    - common_voice_ar@ar-eval-v1-20261127:test
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_asr_singing
+  version: es-v1-audit-20261210
+  languages:
+  - es
+  tasks:
+  - ts_asr
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: ts_asr_singing
+    relative_path: versions/es-v1-audit-20261210/audio-index.jsonl.gz
+    sha256: db1de7fca995734d7ffad68c948d7b14efcfe422e1ddfedf14369fd65ad5031d
+    metadata:
+      record_count: 240
+  - name: nonspeech-song-records
+    kind: audio-records
+    root_alias: ts_asr_singing
+    relative_path: versions/es-v1-audit-20261210/records/nonspeech-song.jsonl.gz
+    sha256: 070c56e6b5bb13610f30571deda7ecb5822e945bfc2ec27fea8ed1b633d231b0
+    metadata:
+      record_count: 120
+  splits:
+    nonspeech-song:
+      artifacts:
+        records:
+        - nonspeech-song-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.1699
+        duration_basis: Mixture duration
+      provenance:
+        description: 'singing: {"kind": "nonspeech", "duration": [1.5, 8.0], "noise": {"kind": "fsd_singing", "level_dbfs": [-30, -15]}, "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "es"}'
+  provenance:
+    status: complete
+    synthetic: full
+    description: ts_asr_singing es-v1-20261111 的质检修正版（20261210）：只含下列拆分，未受影响的记录与 es-v1-20261111（注册修正的拆分与 *-enroll-fix-20261209）逐条相同。受影响的记录用同一随机种子重抽场景，避开质检查出的源数据问题：一个说话人标签下其实是两个人、句子里没有人声、注册和目标句不是同一个声音、缺席样本里的干扰人疑似就是注册人（换了标签）；成对的拆分一起重抽，仍然共用场景。enroll-quiet 的 −25 dB 改在加底噪之后，与干净注册同样的信噪比（原来先降音量再加底噪，约四分之一的注册被底噪盖住）。新记录带 target_segments / target_silence。由 scripts/ts_benchmark/recipe-singing-es.yaml（version 换成本版本）加 --exclude 和 --only 生成。只用于评测，不进训练。
+    sources:
+    - common_voice_es@legacy:dev
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_asr_singing
+  version: pt-v1-audit-20261210
+  languages:
+  - pt
+  tasks:
+  - ts_asr
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: ts_asr_singing
+    relative_path: versions/pt-v1-audit-20261210/audio-index.jsonl.gz
+    sha256: 5ab0d00b8385b6c6cef1c346376590f35ec6031e04cd7d135803f99b8bf62b35
+    metadata:
+      record_count: 240
+  - name: nonspeech-song-records
+    kind: audio-records
+    root_alias: ts_asr_singing
+    relative_path: versions/pt-v1-audit-20261210/records/nonspeech-song.jsonl.gz
+    sha256: d48c5ff22561fd7da7e3de94c3c77abb131e2d7d076da35f69f9f7c397a05348
+    metadata:
+      record_count: 120
+  splits:
+    nonspeech-song:
+      artifacts:
+        records:
+        - nonspeech-song-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.168
+        duration_basis: Mixture duration
+      provenance:
+        description: 'singing: {"kind": "nonspeech", "duration": [1.5, 8.0], "noise": {"kind": "fsd_singing", "level_dbfs": [-30, -15]}, "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "pt"}'
+  provenance:
+    status: complete
+    synthetic: full
+    description: ts_asr_singing pt-v1-20261117 的质检修正版（20261210）：只含下列拆分，未受影响的记录与 pt-v1-20261117（注册修正的拆分与 *-enroll-fix-20261209）逐条相同。受影响的记录用同一随机种子重抽场景，避开质检查出的源数据问题：一个说话人标签下其实是两个人、句子里没有人声、注册和目标句不是同一个声音、缺席样本里的干扰人疑似就是注册人（换了标签）；成对的拆分一起重抽，仍然共用场景。enroll-quiet 的 −25 dB 改在加底噪之后，与干净注册同样的信噪比（原来先降音量再加底噪，约四分之一的注册被底噪盖住）。新记录带 target_segments / target_silence。由 scripts/ts_benchmark/recipe-singing-pt.yaml（version 换成本版本）加 --exclude 和 --only 生成。只用于评测，不进训练。
+    sources:
+    - common_voice_pt@pt-eval-v1-20261117:dev
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_asr_singing
+  version: v2-audit-20261210
+  languages:
+  - zh
+  tasks:
+  - ts_asr
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: ts_asr_singing
+    relative_path: versions/v2-audit-20261210/audio-index.jsonl.gz
+    sha256: ea17e7b52fde899d2cbb95b5df39b71d47e05d839a3f9ef80006c9c31b2f380c
+    metadata:
+      record_count: 240
+  - name: nonspeech-song-records
+    kind: audio-records
+    root_alias: ts_asr_singing
+    relative_path: versions/v2-audit-20261210/records/nonspeech-song.jsonl.gz
+    sha256: ed1df8f1320b2c48fbab64e0b234ec6f285e78c48e94dbf54bd24134601322d4
+    metadata:
+      record_count: 120
+  splits:
+    nonspeech-song:
+      artifacts:
+        records:
+        - nonspeech-song-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.1672
+        duration_basis: Mixture duration
+      provenance:
+        description: 'singing: {"kind": "nonspeech", "duration": [1.5, 8.0], "noise": {"kind": "mir1k_song", "level_dbfs": [-30, -15]}, "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10}'
+  provenance:
+    status: complete
+    synthetic: full
+    description: ts_asr_singing v2-20261022 的质检修正版（20261210）：只含下列拆分，未受影响的记录与 v2-20261022（注册修正的拆分与 *-enroll-fix-20261209）逐条相同。受影响的记录用同一随机种子重抽场景，避开质检查出的源数据问题：一个说话人标签下其实是两个人、句子里没有人声、注册和目标句不是同一个声音、缺席样本里的干扰人疑似就是注册人（换了标签）；成对的拆分一起重抽，仍然共用场景。enroll-quiet 的 −25 dB 改在加底噪之后，与干净注册同样的信噪比（原来先降音量再加底噪，约四分之一的注册被底噪盖住）。新记录带 target_segments / target_silence。由 scripts/ts_benchmark/recipe-singing.yaml（version 换成本版本）加 --exclude 和 --only 生成。只用于评测，不进训练。
+    sources:
+    - aishell3@legacy-20260804:test
+    - kespeech@legacy-20260804:test
+    - magicdata@legacy-20260804:test
+    - aishell2@legacy-20260804:test
+    - aishell@legacy-20260804:test

@@ -27,6 +27,9 @@ import numpy as np
 
 SAMPLE_RATE = 16000
 UTT_DBFS = -25.0
+# enroll "quiet": 25 dB down. Stored enrollments (v4 on) apply it after the noise floor, as a low recording gain would;
+# before 20261210 it came before the floor, and with a floor up to -35 dBFS a quarter of them had no audible voice.
+QUIET_GAIN = 10.0 ** (-25.0 / 20.0)
 ENROLL_SECONDS = 3.0
 # Long enrollment (ts_asr_enroll_len): further utterances of the enrolled speaker follow the first with
 # short pauses, up to enroll_long_seconds, so an evaluation can send the first L seconds for any L.
@@ -153,6 +156,14 @@ def trim_silence(w, sr=SAMPLE_RATE, above_floor_db=TRIM_ABOVE_FLOOR_DB, margin=T
     return w[max(0, runs[0] * step - keep):(runs[-1] + min_frames) * step + keep]
 
 
+def speech_bounds(w, sr=SAMPLE_RATE):
+    """(start, end) in seconds of the speech in a clean utterance: the onset rule of ``trim_leading_silence``
+    applied from both ends."""
+    start = len(w) - len(trim_leading_silence(w, sr))
+    end = len(trim_leading_silence(w[::-1], sr))
+    return start / sr, max(start, end) / sr
+
+
 def loudest_second(w, sr=SAMPLE_RATE, frame=0.02):
     """The one-second stretch of ``w`` with the most energy, on a ``frame`` grid: inside the speech even
     when the first second after the onset holds a pause."""
@@ -220,6 +231,9 @@ def _place_target(rng, schedule, utts, total, others, gap=(0.2, 1.0)):
         return sequential(_uniform(rng, (0.5 * total, 0.62 * total)), total, (0.2, 0.8), 3)
     if schedule == "leave":  # target speaks at the start, then stops
         return sequential(_uniform(rng, (0.0, 0.8)), 0.5 * total, (0.2, 0.8), 3)
+    if schedule == "single":  # one whole sentence near the start, as in LibriSpeechMix
+        utt = rng.choice(utts)
+        return [(utt, _uniform(rng, (0.2, min(1.0, total - utt.duration))))]
     if schedule == "short":  # one very short utterance somewhere in the segment
         utt = rng.choice(utts)
         return [(utt, _uniform(rng, (0.2 * total, max(0.2 * total, total - utt.duration - 0.2))))]
@@ -417,8 +431,8 @@ def plan_scene(rng, params, pools, similarity=None):
     k = scene.choice(k) if isinstance(k, list) else k
     speaker_utts = target_pool["short"] if params.get("schedule") == "short" else target_pool["speakers"]
     target = scene.choice(sorted(speaker_utts)) if kind == "pos" else None
-    taken = {target} if target else set()
-    candidates = [s for s in sorted(interferer_pool["speakers"]) if s not in taken]
+    taken = {_person(target)} if target else set()
+    candidates = [s for s in sorted(interferer_pool["speakers"]) if _person(s) not in taken]
     single_short = params.get("interferer_utts") == "single_short"  # each interferer says one short phrase
     if single_short:
         candidates = [s for s in candidates if s in interferer_pool["short"]]
@@ -442,7 +456,8 @@ def plan_scene(rng, params, pools, similarity=None):
             plan["hard_anchor"] = anchor
             plan["hard_cosine"] = round(float(similarity(anchor, target)), 4)
         elif not params.get("enroll_file"):
-            target = enroll.choice([s for s in sorted(target_pool["speakers"]) if s not in interferers])
+            present = {_person(s) for s in interferers}
+            target = enroll.choice([s for s in sorted(target_pool["speakers"]) if _person(s) not in present])
     plan["target_speaker"] = target
     if kind == "neg":
         _plan_recorded_enrollment(params, pools, plan)
@@ -497,6 +512,8 @@ def plan_scene(rng, params, pools, similarity=None):
         enroll_pool = pools[params["enroll_pool"]] if params.get("enroll_pool") else target_pool
         if target not in enroll_pool["speakers"]:
             raise PlanError(f"{target} has no utterances in enroll_pool {params.get('enroll_pool')}")
+        if params.get("enroll_session"):  # same / other: from the target's recording session or from another one
+            enroll_pool = {"speakers": {target: _session_utts(enroll, params["enroll_session"], enroll_pool, target)}}
         plan["enroll_utt"] = _enroll_utt(enroll, enroll_pool["speakers"][target], used)
         _plan_enrollment(enroll, params, pools, enroll_pool, plan, target)
     if params.get("room"):
@@ -737,6 +754,23 @@ def _plan_stored_enrollment(rng, seconds, target_pool, plan, speaker, trim=False
         plan["enroll_other_extra"] = _more_speech(rng, rest, other.duration, seconds)
 
 
+def _person(speaker):
+    """The speaker behind a pool key; pools split by recording session key them ``speaker#session``."""
+    return speaker.split("#", 1)[0] if speaker else speaker
+
+
+def _session_utts(rng, mode, pool, target):
+    """The target speaker's utterances from the target's own session (``same``) or from one other session."""
+    if mode == "same":
+        return pool["speakers"][target]
+    if mode != "other":
+        raise ValueError(f"unknown enroll_session: {mode}")
+    others = [s for s in sorted(pool["speakers"]) if _person(s) == _person(target) and s != target]
+    if not others:
+        raise PlanError(f"{target} has no other session")
+    return pool["speakers"][rng.choice(others)]
+
+
 class PlanError(ValueError):
     """The drawn speakers could not satisfy the scene; the caller redraws."""
 
@@ -805,9 +839,30 @@ def _stored_enrollment(plan, cond, w, load, load_rir, load_noise):
         other = _speech_run(normalize_rms(load(plan["enroll_other"])), plan["enroll_other_extra"], load, m)
         sir = 10.0 if cond == "contam10" else 0.0
         return (base + np.pad(other, (0, m - len(other))) * 10.0 ** (-sir / 20.0)).astype(np.float32)
-    if cond == "quiet":
-        return (base * 10.0 ** (-25.0 / 20.0)).astype(np.float32)
+    if cond == "quiet":  # the gain comes after the floor (render_enrollment): the whole recording is quieter
+        return base
     raise ValueError(f"unknown enrollment condition: {cond}")
+
+
+def speech_dbfs(w, sr=SAMPLE_RATE):
+    """RMS level of the speech in a clean utterance (between its ``speech_bounds``)."""
+    a, b = speech_bounds(w, sr)
+    seg = w[int(a * sr):int(b * sr)]
+    return db(rms(seg if len(seg) else w))
+
+
+def _source_level(plan, stored, load):
+    """The (normalized) stored enrollment moved by the level difference of the source recordings: enrollment
+    sentence minus the target's sentences, as a real enrollment from another session would differ. Peaks are kept
+    below full scale; ``plan["enroll_level_db"]`` holds the gain actually applied."""
+    target = next(t for t in plan["tracks"] if t.role == "target")
+    diff = speech_dbfs(load(plan["enroll_utt"])) - float(np.mean([speech_dbfs(load(u)) for u, _ in target.items]))
+    gain = 10.0 ** (diff / 20.0)
+    peak = float(np.abs(stored).max()) * gain
+    if peak > 0.89:
+        gain *= 0.89 / peak
+    plan["enroll_level_db"] = round(20.0 * math.log10(gain), 2)
+    return (stored * gain).astype(np.float32)
 
 
 def apply_rir(w, rir, tail=0.4):
@@ -987,7 +1042,13 @@ def render_enrollment(plan, load, load_rir, load_noise):
         return apply_floor(np.pad(w[:n], (0, max(0, n - len(w)))), floor, load_noise)
     w = normalize_rms(load(utt))
     if plan.get("enroll_store_seconds"):
-        return apply_floor(_stored_enrollment(plan, cond, w, load, load_rir, load_noise), floor, load_noise)
+        stored = _stored_enrollment(plan, cond, w, load, load_rir, load_noise)
+        if plan["params"].get("enroll_level") == "source":
+            stored = _source_level(plan, stored, load)
+        stored = apply_floor(stored, floor, load_noise)
+        if cond == "quiet":  # a low-gain recording: speech and floor 25 dB down together, the SNR of clean
+            stored = (stored * QUIET_GAIN).astype(np.float32)
+        return stored
     if cond == "clean":
         return apply_floor(w, floor, load_noise)
     if cond == "long":

@@ -882,3 +882,254 @@
     - cs_dialogue_en@legacy-20260804:test
     - librispeech@legacy-20260804:test_clean
     - librispeech@legacy-20260804:test_other
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_asr_nearshort
+  version: en-v1-audit-20261210
+  languages:
+  - en
+  tasks:
+  - ts_asr
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: ts_asr_nearshort
+    relative_path: versions/en-v1-audit-20261210/audio-index.jsonl.gz
+    sha256: 38825e126ecbbba7384b34bc5cbb689aac1813efba42ff6109d7c57c5616c2eb
+    metadata:
+      record_count: 4800
+  - name: solo-short-pos-records
+    kind: audio-records
+    root_alias: ts_asr_nearshort
+    relative_path: versions/en-v1-audit-20261210/records/solo-short-pos.jsonl.gz
+    sha256: 86819136fac3e655e0752710d1bf0bd73e9a69e385eeb3b31a90bcc434773ac6
+    metadata:
+      record_count: 300
+  - name: solo-short-q20-pos-records
+    kind: audio-records
+    root_alias: ts_asr_nearshort
+    relative_path: versions/en-v1-audit-20261210/records/solo-short-q20-pos.jsonl.gz
+    sha256: e11cdf761dd2afc2a9a22801a6328d4e2dbc34169e16c18e021d7c3f70a2233d
+    metadata:
+      record_count: 300
+  - name: solo-short-wham40-pos-records
+    kind: audio-records
+    root_alias: ts_asr_nearshort
+    relative_path: versions/en-v1-audit-20261210/records/solo-short-wham40-pos.jsonl.gz
+    sha256: 5ba5c0aa9eb5f9cdd36ff85ba4fb687eb338711922273fd908fc16eee794d2ca
+    metadata:
+      record_count: 300
+  - name: solo-short-wham30-pos-records
+    kind: audio-records
+    root_alias: ts_asr_nearshort
+    relative_path: versions/en-v1-audit-20261210/records/solo-short-wham30-pos.jsonl.gz
+    sha256: 1dda7b5763da6f289d81db1ae5633ec7a571efc2428486d587343eb5dc5cfec6
+    metadata:
+      record_count: 300
+  - name: solo-short-babble10-pos-records
+    kind: audio-records
+    root_alias: ts_asr_nearshort
+    relative_path: versions/en-v1-audit-20261210/records/solo-short-babble10-pos.jsonl.gz
+    sha256: 5c35ec6c43f9a3daad98e76830f347bffffd410e8cf4bf99a4f02736a23d3cf7
+    metadata:
+      record_count: 300
+  - name: solo-short-far-pos-records
+    kind: audio-records
+    root_alias: ts_asr_nearshort
+    relative_path: versions/en-v1-audit-20261210/records/solo-short-far-pos.jsonl.gz
+    sha256: 475784f2911392be52989b3d8676c45f6f46d68f0b271cb21899c959611b2535
+    metadata:
+      record_count: 300
+  - name: solo-short-farfar-pos-records
+    kind: audio-records
+    root_alias: ts_asr_nearshort
+    relative_path: versions/en-v1-audit-20261210/records/solo-short-farfar-pos.jsonl.gz
+    sha256: 832a4960d784544387426e8311d41412127a6c044391a390b1752f79e9abb10e
+    metadata:
+      record_count: 300
+  - name: short-k1-pos-records
+    kind: audio-records
+    root_alias: ts_asr_nearshort
+    relative_path: versions/en-v1-audit-20261210/records/short-k1-pos.jsonl.gz
+    sha256: 83504b18bad2f311dfaa59052c6083fc1a3331cc20c10e244216af024f4fbce7
+    metadata:
+      record_count: 300
+  splits:
+    solo-short-pos:
+      artifacts:
+        records:
+        - solo-short-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 300
+        duration_hours: 0.2217
+        duration_basis: Mixture duration
+      provenance:
+        description: 'nearshort: {"kind": "pos", "schedule": "short", "k": 0, "duration": [1.5, 3.0], "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "en"}'
+    solo-short-q20-pos:
+      artifacts:
+        records:
+        - solo-short-q20-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 300
+        duration_hours: 0.2217
+        duration_basis: Mixture duration
+      provenance:
+        description: 'nearshort: {"kind": "pos", "schedule": "short", "k": 0, "duration": [1.5, 3.0], "mix_gain_db": -20, "pair": "solo-short-pos", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "en"}'
+    solo-short-wham40-pos:
+      artifacts:
+        records:
+        - solo-short-wham40-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 300
+        duration_hours: 0.2217
+        duration_basis: Mixture duration
+      provenance:
+        description: 'nearshort: {"kind": "pos", "schedule": "short", "k": 0, "duration": [1.5, 3.0], "noise_floor": {"dbfs": [-40, -40], "kinds": ["wham"]}, "pair": "solo-short-pos", "enroll_store_seconds": 10, "language": "en"}'
+    solo-short-wham30-pos:
+      artifacts:
+        records:
+        - solo-short-wham30-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 300
+        duration_hours: 0.2217
+        duration_basis: Mixture duration
+      provenance:
+        description: 'nearshort: {"kind": "pos", "schedule": "short", "k": 0, "duration": [1.5, 3.0], "noise_floor": {"dbfs": [-30, -30], "kinds": ["wham"]}, "pair": "solo-short-pos", "enroll_store_seconds": 10, "language": "en"}'
+    solo-short-babble10-pos:
+      artifacts:
+        records:
+        - solo-short-babble10-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 300
+        duration_hours: 0.2217
+        duration_basis: Mixture duration
+      provenance:
+        description: 'nearshort: {"kind": "pos", "schedule": "short", "k": 0, "duration": [1.5, 3.0], "noise": {"kind": "babble_en", "snr_db": [10, 10]}, "pair": "solo-short-pos", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "en"}'
+    solo-short-far-pos:
+      artifacts:
+        records:
+        - solo-short-far-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 300
+        duration_hours: 0.2217
+        duration_basis: Mixture duration
+      provenance:
+        description: 'nearshort: {"kind": "pos", "schedule": "short", "k": 0, "duration": [1.5, 3.0], "rir": {"target": "real"}, "pair": "solo-short-pos", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "en"}'
+    solo-short-farfar-pos:
+      artifacts:
+        records:
+        - solo-short-farfar-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 300
+        duration_hours: 0.2217
+        duration_basis: Mixture duration
+      provenance:
+        description: 'nearshort: {"kind": "pos", "schedule": "short", "k": 0, "duration": [1.5, 3.0], "rir": {"target": "real"}, "enroll": "reverb", "enroll_rir_pool": "real", "pair": "solo-short-pos", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "en"}'
+    short-k1-pos:
+      artifacts:
+        records:
+        - short-k1-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 300
+        duration_hours: 0.22
+        duration_basis: Mixture duration
+      provenance:
+        description: 'nearshort: {"kind": "pos", "schedule": "short", "k": 1, "duration": [1.5, 3.0], "interferer_utts": "single_short", "interferer_start": [0.1, 0.6], "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "en"}'
+  provenance:
+    status: complete
+    synthetic: full
+    description: ts_asr_nearshort en-v1-20261031 的质检修正版（20261210）：只含下列拆分，未受影响的记录与 en-v1-20261031（注册修正的拆分与 *-enroll-fix-20261209）逐条相同。受影响的记录用同一随机种子重抽场景，避开质检查出的源数据问题：一个说话人标签下其实是两个人、句子里没有人声、注册和目标句不是同一个声音、缺席样本里的干扰人疑似就是注册人（换了标签）；成对的拆分一起重抽，仍然共用场景。enroll-quiet 的 −25 dB 改在加底噪之后，与干净注册同样的信噪比（原来先降音量再加底噪，约四分之一的注册被底噪盖住）。新记录带 target_segments / target_silence。由 scripts/ts_benchmark/recipe-nearshort-en.yaml（version 换成本版本）加 --exclude 和 --only 生成。只用于评测，不进训练。
+    sources:
+    - vctk@tts-unified-v0.1:train
+    - cs_dialogue_en@legacy-20260804:test
+    - librispeech@legacy-20260804:test_clean
+    - librispeech@legacy-20260804:test_other
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_asr_nearshort
+  version: v3-audit-20261210
+  languages:
+  - zh
+  tasks:
+  - ts_asr
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: ts_asr_nearshort
+    relative_path: versions/v3-audit-20261210/audio-index.jsonl.gz
+    sha256: 45a2294e3fcbe3bb580235da043f0658be1ee373500c965d43e07ebd839f20be
+    metadata:
+      record_count: 1200
+  - name: short-rand-neg-records
+    kind: audio-records
+    root_alias: ts_asr_nearshort
+    relative_path: versions/v3-audit-20261210/records/short-rand-neg.jsonl.gz
+    sha256: 3b0aa4cd304920008b641cac64f6ec22030b05952001246d185639d4ec6b67e2
+    metadata:
+      record_count: 300
+  - name: short-hard-neg-records
+    kind: audio-records
+    root_alias: ts_asr_nearshort
+    relative_path: versions/v3-audit-20261210/records/short-hard-neg.jsonl.gz
+    sha256: 3335a1573ab1f2283326390c587ef76370a830c0b1c0b36d7f59572a710c5b2c
+    metadata:
+      record_count: 300
+  splits:
+    short-rand-neg:
+      artifacts:
+        records:
+        - short-rand-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 300
+        duration_hours: 0.1935
+        duration_basis: Mixture duration
+      provenance:
+        description: 'nearshort: {"kind": "neg", "k": 1, "duration": [1.5, 3.0], "interferer_utts": "single_short", "interferer_start": [0.1, 0.6], "pair": "short1", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10}'
+    short-hard-neg:
+      artifacts:
+        records:
+        - short-hard-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 300
+        duration_hours: 0.1935
+        duration_basis: Mixture duration
+      provenance:
+        description: 'nearshort: {"kind": "neg", "k": 1, "duration": [1.5, 3.0], "interferer_utts": "single_short", "interferer_start": [0.1, 0.6], "hard": true, "pair": "short1", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10}'
+  provenance:
+    status: complete
+    synthetic: full
+    description: ts_asr_nearshort v3-20261022 的质检修正版（20261210）：只含下列拆分，未受影响的记录与 v3-20261022（注册修正的拆分与 *-enroll-fix-20261209）逐条相同。受影响的记录用同一随机种子重抽场景，避开质检查出的源数据问题：一个说话人标签下其实是两个人、句子里没有人声、注册和目标句不是同一个声音、缺席样本里的干扰人疑似就是注册人（换了标签）；成对的拆分一起重抽，仍然共用场景。enroll-quiet 的 −25 dB 改在加底噪之后，与干净注册同样的信噪比（原来先降音量再加底噪，约四分之一的注册被底噪盖住）。新记录带 target_segments / target_silence。由 scripts/ts_benchmark/recipe-nearshort.yaml（version 换成本版本）加 --exclude 和 --only 生成。只用于评测，不进训练。
+    sources:
+    - aishell3@legacy-20260804:test
+    - kespeech@legacy-20260804:test
+    - magicdata@legacy-20260804:test
+    - aishell2@legacy-20260804:test
+    - aishell@legacy-20260804:test

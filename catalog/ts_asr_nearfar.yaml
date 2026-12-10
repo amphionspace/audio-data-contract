@@ -3971,6 +3971,7 @@
       provenance:
         description: 'AliMeeting Test/Eval 远场通道 0 的 25–45 秒窗口（firstother-v3 同一批，拥挤：v3 的目标被重叠 ≥30%、说话 <15 秒）；窗口里每个说话 ≥1.5 秒的人各一条目标在场样本（labels.pair_role: base 为 v3 的目标，other 为其他人；同一窗口 labels.pair_window 相同）；注册取本人头戴麦（跨通道）'
   provenance:
+    superseded_by: ts_asr_nearfar@firstother-pair-v2-20261210
     summary: 目标说话人评测：同一窗口换注册换人（成对）
     status: complete
     synthetic: partial
@@ -4055,9 +4056,276 @@
       provenance:
         description: 注册与本人声纹余弦 ≥0.65（labels.target_sim）：firstother-pair-v1-20261207 的目标在场样本（两种 pair_role）中按记录编号哈希取 600 条（该档共 4511 条）；来自 8 个窗口 × 注册组合
   provenance:
+    superseded_by: ts_asr_nearfar@firstother-simband-v2-20261210
     summary: 目标说话人评测：按注册与本人声纹相似度分档（目标在场）
     status: complete
     synthetic: partial
     description: 交付线 open-audio-llm-18 2026-12-07 要求（ts-asr-benchmark v16）：注册音和本人不太像时模型是否判成“不在”（TTS 克隆注册的余弦在 0.48–0.64）。取 firstother-pair-v1-20261207 的目标在场样本，按 labels.target_sim（ECAPA 注册前 5 秒与该人在远场混合里独自说话部分的余弦，同 firstother-v3）分三档，每档按记录编号哈希取 600 条；没有 target_sim 的样本不用。记录原样复制，只改 id、音频引用的版本与划分，metadata.source_record 为原编号；音频与 firstother-pair-v1-20261207 相同。脚本 scripts/ts_benchmark/sim_bands.py。
     sources:
     - ts_asr_nearfar@firstother-pair-v1-20261207
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_asr_nearfar
+  version: firstother-pair-v2-20261210
+  languages:
+  - zh
+  tasks:
+  - ts_asr
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: ts_asr_nearfar
+    relative_path: versions/firstother-pair-v2-20261210/audio-index.jsonl.gz
+    sha256: fa0add9a41f78e3ca247888ffa8c87efe992e71451809c3b19f836d7cb424ef5
+    metadata:
+      record_count: 12885
+  - name: pair-control-aishell4-ef-mf-records
+    kind: audio-records
+    root_alias: ts_asr_nearfar
+    relative_path: versions/firstother-pair-v2-20261210/records/pair-control-aishell4-ef-mf.jsonl.gz
+    sha256: 89324249ab43cb83a4913e585b3550b580a40baea643702699b1086cf19d3a83
+    metadata:
+      record_count: 641
+  - name: pair-control-alimeeting-ed-mf-records
+    kind: audio-records
+    root_alias: ts_asr_nearfar
+    relative_path: versions/firstother-pair-v2-20261210/records/pair-control-alimeeting-ed-mf.jsonl.gz
+    sha256: 94bd089f7b7f42334d3e52a8134c99ebe0c75fc59930a014a63e11ca0e275aeb
+    metadata:
+      record_count: 459
+  - name: pair-control-alimeeting-ef-mf-records
+    kind: audio-records
+    root_alias: ts_asr_nearfar
+    relative_path: versions/firstother-pair-v2-20261210/records/pair-control-alimeeting-ef-mf.jsonl.gz
+    sha256: 359f6cf6b1f10b2c6e240300bd91ea9f7a210d884458b087b27ce75219a88f46
+    metadata:
+      record_count: 459
+  - name: pair-control-alimeeting-en-mf-records
+    kind: audio-records
+    root_alias: ts_asr_nearfar
+    relative_path: versions/firstother-pair-v2-20261210/records/pair-control-alimeeting-en-mf.jsonl.gz
+    sha256: 8d9798dc6ce7319d37f924ad7dcfc2df937c78a3c9e3ee8901788479a39e9439
+    metadata:
+      record_count: 459
+  - name: pair-crowded-aishell4-ef-mf-records
+    kind: audio-records
+    root_alias: ts_asr_nearfar
+    relative_path: versions/firstother-pair-v2-20261210/records/pair-crowded-aishell4-ef-mf.jsonl.gz
+    sha256: 90085ad8130835cdea2949926da3b738b019d0cd17079378b866d978629bc099
+    metadata:
+      record_count: 1197
+  - name: pair-crowded-alimeeting-ed-mf-records
+    kind: audio-records
+    root_alias: ts_asr_nearfar
+    relative_path: versions/firstother-pair-v2-20261210/records/pair-crowded-alimeeting-ed-mf.jsonl.gz
+    sha256: 7683c3720240d4579dd7d6fba42c522e0ce9708af4d0c1439699cc240d06ab75
+    metadata:
+      record_count: 2703
+  - name: pair-crowded-alimeeting-ef-mf-records
+    kind: audio-records
+    root_alias: ts_asr_nearfar
+    relative_path: versions/firstother-pair-v2-20261210/records/pair-crowded-alimeeting-ef-mf.jsonl.gz
+    sha256: c67928fc1537b121e789c059b7dbcaef1f17c51a3d379396286f2b99cefefc80
+    metadata:
+      record_count: 2703
+  - name: pair-crowded-alimeeting-en-mf-records
+    kind: audio-records
+    root_alias: ts_asr_nearfar
+    relative_path: versions/firstother-pair-v2-20261210/records/pair-crowded-alimeeting-en-mf.jsonl.gz
+    sha256: eb73eb2653934f4746e7c5e51e25524a3812390a4040dc92a62e661b48fb69f6
+    metadata:
+      record_count: 2703
+  splits:
+    pair-control-aishell4-ef-mf:
+      artifacts:
+        records:
+        - pair-control-aishell4-ef-mf-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 641
+        duration_hours: 6.6233
+        duration_basis: Mixture duration
+      provenance:
+        description: 'AISHELL-4 test 远场通道 0 的 25–45 秒窗口（firstother-v3 同一批，对照：v3 的目标被重叠 <15%、说话 ≥20 秒）；窗口里每个说话 ≥1.5 秒的人各一条目标在场样本（labels.pair_role: base 为 v3 的目标，other 为其他人；同一窗口 labels.pair_window 相同）；注册取远场通道 0；去掉了与本划分前面记录重复的样本（同一混合音频、同一目标）'
+    pair-control-alimeeting-ed-mf:
+      artifacts:
+        records:
+        - pair-control-alimeeting-ed-mf-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 459
+        duration_hours: 4.8153
+        duration_basis: Mixture duration
+      provenance:
+        description: 'AliMeeting Test/Eval 远场通道 0 的 25–45 秒窗口（firstother-v3 同一批，对照：v3 的目标被重叠 <15%、说话 ≥20 秒）；窗口里每个说话 ≥1.5 秒的人各一条目标在场样本（labels.pair_role: base 为 v3 的目标，other 为其他人；同一窗口 labels.pair_window 相同）；注册取本人头戴麦并加噪、限带（劣化注册）；去掉了与本划分前面记录重复的样本（同一混合音频、同一目标）'
+    pair-control-alimeeting-ef-mf:
+      artifacts:
+        records:
+        - pair-control-alimeeting-ef-mf-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 459
+        duration_hours: 4.8153
+        duration_basis: Mixture duration
+      provenance:
+        description: 'AliMeeting Test/Eval 远场通道 0 的 25–45 秒窗口（firstother-v3 同一批，对照：v3 的目标被重叠 <15%、说话 ≥20 秒）；窗口里每个说话 ≥1.5 秒的人各一条目标在场样本（labels.pair_role: base 为 v3 的目标，other 为其他人；同一窗口 labels.pair_window 相同）；注册取远场通道 0；去掉了与本划分前面记录重复的样本（同一混合音频、同一目标）'
+    pair-control-alimeeting-en-mf:
+      artifacts:
+        records:
+        - pair-control-alimeeting-en-mf-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 459
+        duration_hours: 4.8153
+        duration_basis: Mixture duration
+      provenance:
+        description: 'AliMeeting Test/Eval 远场通道 0 的 25–45 秒窗口（firstother-v3 同一批，对照：v3 的目标被重叠 <15%、说话 ≥20 秒）；窗口里每个说话 ≥1.5 秒的人各一条目标在场样本（labels.pair_role: base 为 v3 的目标，other 为其他人；同一窗口 labels.pair_window 相同）；注册取本人头戴麦（跨通道）；去掉了与本划分前面记录重复的样本（同一混合音频、同一目标）'
+    pair-crowded-aishell4-ef-mf:
+      artifacts:
+        records:
+        - pair-crowded-aishell4-ef-mf-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 1197
+        duration_hours: 12.0003
+        duration_basis: Mixture duration
+      provenance:
+        description: 'AISHELL-4 test 远场通道 0 的 25–45 秒窗口（firstother-v3 同一批，拥挤：v3 的目标被重叠 ≥30%、说话 <15 秒）；窗口里每个说话 ≥1.5 秒的人各一条目标在场样本（labels.pair_role: base 为 v3 的目标，other 为其他人；同一窗口 labels.pair_window 相同）；注册取远场通道 0；去掉了与本划分前面记录重复的样本（同一混合音频、同一目标）'
+    pair-crowded-alimeeting-ed-mf:
+      artifacts:
+        records:
+        - pair-crowded-alimeeting-ed-mf-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 2703
+        duration_hours: 27.3118
+        duration_basis: Mixture duration
+      provenance:
+        description: 'AliMeeting Test/Eval 远场通道 0 的 25–45 秒窗口（firstother-v3 同一批，拥挤：v3 的目标被重叠 ≥30%、说话 <15 秒）；窗口里每个说话 ≥1.5 秒的人各一条目标在场样本（labels.pair_role: base 为 v3 的目标，other 为其他人；同一窗口 labels.pair_window 相同）；注册取本人头戴麦并加噪、限带（劣化注册）；去掉了与本划分前面记录重复的样本（同一混合音频、同一目标）'
+    pair-crowded-alimeeting-ef-mf:
+      artifacts:
+        records:
+        - pair-crowded-alimeeting-ef-mf-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 2703
+        duration_hours: 27.3118
+        duration_basis: Mixture duration
+      provenance:
+        description: 'AliMeeting Test/Eval 远场通道 0 的 25–45 秒窗口（firstother-v3 同一批，拥挤：v3 的目标被重叠 ≥30%、说话 <15 秒）；窗口里每个说话 ≥1.5 秒的人各一条目标在场样本（labels.pair_role: base 为 v3 的目标，other 为其他人；同一窗口 labels.pair_window 相同）；注册取远场通道 0；去掉了与本划分前面记录重复的样本（同一混合音频、同一目标）'
+    pair-crowded-alimeeting-en-mf:
+      artifacts:
+        records:
+        - pair-crowded-alimeeting-en-mf-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 2703
+        duration_hours: 27.3118
+        duration_basis: Mixture duration
+      provenance:
+        description: 'AliMeeting Test/Eval 远场通道 0 的 25–45 秒窗口（firstother-v3 同一批，拥挤：v3 的目标被重叠 ≥30%、说话 <15 秒）；窗口里每个说话 ≥1.5 秒的人各一条目标在场样本（labels.pair_role: base 为 v3 的目标，other 为其他人；同一窗口 labels.pair_window 相同）；注册取本人头戴麦（跨通道）；去掉了与本划分前面记录重复的样本（同一混合音频、同一目标）'
+  provenance:
+    summary: 目标说话人评测：同一窗口换注册换人（成对）
+    status: complete
+    synthetic: none
+    description: ts_asr_nearfar@firstother-pair-v1-20261207 去掉划分内重复的 2063 条样本：firstother-v3 有的会议窗口被用不同窗口编号取了两次，pair 给窗口里每个说话人各出一条，于是同一划分里出现混合音频逐字节相同、目标和参考也相同的两条（simband 从 pair 复制，跨 control / crowded 也有）。每个划分按记录顺序保留第一条，其余记录、ID 与音频不变（音频索引指向 firstother-pair-v1-20261207 的文件）。去掉的记录与它重复的记录见 source/firstother-pair-v2-20261210/dropped.jsonl，统计见 report.json。只用于评测，不进训练。生成脚本 scripts/ts_real/firstother_dedup.py。
+    sources:
+    - ts_asr_nearfar@firstother-pair-v1-20261207
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_asr_nearfar
+  version: firstother-simband-v2-20261210
+  languages:
+  - zh
+  tasks:
+  - ts_asr
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: ts_asr_nearfar
+    relative_path: versions/firstother-simband-v2-20261210/audio-index.jsonl.gz
+    sha256: c349304c3b61165d1f58d3dd4f300fef326e84f43807990ff66ba5bac5ea08a9
+    metadata:
+      record_count: 2562
+  - name: sim-045-065-pos-records
+    kind: audio-records
+    root_alias: ts_asr_nearfar
+    relative_path: versions/firstother-simband-v2-20261210/records/sim-045-065-pos.jsonl.gz
+    sha256: c3d2097a9e4a052cf0786f841afa986cc489f87f33c3f9c0e52dcc1a7e1410d5
+    metadata:
+      record_count: 536
+  - name: sim-ge065-pos-records
+    kind: audio-records
+    root_alias: ts_asr_nearfar
+    relative_path: versions/firstother-simband-v2-20261210/records/sim-ge065-pos.jsonl.gz
+    sha256: 7c4fe9ff91544b1f6ada43777a02c0aeb443fc6acdbf129e0975b78f7e1642fb
+    metadata:
+      record_count: 521
+  - name: sim-lt045-pos-records
+    kind: audio-records
+    root_alias: ts_asr_nearfar
+    relative_path: versions/firstother-simband-v2-20261210/records/sim-lt045-pos.jsonl.gz
+    sha256: e6671bddefe66b0f6bf390761846d016d7a54c0e5a7cf98df1db87ccd4f3a580
+    metadata:
+      record_count: 470
+  splits:
+    sim-045-065-pos:
+      artifacts:
+        records:
+        - sim-045-065-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 536
+        duration_hours: 5.4519
+        duration_basis: Mixture duration
+      provenance:
+        description: 注册与本人声纹余弦 0.45–0.65（labels.target_sim）：firstother-pair-v1-20261207 的目标在场样本（两种 pair_role）中按记录编号哈希取 600 条（该档共 5082 条）；来自 8 个窗口 × 注册组合；去掉了与本划分前面记录重复的样本（同一混合音频、同一目标）
+    sim-ge065-pos:
+      artifacts:
+        records:
+        - sim-ge065-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 521
+        duration_hours: 5.3231
+        duration_basis: Mixture duration
+      provenance:
+        description: 注册与本人声纹余弦 ≥0.65（labels.target_sim）：firstother-pair-v1-20261207 的目标在场样本（两种 pair_role）中按记录编号哈希取 600 条（该档共 4511 条）；来自 8 个窗口 × 注册组合；去掉了与本划分前面记录重复的样本（同一混合音频、同一目标）
+    sim-lt045-pos:
+      artifacts:
+        records:
+        - sim-lt045-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 470
+        duration_hours: 4.7362
+        duration_basis: Mixture duration
+      provenance:
+        description: 注册与本人声纹余弦 <0.45（labels.target_sim）：firstother-pair-v1-20261207 的目标在场样本（两种 pair_role）中按记录编号哈希取 600 条（该档共 2024 条）；来自 8 个窗口 × 注册组合；去掉了与本划分前面记录重复的样本（同一混合音频、同一目标）
+  provenance:
+    summary: 目标说话人评测：按注册与本人声纹相似度分档（目标在场）
+    status: complete
+    synthetic: none
+    description: ts_asr_nearfar@firstother-simband-v1-20261207 去掉划分内重复的 273 条样本：firstother-v3 有的会议窗口被用不同窗口编号取了两次，pair 给窗口里每个说话人各出一条，于是同一划分里出现混合音频逐字节相同、目标和参考也相同的两条（simband 从 pair 复制，跨 control / crowded 也有）。每个划分按记录顺序保留第一条，其余记录、ID 与音频不变（音频索引指向 firstother-simband-v1-20261207 的文件）。去掉的记录与它重复的记录见 source/firstother-pair-v2-20261210/dropped.jsonl，统计见 report.json。只用于评测，不进训练。生成脚本 scripts/ts_real/firstother_dedup.py。
+    sources:
+    - ts_asr_nearfar@firstother-simband-v1-20261207
