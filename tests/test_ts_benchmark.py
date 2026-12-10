@@ -300,6 +300,9 @@ def test_excluded_sources_redraw_only_the_samples_that_used_them():
     after = build["plan_split"](recipe, split, pools(), None, exclude=exclude)
     used = [build["_uses_excluded"](p, exclude) for p in before]
     assert used[3] and not any(build["_uses_excluded"](p, exclude) for p in after)
+    pair = {"utterances": set(), "speakers": set(),
+            "same_person": {frozenset((before[0]["target_speaker"], before[0]["tracks"][1].speaker))}}
+    assert build["_uses_excluded"](before[0], pair)
     for old, new, hit in zip(before, after, used):
         assert (scene_items(old) == scene_items(new) and old["enroll_utt"] == new["enroll_utt"]) == (not hit)
 
@@ -311,6 +314,27 @@ def test_a_quiet_stored_enrollment_is_the_clean_one_with_its_floor_25_db_down():
         clean = mixer.render_enrollment(plan({"enroll": "clean", **STORE, **floor}, seed), load, rir, noise)
         quiet = mixer.render_enrollment(plan({"enroll": "quiet", **STORE, **floor}, seed), load, rir, noise)
         assert np.allclose(quiet, clean * 10 ** (-25 / 20), atol=1e-6)
+
+
+def test_a_redraw_in_one_split_of_a_pair_moves_the_whole_pair():
+    def two_pools():
+        base = pools()
+        other = {s: [mixer.Utt(f"{u.id}-other", s, u.text, u.duration, u.path) for u in us]
+                 for s, us in base["mixed"]["speakers"].items()}
+        return {**base, "other": {"speakers": other, "short": {}}}
+
+    recipe = {"seed": 3}
+    params = {"kind": "pos", "schedule": "full", "k": 1, "duration": [8, 12], "pair": "p"}
+    same = {"name": "same", "n": 8, "params": params}
+    cross = {"name": "cross", "n": 8, "params": {**params, "enroll_pool": "other"}}
+    first = build["plan_split"](recipe, cross, two_pools(), None)
+    exclude = {"utterances": {first[2]["enroll_utt"].id}, "speakers": set(), "same_person": set()}
+    planned = {s["name"]: build["plan_split"](recipe, s, two_pools(), None, exclude=exclude) for s in (same, cross)}
+    assert scene_items(planned["same"][2]) != scene_items(planned["cross"][2])  # only cross had to redraw
+    planned = build["align_pairs"](recipe, [same, cross], planned, two_pools(), None, exclude)
+    for a, b in zip(planned["same"], planned["cross"]):
+        assert scene_items(a) == scene_items(b)
+    assert planned["cross"][2]["enroll_utt"].id not in exclude["utterances"]
 
 
 def test_a_speaker_short_of_speech_keeps_what_there_is():

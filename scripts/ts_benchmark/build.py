@@ -470,23 +470,29 @@ def describe(plan, split, index):
 
 
 def _uses_excluded(plan, exclude):
-    """Whether the target's sentences or the enrollment use an excluded utterance or speaker (``--exclude``)."""
+    """Whether the target's sentences or the enrollment use an excluded utterance or speaker, or an interferer is
+    listed as possibly the enrolled person under another label (``--exclude``)."""
     ids = {u.id for t in plan["tracks"] if t.role == "target" for u, _ in t.items}
     ids |= {u.id for u, _ in plan.get("enroll_extra", [])}
     if plan.get("enroll_utt"):
         ids.add(plan["enroll_utt"].id)
     speakers = {mixer._person(s) for s in (plan.get("target_speaker"), plan.get("enroll_speaker")) if s}
-    return bool(ids & exclude["utterances"]) or bool(speakers & exclude["speakers"])
+    others = {mixer._person(t.speaker) for t in plan["tracks"] if t.role == "interferer"}
+    twins = any(frozenset((a, b)) in exclude.get("same_person", ()) for a in speakers for b in others)
+    return bool(ids & exclude["utterances"]) or bool(speakers & exclude["speakers"]) or twins
 
 
-def plan_split(recipe, split, pools, similarity, used=None, exclude=None):
+def plan_split(recipe, split, pools, similarity, used=None, exclude=None, start=None):
     """Plans of one split. ``used`` (recipe key ``unique_target_utterances``): target utterance ids taken by
     earlier samples of the build; a draw that repeats one is redrawn, so no target sentence is in two samples.
-    ``exclude`` ({"utterances", "speakers"}): a draw whose target or enrollment uses one is redrawn; every other
-    sample keeps its first draw, so only the affected samples change."""
+    ``exclude`` ({"utterances", "speakers", "same_person"}): a draw whose target or enrollment uses one is redrawn;
+    every other sample keeps its first draw, so only the affected samples change. ``start``: {index: first
+    attempt}, to keep the splits of a pair on one scene (``align_pairs``). Each plan records its ``attempt`` and
+    whether the exclusion turned a draw down (``excluded``)."""
     plans = []
     for index in range(split["n"]):
-        for attempt in range(ATTEMPTS):
+        excluded = False
+        for attempt in range((start or {}).get(index, 0), ATTEMPTS + (start or {}).get(index, 0)):
             # Splits that share a pair key draw the same scene, so their differences are paired.
             rng = random.Random(f"{recipe['seed']}:{split['params'].get('pair', split['name'])}:{index}:{attempt}")
             try:
@@ -494,16 +500,46 @@ def plan_split(recipe, split, pools, similarity, used=None, exclude=None):
             except mixer.PlanError:
                 continue
             if exclude and _uses_excluded(plan, exclude):
+                excluded = True
                 continue
             target = {u.id for t in plan["tracks"] if t.role == "target" for u, _ in t.items}
             if used is not None and target & used:
                 continue
             if used is not None:
                 used |= target
+            plan["attempt"], plan["excluded"] = attempt, excluded
             plans.append(plan)
             break
         else:
             raise RuntimeError(f"could not plan {split['name']}[{index}]")
+    return plans
+
+
+def align_pairs(recipe, splits, plans, pools, similarity, exclude):
+    """After an exclusion, the splits of a pair must still share each scene: where one of them redrew sample i,
+    all of them take the latest attempt any of them needed (each still passing its own exclusion check)."""
+    groups = defaultdict(list)
+    for split in splits:
+        groups[split["params"].get("pair", split["name"])].append(split)
+    for members in groups.values():
+        if len(members) < 2:
+            continue
+        while True:
+            changed = False
+            for index in range(min(s["n"] for s in members)):
+                attempts = [plans[s["name"]][index]["attempt"] for s in members]
+                if len(set(attempts)) == 1 or not any(plans[s["name"]][index]["excluded"] for s in members):
+                    continue
+                top = max(attempts)
+                for s in members:
+                    if plans[s["name"]][index]["attempt"] != top:
+                        one = {**s, "n": index + 1}
+                        plans[s["name"]][index] = plan_split(recipe, one, pools, similarity, None, exclude,
+                                                             {i: (top if i == index else 0) for i in range(index + 1)})[index]
+                        plans[s["name"]][index]["excluded"] = True
+                        changed = True
+            if not changed:
+                break
     return plans
 
 
@@ -659,8 +695,9 @@ def main():
     parser.add_argument("--rir-cache", type=Path, help="reuse (or fill) extracted room impulse responses")
     parser.add_argument("--no-register", action="store_true", help="write audio and records but not the catalog")
     parser.add_argument("--exclude", type=Path,
-                        help='JSON {"utterances": [...], "speakers": [...]} a target or enrollment must not use '
-                             "(source defects found by an audit); only the samples that used one are redrawn")
+                        help='JSON {"utterances": [...], "speakers": [...], "same_person": [[a, b], ...]}: a target or '
+                             "enrollment must not use them, an interferer must not be the enrolled person's twin label "
+                             "(source defects found by an audit); only the samples that hit one are redrawn")
     parser.add_argument("--reference-version",
                         help="gate every split against this version of the dataset (qc_gate.py) before registering")
     args = parser.parse_args()
@@ -717,12 +754,15 @@ def main():
     exclude = None
     if args.exclude:
         raw = json.loads(args.exclude.read_text())
-        exclude = {"utterances": set(raw.get("utterances", [])), "speakers": set(raw.get("speakers", []))}
+        exclude = {"utterances": set(raw.get("utterances", [])), "speakers": set(raw.get("speakers", [])),
+                   "same_person": {frozenset(pair) for pair in raw.get("same_person", [])}}
     jobs = []
     used = set() if recipe.get("unique_target_utterances") else None
+    planned = {split["name"]: plan_split(recipe, split, pools, similarity, used, exclude) for split in splits}
+    if exclude:
+        planned = align_pairs(recipe, splits, planned, pools, similarity, exclude)
     for split in splits:
-        plans = plan_split(recipe, split, pools, similarity, used, exclude)
-        jobs.extend((split, i, p, partial) for i, p in enumerate(plans))
+        jobs.extend((split, i, p, partial) for i, p in enumerate(planned[split["name"]]))
     print(f"{len(splits)} splits, {len(jobs)} samples", flush=True)
     with ProcessPoolExecutor(args.workers) as pool:
         results = []

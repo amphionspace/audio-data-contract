@@ -219,3 +219,13 @@ v1/v2 的窗口要求“与窗口重叠的语句都完整”，重叠多的地�
 - 每个（窗口，目标）分层：`crowded` 指目标被重叠 ≥30% 且说话 <15 秒，`control` 指被重叠 <15% 且说话 ≥20 秒；`control` 在每个（语料，会议，人数）下不超过 `crowded` 的个数。同一目标在同一录音里的样本窗口重合不超过较短者的一半，不同目标可以用同一段。非目标先开口与目标先开口交替取，`labels.first_speaker` 尽量均衡。
 - 注册方式：AliMeeting 有 `ef`、`en`、`ed` 三种，AISHELL-4 只有 `ef`。正负配对、声纹核对和劣化做法同 v1；`target_sim` 等相似度标签同 v2，在远场混合上算。`crowded` 正样本里 target_sim <0.5 的另列 `crowded-lowsim-<语料>-<注册>-pos`（子集）。每条样本的混合只存一份，各注册方式和正负样本共用。
 - 结果：9,030 条。`crowded` 正样本 AliMeeting 每种注册 956 条（非目标先开口 629、目标先开口 327；目标先开口的候选不够，没能均衡），AISHELL-4 384 条；`control` 正样本 AliMeeting 176、AISHELL-4 246；`crowded-lowsim` 依次为 `ef` 236、`en` 261、`ed` 384、AISHELL-4 97。负样本条数与正样本相同。16 对样本因注册声纹核对换句后仍不过而剔除（都是 AISHELL-4），明细见 `source/firstother-v3-20261105/report.json`。
+
+## 成对评测去重（firstother-pair-v2-20261210、firstother-simband-v2-20261210）
+
+firstother-v3 有的会议窗口被不同的窗口编号取了两次：1,518 个不同窗口里有 212 个是这样，v3 里每个编号的目标不同，所以 v3 本身不受影响。firstother-pair 给窗口里每个说话人各出一条样本，重复取的窗口就把每个人都出了两遍。结果是同一划分里，有两条记录的混合音频逐字节相同、目标和参考也相同。重复最多的是拥挤 AliMeeting 的三个划分，每个 3,356 条里重复 653 条。simband 从 pair 复制记录，也带了这些重复，有的还是跨 control / crowded 的重复。
+
+v2 在每个划分里按记录顺序保留第一条，其余记录、ID 和音频都与 v1 相同（音频索引指向 v1 的文件）。去掉的记录：
+- pair 共 2,063 条：拥挤 AliMeeting 三个划分各 653 条，拥挤 AISHELL-4 104 条；
+- simband 共 273 条：三档分别 130、64、79 条，剩 470、536、521 条。
+
+去掉的记录以及各自重复的是哪一条，见 `source/firstother-pair-v2-20261210/dropped.jsonl`。脚本是 `scripts/ts_real/firstother_dedup.py`。
