@@ -26657,3 +26657,1438 @@
     - ctxvoice@v1-20261207:clone
     - aishell@legacy-20260804:test
     - magicdata@legacy-20260804:test
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_asr_benchmark
+  version: v4-enroll-fix-20261209
+  languages:
+  - zh
+  tasks:
+  - ts_asr
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: ts_asr_benchmark
+    relative_path: versions/v4-enroll-fix-20261209/audio-index.jsonl.gz
+    sha256: f644819a0c4617a2d0b29aef47955de3858b67c8c69b19d5102f95a3c8bc0ca2
+    metadata:
+      record_count: 1680
+  - name: enroll-short1-pos-records
+    kind: audio-records
+    root_alias: ts_asr_benchmark
+    relative_path: versions/v4-enroll-fix-20261209/records/enroll-short1-pos.jsonl.gz
+    sha256: 44593083e69eb2e414ce88eca39636b03e922cfa263d770e63999705eab260bb
+    metadata:
+      record_count: 150
+  - name: enroll-short1-neg-records
+    kind: audio-records
+    root_alias: ts_asr_benchmark
+    relative_path: versions/v4-enroll-fix-20261209/records/enroll-short1-neg.jsonl.gz
+    sha256: 0642aedc544c92bee056e8054a6ccbb484a61740eff26f12c468da998b5ffb66
+    metadata:
+      record_count: 150
+  - name: enroll-lead_silence-pos-records
+    kind: audio-records
+    root_alias: ts_asr_benchmark
+    relative_path: versions/v4-enroll-fix-20261209/records/enroll-lead_silence-pos.jsonl.gz
+    sha256: 771215708f32f62eaf2285f3a02831f0a595924dce138781f53fcdefb8488695
+    metadata:
+      record_count: 150
+  - name: enroll-lead_silence-neg-records
+    kind: audio-records
+    root_alias: ts_asr_benchmark
+    relative_path: versions/v4-enroll-fix-20261209/records/enroll-lead_silence-neg.jsonl.gz
+    sha256: 12b81fee9a59f95d2f15e3207c770a9d9f8aa66e3a527a848f7040fbd255d632
+    metadata:
+      record_count: 150
+  - name: stress-office-pos-records
+    kind: audio-records
+    root_alias: ts_asr_benchmark
+    relative_path: versions/v4-enroll-fix-20261209/records/stress-office-pos.jsonl.gz
+    sha256: 2b02a5c2de4accf9d808a6a4305472552d3fce55ad8b999d4c89ff77a942f3cd
+    metadata:
+      record_count: 120
+  - name: stress-office-neg-records
+    kind: audio-records
+    root_alias: ts_asr_benchmark
+    relative_path: versions/v4-enroll-fix-20261209/records/stress-office-neg.jsonl.gz
+    sha256: 5d6a9ef0f4ee1e07e415a75608246e419a1dd6e527d8d92a67c6af543ec974e8
+    metadata:
+      record_count: 120
+  splits:
+    enroll-short1-pos:
+      artifacts:
+        records:
+        - enroll-short1-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 150
+        duration_hours: 0.4479
+        duration_basis: Mixture duration
+      provenance:
+        description: 'enroll: {"kind": "pos", "schedule": "full", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "enroll": "short1", "pair": "enroll-pos", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10}'
+    enroll-short1-neg:
+      artifacts:
+        records:
+        - enroll-short1-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 150
+        duration_hours: 0.4395
+        duration_basis: Mixture duration
+      provenance:
+        description: 'enroll: {"kind": "neg", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "enroll": "short1", "pair": "enroll-neg", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10}'
+    enroll-lead_silence-pos:
+      artifacts:
+        records:
+        - enroll-lead_silence-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 150
+        duration_hours: 0.4479
+        duration_basis: Mixture duration
+      provenance:
+        description: 'enroll: {"kind": "pos", "schedule": "full", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "enroll": "lead_silence", "pair": "enroll-pos", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10}'
+    enroll-lead_silence-neg:
+      artifacts:
+        records:
+        - enroll-lead_silence-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 150
+        duration_hours: 0.4395
+        duration_basis: Mixture duration
+      provenance:
+        description: 'enroll: {"kind": "neg", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "enroll": "lead_silence", "pair": "enroll-neg", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10}'
+    stress-office-pos:
+      artifacts:
+        records:
+        - stress-office-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.4346
+        duration_basis: Mixture duration
+      provenance:
+        description: 'stress: {"kind": "pos", "schedule": "full", "k": [2, 4], "duration": [8, 18], "rir": "real", "enroll": "lead_silence", "noise_floor": {"dbfs": [-45, -35], "kinds": ["wham"]}, "enroll_store_seconds": 10}'
+    stress-office-neg:
+      artifacts:
+        records:
+        - stress-office-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.4322
+        duration_basis: Mixture duration
+      provenance:
+        description: 'stress: {"kind": "neg", "k": [2, 4], "duration": [8, 18], "rir": "real", "enroll": "lead_silence", "noise_floor": {"dbfs": [-45, -35], "kinds": ["wham"]}, "enroll_store_seconds": 10}'
+  provenance:
+    status: complete
+    synthetic: full
+    description: ts_asr_benchmark v4-20261022 的注册修正版：只含 enroll-short1-pos/neg、enroll-lead_silence-pos/neg、stress-office-pos/neg 六个拆分，场景、混合音、记录 ID 与 v4-20261022 逐条相同，只重新生成注册音。short1 原来取“裁掉开头静音后的第 1 秒”，录音开头的咔哒声或呼吸被当成说话起点，约一半注册的这 1 秒里人声不足 0.8 秒；现在取首句中能量最高的 1 秒。lead_silence（stress-office 也用它）的说话起点改为连续 0.1 秒在最响帧 25 dB 以内，前面不再多出静音。其余拆分仍用 v4-20261022。由 scripts/ts_benchmark/recipe.yaml（version 换成本版本）加 --only '^(enroll-(short1|lead_silence)-|stress-office-)' 生成。只用于评测，不进训练。
+    sources:
+    - aishell3@legacy-20260804:test
+    - kespeech@legacy-20260804:test
+    - magicdata@legacy-20260804:test
+    - aishell2@legacy-20260804:test
+    - aishell@legacy-20260804:test
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_asr_benchmark
+  version: en-v1-enroll-fix-20261209
+  languages:
+  - en
+  tasks:
+  - ts_asr
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: ts_asr_benchmark
+    relative_path: versions/en-v1-enroll-fix-20261209/audio-index.jsonl.gz
+    sha256: a375817d09820f6d507b7d4d57d4ea61fbbbe54b59cdb6efb568c8cebce6cc62
+    metadata:
+      record_count: 1680
+  - name: enroll-short1-pos-records
+    kind: audio-records
+    root_alias: ts_asr_benchmark
+    relative_path: versions/en-v1-enroll-fix-20261209/records/enroll-short1-pos.jsonl.gz
+    sha256: 843ec5ecedf5be3241ba2e63ba0062cd26d7404b4ea8ef56017fea708d7bdfe9
+    metadata:
+      record_count: 150
+  - name: enroll-short1-neg-records
+    kind: audio-records
+    root_alias: ts_asr_benchmark
+    relative_path: versions/en-v1-enroll-fix-20261209/records/enroll-short1-neg.jsonl.gz
+    sha256: cb9dc56f1209fe819fe7f5801720a21f1838c8e06b11920281bf0829a7369d21
+    metadata:
+      record_count: 150
+  - name: enroll-lead_silence-pos-records
+    kind: audio-records
+    root_alias: ts_asr_benchmark
+    relative_path: versions/en-v1-enroll-fix-20261209/records/enroll-lead_silence-pos.jsonl.gz
+    sha256: 108ce86016456515addc5290542e468c2221ab2f4e1b37d6d66ed8dd0094ecf6
+    metadata:
+      record_count: 150
+  - name: enroll-lead_silence-neg-records
+    kind: audio-records
+    root_alias: ts_asr_benchmark
+    relative_path: versions/en-v1-enroll-fix-20261209/records/enroll-lead_silence-neg.jsonl.gz
+    sha256: 99fba1b4bde89a617adbf68515055559a2e386e11a231965f8b1b96d5f60a8b4
+    metadata:
+      record_count: 150
+  - name: stress-office-pos-records
+    kind: audio-records
+    root_alias: ts_asr_benchmark
+    relative_path: versions/en-v1-enroll-fix-20261209/records/stress-office-pos.jsonl.gz
+    sha256: b98bd1b5a64758547d55ecc85b1216a54621e7fa649b62443ba3de44a1d83e23
+    metadata:
+      record_count: 120
+  - name: stress-office-neg-records
+    kind: audio-records
+    root_alias: ts_asr_benchmark
+    relative_path: versions/en-v1-enroll-fix-20261209/records/stress-office-neg.jsonl.gz
+    sha256: f2a34b4cd7e6c310ed7486cd18af3a08ca488821f75ce8c4355869fad1f87ff9
+    metadata:
+      record_count: 120
+  splits:
+    enroll-short1-pos:
+      artifacts:
+        records:
+        - enroll-short1-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 150
+        duration_hours: 0.4438
+        duration_basis: Mixture duration
+      provenance:
+        description: 'enroll: {"kind": "pos", "schedule": "full", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "enroll": "short1", "pair": "enroll-pos", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "en"}'
+    enroll-short1-neg:
+      artifacts:
+        records:
+        - enroll-short1-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 150
+        duration_hours: 0.4395
+        duration_basis: Mixture duration
+      provenance:
+        description: 'enroll: {"kind": "neg", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "enroll": "short1", "pair": "enroll-neg", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "en"}'
+    enroll-lead_silence-pos:
+      artifacts:
+        records:
+        - enroll-lead_silence-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 150
+        duration_hours: 0.4438
+        duration_basis: Mixture duration
+      provenance:
+        description: 'enroll: {"kind": "pos", "schedule": "full", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "enroll": "lead_silence", "pair": "enroll-pos", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "en"}'
+    enroll-lead_silence-neg:
+      artifacts:
+        records:
+        - enroll-lead_silence-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 150
+        duration_hours: 0.4395
+        duration_basis: Mixture duration
+      provenance:
+        description: 'enroll: {"kind": "neg", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "enroll": "lead_silence", "pair": "enroll-neg", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "en"}'
+    stress-office-pos:
+      artifacts:
+        records:
+        - stress-office-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.4335
+        duration_basis: Mixture duration
+      provenance:
+        description: 'stress: {"kind": "pos", "schedule": "full", "k": [2, 4], "duration": [8, 18], "rir": "real", "enroll": "lead_silence", "noise_floor": {"dbfs": [-45, -35], "kinds": ["wham"]}, "enroll_store_seconds": 10, "language": "en"}'
+    stress-office-neg:
+      artifacts:
+        records:
+        - stress-office-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.4322
+        duration_basis: Mixture duration
+      provenance:
+        description: 'stress: {"kind": "neg", "k": [2, 4], "duration": [8, 18], "rir": "real", "enroll": "lead_silence", "noise_floor": {"dbfs": [-45, -35], "kinds": ["wham"]}, "enroll_store_seconds": 10, "language": "en"}'
+  provenance:
+    status: complete
+    synthetic: full
+    description: ts_asr_benchmark en-v1-20261031 的注册修正版：只含 enroll-short1-pos/neg、enroll-lead_silence-pos/neg、stress-office-pos/neg 六个拆分，场景、混合音、记录 ID 与 en-v1-20261031 逐条相同，只重新生成注册音。short1 原来取“裁掉开头静音后的第 1 秒”，录音开头的咔哒声或呼吸被当成说话起点，约一半注册的这 1 秒里人声不足 0.8 秒；现在取首句中能量最高的 1 秒。lead_silence（stress-office 也用它）的说话起点改为连续 0.1 秒在最响帧 25 dB 以内，前面不再多出静音。其余拆分仍用 en-v1-20261031。由 scripts/ts_benchmark/recipe-en.yaml（version 换成本版本）加 --only '^(enroll-(short1|lead_silence)-|stress-office-)' 生成。只用于评测，不进训练。
+    sources:
+    - vctk@tts-unified-v0.1:train
+    - cs_dialogue_en@legacy-20260804:test
+    - librispeech@legacy-20260804:test_clean
+    - librispeech@legacy-20260804:test_other
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_asr_benchmark
+  version: es-v1-enroll-fix-20261209
+  languages:
+  - es
+  tasks:
+  - ts_asr
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: ts_asr_benchmark
+    relative_path: versions/es-v1-enroll-fix-20261209/audio-index.jsonl.gz
+    sha256: 3cb17efa27d6b7f237fd08a9575e143fd0e5aaccff8151877f595856add6c924
+    metadata:
+      record_count: 1680
+  - name: enroll-short1-pos-records
+    kind: audio-records
+    root_alias: ts_asr_benchmark
+    relative_path: versions/es-v1-enroll-fix-20261209/records/enroll-short1-pos.jsonl.gz
+    sha256: e6a53d6f7efd5b8f45f56629e13820c9871b7be7edf722cb86c927d6c2ca9de1
+    metadata:
+      record_count: 150
+  - name: enroll-short1-neg-records
+    kind: audio-records
+    root_alias: ts_asr_benchmark
+    relative_path: versions/es-v1-enroll-fix-20261209/records/enroll-short1-neg.jsonl.gz
+    sha256: f408af5e163e9cab05ddbbeeb6f924cabcf7e829f794f43f338cf1ac27e87060
+    metadata:
+      record_count: 150
+  - name: enroll-lead_silence-pos-records
+    kind: audio-records
+    root_alias: ts_asr_benchmark
+    relative_path: versions/es-v1-enroll-fix-20261209/records/enroll-lead_silence-pos.jsonl.gz
+    sha256: d3f60f31ecb3173cd4ca0da1c16d1e99863804fcd03903f20e275e8295cb6225
+    metadata:
+      record_count: 150
+  - name: enroll-lead_silence-neg-records
+    kind: audio-records
+    root_alias: ts_asr_benchmark
+    relative_path: versions/es-v1-enroll-fix-20261209/records/enroll-lead_silence-neg.jsonl.gz
+    sha256: 4f7acee1d392b496a564cebb49501a6dbbed067ab9620c7bebd71c5310f53bd2
+    metadata:
+      record_count: 150
+  - name: stress-office-pos-records
+    kind: audio-records
+    root_alias: ts_asr_benchmark
+    relative_path: versions/es-v1-enroll-fix-20261209/records/stress-office-pos.jsonl.gz
+    sha256: bd39fd74beeeaddc511ef91d754338f3a0bcabd282e73c73569ad3295d58e841
+    metadata:
+      record_count: 120
+  - name: stress-office-neg-records
+    kind: audio-records
+    root_alias: ts_asr_benchmark
+    relative_path: versions/es-v1-enroll-fix-20261209/records/stress-office-neg.jsonl.gz
+    sha256: cef7cd927796a3451e61bfc413e0b5667b0793bed162f62673e0ad69a9fc030a
+    metadata:
+      record_count: 120
+  splits:
+    enroll-short1-pos:
+      artifacts:
+        records:
+        - enroll-short1-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 150
+        duration_hours: 0.4667
+        duration_basis: Mixture duration
+      provenance:
+        description: 'enroll: {"kind": "pos", "schedule": "full", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "enroll": "short1", "pair": "enroll-pos", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "es"}'
+    enroll-short1-neg:
+      artifacts:
+        records:
+        - enroll-short1-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 150
+        duration_hours: 0.4395
+        duration_basis: Mixture duration
+      provenance:
+        description: 'enroll: {"kind": "neg", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "enroll": "short1", "pair": "enroll-neg", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "es"}'
+    enroll-lead_silence-pos:
+      artifacts:
+        records:
+        - enroll-lead_silence-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 150
+        duration_hours: 0.4667
+        duration_basis: Mixture duration
+      provenance:
+        description: 'enroll: {"kind": "pos", "schedule": "full", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "enroll": "lead_silence", "pair": "enroll-pos", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "es"}'
+    enroll-lead_silence-neg:
+      artifacts:
+        records:
+        - enroll-lead_silence-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 150
+        duration_hours: 0.4395
+        duration_basis: Mixture duration
+      provenance:
+        description: 'enroll: {"kind": "neg", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "enroll": "lead_silence", "pair": "enroll-neg", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "es"}'
+    stress-office-pos:
+      artifacts:
+        records:
+        - stress-office-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.437
+        duration_basis: Mixture duration
+      provenance:
+        description: 'stress: {"kind": "pos", "schedule": "full", "k": [2, 4], "duration": [8, 18], "rir": "real", "enroll": "lead_silence", "noise_floor": {"dbfs": [-45, -35], "kinds": ["wham"]}, "enroll_store_seconds": 10, "language": "es"}'
+    stress-office-neg:
+      artifacts:
+        records:
+        - stress-office-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.4322
+        duration_basis: Mixture duration
+      provenance:
+        description: 'stress: {"kind": "neg", "k": [2, 4], "duration": [8, 18], "rir": "real", "enroll": "lead_silence", "noise_floor": {"dbfs": [-45, -35], "kinds": ["wham"]}, "enroll_store_seconds": 10, "language": "es"}'
+  provenance:
+    status: complete
+    synthetic: full
+    description: ts_asr_benchmark es-v1-20261110 的注册修正版：只含 enroll-short1-pos/neg、enroll-lead_silence-pos/neg、stress-office-pos/neg 六个拆分，场景、混合音、记录 ID 与 es-v1-20261110 逐条相同，只重新生成注册音。short1 原来取“裁掉开头静音后的第 1 秒”，录音开头的咔哒声或呼吸被当成说话起点，约一半注册的这 1 秒里人声不足 0.8 秒；现在取首句中能量最高的 1 秒。lead_silence（stress-office 也用它）的说话起点改为连续 0.1 秒在最响帧 25 dB 以内，前面不再多出静音。其余拆分仍用 es-v1-20261110。由 scripts/ts_benchmark/recipe-es.yaml（version 换成本版本）加 --only '^(enroll-(short1|lead_silence)-|stress-office-)' 生成。只用于评测，不进训练。
+    sources:
+    - common_voice_es@legacy:dev
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_asr_benchmark
+  version: pt-v1-enroll-fix-20261209
+  languages:
+  - pt
+  tasks:
+  - ts_asr
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: ts_asr_benchmark
+    relative_path: versions/pt-v1-enroll-fix-20261209/audio-index.jsonl.gz
+    sha256: 152e623e8b9db2f0bc578915f90be2e7f57ddad5fd1cee0d20ececa6c2e9df58
+    metadata:
+      record_count: 1680
+  - name: enroll-short1-pos-records
+    kind: audio-records
+    root_alias: ts_asr_benchmark
+    relative_path: versions/pt-v1-enroll-fix-20261209/records/enroll-short1-pos.jsonl.gz
+    sha256: 0a405c5f5b871a5f2b9b5ab3b78816147cb70fa1f15b696d075ba6373ae3e5bc
+    metadata:
+      record_count: 150
+  - name: enroll-short1-neg-records
+    kind: audio-records
+    root_alias: ts_asr_benchmark
+    relative_path: versions/pt-v1-enroll-fix-20261209/records/enroll-short1-neg.jsonl.gz
+    sha256: 7ec041e253db9fad93bce78f8df78de9d8a0aa29823a695532365ee90091d878
+    metadata:
+      record_count: 150
+  - name: enroll-lead_silence-pos-records
+    kind: audio-records
+    root_alias: ts_asr_benchmark
+    relative_path: versions/pt-v1-enroll-fix-20261209/records/enroll-lead_silence-pos.jsonl.gz
+    sha256: d6cbf9be376118da7efc871b0623307c8d6cd55bc298f6f1a67ded143facd4af
+    metadata:
+      record_count: 150
+  - name: enroll-lead_silence-neg-records
+    kind: audio-records
+    root_alias: ts_asr_benchmark
+    relative_path: versions/pt-v1-enroll-fix-20261209/records/enroll-lead_silence-neg.jsonl.gz
+    sha256: f3dcc182c37d3e02b28d8d6f4e6fdeb16d6f90b8facc67569bb247e3eabc2940
+    metadata:
+      record_count: 150
+  - name: stress-office-pos-records
+    kind: audio-records
+    root_alias: ts_asr_benchmark
+    relative_path: versions/pt-v1-enroll-fix-20261209/records/stress-office-pos.jsonl.gz
+    sha256: 85fdce3e0d8bfd9a54a433cab56011803015084ae1c652a963271416c7ee830b
+    metadata:
+      record_count: 120
+  - name: stress-office-neg-records
+    kind: audio-records
+    root_alias: ts_asr_benchmark
+    relative_path: versions/pt-v1-enroll-fix-20261209/records/stress-office-neg.jsonl.gz
+    sha256: bd578b2785344c4a5a10d50be9679d69a32bb4e940768b19905affd82865c2e9
+    metadata:
+      record_count: 120
+  splits:
+    enroll-short1-pos:
+      artifacts:
+        records:
+        - enroll-short1-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 150
+        duration_hours: 0.4457
+        duration_basis: Mixture duration
+      provenance:
+        description: 'enroll: {"kind": "pos", "schedule": "full", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "enroll": "short1", "pair": "enroll-pos", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "pt"}'
+    enroll-short1-neg:
+      artifacts:
+        records:
+        - enroll-short1-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 150
+        duration_hours: 0.4395
+        duration_basis: Mixture duration
+      provenance:
+        description: 'enroll: {"kind": "neg", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "enroll": "short1", "pair": "enroll-neg", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "pt"}'
+    enroll-lead_silence-pos:
+      artifacts:
+        records:
+        - enroll-lead_silence-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 150
+        duration_hours: 0.4457
+        duration_basis: Mixture duration
+      provenance:
+        description: 'enroll: {"kind": "pos", "schedule": "full", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "enroll": "lead_silence", "pair": "enroll-pos", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "pt"}'
+    enroll-lead_silence-neg:
+      artifacts:
+        records:
+        - enroll-lead_silence-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 150
+        duration_hours: 0.4395
+        duration_basis: Mixture duration
+      provenance:
+        description: 'enroll: {"kind": "neg", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "enroll": "lead_silence", "pair": "enroll-neg", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "pt"}'
+    stress-office-pos:
+      artifacts:
+        records:
+        - stress-office-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.4325
+        duration_basis: Mixture duration
+      provenance:
+        description: 'stress: {"kind": "pos", "schedule": "full", "k": [2, 4], "duration": [8, 18], "rir": "real", "enroll": "lead_silence", "noise_floor": {"dbfs": [-45, -35], "kinds": ["wham"]}, "enroll_store_seconds": 10, "language": "pt"}'
+    stress-office-neg:
+      artifacts:
+        records:
+        - stress-office-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.4322
+        duration_basis: Mixture duration
+      provenance:
+        description: 'stress: {"kind": "neg", "k": [2, 4], "duration": [8, 18], "rir": "real", "enroll": "lead_silence", "noise_floor": {"dbfs": [-45, -35], "kinds": ["wham"]}, "enroll_store_seconds": 10, "language": "pt"}'
+  provenance:
+    status: complete
+    synthetic: full
+    description: ts_asr_benchmark pt-v1-20261117 的注册修正版：只含 enroll-short1-pos/neg、enroll-lead_silence-pos/neg、stress-office-pos/neg 六个拆分，场景、混合音、记录 ID 与 pt-v1-20261117 逐条相同，只重新生成注册音。short1 原来取“裁掉开头静音后的第 1 秒”，录音开头的咔哒声或呼吸被当成说话起点，约一半注册的这 1 秒里人声不足 0.8 秒；现在取首句中能量最高的 1 秒。lead_silence（stress-office 也用它）的说话起点改为连续 0.1 秒在最响帧 25 dB 以内，前面不再多出静音。其余拆分仍用 pt-v1-20261117。由 scripts/ts_benchmark/recipe-pt.yaml（version 换成本版本）加 --only '^(enroll-(short1|lead_silence)-|stress-office-)' 生成。只用于评测，不进训练。
+    sources:
+    - common_voice_pt@pt-eval-v1-20261117:dev
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_asr_benchmark
+  version: ar-v1-enroll-fix-20261209
+  languages:
+  - ar
+  tasks:
+  - ts_asr
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: ts_asr_benchmark
+    relative_path: versions/ar-v1-enroll-fix-20261209/audio-index.jsonl.gz
+    sha256: 142a0a7c173af07185bd3b739559c094c16a4937ba845daa40966e5dc4e4a4af
+    metadata:
+      record_count: 1680
+  - name: enroll-short1-pos-records
+    kind: audio-records
+    root_alias: ts_asr_benchmark
+    relative_path: versions/ar-v1-enroll-fix-20261209/records/enroll-short1-pos.jsonl.gz
+    sha256: 68a31411ef9da237351cf7fcaf2c21049f31df6eb67b454476c0e5729c9f5b48
+    metadata:
+      record_count: 150
+  - name: enroll-short1-neg-records
+    kind: audio-records
+    root_alias: ts_asr_benchmark
+    relative_path: versions/ar-v1-enroll-fix-20261209/records/enroll-short1-neg.jsonl.gz
+    sha256: 1652544aa526cae3daccf694fcaf0579ff0c1d22d4ea505eedd9e4d3b2dfc434
+    metadata:
+      record_count: 150
+  - name: enroll-lead_silence-pos-records
+    kind: audio-records
+    root_alias: ts_asr_benchmark
+    relative_path: versions/ar-v1-enroll-fix-20261209/records/enroll-lead_silence-pos.jsonl.gz
+    sha256: 8114a82ef3bd6a6e1406b9a6452635f0dc137ae331a9bb3320789d5edeba9977
+    metadata:
+      record_count: 150
+  - name: enroll-lead_silence-neg-records
+    kind: audio-records
+    root_alias: ts_asr_benchmark
+    relative_path: versions/ar-v1-enroll-fix-20261209/records/enroll-lead_silence-neg.jsonl.gz
+    sha256: a1f47d07a4a4defa132ea933155523ea37d3e470d47328e91eae83dc3d9eafd5
+    metadata:
+      record_count: 150
+  - name: stress-office-pos-records
+    kind: audio-records
+    root_alias: ts_asr_benchmark
+    relative_path: versions/ar-v1-enroll-fix-20261209/records/stress-office-pos.jsonl.gz
+    sha256: dd23ab299b88ab14dc2f3ab9f589b356851e0c6b01715d94c50af961360d5204
+    metadata:
+      record_count: 120
+  - name: stress-office-neg-records
+    kind: audio-records
+    root_alias: ts_asr_benchmark
+    relative_path: versions/ar-v1-enroll-fix-20261209/records/stress-office-neg.jsonl.gz
+    sha256: 95659e6b4e4f17107327577453c16f035e60636ef01f6ef81e95ff2b4537f64d
+    metadata:
+      record_count: 120
+  splits:
+    enroll-short1-pos:
+      artifacts:
+        records:
+        - enroll-short1-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 150
+        duration_hours: 0.4438
+        duration_basis: Mixture duration
+      provenance:
+        description: 'enroll: {"kind": "pos", "schedule": "full", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "enroll": "short1", "pair": "enroll-pos", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ar"}'
+    enroll-short1-neg:
+      artifacts:
+        records:
+        - enroll-short1-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 150
+        duration_hours: 0.4395
+        duration_basis: Mixture duration
+      provenance:
+        description: 'enroll: {"kind": "neg", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "enroll": "short1", "pair": "enroll-neg", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ar"}'
+    enroll-lead_silence-pos:
+      artifacts:
+        records:
+        - enroll-lead_silence-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 150
+        duration_hours: 0.4438
+        duration_basis: Mixture duration
+      provenance:
+        description: 'enroll: {"kind": "pos", "schedule": "full", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "enroll": "lead_silence", "pair": "enroll-pos", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ar"}'
+    enroll-lead_silence-neg:
+      artifacts:
+        records:
+        - enroll-lead_silence-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 150
+        duration_hours: 0.4395
+        duration_basis: Mixture duration
+      provenance:
+        description: 'enroll: {"kind": "neg", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "enroll": "lead_silence", "pair": "enroll-neg", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ar"}'
+    stress-office-pos:
+      artifacts:
+        records:
+        - stress-office-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.432
+        duration_basis: Mixture duration
+      provenance:
+        description: 'stress: {"kind": "pos", "schedule": "full", "k": [2, 4], "duration": [8, 18], "rir": "real", "enroll": "lead_silence", "noise_floor": {"dbfs": [-45, -35], "kinds": ["wham"]}, "enroll_store_seconds": 10, "language": "ar"}'
+    stress-office-neg:
+      artifacts:
+        records:
+        - stress-office-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.4322
+        duration_basis: Mixture duration
+      provenance:
+        description: 'stress: {"kind": "neg", "k": [2, 4], "duration": [8, 18], "rir": "real", "enroll": "lead_silence", "noise_floor": {"dbfs": [-45, -35], "kinds": ["wham"]}, "enroll_store_seconds": 10, "language": "ar"}'
+  provenance:
+    status: complete
+    synthetic: full
+    description: ts_asr_benchmark ar-v1-20261127 的注册修正版：只含 enroll-short1-pos/neg、enroll-lead_silence-pos/neg、stress-office-pos/neg 六个拆分，场景、混合音、记录 ID 与 ar-v1-20261127 逐条相同，只重新生成注册音。short1 原来取“裁掉开头静音后的第 1 秒”，录音开头的咔哒声或呼吸被当成说话起点，约一半注册的这 1 秒里人声不足 0.8 秒；现在取首句中能量最高的 1 秒。lead_silence（stress-office 也用它）的说话起点改为连续 0.1 秒在最响帧 25 dB 以内，前面不再多出静音。其余拆分仍用 ar-v1-20261127。由 scripts/ts_benchmark/recipe-ar.yaml（version 换成本版本）加 --only '^(enroll-(short1|lead_silence)-|stress-office-)' 生成。只用于评测，不进训练。
+    sources:
+    - common_voice_ar@ar-eval-v1-20261127:dev
+    - common_voice_ar@ar-eval-v1-20261127:test
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_asr_benchmark
+  version: ja-v1-enroll-fix-20261209
+  languages:
+  - ja
+  tasks:
+  - ts_asr
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: ts_asr_benchmark
+    relative_path: versions/ja-v1-enroll-fix-20261209/audio-index.jsonl.gz
+    sha256: 828b0539146a3fe4cb14fca141a0222b960c8010caab4290bf78d50a9de2b2ad
+    metadata:
+      record_count: 1680
+  - name: enroll-short1-pos-records
+    kind: audio-records
+    root_alias: ts_asr_benchmark
+    relative_path: versions/ja-v1-enroll-fix-20261209/records/enroll-short1-pos.jsonl.gz
+    sha256: a77c15fcdd61ef0a75207c255b6f77f76331819c1380d19c123c2375597619a9
+    metadata:
+      record_count: 150
+  - name: enroll-short1-neg-records
+    kind: audio-records
+    root_alias: ts_asr_benchmark
+    relative_path: versions/ja-v1-enroll-fix-20261209/records/enroll-short1-neg.jsonl.gz
+    sha256: f333d5d64e98ed8a0839bac9e52d2dc97255913748d26b15d0fa75c028eaa9c0
+    metadata:
+      record_count: 150
+  - name: enroll-lead_silence-pos-records
+    kind: audio-records
+    root_alias: ts_asr_benchmark
+    relative_path: versions/ja-v1-enroll-fix-20261209/records/enroll-lead_silence-pos.jsonl.gz
+    sha256: 7f8ab0b36e2c39e28ee2c3d5da8d08835191ce322c2effd416e83cfa60e0db0b
+    metadata:
+      record_count: 150
+  - name: enroll-lead_silence-neg-records
+    kind: audio-records
+    root_alias: ts_asr_benchmark
+    relative_path: versions/ja-v1-enroll-fix-20261209/records/enroll-lead_silence-neg.jsonl.gz
+    sha256: 565190700d102bbb2e3f4ed6e46ad8c2f40bbaa85dcc6a9ee2e084f9c3077b19
+    metadata:
+      record_count: 150
+  - name: stress-office-pos-records
+    kind: audio-records
+    root_alias: ts_asr_benchmark
+    relative_path: versions/ja-v1-enroll-fix-20261209/records/stress-office-pos.jsonl.gz
+    sha256: 1261869a9b6a55ce8427bd493aadfed489963a3bc43e983f4514020fd595d151
+    metadata:
+      record_count: 120
+  - name: stress-office-neg-records
+    kind: audio-records
+    root_alias: ts_asr_benchmark
+    relative_path: versions/ja-v1-enroll-fix-20261209/records/stress-office-neg.jsonl.gz
+    sha256: a00b6e84ee01054915834ea6cb4787f13129fd77808a7d5ccd5364b399c93af0
+    metadata:
+      record_count: 120
+  splits:
+    enroll-short1-pos:
+      artifacts:
+        records:
+        - enroll-short1-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 150
+        duration_hours: 0.4445
+        duration_basis: Mixture duration
+      provenance:
+        description: 'enroll: {"kind": "pos", "schedule": "full", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "enroll": "short1", "pair": "enroll-pos", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ja"}'
+    enroll-short1-neg:
+      artifacts:
+        records:
+        - enroll-short1-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 150
+        duration_hours: 0.4395
+        duration_basis: Mixture duration
+      provenance:
+        description: 'enroll: {"kind": "neg", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "enroll": "short1", "pair": "enroll-neg", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ja"}'
+    enroll-lead_silence-pos:
+      artifacts:
+        records:
+        - enroll-lead_silence-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 150
+        duration_hours: 0.4445
+        duration_basis: Mixture duration
+      provenance:
+        description: 'enroll: {"kind": "pos", "schedule": "full", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "enroll": "lead_silence", "pair": "enroll-pos", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ja"}'
+    enroll-lead_silence-neg:
+      artifacts:
+        records:
+        - enroll-lead_silence-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 150
+        duration_hours: 0.4395
+        duration_basis: Mixture duration
+      provenance:
+        description: 'enroll: {"kind": "neg", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "enroll": "lead_silence", "pair": "enroll-neg", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ja"}'
+    stress-office-pos:
+      artifacts:
+        records:
+        - stress-office-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.4329
+        duration_basis: Mixture duration
+      provenance:
+        description: 'stress: {"kind": "pos", "schedule": "full", "k": [2, 4], "duration": [8, 18], "rir": "real", "enroll": "lead_silence", "noise_floor": {"dbfs": [-45, -35], "kinds": ["wham"]}, "enroll_store_seconds": 10, "language": "ja"}'
+    stress-office-neg:
+      artifacts:
+        records:
+        - stress-office-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.4322
+        duration_basis: Mixture duration
+      provenance:
+        description: 'stress: {"kind": "neg", "k": [2, 4], "duration": [8, 18], "rir": "real", "enroll": "lead_silence", "noise_floor": {"dbfs": [-45, -35], "kinds": ["wham"]}, "enroll_store_seconds": 10, "language": "ja"}'
+  provenance:
+    status: complete
+    synthetic: full
+    description: ts_asr_benchmark ja-v1-20261203 的注册修正版：只含 enroll-short1-pos/neg、enroll-lead_silence-pos/neg、stress-office-pos/neg 六个拆分，场景、混合音、记录 ID 与 ja-v1-20261203 逐条相同，只重新生成注册音。short1 原来取“裁掉开头静音后的第 1 秒”，录音开头的咔哒声或呼吸被当成说话起点，约一半注册的这 1 秒里人声不足 0.8 秒；现在取首句中能量最高的 1 秒。lead_silence（stress-office 也用它）的说话起点改为连续 0.1 秒在最响帧 25 dB 以内，前面不再多出静音。其余拆分仍用 ja-v1-20261203。由 scripts/ts_benchmark/recipe-ja.yaml（version 换成本版本）加 --only '^(enroll-(short1|lead_silence)-|stress-office-)' 生成。只用于评测，不进训练。
+    sources:
+    - common_voice_ja@ja-eval-v1-20261203:dev
+    - common_voice_ja@ja-eval-v1-20261203:test
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_asr_benchmark
+  version: th-v1-enroll-fix-20261209
+  languages:
+  - th
+  tasks:
+  - ts_asr
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: ts_asr_benchmark
+    relative_path: versions/th-v1-enroll-fix-20261209/audio-index.jsonl.gz
+    sha256: 0b956f9005dd5a114aa3afd0e6f116ec1ae663c61b989adf41735e0ded2cf75c
+    metadata:
+      record_count: 1680
+  - name: enroll-short1-pos-records
+    kind: audio-records
+    root_alias: ts_asr_benchmark
+    relative_path: versions/th-v1-enroll-fix-20261209/records/enroll-short1-pos.jsonl.gz
+    sha256: 5f8193abb879527d4089ef10e35b2c6056068fb1b61cbdb32b41e613a4824642
+    metadata:
+      record_count: 150
+  - name: enroll-short1-neg-records
+    kind: audio-records
+    root_alias: ts_asr_benchmark
+    relative_path: versions/th-v1-enroll-fix-20261209/records/enroll-short1-neg.jsonl.gz
+    sha256: 1f78eab09c26059f76aa74c4f52eebc30e3a2d53797bafcb904bbfb2fa219069
+    metadata:
+      record_count: 150
+  - name: enroll-lead_silence-pos-records
+    kind: audio-records
+    root_alias: ts_asr_benchmark
+    relative_path: versions/th-v1-enroll-fix-20261209/records/enroll-lead_silence-pos.jsonl.gz
+    sha256: 10fa88c468c9f83220b994ba8f1eaf984e0fc9114d99b2df73ce44a9e0592f82
+    metadata:
+      record_count: 150
+  - name: enroll-lead_silence-neg-records
+    kind: audio-records
+    root_alias: ts_asr_benchmark
+    relative_path: versions/th-v1-enroll-fix-20261209/records/enroll-lead_silence-neg.jsonl.gz
+    sha256: a4473ee5b7050a0d4be98f468eeaee0a3eb187eea8776c7349f67f27aa18184d
+    metadata:
+      record_count: 150
+  - name: stress-office-pos-records
+    kind: audio-records
+    root_alias: ts_asr_benchmark
+    relative_path: versions/th-v1-enroll-fix-20261209/records/stress-office-pos.jsonl.gz
+    sha256: 6328a069ec3aa960c91aedc7f9ce1c520b013b8502426a61484df402a6c5d8e0
+    metadata:
+      record_count: 120
+  - name: stress-office-neg-records
+    kind: audio-records
+    root_alias: ts_asr_benchmark
+    relative_path: versions/th-v1-enroll-fix-20261209/records/stress-office-neg.jsonl.gz
+    sha256: c0b44add9ba2dc40f7ad3a4ae44edb350109f23d92b07c94c984328c76208240
+    metadata:
+      record_count: 120
+  splits:
+    enroll-short1-pos:
+      artifacts:
+        records:
+        - enroll-short1-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 150
+        duration_hours: 0.45
+        duration_basis: Mixture duration
+      provenance:
+        description: 'enroll: {"kind": "pos", "schedule": "full", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "enroll": "short1", "pair": "enroll-pos", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "th"}'
+    enroll-short1-neg:
+      artifacts:
+        records:
+        - enroll-short1-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 150
+        duration_hours: 0.4395
+        duration_basis: Mixture duration
+      provenance:
+        description: 'enroll: {"kind": "neg", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "enroll": "short1", "pair": "enroll-neg", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "th"}'
+    enroll-lead_silence-pos:
+      artifacts:
+        records:
+        - enroll-lead_silence-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 150
+        duration_hours: 0.45
+        duration_basis: Mixture duration
+      provenance:
+        description: 'enroll: {"kind": "pos", "schedule": "full", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "enroll": "lead_silence", "pair": "enroll-pos", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "th"}'
+    enroll-lead_silence-neg:
+      artifacts:
+        records:
+        - enroll-lead_silence-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 150
+        duration_hours: 0.4395
+        duration_basis: Mixture duration
+      provenance:
+        description: 'enroll: {"kind": "neg", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "enroll": "lead_silence", "pair": "enroll-neg", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "th"}'
+    stress-office-pos:
+      artifacts:
+        records:
+        - stress-office-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.4335
+        duration_basis: Mixture duration
+      provenance:
+        description: 'stress: {"kind": "pos", "schedule": "full", "k": [2, 4], "duration": [8, 18], "rir": "real", "enroll": "lead_silence", "noise_floor": {"dbfs": [-45, -35], "kinds": ["wham"]}, "enroll_store_seconds": 10, "language": "th"}'
+    stress-office-neg:
+      artifacts:
+        records:
+        - stress-office-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.4322
+        duration_basis: Mixture duration
+      provenance:
+        description: 'stress: {"kind": "neg", "k": [2, 4], "duration": [8, 18], "rir": "real", "enroll": "lead_silence", "noise_floor": {"dbfs": [-45, -35], "kinds": ["wham"]}, "enroll_store_seconds": 10, "language": "th"}'
+  provenance:
+    status: complete
+    synthetic: full
+    description: ts_asr_benchmark th-v1-20261203 的注册修正版：只含 enroll-short1-pos/neg、enroll-lead_silence-pos/neg、stress-office-pos/neg 六个拆分，场景、混合音、记录 ID 与 th-v1-20261203 逐条相同，只重新生成注册音。short1 原来取“裁掉开头静音后的第 1 秒”，录音开头的咔哒声或呼吸被当成说话起点，约一半注册的这 1 秒里人声不足 0.8 秒；现在取首句中能量最高的 1 秒。lead_silence（stress-office 也用它）的说话起点改为连续 0.1 秒在最响帧 25 dB 以内，前面不再多出静音。其余拆分仍用 th-v1-20261203。由 scripts/ts_benchmark/recipe-th.yaml（version 换成本版本）加 --only '^(enroll-(short1|lead_silence)-|stress-office-)' 生成。只用于评测，不进训练。
+    sources:
+    - common_voice_th@th-eval-v1-20261203:dev
+    - common_voice_th@th-eval-v1-20261203:test
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_asr_benchmark
+  version: id-v1-enroll-fix-20261209
+  languages:
+  - id
+  tasks:
+  - ts_asr
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: ts_asr_benchmark
+    relative_path: versions/id-v1-enroll-fix-20261209/audio-index.jsonl.gz
+    sha256: 911170f80abaf938a774214f7d9f8603aee798582719214530a311b18f260a2e
+    metadata:
+      record_count: 1680
+  - name: enroll-short1-pos-records
+    kind: audio-records
+    root_alias: ts_asr_benchmark
+    relative_path: versions/id-v1-enroll-fix-20261209/records/enroll-short1-pos.jsonl.gz
+    sha256: 0858029f830e59e7d5144b60c671c7415ba657f79bc3ee0ca10cae250f0c13de
+    metadata:
+      record_count: 150
+  - name: enroll-short1-neg-records
+    kind: audio-records
+    root_alias: ts_asr_benchmark
+    relative_path: versions/id-v1-enroll-fix-20261209/records/enroll-short1-neg.jsonl.gz
+    sha256: 3cecf31a2ec1a5526a5d7b77825ed621cf2ff0f29c8a13bffd8a570155ecda9c
+    metadata:
+      record_count: 150
+  - name: enroll-lead_silence-pos-records
+    kind: audio-records
+    root_alias: ts_asr_benchmark
+    relative_path: versions/id-v1-enroll-fix-20261209/records/enroll-lead_silence-pos.jsonl.gz
+    sha256: 18316008e42921fef92b92cd3a65642084768a57bf0d2ca745fa52b0d6fe093d
+    metadata:
+      record_count: 150
+  - name: enroll-lead_silence-neg-records
+    kind: audio-records
+    root_alias: ts_asr_benchmark
+    relative_path: versions/id-v1-enroll-fix-20261209/records/enroll-lead_silence-neg.jsonl.gz
+    sha256: 44d5dabb3aaf79886c72ebf53de2c48919caa7248a949daecf65f30f6e0f05a9
+    metadata:
+      record_count: 150
+  - name: stress-office-pos-records
+    kind: audio-records
+    root_alias: ts_asr_benchmark
+    relative_path: versions/id-v1-enroll-fix-20261209/records/stress-office-pos.jsonl.gz
+    sha256: 411f31d4810e92d997e9b1df80bf6cb209d8f5e0947610a0e961605b103d9b1b
+    metadata:
+      record_count: 120
+  - name: stress-office-neg-records
+    kind: audio-records
+    root_alias: ts_asr_benchmark
+    relative_path: versions/id-v1-enroll-fix-20261209/records/stress-office-neg.jsonl.gz
+    sha256: ad46a5c8f3b2266883ca04021da4377398fccd825b0e0e6f8f2f1f5bd22fcfc5
+    metadata:
+      record_count: 120
+  splits:
+    enroll-short1-pos:
+      artifacts:
+        records:
+        - enroll-short1-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 150
+        duration_hours: 0.445
+        duration_basis: Mixture duration
+      provenance:
+        description: 'enroll: {"kind": "pos", "schedule": "full", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "enroll": "short1", "pair": "enroll-pos", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "id"}'
+    enroll-short1-neg:
+      artifacts:
+        records:
+        - enroll-short1-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 150
+        duration_hours: 0.4395
+        duration_basis: Mixture duration
+      provenance:
+        description: 'enroll: {"kind": "neg", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "enroll": "short1", "pair": "enroll-neg", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "id"}'
+    enroll-lead_silence-pos:
+      artifacts:
+        records:
+        - enroll-lead_silence-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 150
+        duration_hours: 0.445
+        duration_basis: Mixture duration
+      provenance:
+        description: 'enroll: {"kind": "pos", "schedule": "full", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "enroll": "lead_silence", "pair": "enroll-pos", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "id"}'
+    enroll-lead_silence-neg:
+      artifacts:
+        records:
+        - enroll-lead_silence-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 150
+        duration_hours: 0.4395
+        duration_basis: Mixture duration
+      provenance:
+        description: 'enroll: {"kind": "neg", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "enroll": "lead_silence", "pair": "enroll-neg", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "id"}'
+    stress-office-pos:
+      artifacts:
+        records:
+        - stress-office-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.4335
+        duration_basis: Mixture duration
+      provenance:
+        description: 'stress: {"kind": "pos", "schedule": "full", "k": [2, 4], "duration": [8, 18], "rir": "real", "enroll": "lead_silence", "noise_floor": {"dbfs": [-45, -35], "kinds": ["wham"]}, "enroll_store_seconds": 10, "language": "id"}'
+    stress-office-neg:
+      artifacts:
+        records:
+        - stress-office-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.4322
+        duration_basis: Mixture duration
+      provenance:
+        description: 'stress: {"kind": "neg", "k": [2, 4], "duration": [8, 18], "rir": "real", "enroll": "lead_silence", "noise_floor": {"dbfs": [-45, -35], "kinds": ["wham"]}, "enroll_store_seconds": 10, "language": "id"}'
+  provenance:
+    status: complete
+    synthetic: full
+    description: ts_asr_benchmark id-v1-20261203 的注册修正版：只含 enroll-short1-pos/neg、enroll-lead_silence-pos/neg、stress-office-pos/neg 六个拆分，场景、混合音、记录 ID 与 id-v1-20261203 逐条相同，只重新生成注册音。short1 原来取“裁掉开头静音后的第 1 秒”，录音开头的咔哒声或呼吸被当成说话起点，约一半注册的这 1 秒里人声不足 0.8 秒；现在取首句中能量最高的 1 秒。lead_silence（stress-office 也用它）的说话起点改为连续 0.1 秒在最响帧 25 dB 以内，前面不再多出静音。其余拆分仍用 id-v1-20261203。由 scripts/ts_benchmark/recipe-id.yaml（version 换成本版本）加 --only '^(enroll-(short1|lead_silence)-|stress-office-)' 生成。只用于评测，不进训练。
+    sources:
+    - common_voice_id@id-eval-v1-20261203:dev
+    - common_voice_id@id-eval-v1-20261203:test
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_asr_benchmark
+  version: ko-v1-enroll-fix-20261209
+  languages:
+  - ko
+  tasks:
+  - ts_asr
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: ts_asr_benchmark
+    relative_path: versions/ko-v1-enroll-fix-20261209/audio-index.jsonl.gz
+    sha256: 453a2102b2c994f3c07eeb53bb37d6871035e28524cc9abfde6d465a4e05965b
+    metadata:
+      record_count: 1680
+  - name: enroll-short1-pos-records
+    kind: audio-records
+    root_alias: ts_asr_benchmark
+    relative_path: versions/ko-v1-enroll-fix-20261209/records/enroll-short1-pos.jsonl.gz
+    sha256: d5cb32bfe497318a043177172c11c82c3ec44c505aebf943bd165fde037a1420
+    metadata:
+      record_count: 150
+  - name: enroll-short1-neg-records
+    kind: audio-records
+    root_alias: ts_asr_benchmark
+    relative_path: versions/ko-v1-enroll-fix-20261209/records/enroll-short1-neg.jsonl.gz
+    sha256: 620bc64fc15d5a9883ae6634ba1232334a6ec9621fd3d7573b8b56994771b685
+    metadata:
+      record_count: 150
+  - name: enroll-lead_silence-pos-records
+    kind: audio-records
+    root_alias: ts_asr_benchmark
+    relative_path: versions/ko-v1-enroll-fix-20261209/records/enroll-lead_silence-pos.jsonl.gz
+    sha256: e44998e7942c003176a56fcc85f8069923e73b83e7eba520d1236feb8d816bad
+    metadata:
+      record_count: 150
+  - name: enroll-lead_silence-neg-records
+    kind: audio-records
+    root_alias: ts_asr_benchmark
+    relative_path: versions/ko-v1-enroll-fix-20261209/records/enroll-lead_silence-neg.jsonl.gz
+    sha256: e4e549fb3bf7f1c2bab799f0519625e747c6d39505c90da22b49f1aadf6edbc9
+    metadata:
+      record_count: 150
+  - name: stress-office-pos-records
+    kind: audio-records
+    root_alias: ts_asr_benchmark
+    relative_path: versions/ko-v1-enroll-fix-20261209/records/stress-office-pos.jsonl.gz
+    sha256: 23066237d3c30192d8b8b2ae0a4f054b955996f49d13b7e99bb693f51e45eb0b
+    metadata:
+      record_count: 120
+  - name: stress-office-neg-records
+    kind: audio-records
+    root_alias: ts_asr_benchmark
+    relative_path: versions/ko-v1-enroll-fix-20261209/records/stress-office-neg.jsonl.gz
+    sha256: 61e8c978db5b097edb085818c9b6fa25b1f1915673f507e6ffaa1d2f6db8e2b2
+    metadata:
+      record_count: 120
+  splits:
+    enroll-short1-pos:
+      artifacts:
+        records:
+        - enroll-short1-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 150
+        duration_hours: 0.4669
+        duration_basis: Mixture duration
+      provenance:
+        description: 'enroll: {"kind": "pos", "schedule": "full", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "enroll": "short1", "pair": "enroll-pos", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ko"}'
+    enroll-short1-neg:
+      artifacts:
+        records:
+        - enroll-short1-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 150
+        duration_hours: 0.4395
+        duration_basis: Mixture duration
+      provenance:
+        description: 'enroll: {"kind": "neg", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "enroll": "short1", "pair": "enroll-neg", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ko"}'
+    enroll-lead_silence-pos:
+      artifacts:
+        records:
+        - enroll-lead_silence-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 150
+        duration_hours: 0.4669
+        duration_basis: Mixture duration
+      provenance:
+        description: 'enroll: {"kind": "pos", "schedule": "full", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "enroll": "lead_silence", "pair": "enroll-pos", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ko"}'
+    enroll-lead_silence-neg:
+      artifacts:
+        records:
+        - enroll-lead_silence-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 150
+        duration_hours: 0.4395
+        duration_basis: Mixture duration
+      provenance:
+        description: 'enroll: {"kind": "neg", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "enroll": "lead_silence", "pair": "enroll-neg", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ko"}'
+    stress-office-pos:
+      artifacts:
+        records:
+        - stress-office-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.4377
+        duration_basis: Mixture duration
+      provenance:
+        description: 'stress: {"kind": "pos", "schedule": "full", "k": [2, 4], "duration": [8, 18], "rir": "real", "enroll": "lead_silence", "noise_floor": {"dbfs": [-45, -35], "kinds": ["wham"]}, "enroll_store_seconds": 10, "language": "ko"}'
+    stress-office-neg:
+      artifacts:
+        records:
+        - stress-office-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.4322
+        duration_basis: Mixture duration
+      provenance:
+        description: 'stress: {"kind": "neg", "k": [2, 4], "duration": [8, 18], "rir": "real", "enroll": "lead_silence", "noise_floor": {"dbfs": [-45, -35], "kinds": ["wham"]}, "enroll_store_seconds": 10, "language": "ko"}'
+  provenance:
+    status: complete
+    synthetic: full
+    description: ts_asr_benchmark ko-v1-20261203 的注册修正版：只含 enroll-short1-pos/neg、enroll-lead_silence-pos/neg、stress-office-pos/neg 六个拆分，场景、混合音、记录 ID 与 ko-v1-20261203 逐条相同，只重新生成注册音。short1 原来取“裁掉开头静音后的第 1 秒”，录音开头的咔哒声或呼吸被当成说话起点，约一半注册的这 1 秒里人声不足 0.8 秒；现在取首句中能量最高的 1 秒。lead_silence（stress-office 也用它）的说话起点改为连续 0.1 秒在最响帧 25 dB 以内，前面不再多出静音。其余拆分仍用 ko-v1-20261203。由 scripts/ts_benchmark/recipe-ko.yaml（version 换成本版本）加 --only '^(enroll-(short1|lead_silence)-|stress-office-)' 生成。只用于评测，不进训练。
+    sources:
+    - common_voice_ko@ko-eval-v1-20261203:dev
+    - common_voice_ko@ko-eval-v1-20261203:test
+    - zeroth_korean@ko-eval-v1-20261203:test
+    - zeroth_korean@ko-eval-v1-20261203:heldout
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_asr_benchmark
+  version: ru-v1-enroll-fix-20261209
+  languages:
+  - ru
+  tasks:
+  - ts_asr
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: ts_asr_benchmark
+    relative_path: versions/ru-v1-enroll-fix-20261209/audio-index.jsonl.gz
+    sha256: 0c5c00ed17c778340159eef4c817d1f1e0b4fe8cfc8a6ec83a09066630d30416
+    metadata:
+      record_count: 1680
+  - name: enroll-short1-pos-records
+    kind: audio-records
+    root_alias: ts_asr_benchmark
+    relative_path: versions/ru-v1-enroll-fix-20261209/records/enroll-short1-pos.jsonl.gz
+    sha256: 05d80171fdd844e6a5e52a70d7c196dc2dd2a23f9b0515e41fe4770abb379234
+    metadata:
+      record_count: 150
+  - name: enroll-short1-neg-records
+    kind: audio-records
+    root_alias: ts_asr_benchmark
+    relative_path: versions/ru-v1-enroll-fix-20261209/records/enroll-short1-neg.jsonl.gz
+    sha256: d40d4870721616a995ef44bc653b5780888c7ca348d89cd2fd0e2d61823adc44
+    metadata:
+      record_count: 150
+  - name: enroll-lead_silence-pos-records
+    kind: audio-records
+    root_alias: ts_asr_benchmark
+    relative_path: versions/ru-v1-enroll-fix-20261209/records/enroll-lead_silence-pos.jsonl.gz
+    sha256: 2785a1f0ff8a1ffddf35de73549246e22c0e149a5decb0b7734ab644265bb635
+    metadata:
+      record_count: 150
+  - name: enroll-lead_silence-neg-records
+    kind: audio-records
+    root_alias: ts_asr_benchmark
+    relative_path: versions/ru-v1-enroll-fix-20261209/records/enroll-lead_silence-neg.jsonl.gz
+    sha256: 1aef2f9dd277be6ce7b03d679cc82d7a4be1be301caba4bde7efb5e25b992a64
+    metadata:
+      record_count: 150
+  - name: stress-office-pos-records
+    kind: audio-records
+    root_alias: ts_asr_benchmark
+    relative_path: versions/ru-v1-enroll-fix-20261209/records/stress-office-pos.jsonl.gz
+    sha256: ed6a81e8d987c5a4acb9418b8da848c97749b028c23b6f3787b857365a1db9e8
+    metadata:
+      record_count: 120
+  - name: stress-office-neg-records
+    kind: audio-records
+    root_alias: ts_asr_benchmark
+    relative_path: versions/ru-v1-enroll-fix-20261209/records/stress-office-neg.jsonl.gz
+    sha256: 5dd311b69d63a1f2f03d9f9ccbada1369412799927caa67b3cf140b133e3f8ad
+    metadata:
+      record_count: 120
+  splits:
+    enroll-short1-pos:
+      artifacts:
+        records:
+        - enroll-short1-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 150
+        duration_hours: 0.4489
+        duration_basis: Mixture duration
+      provenance:
+        description: 'enroll: {"kind": "pos", "schedule": "full", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "enroll": "short1", "pair": "enroll-pos", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ru"}'
+    enroll-short1-neg:
+      artifacts:
+        records:
+        - enroll-short1-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 150
+        duration_hours: 0.4395
+        duration_basis: Mixture duration
+      provenance:
+        description: 'enroll: {"kind": "neg", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "enroll": "short1", "pair": "enroll-neg", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ru"}'
+    enroll-lead_silence-pos:
+      artifacts:
+        records:
+        - enroll-lead_silence-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 150
+        duration_hours: 0.4489
+        duration_basis: Mixture duration
+      provenance:
+        description: 'enroll: {"kind": "pos", "schedule": "full", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "enroll": "lead_silence", "pair": "enroll-pos", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ru"}'
+    enroll-lead_silence-neg:
+      artifacts:
+        records:
+        - enroll-lead_silence-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 150
+        duration_hours: 0.4395
+        duration_basis: Mixture duration
+      provenance:
+        description: 'enroll: {"kind": "neg", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "enroll": "lead_silence", "pair": "enroll-neg", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ru"}'
+    stress-office-pos:
+      artifacts:
+        records:
+        - stress-office-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.4335
+        duration_basis: Mixture duration
+      provenance:
+        description: 'stress: {"kind": "pos", "schedule": "full", "k": [2, 4], "duration": [8, 18], "rir": "real", "enroll": "lead_silence", "noise_floor": {"dbfs": [-45, -35], "kinds": ["wham"]}, "enroll_store_seconds": 10, "language": "ru"}'
+    stress-office-neg:
+      artifacts:
+        records:
+        - stress-office-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.4322
+        duration_basis: Mixture duration
+      provenance:
+        description: 'stress: {"kind": "neg", "k": [2, 4], "duration": [8, 18], "rir": "real", "enroll": "lead_silence", "noise_floor": {"dbfs": [-45, -35], "kinds": ["wham"]}, "enroll_store_seconds": 10, "language": "ru"}'
+  provenance:
+    status: complete
+    synthetic: full
+    description: ts_asr_benchmark ru-v1-20261203 的注册修正版：只含 enroll-short1-pos/neg、enroll-lead_silence-pos/neg、stress-office-pos/neg 六个拆分，场景、混合音、记录 ID 与 ru-v1-20261203 逐条相同，只重新生成注册音。short1 原来取“裁掉开头静音后的第 1 秒”，录音开头的咔哒声或呼吸被当成说话起点，约一半注册的这 1 秒里人声不足 0.8 秒；现在取首句中能量最高的 1 秒。lead_silence（stress-office 也用它）的说话起点改为连续 0.1 秒在最响帧 25 dB 以内，前面不再多出静音。其余拆分仍用 ru-v1-20261203。由 scripts/ts_benchmark/recipe-ru.yaml（version 换成本版本）加 --only '^(enroll-(short1|lead_silence)-|stress-office-)' 生成。只用于评测，不进训练。
+    sources:
+    - common_voice_ru@ru-eval-v1-20261203:dev
+    - common_voice_ru@ru-eval-v1-20261203:test
