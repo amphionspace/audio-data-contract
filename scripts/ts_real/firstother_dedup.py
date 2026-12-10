@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ts_asr_nearfar firstother-pair-v2 / firstother-simband-v2: the v1 sets without repeated samples.
+"""ts_asr_nearfar firstother-pair-v2 / firstother-simband-v2 / firstother-v4: the earlier sets without repeated samples.
 
 firstother-v3 drew some meeting windows twice under different window ids (212 of 1,518 distinct windows; each id had
 its own target there). firstother-pair makes a sample for every speaker of a window, so a twice-drawn window gave
@@ -7,11 +7,16 @@ every one of its speakers twice: within a split, the same mixture audio with the
 crowded AliMeeting splits about one record in five). firstother-simband copies pair records into similarity bands
 and inherited the repeats, also across the control and crowded strata.
 
-Within each split a record is dropped when an earlier record (in record order) has a byte-identical mixture and the
-same target speaker. Kept records keep their IDs and audio (the index points at v1's files), so results compare
-record by record; ``source/firstother-pair-v2-20261210/dropped.jsonl`` lists each dropped record and the one it repeats.
+firstother-v3 itself repeats in its absent (-neg) splits: the absent enrolled person of a twice-drawn window was
+sometimes drawn twice too, so the same mixture with the same absent person appears twice (41 records in the crowded
+splits; the present splits have a different target each time). firstother-v4 drops those.
 
-    python scripts/ts_real/firstother_dedup.py --roots /workspace/data/registry/roots.json
+Within each split a record is dropped when an earlier record (in record order) has a byte-identical mixture and the
+same target speaker. Kept records keep their IDs and audio (the index points at the source version's files), so
+results compare record by record; ``source/<first new version>/dropped.jsonl`` lists each dropped record and the one
+it repeats.
+
+    python scripts/ts_real/firstother_dedup.py --roots /workspace/data/registry/roots.json [--versions V ...]
 """
 from __future__ import annotations
 
@@ -29,8 +34,15 @@ quarantine = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(quarantine)
 REPO = quarantine.REPO
 DATASET_ID = "ts_asr_nearfar"
-PAIRS = (("firstother-pair-v1-20261207", "firstother-pair-v2-20261210"),
-         ("firstother-simband-v1-20261207", "firstother-simband-v2-20261210"))
+PAIR_NOTE = ("firstother-v3 有的会议窗口被用不同窗口编号取了两次，pair 给窗口里每个说话人各出一条，于是同一划分里出现"
+             "混合音频逐字节相同、目标和参考也相同的两条（simband 从 pair 复制，跨 control / crowded 也有）")
+V3_NOTE = ("有的会议窗口被用不同窗口编号取了两次；在场划分里两次的目标不同，缺席划分里有时两次抽到同一个缺席注册人，"
+           "于是出现混合音频逐字节相同、注册人相同的两条")
+VERSIONS = {  # new version: (source version, why it repeats)
+    "firstother-pair-v2-20261210": ("firstother-pair-v1-20261207", PAIR_NOTE),
+    "firstother-simband-v2-20261210": ("firstother-simband-v1-20261207", PAIR_NOTE),
+    "firstother-v4-20261210": ("firstother-v3-20261105", V3_NOTE),
+}
 
 
 def repeats(records, sha):
@@ -50,14 +62,17 @@ def repeats(records, sha):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--roots", type=Path, required=True)
+    parser.add_argument("--versions", nargs="+", choices=sorted(VERSIONS),
+                        default=["firstother-pair-v2-20261210", "firstother-simband-v2-20261210"])
     parser.add_argument("--no-register", action="store_true")
     args = parser.parse_args()
     data_root = Path(json.loads(args.roots.read_text())[DATASET_ID])
     quarantine.DATASET_ID = DATASET_ID
-    out = data_root / "source" / PAIRS[0][1]
+    out = data_root / "source" / args.versions[0]
     out.mkdir(parents=True, exist_ok=True)
     report, declarations, listing = {"versions": {}}, [], []
-    for source, version in PAIRS:
+    for version in args.versions:
+        source, note = VERSIONS[version]
         if (data_root / "versions" / version).exists():
             raise FileExistsError(f"refusing to replace registered version {version}")
         spec = next(s for s in yaml.safe_load((REPO / "catalog" / f"{DATASET_ID}.yaml").read_text())
@@ -85,10 +100,8 @@ def main():
             "tasks": ["ts_asr"], "artifacts": artifacts, "splits": split_decl, "provenance": {
                 "summary": spec["provenance"]["summary"], "status": "complete", "synthetic": "none",
                 "description": (
-                    f"{DATASET_ID}@{source} 去掉划分内重复的 {n} 条样本：firstother-v3 有的会议窗口被用不同窗口编号取了两次，"
-                    "pair 给窗口里每个说话人各出一条，于是同一划分里出现混合音频逐字节相同、目标和参考也相同的两条"
-                    "（simband 从 pair 复制，跨 control / crowded 也有）。每个划分按记录顺序保留第一条，其余记录、ID 与音频不变"
-                    f"（音频索引指向 {source} 的文件）。去掉的记录与它重复的记录见 source/{PAIRS[0][1]}/dropped.jsonl，"
+                    f"{DATASET_ID}@{source} 去掉划分内重复的 {n} 条样本：{note}。每个划分按记录顺序保留第一条，其余记录、ID 与音频不变"
+                    f"（音频索引指向 {source} 的文件）。去掉的记录与它重复的记录见 source/{args.versions[0]}/dropped.jsonl，"
                     "统计见 report.json。只用于评测，不进训练。生成脚本 scripts/ts_real/firstother_dedup.py。"),
                 "sources": [f"{DATASET_ID}@{source}"]}}))
     with open(out / "dropped.jsonl", "w", encoding="utf-8") as stream:

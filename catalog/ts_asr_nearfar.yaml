@@ -3782,6 +3782,7 @@
       provenance:
         description: AliMeeting Test/Eval 远场通道 0 的 25–45 秒窗口；拥挤且注册与目标独自说话的 ECAPA 相似度 <0.5（拥挤划分的子集）；注册取本人头戴麦（跨通道）；目标在场
   provenance:
+    superseded_by: ts_asr_nearfar@firstother-v4-20261210
     summary: 目标说话人评测：AliMeeting 近远场与谁先开口对照
     status: complete
     synthetic: partial
@@ -4329,3 +4330,426 @@
     description: ts_asr_nearfar@firstother-simband-v1-20261207 去掉划分内重复的 273 条样本：firstother-v3 有的会议窗口被用不同窗口编号取了两次，pair 给窗口里每个说话人各出一条，于是同一划分里出现混合音频逐字节相同、目标和参考也相同的两条（simband 从 pair 复制，跨 control / crowded 也有）。每个划分按记录顺序保留第一条，其余记录、ID 与音频不变（音频索引指向 firstother-simband-v1-20261207 的文件）。去掉的记录与它重复的记录见 source/firstother-pair-v2-20261210/dropped.jsonl，统计见 report.json。只用于评测，不进训练。生成脚本 scripts/ts_real/firstother_dedup.py。
     sources:
     - ts_asr_nearfar@firstother-simband-v1-20261207
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_asr_nearfar
+  version: firstother-v4-20261210
+  languages:
+  - zh
+  tasks:
+  - ts_asr
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: ts_asr_nearfar
+    relative_path: versions/firstother-v4-20261210/audio-index.jsonl.gz
+    sha256: 0790b228950e21654b45eeee7ad6688d12dbf9d5f357769a4cee3c2577b07dee
+    metadata:
+      record_count: 9773
+  - name: control-aishell4-ef-mf-neg-records
+    kind: audio-records
+    root_alias: ts_asr_nearfar
+    relative_path: versions/firstother-v4-20261210/records/control-aishell4-ef-mf-neg.jsonl.gz
+    sha256: d0ae6bb4d9016da432b0e22ab568edb1062fee9b60acead4099beea55921b04e
+    metadata:
+      record_count: 246
+  - name: control-aishell4-ef-mf-pos-records
+    kind: audio-records
+    root_alias: ts_asr_nearfar
+    relative_path: versions/firstother-v4-20261210/records/control-aishell4-ef-mf-pos.jsonl.gz
+    sha256: 6d5028c9f83c1eda8ae8c7de3139fbab89f999dd50334061cec4d3f4ce0b96fe
+    metadata:
+      record_count: 246
+  - name: control-alimeeting-ed-mf-neg-records
+    kind: audio-records
+    root_alias: ts_asr_nearfar
+    relative_path: versions/firstother-v4-20261210/records/control-alimeeting-ed-mf-neg.jsonl.gz
+    sha256: 3d5af327176465351df095afd5bf7e008061158fa05e317d18aa8dfc2db847af
+    metadata:
+      record_count: 176
+  - name: control-alimeeting-ed-mf-pos-records
+    kind: audio-records
+    root_alias: ts_asr_nearfar
+    relative_path: versions/firstother-v4-20261210/records/control-alimeeting-ed-mf-pos.jsonl.gz
+    sha256: f83eab67e3d6ba98d738d06a974a417d274eacf70987b09b2870fac5e625e909
+    metadata:
+      record_count: 176
+  - name: control-alimeeting-ef-mf-neg-records
+    kind: audio-records
+    root_alias: ts_asr_nearfar
+    relative_path: versions/firstother-v4-20261210/records/control-alimeeting-ef-mf-neg.jsonl.gz
+    sha256: 5fefc185eafb6b0b7af56dedf3c52c1f83422fbb09989564b0de495102b3c9a8
+    metadata:
+      record_count: 176
+  - name: control-alimeeting-ef-mf-pos-records
+    kind: audio-records
+    root_alias: ts_asr_nearfar
+    relative_path: versions/firstother-v4-20261210/records/control-alimeeting-ef-mf-pos.jsonl.gz
+    sha256: 574a2a675fa913c89cd5a80d6cd76f60ef61094d554c0d898fcc199f93ad0af3
+    metadata:
+      record_count: 176
+  - name: control-alimeeting-en-mf-neg-records
+    kind: audio-records
+    root_alias: ts_asr_nearfar
+    relative_path: versions/firstother-v4-20261210/records/control-alimeeting-en-mf-neg.jsonl.gz
+    sha256: 68cc50be411efd08cf4095d14cd5445e299ae591dbf993c7cbb82042a212bfe9
+    metadata:
+      record_count: 176
+  - name: control-alimeeting-en-mf-pos-records
+    kind: audio-records
+    root_alias: ts_asr_nearfar
+    relative_path: versions/firstother-v4-20261210/records/control-alimeeting-en-mf-pos.jsonl.gz
+    sha256: eb42ac39ee3171bfd69f6d5a7a10ef5985f3be5f3d6e7fb514e69dfe67d9e6c1
+    metadata:
+      record_count: 176
+  - name: crowded-aishell4-ef-mf-neg-records
+    kind: audio-records
+    root_alias: ts_asr_nearfar
+    relative_path: versions/firstother-v4-20261210/records/crowded-aishell4-ef-mf-neg.jsonl.gz
+    sha256: d765fc5252562d2843156f8b21a202c06df22ff4d809481a08fdd625ec02a72f
+    metadata:
+      record_count: 370
+  - name: crowded-aishell4-ef-mf-pos-records
+    kind: audio-records
+    root_alias: ts_asr_nearfar
+    relative_path: versions/firstother-v4-20261210/records/crowded-aishell4-ef-mf-pos.jsonl.gz
+    sha256: 75c6a7bcb88f4592cd575f2c03673008e3fd806191c695632f9260024d71bf89
+    metadata:
+      record_count: 384
+  - name: crowded-alimeeting-ed-mf-neg-records
+    kind: audio-records
+    root_alias: ts_asr_nearfar
+    relative_path: versions/firstother-v4-20261210/records/crowded-alimeeting-ed-mf-neg.jsonl.gz
+    sha256: fcfb6951f5f47c1cfb7f3e18b953fc0ac1045479d40d56993c14d8b25c729136
+    metadata:
+      record_count: 947
+  - name: crowded-alimeeting-ed-mf-pos-records
+    kind: audio-records
+    root_alias: ts_asr_nearfar
+    relative_path: versions/firstother-v4-20261210/records/crowded-alimeeting-ed-mf-pos.jsonl.gz
+    sha256: 97eaae92af2c81b5a19ff82e0180a806991b8b8700a1daea7352a4c6c8a2ff5d
+    metadata:
+      record_count: 956
+  - name: crowded-alimeeting-ef-mf-neg-records
+    kind: audio-records
+    root_alias: ts_asr_nearfar
+    relative_path: versions/firstother-v4-20261210/records/crowded-alimeeting-ef-mf-neg.jsonl.gz
+    sha256: aa7f94a76c39b613b31ac409c7117d8da2357a3b893a2cc37f1787ae18c6fc0f
+    metadata:
+      record_count: 947
+  - name: crowded-alimeeting-ef-mf-pos-records
+    kind: audio-records
+    root_alias: ts_asr_nearfar
+    relative_path: versions/firstother-v4-20261210/records/crowded-alimeeting-ef-mf-pos.jsonl.gz
+    sha256: 8ffb0d8fd3e5d362f828d4135efcc0d8870782304e8e468ba9d1c214f21127af
+    metadata:
+      record_count: 956
+  - name: crowded-alimeeting-en-mf-neg-records
+    kind: audio-records
+    root_alias: ts_asr_nearfar
+    relative_path: versions/firstother-v4-20261210/records/crowded-alimeeting-en-mf-neg.jsonl.gz
+    sha256: 6beb0710af45a7f1b53650462cb2db7ab8c4857ad94cce8d707aba9f9ec421ac
+    metadata:
+      record_count: 947
+  - name: crowded-alimeeting-en-mf-pos-records
+    kind: audio-records
+    root_alias: ts_asr_nearfar
+    relative_path: versions/firstother-v4-20261210/records/crowded-alimeeting-en-mf-pos.jsonl.gz
+    sha256: c3c4da309fa305a8a1444ad9b4b99de3c4a11044f0d2d188c03c4f79eac114be
+    metadata:
+      record_count: 956
+  - name: crowded-lowsim-aishell4-ef-mf-pos-records
+    kind: audio-records
+    root_alias: ts_asr_nearfar
+    relative_path: versions/firstother-v4-20261210/records/crowded-lowsim-aishell4-ef-mf-pos.jsonl.gz
+    sha256: b5da9de5332c5d39340fb3ef455f50bc25c5d6e398d58a17ae91ae675920d341
+    metadata:
+      record_count: 97
+  - name: crowded-lowsim-alimeeting-ed-mf-pos-records
+    kind: audio-records
+    root_alias: ts_asr_nearfar
+    relative_path: versions/firstother-v4-20261210/records/crowded-lowsim-alimeeting-ed-mf-pos.jsonl.gz
+    sha256: 8171e00deeba24ab51fbc6259f1c2f47b7798d427f9ea69b82d2153f150c7ee5
+    metadata:
+      record_count: 384
+  - name: crowded-lowsim-alimeeting-ef-mf-pos-records
+    kind: audio-records
+    root_alias: ts_asr_nearfar
+    relative_path: versions/firstother-v4-20261210/records/crowded-lowsim-alimeeting-ef-mf-pos.jsonl.gz
+    sha256: 263df49dc9709669a3d58cbc2ca68138833e0fb6508322419b76526ecf8257df
+    metadata:
+      record_count: 236
+  - name: crowded-lowsim-alimeeting-en-mf-pos-records
+    kind: audio-records
+    root_alias: ts_asr_nearfar
+    relative_path: versions/firstother-v4-20261210/records/crowded-lowsim-alimeeting-en-mf-pos.jsonl.gz
+    sha256: 5d22b9e1eb4b98a59344354ca1e7a8bb6286db9d067af19d64b772f9cea54c36
+    metadata:
+      record_count: 261
+  splits:
+    control-aishell4-ef-mf-neg:
+      artifacts:
+        records:
+        - control-aishell4-ef-mf-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 246
+        duration_hours: 2.512
+        duration_basis: Mixture duration
+      provenance:
+        description: AISHELL-4 test 远场通道 0 的 25–45 秒窗口；对照：目标被重叠 <15%、目标说话 ≥20 秒；注册取远场通道 0；目标缺席；去掉了与本划分前面记录重复的样本（同一混合音频、同一目标）
+    control-aishell4-ef-mf-pos:
+      artifacts:
+        records:
+        - control-aishell4-ef-mf-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 246
+        duration_hours: 2.512
+        duration_basis: Mixture duration
+      provenance:
+        description: AISHELL-4 test 远场通道 0 的 25–45 秒窗口；对照：目标被重叠 <15%、目标说话 ≥20 秒；注册取远场通道 0；目标在场；去掉了与本划分前面记录重复的样本（同一混合音频、同一目标）
+    control-alimeeting-ed-mf-neg:
+      artifacts:
+        records:
+        - control-alimeeting-ed-mf-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 176
+        duration_hours: 1.8393
+        duration_basis: Mixture duration
+      provenance:
+        description: AliMeeting Test/Eval 远场通道 0 的 25–45 秒窗口；对照：目标被重叠 <15%、目标说话 ≥20 秒；注册取本人头戴麦并加噪、限带（劣化注册）；目标缺席；去掉了与本划分前面记录重复的样本（同一混合音频、同一目标）
+    control-alimeeting-ed-mf-pos:
+      artifacts:
+        records:
+        - control-alimeeting-ed-mf-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 176
+        duration_hours: 1.8393
+        duration_basis: Mixture duration
+      provenance:
+        description: AliMeeting Test/Eval 远场通道 0 的 25–45 秒窗口；对照：目标被重叠 <15%、目标说话 ≥20 秒；注册取本人头戴麦并加噪、限带（劣化注册）；目标在场；去掉了与本划分前面记录重复的样本（同一混合音频、同一目标）
+    control-alimeeting-ef-mf-neg:
+      artifacts:
+        records:
+        - control-alimeeting-ef-mf-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 176
+        duration_hours: 1.8393
+        duration_basis: Mixture duration
+      provenance:
+        description: AliMeeting Test/Eval 远场通道 0 的 25–45 秒窗口；对照：目标被重叠 <15%、目标说话 ≥20 秒；注册取远场通道 0；目标缺席；去掉了与本划分前面记录重复的样本（同一混合音频、同一目标）
+    control-alimeeting-ef-mf-pos:
+      artifacts:
+        records:
+        - control-alimeeting-ef-mf-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 176
+        duration_hours: 1.8393
+        duration_basis: Mixture duration
+      provenance:
+        description: AliMeeting Test/Eval 远场通道 0 的 25–45 秒窗口；对照：目标被重叠 <15%、目标说话 ≥20 秒；注册取远场通道 0；目标在场；去掉了与本划分前面记录重复的样本（同一混合音频、同一目标）
+    control-alimeeting-en-mf-neg:
+      artifacts:
+        records:
+        - control-alimeeting-en-mf-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 176
+        duration_hours: 1.8393
+        duration_basis: Mixture duration
+      provenance:
+        description: AliMeeting Test/Eval 远场通道 0 的 25–45 秒窗口；对照：目标被重叠 <15%、目标说话 ≥20 秒；注册取本人头戴麦（跨通道）；目标缺席；去掉了与本划分前面记录重复的样本（同一混合音频、同一目标）
+    control-alimeeting-en-mf-pos:
+      artifacts:
+        records:
+        - control-alimeeting-en-mf-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 176
+        duration_hours: 1.8393
+        duration_basis: Mixture duration
+      provenance:
+        description: AliMeeting Test/Eval 远场通道 0 的 25–45 秒窗口；对照：目标被重叠 <15%、目标说话 ≥20 秒；注册取本人头戴麦（跨通道）；目标在场；去掉了与本划分前面记录重复的样本（同一混合音频、同一目标）
+    crowded-aishell4-ef-mf-neg:
+      artifacts:
+        records:
+        - crowded-aishell4-ef-mf-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 370
+        duration_hours: 3.7101
+        duration_basis: Mixture duration
+      provenance:
+        description: AISHELL-4 test 远场通道 0 的 25–45 秒窗口；拥挤：目标语音被他人重叠 ≥30%、目标说话 <15 秒；注册取远场通道 0；目标缺席；去掉了与本划分前面记录重复的样本（同一混合音频、同一目标）
+    crowded-aishell4-ef-mf-pos:
+      artifacts:
+        records:
+        - crowded-aishell4-ef-mf-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 384
+        duration_hours: 3.8479
+        duration_basis: Mixture duration
+      provenance:
+        description: AISHELL-4 test 远场通道 0 的 25–45 秒窗口；拥挤：目标语音被他人重叠 ≥30%、目标说话 <15 秒；注册取远场通道 0；目标在场；去掉了与本划分前面记录重复的样本（同一混合音频、同一目标）
+    crowded-alimeeting-ed-mf-neg:
+      artifacts:
+        records:
+        - crowded-alimeeting-ed-mf-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 947
+        duration_hours: 9.5301
+        duration_basis: Mixture duration
+      provenance:
+        description: AliMeeting Test/Eval 远场通道 0 的 25–45 秒窗口；拥挤：目标语音被他人重叠 ≥30%、目标说话 <15 秒；注册取本人头戴麦并加噪、限带（劣化注册）；目标缺席；去掉了与本划分前面记录重复的样本（同一混合音频、同一目标）
+    crowded-alimeeting-ed-mf-pos:
+      artifacts:
+        records:
+        - crowded-alimeeting-ed-mf-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 956
+        duration_hours: 9.6192
+        duration_basis: Mixture duration
+      provenance:
+        description: AliMeeting Test/Eval 远场通道 0 的 25–45 秒窗口；拥挤：目标语音被他人重叠 ≥30%、目标说话 <15 秒；注册取本人头戴麦并加噪、限带（劣化注册）；目标在场；去掉了与本划分前面记录重复的样本（同一混合音频、同一目标）
+    crowded-alimeeting-ef-mf-neg:
+      artifacts:
+        records:
+        - crowded-alimeeting-ef-mf-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 947
+        duration_hours: 9.5301
+        duration_basis: Mixture duration
+      provenance:
+        description: AliMeeting Test/Eval 远场通道 0 的 25–45 秒窗口；拥挤：目标语音被他人重叠 ≥30%、目标说话 <15 秒；注册取远场通道 0；目标缺席；去掉了与本划分前面记录重复的样本（同一混合音频、同一目标）
+    crowded-alimeeting-ef-mf-pos:
+      artifacts:
+        records:
+        - crowded-alimeeting-ef-mf-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 956
+        duration_hours: 9.6192
+        duration_basis: Mixture duration
+      provenance:
+        description: AliMeeting Test/Eval 远场通道 0 的 25–45 秒窗口；拥挤：目标语音被他人重叠 ≥30%、目标说话 <15 秒；注册取远场通道 0；目标在场；去掉了与本划分前面记录重复的样本（同一混合音频、同一目标）
+    crowded-alimeeting-en-mf-neg:
+      artifacts:
+        records:
+        - crowded-alimeeting-en-mf-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 947
+        duration_hours: 9.5301
+        duration_basis: Mixture duration
+      provenance:
+        description: AliMeeting Test/Eval 远场通道 0 的 25–45 秒窗口；拥挤：目标语音被他人重叠 ≥30%、目标说话 <15 秒；注册取本人头戴麦（跨通道）；目标缺席；去掉了与本划分前面记录重复的样本（同一混合音频、同一目标）
+    crowded-alimeeting-en-mf-pos:
+      artifacts:
+        records:
+        - crowded-alimeeting-en-mf-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 956
+        duration_hours: 9.6192
+        duration_basis: Mixture duration
+      provenance:
+        description: AliMeeting Test/Eval 远场通道 0 的 25–45 秒窗口；拥挤：目标语音被他人重叠 ≥30%、目标说话 <15 秒；注册取本人头戴麦（跨通道）；目标在场；去掉了与本划分前面记录重复的样本（同一混合音频、同一目标）
+    crowded-lowsim-aishell4-ef-mf-pos:
+      artifacts:
+        records:
+        - crowded-lowsim-aishell4-ef-mf-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 97
+        duration_hours: 0.9752
+        duration_basis: Mixture duration
+      provenance:
+        description: AISHELL-4 test 远场通道 0 的 25–45 秒窗口；拥挤且注册与目标独自说话的 ECAPA 相似度 <0.5（拥挤划分的子集）；注册取远场通道 0；目标在场；去掉了与本划分前面记录重复的样本（同一混合音频、同一目标）
+    crowded-lowsim-alimeeting-ed-mf-pos:
+      artifacts:
+        records:
+        - crowded-lowsim-alimeeting-ed-mf-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 384
+        duration_hours: 3.8983
+        duration_basis: Mixture duration
+      provenance:
+        description: AliMeeting Test/Eval 远场通道 0 的 25–45 秒窗口；拥挤且注册与目标独自说话的 ECAPA 相似度 <0.5（拥挤划分的子集）；注册取本人头戴麦并加噪、限带（劣化注册）；目标在场；去掉了与本划分前面记录重复的样本（同一混合音频、同一目标）
+    crowded-lowsim-alimeeting-ef-mf-pos:
+      artifacts:
+        records:
+        - crowded-lowsim-alimeeting-ef-mf-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 236
+        duration_hours: 2.4194
+        duration_basis: Mixture duration
+      provenance:
+        description: AliMeeting Test/Eval 远场通道 0 的 25–45 秒窗口；拥挤且注册与目标独自说话的 ECAPA 相似度 <0.5（拥挤划分的子集）；注册取远场通道 0；目标在场；去掉了与本划分前面记录重复的样本（同一混合音频、同一目标）
+    crowded-lowsim-alimeeting-en-mf-pos:
+      artifacts:
+        records:
+        - crowded-lowsim-alimeeting-en-mf-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 261
+        duration_hours: 2.6606
+        duration_basis: Mixture duration
+      provenance:
+        description: AliMeeting Test/Eval 远场通道 0 的 25–45 秒窗口；拥挤且注册与目标独自说话的 ECAPA 相似度 <0.5（拥挤划分的子集）；注册取本人头戴麦（跨通道）；目标在场；去掉了与本划分前面记录重复的样本（同一混合音频、同一目标）
+  provenance:
+    summary: 目标说话人评测：AliMeeting 近远场与谁先开口对照
+    status: complete
+    synthetic: none
+    description: ts_asr_nearfar@firstother-v3-20261105 去掉划分内重复的 41 条样本：有的会议窗口被用不同窗口编号取了两次；在场划分里两次的目标不同，缺席划分里有时两次抽到同一个缺席注册人，于是出现混合音频逐字节相同、注册人相同的两条。每个划分按记录顺序保留第一条，其余记录、ID 与音频不变（音频索引指向 firstother-v3-20261105 的文件）。去掉的记录与它重复的记录见 source/firstother-v4-20261210/dropped.jsonl，统计见 report.json。只用于评测，不进训练。生成脚本 scripts/ts_real/firstother_dedup.py。
+    sources:
+    - ts_asr_nearfar@firstother-v3-20261105

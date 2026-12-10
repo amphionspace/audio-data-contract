@@ -60,6 +60,43 @@ def other_texts(record):
     return [t.strip() for t in texts if t and t.strip()]
 
 
+def hotword_case(target, others, labels):
+    """(gold, interferer, case) of a record whose target and other-speaker transcripts are all labelled."""
+    gold = list(dict.fromkeys(labels[target])) if target else []
+    said = set(gold)
+    interferer = [w for t in others for w in labels[t] if w not in said]
+    interferer = list(dict.fromkeys(interferer))
+    case = ("gold+interferer" if gold and interferer else "gold" if gold
+            else "interferer" if interferer else "none")
+    return gold, interferer, case
+
+
+def add_hotwords(record, lang, source, target, others, gold, interferer, case, labels, pool, rng):
+    """Prefix the record id with ``lang`` and add hotwords, bias lists, distractor kinds and hotword_case, in place.
+
+    ``source`` is "<dataset_id>@<version>:<split>" of the source record; ``pool`` the language's labelled words."""
+    spoken = set(gold) | set(interferer) | {w for t in others for w in labels[t]}
+    text_all = target + "".join(others)
+    candidates = [w for w in rng.sample(pool, min(len(pool), 400))
+                  if w not in spoken and w not in text_all]
+    lists = {"random": gold + candidates[: max(0, RANDOM_LIST - len(gold))]}
+    rng.shuffle(lists["random"])
+    if interferer:
+        words = gold + interferer
+        lists["interferer"] = words + [w for w in candidates if w not in words][: max(0, INTERFERER_LIST - len(words))]
+        rng.shuffle(lists["interferer"])
+    kinds = {w: "interferer" for w in interferer}
+    kinds.update({w: "random" for w in candidates})
+    # ids repeat across the zh and en benchmarks (same scenario names): prefix the language
+    record["id"] = f"{lang}:{record['id']}"
+    record["hotwords"] = gold
+    record["labels"] = {**(record.get("labels") or {}), "hotword_case": case}
+    record["metadata"] = {**(record.get("metadata") or {}), "bias_lists": lists,
+                          "distractor_kinds": {w: k for w, k in kinds.items()
+                                               if any(w in ws for ws in lists.values())},
+                          "source_record": f"{source}:{record['id']}"}
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--version", default="v1-20261102")
@@ -101,36 +138,13 @@ def main():
                 if any(t not in labels for t in ([target] if target else []) + others):
                     unlabeled += 1
                     continue
-                gold = list(dict.fromkeys(labels[target])) if target else []
-                said = set(gold)
-                interferer = [w for t in others for w in labels[t] if w not in said]
-                interferer = list(dict.fromkeys(interferer))
-                case = ("gold+interferer" if gold and interferer else "gold" if gold
-                        else "interferer" if interferer else "none")
+                gold, interferer, case = hotword_case(target, others, labels)
                 if case == "none" and rng.randrange(KEEP_PLAIN):
                     continue
                 if case == "interferer" and rng.randrange(KEEP_INTERFERER_ONLY):
                     continue
-                spoken = set(gold) | set(interferer) | {w for t in others for w in labels[t]}
-                text_all = target + "".join(others)
-                candidates = [w for w in rng.sample(pools[lang], min(len(pools[lang]), 400))
-                              if w not in spoken and w not in text_all]
-                lists = {"random": gold + candidates[: max(0, RANDOM_LIST - len(gold))]}
-                rng.shuffle(lists["random"])
-                if interferer:
-                    words = gold + interferer
-                    lists["interferer"] = words + [w for w in candidates if w not in words][: max(0, INTERFERER_LIST - len(words))]
-                    rng.shuffle(lists["interferer"])
-                kinds = {w: "interferer" for w in interferer}
-                kinds.update({w: "random" for w in candidates})
-                # ids repeat across the zh and en benchmarks (same scenario names): prefix the language
-                record["id"] = f"{lang}:{record['id']}"
-                record["hotwords"] = gold
-                record["labels"] = {**(record.get("labels") or {}), "hotword_case": case}
-                record["metadata"] = {**(record.get("metadata") or {}), "bias_lists": lists,
-                                      "distractor_kinds": {w: k for w, k in kinds.items()
-                                                           if any(w in ws for ws in lists.values())},
-                                      "source_record": f"{source['dataset_id']}@{source['version']}:{source['split']}:{record['id']}"}
+                add_hotwords(record, lang, f"{source['dataset_id']}@{source['version']}:{source['split']}",
+                             target, others, gold, interferer, case, labels, pools[lang], rng)
                 rows.append(record)
                 cases[case] += 1
             if not any(cases[c] for c in ("gold+interferer", "gold", "interferer")):
