@@ -2510,6 +2510,18 @@ MagicData-RAMC 对话切窗的按人转写数据
 - 含派生版本（与源数据可能重叠）
 - 已并入的旧版本：`police_asr_unified@train-punc-v1-20261102-final-v2-20261123`（COS：`amphion-audio-backup-1373259071:audio-data-contract/datasets/police_asr_unified/`）、`police_robust_monitor@icefall-20260908`（COS：快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/police_robust_monitor/`）、`police_synthetic_zh_accent@icefall-20260908`（COS：快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/police_synthetic_zh_accent/`）、`police_synthetic_zh_accent@legacy-rebalance-100k-20260916`（COS：`amphion-audio-backup-1373259071:audio-data-contract/datasets/police_synthetic_zh_accent/`）、`police_synthetic_zh_accent@v1-20260817`（COS：快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/police_synthetic_zh_accent/`）、`police_synthetic_zh_accent@v2-20260818`（COS：快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/police_synthetic_zh_accent/`）、`police_synthetic_zh_accent@v3-20260820`（COS：快照 20260914）、`police_synthetic_zh_accent@v5-20260830-qc`（COS：快照 20260914）、`police_synthetic_zh_accent@v5-20260830-qwen75-cosy25`（COS：快照 20260914）、`police_terms_v5@icefall-20260908`（COS：快照 20260914）、`police_terms_v5_dev@icefall-20260908`（COS：快照 20260914）、`police_terms_v5_test@icefall-20260908`（COS：快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/police_terms_v5_test/`）、`police_v6_8h@icefall-20260908`（COS：`amphion-audio-backup-1373259071:audio-data-contract/datasets/police_v6_8h/`）、`police_v6_8h@v6-8h-20260915`（COS：`amphion-audio-backup-1373259071:audio-data-contract/datasets/police_v6_8h/`）、`police_v6_acceptance_205@icefall-20260908`（COS：快照 20260921、`amphion-audio-backup-1373259071:audio-data-contract/datasets/police_v6_acceptance_205/`）、`police_v6_acceptance_205@v6-acceptance-20260921`（COS：快照 20260921、`amphion-audio-backup-1373259071:audio-data-contract/datasets/police_v6_acceptance_205/`）、`police_v6_expanded@icefall-20260908`（COS：`amphion-audio-backup-1373259071:audio-data-contract/datasets/police_v6_expanded/`）、`police_v6_expanded@v6-expanded-20260915`（COS：`amphion-audio-backup-1373259071:audio-data-contract/datasets/police_v6_expanded/`）
 
+### police_number_reading_train
+
+警务号码报读训练数据（手机号、身份证），每条配无关警务热词
+
+语言：zh · 任务：热词增强语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [police_number_reading_train@hwconf-v1-20261210](../../catalog/police_number_reading_train.yaml#L1) | 44.6 | 已登记 | 没有 |
+
+- `police_number_reading_train@hwconf-v1-20261210`：单独报读的手机号和身份证号，task asr_hotwords，修 12.05 模型不带热词也读错号码的问题（tdtech_badcase@v4-20261210：「幺八」开头听错、连续 6 个 1 少一位、身份证加背景人声出错）。22,000 条，44.65 h：手机号 8,000、身份证 8,000、连续相同数字 3,000（手机号、身份证各半，3–8 个相同数字，1 最多）、身份证加背景人声 3,000。号码随机生成（手机号用在用号段；身份证省份代码、出生日期、顺序码和校验位都合规，约两成以 X 结尾），与 tdtech_badcase v4 的 cases.jsonl 标签和热词扫描号码不重复，全部号码互不相同。「1」读幺或一各半（整串一致）；节奏连读、分组（手机号 3-4-4，身份证 6-8-4、6-4-4-4、3-3-4-4-4）、逐位停顿各约三分之一；X 读作 X 或叉。目标文本是前缀加阿拉伯数字号码加「。」（训练文本终版写法）：交付规范检查 zh_norms.py（ts-overlap-20261119/task32-stage2/report-r6，按 scripts/text_final 的规则 5、7、9）查全部 26,000 条目标文本，0 处违例。背景人声类：组间停顿再加长、首尾加静音，九成混入一位 WenetSpeech 训练集口语说话人，时长占 10/30/50%，报读人比背景高 0–6 dB（鼎桥 idpause 实测约 0–2 dB），一成只加长停顿；目标文本只含报读人的话。Qwen3-TTS-12Hz-1.7B-Base 克隆警务术语单说训练集的 train 口音说话人（331 人），每个号码一人。核对：Qwen3-ASR-1.7B 转写，号码逐位一致（幺/一、叉/X 归一）、前缀之外最多差一个音节、没有生成到上限，否则丢弃；Qwen3-ASR 自己也会把连续六个 1 少听一个（鼎桥评测音频 id-132/133/136 三条全错），所以号码不一致的再用 Paraformer-zh 转写，它听对整串就保留（评测号码音频 59 段上 Qwen3-ASR 听对 50、Paraformer 48、任一听对 56）。metadata.confusable_hotwords 是从鼎桥内置热词表拆出的 police-pool-train.txt（1,000 词）里随机抽的 5–50 个词（个数均匀），不含目标文本里出现的词；hotwords 为空（号码本身不是热词）。police-pool-heldout.txt 留给评测，不用。open-audio-llm 热词优化支线 2026-12-10 请求（task39-hotword-confusables/DATA-REQUEST-numbers.md）。质检与样例见 qc.yaml
+
 ### police_robust_monitor
 
 警务合成测试语音的干净及 7 种退化版本，只用于评测

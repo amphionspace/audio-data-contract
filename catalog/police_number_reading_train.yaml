@@ -1,0 +1,258 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: police_number_reading_train
+  version: hwconf-v1-20261210
+  languages:
+  - zh
+  tasks:
+  - asr_hotwords
+  aliases: []
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/police_number_reading_train/versions/hwconf-v1-20261210/state.json
+    expected_bytes: 266
+    sha256: 1f025a42073680f5616ac143b89eae5ec02ec1e3a91cac9b5c54f00952af98fb
+  - name: train
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/police_number_reading_train/versions/hwconf-v1-20261210/records/train.jsonl.gz
+    expected_bytes: 4714870
+    sha256: df773f34d9d718635c863f7489b7317497f2920994dd78903e559f3e57be53ec
+    metadata:
+      record_count: 22000
+  - name: audio_index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/police_number_reading_train/versions/hwconf-v1-20261210/audio_index/audio-index.jsonl.gz
+    expected_bytes: 226412
+    sha256: 0abcbe7f9649875b70295cf90c8a8f3229977e66cb36b0521b7d3cfe8488a2d4
+    metadata:
+      record_count: 22000
+      audio: 16 kHz mono PCM wav under audio/<category>/
+  - name: qc
+    kind: quality-report
+    root_alias: aidc_data
+    relative_path: datasets/police_number_reading_train/versions/hwconf-v1-20261210/qc.yaml
+    expected_bytes: 17498
+    sha256: d687c43839282bdc02fe0706adfdb802c69ff0bf7e7acb41ea83d4cfb3a752c9
+    metadata:
+      passed: true
+  splits:
+    train:
+      artifacts:
+        records:
+        - train
+        audio_index:
+        - audio_index
+        preparation_state:
+        - preparation_state
+      statistics:
+        records: 22000
+        duration_hours: 44.65
+        by_category:
+          phone:
+            records: 8000
+            duration_hours: 12.73
+          id:
+            records: 8000
+            duration_hours: 17.09
+          repeat_phone:
+            records: 1500
+            duration_hours: 2.32
+          repeat_id:
+            records: 1500
+            duration_hours: 3.24
+          id_background:
+            records: 3000
+            duration_hours: 9.27
+        speakers: 331
+        speaker_dataset:
+          KeSpeech: 19106
+          WenetSpeech-Wu: 1634
+          WenetSpeech-Chuan: 1260
+        prefix:
+          phone:
+            电话: 2335
+            （无）: 2425
+            我的手机号是: 2323
+            联系方式: 2417
+          id:
+            身份证号: 4140
+            我的身份证是: 4218
+            （无）: 4142
+        one_read_as:
+          yi: 10959
+          yao: 11041
+        rhythm:
+          phone:
+            '344': 3195
+            cont: 3189
+            digit: 3116
+          id:
+            digit: 4046
+            '684': 1455
+            '33444': 1416
+            cont: 4206
+            '6444': 1377
+        id_ending_x: 2347
+        x_read_as:
+          X: 1421
+          叉: 926
+        repeat:
+          digit:
+            '9': 182
+            '1': 1121
+            '4': 232
+            '6': 201
+            '7': 199
+            '8': 164
+            '0': 315
+            '3': 243
+            '2': 224
+            '5': 119
+          length:
+            6: 657
+            4: 564
+            3: 434
+            8: 279
+            5: 372
+            9: 21
+            7: 673
+        background:
+          ratio:
+            '0.1': 878
+            '0.5': 944
+            '0.3': 873
+            '0.0': 305
+        hotwords_per_record:
+          min: 5
+          max: 50
+          mean: 27.32
+        duration_basis: sum of recording durations
+      provenance:
+        preparation_status: prepared
+  recipe_parameters:
+    seed: 20261210
+    categories:
+      phone:
+        quota: 8000
+        generated: 8700
+        number_type: phone
+      id:
+        quota: 8000
+        generated: 8700
+        number_type: id
+      repeat_phone:
+        quota: 1500
+        generated: 1650
+        number_type: phone
+      repeat_id:
+        quota: 1500
+        generated: 1650
+        number_type: id
+      id_background:
+        quota: 3000
+        generated: 3300
+        number_type: id
+    prefixes:
+      phone:
+      - 电话
+      - 我的手机号是
+      - 联系方式
+      - ''
+      id:
+      - 我的身份证是
+      - 身份证号
+      - ''
+    rhythms:
+      phone:
+        cont: continuous
+        '344': 3-4-4
+        digit: digit by digit
+      id:
+        cont: continuous
+        '684': 6-8-4
+        '6444': 6-4-4-4
+        '33444': 3-3-4-4-4
+        digit: digit by digit
+    rhythm_weights:
+      phone:
+        cont: 0.3333
+        '344': 0.3333
+        digit: 0.3333
+      id:
+        cont: 0.3333
+        '684': 0.1111
+        '6444': 0.1111
+        '33444': 0.1111
+        digit: 0.3333
+    id_x_share: 0.2
+    repeat_digit_weights:
+      '1': 0.3
+      '0': 0.14
+      '2': 0.07
+      '3': 0.07
+      '4': 0.07
+      '5': 0.07
+      '6': 0.07
+      '7': 0.07
+      '8': 0.07
+      '9': 0.07
+    repeat_lengths:
+    - 3
+    - 8
+    repeat_extra:
+      repeat_phone:
+        texts: 1000
+        run_lengths:
+        - 6
+        - 8
+      repeat_id:
+        texts: 1000
+        run_lengths:
+        - 6
+        - 8
+    background_ratios:
+      '0.0': 0.1
+      '0.1': 0.3
+      '0.3': 0.3
+      '0.5': 0.3
+    background_sir_db:
+    - 0.0
+    - 6.0
+    background_source: 'police_number_reading_train id_background: wenetspeech_clean@train-punc-v1-20261102-final-v6-20261201-hwconf-v1-20261207 rows'
+    hotwords_per_record:
+    - 5
+    - 50
+    hotword_pool: /workspace/data/ts-overlap-20261119/task39-hotword-confusables/police-pool-train.txt
+    tts_model: Qwen3-TTS-12Hz-1.7B-Base
+    tts_max_new_tokens: min(400, max(64, 6 × len(tts_text)))
+    asr_check: Qwen3-ASR-1.7B; clips with a different number rechecked with Paraformer-zh (either hearing it exactly passes)
+  provenance:
+    preparation_status: prepared
+    owner: mingdong
+    synthetic: true
+    summary: 警务号码报读训练数据（手机号、身份证），每条配无关警务热词
+    description: 单独报读的手机号和身份证号，task asr_hotwords，修 12.05 模型不带热词也读错号码的问题（tdtech_badcase@v4-20261210：「幺八」开头听错、连续 6 个 1 少一位、身份证加背景人声出错）。22,000 条，44.65 h：手机号 8,000、身份证 8,000、连续相同数字 3,000（手机号、身份证各半，3–8 个相同数字，1 最多）、身份证加背景人声 3,000。号码随机生成（手机号用在用号段；身份证省份代码、出生日期、顺序码和校验位都合规，约两成以 X 结尾），与 tdtech_badcase v4 的 cases.jsonl 标签和热词扫描号码不重复，全部号码互不相同。「1」读幺或一各半（整串一致）；节奏连读、分组（手机号 3-4-4，身份证 6-8-4、6-4-4-4、3-3-4-4-4）、逐位停顿各约三分之一；X 读作 X 或叉。目标文本是前缀加阿拉伯数字号码加「。」（训练文本终版写法）：交付规范检查 zh_norms.py（ts-overlap-20261119/task32-stage2/report-r6，按 scripts/text_final
+      的规则 5、7、9）查全部 26,000 条目标文本，0 处违例。背景人声类：组间停顿再加长、首尾加静音，九成混入一位 WenetSpeech 训练集口语说话人，时长占 10/30/50%，报读人比背景高 0–6 dB（鼎桥 idpause 实测约 0–2 dB），一成只加长停顿；目标文本只含报读人的话。Qwen3-TTS-12Hz-1.7B-Base 克隆警务术语单说训练集的 train 口音说话人（331 人），每个号码一人。核对：Qwen3-ASR-1.7B 转写，号码逐位一致（幺/一、叉/X 归一）、前缀之外最多差一个音节、没有生成到上限，否则丢弃；Qwen3-ASR 自己也会把连续六个 1 少听一个（鼎桥评测音频 id-132/133/136 三条全错），所以号码不一致的再用 Paraformer-zh 转写，它听对整串就保留（评测号码音频 59 段上 Qwen3-ASR 听对 50、Paraformer 48、任一听对 56）。metadata.confusable_hotwords 是从鼎桥内置热词表拆出的 police-pool-train.txt（1,000 词）里随机抽的 5–50
+      个词（个数均匀），不含目标文本里出现的词；hotwords 为空（号码本身不是热词）。police-pool-heldout.txt 留给评测，不用。open-audio-llm 热词优化支线 2026-12-10 请求（task39-hotword-confusables/DATA-REQUEST-numbers.md）。质检与样例见 qc.yaml。
+    sources:
+    - Qwen3-TTS-12Hz-1.7B-Base voice cloning (police_terms_single_train train accent references)
+    - wenetspeech_clean@train-punc-v1-20261102-final-v6-20261201-hwconf-v1-20261207 (background speech)
+    - /workspace/data/ts-overlap-20261119/task39-hotword-confusables/police-pool-train.txt
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/police-number-reading-20261210
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: 956100ff627d46743e6afea8a38b7219d7878528
+      script: scripts/police_number_reading/run.py
+      command: python scripts/police_number_reading/run.py texts && python scripts/police_number_reading/run.py jobs && python scripts/police_number_reading/run.py extra && python scripts/police_number_reading/run.py tts --shard i/n && python scripts/police_number_reading/run.py asr && python scripts/police_number_reading/run.py qc && python scripts/police_number_reading/run.py asr2 && python scripts/police_number_reading/run.py qc && python scripts/police_number_reading/run.py mix && python scripts/police_number_reading/run.py
+        export
+      seed: 20261210
+      determinism: statistical
+      qc: datasets/police_number_reading_train/versions/hwconf-v1-20261210/qc.yaml
+      note: texts、qc 用 amphiondata venv（cn2an、opencc、pypinyin），tts 用 conda qwen-tts（6 个分片，GPU 不够时同一分片加--reverse 从另一头做），asr 连本机 vLLM Qwen3-ASR-1.7B，asr2 用 conda fun-asr-nano（Paraformer-zh），export 用 adc-dev 加 PYTHONPATH=src。号码和读法按种子完全复现；合成与混音的音频不保证逐字节一致。
+    known_issues:
+    - 全部为合成语音，没有人工听审；号码只按 Qwen3-ASR 核对
+    - 背景人声的文字不进目标文本，背景说话人与报读人音量接近时，模型要学会只写报读人
+    - 背景人声取自 WenetSpeech 训练集，同一段音频可能也在别的训练数据里带着自己的转写出现
