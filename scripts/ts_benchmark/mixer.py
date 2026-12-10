@@ -57,6 +57,24 @@ HANDOVER_VARIANTS = ("same_open", "rand", "rev_same_open")
 # Outputting the interferer's sentence must cost at least this character error rate, so the two
 # sentences stay distinguishable beyond their shared opening.
 HANDOVER_MIN_DISTANCE = 0.5
+# Acoustic scenes of the TSE benchmark (split parameter ``room``), after RealSSA-Sim (Falcon, arXiv 2610.32749,
+# Table 11): room size (m), RT60 (s) and the distance (m) from the microphone of the target and of every near-field
+# interferer. All talkers of a sample stand in one room. Open air is the 50 x 50 x 20 m box with absorption 0.99
+# that RealSSA uses for it. Impulse responses come from the image-source method (pyroomacoustics) at render time.
+ROOM_SCENES = {
+    "small": {"size": ((4.0, 6.0), (3.0, 5.0), (2.5, 3.0)), "rt60": (0.3, 0.6), "distance": (0.5, 1.5)},
+    "medium": {"size": ((8.0, 15.0), (8.0, 12.0), (3.0, 4.0)), "rt60": (0.5, 0.9), "distance": (1.0, 2.5)},
+    "large": {"size": ((20.0, 40.0), (15.0, 30.0), (4.0, 8.0)), "rt60": (1.0, 2.0), "distance": (1.0, 3.0)},
+    "outdoor": {"size": ((50.0, 50.0), (50.0, 50.0), (20.0, 20.0)), "rt60": None, "distance": (1.0, 4.0)},
+}
+ROOM_MIC_HEIGHT = (1.2, 1.8)
+ROOM_SPEAKER_HEIGHT = (1.0, 1.9)
+ROOM_WALL_MARGIN = 0.5
+OPEN_AIR_ABSORPTION = 0.99
+# The measured RT60 of the target's response is brought within this fraction of the planned one.
+RT60_TOLERANCE = 0.1
+# Half-width of the direct-path window of a response (pyroomacoustics spreads a fractional delay over 81 taps).
+DIRECT_HALF_WIDTH = 40
 
 
 @dataclass(frozen=True)
@@ -420,8 +438,12 @@ def plan_scene(rng, params, pools, similarity=None):
                 start < 0 or start + utt.duration > total + 1e-6 for utt, start in target_items):
             raise PlanError("no target placement")
         target_track.items = target_items
+        if params.get("max_talkers"):
+            interferer_tracks = limit_talkers(target_items, interferer_tracks, params["max_talkers"])
         plan["target_overlap_ratio"] = round(overlap_ratio(target_items, interferer_tracks), 3)
         plan["tracks"].append(target_track)
+    elif params.get("max_talkers"):
+        interferer_tracks = limit_talkers([], interferer_tracks, params["max_talkers"])
     plan["tracks"].extend(interferer_tracks)
 
     if "enroll_file" not in plan:
@@ -433,7 +455,9 @@ def plan_scene(rng, params, pools, similarity=None):
             raise PlanError(f"{target} has no utterances in enroll_pool {params.get('enroll_pool')}")
         plan["enroll_utt"] = _enroll_utt(enroll, enroll_pool["speakers"][target], used)
         _plan_enrollment(enroll, params, pools, enroll_pool, plan, target)
-    if isinstance(params.get("rir"), dict):
+    if params.get("room"):
+        _plan_room(background, params["room"], plan)
+    elif isinstance(params.get("rir"), dict):
         _plan_role_rirs(background, params["rir"], plan, pools)
     elif params.get("rir"):
         pool = pools.get("__rir_pools__", {}).get(params["rir"]) if isinstance(params["rir"], str) else None
@@ -471,6 +495,123 @@ def _plan_role_rirs(rng, spec, plan, pools):
             track.rir = path
     plan["rir_roles"] = {"target": spec.get("target") or "dry", "interferer": spec.get("interferer") or "dry",
                          "share": bool(spec.get("share"))}
+
+
+def limit_talkers(target_items, interferer_tracks, most):
+    """Drop interferer utterances, in start order, that would make more than ``most`` people talk at once.
+
+    The target always keeps every utterance; tracks left without an utterance are removed.
+    """
+    kept = [(s, s + u.duration) for u, s in target_items]
+    keep = {id(t): [] for t in interferer_tracks}
+    for track, utt, start in sorted(((t, u, s) for t in interferer_tracks for u, s in t.items), key=lambda x: x[2]):
+        end = start + utt.duration
+        inside = [(a, b) for a, b in kept if a < end and start < b]
+        points = [start] + [a for a, _ in inside if a > start]
+        if max((sum(a <= p < b for a, b in inside) for p in points), default=0) + 1 > most:
+            continue
+        kept.append((start, end))
+        keep[id(track)].append((utt, start))
+    out = []
+    for track in interferer_tracks:
+        if keep[id(track)]:
+            track.items = keep[id(track)]
+            out.append(track)
+    return out
+
+
+def _plan_room(rng, name, plan):
+    """Room size, RT60 and positions (microphone, then one talker per track) for a ``ROOM_SCENES`` scene."""
+    spec = ROOM_SCENES[name]
+    size = [round(_uniform(rng, r), 2) for r in spec["size"]]
+    rt60 = round(_uniform(rng, spec["rt60"]), 3) if spec["rt60"] else None
+
+    def inside(p):
+        return all(ROOM_WALL_MARGIN <= p[i] <= size[i] - ROOM_WALL_MARGIN for i in (0, 1))
+
+    for _ in range(50):
+        mic = [round(rng.uniform(ROOM_WALL_MARGIN, size[i] - ROOM_WALL_MARGIN), 2) for i in (0, 1)]
+        mic.append(round(_uniform(rng, ROOM_MIC_HEIGHT), 2))
+        sources, distances = [], []
+        for _track in plan["tracks"]:
+            for _ in range(50):
+                distance, height = _uniform(rng, spec["distance"]), _uniform(rng, ROOM_SPEAKER_HEIGHT)
+                if distance <= abs(height - mic[2]):
+                    continue
+                flat, angle = math.sqrt(distance ** 2 - (height - mic[2]) ** 2), rng.uniform(0.0, 2 * math.pi)
+                p = [round(mic[0] + flat * math.cos(angle), 2), round(mic[1] + flat * math.sin(angle), 2),
+                     round(height, 2)]
+                if inside(p):
+                    sources.append(p)
+                    distances.append(round(math.dist(p, mic), 2))
+                    break
+            else:
+                break
+        if len(sources) == len(plan["tracks"]):
+            break
+    else:
+        raise PlanError("the talkers do not fit in the room")
+    plan["room"] = {"scene": name, "size": size, "rt60": rt60, "mic": mic, "sources": sources,
+                    "distances": distances}
+
+
+def schroeder_rt60(h, sr=SAMPLE_RATE):
+    """RT60 from the energy decay curve: three times the -5 to -25 dB decay time (T20)."""
+    h = np.asarray(h, dtype=np.float64)
+    h = h[int(np.argmax(np.abs(h))):]
+    energy = np.cumsum((h ** 2)[::-1])[::-1]
+    edc = 10 * np.log10(energy / energy[0] + 1e-20)
+    below5, below25 = np.flatnonzero(edc <= -5), np.flatnonzero(edc <= -25)
+    return float("nan") if not len(below5) or not len(below25) else 3 * (below25[0] - below5[0]) / sr
+
+
+def room_responses(room):
+    """(one impulse response per track, measured RT60 of the target's) for a planned room.
+
+    The image-source absorption is set from the planned RT60 by Sabine's formula, then rescaled (at most 4 times)
+    until the measured RT60 of the first track is within ``RT60_TOLERANCE`` of it.
+    """
+    import pyroomacoustics as pra
+
+    def compute(rt60):
+        if rt60 is None:
+            material, order = pra.Material(OPEN_AIR_ABSORPTION), 3
+        else:
+            absorption, order = pra.inverse_sabine(rt60, room["size"])
+            material = pra.Material(min(absorption, 1.0))
+        shoebox = pra.ShoeBox(room["size"], fs=SAMPLE_RATE, materials=material, max_order=order)
+        for p in room["sources"]:
+            shoebox.add_source(p)
+        shoebox.add_microphone(room["mic"])
+        shoebox.compute_rir()
+        return [np.asarray(shoebox.rir[0][i], dtype=np.float32) for i in range(len(room["sources"]))]
+
+    target = room["rt60"]
+    if target is None:
+        rirs = compute(None)
+        return rirs, round(schroeder_rt60(rirs[0]), 3)
+    setting = target
+    for _ in range(4):
+        rirs = compute(setting)
+        measured = schroeder_rt60(rirs[0])
+        if abs(measured - target) <= RT60_TOLERANCE * target:
+            break
+        setting *= target / measured
+    return rirs, round(measured, 3)
+
+
+def direct_image(w, rir, tail=0.4):
+    """Direct-path part of ``apply_rir(w, rir)``: same delay and scale, without the reflections."""
+    from scipy.signal import fftconvolve
+
+    ir = rir / (np.abs(rir).max() + 1e-9)
+    peak = int(np.argmax(np.abs(ir)))
+    direct = np.zeros_like(ir)
+    direct[max(0, peak - DIRECT_HALF_WIDTH): peak + DIRECT_HALF_WIDTH + 1] = \
+        ir[max(0, peak - DIRECT_HALF_WIDTH): peak + DIRECT_HALF_WIDTH + 1]
+    full = fftconvolve(w, ir)[: len(w) + int(tail * SAMPLE_RATE)]
+    out = fftconvolve(w, direct)[: len(w) + int(tail * SAMPLE_RATE)]
+    return (out * (rms(w) / rms(full))).astype(np.float32)
 
 
 def _plan_recorded_enrollment(params, pools, plan):
@@ -697,39 +838,66 @@ def plan_noise(rng, kind, pools):
     return {"kind": kind, "file": rng.choice(files) if files else None, "offset": round(rng.random(), 4)}
 
 
-def render_mixture(plan, load, load_rir, load_noise):
-    """Mixture waveform (float32) for a planned scene."""
+def render_mixture(plan, load, load_rir, load_noise, references=None):
+    """Mixture waveform (float32) for a planned scene.
+
+    ``references`` (a dict) receives the target alone, scaled exactly as in the mixture, without noise or floor:
+    ``target_reverb`` through its room response as heard at the microphone, ``target_direct`` the direct path only
+    (both equal the dry speech when the target has no room response). Left empty when the target is absent.
+    """
     total = int(plan["total"] * SAMPLE_RATE)
     floor = (plan.get("floor") or {}).get("mix")
     if plan["kind"] == "nonspeech":
         spec = plan["noise"]
         segment = _fit(load_noise(spec["kind"], spec["file"]), total, spec["offset"])
         return apply_floor(normalize_rms(segment.astype(np.float32), spec["level_dbfs"]), floor, load_noise)
+    rooms = None
+    if plan.get("room"):
+        rooms, plan["room"]["rt60_measured"] = room_responses(plan["room"])
+    want = references is not None and any(t.role == "target" for t in plan["tracks"])
+    if want and plan["params"].get("mix_effect"):
+        raise ValueError("target references are not defined through a mixture effect")
     mix = np.zeros(total + int(0.4 * SAMPLE_RATE), dtype=np.float32)
-    for track in plan["tracks"]:
-        rir = load_rir(track.rir) if track.rir else None
+    reverb, direct = (np.zeros_like(mix), np.zeros_like(mix)) if want else (None, None)
+
+    def place(w, start, gain_db):
+        w = w * 10.0 ** (gain_db / 20.0)
+        begin = int(start * SAMPLE_RATE)
+        end = min(begin + len(w), total)
+        if end <= begin:
+            return None
+        truncated = end - begin < len(w)
+        w = w[: end - begin].copy()
+        if truncated:
+            fade = min(len(w), int(FADE_SECONDS * SAMPLE_RATE))
+            w[-fade:] *= np.linspace(1.0, 0.0, fade, dtype=np.float32)
+        return begin, end, w
+
+    for i, track in enumerate(plan["tracks"]):
+        rir = rooms[i] if rooms is not None else (load_rir(track.rir) if track.rir else None)
         for utt, start in track.items:
-            w = normalize_rms(load(utt))
-            if rir is not None:
-                w = apply_rir(w, rir)
-            w = w * 10.0 ** (track.gain_db / 20.0)
-            begin = int(start * SAMPLE_RATE)
-            end = min(begin + len(w), total)
-            if end <= begin:
+            dry = normalize_rms(load(utt))
+            placed = place(apply_rir(dry, rir) if rir is not None else dry, start, track.gain_db)
+            if placed is None:
                 continue
-            truncated = end - begin < len(w)
-            w = w[: end - begin].copy()
-            if truncated:
-                fade = min(len(w), int(FADE_SECONDS * SAMPLE_RATE))
-                w[-fade:] *= np.linspace(1.0, 0.0, fade, dtype=np.float32)
+            begin, end, w = placed
             mix[begin:end] += w
+            if want and track.role == "target":
+                reverb[begin:end] += w
+                direct[begin:end] += place(direct_image(dry, rir) if rir is not None else dry, start,
+                                           track.gain_db)[2]
     mix = mix[:total]
     spec = plan.get("noise")
     if spec:
         mix = add_noise(mix, load_noise(spec["kind"], spec["file"]), spec["snr_db"], spec["offset"])
     peak = np.abs(mix).max()
     mix = (mix * (0.5 / peak)).astype(np.float32) if peak > 0 else mix
-    mix = apply_effect(mix * 10.0 ** (plan.get("mix_gain_db", 0.0) / 20.0), plan["params"].get("mix_effect"))
+    gain = 10.0 ** (plan.get("mix_gain_db", 0.0) / 20.0)
+    if want:
+        scale = (0.5 / peak if peak > 0 else 1.0) * gain
+        references["target_reverb"] = (reverb[:total] * scale).astype(np.float32)
+        references["target_direct"] = (direct[:total] * scale).astype(np.float32)
+    mix = apply_effect(mix * gain, plan["params"].get("mix_effect"))
     return apply_floor(mix, floor, load_noise)
 
 

@@ -1,0 +1,94 @@
+# 目标说话人提取（TSE）评测集的合成部分（tse_benchmark，中文）。Flow AF-630。
+# 按目标说话人所处的声学环境分 5 类，每条样本只属于一类（labels.group）：
+#   near     近讲：手机、耳麦或贴近麦克风，不过房间响应；室内噪声
+#   small    小房间：4–6 × 3–5 × 2.5–3 m，RT60 0.3–0.6 s，目标和干扰人都在 0.5–1.5 m 内
+#   medium   中房间：8–15 × 8–12 × 3–4 m，RT60 0.5–0.9 s，近处说话人 1.0–2.5 m，远处人声用背景人声代替
+#   large    大房间：20–40 × 15–30 × 4–8 m，RT60 1.0–2.0 s，近处说话人 1.0–3.0 m，远处人声更多
+#   outdoor  室外：50 × 50 × 20 m、吸声 0.99 的近似开阔空间，近处说话人 1.0–4.0 m，交通噪声
+# 房间参数、说话人距离、环境噪声 SNR 取自 RealSSA-Sim（Falcon，arXiv 2610.32749，表 11）；同一条样本的所有人在同一
+# 个房间里，房间响应在渲染时用镜像源法（pyroomacoustics）算出，按实测 RT60 校准（mixer.ROOM_SCENES）。
+# 重叠段最多 2 人同时说话（max_talkers），多出来的干扰人语句整句去掉；背景人声（babble）不算说话人。
+# 目标只取干净录音池（AISHELL-3、AISHELL-1 test），干扰人取全部测试池。每条目标在场的样本另存两份目标参考
+# （references）：target_reverb（经房间响应、与混合音中的目标逐点相同）和 target_direct（只有直达声），
+# 都不含噪声和底噪。构建需要 pyroomacoustics：uv run --with pyroomacoustics python scripts/ts_benchmark/build.py ...
+version: v1-20261209
+dataset_id: tse_benchmark
+task: tse
+references: true
+# 同一句目标语句只进一条样本（重抽撞上的样本）
+unique_target_utterances: true
+seed: 20261209
+sample_rate: 16000
+enroll_store_seconds: 10
+description: >-
+  目标说话人提取（TSE）评测集的合成部分（中文）：AISHELL-3、AISHELL-1 test 的干净录音作目标，KeSpeech、MagicData、
+  AISHELL-2、AISHELL-3、AISHELL-1 test 作干扰人，按近讲、小房间、中房间、大房间、室外 5 类声学环境合成，
+  每条目标在场的样本带与混合音对齐的干净目标参考。只用于评测，不进训练。配方见 scripts/ts_benchmark/recipe-tse.yaml。
+
+pools:
+  studio:
+    description: AISHELL-3 test，棚内高质量朗读，214 位说话人
+    sources:
+      - {dataset: aishell3, version: legacy-20260804, split: test}
+  phone:
+    description: KeSpeech test（手机录音，含方言口音，取 250 位）、MagicData test、AISHELL-2 test（手机）
+    sources:
+      - {dataset: kespeech, version: legacy-20260804, split: test, max_speakers: 250}
+      - {dataset: magicdata, version: legacy-20260804, split: test}
+      - {dataset: aishell2, version: legacy-20260804, split: test}
+  read:
+    description: AISHELL-1 test，麦克风朗读，20 位说话人
+    sources:
+      - {dataset: aishell, version: legacy-20260804, split: test}
+  clean:
+    description: 目标说话人池：棚内与麦克风朗读（干净录音）
+    union: [studio, read]
+  mixed:
+    description: 干扰人池：上面三个池的并集
+    union: [studio, phone, read]
+utterance_seconds: [1.5, 9.0]
+short_utterance_seconds: [0.5, 1.6]
+min_utterances_per_speaker: 6
+
+noise:
+  musan_noise: {dataset: musan, version: legacy-20260804, split: noise}
+  musan_music: {dataset: musan, version: legacy-20260804, split: music}
+  traffic: {dataset: audioset_road_traffic, version: legacy-20260804, split: all}
+  babble_zh: {alias: open_noise, glob: "babble_synth/zh/test/*.flac"}
+  fsd_events:
+    alias: open_noise
+    fsd: {split: eval, min_seconds: 5, count: 400,
+          include: [Domestic_sounds_and_home_sounds, Motor_vehicle_(road), Door, Water, Engine, Mechanisms, Alarm, Wind, Rain],
+          exclude: [Human_voice, Music, Musical_instrument, Speech, Singing, Crowd, Chatter]}
+  fsd_crowd:
+    alias: open_noise
+    fsd: {split: eval, min_seconds: 3, count: 400, include: [Crowd, Chatter], exclude: [Music, Singing, Applause, Cheering]}
+rir:
+  archive: /workspace/data/DATA-TTS/dns5/datasets_fullband.impulse_responses_000.tar.bz2
+  count: 300
+
+noise_floor:
+  dbfs: [-65, -35]
+  kinds: {white: 0.15, pink: 0.15, real: 0.70}
+  real_pools: [wham, dns5_audioset, dns5_freesound]
+
+# 每个划分共用的参数：6–15 秒，目标取干净池、干扰人取全部测试池，重叠段最多 2 人同时说话。
+split_defaults: {duration: [6, 15], target_pool: clean, interferer_pool: mixed, max_talkers: 2}
+
+# 条数按“每类、每种语言约 400 条目标在场 + 100 条目标缺席”配平，真实录音部分另见 tse_benchmark 的真实数据划分：
+# 中文近讲、小房间各有 200 条真实目标在场和 50 条真实目标缺席，所以这两类的合成部分减半。
+splits:
+  - {group: near, name: near-noise-pos, kind: pos, schedule: full, k: [1, 2], sir_db: [0, 6], noise: {kind: musan_noise, snr_db: [10, 20]}, n: 100}
+  - {group: near, name: near-events-pos, kind: pos, schedule: full, k: [1, 2], sir_db: [0, 6], noise: {kind: fsd_events, snr_db: [10, 20]}, n: 100}
+  - {group: near, name: near-neg, kind: neg, k: [1, 2], noise: {kind: musan_noise, snr_db: [10, 20]}, n: 50}
+  - {group: small, name: small-noise-pos, kind: pos, schedule: full, k: [1, 3], sir_db: [2, 5], room: small, noise: {kind: musan_noise, snr_db: [5, 15]}, n: 100}
+  - {group: small, name: small-events-pos, kind: pos, schedule: full, k: [1, 3], sir_db: [2, 5], room: small, noise: {kind: fsd_events, snr_db: [5, 15]}, n: 100}
+  - {group: small, name: small-neg, kind: neg, k: [1, 3], room: small, noise: {kind: musan_noise, snr_db: [5, 15]}, n: 50}
+  - {group: medium, name: medium-babble-pos, kind: pos, schedule: full, k: [1, 3], sir_db: [2, 8], room: medium, noise: {kind: babble_zh, snr_db: [5, 10]}, n: 200}
+  - {group: medium, name: medium-music-pos, kind: pos, schedule: full, k: [1, 3], sir_db: [2, 8], room: medium, noise: {kind: musan_music, snr_db: [5, 10]}, n: 200}
+  - {group: medium, name: medium-neg, kind: neg, k: [1, 3], room: medium, noise: {kind: babble_zh, snr_db: [5, 10]}, n: 100}
+  - {group: large, name: large-babble-pos, kind: pos, schedule: full, k: [1, 3], sir_db: [2, 8], room: large, noise: {kind: babble_zh, snr_db: [2, 8]}, n: 200}
+  - {group: large, name: large-crowd-pos, kind: pos, schedule: full, k: [1, 3], sir_db: [2, 8], room: large, noise: {kind: fsd_crowd, snr_db: [2, 8]}, n: 200}
+  - {group: large, name: large-neg, kind: neg, k: [1, 3], room: large, noise: {kind: babble_zh, snr_db: [2, 8]}, n: 100}
+  - {group: outdoor, name: outdoor-traffic-pos, kind: pos, schedule: full, k: [1, 3], sir_db: [2, 15], room: outdoor, noise: {kind: traffic, snr_db: [-2, 5]}, n: 400}
+  - {group: outdoor, name: outdoor-neg, kind: neg, k: [1, 3], room: outdoor, noise: {kind: traffic, snr_db: [-2, 5]}, n: 100}

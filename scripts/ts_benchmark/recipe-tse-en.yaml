@@ -1,0 +1,86 @@
+# 目标说话人提取（TSE）评测集的合成部分（tse_benchmark，英文）。与中文版 recipe-tse.yaml 同一套场景、参数和随机种子，
+# 说话人换成 VCTK、LibriSpeech、CS-Dialogue 英文 test，背景人声换成英文 babble。目标只取干净录音（VCTK、LibriSpeech
+# test-clean）。条数按真实录音部分补齐到每类约 400 条目标在场、100 条目标缺席（英文真实录音：近讲 97 / 24 条，
+# 小房间 176 / 48 条，中房间 74 / 28 条；大房间、室外没有真实录音）。
+version: en-v1-20261209
+language: en
+dataset_id: tse_benchmark
+task: tse
+references: true
+# 同一句目标语句只进一条样本（重抽撞上的样本）
+unique_target_utterances: true
+seed: 20261209
+sample_rate: 16000
+enroll_store_seconds: 10
+description: >-
+  目标说话人提取（TSE）评测集的合成部分（英文）：VCTK、LibriSpeech test-clean 的干净录音作目标，VCTK、LibriSpeech
+  test-clean/test-other、CS-Dialogue 英文 test 作干扰人，按近讲、小房间、中房间、大房间、室外 5 类声学环境合成，
+  每条目标在场的样本带与混合音对齐的干净目标参考。只用于评测，不进训练。配方见 scripts/ts_benchmark/recipe-tse-en.yaml。
+
+pools:
+  studio:
+    description: VCTK 棚内录音（mic1），109 位说话人，每人取 80 句（export_tts_pool.py 导出）
+    sources:
+      - {dataset: vctk, version: tts-unified-v0.1, split: train, manifest: {alias: aidc_data, path: datasets/ts_asr_benchmark/source/pools/vctk-tts-unified-v0.1-mic1/utterances.jsonl.gz}}
+  phone:
+    description: CS-Dialogue 英文 test，中国说话人用英语自由对话、各自设备录音（有口音），27 位可用说话人
+    sources:
+      - {dataset: cs_dialogue_en, version: legacy-20260804, split: test, skip_text: "<NPS/>|\\*\\*"}
+  read_clean:
+    description: LibriSpeech test-clean，有声书朗读，40 位说话人
+    sources:
+      - {dataset: librispeech, version: legacy-20260804, split: test_clean}
+  read_other:
+    description: LibriSpeech test-other，33 位说话人
+    sources:
+      - {dataset: librispeech, version: legacy-20260804, split: test_other}
+  clean:
+    description: 目标说话人池：VCTK 与 LibriSpeech test-clean（干净录音）
+    union: [studio, read_clean]
+  mixed:
+    description: 干扰人池：上面四个池的并集
+    union: [studio, phone, read_clean, read_other]
+utterance_seconds: [1.5, 9.0]
+short_utterance_seconds: [0.5, 1.6]
+min_utterances_per_speaker: 6
+
+noise:
+  musan_noise: {dataset: musan, version: legacy-20260804, split: noise}
+  musan_music: {dataset: musan, version: legacy-20260804, split: music}
+  traffic: {dataset: audioset_road_traffic, version: legacy-20260804, split: all}
+  babble_en: {alias: open_noise, glob: "babble_synth/en/test/*.flac"}
+  fsd_events:
+    alias: open_noise
+    fsd: {split: eval, min_seconds: 5, count: 400,
+          include: [Domestic_sounds_and_home_sounds, Motor_vehicle_(road), Door, Water, Engine, Mechanisms, Alarm, Wind, Rain],
+          exclude: [Human_voice, Music, Musical_instrument, Speech, Singing, Crowd, Chatter]}
+  fsd_crowd:
+    alias: open_noise
+    fsd: {split: eval, min_seconds: 3, count: 400, include: [Crowd, Chatter], exclude: [Music, Singing, Applause, Cheering]}
+rir:
+  archive: /workspace/data/DATA-TTS/dns5/datasets_fullband.impulse_responses_000.tar.bz2
+  count: 300
+
+noise_floor:
+  dbfs: [-65, -35]
+  kinds: {white: 0.15, pink: 0.15, real: 0.70}
+  real_pools: [wham, dns5_audioset, dns5_freesound]
+
+# 每个划分共用的参数：6–15 秒，目标取干净池、干扰人取全部测试池，重叠段最多 2 人同时说话。
+split_defaults: {duration: [6, 15], target_pool: clean, interferer_pool: mixed, max_talkers: 2}
+
+splits:
+  - {group: near, name: near-noise-pos, kind: pos, schedule: full, k: [1, 2], sir_db: [0, 6], noise: {kind: musan_noise, snr_db: [10, 20]}, n: 150}
+  - {group: near, name: near-events-pos, kind: pos, schedule: full, k: [1, 2], sir_db: [0, 6], noise: {kind: fsd_events, snr_db: [10, 20]}, n: 150}
+  - {group: near, name: near-neg, kind: neg, k: [1, 2], noise: {kind: musan_noise, snr_db: [10, 20]}, n: 76}
+  - {group: small, name: small-noise-pos, kind: pos, schedule: full, k: [1, 3], sir_db: [2, 5], room: small, noise: {kind: musan_noise, snr_db: [5, 15]}, n: 112}
+  - {group: small, name: small-events-pos, kind: pos, schedule: full, k: [1, 3], sir_db: [2, 5], room: small, noise: {kind: fsd_events, snr_db: [5, 15]}, n: 112}
+  - {group: small, name: small-neg, kind: neg, k: [1, 3], room: small, noise: {kind: musan_noise, snr_db: [5, 15]}, n: 52}
+  - {group: medium, name: medium-babble-pos, kind: pos, schedule: full, k: [1, 3], sir_db: [2, 8], room: medium, noise: {kind: babble_en, snr_db: [5, 10]}, n: 163}
+  - {group: medium, name: medium-music-pos, kind: pos, schedule: full, k: [1, 3], sir_db: [2, 8], room: medium, noise: {kind: musan_music, snr_db: [5, 10]}, n: 163}
+  - {group: medium, name: medium-neg, kind: neg, k: [1, 3], room: medium, noise: {kind: babble_en, snr_db: [5, 10]}, n: 72}
+  - {group: large, name: large-babble-pos, kind: pos, schedule: full, k: [1, 3], sir_db: [2, 8], room: large, noise: {kind: babble_en, snr_db: [2, 8]}, n: 200}
+  - {group: large, name: large-crowd-pos, kind: pos, schedule: full, k: [1, 3], sir_db: [2, 8], room: large, noise: {kind: fsd_crowd, snr_db: [2, 8]}, n: 200}
+  - {group: large, name: large-neg, kind: neg, k: [1, 3], room: large, noise: {kind: babble_en, snr_db: [2, 8]}, n: 100}
+  - {group: outdoor, name: outdoor-traffic-pos, kind: pos, schedule: full, k: [1, 3], sir_db: [2, 15], room: outdoor, noise: {kind: traffic, snr_db: [-2, 5]}, n: 400}
+  - {group: outdoor, name: outdoor-neg, kind: neg, k: [1, 3], room: outdoor, noise: {kind: traffic, snr_db: [-2, 5]}, n: 100}
