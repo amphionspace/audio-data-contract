@@ -109,15 +109,31 @@ def normalize_rms(x, dbfs=UTT_DBFS):
     return (x * (10.0 ** (dbfs / 20.0) / rms(x))).astype(np.float32)
 
 
-def trim_leading_silence(w, sr=SAMPLE_RATE, threshold_db=-35.0, frame=0.02):
-    """Drop leading frames more than ``threshold_db`` below the loudest frame."""
+def trim_leading_silence(w, sr=SAMPLE_RATE, threshold_db=-25.0, frame=0.02, min_frames=5):
+    """Drop the frames before the first ``min_frames`` in a row within ``threshold_db`` of the loudest frame.
+
+    A run, not a single frame, so a click or a breath before the speech is not taken for its start (one
+    frame within 35 dB often started on the silence of a Common Voice recording).
+    """
     step = int(sr * frame)
     n = len(w) // step
     if n == 0:
         return w
     levels = np.array([db(rms(w[i * step:(i + 1) * step])) for i in range(n)])
-    voiced = np.nonzero(levels > levels.max() + threshold_db)[0]
-    return w[voiced[0] * step:] if len(voiced) else w
+    loud = (levels > levels.max() + threshold_db).astype(int)
+    runs = np.nonzero(np.convolve(loud, np.ones(min_frames, int), "valid") == min_frames)[0]
+    return w[runs[0] * step:] if len(runs) else w
+
+
+def loudest_second(w, sr=SAMPLE_RATE, frame=0.02):
+    """The one-second stretch of ``w`` with the most energy, on a ``frame`` grid: inside the speech even
+    when the first second after the onset holds a pause."""
+    if len(w) <= sr:
+        return w
+    step = int(sr * frame)
+    energy = np.concatenate([[0.0], np.cumsum(w.astype(np.float64) ** 2)])
+    start = int(np.argmax((energy[sr:] - energy[:-sr])[::step])) * step
+    return w[start:start + sr]
 
 
 # --- planning -------------------------------------------------------------
@@ -721,7 +737,7 @@ def _stored_enrollment(plan, cond, w, load, load_rir, load_noise):
     if cond in SHORT_REGISTRATION:
         return base[: int(SHORT_REGISTRATION[cond] * SAMPLE_RATE)]
     if cond == "short1":  # one second of speech in a recording as long as the others
-        voiced = trim_leading_silence(w)[:SAMPLE_RATE]
+        voiced = loudest_second(w)
         return np.pad(voiced, (0, m - len(voiced)))
     if cond == "lead_silence":
         speech = _speech_run(trim_leading_silence(w), plan["enroll_extra"], load, limit)
@@ -932,7 +948,7 @@ def render_enrollment(plan, load, load_rir, load_noise):
         return apply_floor(seg, floor, load_noise)
     voiced = trim_leading_silence(w)
     if cond == "short1":
-        seg = voiced[:SAMPLE_RATE]
+        seg = loudest_second(w)
     elif cond == "lead_silence":
         seg = np.concatenate([np.zeros(int(1.5 * SAMPLE_RATE), np.float32), voiced[: int(1.5 * SAMPLE_RATE)]])
     elif cond == "lp4k":

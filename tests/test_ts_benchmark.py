@@ -193,6 +193,32 @@ def test_stored_short1_has_one_second_of_speech_in_a_full_length_recording():
     assert len(w) == 10 * SR and np.abs(w[SR:]).max() == 0 and np.abs(w[:SR]).max() > 0
 
 
+def clicked_recording():
+    """A click, a second of quiet room noise, then three seconds of speech (as in many Common Voice clips)."""
+    rng = np.random.default_rng(0)
+    w = rng.standard_normal(5 * SR).astype(np.float32) * 1e-3
+    w[: SR // 100] = 0.5  # 10 ms click at the start
+    speech = rng.standard_normal(3 * SR).astype(np.float32) * 0.1
+    speech[SR // 2: SR // 2 + SR // 5] *= 0.01  # a pause after the first word
+    w[int(1.2 * SR): int(4.2 * SR)] += speech
+    return w
+
+
+def test_leading_click_is_not_taken_for_the_speech_onset():
+    trimmed = mixer.trim_leading_silence(clicked_recording())
+    assert len(clicked_recording()) - len(trimmed) == pytest.approx(1.2 * SR, abs=0.02 * SR)
+
+
+@pytest.mark.parametrize("store", [{}, STORE])
+def test_short1_is_a_second_of_speech_after_a_click_and_a_pause(store):
+    _, rir, noise = loaders()
+    scene = plan({"enroll": "short1", **store}, 5)
+    w = mixer.render_enrollment(scene, lambda utt: clicked_recording(), rir, noise)
+    second = w[:SR].reshape(10, -1)  # every tenth of the kept second is speech
+    assert (np.sqrt((second ** 2).mean(axis=1)) > 0.03).all()
+    assert np.abs(w[SR:]).max() == 0
+
+
 def test_a_speaker_short_of_speech_keeps_what_there_is():
     scene = plan({"enroll": "clean", "enroll_store_seconds": 1000}, 2)
     assert scene["enroll_extra"]  # no PlanError, so the scene was not redrawn

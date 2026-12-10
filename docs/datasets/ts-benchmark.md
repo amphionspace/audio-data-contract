@@ -41,6 +41,21 @@
 - 业务真实注册录音（`enroll_condition = file`，realreg1–4）原本只有 3 秒，原样保留。
 - 新抽取都排在每个场景注册随机流的最后，场景、混合音频和第一句不变：重建后全部混合音频与上一版的 sha256 逐条相同，参考文本和在场标签逐条相同。注册音频的前 3 秒只在噪声底上与上一版不同（噪声底按整段长度生成）。
 
+## 注册修正版（各语种的 *-enroll-fix-20261209）
+
+`short1` 原来取“裁掉开头静音后的第 1 秒”。裁剪只看单帧是否在最响帧 35 dB 以内，录音开头的咔哒声或呼吸（Common Voice 常见）就被当成开始说话，这 1 秒常落在静音上。用 silero VAD 按干净信号量，各在用版本 300 条 short1 注册里，有 113–210 条 1 秒窗口内人声不足 0.8 秒，有 12–117 条不足 0.2 秒。`lead_silence`（`stress-office` 也用它）是同一个原因：开头的静音比 1.5 秒多，最多多出约 2 秒。
+
+修法：`short1` 改取首句里能量最高的 1 秒（`loudest_second`）。说话起点改为“连续 0.1 秒都在最响帧 25 dB 以内”（`trim_leading_silence`）。`clean`、`len2/len3/len4` 等其他条件不受影响（`len*` 本来就是录音的前 N 秒，包含开头的自然静音）。
+
+| 修正版 | 替换的拆分（来自） |
+|---|---|
+| `v4-enroll-fix-20261209`、`en-v1-…`、`es-v1-…`、`pt-v1-…`、`ar-v1-…`、`ja-v1-…`、`th-v1-…`、`id-v1-…`、`ko-v1-…`、`ru-v1-enroll-fix-20261209` | `enroll-short1-{pos,neg}`、`enroll-lead_silence-{pos,neg}`、`stress-office-{pos,neg}`，共 840 条（`v4-20261022`、`<语种>-v1-*`） |
+
+- 用原版本的配方，只换 version，加 `--only '^(enroll-(short1|lead_silence)-|stress-office-)'` 和 `--reference-version <原版本>` 重建；噪声与房间响应用原版本的 `source/<原版本>/noise`、`rir`。
+- 记录 ID、参考文本、标签与原版本逐条相同，混合音频 sha256 逐条相同，只有注册音频变了。新旧结果可按 ID 直接对照。
+- 有 6 条 `lead_silence` / `stress-office` 注册短于原来的长度（9.24–9.96 秒）：识别出的起点更靠后，而这几位说话人的语音不够 10 秒。按客户端取前 5 秒评测，不受影响。
+- 构建后的注册（含底噪）用 VAD 复核：short1 人声不足 0.5 秒的，每版从 61–172 条降到 0–5 条（剩下的多是源录音本身几乎没有人声）；lead_silence 与 stress-office 说话起点晚于 2.3 秒的，从 23–212 条降到 1–28 条，起点中位数从 1.5–2.2 秒回到 1.47 秒。8,400 条里 6,809 条注册有变化，其余与原版本逐字节相同。
+
 ## 噪声补充集（ts_asr_noise）
 
 `ts_asr_noise@v1-20261013`：2,040 条、17 个场景，用 2026-10-13 新登记的噪声集（`open_noise` 的 FSD50K 与 `babble_noise_synth` 合成背景人声）扩充脆弱性面板。配方 `scripts/ts_benchmark/recipe-noise.yaml`，生成同样用 `build.py --recipe`。
