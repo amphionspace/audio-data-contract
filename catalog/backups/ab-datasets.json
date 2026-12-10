@@ -473,6 +473,22 @@
       "alias": "ts_asr_hotwords",
       "synced": "2026-11-27"
     },
+    "ts_asr_hotwords@ar-v2-20261210": {
+      "alias": "ts_asr_hotwords",
+      "synced": "2026-12-10"
+    },
+    "ts_asr_hotwords@es-v2-20261210": {
+      "alias": "ts_asr_hotwords",
+      "synced": "2026-12-10"
+    },
+    "ts_asr_hotwords@pt-v2-20261210": {
+      "alias": "ts_asr_hotwords",
+      "synced": "2026-12-10"
+    },
+    "ts_asr_hotwords@v2-20261210": {
+      "alias": "ts_asr_hotwords",
+      "synced": "2026-12-10"
+    },
     "ts_asr_nearfar@firstother-pair-v1-20261207": {
       "alias": "ts_asr_nearfar",
       "synced": "2026-12-07"

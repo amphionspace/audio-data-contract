@@ -123,6 +123,7 @@
       provenance:
         preparation_status: prepared
   provenance:
+    superseded_by: ts_asr_hotwords@v2-20261210
     preparation_status: prepared
     owner: mingdong
     description: TS-ASR + 热词评测集：从 ts-asr-benchmark@v12-20261022（中文）与 ts-asr-benchmark-en@v1-20261031（英文）的记录派生，沿用原音频（audio-index
@@ -196,6 +197,7 @@
       provenance:
         preparation_status: prepared
   provenance:
+    superseded_by: ts_asr_hotwords@es-v2-20261210
     preparation_status: prepared
     owner: mingdong
     description: 西班牙语 TS-ASR + 热词评测集：从 ts-asr-benchmark-es@v1-20261110（ts_asr_benchmark@es-v1-20261110，Common Voice es dev）派生，做法与 v1-20261102（中英）相同：沿用原音频与目标，记录 id 加 es 前缀；hotwords = 目标说话人转写里的热词；metadata.bias_lists：random = 正确词 + 随机词共 10 个，interferer = 正确词 + 其他说话人说出的热词 + 随机词共 20 个（只在有人说了热词时给）；抽样同 v1。热词由 amphiondata 的热词提取提示词经 Qwen3.8-27B 标注并复核（label_hotwords.py），词必须在原文里出现；原始标注随版本存为 hotword-labels.jsonl（另含 CV / FLEURS / MLS es test 的转写标注，供普通 ASR 热词评测）。一个 split：es-synthetic 5,360。
@@ -265,6 +267,7 @@
       provenance:
         preparation_status: prepared
   provenance:
+    superseded_by: ts_asr_hotwords@pt-v2-20261210
     preparation_status: prepared
     owner: mingdong
     description: 葡萄牙语 TS-ASR + 热词评测集：从 ts-asr-benchmark-pt@v1-20261117（ts_asr_benchmark@pt-v1-20261117，Common Voice 27.0 pt dev）派生，做法与西语 es-v1-20261111 相同：沿用原音频与目标，记录 id 加 pt 前缀；hotwords = 目标说话人转写里的热词；metadata.bias_lists：random = 正确词 + 随机词共 10 个，interferer = 正确词 + 其他说话人说出的热词 + 随机词共 20 个（只在有人说了热词时给）；抽样同 v1。热词由 amphiondata 的热词提取提示词经 Qwen3.8-27B 标注并复核（label_hotwords.py），词必须在原文里出现；原始标注随版本存为 hotword-labels.jsonl（CV 27.0 pt test、FLEURS pt、MLS pt test 的转写与 CV pt dev 单句，hotword_bench@pt-v1-20261117 也用它）和 hotword-labels-tsbench.jsonl（TS
@@ -329,6 +332,7 @@
       provenance:
         preparation_status: prepared
   provenance:
+    superseded_by: ts_asr_hotwords@ar-v2-20261210
     preparation_status: prepared
     owner: mingdong
     description: 阿拉伯语 TS-ASR + 热词评测集：从 ts-asr-benchmark-ar@v1-20261127（ts_asr_benchmark@ar-v1-20261127，Common Voice 24.0 ar dev+test）派生，做法与西语 es-v1-20261111、葡语 pt-v1-20261117 相同：沿用原音频与目标，记录 id 加 ar 前缀；hotwords = 目标说话人转写里的热词；metadata.bias_lists：random = 正确词 + 随机词共 10 个，interferer = 正确词 + 其他说话人说出的热词 + 随机词共 20 个（只在有人说了热词时给）；抽样同 v1。热词由 amphiondata 的热词提取提示词经 Qwen3.8-27B 标注并复核（label_hotwords.py），词必须在原文里出现；原始标注随版本存为 hotword-labels.jsonl（CV 24.0 ar test、FLEURS ar、MGB-2 test 的转写，以及 TS 记录里的目标与干扰人文本，一次标完；hotword_bench@ar-v1-20261127
@@ -659,3 +663,364 @@
   recipe_parameters:
     builder: scripts/ts_hotwords/build_eval_set.py --languages th --version th-v1-20261203
     labeler: Qwen3.8-27B, amphiondata extract_hotword prompt + review pass
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_asr_hotwords
+  version: v2-20261210
+  languages:
+  - zh
+  - en
+  tasks:
+  - ts_asr
+  aliases: []
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/ts_asr_hotwords/versions/v2-20261210/state.json
+  - name: audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_asr_hotwords/versions/v2-20261210/audio-index.jsonl.gz
+    sha256: c4437f69a689db48e4b4d0101be6c3b7d9b45bd7ad9d9c55765702b5644303cf
+    metadata:
+      record_count: 24766
+    expected_bytes: 1278084
+  - name: en-real-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_asr_hotwords/versions/v2-20261210/records/en-real.jsonl.gz
+    sha256: 388725f0b9886367e5596f840cb28e4502deb3216b953a557ab4bfcad947eaa2
+    metadata:
+      record_count: 220
+    expected_bytes: 108012
+  - name: en-synthetic-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_asr_hotwords/versions/v2-20261210/records/en-synthetic.jsonl.gz
+    sha256: 2937d3ef2ebdb7ec156bd3933b9a52eb755857d2d84638ce8c3c1e310fa4deb0
+    metadata:
+      record_count: 4126
+    expected_bytes: 2415494
+  - name: zh-real-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_asr_hotwords/versions/v2-20261210/records/zh-real.jsonl.gz
+    sha256: c24df07b12c985976d338752abaf3608af560fb0ca0912a9eabc1c283bafd28b
+    metadata:
+      record_count: 243
+    expected_bytes: 124982
+  - name: zh-synthetic-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_asr_hotwords/versions/v2-20261210/records/zh-synthetic.jsonl.gz
+    sha256: 2d41b12b64839773209864047c2cc3299f36992dcd4e7792a53b0b9d290aafa7
+    metadata:
+      record_count: 7794
+    expected_bytes: 4807653
+  - name: hotword-labels-audit
+    kind: metadata
+    root_alias: aidc_data
+    relative_path: datasets/ts_asr_hotwords/versions/v2-20261210/hotword-labels-audit.jsonl
+    sha256: a507018006d2ce886c0580a19db9eccb9d5aaa7ca482f90a72391fcf966f5c03
+    expected_bytes: 9177
+  - name: changes
+    kind: metadata
+    root_alias: aidc_data
+    relative_path: datasets/ts_asr_hotwords/versions/v2-20261210/changes.jsonl
+    sha256: 3d52da6a41d5456e5a8cf8541d8d70bee1045509b9decdc626d7dc231784f540
+    expected_bytes: 132405
+  splits:
+    en-real:
+      artifacts:
+        records:
+        - en-real-records
+        audio_index:
+        - audio-index
+      statistics:
+        records: 220
+        hotword_case:
+          none: 84
+          gold: 81
+          interferer: 47
+          gold+interferer: 8
+      group: test
+      task: ts_asr
+      provenance:
+        preparation_status: prepared
+    en-synthetic:
+      artifacts:
+        records:
+        - en-synthetic-records
+        audio_index:
+        - audio-index
+      statistics:
+        records: 4126
+        hotword_case:
+          gold: 1007
+          interferer: 1329
+          gold+interferer: 465
+          none: 1325
+      group: test
+      task: ts_asr
+      provenance:
+        preparation_status: prepared
+    zh-real:
+      artifacts:
+        records:
+        - zh-real-records
+        audio_index:
+        - audio-index
+      statistics:
+        records: 243
+        hotword_case:
+          none: 84
+          gold: 87
+          interferer: 50
+          gold+interferer: 22
+      group: test
+      task: ts_asr
+      provenance:
+        preparation_status: prepared
+    zh-synthetic:
+      artifacts:
+        records:
+        - zh-synthetic-records
+        audio_index:
+        - audio-index
+      statistics:
+        records: 7794
+        hotword_case:
+          gold+interferer: 2527
+          none: 1246
+          gold: 1695
+          interferer: 2326
+      group: test
+      task: ts_asr
+      provenance:
+        preparation_status: prepared
+  provenance:
+    preparation_status: prepared
+    owner: mingdong
+    source: ts_asr_hotwords@v1-20261102，源样本换成 *-audit-20261210 质检版本
+    labels: 热词原始标注已登记为各源版本的 <dataset>@<v>-hotword-labels-20261102（metadata.hotword_labels，view <dataset>/hotword-labels）
+    known_issues: 英文合成场景的专有名词少（LibriSpeech/VCTK 朗读文本），英文正例只有 1,500 条左右；真实会议部分条数少（中英文各 200 多条）。
+    audit: datasets/ts_asr_hotwords/versions/v2-20261210/state.json
+    description: ts_asr_hotwords@v1-20261102 换上 12-10 质检修正后的 TS 样本：源版本里用到缺陷源数据的样本已在 *-audit-20261210 重抽（同 ID），enroll-quiet 的注册已重混。逐条与质检版本比对：重抽的 109 条换成质检版本的样本，热词、偏置词表和 hotword_case 按 build_eval_set.py 重算（随机词用按记录 ID 播种的随机数，新句子先用同一模型与复核补标热词，见 hotword-labels-audit.jsonl）；只换了注册音的 593 条只改音频指向，热词不变；其余 11681 条与 v1-20261102 相同（只有版本字段不同）。记录 ID 与条数不变，逐条改动见 changes.jsonl。生成脚本 scripts/ts_hotwords/audit_refresh.py。
+  recipe_parameters:
+    builder: scripts/ts_hotwords/build_eval_set.py
+    labeler: Qwen3.8-27B, amphiondata extract_hotword prompt + review pass
+    random_list: 10
+    interferer_list: 20
+    keep_interferer_only: 1/4
+    keep_plain: 1/8
+    refresh: scripts/ts_hotwords/audit_refresh.py
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_asr_hotwords
+  version: es-v2-20261210
+  languages:
+  - es
+  tasks:
+  - ts_asr
+  aliases: []
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/ts_asr_hotwords/versions/es-v2-20261210/state.json
+  - name: audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_asr_hotwords/versions/es-v2-20261210/audio-index.jsonl.gz
+    sha256: 871966535398e7313048459f9ee419814bd58daee4da360b7b07232724b584f6
+    metadata:
+      record_count: 10720
+    expected_bytes: 556837
+  - name: es-synthetic-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_asr_hotwords/versions/es-v2-20261210/records/es-synthetic.jsonl.gz
+    sha256: 818b8ec9cf9b9285c1a4227edef1883d433eea6c7833f3cd597d3c5885509d5d
+    metadata:
+      record_count: 5360
+    expected_bytes: 4677838
+  - name: hotword-labels-audit
+    kind: metadata
+    root_alias: aidc_data
+    relative_path: datasets/ts_asr_hotwords/versions/es-v2-20261210/hotword-labels-audit.jsonl
+    sha256: ceca128612080bbcb9f69b961982a915f56156dd52cd61a1c1afe764ccd078b1
+    expected_bytes: 4918
+  - name: changes
+    kind: metadata
+    root_alias: aidc_data
+    relative_path: datasets/ts_asr_hotwords/versions/es-v2-20261210/changes.jsonl
+    sha256: 8668f3847934886c599c24f5ba7742f860b984aebea7893c69c2ad9c30ef8c2e
+    expected_bytes: 131604
+  splits:
+    es-synthetic:
+      artifacts:
+        records:
+        - es-synthetic-records
+        audio_index:
+        - audio-index
+      statistics:
+        records: 5360
+        hotword_case:
+          gold+interferer: 2422
+          interferer: 1830
+          gold: 753
+          none: 355
+      group: test
+      task: ts_asr
+      provenance:
+        preparation_status: prepared
+  provenance:
+    preparation_status: prepared
+    owner: mingdong
+    source: ts_asr_hotwords@es-v1-20261111，源样本换成 *-audit-20261210 质检版本
+    known_issues: 没有真实会议部分（西语没有真实会议源数据）；CV 句子多来自维基百科，人名地名多，干扰人热词（interferer）比中英文多，none 只有 317 条。
+    audit: datasets/ts_asr_hotwords/versions/es-v2-20261210/state.json
+    description: ts_asr_hotwords@es-v1-20261111 换上 12-10 质检修正后的 TS 样本：源版本里用到缺陷源数据的样本已在 *-audit-20261210 重抽（同 ID），enroll-quiet 的注册已重混。逐条与质检版本比对：重抽的 296 条换成质检版本的样本，热词、偏置词表和 hotword_case 按 build_eval_set.py 重算（随机词用按记录 ID 播种的随机数，新句子先用同一模型与复核补标热词，见 hotword-labels-audit.jsonl）；只换了注册音的 349 条只改音频指向，热词不变；其余 4715 条与 es-v1-20261111 相同（只有版本字段不同）。记录 ID 与条数不变，逐条改动见 changes.jsonl。生成脚本 scripts/ts_hotwords/audit_refresh.py。
+  recipe_parameters:
+    builder: scripts/ts_hotwords/build_eval_set.py --languages es --version es-v1-20261111
+    labeler: Qwen3.8-27B, amphiondata extract_hotword prompt + review pass
+    refresh: scripts/ts_hotwords/audit_refresh.py
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_asr_hotwords
+  version: pt-v2-20261210
+  languages:
+  - pt
+  tasks:
+  - ts_asr
+  aliases: []
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/ts_asr_hotwords/versions/pt-v2-20261210/state.json
+  - name: audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_asr_hotwords/versions/pt-v2-20261210/audio-index.jsonl.gz
+    sha256: a8846705d466580c86e462b3d55a659e34c8670cf65ed0a84d9a053700b39b55
+    metadata:
+      record_count: 8520
+    expected_bytes: 443840
+  - name: pt-synthetic-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_asr_hotwords/versions/pt-v2-20261210/records/pt-synthetic.jsonl.gz
+    sha256: fd9020469d3ef21c5bd0fac3ab784d13456f8ae70864d8d1f73dc775f36dddf5
+    metadata:
+      record_count: 4260
+    expected_bytes: 3563656
+  - name: hotword-labels-audit
+    kind: metadata
+    root_alias: aidc_data
+    relative_path: datasets/ts_asr_hotwords/versions/pt-v2-20261210/hotword-labels-audit.jsonl
+    sha256: e2790f9284c5d71a3dcc6a4453c9c213b3971f17040974deb165292221ea28a0
+    expected_bytes: 3775
+  - name: changes
+    kind: metadata
+    root_alias: aidc_data
+    relative_path: datasets/ts_asr_hotwords/versions/pt-v2-20261210/changes.jsonl
+    sha256: e4766b4c3397ee34db2e712d5b47f4b6e3cfe9b7c431d4c67b410b82ac36bf2e
+    expected_bytes: 94252
+  splits:
+    pt-synthetic:
+      artifacts:
+        records:
+        - pt-synthetic-records
+        audio_index:
+        - audio-index
+      statistics:
+        records: 4260
+        hotword_case:
+          none: 572
+          interferer: 1459
+          gold+interferer: 1196
+          gold: 1033
+      group: test
+      task: ts_asr
+      provenance:
+        preparation_status: prepared
+  provenance:
+    preparation_status: prepared
+    owner: mingdong
+    source: ts_asr_hotwords@pt-v1-20261117，源样本换成 *-audit-20261210 质检版本
+    known_issues: 没有真实会议部分（葡语没有真实会议源数据）。
+    audit: datasets/ts_asr_hotwords/versions/pt-v2-20261210/state.json
+    description: ts_asr_hotwords@pt-v1-20261117 换上 12-10 质检修正后的 TS 样本：源版本里用到缺陷源数据的样本已在 *-audit-20261210 重抽（同 ID），enroll-quiet 的注册已重混。逐条与质检版本比对：重抽的 170 条换成质检版本的样本，热词、偏置词表和 hotword_case 按 build_eval_set.py 重算（随机词用按记录 ID 播种的随机数，新句子先用同一模型与复核补标热词，见 hotword-labels-audit.jsonl）；只换了注册音的 303 条只改音频指向，热词不变；其余 3787 条与 pt-v1-20261117 相同（只有版本字段不同）。记录 ID 与条数不变，逐条改动见 changes.jsonl。生成脚本 scripts/ts_hotwords/audit_refresh.py。
+  recipe_parameters:
+    builder: scripts/ts_hotwords/build_eval_set.py --languages pt --version pt-v1-20261117
+    labeler: Qwen3.8-27B, amphiondata extract_hotword prompt + review pass
+    refresh: scripts/ts_hotwords/audit_refresh.py
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_asr_hotwords
+  version: ar-v2-20261210
+  languages:
+  - ar
+  tasks:
+  - ts_asr
+  aliases: []
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/ts_asr_hotwords/versions/ar-v2-20261210/state.json
+  - name: audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_asr_hotwords/versions/ar-v2-20261210/audio-index.jsonl.gz
+    sha256: f5f145b78d52e411871dd90f0c90ae6a268c0c033394f23134fef9c6feec61fa
+    metadata:
+      record_count: 6038
+    expected_bytes: 313606
+  - name: ar-synthetic-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_asr_hotwords/versions/ar-v2-20261210/records/ar-synthetic.jsonl.gz
+    sha256: c0abf779860960c8e6c614e7e65dabf6d6b16146b9d931200486451277ba86ee
+    metadata:
+      record_count: 3019
+    expected_bytes: 2491413
+  - name: hotword-labels-audit
+    kind: metadata
+    root_alias: aidc_data
+    relative_path: datasets/ts_asr_hotwords/versions/ar-v2-20261210/hotword-labels-audit.jsonl
+    sha256: 27d871cb096df4bc8c6f02e3b5f67d0e62a78f1b2b759d5f7fbbef7bd33db1ba
+    expected_bytes: 4050
+  - name: changes
+    kind: metadata
+    root_alias: aidc_data
+    relative_path: datasets/ts_asr_hotwords/versions/ar-v2-20261210/changes.jsonl
+    sha256: 926ac4467e825df55c7746fac672dcac20ac34e1d076fd1fcf3f4675af805640
+    expected_bytes: 48351
+  splits:
+    ar-synthetic:
+      artifacts:
+        records:
+        - ar-synthetic-records
+        audio_index:
+        - audio-index
+      statistics:
+        records: 3019
+        hotword_case:
+          interferer: 1117
+          gold: 635
+          gold+interferer: 388
+          none: 879
+      group: test
+      task: ts_asr
+      provenance:
+        preparation_status: prepared
+  provenance:
+    preparation_status: prepared
+    owner: mingdong
+    source: ts_asr_hotwords@ar-v1-20261127，源样本换成 *-audit-20261210 质检版本
+    known_issues: 没有真实会议部分（阿拉伯语没有真实会议源数据）。
+    audit: datasets/ts_asr_hotwords/versions/ar-v2-20261210/state.json
+    description: ts_asr_hotwords@ar-v1-20261127 换上 12-10 质检修正后的 TS 样本：源版本里用到缺陷源数据的样本已在 *-audit-20261210 重抽（同 ID），enroll-quiet 的注册已重混。逐条与质检版本比对：重抽的 43 条换成质检版本的样本，热词、偏置词表和 hotword_case 按 build_eval_set.py 重算（随机词用按记录 ID 播种的随机数，新句子先用同一模型与复核补标热词，见 hotword-labels-audit.jsonl）；只换了注册音的 210 条只改音频指向，热词不变；其余 2766 条与 ar-v1-20261127 相同（只有版本字段不同）。记录 ID 与条数不变，逐条改动见 changes.jsonl。生成脚本 scripts/ts_hotwords/audit_refresh.py。
+  recipe_parameters:
+    builder: scripts/ts_hotwords/build_eval_set.py --languages ar --version ar-v1-20261127
+    labeler: Qwen3.8-27B, amphiondata extract_hotword prompt + review pass
+    refresh: scripts/ts_hotwords/audit_refresh.py
