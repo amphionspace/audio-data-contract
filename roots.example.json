@@ -245,5 +245,6 @@
   "shalcas22a": "/workspace/data/datasets/shalcas22a",
   "tedlium3": "/workspace/data/datasets/tedlium3",
   "librispeechmix": "/workspace/data/datasets/librispeechmix",
-  "librimix_test": "/workspace/data/datasets/librimix_test"
+  "librimix_test": "/workspace/data/datasets/librimix_test",
+  "tse_benchmark": "/workspace/data/datasets/tse_benchmark"
 }

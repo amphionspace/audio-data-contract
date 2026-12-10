@@ -1,0 +1,873 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: tse_benchmark
+  version: v1-20261209
+  languages:
+  - zh
+  tasks:
+  - tse
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: tse_benchmark
+    relative_path: versions/v1-20261209/audio-index.jsonl.gz
+    sha256: a97f90fe7feaeb093cb648f615df82e3ecab2e31c7c6f14b3a1024c03a2f5ddc
+    metadata:
+      record_count: 7200
+  - name: near-noise-pos-records
+    kind: audio-records
+    root_alias: tse_benchmark
+    relative_path: versions/v1-20261209/records/near-noise-pos.jsonl.gz
+    sha256: f95bb3fbeb91a286f62855df084ae496935d7952e4e6e40d39f050aca1372568
+    metadata:
+      record_count: 100
+  - name: near-events-pos-records
+    kind: audio-records
+    root_alias: tse_benchmark
+    relative_path: versions/v1-20261209/records/near-events-pos.jsonl.gz
+    sha256: abf9ac787c1aa1cee7267543ee7dd2e3122dce98628db25f4835648d63856305
+    metadata:
+      record_count: 100
+  - name: near-neg-records
+    kind: audio-records
+    root_alias: tse_benchmark
+    relative_path: versions/v1-20261209/records/near-neg.jsonl.gz
+    sha256: 41c956d1dca8d580e5396bce25939c16600b24f1c8f196789009ed916c17dbaf
+    metadata:
+      record_count: 50
+  - name: small-noise-pos-records
+    kind: audio-records
+    root_alias: tse_benchmark
+    relative_path: versions/v1-20261209/records/small-noise-pos.jsonl.gz
+    sha256: 1fa54ccc84c6b1a8d4fc3b04867336f22ce4f0864e4b6387c78bd76c5f307bdc
+    metadata:
+      record_count: 100
+  - name: small-events-pos-records
+    kind: audio-records
+    root_alias: tse_benchmark
+    relative_path: versions/v1-20261209/records/small-events-pos.jsonl.gz
+    sha256: cb1ab47d497cd15804ec96ed9d8f01d6b6ad38f84bd90f86d70fdba0b67fac49
+    metadata:
+      record_count: 100
+  - name: small-neg-records
+    kind: audio-records
+    root_alias: tse_benchmark
+    relative_path: versions/v1-20261209/records/small-neg.jsonl.gz
+    sha256: 7e27b62a6122dbda451fb98dcf8c72db52e76e078c97315fcf5f2f6923f2e60b
+    metadata:
+      record_count: 50
+  - name: medium-babble-pos-records
+    kind: audio-records
+    root_alias: tse_benchmark
+    relative_path: versions/v1-20261209/records/medium-babble-pos.jsonl.gz
+    sha256: 8879b5559d95221b5575db0104b5194d05485ed85e71d65389b5a8cdb767ab48
+    metadata:
+      record_count: 200
+  - name: medium-music-pos-records
+    kind: audio-records
+    root_alias: tse_benchmark
+    relative_path: versions/v1-20261209/records/medium-music-pos.jsonl.gz
+    sha256: 46dc2deac9ee34aeb1e31082a84d4c630d0c330819e366721e3fc87ec0e27dc2
+    metadata:
+      record_count: 200
+  - name: medium-neg-records
+    kind: audio-records
+    root_alias: tse_benchmark
+    relative_path: versions/v1-20261209/records/medium-neg.jsonl.gz
+    sha256: f93980a08c5498c13d2ddd92d41ea7ab4b1c0151246b0a1cd89fd28031da23f5
+    metadata:
+      record_count: 100
+  - name: large-babble-pos-records
+    kind: audio-records
+    root_alias: tse_benchmark
+    relative_path: versions/v1-20261209/records/large-babble-pos.jsonl.gz
+    sha256: c4b276abb4cc320259a48cc6ed80b7d4dc65aa708892fe9c3e0c076b4fd9c991
+    metadata:
+      record_count: 200
+  - name: large-crowd-pos-records
+    kind: audio-records
+    root_alias: tse_benchmark
+    relative_path: versions/v1-20261209/records/large-crowd-pos.jsonl.gz
+    sha256: 78b7b4ccb0022e4f1f04454083a09d92ad51c980edccd290c8cde37e3da59fb5
+    metadata:
+      record_count: 200
+  - name: large-neg-records
+    kind: audio-records
+    root_alias: tse_benchmark
+    relative_path: versions/v1-20261209/records/large-neg.jsonl.gz
+    sha256: 14dfb5bdec7b54b920527df5bb95b79116619e198647097c4f73fc113ca82db5
+    metadata:
+      record_count: 100
+  - name: outdoor-traffic-pos-records
+    kind: audio-records
+    root_alias: tse_benchmark
+    relative_path: versions/v1-20261209/records/outdoor-traffic-pos.jsonl.gz
+    sha256: 0ec086342c75e7cec221c0946685ced15fbd534f7b6ed854224f0f2363fa1af2
+    metadata:
+      record_count: 400
+  - name: outdoor-neg-records
+    kind: audio-records
+    root_alias: tse_benchmark
+    relative_path: versions/v1-20261209/records/outdoor-neg.jsonl.gz
+    sha256: 9db7b11bfed6b5ad7a43968fce40bb217b2cc1ce9a5af0cdd76e015902872ace
+    metadata:
+      record_count: 100
+  splits:
+    near-noise-pos:
+      artifacts:
+        records:
+        - near-noise-pos-records
+        audio_index:
+        - audio-index
+      task: tse
+      statistics:
+        records: 100
+        duration_hours: 0.3003
+        duration_basis: Mixture duration
+      provenance:
+        description: 'near: {"kind": "pos", "schedule": "full", "k": [1, 2], "sir_db": [0, 6], "noise": {"kind": "musan_noise", "snr_db": [10, 20]}, "duration": [6, 15], "target_pool": "clean", "interferer_pool": "mixed", "max_talkers": 2, "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10}'
+    near-events-pos:
+      artifacts:
+        records:
+        - near-events-pos-records
+        audio_index:
+        - audio-index
+      task: tse
+      statistics:
+        records: 100
+        duration_hours: 0.2881
+        duration_basis: Mixture duration
+      provenance:
+        description: 'near: {"kind": "pos", "schedule": "full", "k": [1, 2], "sir_db": [0, 6], "noise": {"kind": "fsd_events", "snr_db": [10, 20]}, "duration": [6, 15], "target_pool": "clean", "interferer_pool": "mixed", "max_talkers": 2, "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10}'
+    near-neg:
+      artifacts:
+        records:
+        - near-neg-records
+        audio_index:
+        - audio-index
+      task: tse
+      statistics:
+        records: 50
+        duration_hours: 0.1421
+        duration_basis: Mixture duration
+      provenance:
+        description: 'near: {"kind": "neg", "k": [1, 2], "noise": {"kind": "musan_noise", "snr_db": [10, 20]}, "duration": [6, 15], "target_pool": "clean", "interferer_pool": "mixed", "max_talkers": 2, "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10}'
+    small-noise-pos:
+      artifacts:
+        records:
+        - small-noise-pos-records
+        audio_index:
+        - audio-index
+      task: tse
+      statistics:
+        records: 100
+        duration_hours: 0.2931
+        duration_basis: Mixture duration
+      provenance:
+        description: 'small: {"kind": "pos", "schedule": "full", "k": [1, 3], "sir_db": [2, 5], "room": "small", "noise": {"kind": "musan_noise", "snr_db": [5, 15]}, "duration": [6, 15], "target_pool": "clean", "interferer_pool": "mixed", "max_talkers": 2, "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10}'
+    small-events-pos:
+      artifacts:
+        records:
+        - small-events-pos-records
+        audio_index:
+        - audio-index
+      task: tse
+      statistics:
+        records: 100
+        duration_hours: 0.3021
+        duration_basis: Mixture duration
+      provenance:
+        description: 'small: {"kind": "pos", "schedule": "full", "k": [1, 3], "sir_db": [2, 5], "room": "small", "noise": {"kind": "fsd_events", "snr_db": [5, 15]}, "duration": [6, 15], "target_pool": "clean", "interferer_pool": "mixed", "max_talkers": 2, "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10}'
+    small-neg:
+      artifacts:
+        records:
+        - small-neg-records
+        audio_index:
+        - audio-index
+      task: tse
+      statistics:
+        records: 50
+        duration_hours: 0.1462
+        duration_basis: Mixture duration
+      provenance:
+        description: 'small: {"kind": "neg", "k": [1, 3], "room": "small", "noise": {"kind": "musan_noise", "snr_db": [5, 15]}, "duration": [6, 15], "target_pool": "clean", "interferer_pool": "mixed", "max_talkers": 2, "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10}'
+    medium-babble-pos:
+      artifacts:
+        records:
+        - medium-babble-pos-records
+        audio_index:
+        - audio-index
+      task: tse
+      statistics:
+        records: 200
+        duration_hours: 0.5702
+        duration_basis: Mixture duration
+      provenance:
+        description: 'medium: {"kind": "pos", "schedule": "full", "k": [1, 3], "sir_db": [2, 8], "room": "medium", "noise": {"kind": "babble_zh", "snr_db": [5, 10]}, "duration": [6, 15], "target_pool": "clean", "interferer_pool": "mixed", "max_talkers": 2, "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10}'
+    medium-music-pos:
+      artifacts:
+        records:
+        - medium-music-pos-records
+        audio_index:
+        - audio-index
+      task: tse
+      statistics:
+        records: 200
+        duration_hours: 0.5782
+        duration_basis: Mixture duration
+      provenance:
+        description: 'medium: {"kind": "pos", "schedule": "full", "k": [1, 3], "sir_db": [2, 8], "room": "medium", "noise": {"kind": "musan_music", "snr_db": [5, 10]}, "duration": [6, 15], "target_pool": "clean", "interferer_pool": "mixed", "max_talkers": 2, "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10}'
+    medium-neg:
+      artifacts:
+        records:
+        - medium-neg-records
+        audio_index:
+        - audio-index
+      task: tse
+      statistics:
+        records: 100
+        duration_hours: 0.2985
+        duration_basis: Mixture duration
+      provenance:
+        description: 'medium: {"kind": "neg", "k": [1, 3], "room": "medium", "noise": {"kind": "babble_zh", "snr_db": [5, 10]}, "duration": [6, 15], "target_pool": "clean", "interferer_pool": "mixed", "max_talkers": 2, "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10}'
+    large-babble-pos:
+      artifacts:
+        records:
+        - large-babble-pos-records
+        audio_index:
+        - audio-index
+      task: tse
+      statistics:
+        records: 200
+        duration_hours: 0.574
+        duration_basis: Mixture duration
+      provenance:
+        description: 'large: {"kind": "pos", "schedule": "full", "k": [1, 3], "sir_db": [2, 8], "room": "large", "noise": {"kind": "babble_zh", "snr_db": [2, 8]}, "duration": [6, 15], "target_pool": "clean", "interferer_pool": "mixed", "max_talkers": 2, "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10}'
+    large-crowd-pos:
+      artifacts:
+        records:
+        - large-crowd-pos-records
+        audio_index:
+        - audio-index
+      task: tse
+      statistics:
+        records: 200
+        duration_hours: 0.6053
+        duration_basis: Mixture duration
+      provenance:
+        description: 'large: {"kind": "pos", "schedule": "full", "k": [1, 3], "sir_db": [2, 8], "room": "large", "noise": {"kind": "fsd_crowd", "snr_db": [2, 8]}, "duration": [6, 15], "target_pool": "clean", "interferer_pool": "mixed", "max_talkers": 2, "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10}'
+    large-neg:
+      artifacts:
+        records:
+        - large-neg-records
+        audio_index:
+        - audio-index
+      task: tse
+      statistics:
+        records: 100
+        duration_hours: 0.3004
+        duration_basis: Mixture duration
+      provenance:
+        description: 'large: {"kind": "neg", "k": [1, 3], "room": "large", "noise": {"kind": "babble_zh", "snr_db": [2, 8]}, "duration": [6, 15], "target_pool": "clean", "interferer_pool": "mixed", "max_talkers": 2, "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10}'
+    outdoor-traffic-pos:
+      artifacts:
+        records:
+        - outdoor-traffic-pos-records
+        audio_index:
+        - audio-index
+      task: tse
+      statistics:
+        records: 400
+        duration_hours: 1.1455
+        duration_basis: Mixture duration
+      provenance:
+        description: 'outdoor: {"kind": "pos", "schedule": "full", "k": [1, 3], "sir_db": [2, 15], "room": "outdoor", "noise": {"kind": "traffic", "snr_db": [-2, 5]}, "duration": [6, 15], "target_pool": "clean", "interferer_pool": "mixed", "max_talkers": 2, "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10}'
+    outdoor-neg:
+      artifacts:
+        records:
+        - outdoor-neg-records
+        audio_index:
+        - audio-index
+      task: tse
+      statistics:
+        records: 100
+        duration_hours: 0.2983
+        duration_basis: Mixture duration
+      provenance:
+        description: 'outdoor: {"kind": "neg", "k": [1, 3], "room": "outdoor", "noise": {"kind": "traffic", "snr_db": [-2, 5]}, "duration": [6, 15], "target_pool": "clean", "interferer_pool": "mixed", "max_talkers": 2, "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10}'
+  provenance:
+    status: complete
+    synthetic: full
+    summary: TSE 评测集：5 类声学环境，合成部分带干净目标
+    owner: mingdong
+    snapshot_date: '2026-12-09'
+    build_script: scripts/ts_benchmark/build.py
+    description: 目标说话人提取（TSE）评测集的合成部分（中文）：AISHELL-3、AISHELL-1 test 的干净录音作目标，KeSpeech、MagicData、AISHELL-2、AISHELL-3、AISHELL-1 test 作干扰人，按近讲、小房间、中房间、大房间、室外 5 类声学环境合成，每条目标在场的样本带与混合音对齐的干净目标参考。只用于评测，不进训练。配方见 scripts/ts_benchmark/recipe-tse.yaml。
+    sources:
+    - aishell3@legacy-20260804:test
+    - kespeech@legacy-20260804:test
+    - magicdata@legacy-20260804:test
+    - aishell2@legacy-20260804:test
+    - aishell@legacy-20260804:test
+- schema_version: dataset-catalog/2.0
+  dataset_id: tse_benchmark
+  version: en-v1-20261209
+  languages:
+  - en
+  tasks:
+  - tse
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: tse_benchmark
+    relative_path: versions/en-v1-20261209/audio-index.jsonl.gz
+    sha256: 25b3ab5db24218feefbaeb8303b7df69df356957713c9386596fd5c9e5529ee0
+    metadata:
+      record_count: 7400
+  - name: near-noise-pos-records
+    kind: audio-records
+    root_alias: tse_benchmark
+    relative_path: versions/en-v1-20261209/records/near-noise-pos.jsonl.gz
+    sha256: c5c0c982441bb9483376f9a76f8eb18c4f4a8e59c2cc2f542e05db9ec6448df2
+    metadata:
+      record_count: 150
+  - name: near-events-pos-records
+    kind: audio-records
+    root_alias: tse_benchmark
+    relative_path: versions/en-v1-20261209/records/near-events-pos.jsonl.gz
+    sha256: 8f64cf03f95690148bc60e73abaf1d28cdedff558e4a9557fa2b0608a2977d01
+    metadata:
+      record_count: 150
+  - name: near-neg-records
+    kind: audio-records
+    root_alias: tse_benchmark
+    relative_path: versions/en-v1-20261209/records/near-neg.jsonl.gz
+    sha256: 7161ee6e07aef42040404ffbe7f6dced09b7b38c9ddd3ffeff65817b52c1add1
+    metadata:
+      record_count: 76
+  - name: small-noise-pos-records
+    kind: audio-records
+    root_alias: tse_benchmark
+    relative_path: versions/en-v1-20261209/records/small-noise-pos.jsonl.gz
+    sha256: addbafc64c9d223f0475c8f07c07a58e8678b771efccbcb0100997646fbdb73b
+    metadata:
+      record_count: 112
+  - name: small-events-pos-records
+    kind: audio-records
+    root_alias: tse_benchmark
+    relative_path: versions/en-v1-20261209/records/small-events-pos.jsonl.gz
+    sha256: f304e1c26869abfad4525ecd854ff42bf2615e0c07884170bea834aaf59cc3b5
+    metadata:
+      record_count: 112
+  - name: small-neg-records
+    kind: audio-records
+    root_alias: tse_benchmark
+    relative_path: versions/en-v1-20261209/records/small-neg.jsonl.gz
+    sha256: ca73bf21a57aef9a109c9dc726f7b9341fff6301db2ecddca87f82e2f64fb016
+    metadata:
+      record_count: 52
+  - name: medium-babble-pos-records
+    kind: audio-records
+    root_alias: tse_benchmark
+    relative_path: versions/en-v1-20261209/records/medium-babble-pos.jsonl.gz
+    sha256: df7b9a9a38f71f4bd8da6030c64b728fe51ddcb5247e64a9cb64421198772eaa
+    metadata:
+      record_count: 163
+  - name: medium-music-pos-records
+    kind: audio-records
+    root_alias: tse_benchmark
+    relative_path: versions/en-v1-20261209/records/medium-music-pos.jsonl.gz
+    sha256: 187f0030078557bf654bc5609192657297a068f098de3bcf92e5185b2a0587d3
+    metadata:
+      record_count: 163
+  - name: medium-neg-records
+    kind: audio-records
+    root_alias: tse_benchmark
+    relative_path: versions/en-v1-20261209/records/medium-neg.jsonl.gz
+    sha256: 0f9888fc0277664fa29b7226b3bde5b1dd0b5a7a1ce954c02cbd3b305fd85bdd
+    metadata:
+      record_count: 72
+  - name: large-babble-pos-records
+    kind: audio-records
+    root_alias: tse_benchmark
+    relative_path: versions/en-v1-20261209/records/large-babble-pos.jsonl.gz
+    sha256: 246e2037ab1cc63414a892bcfa933c455d51dec1448ba44b6a065e849e090b00
+    metadata:
+      record_count: 200
+  - name: large-crowd-pos-records
+    kind: audio-records
+    root_alias: tse_benchmark
+    relative_path: versions/en-v1-20261209/records/large-crowd-pos.jsonl.gz
+    sha256: 853db7b5701f772233fe6540d4eeb3224ff64929d6db1b3bebae42e8991bb3fe
+    metadata:
+      record_count: 200
+  - name: large-neg-records
+    kind: audio-records
+    root_alias: tse_benchmark
+    relative_path: versions/en-v1-20261209/records/large-neg.jsonl.gz
+    sha256: 52595c356d166fb001b759e5cf3e0629dee70313665db68920afade86ca80391
+    metadata:
+      record_count: 100
+  - name: outdoor-traffic-pos-records
+    kind: audio-records
+    root_alias: tse_benchmark
+    relative_path: versions/en-v1-20261209/records/outdoor-traffic-pos.jsonl.gz
+    sha256: b79e6ce7006e4da4f1afb2b7e2bada5bc0493ba3a2a7c68010b3da62ce867cd1
+    metadata:
+      record_count: 400
+  - name: outdoor-neg-records
+    kind: audio-records
+    root_alias: tse_benchmark
+    relative_path: versions/en-v1-20261209/records/outdoor-neg.jsonl.gz
+    sha256: 1c9647c8132f5d5a80cd027143ee07ae7bce8db3870b5719d2cb5e5d6aded176
+    metadata:
+      record_count: 100
+  splits:
+    near-noise-pos:
+      artifacts:
+        records:
+        - near-noise-pos-records
+        audio_index:
+        - audio-index
+      task: tse
+      statistics:
+        records: 150
+        duration_hours: 0.459
+        duration_basis: Mixture duration
+      provenance:
+        description: 'near: {"kind": "pos", "schedule": "full", "k": [1, 2], "sir_db": [0, 6], "noise": {"kind": "musan_noise", "snr_db": [10, 20]}, "duration": [6, 15], "target_pool": "clean", "interferer_pool": "mixed", "max_talkers": 2, "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "en"}'
+    near-events-pos:
+      artifacts:
+        records:
+        - near-events-pos-records
+        audio_index:
+        - audio-index
+      task: tse
+      statistics:
+        records: 150
+        duration_hours: 0.4455
+        duration_basis: Mixture duration
+      provenance:
+        description: 'near: {"kind": "pos", "schedule": "full", "k": [1, 2], "sir_db": [0, 6], "noise": {"kind": "fsd_events", "snr_db": [10, 20]}, "duration": [6, 15], "target_pool": "clean", "interferer_pool": "mixed", "max_talkers": 2, "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "en"}'
+    near-neg:
+      artifacts:
+        records:
+        - near-neg-records
+        audio_index:
+        - audio-index
+      task: tse
+      statistics:
+        records: 76
+        duration_hours: 0.2176
+        duration_basis: Mixture duration
+      provenance:
+        description: 'near: {"kind": "neg", "k": [1, 2], "noise": {"kind": "musan_noise", "snr_db": [10, 20]}, "duration": [6, 15], "target_pool": "clean", "interferer_pool": "mixed", "max_talkers": 2, "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "en"}'
+    small-noise-pos:
+      artifacts:
+        records:
+        - small-noise-pos-records
+        audio_index:
+        - audio-index
+      task: tse
+      statistics:
+        records: 112
+        duration_hours: 0.3278
+        duration_basis: Mixture duration
+      provenance:
+        description: 'small: {"kind": "pos", "schedule": "full", "k": [1, 3], "sir_db": [2, 5], "room": "small", "noise": {"kind": "musan_noise", "snr_db": [5, 15]}, "duration": [6, 15], "target_pool": "clean", "interferer_pool": "mixed", "max_talkers": 2, "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "en"}'
+    small-events-pos:
+      artifacts:
+        records:
+        - small-events-pos-records
+        audio_index:
+        - audio-index
+      task: tse
+      statistics:
+        records: 112
+        duration_hours: 0.3332
+        duration_basis: Mixture duration
+      provenance:
+        description: 'small: {"kind": "pos", "schedule": "full", "k": [1, 3], "sir_db": [2, 5], "room": "small", "noise": {"kind": "fsd_events", "snr_db": [5, 15]}, "duration": [6, 15], "target_pool": "clean", "interferer_pool": "mixed", "max_talkers": 2, "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "en"}'
+    small-neg:
+      artifacts:
+        records:
+        - small-neg-records
+        audio_index:
+        - audio-index
+      task: tse
+      statistics:
+        records: 52
+        duration_hours: 0.1537
+        duration_basis: Mixture duration
+      provenance:
+        description: 'small: {"kind": "neg", "k": [1, 3], "room": "small", "noise": {"kind": "musan_noise", "snr_db": [5, 15]}, "duration": [6, 15], "target_pool": "clean", "interferer_pool": "mixed", "max_talkers": 2, "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "en"}'
+    medium-babble-pos:
+      artifacts:
+        records:
+        - medium-babble-pos-records
+        audio_index:
+        - audio-index
+      task: tse
+      statistics:
+        records: 163
+        duration_hours: 0.4594
+        duration_basis: Mixture duration
+      provenance:
+        description: 'medium: {"kind": "pos", "schedule": "full", "k": [1, 3], "sir_db": [2, 8], "room": "medium", "noise": {"kind": "babble_en", "snr_db": [5, 10]}, "duration": [6, 15], "target_pool": "clean", "interferer_pool": "mixed", "max_talkers": 2, "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "en"}'
+    medium-music-pos:
+      artifacts:
+        records:
+        - medium-music-pos-records
+        audio_index:
+        - audio-index
+      task: tse
+      statistics:
+        records: 163
+        duration_hours: 0.4669
+        duration_basis: Mixture duration
+      provenance:
+        description: 'medium: {"kind": "pos", "schedule": "full", "k": [1, 3], "sir_db": [2, 8], "room": "medium", "noise": {"kind": "musan_music", "snr_db": [5, 10]}, "duration": [6, 15], "target_pool": "clean", "interferer_pool": "mixed", "max_talkers": 2, "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "en"}'
+    medium-neg:
+      artifacts:
+        records:
+        - medium-neg-records
+        audio_index:
+        - audio-index
+      task: tse
+      statistics:
+        records: 72
+        duration_hours: 0.2157
+        duration_basis: Mixture duration
+      provenance:
+        description: 'medium: {"kind": "neg", "k": [1, 3], "room": "medium", "noise": {"kind": "babble_en", "snr_db": [5, 10]}, "duration": [6, 15], "target_pool": "clean", "interferer_pool": "mixed", "max_talkers": 2, "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "en"}'
+    large-babble-pos:
+      artifacts:
+        records:
+        - large-babble-pos-records
+        audio_index:
+        - audio-index
+      task: tse
+      statistics:
+        records: 200
+        duration_hours: 0.5781
+        duration_basis: Mixture duration
+      provenance:
+        description: 'large: {"kind": "pos", "schedule": "full", "k": [1, 3], "sir_db": [2, 8], "room": "large", "noise": {"kind": "babble_en", "snr_db": [2, 8]}, "duration": [6, 15], "target_pool": "clean", "interferer_pool": "mixed", "max_talkers": 2, "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "en"}'
+    large-crowd-pos:
+      artifacts:
+        records:
+        - large-crowd-pos-records
+        audio_index:
+        - audio-index
+      task: tse
+      statistics:
+        records: 200
+        duration_hours: 0.593
+        duration_basis: Mixture duration
+      provenance:
+        description: 'large: {"kind": "pos", "schedule": "full", "k": [1, 3], "sir_db": [2, 8], "room": "large", "noise": {"kind": "fsd_crowd", "snr_db": [2, 8]}, "duration": [6, 15], "target_pool": "clean", "interferer_pool": "mixed", "max_talkers": 2, "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "en"}'
+    large-neg:
+      artifacts:
+        records:
+        - large-neg-records
+        audio_index:
+        - audio-index
+      task: tse
+      statistics:
+        records: 100
+        duration_hours: 0.3004
+        duration_basis: Mixture duration
+      provenance:
+        description: 'large: {"kind": "neg", "k": [1, 3], "room": "large", "noise": {"kind": "babble_en", "snr_db": [2, 8]}, "duration": [6, 15], "target_pool": "clean", "interferer_pool": "mixed", "max_talkers": 2, "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "en"}'
+    outdoor-traffic-pos:
+      artifacts:
+        records:
+        - outdoor-traffic-pos-records
+        audio_index:
+        - audio-index
+      task: tse
+      statistics:
+        records: 400
+        duration_hours: 1.1146
+        duration_basis: Mixture duration
+      provenance:
+        description: 'outdoor: {"kind": "pos", "schedule": "full", "k": [1, 3], "sir_db": [2, 15], "room": "outdoor", "noise": {"kind": "traffic", "snr_db": [-2, 5]}, "duration": [6, 15], "target_pool": "clean", "interferer_pool": "mixed", "max_talkers": 2, "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "en"}'
+    outdoor-neg:
+      artifacts:
+        records:
+        - outdoor-neg-records
+        audio_index:
+        - audio-index
+      task: tse
+      statistics:
+        records: 100
+        duration_hours: 0.2983
+        duration_basis: Mixture duration
+      provenance:
+        description: 'outdoor: {"kind": "neg", "k": [1, 3], "room": "outdoor", "noise": {"kind": "traffic", "snr_db": [-2, 5]}, "duration": [6, 15], "target_pool": "clean", "interferer_pool": "mixed", "max_talkers": 2, "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "en"}'
+  provenance:
+    status: complete
+    synthetic: full
+    summary: TSE 评测集：5 类声学环境，合成部分带干净目标
+    owner: mingdong
+    snapshot_date: '2026-12-09'
+    build_script: scripts/ts_benchmark/build.py
+    description: 目标说话人提取（TSE）评测集的合成部分（英文）：VCTK、LibriSpeech test-clean 的干净录音作目标，VCTK、LibriSpeech test-clean/test-other、CS-Dialogue 英文 test 作干扰人，按近讲、小房间、中房间、大房间、室外 5 类声学环境合成，每条目标在场的样本带与混合音对齐的干净目标参考。只用于评测，不进训练。配方见 scripts/ts_benchmark/recipe-tse-en.yaml。
+    sources:
+    - vctk@tts-unified-v0.1:train
+    - cs_dialogue_en@legacy-20260804:test
+    - librispeech@legacy-20260804:test_clean
+    - librispeech@legacy-20260804:test_other
+- schema_version: dataset-catalog/2.0
+  dataset_id: tse_benchmark
+  version: real-v1-20261209
+  languages:
+  - en
+  - zh
+  tasks:
+  - tse
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: tse_benchmark
+    relative_path: versions/real-v1-20261209/audio-index.jsonl.gz
+    sha256: 087765fda4b7433d89b032af8ac1579b37efe2e822493ae4d46431ca89fe3f15
+    metadata:
+      record_count: 1624
+  - name: en-medium-neg-records
+    kind: audio-records
+    root_alias: tse_benchmark
+    relative_path: versions/real-v1-20261209/records/en-medium-neg.jsonl.gz
+    sha256: ed64d3aefd546a0ac1825857cba0f72e2ec7fd31aeb9cae31c8ce3f58b508059
+    metadata:
+      record_count: 28
+  - name: en-medium-pos-records
+    kind: audio-records
+    root_alias: tse_benchmark
+    relative_path: versions/real-v1-20261209/records/en-medium-pos.jsonl.gz
+    sha256: 6cff85da3a33fbd33c28ba4913fcbcec395be4fd9a0b64e01f6a5aa4c683cdb1
+    metadata:
+      record_count: 74
+  - name: en-near-neg-records
+    kind: audio-records
+    root_alias: tse_benchmark
+    relative_path: versions/real-v1-20261209/records/en-near-neg.jsonl.gz
+    sha256: c91dd0e58513286933017903d6baf8d6141ceef629f14e98e4d36319be4e2e9d
+    metadata:
+      record_count: 24
+  - name: en-near-pos-records
+    kind: audio-records
+    root_alias: tse_benchmark
+    relative_path: versions/real-v1-20261209/records/en-near-pos.jsonl.gz
+    sha256: 1a868c1df167e4ed32b1a5d5904f313869a8a9ba921b62ad076bfc59e907f54d
+    metadata:
+      record_count: 97
+  - name: en-small-neg-records
+    kind: audio-records
+    root_alias: tse_benchmark
+    relative_path: versions/real-v1-20261209/records/en-small-neg.jsonl.gz
+    sha256: 9873ee5e7a4ab9ec182e4a7c4e22e39e88432f0f13e208f5b17df6e8e8daff59
+    metadata:
+      record_count: 48
+  - name: en-small-pos-records
+    kind: audio-records
+    root_alias: tse_benchmark
+    relative_path: versions/real-v1-20261209/records/en-small-pos.jsonl.gz
+    sha256: 091d26eff9b9eb41fe9418866139d5f2b54dc73bba8a4f80a28173cddb41e2c4
+    metadata:
+      record_count: 176
+  - name: zh-near-neg-records
+    kind: audio-records
+    root_alias: tse_benchmark
+    relative_path: versions/real-v1-20261209/records/zh-near-neg.jsonl.gz
+    sha256: 9b07ccd64a481cc9944c0ca1ce671af1cad5fa2c9f280c67df56469d8479d415
+    metadata:
+      record_count: 50
+  - name: zh-near-pos-records
+    kind: audio-records
+    root_alias: tse_benchmark
+    relative_path: versions/real-v1-20261209/records/zh-near-pos.jsonl.gz
+    sha256: 8cd4006657d98f55e3493ff998d504528aa2d84743b902fea79246bb94ede8e9
+    metadata:
+      record_count: 200
+  - name: zh-small-neg-records
+    kind: audio-records
+    root_alias: tse_benchmark
+    relative_path: versions/real-v1-20261209/records/zh-small-neg.jsonl.gz
+    sha256: 47e5c8b69b5a08200d87c9bc6521527cc63dc7394624f78e36923a9125ecdb39
+    metadata:
+      record_count: 50
+  - name: zh-small-pos-records
+    kind: audio-records
+    root_alias: tse_benchmark
+    relative_path: versions/real-v1-20261209/records/zh-small-pos.jsonl.gz
+    sha256: 8e35ef2c34a3553bc9aef02ed54e0f5fb87e9236ae94df4678f5ad6b0ee35ffb
+    metadata:
+      record_count: 200
+  splits:
+    en-medium-neg:
+      artifacts:
+        records:
+        - en-medium-neg-records
+        audio_index:
+        - audio-index
+      task: tse
+      statistics:
+        records: 28
+        duration_hours: 0.1197
+        duration_basis: Mixture duration
+        corpora:
+          chime6: 18
+          dipco: 10
+      provenance:
+        description: CHiME-6 家庭聚餐 18、DiPCo 家庭聚餐 10
+    en-medium-pos:
+      artifacts:
+        records:
+        - en-medium-pos-records
+        audio_index:
+        - audio-index
+      task: tse
+      statistics:
+        records: 74
+        duration_hours: 0.3183
+        duration_basis: Mixture duration
+        corpora:
+          chime6: 47
+          dipco: 27
+      provenance:
+        description: CHiME-6 家庭聚餐 47、DiPCo 家庭聚餐 27
+    en-near-neg:
+      artifacts:
+        records:
+        - en-near-neg-records
+        audio_index:
+        - audio-index
+      task: tse
+      statistics:
+        records: 24
+        duration_hours: 0.1038
+        duration_basis: Mixture duration
+        corpora:
+          icsi: 24
+      provenance:
+        description: ICSI 会议（耳麦混音） 24
+    en-near-pos:
+      artifacts:
+        records:
+        - en-near-pos-records
+        audio_index:
+        - audio-index
+      task: tse
+      statistics:
+        records: 97
+        duration_hours: 0.4283
+        duration_basis: Mixture duration
+        corpora:
+          icsi: 97
+      provenance:
+        description: ICSI 会议（耳麦混音） 97
+    en-small-neg:
+      artifacts:
+        records:
+        - en-small-neg-records
+        audio_index:
+        - audio-index
+      task: tse
+      statistics:
+        records: 48
+        duration_hours: 0.2109
+        duration_basis: Mixture duration
+        corpora:
+          ami: 25
+          notsofar: 23
+      provenance:
+        description: AMI 会议 25、NOTSOFAR-1 会议 23
+    en-small-pos:
+      artifacts:
+        records:
+        - en-small-pos-records
+        audio_index:
+        - audio-index
+      task: tse
+      statistics:
+        records: 176
+        duration_hours: 0.7897
+        duration_basis: Mixture duration
+        corpora:
+          ami: 94
+          notsofar: 82
+      provenance:
+        description: AMI 会议 94、NOTSOFAR-1 会议 82
+    zh-near-neg:
+      artifacts:
+        records:
+        - zh-near-neg-records
+        audio_index:
+        - audio-index
+      task: tse
+      statistics:
+        records: 50
+        duration_hours: 0.0825
+        duration_basis: Mixture duration
+        corpora:
+          alimeeting: 12
+          ramc: 38
+      provenance:
+        description: AliMeeting 会议 12、MagicData-RAMC 手机通话 38
+    zh-near-pos:
+      artifacts:
+        records:
+        - zh-near-pos-records
+        audio_index:
+        - audio-index
+      task: tse
+      statistics:
+        records: 200
+        duration_hours: 0.35
+        duration_basis: Mixture duration
+        corpora:
+          alimeeting: 50
+          ramc: 150
+      provenance:
+        description: AliMeeting 会议 50、MagicData-RAMC 手机通话 150
+    zh-small-neg:
+      artifacts:
+        records:
+        - zh-small-neg-records
+        audio_index:
+        - audio-index
+      task: tse
+      statistics:
+        records: 50
+        duration_hours: 0.0901
+        duration_basis: Mixture duration
+        corpora:
+          aishell4: 25
+          alimeeting: 25
+      provenance:
+        description: AISHELL-4 会议 25、AliMeeting 会议 25
+    zh-small-pos:
+      artifacts:
+        records:
+        - zh-small-pos-records
+        audio_index:
+        - audio-index
+      task: tse
+      statistics:
+        records: 200
+        duration_hours: 0.5326
+        duration_basis: Mixture duration
+        corpora:
+          aishell4: 100
+          alimeeting: 100
+      provenance:
+        description: AISHELL-4 会议 100、AliMeeting 会议 100
+  provenance:
+    status: complete
+    synthetic: none
+    summary: TSE 评测集：5 类声学环境，合成部分带干净目标
+    owner: mingdong
+    snapshot_date: '2026-12-09'
+    build_script: scripts/run_records/tse-benchmark-20261209/register_real.py
+    source: ts_asr_real / ts_asr_nearfar
+    description: 目标说话人提取（TSE）评测集的真实录音部分：从 ts-asr-benchmark@v18-20261208（中文）和 ts-asr-benchmark-en@v1-20261031（英文）的真实会议、通话窗口中挑选，沿用原音频（audio-index 指向源文件）与目标转写，没有干净目标参考。按场所归类：近讲（RAMC 通话、AliMeeting 耳麦混音、ICSI 耳麦混音）、小房间（AliMeeting、AISHELL-4、AMI、NOTSOFAR 远场会议）、中房间（CHiME-6、DiPCo 家庭聚餐）。只留注册来自同一视角、不含他人声的原始变体；目标在场的窗口目标语音 ≥2 秒；任意时刻最多 2 人同时说话（按标注语句边界）；同一录音里选中的时间段互不重叠。挑选脚本见 scripts/run_records/tse-benchmark-20261209。
