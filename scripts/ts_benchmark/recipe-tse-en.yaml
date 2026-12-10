@@ -2,7 +2,7 @@
 # 说话人换成 VCTK、LibriSpeech、CS-Dialogue 英文 test，背景人声换成英文 babble。目标只取干净录音（VCTK、LibriSpeech
 # test-clean）。条数按真实录音部分补齐到每类约 400 条目标在场、100 条目标缺席（英文真实录音：近讲 97 / 24 条，
 # 小房间 176 / 48 条，中房间 74 / 28 条；大房间、室外没有真实录音）。
-version: en-v1-20261209
+version: en-v2-20261210
 language: en
 dataset_id: tse_benchmark
 task: tse
@@ -12,10 +12,13 @@ unique_target_utterances: true
 seed: 20261209
 sample_rate: 16000
 enroll_store_seconds: 10
+# v2：注册音频里每句先去掉首尾静音再拼接（mixer.trim_silence），10 秒里的人声从 v1 的中位 5.9 秒提高；
+# 场景、混合音、目标参考与 v1 逐字节相同
+enroll_trim_silence: true
 description: >-
   目标说话人提取（TSE）评测集的合成部分（英文）：VCTK、LibriSpeech test-clean 的干净录音作目标，VCTK、LibriSpeech
   test-clean/test-other、CS-Dialogue 英文 test 作干扰人，按近讲、小房间、中房间、大房间、室外 5 类声学环境合成，
-  每条目标在场的样本带与混合音对齐的干净目标参考。只用于评测，不进训练。配方见 scripts/ts_benchmark/recipe-tse-en.yaml。
+  每条目标在场的样本带与混合音对齐的干净目标参考。注册音频每句去掉首尾静音后拼满 10 秒（v2，混合音与 v1 相同）。只用于评测，不进训练。配方见 scripts/ts_benchmark/recipe-tse-en.yaml。
 
 pools:
   studio:

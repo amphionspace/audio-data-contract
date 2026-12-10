@@ -36,6 +36,15 @@ ENROLL_LONG_GAP = (0.3, 0.6)
 # serves any client length L (the deployed client sends 5 s, older ones 3 s). The extra draws come after all other
 # draws of the enrollment stream, so scenes, mixtures and the first utterance stay as without them; a speaker
 # short of speech keeps what there is instead of failing the scene.
+# Trimmed stored enrollment (recipe key enroll_trim_silence, from tse_benchmark v2): every utterance loses its leading
+# and trailing silence before the pieces are joined, and the plan draws utterances for twice the stored length so the
+# trimmed run still fills it (the first draws, pauses included, are those of the untrimmed plan). Untrimmed, VCTK clips
+# (1.2 s of silence at the two ends, median) left 5.9 s of speech in 10 s of English enrollment. Against silero VAD on
+# 300 clips per source (tse-benchmark-20261209 run, v2/qc/trim-probe.jsonl), trim_silence leaves a median 0.17 s of
+# silence at the ends of VCTK clips (LibriSpeech 0.18 s, AISHELL 0.30 s) and cuts 23 ms of speech on average (at most
+# 0.38 s, soft endings; LibriSpeech 30 ms, AISHELL 2 ms).
+TRIM_ABOVE_FLOOR_DB = 8.0
+TRIM_MARGIN = 0.15
 # Registrations shorter than the client length: the recording is only this long and the client zero-pads it.
 SHORT_REGISTRATION = {"len2": 2.0, "len3": 3.0, "len4": 4.0}
 MAX_MIXTURE_SECONDS = 27.0
@@ -123,6 +132,25 @@ def trim_leading_silence(w, sr=SAMPLE_RATE, threshold_db=-25.0, frame=0.02, min_
     loud = (levels > levels.max() + threshold_db).astype(int)
     runs = np.nonzero(np.convolve(loud, np.ones(min_frames, int), "valid") == min_frames)[0]
     return w[runs[0] * step:] if len(runs) else w
+
+
+def trim_silence(w, sr=SAMPLE_RATE, above_floor_db=TRIM_ABOVE_FLOOR_DB, margin=TRIM_MARGIN, frame=0.02, min_frames=5):
+    """``w`` without its leading and trailing silence, keeping ``margin`` seconds on each side for soft onsets and
+    endings. The speech runs from the first to the last ``min_frames`` frames in a row more than ``above_floor_db``
+    above the noise floor (the 10th-percentile frame level), at most 15 dB below the loudest frame. A threshold
+    relative to the loudest frame alone (``trim_leading_silence``) keeps the whole silence of clips with a high floor:
+    VCTK mic1 hums at -35 to -40 dBFS under speech that peaks at -14 to -18 dBFS."""
+    step = int(sr * frame)
+    n = len(w) // step
+    if n < min_frames:
+        return w
+    levels = np.array([db(rms(w[i * step:(i + 1) * step])) for i in range(n)])
+    loud = (levels > min(np.percentile(levels, 10) + above_floor_db, levels.max() - 15.0)).astype(int)
+    runs = np.nonzero(np.convolve(loud, np.ones(min_frames, int), "valid") == min_frames)[0]
+    if not len(runs):
+        return w
+    keep = int(margin * sr)
+    return w[max(0, runs[0] * step - keep):(runs[-1] + min_frames) * step + keep]
 
 
 def loudest_second(w, sr=SAMPLE_RATE, frame=0.02):
@@ -678,7 +706,8 @@ def _plan_enrollment(rng, params, pools, target_pool, plan, speaker):
             raise PlanError("not enough speech for a long enrollment")
         plan["enroll_extra"] = extra
     if params.get("enroll_store_seconds") and cond != "long" and "enroll_file" not in plan:
-        _plan_stored_enrollment(rng, params["enroll_store_seconds"], target_pool, plan, speaker)
+        _plan_stored_enrollment(rng, params["enroll_store_seconds"], target_pool, plan, speaker,
+                                params.get("enroll_trim_silence", False))
 
 
 def _more_speech(rng, utts, have, seconds):
@@ -695,11 +724,13 @@ def _more_speech(rng, utts, have, seconds):
     return extra
 
 
-def _plan_stored_enrollment(rng, seconds, target_pool, plan, speaker):
+def _plan_stored_enrollment(rng, seconds, target_pool, plan, speaker, trim=False):
     used = {u.id for t in plan["tracks"] for u, _ in t.items} | {plan["enroll_utt"].id}
     rest = [u for u in target_pool["speakers"][speaker] if u.id not in used]
     plan["enroll_store_seconds"] = seconds
-    plan["enroll_extra"] = _more_speech(rng, rest, plan["enroll_utt"].duration, seconds)
+    if trim:  # rendering keeps the utterances that fit once trimmed (_trimmed_run)
+        plan["enroll_trim_silence"] = True
+    plan["enroll_extra"] = _more_speech(rng, rest, plan["enroll_utt"].duration, seconds * (2 if trim else 1))
     if "enroll_other" in plan:  # the contaminating voice covers the whole stored enrollment too
         other = plan["enroll_other"]
         rest = [u for u in target_pool["speakers"][other.speaker] if u.id != other.id]
@@ -727,10 +758,29 @@ def _speech_run(first, extra, load, limit):
     return np.concatenate(pieces)[:limit]
 
 
+def _trimmed_run(plan, first, load, limit):
+    """``_speech_run`` with every utterance trimmed (``trim_silence``). The planned utterances that no longer fit are
+    dropped from the plan, so the record lists only what the enrollment holds."""
+    pieces, kept = [trim_silence(first)], []
+    length = len(pieces[0])
+    for utt, gap in plan["enroll_extra"]:
+        if length >= limit:
+            break
+        piece = trim_silence(normalize_rms(load(utt)))
+        pieces += [np.zeros(int(gap * SAMPLE_RATE), np.float32), piece]
+        length += int(gap * SAMPLE_RATE) + len(piece)
+        kept.append((utt, gap))
+    plan["enroll_extra"] = kept
+    return np.concatenate(pieces)[:limit]
+
+
 def _stored_enrollment(plan, cond, w, load, load_rir, load_noise):
     """The planned condition applied to the whole stored enrollment (before the floor)."""
     limit = int(plan["enroll_store_seconds"] * SAMPLE_RATE)
-    base = _speech_run(w, plan["enroll_extra"], load, limit)
+    if plan.get("enroll_trim_silence"):
+        base = _trimmed_run(plan, w, load, limit)
+    else:
+        base = _speech_run(w, plan["enroll_extra"], load, limit)
     m = len(base)
     if cond == "clean":
         return base

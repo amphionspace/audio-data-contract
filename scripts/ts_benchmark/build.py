@@ -86,6 +86,8 @@ def expand_splits(recipe):
     if recipe.get("enroll_store_seconds"):
         for split in out:
             split["params"].setdefault("enroll_store_seconds", recipe["enroll_store_seconds"])
+            if recipe.get("enroll_trim_silence"):
+                split["params"].setdefault("enroll_trim_silence", True)
     if recipe.get("language"):  # recipes without it are Chinese (the handover openings compare characters)
         for split in out:
             split["params"].setdefault("language", recipe["language"])

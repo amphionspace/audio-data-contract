@@ -4837,12 +4837,16 @@ TSE 评测集：5 类声学环境，合成部分带干净目标
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [tse_benchmark@en-v1-20261209](../../catalog/tse_benchmark.yaml#L311) | 6.0 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/tse_benchmark/` |
+| [tse_benchmark@en-v2-20261210](../../catalog/tse_benchmark.yaml#L1184) | 6.0 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/tse_benchmark/` |
 | [tse_benchmark@real-v1-20261209](../../catalog/tse_benchmark.yaml#L620) | 3.0 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/tse_benchmark/` |
 | [tse_benchmark@v1-20261209](../../catalog/tse_benchmark.yaml#L1) | 5.8 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/tse_benchmark/` |
+| [tse_benchmark@v2-20261210](../../catalog/tse_benchmark.yaml#L874) | 5.8 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/tse_benchmark/` |
 
 - `tse_benchmark@en-v1-20261209`：目标说话人提取（TSE）评测集的合成部分（英文）：VCTK、LibriSpeech test-clean 的干净录音作目标，VCTK、LibriSpeech test-clean/test-other、CS-Dialogue 英文 test 作干扰人，按近讲、小房间、中房间、大房间、室外 5 类声学环境合成，每条目标在场的样本带与混合音对齐的干净目标参考。只用于评测，不进训练。配方见 scripts/ts_benchmark/recipe-tse-en.yaml
+- `tse_benchmark@en-v2-20261210`：目标说话人提取（TSE）评测集的合成部分（英文）：VCTK、LibriSpeech test-clean 的干净录音作目标，VCTK、LibriSpeech test-clean/test-other、CS-Dialogue 英文 test 作干扰人，按近讲、小房间、中房间、大房间、室外 5 类声学环境合成， 每条目标在场的样本带与混合音对齐的干净目标参考。注册音频每句去掉首尾静音后拼满 10 秒（v2，混合音与 v1 相同）。只用于评测，不进训练。配方见 scripts/ts_benchmark/recipe-tse-en.yaml
 - `tse_benchmark@real-v1-20261209`：目标说话人提取（TSE）评测集的真实录音部分：从 ts-asr-benchmark@v18-20261208（中文）和 ts-asr-benchmark-en@v1-20261031（英文）的真实会议、通话窗口中挑选，沿用原音频（audio-index 指向源文件）与目标转写，没有干净目标参考。按场所归类：近讲（RAMC 通话、AliMeeting 耳麦混音、ICSI 耳麦混音）、小房间（AliMeeting、AISHELL-4、AMI、NOTSOFAR 远场会议）、中房间（CHiME-6、DiPCo 家庭聚餐）。只留注册来自同一视角、不含他人声的原始变体；目标在场的窗口目标语音 ≥2 秒；任意时刻最多 2 人同时说话（按标注语句边界）；同一录音里选中的时间段互不重叠。挑选脚本见 scripts/run_records/tse-benchmark-20261209
 - `tse_benchmark@v1-20261209`：目标说话人提取（TSE）评测集的合成部分（中文）：AISHELL-3、AISHELL-1 test 的干净录音作目标，KeSpeech、MagicData、AISHELL-2、AISHELL-3、AISHELL-1 test 作干扰人，按近讲、小房间、中房间、大房间、室外 5 类声学环境合成，每条目标在场的样本带与混合音对齐的干净目标参考。只用于评测，不进训练。配方见 scripts/ts_benchmark/recipe-tse.yaml
+- `tse_benchmark@v2-20261210`：目标说话人提取（TSE）评测集的合成部分（中文）：AISHELL-3、AISHELL-1 test 的干净录音作目标，KeSpeech、MagicData、 AISHELL-2、AISHELL-3、AISHELL-1 test 作干扰人，按近讲、小房间、中房间、大房间、室外 5 类声学环境合成， 每条目标在场的样本带与混合音对齐的干净目标参考。注册音频每句去掉首尾静音后拼满 10 秒（v2，混合音与 v1 相同）。只用于评测，不进训练。配方见 scripts/ts_benchmark/recipe-tse.yaml
 
 ### tts_crosslingual_enroll
 

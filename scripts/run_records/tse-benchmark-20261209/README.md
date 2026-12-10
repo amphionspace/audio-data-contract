@@ -45,4 +45,20 @@
 - `eval_set.py`：生成 amphion-eval 评测集 `tse/tse-benchmark`、`tse/tse-benchmark-en` 的数据配置。
 - `identity_worker.py`：`ae amphion-tse extract` 的对照 worker，原样返回混合音。
 
-**状态**：2026-12-09 确定先在自建 benchmark 上开展。登记见 audio-data-contract PR #437；评测接入见 amphion-eval 分支 `feat/tse-extraction`（`ae amphion-tse extract`）。
+## v2（12-10）：注册音频去掉每句首尾静音
+
+**结论**：合成部分出 `v2-20261210`（中文 2,000 条）和 `en-v2-20261210`（英文 2,050 条），只换注册音频，混合音和目标参考与 v1 逐字节相同。评测集升到 `tse/tse-benchmark@v2-20261210`、`tse/tse-benchmark-en@v2-20261210`。真实录音部分不变（注册人声 8.4–9.4 秒）。
+
+- **原因**：VCTK 每句前后约 1.2 秒静音。v1 英文 10 秒注册里人声中位只有 5.9 秒，一半样本前 5 秒不到 3 秒人声。
+- **效果**：英文人声中位升到 7.9 秒，前 5 秒不到 3 秒人声的从 1,045 条降到 43 条；中文从 7.3 秒升到 8.0 秒。
+- **门限**：每句按“底噪以上 8 dB”找首尾，两侧各留 0.15 秒。对照 silero VAD，平均只切掉 2–30 ms 人声。
+
+**流程**
+- `trim_probe.py`：在目标池里抽句子，对比去静音的门限和余量。
+- `build.py` 按新 recipe 全量生成，带 `--no-register`。
+- `compare_v1.py`：和 v1 逐文件对比 sha256。
+- `enroll_vad.py`：统计注册音频里的人声。
+- `catalog_entry.py`：补出登记说明。
+- `eval_set.py`：生成评测集配置。
+
+**状态**：2026-12-09 确定先在自建 benchmark 上开展。登记见 audio-data-contract PR #437（v1）、#440（v2）；评测接入见 amphion-eval 分支 `feat/tse-extraction`（`ae amphion-tse extract`），v2 评测集见分支 `feat/tse-benchmark-v2`。

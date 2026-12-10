@@ -2,6 +2,8 @@
 
 Synthetic splits are all scored (SI-SDR on target-present, output level on target-absent). Real recordings have
 no clean target, so only their target-absent splits go in for now.
+Eval sets @v2-20261210 take the synthetic v2 versions (enrollments without the silence of each utterance, mixtures as
+in v1); @v1-20261209 took v1-20261209 / en-v1-20261209.
 Usage: python eval_set.py OUT_DIR
 """
 import sys
@@ -37,8 +39,11 @@ REAL_NEG = {
 }
 
 
+SYNTHETIC_VERSION = {"zh": "v2-20261210", "en": "en-v2-20261210"}
+
+
 def config(lang):
-    version = "v1-20261209" if lang == "zh" else "en-v1-20261209"
+    version = SYNTHETIC_VERSION[lang]
     sources, groups = [], []
     for split in SYNTHETIC:
         category, *rest = split.split("-")

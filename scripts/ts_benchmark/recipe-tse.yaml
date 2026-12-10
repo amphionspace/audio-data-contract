@@ -11,7 +11,7 @@
 # 目标只取干净录音池（AISHELL-3、AISHELL-1 test），干扰人取全部测试池。每条目标在场的样本另存两份目标参考
 # （references）：target_reverb（经房间响应、与混合音中的目标逐点相同）和 target_direct（只有直达声），
 # 都不含噪声和底噪。构建需要 pyroomacoustics：uv run --with pyroomacoustics python scripts/ts_benchmark/build.py ...
-version: v1-20261209
+version: v2-20261210
 dataset_id: tse_benchmark
 task: tse
 references: true
@@ -20,10 +20,13 @@ unique_target_utterances: true
 seed: 20261209
 sample_rate: 16000
 enroll_store_seconds: 10
+# v2：注册音频里每句先去掉首尾静音再拼接（mixer.trim_silence），10 秒里的人声从 v1 的中位 7.3 秒提高；
+# 场景、混合音、目标参考与 v1 逐字节相同
+enroll_trim_silence: true
 description: >-
   目标说话人提取（TSE）评测集的合成部分（中文）：AISHELL-3、AISHELL-1 test 的干净录音作目标，KeSpeech、MagicData、
   AISHELL-2、AISHELL-3、AISHELL-1 test 作干扰人，按近讲、小房间、中房间、大房间、室外 5 类声学环境合成，
-  每条目标在场的样本带与混合音对齐的干净目标参考。只用于评测，不进训练。配方见 scripts/ts_benchmark/recipe-tse.yaml。
+  每条目标在场的样本带与混合音对齐的干净目标参考。注册音频每句去掉首尾静音后拼满 10 秒（v2，混合音与 v1 相同）。只用于评测，不进训练。配方见 scripts/ts_benchmark/recipe-tse.yaml。
 
 pools:
   studio:
