@@ -56,6 +56,52 @@
 - 有 6 条 `lead_silence` / `stress-office` 注册短于原来的长度（9.24–9.96 秒）：识别出的起点更靠后，而这几位说话人的语音不够 10 秒。按客户端取前 5 秒评测，不受影响。
 - 构建后的注册（含底噪）用 VAD 复核：short1 人声不足 0.5 秒的，每版从 61–172 条降到 0–5 条（剩下的多是源录音本身几乎没有人声）；lead_silence 与 stress-office 说话起点晚于 2.3 秒的，从 23–212 条降到 1–28 条，起点中位数从 1.5–2.2 秒回到 1.47 秒。8,400 条里 6,809 条注册有变化，其余与原版本逐字节相同。
 
+## 目标沉默区间标注（*-silence-20261210）
+
+交付线在公开 LibriSpeechMix 上发现：部分重叠时，目标没说话、别人在说的那段，模型会把别人的话转写进来（目标先开口时串在后面，最后开口时串在前面）。这部分错误原来混在整体 WER 里看不出来。现在记录里标出目标说话和沉默的时间，打分可以单独统计（amphion-eval 的 silence_leak）。
+
+- `labels.target_segments`：目标每句话的语音起止（秒，从混合音频开头算）和文本，按时间排序。各段 `text` 依次拼接（中文、日文直接接，其他语言用一个空格）就是 `target`。起止在干净源句上按说话起点规则从两端取，不是整句文件的边界。
+- `labels.target_silence`：开头、两段之间、结尾这些目标不说话的空档里，别人说话合计至少 0.5 秒的，记为一段。从空档内别人第一句开口算到最后一句结束，不与 `target_segments` 重叠。
+- 新构建的所有目标在场记录都带这两个标签。已有数据只为下面几个拆分出了标注版：
+
+| 版本 | 拆分（来自） |
+|---|---|
+| `ts_asr_benchmark@v4-silence-20261210`、`@en-v1-silence-20261210` | `dyn-enter-k2`、`dyn-leave-k2`，各 120 条（`v4-20261022`、`en-v1-20261031`） |
+| `ts_asr_handover@v2-silence-20261210`、`@en-v1-silence-20261210` | `handover-same-open`、`handover-rand`、`handover-rev-same-open`，各 120 条（`v2-20261022`、`en-v1-20261031`） |
+
+- 重建方式：用原版本的配方，只换 version，加 `--only` 重建。记录 ID、混合音频、注册音频与原版本逐字节相同，记录只多这两个标签。
+- 分布：
+  - `dyn-enter-k2`：每条都有开头沉默，约 95% 还有结尾沉默。
+  - `dyn-leave-k2`：每条都有结尾沉默。
+  - 这两个拆分每条沉默合计约 11 秒。
+  - `handover-same-open` / `-rand`：结尾沉默。
+  - `handover-rev-same-open`：开头沉默。
+  - handover 各约 1.8 秒。
+
+## 跨场次注册补充（xsession-v1-20261210、en-xsession-v1-20261210）
+
+公开 LibriSpeechMix 上，注册句和目标句来自同一说话人的不同章节（不同录音场次）时，整条漏识明显比同章节多，注册与目标电平差超过 6 dB 时更明显。原来的集合只有跨场次注册的缺席一侧（`meeting-*-neg-xrec`，注册是别人）。
+
+| 拆分 | 目标在场 | 注册来自 |
+|---|---|---|
+| `xsess-solo-pos` / `samesess-solo-pos` | 目标一个人说一句话（1mix） | 另一场次 / 目标句所在场次的其他句子 |
+| `xsess-k1-pos` / `samesess-k1-pos` | 目标一句话加一个干扰人（2mix，SIR −3–3 dB） | 同上 |
+
+- 说话人：
+  - 中文取 MagicData test 里在两天以上录过音的 24 人，场次是录音日期。
+  - 英文取 LibriSpeech test-clean / test-other 里读过两个以上章节的 56 人，场次是章节，与 LibriSpeechMix 相同。
+  - 只用每个场次至少 6 句、其中 3 句不短于 3.5 秒的场次（`build._by_session`）。
+- 干扰人来自同语种 v4 / en-v1 的全部池，不会是目标本人（不同场次也不行）。
+- 每组 150 条，xsess 与 samesess 共用场景（`pair`），混合音频与目标句逐条相同，只有注册不同。注册存 10 秒，客户端取前 5 秒。
+- 注册保留源录音与目标句的电平差（`enroll_level: source`），记在 `labels.enroll_minus_target_db`（注册减目标，dB），可按电平差分档。
+  - 中文 |差| ≥ 6 dB 的约 13–19%。
+  - 英文 |差| ≥ 6 dB 的只有 1–5%，LibriSpeech 各章节电平接近。
+- 配方：`recipe-xsession.yaml`、`recipe-xsession-en.yaml`；新参数：
+  - schedule `single`：目标只说一句；
+  - `enroll_session: same|other`；
+  - `enroll_level: source`；
+  - 池参数 `session`：按语句 ID 分场次的正则。
+
 ## 噪声补充集（ts_asr_noise）
 
 `ts_asr_noise@v1-20261013`：2,040 条、17 个场景，用 2026-10-13 新登记的噪声集（`open_noise` 的 FSD50K 与 `babble_noise_synth` 合成背景人声）扩充脆弱性面板。配方 `scripts/ts_benchmark/recipe-noise.yaml`，生成同样用 `build.py --recipe`。
@@ -244,6 +290,7 @@ python scripts/ts_benchmark/build.py --recipe scripts/ts_benchmark/recipe-ar.yam
 - 干净注册（`enroll_condition = clean`）保存整条语句，由客户端取前 3 秒，和部署行为一致；其余劣化条件保存的就是模型实际收到的 3 秒。
 - 混合音频不超过 27 秒（TS 服务的单段上限）。
 - `labels`（用于切片）：`scenario`、`group`、`kind`（pos / neg / nonspeech）、`schedule`、`n_interferers`、`enroll_condition`、`noise`、`snr_db`、`reverb`、`target_overlap_ratio`（目标语句时间内有干扰人说话的比例）、`interferer_gain_db`、`interferer_gap_s`、`target_gap_s`、`hard_cosine`、`duration_s`。
+- 20261210 起新构建的目标在场记录另有 `target_segments`、`target_silence`（见「目标沉默区间标注」）。
 - `metadata`：种子、目标说话人、注册语句、目标语句和每个干扰人的语句（文本、起止时间、增益）。用它可以判断输出是不是转写了干扰人。
 
 ## 数据来源

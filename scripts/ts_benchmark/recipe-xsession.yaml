@@ -1,0 +1,143 @@
+# 目标说话人评测集（ts_asr_benchmark）的跨场次注册子集：注册和目标句来自同一说话人的不同录音场次（xsess-*），
+# 对照组用目标句所在场次的其他句子注册（samesess-*），两组场景逐条相同。由交付线 12-10 的缺口需求加入。
+version: xsession-v1-20261210
+enroll_store_seconds: 10
+dataset_id: ts_asr_benchmark
+description: 中文：目标说话人取 MagicData test 里在两天以上录过音的说话人（场次 = 录音日期），干扰人来自 v4 的全部中文池（不会是目标本人）。同语言、跨录音场次注册的目标在场子集（补公开 LibriSpeechMix 上看到的短板：注册句和目标句来自不同场次时漏识明显更多）。每条混合音频里目标只说一句话；xsess-* 的注册取同一说话人另一场次的录音，samesess-*
+  取目标句所在场次的其他句子，两组场景、混合音频逐条相同，只有注册不同。注册保留源录音与目标句的电平差（labels.enroll_minus_target_db，注册减目标，dB），可按电平差分档。注册存 10 秒，客户端取前 5 秒。只用于评测，不进训练。 场景见 scripts/ts_benchmark/recipe-xsession.yaml。
+seed: 20261210
+sample_rate: 16000
+pools:
+  sessions:
+    description: MagicData test 按录音日期分场次（说话人#日期），只留至少两个场次可用的说话人
+    sources:
+    - dataset: magicdata
+      version: legacy-20260804
+      split: test
+    session: _(\d{8})\d{6}$
+  studio:
+    description: AISHELL-3 test，棚内高质量朗读，214 位说话人，有性别标注
+    sources:
+    - dataset: aishell3
+      version: legacy-20260804
+      split: test
+  phone:
+    description: KeSpeech test（手机录音，含方言口音，取 250 位）、MagicData test、AISHELL-2 test（手机）
+    sources:
+    - dataset: kespeech
+      version: legacy-20260804
+      split: test
+      max_speakers: 250
+    - dataset: magicdata
+      version: legacy-20260804
+      split: test
+    - dataset: aishell2
+      version: legacy-20260804
+      split: test
+  read:
+    description: AISHELL-1 test，麦克风朗读，20 位说话人
+    sources:
+    - dataset: aishell
+      version: legacy-20260804
+      split: test
+  mixed:
+    description: 上面三个池的并集
+    union:
+    - studio
+    - phone
+    - read
+utterance_seconds:
+- 1.5
+- 9.0
+short_utterance_seconds:
+- 0.5
+- 1.6
+min_utterances_per_speaker: 6
+noise:
+  musan_noise:
+    dataset: musan
+    version: legacy-20260804
+    split: noise
+  musan_music:
+    dataset: musan
+    version: legacy-20260804
+    split: music
+  traffic:
+    dataset: audioset_road_traffic
+    version: legacy-20260804
+    split: all
+rir:
+  archive: /workspace/data/DATA-TTS/dns5/datasets_fullband.impulse_responses_000.tar.bz2
+  count: 300
+noise_floor:
+  dbfs:
+  - -65
+  - -35
+  kinds:
+    white: 0.15
+    pink: 0.15
+    real: 0.7
+  real_pools:
+  - wham
+  - dns5_audioset
+  - dns5_freesound
+default_n: 150
+splits:
+- group: xsession
+  name: xsess-solo-pos
+  kind: pos
+  schedule: single
+  k: 0
+  duration:
+  - 6
+  - 12
+  enroll_session: other
+  pair: xs-solo
+  target_pool: sessions
+  interferer_pool: mixed
+  enroll_level: source
+- group: xsession
+  name: samesess-solo-pos
+  kind: pos
+  schedule: single
+  k: 0
+  duration:
+  - 6
+  - 12
+  enroll_session: same
+  pair: xs-solo
+  target_pool: sessions
+  interferer_pool: mixed
+  enroll_level: source
+- group: xsession
+  name: xsess-k1-pos
+  kind: pos
+  schedule: single
+  k: 1
+  duration:
+  - 8
+  - 14
+  sir_db:
+  - -3
+  - 3
+  enroll_session: other
+  pair: xs-k1
+  target_pool: sessions
+  interferer_pool: mixed
+  enroll_level: source
+- group: xsession
+  name: samesess-k1-pos
+  kind: pos
+  schedule: single
+  k: 1
+  duration:
+  - 8
+  - 14
+  sir_db:
+  - -3
+  - 3
+  enroll_session: same
+  pair: xs-k1
+  target_pool: sessions
+  interferer_pool: mixed
+  enroll_level: source

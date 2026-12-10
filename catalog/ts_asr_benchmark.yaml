@@ -28092,3 +28092,348 @@
     sources:
     - common_voice_ru@ru-eval-v1-20261203:dev
     - common_voice_ru@ru-eval-v1-20261203:test
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_asr_benchmark
+  version: v4-silence-20261210
+  languages:
+  - zh
+  tasks:
+  - ts_asr
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: ts_asr_benchmark
+    relative_path: versions/v4-silence-20261210/audio-index.jsonl.gz
+    sha256: a4704d7978a0980741b0551a5795db419ea25c815b3d9d04e7253ca61da4a707
+    metadata:
+      record_count: 480
+  - name: dyn-enter-k2-records
+    kind: audio-records
+    root_alias: ts_asr_benchmark
+    relative_path: versions/v4-silence-20261210/records/dyn-enter-k2.jsonl.gz
+    sha256: d9e5b039114bb6b084c62089bc93bec470360dcccfbe9f3a6df7c54a64f7e2d6
+    metadata:
+      record_count: 120
+  - name: dyn-leave-k2-records
+    kind: audio-records
+    root_alias: ts_asr_benchmark
+    relative_path: versions/v4-silence-20261210/records/dyn-leave-k2.jsonl.gz
+    sha256: a3651347d6b0465fb35f835911bc8b793d4c774bb4b41bbb5c252be1c04f3216
+    metadata:
+      record_count: 120
+  splits:
+    dyn-enter-k2:
+      artifacts:
+        records:
+        - dyn-enter-k2-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.5187
+        duration_basis: Mixture duration
+      provenance:
+        description: 'dynamics: {"kind": "pos", "schedule": "enter", "k": 2, "duration": [10, 20], "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10}'
+    dyn-leave-k2:
+      artifacts:
+        records:
+        - dyn-leave-k2-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.5068
+        duration_basis: Mixture duration
+      provenance:
+        description: 'dynamics: {"kind": "pos", "schedule": "leave", "k": 2, "duration": [10, 20], "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10}'
+  provenance:
+    status: complete
+    synthetic: full
+    description: ts_asr_benchmark v4-20261022 的目标沉默区间标注版：只含 ^dyn-(enter|leave)-k2$ 匹配的拆分，场景、混合音、注册音、记录 ID 与 v4-20261022 逐条相同，记录 labels 多了 target_segments（目标每句话的起止秒数和文本）和 target_silence（目标不说话、别人在说的区间），供打分单独统计“目标沉默时输出了别人的话”。起止按干净源句的说话起点规则（连续 0.1 秒在最响帧 25 dB 以内）从两端取。由 scripts/ts_benchmark/recipe.yaml（version 换成本版本）加 --only '^dyn-(enter|leave)-k2$' 生成。只用于评测，不进训练。
+    sources:
+    - aishell3@legacy-20260804:test
+    - kespeech@legacy-20260804:test
+    - magicdata@legacy-20260804:test
+    - aishell2@legacy-20260804:test
+    - aishell@legacy-20260804:test
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_asr_benchmark
+  version: en-v1-silence-20261210
+  languages:
+  - en
+  tasks:
+  - ts_asr
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: ts_asr_benchmark
+    relative_path: versions/en-v1-silence-20261210/audio-index.jsonl.gz
+    sha256: df94105e1b3aad763153e4133f5a2df6a44f1e0311e4155554de17a3c9f39493
+    metadata:
+      record_count: 480
+  - name: dyn-enter-k2-records
+    kind: audio-records
+    root_alias: ts_asr_benchmark
+    relative_path: versions/en-v1-silence-20261210/records/dyn-enter-k2.jsonl.gz
+    sha256: 6a0e0dc57f68b7806241de41a7f4eccca2f9b6b1a0a96da9e4efaeab2fb5393c
+    metadata:
+      record_count: 120
+  - name: dyn-leave-k2-records
+    kind: audio-records
+    root_alias: ts_asr_benchmark
+    relative_path: versions/en-v1-silence-20261210/records/dyn-leave-k2.jsonl.gz
+    sha256: 330acfeddca787e01e7797b5612ab422ba9d8ff5b194a6277d0ba5684c096761
+    metadata:
+      record_count: 120
+  splits:
+    dyn-enter-k2:
+      artifacts:
+        records:
+        - dyn-enter-k2-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.5055
+        duration_basis: Mixture duration
+      provenance:
+        description: 'dynamics: {"kind": "pos", "schedule": "enter", "k": 2, "duration": [10, 20], "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "en"}'
+    dyn-leave-k2:
+      artifacts:
+        records:
+        - dyn-leave-k2-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.5052
+        duration_basis: Mixture duration
+      provenance:
+        description: 'dynamics: {"kind": "pos", "schedule": "leave", "k": 2, "duration": [10, 20], "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "en"}'
+  provenance:
+    status: complete
+    synthetic: full
+    description: ts_asr_benchmark en-v1-20261031 的目标沉默区间标注版：只含 ^dyn-(enter|leave)-k2$ 匹配的拆分，场景、混合音、注册音、记录 ID 与 en-v1-20261031 逐条相同，记录 labels 多了 target_segments（目标每句话的起止秒数和文本）和 target_silence（目标不说话、别人在说的区间），供打分单独统计“目标沉默时输出了别人的话”。起止按干净源句的说话起点规则（连续 0.1 秒在最响帧 25 dB 以内）从两端取。由 scripts/ts_benchmark/recipe-en.yaml（version 换成本版本）加 --only '^dyn-(enter|leave)-k2$' 生成。只用于评测，不进训练。
+    sources:
+    - vctk@tts-unified-v0.1:train
+    - cs_dialogue_en@legacy-20260804:test
+    - librispeech@legacy-20260804:test_clean
+    - librispeech@legacy-20260804:test_other
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_asr_benchmark
+  version: xsession-v1-20261210
+  languages:
+  - zh
+  tasks:
+  - ts_asr
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: ts_asr_benchmark
+    relative_path: versions/xsession-v1-20261210/audio-index.jsonl.gz
+    sha256: 7c72f73748182ddd31781cd6cdaf96b753c8f0131650a422f3bcb12987f0c201
+    metadata:
+      record_count: 1200
+  - name: xsess-solo-pos-records
+    kind: audio-records
+    root_alias: ts_asr_benchmark
+    relative_path: versions/xsession-v1-20261210/records/xsess-solo-pos.jsonl.gz
+    sha256: 811070882b2b5c4fd446ae7c8aa38ca3853247af39a96ef961de5504b6443648
+    metadata:
+      record_count: 150
+  - name: samesess-solo-pos-records
+    kind: audio-records
+    root_alias: ts_asr_benchmark
+    relative_path: versions/xsession-v1-20261210/records/samesess-solo-pos.jsonl.gz
+    sha256: 3ea1eb6e5f7ac2da3117a3f879b4e20dd66b7a851a3b4a7009ef26b95851b924
+    metadata:
+      record_count: 150
+  - name: xsess-k1-pos-records
+    kind: audio-records
+    root_alias: ts_asr_benchmark
+    relative_path: versions/xsession-v1-20261210/records/xsess-k1-pos.jsonl.gz
+    sha256: f060ce24a227f14239080ef64cf645ee63a78eb99aea3265b5796825be6032f0
+    metadata:
+      record_count: 150
+  - name: samesess-k1-pos-records
+    kind: audio-records
+    root_alias: ts_asr_benchmark
+    relative_path: versions/xsession-v1-20261210/records/samesess-k1-pos.jsonl.gz
+    sha256: 9a9f86cb823c3704032f291dbfddc713ad4233ea94b4739e32135625e9bc3cc3
+    metadata:
+      record_count: 150
+  splits:
+    xsess-solo-pos:
+      artifacts:
+        records:
+        - xsess-solo-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 150
+        duration_hours: 0.372
+        duration_basis: Mixture duration
+      provenance:
+        description: 'xsession: {"kind": "pos", "schedule": "single", "k": 0, "duration": [6, 12], "enroll_session": "other", "pair": "xs-solo", "target_pool": "sessions", "interferer_pool": "mixed", "enroll_level": "source", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10}'
+    samesess-solo-pos:
+      artifacts:
+        records:
+        - samesess-solo-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 150
+        duration_hours: 0.372
+        duration_basis: Mixture duration
+      provenance:
+        description: 'xsession: {"kind": "pos", "schedule": "single", "k": 0, "duration": [6, 12], "enroll_session": "same", "pair": "xs-solo", "target_pool": "sessions", "interferer_pool": "mixed", "enroll_level": "source", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10}'
+    xsess-k1-pos:
+      artifacts:
+        records:
+        - xsess-k1-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 150
+        duration_hours: 0.4718
+        duration_basis: Mixture duration
+      provenance:
+        description: 'xsession: {"kind": "pos", "schedule": "single", "k": 1, "duration": [8, 14], "sir_db": [-3, 3], "enroll_session": "other", "pair": "xs-k1", "target_pool": "sessions", "interferer_pool": "mixed", "enroll_level": "source", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10}'
+    samesess-k1-pos:
+      artifacts:
+        records:
+        - samesess-k1-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 150
+        duration_hours: 0.4718
+        duration_basis: Mixture duration
+      provenance:
+        description: 'xsession: {"kind": "pos", "schedule": "single", "k": 1, "duration": [8, 14], "sir_db": [-3, 3], "enroll_session": "same", "pair": "xs-k1", "target_pool": "sessions", "interferer_pool": "mixed", "enroll_level": "source", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10}'
+  provenance:
+    status: complete
+    synthetic: full
+    description: 中文：目标说话人取 MagicData test 里在两天以上录过音的说话人（场次 = 录音日期），干扰人来自 v4 的全部中文池（不会是目标本人）。同语言、跨录音场次注册的目标在场子集（补公开 LibriSpeechMix 上看到的短板：注册句和目标句来自不同场次时漏识明显更多）。每条混合音频里目标只说一句话；xsess-* 的注册取同一说话人另一场次的录音，samesess-* 取目标句所在场次的其他句子，两组场景、混合音频逐条相同，只有注册不同。注册保留源录音与目标句的电平差（labels.enroll_minus_target_db，注册减目标，dB），可按电平差分档。注册存 10 秒，客户端取前 5 秒。只用于评测，不进训练。 场景见 scripts/ts_benchmark/recipe-xsession.yaml。
+    sources:
+    - magicdata@legacy-20260804:test
+    - aishell3@legacy-20260804:test
+    - kespeech@legacy-20260804:test
+    - magicdata@legacy-20260804:test
+    - aishell2@legacy-20260804:test
+    - aishell@legacy-20260804:test
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_asr_benchmark
+  version: en-xsession-v1-20261210
+  languages:
+  - en
+  tasks:
+  - ts_asr
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: ts_asr_benchmark
+    relative_path: versions/en-xsession-v1-20261210/audio-index.jsonl.gz
+    sha256: 3bab9fd1ac955519d0e7d5eb330940d7d8a2d3ca6a21090dd71f957ecb94f3b2
+    metadata:
+      record_count: 1200
+  - name: xsess-solo-pos-records
+    kind: audio-records
+    root_alias: ts_asr_benchmark
+    relative_path: versions/en-xsession-v1-20261210/records/xsess-solo-pos.jsonl.gz
+    sha256: 890edf2190ad0fceaf8bd7b2ba6893e9d5b16d21ce50f74c1808dc2297f083cf
+    metadata:
+      record_count: 150
+  - name: samesess-solo-pos-records
+    kind: audio-records
+    root_alias: ts_asr_benchmark
+    relative_path: versions/en-xsession-v1-20261210/records/samesess-solo-pos.jsonl.gz
+    sha256: 5e536e020d53152065dc84e530dd78210994105c627e8a02ece4aece894a0eab
+    metadata:
+      record_count: 150
+  - name: xsess-k1-pos-records
+    kind: audio-records
+    root_alias: ts_asr_benchmark
+    relative_path: versions/en-xsession-v1-20261210/records/xsess-k1-pos.jsonl.gz
+    sha256: 9781102aa6b05e54c2d6a03cd3581815ce052f3cfad0fe35e84049e8a1e5e21a
+    metadata:
+      record_count: 150
+  - name: samesess-k1-pos-records
+    kind: audio-records
+    root_alias: ts_asr_benchmark
+    relative_path: versions/en-xsession-v1-20261210/records/samesess-k1-pos.jsonl.gz
+    sha256: 24997967b5f4f12719b73ea16831c4c3ce2d616632598b264723db7d1cc11830
+    metadata:
+      record_count: 150
+  splits:
+    xsess-solo-pos:
+      artifacts:
+        records:
+        - xsess-solo-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 150
+        duration_hours: 0.3718
+        duration_basis: Mixture duration
+      provenance:
+        description: 'xsession: {"kind": "pos", "schedule": "single", "k": 0, "duration": [6, 12], "enroll_session": "other", "pair": "xs-solo", "target_pool": "sessions", "interferer_pool": "mixed", "enroll_level": "source", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "en"}'
+    samesess-solo-pos:
+      artifacts:
+        records:
+        - samesess-solo-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 150
+        duration_hours: 0.3718
+        duration_basis: Mixture duration
+      provenance:
+        description: 'xsession: {"kind": "pos", "schedule": "single", "k": 0, "duration": [6, 12], "enroll_session": "same", "pair": "xs-solo", "target_pool": "sessions", "interferer_pool": "mixed", "enroll_level": "source", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "en"}'
+    xsess-k1-pos:
+      artifacts:
+        records:
+        - xsess-k1-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 150
+        duration_hours: 0.4719
+        duration_basis: Mixture duration
+      provenance:
+        description: 'xsession: {"kind": "pos", "schedule": "single", "k": 1, "duration": [8, 14], "sir_db": [-3, 3], "enroll_session": "other", "pair": "xs-k1", "target_pool": "sessions", "interferer_pool": "mixed", "enroll_level": "source", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "en"}'
+    samesess-k1-pos:
+      artifacts:
+        records:
+        - samesess-k1-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 150
+        duration_hours: 0.4719
+        duration_basis: Mixture duration
+      provenance:
+        description: 'xsession: {"kind": "pos", "schedule": "single", "k": 1, "duration": [8, 14], "sir_db": [-3, 3], "enroll_session": "same", "pair": "xs-k1", "target_pool": "sessions", "interferer_pool": "mixed", "enroll_level": "source", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "en"}'
+  provenance:
+    status: complete
+    synthetic: full
+    description: 英文：目标说话人取 LibriSpeech test-clean / test-other 里读过两个以上章节的说话人（场次 = 章节，与 LibriSpeechMix 相同），干扰人来自 en-v1 的全部英文池（不会是目标本人）。同语言、跨录音场次注册的目标在场子集（补公开 LibriSpeechMix 上看到的短板：注册句和目标句来自不同场次时漏识明显更多）。每条混合音频里目标只说一句话；xsess-* 的注册取同一说话人另一场次的录音，samesess-* 取目标句所在场次的其他句子，两组场景、混合音频逐条相同，只有注册不同。注册保留源录音与目标句的电平差（labels.enroll_minus_target_db，注册减目标，dB），可按电平差分档。注册存 10 秒，客户端取前 5 秒。只用于评测，不进训练。 场景见 scripts/ts_benchmark/recipe-xsession-en.yaml。
+    sources:
+    - librispeech@legacy-20260804:test_clean
+    - librispeech@legacy-20260804:test_other
+    - vctk@tts-unified-v0.1:train
+    - cs_dialogue_en@legacy-20260804:test
+    - librispeech@legacy-20260804:test_clean
+    - librispeech@legacy-20260804:test_other

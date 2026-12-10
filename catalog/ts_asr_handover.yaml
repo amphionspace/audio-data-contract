@@ -1560,3 +1560,174 @@
     sources:
     - common_voice_ru@ru-eval-v1-20261203:dev
     - common_voice_ru@ru-eval-v1-20261203:test
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_asr_handover
+  version: v2-silence-20261210
+  languages:
+  - zh
+  tasks:
+  - ts_asr
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: ts_asr_handover
+    relative_path: versions/v2-silence-20261210/audio-index.jsonl.gz
+    sha256: 4478f10c8c22569f736d9f2a761da30d922ead497f2ebaa027d0ea247a3cb9a6
+    metadata:
+      record_count: 720
+  - name: handover-same-open-records
+    kind: audio-records
+    root_alias: ts_asr_handover
+    relative_path: versions/v2-silence-20261210/records/handover-same-open.jsonl.gz
+    sha256: 9e719527973a1189b40142b9a16139658ff89fd78d6c5f4736720ec3e989afbf
+    metadata:
+      record_count: 120
+  - name: handover-rand-records
+    kind: audio-records
+    root_alias: ts_asr_handover
+    relative_path: versions/v2-silence-20261210/records/handover-rand.jsonl.gz
+    sha256: 125d7f8ce57c85781dd2a4efd97b4647e6cab3034727d8d88d58f068a176cf55
+    metadata:
+      record_count: 120
+  - name: handover-rev-same-open-records
+    kind: audio-records
+    root_alias: ts_asr_handover
+    relative_path: versions/v2-silence-20261210/records/handover-rev-same-open.jsonl.gz
+    sha256: 111ea209e9b10ad787a5e9c4c3a5ae72412cf40f6fb736ac03a0bfaac71ce704
+    metadata:
+      record_count: 120
+  splits:
+    handover-same-open:
+      artifacts:
+        records:
+        - handover-same-open-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.2634
+        duration_basis: Mixture duration
+      provenance:
+        description: 'handover: {"kind": "pos", "schedule": "handover", "handover": "same_open", "pair": "handover", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10}'
+    handover-rand:
+      artifacts:
+        records:
+        - handover-rand-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.2634
+        duration_basis: Mixture duration
+      provenance:
+        description: 'handover: {"kind": "pos", "schedule": "handover", "handover": "rand", "pair": "handover", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10}'
+    handover-rev-same-open:
+      artifacts:
+        records:
+        - handover-rev-same-open-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.2634
+        duration_basis: Mixture duration
+      provenance:
+        description: 'handover: {"kind": "pos", "schedule": "handover", "handover": "rev_same_open", "pair": "handover", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10}'
+  provenance:
+    status: complete
+    synthetic: full
+    description: ts_asr_handover v2-20261022 的目标沉默区间标注版：只含 ^handover- 匹配的拆分，场景、混合音、注册音、记录 ID 与 v2-20261022 逐条相同，记录 labels 多了 target_segments（目标每句话的起止秒数和文本）和 target_silence（目标不说话、别人在说的区间），供打分单独统计“目标沉默时输出了别人的话”。起止按干净源句的说话起点规则（连续 0.1 秒在最响帧 25 dB 以内）从两端取。由 scripts/ts_benchmark/recipe-handover.yaml（version 换成本版本）加 --only '^handover-' 生成。只用于评测，不进训练。
+    sources:
+    - aishell3@legacy-20260804:test
+    - kespeech@legacy-20260804:test
+    - magicdata@legacy-20260804:test
+    - aishell2@legacy-20260804:test
+    - aishell@legacy-20260804:test
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_asr_handover
+  version: en-v1-silence-20261210
+  languages:
+  - en
+  tasks:
+  - ts_asr
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: ts_asr_handover
+    relative_path: versions/en-v1-silence-20261210/audio-index.jsonl.gz
+    sha256: 61e7eb501ac09dc0814e0fd4e920abb964991b22ca42c4e04b8812e455b9fdbf
+    metadata:
+      record_count: 720
+  - name: handover-same-open-records
+    kind: audio-records
+    root_alias: ts_asr_handover
+    relative_path: versions/en-v1-silence-20261210/records/handover-same-open.jsonl.gz
+    sha256: 1873a0f1a8b91b4dc7cd3daf594c8da1fc4ad780c2b96d2b5ef61fea026ecd39
+    metadata:
+      record_count: 120
+  - name: handover-rand-records
+    kind: audio-records
+    root_alias: ts_asr_handover
+    relative_path: versions/en-v1-silence-20261210/records/handover-rand.jsonl.gz
+    sha256: b712bd0f79ccfca673e3cedd00be4d4c49d2e7cabb3bba01b7f507539957a27e
+    metadata:
+      record_count: 120
+  - name: handover-rev-same-open-records
+    kind: audio-records
+    root_alias: ts_asr_handover
+    relative_path: versions/en-v1-silence-20261210/records/handover-rev-same-open.jsonl.gz
+    sha256: 870528bc30bc3ba7a2977ab0d6c0ebbf6c3adcc65b74ff0d6ce534e65e5d304d
+    metadata:
+      record_count: 120
+  splits:
+    handover-same-open:
+      artifacts:
+        records:
+        - handover-same-open-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.2723
+        duration_basis: Mixture duration
+      provenance:
+        description: 'handover: {"kind": "pos", "schedule": "handover", "handover": "same_open", "pair": "handover", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "en"}'
+    handover-rand:
+      artifacts:
+        records:
+        - handover-rand-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.2724
+        duration_basis: Mixture duration
+      provenance:
+        description: 'handover: {"kind": "pos", "schedule": "handover", "handover": "rand", "pair": "handover", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "en"}'
+    handover-rev-same-open:
+      artifacts:
+        records:
+        - handover-rev-same-open-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.2723
+        duration_basis: Mixture duration
+      provenance:
+        description: 'handover: {"kind": "pos", "schedule": "handover", "handover": "rev_same_open", "pair": "handover", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "en"}'
+  provenance:
+    status: complete
+    synthetic: full
+    description: ts_asr_handover en-v1-20261031 的目标沉默区间标注版：只含 ^handover- 匹配的拆分，场景、混合音、注册音、记录 ID 与 en-v1-20261031 逐条相同，记录 labels 多了 target_segments（目标每句话的起止秒数和文本）和 target_silence（目标不说话、别人在说的区间），供打分单独统计“目标沉默时输出了别人的话”。起止按干净源句的说话起点规则（连续 0.1 秒在最响帧 25 dB 以内）从两端取。由 scripts/ts_benchmark/recipe-handover-en.yaml（version 换成本版本）加 --only '^handover-' 生成。只用于评测，不进训练。
+    sources:
+    - vctk@tts-unified-v0.1:train
+    - cs_dialogue_en@legacy-20260804:test
+    - librispeech@legacy-20260804:test_clean
+    - librispeech@legacy-20260804:test_other

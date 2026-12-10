@@ -227,8 +227,28 @@ def build_pools(recipe, catalog, roots):
                 quick = [u for u in utts if short_lo <= u.duration <= short_hi]
                 if len(quick) >= 2:
                     short[speaker] = quick
+        session = (recipe["pools"][name] or {}).get("session")
+        if session:
+            normal, short = _by_session(normal, session, recipe["min_utterances_per_speaker"]), {}
         pools[name] = {"speakers": normal, "short": short}
     return pools
+
+
+def _by_session(speakers, pattern, min_utterances):
+    """Speakers split by recording session as ``speaker#session`` (``pattern``: regex whose first group is the
+    session in an utterance id, e.g. a LibriSpeech chapter). Kept: sessions with ``min_utterances`` and three
+    enrollment-long ones, of speakers with two such sessions, so a target sentence from one session can be enrolled
+    from the same session or from another."""
+    out = {}
+    for speaker, utts in speakers.items():
+        sessions = defaultdict(list)
+        for utt in utts:
+            sessions[re.search(pattern, utt.id).group(1)].append(utt)
+        usable = {k: v for k, v in sessions.items() if len(v) >= min_utterances
+                  and sum(u.duration >= mixer.ENROLL_SECONDS + 0.5 for u in v) >= 3}
+        if len(usable) >= 2:
+            out.update({f"{speaker}#{k}": v for k, v in sorted(usable.items())})
+    return out
 
 
 def noise_files(spec, catalog, roots):
@@ -330,6 +350,45 @@ def _utt_json(utt, start):
     return {"id": utt.id, "start": round(start, 3), "duration": round(utt.duration, 3), "text": utt.text}
 
 
+SILENCE_MIN_OTHERS_S = 0.5  # a gap in the target's speech counts as target silence when others talk this long in it
+
+
+def _union_seconds(spans):
+    total, end = 0.0, float("-inf")
+    for a, b in sorted(spans):
+        if b > end:
+            total += b - max(a, end)
+            end = b
+    return total
+
+
+def target_timeline(plan, load):
+    """Labels ``target_segments`` (speech of each target sentence, in mixture seconds, with its text; the texts
+    joined as in ``_label_text`` give the record's target) and ``target_silence`` (the stretches before, between
+    and after those segments in which someone else talks), for scoring words output while the target is silent."""
+    target = next((t for t in plan["tracks"] if t.role == "target"), None)
+    if target is None:
+        return {}
+
+    def spans(items):
+        out = []
+        for utt, start in items:
+            a, b = mixer.speech_bounds(load(utt))
+            out.append((start + a, start + b, utt.text))
+        return sorted(out, key=lambda x: x[0])
+
+    segments = spans(target.items)
+    others = [(a, b) for t in plan["tracks"] if t.role == "interferer" for a, b, _ in spans(t.items)]
+    edges = [0.0] + [x for a, b, _ in segments for x in (a, b)] + [plan["total"]]
+    silence = []
+    for lo, hi in zip(edges[0::2], edges[1::2]):
+        talk = [(max(a, lo), min(b, hi)) for a, b in others if min(b, hi) > max(a, lo)]
+        if talk and _union_seconds(talk) >= SILENCE_MIN_OTHERS_S:
+            silence.append({"start": round(min(a for a, _ in talk), 2), "end": round(max(b for _, b in talk), 2)})
+    return {"target_segments": [{"start": round(a, 2), "end": round(b, 2), "text": text} for a, b, text in segments],
+            "target_silence": silence}
+
+
 def describe(plan, split, index):
     params = plan["params"]
     target = next((t for t in plan["tracks"] if t.role == "target"), None)
@@ -340,11 +399,13 @@ def describe(plan, split, index):
         "target_present": kind == "pos", "enroll_condition": params.get("enroll", "clean"),
         "duration_s": plan["total"], "n_interferers": len(interferers),
     }
-    for key in ("schedule", "interferer_schedule", "hard", "pair", "handover", "enroll_pool"):
+    for key in ("schedule", "interferer_schedule", "hard", "pair", "handover", "enroll_pool", "enroll_session"):
         if key in params:
             labels[key] = params[key]
     if "handover" in plan:
         labels["handover_pause_s"] = plan["handover"]["pause_s"]
+    if "enroll_level_db" in plan:  # recipe key enroll_level: source
+        labels["enroll_minus_target_db"] = plan["enroll_level_db"]
     if plan.get("noise"):
         labels["noise"] = plan["noise"]["kind"]
         if "snr_db" in plan["noise"]:
@@ -408,9 +469,21 @@ def describe(plan, split, index):
     return labels, metadata
 
 
-def plan_split(recipe, split, pools, similarity, used=None):
+def _uses_excluded(plan, exclude):
+    """Whether the target's sentences or the enrollment use an excluded utterance or speaker (``--exclude``)."""
+    ids = {u.id for t in plan["tracks"] if t.role == "target" for u, _ in t.items}
+    ids |= {u.id for u, _ in plan.get("enroll_extra", [])}
+    if plan.get("enroll_utt"):
+        ids.add(plan["enroll_utt"].id)
+    speakers = {mixer._person(s) for s in (plan.get("target_speaker"), plan.get("enroll_speaker")) if s}
+    return bool(ids & exclude["utterances"]) or bool(speakers & exclude["speakers"])
+
+
+def plan_split(recipe, split, pools, similarity, used=None, exclude=None):
     """Plans of one split. ``used`` (recipe key ``unique_target_utterances``): target utterance ids taken by
-    earlier samples of the build; a draw that repeats one is redrawn, so no target sentence is in two samples."""
+    earlier samples of the build; a draw that repeats one is redrawn, so no target sentence is in two samples.
+    ``exclude`` ({"utterances", "speakers"}): a draw whose target or enrollment uses one is redrawn; every other
+    sample keeps its first draw, so only the affected samples change."""
     plans = []
     for index in range(split["n"]):
         for attempt in range(ATTEMPTS):
@@ -419,6 +492,8 @@ def plan_split(recipe, split, pools, similarity, used=None):
             try:
                 plan = mixer.plan_scene(rng, split["params"], pools, similarity)
             except mixer.PlanError:
+                continue
+            if exclude and _uses_excluded(plan, exclude):
                 continue
             target = {u.id for t in plan["tracks"] if t.role == "target" for u, _ in t.items}
             if used is not None and target & used:
@@ -470,6 +545,7 @@ def render_job(job):
                         "num_frames": len(w), "duration": round(len(w) / SR, 4),
                         "sha256": sha256_file(path)})
     labels, metadata = describe(plan, split, index)
+    labels.update(target_timeline(plan, load))
     if plan.get("enroll_store_seconds"):  # what the stored enrollment holds; a client sends its first L seconds
         labels["enroll_seconds"] = entries[1]["duration"]
     target = next((t for t in plan["tracks"] if t.role == "target"), None)
@@ -582,6 +658,9 @@ def main():
     parser.add_argument("--noise-cache", type=Path, help="output of prepare_noise.py (real noise and RIR pools)")
     parser.add_argument("--rir-cache", type=Path, help="reuse (or fill) extracted room impulse responses")
     parser.add_argument("--no-register", action="store_true", help="write audio and records but not the catalog")
+    parser.add_argument("--exclude", type=Path,
+                        help='JSON {"utterances": [...], "speakers": [...]} a target or enrollment must not use '
+                             "(source defects found by an audit); only the samples that used one are redrawn")
     parser.add_argument("--reference-version",
                         help="gate every split against this version of the dataset (qc_gate.py) before registering")
     args = parser.parse_args()
@@ -635,10 +714,14 @@ def main():
     if args.embeddings:
         shutil.copy(args.embeddings, partial / "speaker-embeddings.npz")
     G.update(recipe=recipe, pools=pools)
+    exclude = None
+    if args.exclude:
+        raw = json.loads(args.exclude.read_text())
+        exclude = {"utterances": set(raw.get("utterances", [])), "speakers": set(raw.get("speakers", []))}
     jobs = []
     used = set() if recipe.get("unique_target_utterances") else None
     for split in splits:
-        plans = plan_split(recipe, split, pools, similarity, used)
+        plans = plan_split(recipe, split, pools, similarity, used, exclude)
         jobs.extend((split, i, p, partial) for i, p in enumerate(plans))
     print(f"{len(splits)} splits, {len(jobs)} samples", flush=True)
     with ProcessPoolExecutor(args.workers) as pool:

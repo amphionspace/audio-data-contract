@@ -219,6 +219,100 @@ def test_short1_is_a_second_of_speech_after_a_click_and_a_pause(store):
     assert np.abs(w[SR:]).max() == 0
 
 
+def test_target_timeline_marks_where_others_talk_while_the_target_is_silent():
+    def utt(name, seconds):
+        return mixer.Utt(name, name, f"文本{name}", seconds, f"/x/{name}.wav")
+
+    def audio(u):  # half a second of quiet, then speech, then half a second of quiet
+        w = np.full(int(u.duration * SR), 1e-4, np.float32)
+        w[SR // 2: -SR // 2] = 0.1
+        return w
+
+    first, second, other, late = utt("t1", 3.0), utt("t2", 2.0), utt("o1", 4.0), utt("o2", 2.0)
+    scene = {"total": 14.0, "tracks": [
+        mixer.Track("target", "t", [(second, 9.0), (first, 0.0)]),
+        mixer.Track("interferer", "o", [(other, 2.0), (late, 11.0)])]}
+    labels = build["target_timeline"](scene, audio)
+    assert labels["target_segments"] == [{"start": 0.5, "end": 2.5, "text": "文本t1"},
+                                         {"start": 9.5, "end": 10.5, "text": "文本t2"}]
+    # o1 speaks 2.5-5.5 (inside the gap 2.5-9.5); o2 speaks 11.5-12.5 (after the target)
+    assert labels["target_silence"] == [{"start": 2.5, "end": 5.5}, {"start": 11.5, "end": 12.5}]
+    assert build["target_timeline"]({"total": 5.0, "tracks": [mixer.Track("interferer", "o", [(late, 0.0)])]},
+                                    audio) == {}
+
+
+def session_pools():
+    """Speakers s0-s3, each with sessions a and b (ids ``s0-a-3``), split by session as the builder does."""
+    utts = {f"s{i}": [mixer.Utt(f"s{i}-{k}-{j}", f"s{i}", f"文本{i}{k}{j}", 2.0 + j % 4, f"/x/s{i}-{k}-{j}.wav")
+                      for k in "ab" for j in range(8)] for i in range(4)}
+    sessions = build["_by_session"](utts, r"^s\d-(\w)-", 6)
+    return {"read": {"speakers": sessions, "short": {}}, "mixed": {"speakers": utts, "short": {}},
+            "__rirs__": ["rir0"], "__rir_pools__": {}, "__noise__": {}}
+
+
+def session_plan(mode, k, seed):
+    params = {"kind": "pos", "schedule": "single", "k": k, "duration": [8, 12], "target_pool": "read",
+              "interferer_pool": "mixed", "enroll_session": mode, "pair": "xs", **STORE}
+    for attempt in range(40):
+        try:
+            return mixer.plan_scene(random.Random(f"{seed}:{attempt}"), params, session_pools())
+        except mixer.PlanError:
+            continue
+    raise AssertionError("no scene could be planned")
+
+
+@pytest.mark.parametrize("k", [0, 1])
+def test_same_and_other_session_enrollments_share_the_scene(k):
+    assert sorted(session_pools()["read"]["speakers"]) == [f"s{i}#{x}" for i in range(4) for x in "ab"]
+    for seed in range(10):
+        same, other = session_plan("same", k, seed), session_plan("other", k, seed)
+        assert scene_items(same) == scene_items(other)
+        target = same["target_speaker"]
+        session = target.split("#")[1]
+        [(sentence, _)] = same["tracks"][0].items
+        assert sentence.id.split("-")[1] == session
+        enrolled = lambda p: {u.id.split("-")[1] for u in [p["enroll_utt"]] + [u for u, _ in p["enroll_extra"]]}
+        assert enrolled(same) == {session} and enrolled(other) == {"b" if session == "a" else "a"}
+        # the target speaker never talks as an interferer, not even from the other session
+        assert all(t.speaker != target.split("#")[0] for t in same["tracks"][1:])
+
+
+def test_source_level_enrollment_keeps_the_recordings_level_difference():
+    loud = lambda u: np.full(int(u.duration * SR), 0.2 if u.id.split("-")[1] == "a" else 0.05, np.float32)
+    for seed in range(4):
+        scene = session_plan("other", 1, seed)
+        scene["params"] = {**scene["params"], "enroll_level": "source"}
+        quiet = mixer.render_enrollment({**scene, "params": {**scene["params"], "enroll_level": None}}, loud,
+                                        lambda p: None, lambda k, f: None)
+        w = mixer.render_enrollment(scene, loud, lambda p: None, lambda k, f: None)
+        expected = 20 * np.log10(0.2 / 0.05) * (1 if scene["enroll_utt"].id.split("-")[1] == "a" else -1)
+        applied = 20 * np.log10(mixer.rms(w) / mixer.rms(quiet))
+        assert scene["enroll_level_db"] == pytest.approx(applied, abs=0.05)
+        assert applied == pytest.approx(expected, abs=0.05) or np.abs(w).max() == pytest.approx(0.89, abs=1e-3)
+
+
+def test_excluded_sources_redraw_only_the_samples_that_used_them():
+    recipe = {"seed": 7}
+    split = {"name": "x", "n": 12, "params": {"kind": "pos", "schedule": "full", "k": 1, "duration": [8, 12]}}
+    before = build["plan_split"](recipe, split, pools(), None)
+    bad = before[3]["tracks"][0].items[0][0].id
+    exclude = {"utterances": {bad}, "speakers": {"s5"}}
+    after = build["plan_split"](recipe, split, pools(), None, exclude=exclude)
+    used = [build["_uses_excluded"](p, exclude) for p in before]
+    assert used[3] and not any(build["_uses_excluded"](p, exclude) for p in after)
+    for old, new, hit in zip(before, after, used):
+        assert (scene_items(old) == scene_items(new) and old["enroll_utt"] == new["enroll_utt"]) == (not hit)
+
+
+def test_a_quiet_stored_enrollment_is_the_clean_one_with_its_floor_25_db_down():
+    load, rir, noise = loaders()
+    floor = {"noise_floor": {"dbfs": [-35, -35], "kinds": ["white"]}}
+    for seed in range(3):
+        clean = mixer.render_enrollment(plan({"enroll": "clean", **STORE, **floor}, seed), load, rir, noise)
+        quiet = mixer.render_enrollment(plan({"enroll": "quiet", **STORE, **floor}, seed), load, rir, noise)
+        assert np.allclose(quiet, clean * 10 ** (-25 / 20), atol=1e-6)
+
+
 def test_a_speaker_short_of_speech_keeps_what_there_is():
     scene = plan({"enroll": "clean", "enroll_store_seconds": 1000}, 2)
     assert scene["enroll_extra"]  # no PlanError, so the scene was not redrawn
