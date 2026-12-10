@@ -61,4 +61,4 @@
 - `catalog_entry.py`：补出登记说明。
 - `eval_set.py`：生成评测集配置。
 
-**状态**：2026-12-09 确定先在自建 benchmark 上开展。登记见 audio-data-contract PR #437；评测接入见 amphion-eval 分支 `feat/tse-extraction`（`ae amphion-tse extract`）。
+**状态**：2026-12-09 确定先在自建 benchmark 上开展。登记见 audio-data-contract PR #437（v1）、#440（v2）；评测接入见 amphion-eval 分支 `feat/tse-extraction`（`ae amphion-tse extract`），v2 评测集见分支 `feat/tse-benchmark-v2`。
