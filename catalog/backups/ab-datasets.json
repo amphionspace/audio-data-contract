@@ -125,6 +125,14 @@
       "alias": "speech_deepfake_bench",
       "synced": "2026-11-03"
     },
+    "tdtech_badcase@v3-20261104": {
+      "alias": "tdtech_badcase",
+      "synced": "2026-12-10"
+    },
+    "tdtech_badcase@v4-20261210": {
+      "alias": "tdtech_badcase",
+      "synced": "2026-12-10"
+    },
     "tdtech_customer_bench@v1-20261102": {
       "alias": "tdtech_customer_bench",
       "synced": "2026-11-02"
