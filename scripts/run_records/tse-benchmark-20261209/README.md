@@ -42,5 +42,7 @@
 - `build_syn.sh`：合成部分全量生成（不登记）。
 - `catalog_entry.py`：从磁盘上的结果补出登记说明。
 - `qc_syn.py`：质检，结果在 `qc/*.json`。
+- `eval_set.py`：生成 amphion-eval 评测集 `tse/tse-benchmark`、`tse/tse-benchmark-en` 的数据配置。
+- `identity_worker.py`：`ae amphion-tse extract` 的对照 worker，原样返回混合音。
 
-**待定**：登记（catalog、roots 别名、PR、registry 同步）和评测接入，等 zhizhengwu 对“TSE 是否在自建 benchmark 上开展”的结论。
+**状态**：2026-12-09 确定先在自建 benchmark 上开展。登记见 audio-data-contract PR #437；评测接入见 amphion-eval 分支 `feat/tse-extraction`（`ae amphion-tse extract`）。

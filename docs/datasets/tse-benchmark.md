@@ -65,6 +65,14 @@
   - zh：near 200 / 50，small 200 / 50；
   - en：near 97 / 24，small 176 / 48，medium 74 / 28。
 
+## 评测
+
+amphion-eval 登记为 `tse/tse-benchmark@v1-20261209`（中文）和 `tse/tse-benchmark-en@v1-20261209`（英文），用 `ae amphion-tse extract` 评测（worker 协议和指标见 amphion-eval 的 `docs/amphion_tse.md`）：
+
+- 合成样本全部收录：目标在场算输出对 `target_reverb` / `target_direct` 的 SI-SDR 和比混合音的提高（SI-SDRi）；目标缺席算输出相对混合音的电平（dB）和压到 −20 dB 以下的比例。
+- 真实录音只收目标缺席的切片（中文 100 条、英文 100 条）。目标在场的真实录音没有干净目标，要接下游识别才能评，暂不收。
+- 原样返回混合音的对照：SI-SDRi 0 dB，目标缺席电平 0 dB。
+
 ## 构建命令
 
 ```bash
