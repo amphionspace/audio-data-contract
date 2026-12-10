@@ -225,6 +225,52 @@ def test_a_speaker_short_of_speech_keeps_what_there_is():
     assert scene_items(scene) == scene_items(plan({"enroll": "clean"}, 2))
 
 
+def quiet_edged_recording():
+    """Three seconds of speech after a second of room noise 30 dB below it, and 1.5 s of the noise after it."""
+    rng = np.random.default_rng(0)
+    w = rng.standard_normal(int(5.5 * SR)).astype(np.float32) * 3e-3
+    w[SR: 4 * SR] += rng.standard_normal(3 * SR).astype(np.float32) * 0.1
+    return w
+
+
+def longest_quiet(w, frame=SR // 50):
+    """Seconds of the longest run of frames without speech (RMS under 0.01)."""
+    quiet = np.sqrt((w[: len(w) // frame * frame].reshape(-1, frame) ** 2).mean(axis=1)) < 0.01
+    runs = [len(list(g)) for q, g in itertools.groupby(quiet) if q]
+    return max(runs, default=0) * frame / SR
+
+
+def test_trim_silence_keeps_the_speech_and_a_margin_at_both_ends():
+    w = quiet_edged_recording()
+    keep = int(mixer.TRIM_MARGIN * SR)
+    np.testing.assert_array_equal(mixer.trim_silence(w), w[SR - keep: 4 * SR + keep])
+
+
+TRIM = {**STORE, "enroll_trim_silence": True}
+
+
+@pytest.mark.parametrize("kind", ["pos", "neg"])
+def test_trimmed_enrollment_keeps_the_scene_and_continues_the_untrimmed_draws(kind):
+    for seed in range(5):
+        stored, trimmed = plan({"kind": kind, **STORE}, seed), plan({"kind": kind, **TRIM}, seed)
+        assert scene_items(stored) == scene_items(trimmed)
+        assert stored["enroll_utt"] == trimmed["enroll_utt"]
+        assert trimmed["enroll_extra"][: len(stored["enroll_extra"])] == stored["enroll_extra"]
+
+
+def test_trimmed_enrollment_fills_the_stored_length_without_the_silences():
+    _, rir, noise = loaders()
+    load = lambda utt: quiet_edged_recording()
+    untrimmed = mixer.render_enrollment(plan({"enroll": "clean", **STORE}, 5), load, rir, noise)
+    scene = plan({"enroll": "clean", **TRIM}, 5)
+    planned = list(scene["enroll_extra"])
+    w = mixer.render_enrollment(scene, load, rir, noise)
+    assert len(w) == len(untrimmed) == 10 * SR
+    assert longest_quiet(untrimmed) > 2.0 and longest_quiet(w) <= max(g for _, g in planned) + 2 * mixer.TRIM_MARGIN
+    # the record lists the utterances the enrollment holds: 3.3 s each once trimmed, so the first and two extras
+    assert len(planned) > 2 and scene["enroll_extra"] == planned[:2]
+
+
 def test_nonspeech_has_no_speakers_and_is_quiet_when_asked():
     load, rir, noise = loaders()
     scene = plan({"kind": "nonspeech", "duration": [2, 3], "noise": {"kind": "musan_noise", "level_dbfs": [-50, -50]}}, 1)
