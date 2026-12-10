@@ -2841,8 +2841,8 @@ TAL 中文语音识别数据
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
-| [ts_asr_nearfar@firstother-pair-v2-20261210](../../catalog/ts_asr_nearfar.yaml#L4066) | 115.0 | 已登记 | 没有 |
-| [ts_asr_nearfar@firstother-simband-v2-20261210](../../catalog/ts_asr_nearfar.yaml#L4249) | 15.5 | 已登记 | 没有 |
+| [ts_asr_nearfar@firstother-pair-v2-20261210](../../catalog/ts_asr_nearfar.yaml#L4066) | 115.0 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_nearfar/` |
+| [ts_asr_nearfar@firstother-simband-v2-20261210](../../catalog/ts_asr_nearfar.yaml#L4249) | 15.5 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_nearfar/` |
 | [ts_asr_nearfar@firstother-v1-20261104](../../catalog/ts_asr_nearfar.yaml#L2474) | 18.1 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_nearfar/` |
 | [ts_asr_nearfar@firstother-v2-20261105](../../catalog/ts_asr_nearfar.yaml#L2741) | 33.6 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_nearfar/` |
 | [ts_asr_nearfar@firstother-v3-20261105](../../catalog/ts_asr_nearfar.yaml#L3368) | 91.4 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_nearfar/` |
@@ -3989,16 +3989,16 @@ Open ASR 榜公开测试集的 HF 快照
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [ts_asr_benchmark@ar-v1-20261127](../../catalog/ts_asr_benchmark.yaml#L13655) | 42.4 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_benchmark/` |
-| [ts_asr_benchmark@ar-v1-audit-20261210](../../catalog/ts_asr_benchmark.yaml#L29425) | 33.9 | 已登记 | 没有 |
+| [ts_asr_benchmark@ar-v1-audit-20261210](../../catalog/ts_asr_benchmark.yaml#L29425) | 33.9 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_benchmark/` |
 | [ts_asr_benchmark@ar-v1-enroll-fix-20261209](../../catalog/ts_asr_benchmark.yaml#L27235) | 2.6 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_benchmark/` |
 | [ts_asr_benchmark@en-v1-20261031](../../catalog/ts_asr_benchmark.yaml#L7106) | 44.4 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_benchmark/` |
-| [ts_asr_benchmark@en-v1-audit-20261210](../../catalog/ts_asr_benchmark.yaml#L28440) | 20.3 | 已登记 | 没有 |
+| [ts_asr_benchmark@en-v1-audit-20261210](../../catalog/ts_asr_benchmark.yaml#L28440) | 20.3 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_benchmark/` |
 | [ts_asr_benchmark@en-v1-enroll-fix-20261209](../../catalog/ts_asr_benchmark.yaml#L26806) | 2.6 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_benchmark/` |
 | [ts_asr_benchmark@en-v1-hotword-labels-20261102](../../catalog/ts_benchmark_hotword_labels.yaml#L5793) | 44.4 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_benchmark/` |
-| [ts_asr_benchmark@en-v1-silence-20261210](../../catalog/ts_asr_benchmark.yaml#L28161) | 1.0 | 已登记 | 没有 |
-| [ts_asr_benchmark@en-xsession-v1-20261210](../../catalog/ts_asr_benchmark.yaml#L28333) | 1.7 | 已登记 | 没有 |
+| [ts_asr_benchmark@en-v1-silence-20261210](../../catalog/ts_asr_benchmark.yaml#L28161) | 1.0 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_benchmark/` |
+| [ts_asr_benchmark@en-xsession-v1-20261210](../../catalog/ts_asr_benchmark.yaml#L28333) | 1.7 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_benchmark/` |
 | [ts_asr_benchmark@es-v1-20261110](../../catalog/ts_asr_benchmark.yaml#L9371) | 43.2 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_benchmark/` |
-| [ts_asr_benchmark@es-v1-audit-20261210](../../catalog/ts_asr_benchmark.yaml#L31128) | 43.1 | 已登记 | 没有 |
+| [ts_asr_benchmark@es-v1-audit-20261210](../../catalog/ts_asr_benchmark.yaml#L31128) | 43.1 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_benchmark/` |
 | [ts_asr_benchmark@es-v1-enroll-fix-20261209](../../catalog/ts_asr_benchmark.yaml#L26951) | 2.7 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_benchmark/` |
 | [ts_asr_benchmark@id-v1-20261203](../../catalog/ts_asr_benchmark.yaml#L20084) | 42.3 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_benchmark/` |
 | [ts_asr_benchmark@id-v1-enroll-fix-20261209](../../catalog/ts_asr_benchmark.yaml#L27664) | 2.6 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_benchmark/` |
@@ -4008,7 +4008,7 @@ Open ASR 榜公开测试集的 HF 快照
 | [ts_asr_benchmark@ko-v1-enroll-fix-20261209](../../catalog/ts_asr_benchmark.yaml#L27807) | 2.7 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_benchmark/` |
 | [ts_asr_benchmark@listening-review-v1-20261026](../../catalog/listening_review.yaml#L303) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_benchmark/` |
 | [ts_asr_benchmark@pt-v1-20261117](../../catalog/ts_asr_benchmark.yaml#L11513) | 42.4 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_benchmark/` |
-| [ts_asr_benchmark@pt-v1-audit-20261210](../../catalog/ts_asr_benchmark.yaml#L33270) | 42.4 | 已登记 | 没有 |
+| [ts_asr_benchmark@pt-v1-audit-20261210](../../catalog/ts_asr_benchmark.yaml#L33270) | 42.4 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_benchmark/` |
 | [ts_asr_benchmark@pt-v1-enroll-fix-20261209](../../catalog/ts_asr_benchmark.yaml#L27093) | 2.6 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_benchmark/` |
 | [ts_asr_benchmark@ru-v1-20261203](../../catalog/ts_asr_benchmark.yaml#L24372) | 42.5 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_benchmark/` |
 | [ts_asr_benchmark@ru-v1-enroll-fix-20261209](../../catalog/ts_asr_benchmark.yaml#L27952) | 2.6 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_benchmark/` |
@@ -4019,11 +4019,11 @@ Open ASR 榜公开测试集的 HF 快照
 | [ts_asr_benchmark@v2-20261013](../../catalog/ts_asr_benchmark.yaml#L1228) | 26.9 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_benchmark/` |
 | [ts_asr_benchmark@v3-20261013](../../catalog/ts_asr_benchmark.yaml#L2534) | 43.9 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_benchmark/` |
 | [ts_asr_benchmark@v4-20261022](../../catalog/ts_asr_benchmark.yaml#L4760) | 46.5 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_benchmark/` |
-| [ts_asr_benchmark@v4-audit-20261210](../../catalog/ts_asr_benchmark.yaml#L35412) | 41.5 | 已登记 | 没有 |
+| [ts_asr_benchmark@v4-audit-20261210](../../catalog/ts_asr_benchmark.yaml#L35412) | 41.5 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_benchmark/` |
 | [ts_asr_benchmark@v4-enroll-fix-20261209](../../catalog/ts_asr_benchmark.yaml#L26660) | 2.6 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_benchmark/` |
 | [ts_asr_benchmark@v4-hotword-labels-20261102](../../catalog/ts_benchmark_hotword_labels.yaml#L1) | 46.5 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_benchmark/` |
-| [ts_asr_benchmark@v4-silence-20261210](../../catalog/ts_asr_benchmark.yaml#L28095) | 1.0 | 已登记 | 没有 |
-| [ts_asr_benchmark@xsession-v1-20261210](../../catalog/ts_asr_benchmark.yaml#L28226) | 1.7 | 已登记 | 没有 |
+| [ts_asr_benchmark@v4-silence-20261210](../../catalog/ts_asr_benchmark.yaml#L28095) | 1.0 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_benchmark/` |
+| [ts_asr_benchmark@xsession-v1-20261210](../../catalog/ts_asr_benchmark.yaml#L28226) | 1.7 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_benchmark/` |
 
 - `ts_asr_benchmark@ar-v1-20261127`：阿拉伯语目标说话人 ASR 评测集（ts_asr_benchmark）：与葡语版 pt-v1-20261117、西语版 es-v1-20261110、英文版 en-v1-20261031 同一配方与随机种子，说话人换成 Common Voice 24.0 ar dev+test（众包朗读，句子以标准阿拉伯语为主，各自设备）；与西语版一样没有英文版的手机对话（CS-Dialogue）与录音棚（VCTK）两组设备场景和 dyn-short。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe-ar.yaml
 - `ts_asr_benchmark@ar-v1-audit-20261210`：ts_asr_benchmark ar-v1-20261127 的质检修正版（20261210）：只含下列拆分，未受影响的记录与 ar-v1-20261127（注册修正的拆分与 *-enroll-fix-20261209）逐条相同。受影响的记录用同一随机种子重抽场景，避开质检查出的源数据问题：一个说话人标签下其实是两个人、句子里没有人声、注册和目标句不是同一个声音、缺席样本里的干扰人疑似就是注册人（换了标签）；成对的拆分一起重抽，仍然共用场景。enroll-quiet 的 −25 dB 改在加底噪之后，与干净注册同样的信噪比（原来先降音量再加底噪，约四分之一的注册被底噪盖住）。新记录带 target_segments / target_silence。由 scripts/ts_benchmark/recipe-ar.yaml（version 换成本版本）加 --exclude 和 --only 生成。只用于评测，不进训练
@@ -4068,19 +4068,19 @@ Open ASR 榜公开测试集的 HF 快照
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [ts_asr_crosslingual@ar-v1-20261127](../../catalog/ts_asr_crosslingual.yaml#L1312) | 3.4 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_crosslingual/` |
-| [ts_asr_crosslingual@ar-v1-audit-20261210](../../catalog/ts_asr_crosslingual.yaml#L2432) | 3.4 | 已登记 | 没有 |
+| [ts_asr_crosslingual@ar-v1-audit-20261210](../../catalog/ts_asr_crosslingual.yaml#L2432) | 3.4 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_crosslingual/` |
 | [ts_asr_crosslingual@en-v1-20261109](../../catalog/ts_asr_crosslingual.yaml#L427) | 6.2 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_crosslingual/` |
-| [ts_asr_crosslingual@en-v1-audit-20261210](../../catalog/ts_asr_crosslingual.yaml#L2880) | 5.1 | 已登记 | 没有 |
+| [ts_asr_crosslingual@en-v1-audit-20261210](../../catalog/ts_asr_crosslingual.yaml#L2880) | 5.1 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_crosslingual/` |
 | [ts_asr_crosslingual@es-v1-20261111](../../catalog/ts_asr_crosslingual.yaml#L853) | 3.5 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_crosslingual/` |
-| [ts_asr_crosslingual@es-v1-audit-20261210](../../catalog/ts_asr_crosslingual.yaml#L3226) | 0.7 | 已登记 | 没有 |
+| [ts_asr_crosslingual@es-v1-audit-20261210](../../catalog/ts_asr_crosslingual.yaml#L3226) | 0.7 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_crosslingual/` |
 | [ts_asr_crosslingual@id-v1-20261203](../../catalog/ts_asr_crosslingual.yaml#L1984) | 3.4 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_crosslingual/` |
 | [ts_asr_crosslingual@ja-v1-20261203](../../catalog/ts_asr_crosslingual.yaml#L1760) | 3.5 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_crosslingual/` |
 | [ts_asr_crosslingual@pt-v1-20261117](../../catalog/ts_asr_crosslingual.yaml#L1088) | 3.4 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_crosslingual/` |
-| [ts_asr_crosslingual@pt-v1-audit-20261210](../../catalog/ts_asr_crosslingual.yaml#L2656) | 3.4 | 已登记 | 没有 |
+| [ts_asr_crosslingual@pt-v1-audit-20261210](../../catalog/ts_asr_crosslingual.yaml#L2656) | 3.4 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_crosslingual/` |
 | [ts_asr_crosslingual@ru-v1-20261203](../../catalog/ts_asr_crosslingual.yaml#L1536) | 3.5 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_crosslingual/` |
 | [ts_asr_crosslingual@th-v1-20261203](../../catalog/ts_asr_crosslingual.yaml#L2208) | 3.4 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_crosslingual/` |
 | [ts_asr_crosslingual@zh-v1-20261109](../../catalog/ts_asr_crosslingual.yaml#L1) | 6.2 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_crosslingual/` |
-| [ts_asr_crosslingual@zh-v1-audit-20261210](../../catalog/ts_asr_crosslingual.yaml#L3290) | 5.6 | 已登记 | 没有 |
+| [ts_asr_crosslingual@zh-v1-audit-20261210](../../catalog/ts_asr_crosslingual.yaml#L3290) | 5.6 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_crosslingual/` |
 
 - `ts_asr_crosslingual@ar-v1-20261127`：跨语言注册 TS-ASR 评测集（混合段阿拉伯语）：Common Voice 同一账号既录阿拉伯语（24.0 dev/test）又录英文、从未作为 TS 训练目标、两种语言都核对过是同一人声（ECAPA，每种语言至少 5 句）的 32 人；每个场景配同语言（阿拉伯语）与跨语言（英文）两种注册。没有合成音色部分（Common Voice 里没有同时录阿拉伯语和中文的说话人）。与西语版 es-v1-20261111、葡语版 pt-v1-20261117 同一配方与随机种子。只用于评测，不进训练。配方见 scripts/ts_benchmark/recipe-crosslingual-ar.yaml
 - `ts_asr_crosslingual@ar-v1-audit-20261210`：ts_asr_crosslingual ar-v1-20261127 的质检修正版（20261210）：只含下列拆分，未受影响的记录与 ar-v1-20261127（注册修正的拆分与 *-enroll-fix-20261209）逐条相同。受影响的记录用同一随机种子重抽场景，避开质检查出的源数据问题：一个说话人标签下其实是两个人、句子里没有人声、注册和目标句不是同一个声音、缺席样本里的干扰人疑似就是注册人（换了标签）；成对的拆分一起重抽，仍然共用场景。enroll-quiet 的 −25 dB 改在加底噪之后，与干净注册同样的信噪比（原来先降音量再加底噪，约四分之一的注册被底噪盖住）。新记录带 target_segments / target_silence。由 scripts/ts_benchmark/recipe-crosslingual-ar.yaml（version 换成本版本）加 --exclude 和 --only 生成。只用于评测，不进训练
@@ -4106,22 +4106,22 @@ Open ASR 榜公开测试集的 HF 快照
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [ts_asr_farfield@ar-v1-20261127](../../catalog/ts_asr_farfield.yaml#L1523) | 5.0 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_farfield/` |
-| [ts_asr_farfield@ar-v1-audit-20261210](../../catalog/ts_asr_farfield.yaml#L3343) | 5.0 | 已登记 | 没有 |
+| [ts_asr_farfield@ar-v1-audit-20261210](../../catalog/ts_asr_farfield.yaml#L3343) | 5.0 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_farfield/` |
 | [ts_asr_farfield@en-v1-20261031](../../catalog/ts_asr_farfield.yaml#L614) | 5.0 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_farfield/` |
-| [ts_asr_farfield@en-v1-audit-20261210](../../catalog/ts_asr_farfield.yaml#L3646) | 2.5 | 已登记 | 没有 |
+| [ts_asr_farfield@en-v1-audit-20261210](../../catalog/ts_asr_farfield.yaml#L3646) | 2.5 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_farfield/` |
 | [ts_asr_farfield@en-v1-hotword-labels-20261102](../../catalog/ts_benchmark_hotword_labels.yaml#L8176) | 5.0 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_farfield/` |
 | [ts_asr_farfield@es-v1-20261111](../../catalog/ts_asr_farfield.yaml#L919) | 5.1 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_farfield/` |
-| [ts_asr_farfield@es-v1-audit-20261210](../../catalog/ts_asr_farfield.yaml#L3811) | 5.1 | 已登记 | 没有 |
+| [ts_asr_farfield@es-v1-audit-20261210](../../catalog/ts_asr_farfield.yaml#L3811) | 5.1 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_farfield/` |
 | [ts_asr_farfield@id-v1-20261203](../../catalog/ts_asr_farfield.yaml#L2432) | 5.0 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_farfield/` |
 | [ts_asr_farfield@ja-v1-20261203](../../catalog/ts_asr_farfield.yaml#L1826) | 5.0 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_farfield/` |
 | [ts_asr_farfield@ko-v1-20261203](../../catalog/ts_asr_farfield.yaml#L2735) | 5.2 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_farfield/` |
 | [ts_asr_farfield@pt-v1-20261117](../../catalog/ts_asr_farfield.yaml#L1221) | 5.0 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_farfield/` |
-| [ts_asr_farfield@pt-v1-audit-20261210](../../catalog/ts_asr_farfield.yaml#L4113) | 5.0 | 已登记 | 没有 |
+| [ts_asr_farfield@pt-v1-audit-20261210](../../catalog/ts_asr_farfield.yaml#L4113) | 5.0 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_farfield/` |
 | [ts_asr_farfield@ru-v1-20261203](../../catalog/ts_asr_farfield.yaml#L3040) | 5.0 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_farfield/` |
 | [ts_asr_farfield@th-v1-20261203](../../catalog/ts_asr_farfield.yaml#L2129) | 5.0 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_farfield/` |
 | [ts_asr_farfield@v1-20261014](../../catalog/ts_asr_farfield.yaml#L1) | 5.1 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_farfield/` |
 | [ts_asr_farfield@v2-20261022](../../catalog/ts_asr_farfield.yaml#L308) | 5.1 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_farfield/` |
-| [ts_asr_farfield@v2-audit-20261210](../../catalog/ts_asr_farfield.yaml#L4415) | 5.1 | 已登记 | 没有 |
+| [ts_asr_farfield@v2-audit-20261210](../../catalog/ts_asr_farfield.yaml#L4415) | 5.1 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_farfield/` |
 | [ts_asr_farfield@v2-hotword-labels-20261102](../../catalog/ts_benchmark_hotword_labels.yaml#L2468) | 5.1 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_farfield/` |
 
 - `ts_asr_farfield@ar-v1-20261127`：阿拉伯语目标说话人 ASR 评测集（ts_asr_farfield）：与葡语版 pt-v1-20261117、西语版 es-v1-20261111、英文版 en-v1-20261031 同一配方与随机种子，说话人换成 Common Voice 24.0 ar dev+test（众包朗读，句子以标准阿拉伯语为主，各自设备）；不含业务真实注册录音条件。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe-farfield-ar.yaml
@@ -4151,24 +4151,24 @@ Open ASR 榜公开测试集的 HF 快照
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [ts_asr_handover@ar-v1-20261127](../../catalog/ts_asr_handover.yaml#L823) | 1.7 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_handover/` |
-| [ts_asr_handover@ar-v1-audit-20261210](../../catalog/ts_asr_handover.yaml#L1918) | 1.7 | 已登记 | 没有 |
+| [ts_asr_handover@ar-v1-audit-20261210](../../catalog/ts_asr_handover.yaml#L1918) | 1.7 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_handover/` |
 | [ts_asr_handover@en-v1-20261031](../../catalog/ts_asr_handover.yaml#L454) | 1.6 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_handover/` |
 | [ts_asr_handover@en-v1-hotword-labels-20261102](../../catalog/ts_benchmark_hotword_labels.yaml#L8501) | 1.6 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_handover/` |
-| [ts_asr_handover@en-v1-silence-20261210](../../catalog/ts_asr_handover.yaml#L1649) | 0.8 | 已登记 | 没有 |
+| [ts_asr_handover@en-v1-silence-20261210](../../catalog/ts_asr_handover.yaml#L1649) | 0.8 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_handover/` |
 | [ts_asr_handover@es-v1-20261111](../../catalog/ts_asr_handover.yaml#L579) | 1.7 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_handover/` |
-| [ts_asr_handover@es-v1-audit-20261210](../../catalog/ts_asr_handover.yaml#L1734) | 0.8 | 已登记 | 没有 |
+| [ts_asr_handover@es-v1-audit-20261210](../../catalog/ts_asr_handover.yaml#L1734) | 0.8 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_handover/` |
 | [ts_asr_handover@id-v1-20261203](../../catalog/ts_asr_handover.yaml#L1192) | 1.7 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_handover/` |
 | [ts_asr_handover@ja-v1-20261203](../../catalog/ts_asr_handover.yaml#L946) | 1.6 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_handover/` |
 | [ts_asr_handover@ko-v1-20261203](../../catalog/ts_asr_handover.yaml#L1315) | 1.7 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_handover/` |
 | [ts_asr_handover@pt-v1-20261117](../../catalog/ts_asr_handover.yaml#L701) | 1.7 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_handover/` |
-| [ts_asr_handover@pt-v1-audit-20261210](../../catalog/ts_asr_handover.yaml#L1796) | 1.7 | 已登记 | 没有 |
+| [ts_asr_handover@pt-v1-audit-20261210](../../catalog/ts_asr_handover.yaml#L1796) | 1.7 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_handover/` |
 | [ts_asr_handover@ru-v1-20261203](../../catalog/ts_asr_handover.yaml#L1440) | 1.7 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_handover/` |
 | [ts_asr_handover@th-v1-20261203](../../catalog/ts_asr_handover.yaml#L1069) | 1.7 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_handover/` |
 | [ts_asr_handover@v1-20261020](../../catalog/ts_asr_handover.yaml#L1) | 3.8 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_handover/` |
 | [ts_asr_handover@v2-20261022](../../catalog/ts_asr_handover.yaml#L228) | 3.8 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_handover/` |
-| [ts_asr_handover@v2-audit-20261210](../../catalog/ts_asr_handover.yaml#L2041) | 0.8 | 已登记 | 没有 |
+| [ts_asr_handover@v2-audit-20261210](../../catalog/ts_asr_handover.yaml#L2041) | 0.8 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_handover/` |
 | [ts_asr_handover@v2-hotword-labels-20261102](../../catalog/ts_benchmark_hotword_labels.yaml#L2793) | 3.8 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_handover/` |
-| [ts_asr_handover@v2-silence-20261210](../../catalog/ts_asr_handover.yaml#L1563) | 0.8 | 已登记 | 没有 |
+| [ts_asr_handover@v2-silence-20261210](../../catalog/ts_asr_handover.yaml#L1563) | 0.8 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_handover/` |
 
 - `ts_asr_handover@ar-v1-20261127`：阿拉伯语目标说话人 ASR 评测集（ts_asr_handover）：与葡语版 pt-v1-20261117、西语版 es-v1-20261111、英文版 en-v1-20261031 同一配方与随机种子，说话人换成 Common Voice 24.0 ar dev+test（众包朗读，句子以标准阿拉伯语为主，各自设备）；不含业务真实注册录音条件。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe-handover-ar.yaml
 - `ts_asr_handover@ar-v1-audit-20261210`：ts_asr_handover ar-v1-20261127 的质检修正版（20261210）：只含下列拆分，未受影响的记录与 ar-v1-20261127（注册修正的拆分与 *-enroll-fix-20261209）逐条相同。受影响的记录用同一随机种子重抽场景，避开质检查出的源数据问题：一个说话人标签下其实是两个人、句子里没有人声、注册和目标句不是同一个声音、缺席样本里的干扰人疑似就是注册人（换了标签）；成对的拆分一起重抽，仍然共用场景。enroll-quiet 的 −25 dB 改在加底噪之后，与干净注册同样的信噪比（原来先降音量再加底噪，约四分之一的注册被底噪盖住）。新记录带 target_segments / target_silence。由 scripts/ts_benchmark/recipe-handover-ar.yaml（version 换成本版本）加 --exclude 和 --only 生成。只用于评测，不进训练
@@ -4226,12 +4226,12 @@ Open ASR 榜公开测试集的 HF 快照
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [ts_asr_nearshort@en-v1-20261031](../../catalog/ts_asr_nearshort.yaml#L660) | 2.2 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_nearshort/` |
-| [ts_asr_nearshort@en-v1-audit-20261210](../../catalog/ts_asr_nearshort.yaml#L885) | 1.8 | 已登记 | 没有 |
+| [ts_asr_nearshort@en-v1-audit-20261210](../../catalog/ts_asr_nearshort.yaml#L885) | 1.8 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_nearshort/` |
 | [ts_asr_nearshort@en-v1-hotword-labels-20261102](../../catalog/ts_benchmark_hotword_labels.yaml#L8637) | 2.2 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_nearshort/` |
 | [ts_asr_nearshort@v1-20261021](../../catalog/ts_asr_nearshort.yaml#L1) | 1.0 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_nearshort/` |
 | [ts_asr_nearshort@v2-20261022](../../catalog/ts_asr_nearshort.yaml#L128) | 2.5 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_nearshort/` |
 | [ts_asr_nearshort@v3-20261022](../../catalog/ts_asr_nearshort.yaml#L394) | 2.5 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_nearshort/` |
-| [ts_asr_nearshort@v3-audit-20261210](../../catalog/ts_asr_nearshort.yaml#L1070) | 0.4 | 已登记 | 没有 |
+| [ts_asr_nearshort@v3-audit-20261210](../../catalog/ts_asr_nearshort.yaml#L1070) | 0.4 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_nearshort/` |
 | [ts_asr_nearshort@v3-hotword-labels-20261102](../../catalog/ts_benchmark_hotword_labels.yaml#L4073) | 2.5 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_nearshort/` |
 
 - `ts_asr_nearshort@en-v1-20261031`：英文目标说话人 ASR 评测集（ts_asr_nearshort）：与中文版同一配方与随机种子，说话人换成 VCTK、CS-Dialogue 英文 test、LibriSpeech test-clean/test-other；不含业务真实注册录音条件。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe-nearshort-en.yaml
@@ -4250,25 +4250,25 @@ Open ASR 榜公开测试集的 HF 快照
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [ts_asr_noise@ar-v1-20261127](../../catalog/ts_asr_noise.yaml#L1543) | 3.5 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_noise/` |
-| [ts_asr_noise@ar-v1-audit-20261210](../../catalog/ts_asr_noise.yaml#L3236) | 2.0 | 已登记 | 没有 |
+| [ts_asr_noise@ar-v1-audit-20261210](../../catalog/ts_asr_noise.yaml#L3236) | 2.0 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_noise/` |
 | [ts_asr_noise@en-v1-20261031](../../catalog/ts_asr_noise.yaml#L734) | 5.9 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_noise/` |
-| [ts_asr_noise@en-v1-audit-20261210](../../catalog/ts_asr_noise.yaml#L2969) | 0.3 | 已登记 | 没有 |
+| [ts_asr_noise@en-v1-audit-20261210](../../catalog/ts_asr_noise.yaml#L2969) | 0.3 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_noise/` |
 | [ts_asr_noise@en-v1-hotword-labels-20261102](../../catalog/ts_benchmark_hotword_labels.yaml#L8878) | 5.9 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_noise/` |
 | [ts_asr_noise@es-v1-20261111](../../catalog/ts_asr_noise.yaml#L1099) | 3.5 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_noise/` |
-| [ts_asr_noise@es-v1-audit-20261210](../../catalog/ts_asr_noise.yaml#L3014) | 3.5 | 已登记 | 没有 |
+| [ts_asr_noise@es-v1-audit-20261210](../../catalog/ts_asr_noise.yaml#L3014) | 3.5 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_noise/` |
 | [ts_asr_noise@id-v1-20261203](../../catalog/ts_asr_noise.yaml#L2212) | 3.5 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_noise/` |
 | [ts_asr_noise@ja-v1-20261203](../../catalog/ts_asr_noise.yaml#L1766) | 3.4 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_noise/` |
 | [ts_asr_noise@ko-v1-20261203](../../catalog/ts_asr_noise.yaml#L2435) | 3.5 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_noise/` |
 | [ts_asr_noise@pt-v1-20261117](../../catalog/ts_asr_noise.yaml#L1321) | 3.5 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_noise/` |
-| [ts_asr_noise@pt-v1-audit-20261210](../../catalog/ts_asr_noise.yaml#L3379) | 3.2 | 已登记 | 没有 |
+| [ts_asr_noise@pt-v1-audit-20261210](../../catalog/ts_asr_noise.yaml#L3379) | 3.2 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_noise/` |
 | [ts_asr_noise@ru-v1-20261203](../../catalog/ts_asr_noise.yaml#L2660) | 3.5 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_noise/` |
 | [ts_asr_noise@th-v1-20261203](../../catalog/ts_asr_noise.yaml#L1989) | 3.5 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_noise/` |
 | [ts_asr_noise@v1-20261013](../../catalog/ts_asr_noise.yaml#L1) | 5.9 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_noise/` |
 | [ts_asr_noise@v2-20261022](../../catalog/ts_asr_noise.yaml#L368) | 5.9 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_noise/` |
-| [ts_asr_noise@v2-audit-20261210](../../catalog/ts_asr_noise.yaml#L3581) | 5.9 | 已登记 | 没有 |
+| [ts_asr_noise@v2-audit-20261210](../../catalog/ts_asr_noise.yaml#L3581) | 5.9 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_noise/` |
 | [ts_asr_noise@v2-hotword-labels-20261102](../../catalog/ts_benchmark_hotword_labels.yaml#L4356) | 5.9 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_noise/` |
 | [ts_asr_noise@vocal-events-v1-20261207](../../catalog/ts_asr_noise.yaml#L2883) | 0.4 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_noise/` |
-| [ts_asr_noise@vocal-events-v1-audit-20261210](../../catalog/ts_asr_noise.yaml#L3947) | 0.4 | 已登记 | 没有 |
+| [ts_asr_noise@vocal-events-v1-audit-20261210](../../catalog/ts_asr_noise.yaml#L3947) | 0.4 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_noise/` |
 
 - `ts_asr_noise@ar-v1-20261127`：阿拉伯语目标说话人 ASR 评测集（ts_asr_noise）：与葡语版 pt-v1-20261117、西语版 es-v1-20261111、英文版 en-v1-20261031 同一配方与随机种子，说话人换成 Common Voice 24.0 ar dev+test（众包朗读，句子以标准阿拉伯语为主，各自设备）；与西语版一样没有英文版的背景人声（babble）各列：已登记的背景人声里没有阿拉伯语评测版（阿拉伯语背景人声评测见 asr_babble_bench@ar-v1-20261127，说话人与本集目标同为 CV ar dev，不混用）；不含业务真实注册录音条件。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe-noise-ar.yaml
 - `ts_asr_noise@ar-v1-audit-20261210`：ts_asr_noise ar-v1-20261127 的质检修正版（20261210）：只含下列拆分，未受影响的记录与 ar-v1-20261127（注册修正的拆分与 *-enroll-fix-20261209）逐条相同。受影响的记录用同一随机种子重抽场景，避开质检查出的源数据问题：一个说话人标签下其实是两个人、句子里没有人声、注册和目标句不是同一个声音、缺席样本里的干扰人疑似就是注册人（换了标签）；成对的拆分一起重抽，仍然共用场景。enroll-quiet 的 −25 dB 改在加底噪之后，与干净注册同样的信噪比（原来先降音量再加底噪，约四分之一的注册被底噪盖住）。新记录带 target_segments / target_silence。由 scripts/ts_benchmark/recipe-noise-ar.yaml（version 换成本版本）加 --exclude 和 --only 生成。只用于评测，不进训练
@@ -4340,22 +4340,22 @@ Open ASR 榜公开测试集的 HF 快照
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [ts_asr_shortseg@ar-v1-20261127](../../catalog/ts_asr_shortseg.yaml#L683) | 0.6 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_shortseg/` |
-| [ts_asr_shortseg@ar-v1-audit-20261210](../../catalog/ts_asr_shortseg.yaml#L1570) | 0.6 | 已登记 | 没有 |
+| [ts_asr_shortseg@ar-v1-audit-20261210](../../catalog/ts_asr_shortseg.yaml#L1570) | 0.6 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_shortseg/` |
 | [ts_asr_shortseg@en-v1-20261031](../../catalog/ts_asr_shortseg.yaml#L334) | 0.6 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_shortseg/` |
-| [ts_asr_shortseg@en-v1-audit-20261210](../../catalog/ts_asr_shortseg.yaml#L1403) | 0.2 | 已登记 | 没有 |
+| [ts_asr_shortseg@en-v1-audit-20261210](../../catalog/ts_asr_shortseg.yaml#L1403) | 0.2 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_shortseg/` |
 | [ts_asr_shortseg@en-v1-hotword-labels-20261102](../../catalog/ts_benchmark_hotword_labels.yaml#L10557) | 0.6 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_shortseg/` |
 | [ts_asr_shortseg@es-v1-20261111](../../catalog/ts_asr_shortseg.yaml#L459) | 0.4 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_shortseg/` |
-| [ts_asr_shortseg@es-v1-audit-20261210](../../catalog/ts_asr_shortseg.yaml#L1468) | 0.4 | 已登记 | 没有 |
+| [ts_asr_shortseg@es-v1-audit-20261210](../../catalog/ts_asr_shortseg.yaml#L1468) | 0.4 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_shortseg/` |
 | [ts_asr_shortseg@id-v1-20261203](../../catalog/ts_asr_shortseg.yaml#L1052) | 0.6 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_shortseg/` |
 | [ts_asr_shortseg@ja-v1-20261203](../../catalog/ts_asr_shortseg.yaml#L806) | 0.6 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_shortseg/` |
 | [ts_asr_shortseg@ko-v1-20261203](../../catalog/ts_asr_shortseg.yaml#L1175) | 0.4 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_shortseg/` |
 | [ts_asr_shortseg@pt-v1-20261117](../../catalog/ts_asr_shortseg.yaml#L561) | 0.6 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_shortseg/` |
-| [ts_asr_shortseg@pt-v1-audit-20261210](../../catalog/ts_asr_shortseg.yaml#L1693) | 0.5 | 已登记 | 没有 |
+| [ts_asr_shortseg@pt-v1-audit-20261210](../../catalog/ts_asr_shortseg.yaml#L1693) | 0.5 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_shortseg/` |
 | [ts_asr_shortseg@ru-v1-20261203](../../catalog/ts_asr_shortseg.yaml#L1280) | 0.6 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_shortseg/` |
 | [ts_asr_shortseg@th-v1-20261203](../../catalog/ts_asr_shortseg.yaml#L929) | 0.6 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_shortseg/` |
 | [ts_asr_shortseg@v1-20261017](../../catalog/ts_asr_shortseg.yaml#L1) | 0.8 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_shortseg/` |
 | [ts_asr_shortseg@v2-20261022](../../catalog/ts_asr_shortseg.yaml#L168) | 0.8 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_shortseg/` |
-| [ts_asr_shortseg@v2-audit-20261210](../../catalog/ts_asr_shortseg.yaml#L1795) | 0.4 | 已登记 | 没有 |
+| [ts_asr_shortseg@v2-audit-20261210](../../catalog/ts_asr_shortseg.yaml#L1795) | 0.4 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_shortseg/` |
 | [ts_asr_shortseg@v2-hotword-labels-20261102](../../catalog/ts_benchmark_hotword_labels.yaml#L5615) | 0.8 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_shortseg/` |
 
 - `ts_asr_shortseg@ar-v1-20261127`：阿拉伯语目标说话人 ASR 评测集（ts_asr_shortseg）：与葡语版 pt-v1-20261117、西语版 es-v1-20261111、英文版 en-v1-20261031 同一配方与随机种子，说话人换成 Common Voice 24.0 ar dev+test（众包朗读，句子以标准阿拉伯语为主，各自设备）；含英文版的对照 solo-mid（西语版没有）；不含业务真实注册录音条件。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe-shortseg-ar.yaml
@@ -4385,20 +4385,20 @@ Open ASR 榜公开测试集的 HF 快照
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [ts_asr_singing@ar-v1-20261127](../../catalog/ts_asr_singing.yaml#L263) | 0.2 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_singing/` |
-| [ts_asr_singing@ar-v1-audit-20261210](../../catalog/ts_asr_singing.yaml#L523) | 0.2 | 已登记 | 没有 |
+| [ts_asr_singing@ar-v1-audit-20261210](../../catalog/ts_asr_singing.yaml#L523) | 0.2 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_singing/` |
 | [ts_asr_singing@en-v1-20261031](../../catalog/ts_asr_singing.yaml#L134) | 0.2 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_singing/` |
 | [ts_asr_singing@es-v1-20261111](../../catalog/ts_asr_singing.yaml#L179) | 0.2 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_singing/` |
-| [ts_asr_singing@es-v1-audit-20261210](../../catalog/ts_asr_singing.yaml#L566) | 0.2 | 已登记 | 没有 |
+| [ts_asr_singing@es-v1-audit-20261210](../../catalog/ts_asr_singing.yaml#L566) | 0.2 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_singing/` |
 | [ts_asr_singing@id-v1-20261203](../../catalog/ts_asr_singing.yaml#L392) | 0.2 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_singing/` |
 | [ts_asr_singing@ja-v1-20261203](../../catalog/ts_asr_singing.yaml#L306) | 0.2 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_singing/` |
 | [ts_asr_singing@ko-v1-20261203](../../catalog/ts_asr_singing.yaml#L435) | 0.2 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_singing/` |
 | [ts_asr_singing@pt-v1-20261117](../../catalog/ts_asr_singing.yaml#L221) | 0.2 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_singing/` |
-| [ts_asr_singing@pt-v1-audit-20261210](../../catalog/ts_asr_singing.yaml#L608) | 0.2 | 已登记 | 没有 |
+| [ts_asr_singing@pt-v1-audit-20261210](../../catalog/ts_asr_singing.yaml#L608) | 0.2 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_singing/` |
 | [ts_asr_singing@ru-v1-20261203](../../catalog/ts_asr_singing.yaml#L480) | 0.2 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_singing/` |
 | [ts_asr_singing@th-v1-20261203](../../catalog/ts_asr_singing.yaml#L349) | 0.2 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_singing/` |
 | [ts_asr_singing@v1-20261017](../../catalog/ts_asr_singing.yaml#L1) | 0.3 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_singing/` |
 | [ts_asr_singing@v2-20261022](../../catalog/ts_asr_singing.yaml#L68) | 0.3 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_singing/` |
-| [ts_asr_singing@v2-audit-20261210](../../catalog/ts_asr_singing.yaml#L650) | 0.2 | 已登记 | 没有 |
+| [ts_asr_singing@v2-audit-20261210](../../catalog/ts_asr_singing.yaml#L650) | 0.2 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_singing/` |
 
 - `ts_asr_singing@ar-v1-20261127`：阿拉伯语目标说话人 ASR 评测集（ts_asr_singing）：与葡语版 pt-v1-20261117、西语版 es-v1-20261111、英文版 en-v1-20261031 同一配方与随机种子，说话人换成 Common Voice 24.0 ar dev+test（众包朗读，句子以标准阿拉伯语为主，各自设备）；不含业务真实注册录音条件。只用于评测，不进训练。场景见 scripts/ts_benchmark/recipe-singing-ar.yaml
 - `ts_asr_singing@ar-v1-audit-20261210`：ts_asr_singing ar-v1-20261127 的质检修正版（20261210）：只含下列拆分，未受影响的记录与 ar-v1-20261127（注册修正的拆分与 *-enroll-fix-20261209）逐条相同。受影响的记录用同一随机种子重抽场景，避开质检查出的源数据问题：一个说话人标签下其实是两个人、句子里没有人声、注册和目标句不是同一个声音、缺席样本里的干扰人疑似就是注册人（换了标签）；成对的拆分一起重抽，仍然共用场景。enroll-quiet 的 −25 dB 改在加底噪之后，与干净注册同样的信噪比（原来先降音量再加底噪，约四分之一的注册被底噪盖住）。新记录带 target_segments / target_silence。由 scripts/ts_benchmark/recipe-singing-ar.yaml（version 换成本版本）加 --exclude 和 --only 生成。只用于评测，不进训练
