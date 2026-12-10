@@ -55,3 +55,88 @@
     integrity: verified
     integrity_method: pinned upstream LFS sha256 per file (git blob sha1 for the small non-LFS files)
     local_scan_date: '2026-12-08'
+
+- schema_version: dataset-catalog/2.0
+  dataset_id: perit_duplex_support
+  version: train-label-v1-20261210
+  languages:
+    - en
+  tasks:
+    - asr
+    - speaker_attributed_asr
+  aliases: []
+  derived_from: perit_duplex_support@hf-2b280ef13753
+  artifacts:
+    - name: preparation_state
+      kind: dataset-state
+      root_alias: perit_duplex_support
+      relative_path: versions/train-label-v1-20261210/state.json
+    - name: train-audio-index
+      kind: audio-index
+      root_alias: perit_duplex_support
+      relative_path: versions/train-label-v1-20261210/audio-index.jsonl.gz
+      expected_bytes: 2007
+      sha256: 28833bf6c1b52f00439f0bda8c022a3e460356bd421fd35264193e9a8381d80f
+      metadata:
+        record_count: 45
+        description: cut_id → 版本目录 audio16k_mix/ 下的 16 kHz 单声道混音（左右声道相加，峰值限幅 0.99）
+    - name: train-records
+      kind: audio-records
+      root_alias: perit_duplex_support
+      relative_path: versions/train-label-v1-20261210/records/train.jsonl.gz
+      expected_bytes: 174970
+      sha256: d08e95220aaf858e6e210cd4c5c2f5d15a6650b7818a68d70bb93ccaa5f74f60
+      metadata:
+        record_count: 163
+    - name: window_verdicts
+      kind: jsonl-metadata
+      root_alias: perit_duplex_support
+      relative_path: versions/train-label-v1-20261210/window_verdicts.jsonl.gz
+      expected_bytes: 2774
+      sha256: 4d063858c886a13c1c1da912bf60291f84189dce4b07c59e034db8e277c44c15
+      metadata:
+        description: 每个检查窗口的不一致率 agg 和去留原因
+    - name: export_stats
+      kind: json-metadata
+      root_alias: perit_duplex_support
+      relative_path: versions/train-label-v1-20261210/stats.json
+      expected_bytes: 207
+      sha256: 20472a8ab76e7b0436483d7bb16dea686720ee59a3b19da1318154b1a2b10dd2
+      metadata:
+        description: 导出统计
+    - name: record_index
+      kind: lance-record-index
+      root_alias: perit_duplex_support
+      relative_path: versions/train-label-v1-20261210/record_index/index.json
+      expected_bytes: 749
+      sha256: b82b2e1f4012f680be6ecc4a912891f0e4f2e31d9f936a4a71458ba8a704047e
+      metadata:
+        snapshot_version: 13
+        rows: 163
+        schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  splits:
+    train:
+      artifacts:
+        records:
+          - train-records
+        audio_index:
+          - train-audio-index
+        records_lance:
+          - record_index
+      statistics:
+        records: 163
+        duration_hours: 4.506
+        duration_basis: sum of record audio_slots durations
+        speaker_count: {'1': 1, '2': 162}
+      provenance:
+        training_use: train
+  provenance:
+    preparation_status: prepared
+    owner: mingdong
+    summary: Perit 客服角色扮演双声道的说话人文本
+    description: >-
+      Perit 公开的 45 段英语客服角色扮演（5.1 h，8 位演员，一人一个声道，哪个声道是客服每段不同），上游没有转写。按声道电平切发言段：10 ms 帧高于 max(-50 dB, 本声道 5% 分位 +10 dB) 且不低于另一声道 20 dB 算本人在说，间隔 <0.4 s 合并，<0.25 s 丢，两端各留 0.15 s，超过 28 s 在最静处切开。Qwen3-ASR-1.7B 逐段转写作文本，whisper-large-v3 逐段核对。3,890 段里 613 段 whisper 输出固定的幻觉句（Thank you.、Subtitles by the Amara.org community 等）而 Qwen 写的不同（多是 Oh/Okay，几处编出整句），这些段电平中位 -41 dB（说话段 -13 到 -17 dB），是呼吸和杂音，不算发言；Qwen 写成“嗯。”的 15 段哼声改用 whisper 文本。两个声道都不说话的停顿处切 30–120 秒窗口，窗口总编辑数 / 参照词数 ≤15% 保留：163 窗 / 4.51 h；拒 3 窗 / 0.09 h，都是同一段对话里逐字母念车牌、保单号（Qwen 写单词、whisper 写数字）。说话人按声道定（ch0/ch1），客服/客户角色见上游 metadata.csv。文本按规则 2 标点集合确定性规整。演员是脚本表演，不是真实客服电话。CC BY 4.0。评测隔离：同句检查和包含检查（≥13 词连续相同或 6–12 词整句包含）都是 0 条。
+    source: perit_duplex_support@hf-2b280ef13753
+    method: per-channel energy VAD segments; Qwen3-ASR text, whisper-large-v3 per-track window check agg<=15; en-v1 marks
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/opensource-label-20261201
+    snapshot_date: '2026-12-10'

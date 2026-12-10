@@ -58,3 +58,88 @@
     integrity: verified
     integrity_method: pinned upstream LFS sha256 per file (git blob sha1 for the small non-LFS files)
     local_scan_date: '2026-12-08'
+
+- schema_version: dataset-catalog/2.0
+  dataset_id: duplex_cue
+  version: train-label-v1-20261210
+  languages:
+    - en
+  tasks:
+    - asr
+    - speaker_attributed_asr
+  aliases: []
+  derived_from: duplex_cue@hf-a9c305ca39a8
+  artifacts:
+    - name: preparation_state
+      kind: dataset-state
+      root_alias: duplex_cue
+      relative_path: versions/train-label-v1-20261210/state.json
+    - name: train-audio-index
+      kind: audio-index
+      root_alias: duplex_cue
+      relative_path: versions/train-label-v1-20261210/audio-index.jsonl.gz
+      expected_bytes: 309
+      sha256: a6f6d7cf99f12bfa2c83aac4cf22323a26e8a4ee0b9695cc84ba1ba7eea089ec
+      metadata:
+        record_count: 7
+        description: cut_id → 版本目录 audio16k_mix/ 下的 16 kHz 单声道混音（两人音轨 track_0/1.wav 相加，峰值限幅 0.99）
+    - name: train-records
+      kind: audio-records
+      root_alias: duplex_cue
+      relative_path: versions/train-label-v1-20261210/records/train.jsonl.gz
+      expected_bytes: 98213
+      sha256: 8235aa9fce6dd18d1cfb6754d0a69b2518c2123bfc0dc1c2ae0066c508d07e22
+      metadata:
+        record_count: 59
+    - name: window_verdicts
+      kind: jsonl-metadata
+      root_alias: duplex_cue
+      relative_path: versions/train-label-v1-20261210/window_verdicts.jsonl.gz
+      expected_bytes: 772
+      sha256: 09d9f83b21ba80d72d5f1c845f9128c51b7dbde55649e41f8fbfe17c85955208
+      metadata:
+        description: 每个检查窗口的不一致率 agg 和去留原因
+    - name: export_stats
+      kind: json-metadata
+      root_alias: duplex_cue
+      relative_path: versions/train-label-v1-20261210/stats.json
+      expected_bytes: 192
+      sha256: 33c3c74cadd60f0d369c4337f5623dc1247aed2dc874510a0a6b95bb0f912080
+      metadata:
+        description: 导出统计
+    - name: record_index
+      kind: lance-record-index
+      root_alias: duplex_cue
+      relative_path: versions/train-label-v1-20261210/record_index/index.json
+      expected_bytes: 737
+      sha256: c2d280526323d3bb5947f22c72b2593aa05451d335d90be91f213c4a920b7165
+      metadata:
+        snapshot_version: 13
+        rows: 59
+        schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  splits:
+    train:
+      artifacts:
+        records:
+          - train-records
+        audio_index:
+          - train-audio-index
+        records_lance:
+          - record_index
+      statistics:
+        records: 59
+        duration_hours: 1.751
+        duration_basis: sum of record audio_slots durations
+        speaker_count: {'2': 59}
+      provenance:
+        training_use: train
+  provenance:
+    preparation_status: prepared
+    owner: mingdong
+    summary: Duplex Cue 双人闲聊分轨的说话人文本
+    description: >-
+      Duplex Cue 公开的 8 段英语双人自然闲聊（每段约 15 分钟），每人一条 48 kHz 音轨（track_0/1.wav），上游是 ElevenLabs Scribe 自动转写（不是人工）。speech_altered/ 和 track_N.<音色>.wav 是变声合成，不用。做法同 seamless：两人都不说话的停顿处切 30–120 秒窗口，每条音轨只取本人发言片段拼接后用 Qwen3-ASR-1.7B 转写比对，窗口总编辑数 / 参照词数 ≤15% 保留：59 窗 / 1.75 h。其余 7 段对话所有窗口都在 9.3% 以下；conversation_052 的 8 个窗口全在 21–42%，两轨互相串音、上游把对方的话写进本人轨，整段去掉（0.25 h）。说话人按音轨定。文本按规则 2 标点集合确定性规整。这是话轮转换评测集的公开部分，本库评测集里没有它。CC BY-NC 4.0；卡片要求不得识别说话人或克隆声音。评测隔离：同句检查和包含检查（≥13 词连续相同或 6–12 词整句包含）都是 0 条。
+    source: duplex_cue@hf-a9c305ca39a8
+    method: per-track own-span Qwen3-ASR check, agg<=15; en-v1 marks
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/opensource-label-20261201
+    snapshot_date: '2026-12-10'
