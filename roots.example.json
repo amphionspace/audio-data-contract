@@ -246,5 +246,6 @@
   "tedlium3": "/workspace/data/datasets/tedlium3",
   "librispeechmix": "/workspace/data/datasets/librispeechmix",
   "librimix_test": "/workspace/data/datasets/librimix_test",
-  "tse_benchmark": "/workspace/data/datasets/tse_benchmark"
+  "tse_benchmark": "/workspace/data/datasets/tse_benchmark",
+  "emiliaduplex_compact": "/workspace/data/datasets/emiliaduplex_compact"
 }

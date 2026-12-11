@@ -1,6 +1,6 @@
 # 数据总览
 
-当前登记 **377 个数据集**；另有 **33 个下载来源声明**和 **1 个训练混合配方**。登记不代表本机文件已齐备。
+当前登记 **378 个数据集**；另有 **33 个下载来源声明**和 **1 个训练混合配方**。登记不代表本机文件已齐备。
 
 时长取单个版本的最大值，不跨版本相加；≈ 为参考表或估算值，— 为暂无完整时长。各版本的时长、说明、COS 地址和质量证据见[版本明细](data-versions.md)。
 
@@ -252,6 +252,7 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [emilia2_mix](data-versions.md#emilia2_mix) | en、zh | 目标说话人语音识别 | 35,744.6 | Emilia2 长音频合成的 2/3 人目标说话人混合 | 部分版本：`备份桶:audio-data-contract/datasets/emilia2-mix/`、`备份桶:audio-data-contract/datasets/emilia2_mix/` |
 | [emilia2_short](data-versions.md#emilia2_short) | en、zh | 语音识别 | 5,102.9 | A 线英文合成对话（Emilia2 短句拼接） | 部分版本：`备份桶:audio-data-contract/datasets/emilia2_short/` |
 | [emilia_yodas](data-versions.md#emilia_yodas) | de、en、fr、ja、ko、zh | 语音识别、语音合成 | 113,820.6 | 日语普通识别训练 v1（清洗 + 热词） | 部分版本：`TTS 桶:Emilia-YODAS/`（原始数据） |
+| [emiliaduplex_compact](data-versions.md#emiliaduplex_compact) | de、en、es、fr、it、ja、ko、pt、ru、zh | full_duplex_dialogue | 64,784.2 | 合成全双工对话用户音轨（EmiliaDuplex） | 没有 |
 | [eval_overlap](data-versions.md#eval_overlap) | ar、en、es、ja、pt、zh | 语音识别 | — | 评测隔离名单（标出不删）：英文榜单 | 没有 |
 | [farfield_speech_noise_1spk](data-versions.md#farfield_speech_noise_1spk) | en、zh | noise | 32.7 | 1–3 人远场人声噪声（Emilia 干声加混响） | `备份桶:audio-data-contract/datasets/` 下 3 个目录 |
 | [flexivoice](data-versions.md#flexivoice) | en、ja、ko、zh | 语音合成 | 9,752.2 | — | `备份桶:audio-data-contract/DATA-TTS-UNIFIED/datasets/flexivoice/` |

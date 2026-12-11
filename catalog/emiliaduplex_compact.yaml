@@ -1,0 +1,165 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: emiliaduplex_compact
+  version: hf-2886d4dd33b0
+  languages:
+    - en
+    - zh
+    - de
+    - es
+    - fr
+    - it
+    - ja
+    - ko
+    - pt
+    - ru
+  tasks:
+    - full_duplex_dialogue
+  aliases:
+    - EmiliaDuplex-Compact
+  artifacts:
+    - name: source
+      kind: hf-dataset-snapshot
+      root_alias: emiliaduplex_compact
+      relative_path: source/hf-2886d4dd33b0
+      metadata:
+        file_count: 4786
+        expected_bytes: 379656357637
+        tree_sha256: bf708f3aca1325f67ce3d8adadbe9b93dd988c7217ac47e4c66010066031d265
+    - name: download_state
+      kind: dataset-state
+      root_alias: emiliaduplex_compact
+      relative_path: versions/hf-2886d4dd33b0/download_state/state.json
+      expected_bytes: 1006
+      sha256: bc54a01e6946d742c54b79d50fc92323fd6e0fc9a066857d58f22a1b673816b7
+  splits:
+    delegation:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 1074433
+        duration_hours: 22092.0827
+        duration_basis: user_num_samples / sample_rate_hz of every row in data/delegation/*/*.parquet (Parquet columns, audio not decoded); every row is training_aligned with sampling_weight > 0
+        languages: {en: 16236.0251, zh: 3896.1586, fr: 464.706, ru: 464.3415, es: 378.6337, de: 261.0033, pt: 190.1329, it: 88.3576, ja: 60.0423, ko: 52.6817}
+        sample_formats:
+          1ch/16000Hz/MP3: 1074433
+      provenance:
+        notes: 语音前端把编程和查询任务交给后台代理，后台中途报进度和结果
+    qa:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 915430
+        duration_hours: 21030.6118
+        duration_basis: user_num_samples / sample_rate_hz of every row in data/qa/*/*.parquet; every row is training_aligned with sampling_weight > 0
+        languages: {en: 16444.8891, zh: 4585.7227}
+        sample_formats:
+          1ch/16000Hz/MP3: 915430
+      provenance:
+        notes: 多轮语音问答，含打断、静默等待后接话、附和与背景噪声
+    tool_use:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 30286
+        duration_hours: 358.4207
+        duration_basis: user_num_samples / sample_rate_hz of every row in data/tool_use/*/*.parquet; every row is training_aligned with sampling_weight > 0
+        languages: {en: 194.3874, zh: 123.6509, fr: 11.1447, es: 8.5052, ru: 7.7211, pt: 4.658, de: 3.4507, it: 2.7706, ko: 1.3859, ja: 0.746}
+        sample_formats:
+          1ch/16000Hz/MP3: 30286
+      provenance:
+        notes: 前端直接调用工具
+    filtered_out_delegation:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 652030
+        duration_hours: 16836.4864
+        duration_basis: user_num_samples / sample_rate_hz of every row in filtered_out/delegation/*/*.parquet; 147,624 rows (3,325.3 h) are source_clock (no training timeline)
+        sample_formats:
+          1ch/16000Hz/MP3: 652030
+      provenance:
+        notes: 上游质检剔除的会话，原因在 filter_reasons 字段
+    filtered_out_qa:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 49787
+        duration_hours: 1116.11
+        duration_basis: user_num_samples / sample_rate_hz of every row in filtered_out/qa/*/*.parquet; 71 rows are source_clock
+        sample_formats:
+          1ch/16000Hz/MP3: 49787
+      provenance:
+        notes: 上游质检剔除的会话，原因在 filter_reasons 字段
+    filtered_out_tool_use:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 67398
+        duration_hours: 1524.5234
+        duration_basis: user_num_samples / sample_rate_hz of every row in filtered_out/tool_use/*/*.parquet; 61 rows are source_clock
+        sample_formats:
+          1ch/16000Hz/MP3: 67398
+      provenance:
+        notes: 上游质检剔除的会话，原因在 filter_reasons 字段
+    validation_delegation:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 3238
+        duration_hours: 71.8169
+        duration_basis: user_num_samples / sample_rate_hz of every row in validation/delegation/*/*.parquet; 307 rows are source_clock
+        sample_formats:
+          1ch/16000Hz/MP3: 3238
+    validation_qa:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 76700
+        duration_hours: 1750.4229
+        duration_basis: user_num_samples / sample_rate_hz of every row in validation/qa/*/*.parquet; 26 rows are source_clock
+        sample_formats:
+          1ch/16000Hz/MP3: 76700
+    validation_tool_use:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 186
+        duration_hours: 3.683
+        duration_basis: user_num_samples / sample_rate_hz of every row in validation/tool_use/*/*.parquet; 2 rows are source_clock
+        sample_formats:
+          1ch/16000Hz/MP3: 186
+  provenance:
+    summary: 合成全双工对话用户音轨（EmiliaDuplex）
+    source: Hugging Face
+    source_id: AmphionLive/EmiliaDuplex-Compact
+    revision: 2886d4dd33b0db6c963b9131bc5ef174a8c55dce
+    url: https://huggingface.co/datasets/AmphionLive/EmiliaDuplex-Compact
+    download_mirror: https://hf-mirror.com
+    release_date: '2026-12-08'
+    license:
+      - apache-2.0
+    synthetic: full
+    description: >-
+      AmphionLive 论文（arXiv 2612.13684）用来训练全双工 Thinker 的数据，是完整版 EmiliaDuplex 的精简版：只保留用户一侧的 16 kHz 单声道 MP3（32 kbps），
+      没有助手音频。每行是一段会话，带用户和助手的逐轮文字（turns）、打字/贴图/工具事件（events），以及按 80 ms 帧对齐的训练时间线
+      （timeline_slots、training_timeline，含让话/抢话标签）。全部是合成语音：用户用 CosyVoice 3 随机音色、助手用 Qwen3-TTS 朗读 LLM 生成的脚本，
+      再排出停顿、打断、附和和背景噪声，不是真人对话。共 2,869,488 行、64,784 小时用户音频，分 default（可直接训练）、filtered_out（上游质检剔除）、
+      validation 三组。default 组 2,020,149 行、43,481 小时，全部 training_aligned 且 sampling_weight > 0；其中英文 32,875 小时、中文 8,606 小时，
+      另有德法西意日韩葡俄少量（合计约 2,000 小时，只在 delegation 和 tool_use 里）。训练用法照卡片：只取 timing_status 为 training_aligned 且
+      sampling_weight > 0 的行，用 compact_loader.py 还原训练样本。要助手音频（语音到语音、Talker、回声增强）需要完整立体声版 EmiliaDuplex（3.75 TB，需在 HF 申请）。
+      Apache 2.0；英文问答部分基于 FlexiSLM-Data，第三方素材按完整版卡片的条款。
+    download_scope: Complete repository at the pinned revision (data, filtered_out, validation Parquet shards, release_info/coverage.json, compact_loader.py, README)
+    expected_download_files: 4786
+    expected_download_bytes: 379656357637
+    integrity: verified
+    integrity_method: pinned upstream LFS sha256 per file (git blob sha1 for the small non-LFS files)
+    local_scan_date: '2026-12-11'
