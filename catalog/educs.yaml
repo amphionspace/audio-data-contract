@@ -58,3 +58,36 @@
     integrity: verified
     integrity_method: sha256 per file from the ModelScope repo tree API
     local_scan_date: '2026-12-07'
+
+# 占位登记：EduCS 中英混说英语教学课的核对后标签，2026-12-11 开始，开源数据打标线（amphiondata）。构建中，进度见状态文件。
+- schema_version: dataset-catalog/2.0
+  dataset_id: educs
+  version: train-label-v1-20261211
+  languages:
+    - zh
+    - en
+  tasks:
+    - asr
+    - code_switch_asr
+  aliases: []
+  derived_from: educs@modelscope-b6c52cbad94d
+  artifacts:
+    - name: preparation_state
+      kind: dataset-state
+      root_alias: educs
+      relative_path: versions/train-label-v1-20261211/state.json
+  splits:
+    train:
+      artifacts:
+        preparation_state:
+          - preparation_state
+      provenance:
+        preparation_status: building
+  provenance:
+    preparation_status: building
+    owner: mingdong
+    summary: EduCS 中英混说英语教学课的核对后标签
+    description: >-
+      EduCS Batch 1 网络英语教学课中英混说讲解（306,055 段、1,456.7 小时，只有 train），标签用上游 Gemini 生成并检查过的文本。每段用 Qwen3-ASR-1.7B（自动判语种）转写，Qwen 对不上时再用 FireRedASR2-AED（中英都写，不会把中文讲解译成英文）；按字（中文）和词（英文）算混合错误率，两边先统一数字写法、去掉语气词、合并紧挨着的重复。Gemini 文本与任一引擎 ≤10 收；含国际音标或按音拼写的段丢弃（不能作训练文本）。试跑抽 1,015 段 / 4.86 h，按时长保留 88.2%。音频是原始 48 kHz Ogg/Opus 字节，不重新编码。 构建中。
+    source: educs@modelscope-b6c52cbad94d
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/opensource-label-20261201
