@@ -4030,3 +4030,895 @@
     - magicdata@legacy-20260804:test
     - aishell2@legacy-20260804:test
     - aishell@legacy-20260804:test
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_asr_noise
+  version: id-v1-audit-20261211
+  languages:
+  - id
+  tasks:
+  - ts_asr
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: ts_asr_noise
+    relative_path: versions/id-v1-audit-20261211/audio-index.jsonl.gz
+    sha256: afd6f212637fbfa0827db69b52d0d7145e994bd56eaa13ac343095ff4039fc79
+    metadata:
+      record_count: 2400
+  - name: panel-base-pos-records
+    kind: audio-records
+    root_alias: ts_asr_noise
+    relative_path: versions/id-v1-audit-20261211/records/panel-base-pos.jsonl.gz
+    sha256: 8630549e1ab73f101fb8ea78d8a92c4cf0f175c66db4e534ca1c2d66e4b1df8f
+    metadata:
+      record_count: 120
+  - name: panel-base-neg-records
+    kind: audio-records
+    root_alias: ts_asr_noise
+    relative_path: versions/id-v1-audit-20261211/records/panel-base-neg.jsonl.gz
+    sha256: 7084054542a04f85c5c081b6d279571e55407cc567c2872ba3db0f8ea8f76d54
+    metadata:
+      record_count: 120
+  - name: events20-pos-records
+    kind: audio-records
+    root_alias: ts_asr_noise
+    relative_path: versions/id-v1-audit-20261211/records/events20-pos.jsonl.gz
+    sha256: fa127381ee62a3c8b86a47b945885ace4627c508c5106c66214075222efbe6a3
+    metadata:
+      record_count: 120
+  - name: events20-neg-records
+    kind: audio-records
+    root_alias: ts_asr_noise
+    relative_path: versions/id-v1-audit-20261211/records/events20-neg.jsonl.gz
+    sha256: 5c7d382d866d0f37db58adba344241466a148a872b85ce7696c066ee31714ee8
+    metadata:
+      record_count: 120
+  - name: events10-pos-records
+    kind: audio-records
+    root_alias: ts_asr_noise
+    relative_path: versions/id-v1-audit-20261211/records/events10-pos.jsonl.gz
+    sha256: 8cba59aab9184355649db6a1dc2009b21c78bed55d005ddb38ec784465053f00
+    metadata:
+      record_count: 120
+  - name: events10-neg-records
+    kind: audio-records
+    root_alias: ts_asr_noise
+    relative_path: versions/id-v1-audit-20261211/records/events10-neg.jsonl.gz
+    sha256: a63d0bc75bd96a3674e70de465c5468f305711482ab80d9a6b3068e16b101048
+    metadata:
+      record_count: 120
+  - name: crowd10-pos-records
+    kind: audio-records
+    root_alias: ts_asr_noise
+    relative_path: versions/id-v1-audit-20261211/records/crowd10-pos.jsonl.gz
+    sha256: 5cabd8013d468d114f05c4cb17480c2b9730335afafea4cc16cc2bf499bc1a86
+    metadata:
+      record_count: 120
+  - name: crowd10-neg-records
+    kind: audio-records
+    root_alias: ts_asr_noise
+    relative_path: versions/id-v1-audit-20261211/records/crowd10-neg.jsonl.gz
+    sha256: e100e579d5ebd71e44e935bb044c9dcf5b111b2cf5690b9038fd0a8fb2a7481f
+    metadata:
+      record_count: 120
+  - name: nonspeech-crowd-records
+    kind: audio-records
+    root_alias: ts_asr_noise
+    relative_path: versions/id-v1-audit-20261211/records/nonspeech-crowd.jsonl.gz
+    sha256: 0f5a5177894beb821f2d671fb720f1b49dab559849032b3c31aebcd7b70e9508
+    metadata:
+      record_count: 120
+  - name: nonspeech-events-records
+    kind: audio-records
+    root_alias: ts_asr_noise
+    relative_path: versions/id-v1-audit-20261211/records/nonspeech-events.jsonl.gz
+    sha256: 670ec0c055b776872371157a50036e9d8aa01721582bc6f329aab571b1f10b76
+    metadata:
+      record_count: 120
+  splits:
+    panel-base-pos:
+      artifacts:
+        records:
+        - panel-base-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.361
+        duration_basis: Mixture duration
+      provenance:
+        description: 'noise: {"kind": "pos", "schedule": "full", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "pair": "panel-pos", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "id"}'
+    panel-base-neg:
+      artifacts:
+        records:
+        - panel-base-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.354
+        duration_basis: Mixture duration
+      provenance:
+        description: 'noise: {"kind": "neg", "k": [1, 2], "duration": [6, 15], "pair": "panel-neg", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "id"}'
+    events20-pos:
+      artifacts:
+        records:
+        - events20-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.361
+        duration_basis: Mixture duration
+      provenance:
+        description: 'noise: {"kind": "pos", "schedule": "full", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "noise": {"kind": "fsd_events", "snr_db": [20, 20]}, "pair": "panel-pos", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "id"}'
+    events20-neg:
+      artifacts:
+        records:
+        - events20-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.354
+        duration_basis: Mixture duration
+      provenance:
+        description: 'noise: {"kind": "neg", "k": [1, 2], "duration": [6, 15], "noise": {"kind": "fsd_events", "snr_db": [20, 20]}, "pair": "panel-neg", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "id"}'
+    events10-pos:
+      artifacts:
+        records:
+        - events10-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.361
+        duration_basis: Mixture duration
+      provenance:
+        description: 'noise: {"kind": "pos", "schedule": "full", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "noise": {"kind": "fsd_events", "snr_db": [10, 10]}, "pair": "panel-pos", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "id"}'
+    events10-neg:
+      artifacts:
+        records:
+        - events10-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.354
+        duration_basis: Mixture duration
+      provenance:
+        description: 'noise: {"kind": "neg", "k": [1, 2], "duration": [6, 15], "noise": {"kind": "fsd_events", "snr_db": [10, 10]}, "pair": "panel-neg", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "id"}'
+    crowd10-pos:
+      artifacts:
+        records:
+        - crowd10-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.361
+        duration_basis: Mixture duration
+      provenance:
+        description: 'noise: {"kind": "pos", "schedule": "full", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "noise": {"kind": "fsd_crowd", "snr_db": [10, 10]}, "pair": "panel-pos", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "id"}'
+    crowd10-neg:
+      artifacts:
+        records:
+        - crowd10-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.354
+        duration_basis: Mixture duration
+      provenance:
+        description: 'noise: {"kind": "neg", "k": [1, 2], "duration": [6, 15], "noise": {"kind": "fsd_crowd", "snr_db": [10, 10]}, "pair": "panel-neg", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "id"}'
+    nonspeech-crowd:
+      artifacts:
+        records:
+        - nonspeech-crowd-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.2805
+        duration_basis: Mixture duration
+      provenance:
+        description: 'noise: {"kind": "nonspeech", "duration": [1, 15], "noise": {"kind": "fsd_crowd", "level_dbfs": [-40, -25]}, "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "id"}'
+    nonspeech-events:
+      artifacts:
+        records:
+        - nonspeech-events-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.301
+        duration_basis: Mixture duration
+      provenance:
+        description: 'noise: {"kind": "nonspeech", "duration": [1, 15], "noise": {"kind": "fsd_events", "level_dbfs": [-40, -25]}, "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "id"}'
+  provenance:
+    status: complete
+    synthetic: full
+    description: ts_asr_noise id-v1-20261203 的质检修正版（20261211）：只含下列拆分，未受影响的记录与 id-v1-20261203（注册修正的拆分与 *-enroll-fix-20261209）逐条相同。受影响的记录用同一随机种子重抽场景，避开质检查出的源数据问题：一个说话人标签下其实是两个人、句子里没有人声、注册和目标句不是同一个声音、缺席样本里的干扰人疑似就是注册人（换了标签）；成对的拆分一起重抽，仍然共用场景。enroll-quiet 的 −25 dB 改在加底噪之后，与干净注册同样的信噪比（原来先降音量再加底噪，约四分之一的注册被底噪盖住）。新记录带 target_segments / target_silence。由 scripts/ts_benchmark/recipe-noise-id.yaml（version 换成本版本）加 --exclude 和 --only 生成。只用于评测，不进训练。
+    sources:
+    - common_voice_id@id-eval-v1-20261203:dev
+    - common_voice_id@id-eval-v1-20261203:test
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_asr_noise
+  version: ja-v1-audit-20261211
+  languages:
+  - ja
+  tasks:
+  - ts_asr
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: ts_asr_noise
+    relative_path: versions/ja-v1-audit-20261211/audio-index.jsonl.gz
+    sha256: 4fa745c1aed8ee5e15b746459f5fcfd4428037e917eb98e535be032e42438f31
+    metadata:
+      record_count: 2400
+  - name: panel-base-pos-records
+    kind: audio-records
+    root_alias: ts_asr_noise
+    relative_path: versions/ja-v1-audit-20261211/records/panel-base-pos.jsonl.gz
+    sha256: 138410f991c10c1e00faa58a0f9a8eaf159f672d7a77f26448fa67a143542ec8
+    metadata:
+      record_count: 120
+  - name: panel-base-neg-records
+    kind: audio-records
+    root_alias: ts_asr_noise
+    relative_path: versions/ja-v1-audit-20261211/records/panel-base-neg.jsonl.gz
+    sha256: 17ffd811585c4b4177c1f8ac193c49c344ec1285bd992202706bb893b91dfe25
+    metadata:
+      record_count: 120
+  - name: events20-pos-records
+    kind: audio-records
+    root_alias: ts_asr_noise
+    relative_path: versions/ja-v1-audit-20261211/records/events20-pos.jsonl.gz
+    sha256: 153e97c1b852a44c5622f3bb31a0f8ef9be69d57c99a270c3187998058299395
+    metadata:
+      record_count: 120
+  - name: events20-neg-records
+    kind: audio-records
+    root_alias: ts_asr_noise
+    relative_path: versions/ja-v1-audit-20261211/records/events20-neg.jsonl.gz
+    sha256: 189dc795caeab1c3526db8565ec646171104faa0cacd88aa6c702da06fa6fb71
+    metadata:
+      record_count: 120
+  - name: events10-pos-records
+    kind: audio-records
+    root_alias: ts_asr_noise
+    relative_path: versions/ja-v1-audit-20261211/records/events10-pos.jsonl.gz
+    sha256: 9699795cc1cd190bc99a597964c9657dac7c7d6eb0db9199be8d2e72ebc6f6cb
+    metadata:
+      record_count: 120
+  - name: events10-neg-records
+    kind: audio-records
+    root_alias: ts_asr_noise
+    relative_path: versions/ja-v1-audit-20261211/records/events10-neg.jsonl.gz
+    sha256: feccfa1745e17aa38b69a8135f1533be6bea06938ba5074a1bd9c72d1d8644c4
+    metadata:
+      record_count: 120
+  - name: crowd10-pos-records
+    kind: audio-records
+    root_alias: ts_asr_noise
+    relative_path: versions/ja-v1-audit-20261211/records/crowd10-pos.jsonl.gz
+    sha256: c01b15b612b04d4a9a13ff59231b778b248e17d48dae1b2c4bd21f070b0ba48d
+    metadata:
+      record_count: 120
+  - name: crowd10-neg-records
+    kind: audio-records
+    root_alias: ts_asr_noise
+    relative_path: versions/ja-v1-audit-20261211/records/crowd10-neg.jsonl.gz
+    sha256: 1417a121f34b9b9eb855144fbebccba939b4a5ace5dd9e276ec0c69551519a27
+    metadata:
+      record_count: 120
+  - name: nonspeech-crowd-records
+    kind: audio-records
+    root_alias: ts_asr_noise
+    relative_path: versions/ja-v1-audit-20261211/records/nonspeech-crowd.jsonl.gz
+    sha256: 15f250121763106cc71a39395d66cb52652996ee5e81d0431188b1016bb7dfa4
+    metadata:
+      record_count: 120
+  - name: nonspeech-events-records
+    kind: audio-records
+    root_alias: ts_asr_noise
+    relative_path: versions/ja-v1-audit-20261211/records/nonspeech-events.jsonl.gz
+    sha256: ebac5aafb874b153e2d59a5a57d43de300bbcac1fdc73f42ad8aa0838950b542
+    metadata:
+      record_count: 120
+  splits:
+    panel-base-pos:
+      artifacts:
+        records:
+        - panel-base-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.3624
+        duration_basis: Mixture duration
+      provenance:
+        description: 'noise: {"kind": "pos", "schedule": "full", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "pair": "panel-pos", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ja"}'
+    panel-base-neg:
+      artifacts:
+        records:
+        - panel-base-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.3521
+        duration_basis: Mixture duration
+      provenance:
+        description: 'noise: {"kind": "neg", "k": [1, 2], "duration": [6, 15], "pair": "panel-neg", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ja"}'
+    events20-pos:
+      artifacts:
+        records:
+        - events20-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.3624
+        duration_basis: Mixture duration
+      provenance:
+        description: 'noise: {"kind": "pos", "schedule": "full", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "noise": {"kind": "fsd_events", "snr_db": [20, 20]}, "pair": "panel-pos", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ja"}'
+    events20-neg:
+      artifacts:
+        records:
+        - events20-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.3521
+        duration_basis: Mixture duration
+      provenance:
+        description: 'noise: {"kind": "neg", "k": [1, 2], "duration": [6, 15], "noise": {"kind": "fsd_events", "snr_db": [20, 20]}, "pair": "panel-neg", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ja"}'
+    events10-pos:
+      artifacts:
+        records:
+        - events10-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.3624
+        duration_basis: Mixture duration
+      provenance:
+        description: 'noise: {"kind": "pos", "schedule": "full", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "noise": {"kind": "fsd_events", "snr_db": [10, 10]}, "pair": "panel-pos", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ja"}'
+    events10-neg:
+      artifacts:
+        records:
+        - events10-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.3521
+        duration_basis: Mixture duration
+      provenance:
+        description: 'noise: {"kind": "neg", "k": [1, 2], "duration": [6, 15], "noise": {"kind": "fsd_events", "snr_db": [10, 10]}, "pair": "panel-neg", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ja"}'
+    crowd10-pos:
+      artifacts:
+        records:
+        - crowd10-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.3624
+        duration_basis: Mixture duration
+      provenance:
+        description: 'noise: {"kind": "pos", "schedule": "full", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "noise": {"kind": "fsd_crowd", "snr_db": [10, 10]}, "pair": "panel-pos", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ja"}'
+    crowd10-neg:
+      artifacts:
+        records:
+        - crowd10-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.3521
+        duration_basis: Mixture duration
+      provenance:
+        description: 'noise: {"kind": "neg", "k": [1, 2], "duration": [6, 15], "noise": {"kind": "fsd_crowd", "snr_db": [10, 10]}, "pair": "panel-neg", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ja"}'
+    nonspeech-crowd:
+      artifacts:
+        records:
+        - nonspeech-crowd-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.2832
+        duration_basis: Mixture duration
+      provenance:
+        description: 'noise: {"kind": "nonspeech", "duration": [1, 15], "noise": {"kind": "fsd_crowd", "level_dbfs": [-40, -25]}, "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ja"}'
+    nonspeech-events:
+      artifacts:
+        records:
+        - nonspeech-events-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.2999
+        duration_basis: Mixture duration
+      provenance:
+        description: 'noise: {"kind": "nonspeech", "duration": [1, 15], "noise": {"kind": "fsd_events", "level_dbfs": [-40, -25]}, "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ja"}'
+  provenance:
+    status: complete
+    synthetic: full
+    description: ts_asr_noise ja-v1-20261203 的质检修正版（20261211）：只含下列拆分，未受影响的记录与 ja-v1-20261203（注册修正的拆分与 *-enroll-fix-20261209）逐条相同。受影响的记录用同一随机种子重抽场景，避开质检查出的源数据问题：一个说话人标签下其实是两个人、句子里没有人声、注册和目标句不是同一个声音、缺席样本里的干扰人疑似就是注册人（换了标签）；成对的拆分一起重抽，仍然共用场景。enroll-quiet 的 −25 dB 改在加底噪之后，与干净注册同样的信噪比（原来先降音量再加底噪，约四分之一的注册被底噪盖住）。新记录带 target_segments / target_silence。由 scripts/ts_benchmark/recipe-noise-ja.yaml（version 换成本版本）加 --exclude 和 --only 生成。只用于评测，不进训练。
+    sources:
+    - common_voice_ja@ja-eval-v1-20261203:dev
+    - common_voice_ja@ja-eval-v1-20261203:test
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_asr_noise
+  version: ru-v1-audit-20261211
+  languages:
+  - ru
+  tasks:
+  - ts_asr
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: ts_asr_noise
+    relative_path: versions/ru-v1-audit-20261211/audio-index.jsonl.gz
+    sha256: b2f7222bc57c6977deb7364146f3c9184431684a78c07fe1c4a4e23d5ffa1229
+    metadata:
+      record_count: 2400
+  - name: panel-base-pos-records
+    kind: audio-records
+    root_alias: ts_asr_noise
+    relative_path: versions/ru-v1-audit-20261211/records/panel-base-pos.jsonl.gz
+    sha256: b0a76dac180fdc12f7f6129ccbb0474e0082deea9566bf9382513c113da8727b
+    metadata:
+      record_count: 120
+  - name: panel-base-neg-records
+    kind: audio-records
+    root_alias: ts_asr_noise
+    relative_path: versions/ru-v1-audit-20261211/records/panel-base-neg.jsonl.gz
+    sha256: 04e5f711f5cf349991ba1b69f26d069230441912dda60c278d30d11034380fbb
+    metadata:
+      record_count: 120
+  - name: events20-pos-records
+    kind: audio-records
+    root_alias: ts_asr_noise
+    relative_path: versions/ru-v1-audit-20261211/records/events20-pos.jsonl.gz
+    sha256: 173e16268bf96a6672c1e749dd4998f37bf1ccaae9a0e7cc6b93c7c95459db0c
+    metadata:
+      record_count: 120
+  - name: events20-neg-records
+    kind: audio-records
+    root_alias: ts_asr_noise
+    relative_path: versions/ru-v1-audit-20261211/records/events20-neg.jsonl.gz
+    sha256: dfb707f8f5d6f5a0cbc6ff2badaeb88a5eb9a77f25e955e10ea52f1510864fd8
+    metadata:
+      record_count: 120
+  - name: events10-pos-records
+    kind: audio-records
+    root_alias: ts_asr_noise
+    relative_path: versions/ru-v1-audit-20261211/records/events10-pos.jsonl.gz
+    sha256: e922c8d2116973cd1ac675fecf8a1d78fd98e1ced0555f12f31562c3bf3d9a79
+    metadata:
+      record_count: 120
+  - name: events10-neg-records
+    kind: audio-records
+    root_alias: ts_asr_noise
+    relative_path: versions/ru-v1-audit-20261211/records/events10-neg.jsonl.gz
+    sha256: ed2db016a8ba3c7625c83a5174bd28ec79bd0c2c2de2276d1f4a7fbd102d6cc7
+    metadata:
+      record_count: 120
+  - name: crowd10-pos-records
+    kind: audio-records
+    root_alias: ts_asr_noise
+    relative_path: versions/ru-v1-audit-20261211/records/crowd10-pos.jsonl.gz
+    sha256: 889011f8525ba99daf22a5ae0a2933222e1c32aab296dc44a797bb1ae36c3860
+    metadata:
+      record_count: 120
+  - name: crowd10-neg-records
+    kind: audio-records
+    root_alias: ts_asr_noise
+    relative_path: versions/ru-v1-audit-20261211/records/crowd10-neg.jsonl.gz
+    sha256: b5e5c372b37cf30dd12ff1653f77ba4cd279b2e7c6c9d2985bd81e4c32843b76
+    metadata:
+      record_count: 120
+  - name: nonspeech-crowd-records
+    kind: audio-records
+    root_alias: ts_asr_noise
+    relative_path: versions/ru-v1-audit-20261211/records/nonspeech-crowd.jsonl.gz
+    sha256: 6d0f710a59f005206e900a8810310e3070a6eaed37f93c30f85d735c2c3ada88
+    metadata:
+      record_count: 120
+  - name: nonspeech-events-records
+    kind: audio-records
+    root_alias: ts_asr_noise
+    relative_path: versions/ru-v1-audit-20261211/records/nonspeech-events.jsonl.gz
+    sha256: 94b2488077c931ec1b5a74cdebdb9a5f66331970d73b8c89a0e44a439c14ac68
+    metadata:
+      record_count: 120
+  splits:
+    panel-base-pos:
+      artifacts:
+        records:
+        - panel-base-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.3669
+        duration_basis: Mixture duration
+      provenance:
+        description: 'noise: {"kind": "pos", "schedule": "full", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "pair": "panel-pos", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ru"}'
+    panel-base-neg:
+      artifacts:
+        records:
+        - panel-base-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.3527
+        duration_basis: Mixture duration
+      provenance:
+        description: 'noise: {"kind": "neg", "k": [1, 2], "duration": [6, 15], "pair": "panel-neg", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ru"}'
+    events20-pos:
+      artifacts:
+        records:
+        - events20-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.3669
+        duration_basis: Mixture duration
+      provenance:
+        description: 'noise: {"kind": "pos", "schedule": "full", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "noise": {"kind": "fsd_events", "snr_db": [20, 20]}, "pair": "panel-pos", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ru"}'
+    events20-neg:
+      artifacts:
+        records:
+        - events20-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.3527
+        duration_basis: Mixture duration
+      provenance:
+        description: 'noise: {"kind": "neg", "k": [1, 2], "duration": [6, 15], "noise": {"kind": "fsd_events", "snr_db": [20, 20]}, "pair": "panel-neg", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ru"}'
+    events10-pos:
+      artifacts:
+        records:
+        - events10-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.3669
+        duration_basis: Mixture duration
+      provenance:
+        description: 'noise: {"kind": "pos", "schedule": "full", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "noise": {"kind": "fsd_events", "snr_db": [10, 10]}, "pair": "panel-pos", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ru"}'
+    events10-neg:
+      artifacts:
+        records:
+        - events10-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.3527
+        duration_basis: Mixture duration
+      provenance:
+        description: 'noise: {"kind": "neg", "k": [1, 2], "duration": [6, 15], "noise": {"kind": "fsd_events", "snr_db": [10, 10]}, "pair": "panel-neg", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ru"}'
+    crowd10-pos:
+      artifacts:
+        records:
+        - crowd10-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.3669
+        duration_basis: Mixture duration
+      provenance:
+        description: 'noise: {"kind": "pos", "schedule": "full", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "noise": {"kind": "fsd_crowd", "snr_db": [10, 10]}, "pair": "panel-pos", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ru"}'
+    crowd10-neg:
+      artifacts:
+        records:
+        - crowd10-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.3527
+        duration_basis: Mixture duration
+      provenance:
+        description: 'noise: {"kind": "neg", "k": [1, 2], "duration": [6, 15], "noise": {"kind": "fsd_crowd", "snr_db": [10, 10]}, "pair": "panel-neg", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ru"}'
+    nonspeech-crowd:
+      artifacts:
+        records:
+        - nonspeech-crowd-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.2862
+        duration_basis: Mixture duration
+      provenance:
+        description: 'noise: {"kind": "nonspeech", "duration": [1, 15], "noise": {"kind": "fsd_crowd", "level_dbfs": [-40, -25]}, "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ru"}'
+    nonspeech-events:
+      artifacts:
+        records:
+        - nonspeech-events-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.3015
+        duration_basis: Mixture duration
+      provenance:
+        description: 'noise: {"kind": "nonspeech", "duration": [1, 15], "noise": {"kind": "fsd_events", "level_dbfs": [-40, -25]}, "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ru"}'
+  provenance:
+    status: complete
+    synthetic: full
+    description: ts_asr_noise ru-v1-20261203 的质检修正版（20261211）：只含下列拆分，未受影响的记录与 ru-v1-20261203（注册修正的拆分与 *-enroll-fix-20261209）逐条相同。受影响的记录用同一随机种子重抽场景，避开质检查出的源数据问题：一个说话人标签下其实是两个人、句子里没有人声、注册和目标句不是同一个声音、缺席样本里的干扰人疑似就是注册人（换了标签）；成对的拆分一起重抽，仍然共用场景。enroll-quiet 的 −25 dB 改在加底噪之后，与干净注册同样的信噪比（原来先降音量再加底噪，约四分之一的注册被底噪盖住）。新记录带 target_segments / target_silence。由 scripts/ts_benchmark/recipe-noise-ru.yaml（version 换成本版本）加 --exclude 和 --only 生成。只用于评测，不进训练。
+    sources:
+    - common_voice_ru@ru-eval-v1-20261203:dev
+    - common_voice_ru@ru-eval-v1-20261203:test
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_asr_noise
+  version: th-v1-audit-20261211
+  languages:
+  - th
+  tasks:
+  - ts_asr
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: ts_asr_noise
+    relative_path: versions/th-v1-audit-20261211/audio-index.jsonl.gz
+    sha256: be113666ce7bf34078ae6517c485714024cd9ff52a4ba96b77519d5def0a735f
+    metadata:
+      record_count: 2400
+  - name: panel-base-pos-records
+    kind: audio-records
+    root_alias: ts_asr_noise
+    relative_path: versions/th-v1-audit-20261211/records/panel-base-pos.jsonl.gz
+    sha256: c906166df3f9a413b932f27c7ff366215321c9cc87586071f2b96f9feee90ee9
+    metadata:
+      record_count: 120
+  - name: panel-base-neg-records
+    kind: audio-records
+    root_alias: ts_asr_noise
+    relative_path: versions/th-v1-audit-20261211/records/panel-base-neg.jsonl.gz
+    sha256: 57cb4aa3eb69e10642d2b57ff2a608c40f2d78607e2e2411217cb1acf6eefbe5
+    metadata:
+      record_count: 120
+  - name: events20-pos-records
+    kind: audio-records
+    root_alias: ts_asr_noise
+    relative_path: versions/th-v1-audit-20261211/records/events20-pos.jsonl.gz
+    sha256: 87938c9d735553db0d1df361d454c70515f25087adbf07ba51bb3cb8c6ac062c
+    metadata:
+      record_count: 120
+  - name: events20-neg-records
+    kind: audio-records
+    root_alias: ts_asr_noise
+    relative_path: versions/th-v1-audit-20261211/records/events20-neg.jsonl.gz
+    sha256: f3b6fbb9380b4ba280f192ffbcbd9f9d3377f8f8fcb06a13f1016e8593ec4df0
+    metadata:
+      record_count: 120
+  - name: events10-pos-records
+    kind: audio-records
+    root_alias: ts_asr_noise
+    relative_path: versions/th-v1-audit-20261211/records/events10-pos.jsonl.gz
+    sha256: 87d2ac36e160235dafa4e7c69bb7e18b3e34544833a0bc3e13fe86b5c33a1e1b
+    metadata:
+      record_count: 120
+  - name: events10-neg-records
+    kind: audio-records
+    root_alias: ts_asr_noise
+    relative_path: versions/th-v1-audit-20261211/records/events10-neg.jsonl.gz
+    sha256: 780ff5a253ccf12e66cc3f096a6656472ab167ecd0a23cf2313e8f9aa50599af
+    metadata:
+      record_count: 120
+  - name: crowd10-pos-records
+    kind: audio-records
+    root_alias: ts_asr_noise
+    relative_path: versions/th-v1-audit-20261211/records/crowd10-pos.jsonl.gz
+    sha256: 6c155366bb4bfe98b36c4f8146cb7ed5237c97374f8d761c913d81cccd08d0a3
+    metadata:
+      record_count: 120
+  - name: crowd10-neg-records
+    kind: audio-records
+    root_alias: ts_asr_noise
+    relative_path: versions/th-v1-audit-20261211/records/crowd10-neg.jsonl.gz
+    sha256: f5bc601842c406a52eab1eed136d5b819535106f7ec81a24c2e4ba94534ccc4b
+    metadata:
+      record_count: 120
+  - name: nonspeech-crowd-records
+    kind: audio-records
+    root_alias: ts_asr_noise
+    relative_path: versions/th-v1-audit-20261211/records/nonspeech-crowd.jsonl.gz
+    sha256: d24aed868cc2ff59e44799fbcad48d95327428e4ce902df46f04d4f493b1efc7
+    metadata:
+      record_count: 120
+  - name: nonspeech-events-records
+    kind: audio-records
+    root_alias: ts_asr_noise
+    relative_path: versions/th-v1-audit-20261211/records/nonspeech-events.jsonl.gz
+    sha256: 9113126b7b7b6744aea101d61397ead69d43b3aa28b2153c7d0dc99f2c1df72c
+    metadata:
+      record_count: 120
+  splits:
+    panel-base-pos:
+      artifacts:
+        records:
+        - panel-base-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.3636
+        duration_basis: Mixture duration
+      provenance:
+        description: 'noise: {"kind": "pos", "schedule": "full", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "pair": "panel-pos", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "th"}'
+    panel-base-neg:
+      artifacts:
+        records:
+        - panel-base-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.3523
+        duration_basis: Mixture duration
+      provenance:
+        description: 'noise: {"kind": "neg", "k": [1, 2], "duration": [6, 15], "pair": "panel-neg", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "th"}'
+    events20-pos:
+      artifacts:
+        records:
+        - events20-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.3636
+        duration_basis: Mixture duration
+      provenance:
+        description: 'noise: {"kind": "pos", "schedule": "full", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "noise": {"kind": "fsd_events", "snr_db": [20, 20]}, "pair": "panel-pos", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "th"}'
+    events20-neg:
+      artifacts:
+        records:
+        - events20-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.3523
+        duration_basis: Mixture duration
+      provenance:
+        description: 'noise: {"kind": "neg", "k": [1, 2], "duration": [6, 15], "noise": {"kind": "fsd_events", "snr_db": [20, 20]}, "pair": "panel-neg", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "th"}'
+    events10-pos:
+      artifacts:
+        records:
+        - events10-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.3636
+        duration_basis: Mixture duration
+      provenance:
+        description: 'noise: {"kind": "pos", "schedule": "full", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "noise": {"kind": "fsd_events", "snr_db": [10, 10]}, "pair": "panel-pos", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "th"}'
+    events10-neg:
+      artifacts:
+        records:
+        - events10-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.3523
+        duration_basis: Mixture duration
+      provenance:
+        description: 'noise: {"kind": "neg", "k": [1, 2], "duration": [6, 15], "noise": {"kind": "fsd_events", "snr_db": [10, 10]}, "pair": "panel-neg", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "th"}'
+    crowd10-pos:
+      artifacts:
+        records:
+        - crowd10-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.3636
+        duration_basis: Mixture duration
+      provenance:
+        description: 'noise: {"kind": "pos", "schedule": "full", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "noise": {"kind": "fsd_crowd", "snr_db": [10, 10]}, "pair": "panel-pos", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "th"}'
+    crowd10-neg:
+      artifacts:
+        records:
+        - crowd10-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.3523
+        duration_basis: Mixture duration
+      provenance:
+        description: 'noise: {"kind": "neg", "k": [1, 2], "duration": [6, 15], "noise": {"kind": "fsd_crowd", "snr_db": [10, 10]}, "pair": "panel-neg", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "th"}'
+    nonspeech-crowd:
+      artifacts:
+        records:
+        - nonspeech-crowd-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.2834
+        duration_basis: Mixture duration
+      provenance:
+        description: 'noise: {"kind": "nonspeech", "duration": [1, 15], "noise": {"kind": "fsd_crowd", "level_dbfs": [-40, -25]}, "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "th"}'
+    nonspeech-events:
+      artifacts:
+        records:
+        - nonspeech-events-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.3026
+        duration_basis: Mixture duration
+      provenance:
+        description: 'noise: {"kind": "nonspeech", "duration": [1, 15], "noise": {"kind": "fsd_events", "level_dbfs": [-40, -25]}, "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "th"}'
+  provenance:
+    status: complete
+    synthetic: full
+    description: ts_asr_noise th-v1-20261203 的质检修正版（20261211）：只含下列拆分，未受影响的记录与 th-v1-20261203（注册修正的拆分与 *-enroll-fix-20261209）逐条相同。受影响的记录用同一随机种子重抽场景，避开质检查出的源数据问题：一个说话人标签下其实是两个人、句子里没有人声、注册和目标句不是同一个声音、缺席样本里的干扰人疑似就是注册人（换了标签）；成对的拆分一起重抽，仍然共用场景。enroll-quiet 的 −25 dB 改在加底噪之后，与干净注册同样的信噪比（原来先降音量再加底噪，约四分之一的注册被底噪盖住）。新记录带 target_segments / target_silence。由 scripts/ts_benchmark/recipe-noise-th.yaml（version 换成本版本）加 --exclude 和 --only 生成。只用于评测，不进训练。
+    sources:
+    - common_voice_th@th-eval-v1-20261203:dev
+    - common_voice_th@th-eval-v1-20261203:test
