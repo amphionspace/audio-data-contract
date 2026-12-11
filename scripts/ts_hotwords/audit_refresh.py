@@ -21,6 +21,11 @@ record. Audio is not copied: index rows point at the source files.
     python scripts/ts_hotwords/audit_refresh.py --roots /workspace/data/registry/roots.json \
         --labels eval-hotwords.jsonl eval-hotwords-real.jsonl <es/pt/ar v1 hotword-labels*.jsonl> \
         --new-labels labels-new.jsonl
+
+The 12-11 audit of the ru / ja / ko / id / th sets (*-audit-20261211) uses the same refresh:
+    ... --audit audit-20261211 --versions ru-v1-20261203:ru-v2-20261211 ja-v1-20261203:ja-v2-20261211 ...
+A source split the audit did not rebuild is taken from *-enroll-fix-20261209 when that version has it (the v1 sets
+of those languages predate the 12-09 enrollment fix of enroll-short1 / enroll-lead_silence / stress-office).
 """
 from __future__ import annotations
 
@@ -78,11 +83,15 @@ class Sources:
         self.roots, self.records, self.index, self.splits = roots, {}, {}, {}
 
     def audit_of(self, dataset, version, split):
-        audit = f"{version.rsplit('-', 1)[0]}-{AUDIT}"
+        """The version that replaces ``split`` of ``version``: the audit version, else the 12-09 enrollment fix."""
+        stem = version.rsplit("-", 1)[0]
         if dataset not in self.splits:
             self.splits[dataset] = {s["version"]: set(s["splits"])
                                     for s in yaml.safe_load((REPO / "catalog" / f"{dataset}.yaml").read_text())}
-        return audit if split in self.splits[dataset].get(audit, ()) else None
+        for candidate in (f"{stem}-{AUDIT}", f"{stem}-enroll-fix-20261209"):
+            if split in self.splits[dataset].get(candidate, ()):
+                return candidate
+        return None
 
     def record(self, dataset, version, split, rid):
         key = (dataset, version, split)
@@ -220,7 +229,7 @@ def declaration(old_spec, version, manifest, out):
         "audit": f"{rel}/state.json",
         "source": f"{DATASET_ID}@{old_spec['version']}，源样本换成 *-{AUDIT} 质检版本",
         "description": (
-            f"{DATASET_ID}@{old_spec['version']} 换上 12-10 质检修正后的 TS 样本：源版本里用到缺陷源数据的样本已在 "
+            f"{DATASET_ID}@{old_spec['version']} 换上 {AUDIT[-4:-2]}-{AUDIT[-2:]} 质检修正后的 TS 样本：源版本里用到缺陷源数据的样本已在 "
             f"*-{AUDIT} 重抽（同 ID），enroll-quiet 的注册已重混。逐条与质检版本比对："
             f"重抽的 {ch.get('redrawn', 0)} 条换成质检版本的样本，热词、偏置词表和 hotword_case 按 build_eval_set.py 重算"
             "（随机词用按记录 ID 播种的随机数，新句子先用同一模型与复核补标热词，见 hotword-labels-audit.jsonl）；"
@@ -236,12 +245,17 @@ def declaration(old_spec, version, manifest, out):
 
 
 def main():
+    global AUDIT
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--roots", type=Path, required=True)
     parser.add_argument("--labels", nargs="+", required=True, help="label files of the v1 builds")
     parser.add_argument("--new-labels", type=Path, required=True, help="label_hotwords.py output for new texts")
+    parser.add_argument("--audit", default=AUDIT, help="suffix of the audit versions (default %(default)s)")
+    parser.add_argument("--versions", nargs="+", metavar="OLD:NEW",
+                        default=[f"{old}:{new}" for old, new in VERSIONS])
     parser.add_argument("--no-register", action="store_true")
     args = parser.parse_args()
+    AUDIT = args.audit
     roots = json.loads(args.roots.read_text())
     data_root = Path(roots["aidc_data"]) / "datasets" / DATASET_ID
     labels, language = {}, {}
@@ -254,7 +268,7 @@ def main():
     specs = {s["version"]: s for s in yaml.safe_load((REPO / "catalog" / f"{DATASET_ID}.yaml").read_text())}
     sources = Sources(roots)
     declarations, report = [], {}
-    for old_version, version in VERSIONS:
+    for old_version, version in (v.split(":") for v in args.versions):
         out = data_root / "versions" / version
         if out.exists():
             raise FileExistsError(f"refusing to replace {out}")
