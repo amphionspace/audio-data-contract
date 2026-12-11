@@ -10,7 +10,7 @@
 
 - 合成样本带三个音频槽：`enrollment`、`mixture`、`target_direct`（直达声对齐的干声参考，与混合音同尺度）。真实样本只有前两个。
 - 合成源语句：中文 AISHELL-3、AISHELL-2 test（SE）、Emilia2-short / long；英文 VCTK、LibriSpeech test-clean、test-other（SE）、Emilia2-short / long。AISHELL-1 test、MagicData、KeSpeech、CS-Dialogue 英文筛选通过率 <30%，按方案弃用。
-- Emilia2 说话人来自训练数据，选定说话人与身份合并表随交付包提供，训练侧需排除。
+- 交付包在运行目录 `release/`（`README.md` 总表、`SHA256SUMS`、`speakers/` 测试说话人清单）。Emilia2 说话人来自训练数据，训练侧需按 `release/speakers/emilia2-episodes.tsv` 排除这些节目。
 - 英文真实部分有 16 个 AMI dev 窗口（记录 `labels.known_overlap`），AMI dev 会议出现在 b1/beta ASR 训练数据中。
 
 ## 流程（运行目录 `data/amphiondata/tse-benchmark-v3-20261211`）
@@ -28,3 +28,6 @@
 | 真实终选与注册劣化渲染 | `gen/real_build.py` |
 | 登记 | `gen/register_v3.py` |
 | 评测（对齐 LTR）、基线、抽听包 | `eval/evaluate_tse.py`、`gen/run_eval.sh`、`gen/run_baselines.sh`、`gen/listen_pack.py` |
+| 基线推理（LTR-STSE 560 ms、WeSep） | `baselines/run_ltr.py`、`baselines/run_wesep.py`（环境见 `baselines/README.md`） |
+| 基线结果表 | `gen/summarize.py` → `RESULTS.md` |
+| 质检报告、说话人清单 | `gen/qc_report.py` → `QC.md`；`gen/speaker_lists.py` → 运行目录 `release/speakers/` |
