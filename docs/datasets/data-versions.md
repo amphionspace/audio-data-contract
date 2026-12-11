@@ -3517,6 +3517,18 @@ A 线英文合成对话（Emilia2 短句拼接）
 - `emilia_yodas@tts-unified-v0.1`：音频编码字节存放在 Lance 表内；原始划分在 metadata_json.original_split，统一输出全部为 train。ASR 用 tts_lance.iter_asr_samples（tts-asr-rules/v1）读取，会排除原始 dev/test 等
 - 含派生版本（与源数据可能重叠）
 
+### emiliaduplex_compact
+
+合成全双工对话用户音轨（EmiliaDuplex）
+
+语言：de、en、es、fr、it、ja、ko、pt、ru、zh · 任务：full_duplex_dialogue
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [emiliaduplex_compact@hf-2886d4dd33b0](../../catalog/emiliaduplex_compact.yaml#L1) | 64,784.2 | 已登记 | 没有 |
+
+- `emiliaduplex_compact@hf-2886d4dd33b0`：AmphionLive 论文（arXiv 2612.13684）用来训练全双工 Thinker 的数据，是完整版 EmiliaDuplex 的精简版：只保留用户一侧的 16 kHz 单声道 MP3（32 kbps）， 没有助手音频。每行是一段会话，带用户和助手的逐轮文字（turns）、打字/贴图/工具事件（events），以及按 80 ms 帧对齐的训练时间线 （timeline_slots、training_timeline，含让话/抢话标签）。全部是合成语音：用户用 CosyVoice 3 随机音色、助手用 Qwen3-TTS 朗读 LLM 生成的脚本， 再排出停顿、打断、附和和背景噪声，不是真人对话。共 2,869,488 行、64,784 小时用户音频，分 default（可直接训练）、filtered_out（上游质检剔除）、 validation 三组。default 组 2,020,149 行、43,481 小时，全部 training_aligned 且 sampling_weight > 0；其中英文 32,875 小时、中文 8,606 小时， 另有德法西意日韩葡俄少量（合计约 2,000 小时，只在 delegation 和 tool_use 里）。训练用法照卡片：只取 timing_status 为 training_aligned 且 sampling_weight > 0 的行，用 compact_loader.py 还原训练样本。要助手音频（语音到语音、Talker、回声增强）需要完整立体声版 EmiliaDuplex（3.75 TB，需在 HF 申请）。 Apache 2.0；英文问答部分基于 FlexiSLM-Data，第三方素材按完整版卡片的条款
+
 ### eval_overlap
 
 评测隔离名单（标出不删）：英文榜单
