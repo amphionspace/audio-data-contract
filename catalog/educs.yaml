@@ -58,3 +58,99 @@
     integrity: verified
     integrity_method: sha256 per file from the ModelScope repo tree API
     local_scan_date: '2026-12-07'
+
+- schema_version: dataset-catalog/2.0
+  dataset_id: educs
+  version: train-label-v1-20261211
+  languages:
+    - zh
+    - en
+  tasks:
+    - asr
+    - code_switch_asr
+  aliases: []
+  derived_from: educs@modelscope-b6c52cbad94d
+  artifacts:
+    - name: preparation_state
+      kind: dataset-state
+      root_alias: educs
+      relative_path: versions/train-label-v1-20261211/state.json
+    - name: train-audio-index
+      kind: audio-index
+      root_alias: educs
+      relative_path: versions/train-label-v1-20261211/train-audio-index.jsonl.gz
+      expected_bytes: 5919403
+      sha256: 88236399a2678e3493d12ac126bc3ef65525a3e9c72531a229131edcd9e320a4
+      metadata:
+        record_count: 265676
+        description: cut_id → 版本目录 audio/<分片>/ 下每段原始 48 kHz 单声道 Ogg/Opus（从上游 parquet 原样取出，不重新编码）
+    - name: train-records
+      kind: audio-records
+      root_alias: educs
+      relative_path: versions/train-label-v1-20261211/records/train.jsonl.gz
+      expected_bytes: 42207015
+      sha256: d31ac95d4270c6718b70d9a43f48fe5f81e60108fa0d2a9bb9cc715595b841b2
+      metadata:
+        record_count: 265676
+    - name: segment_verdicts
+      kind: jsonl-metadata
+      root_alias: educs
+      relative_path: versions/train-label-v1-20261211/segment_verdicts.jsonl.gz
+      expected_bytes: 5747985
+      sha256: c7c57d86b68ace1873045b8c32a0b30cbad1823053ecdb23a5030b3744b0bb23
+      metadata:
+        description: 全部 306,055 段的去留（keep / drop_ipa / drop_disagree）和上游文本与 Qwen3-ASR、FireRedASR2-AED 的混合错误率 mq、mf
+    - name: train_stats
+      kind: json-metadata
+      root_alias: educs
+      relative_path: versions/train-label-v1-20261211/train-stats.json
+      expected_bytes: 436
+      sha256: a4655cb6d32b7fd2199264eeaa9af43eb1f77b7f60b66da66a3f80af103dfcb8
+      metadata:
+        description: 导出统计（按语种和是否夹英文的段数、小时数，筛选统计）
+    - name: train_exclude_records
+      kind: record-id-list
+      root_alias: educs
+      relative_path: versions/train-label-v1-20261211/exclude-records-eval-isolation.txt
+      expected_bytes: 378
+      sha256: 15790f725d9e5f361c64874afc4bb97287ac6e6d8b79ccd8f3bbaa25724a782b
+      metadata:
+        record_count: 9
+        description: 训练时的 exclude_records 名单（9 段）：按词包含英文 ≥13 词 6 段、中文 ≥20 字 3 段，见 provenance.eval_isolation
+    - name: record_index
+      kind: lance-record-index
+      root_alias: educs
+      relative_path: versions/train-label-v1-20261211/record_index/index.json
+      expected_bytes: 740
+      sha256: 6d4c9cae44e6ee035621aa1cb14647c498af605e70c9f05af8f8e9eec116455f
+      metadata:
+        snapshot_version: 13
+        rows: 265676
+        schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  splits:
+    train:
+      artifacts:
+        records:
+          - train-records
+        audio_index:
+          - train-audio-index
+        records_lance:
+          - record_index
+      statistics:
+        records: 265676
+        duration_hours: 1265.538
+        duration_basis: sum of record audio_slots durations
+      provenance:
+        training_use: train
+  provenance:
+    preparation_status: prepared
+    owner: mingdong
+    summary: EduCS 中英混说英语教学课的核对后标签
+    description: >-
+      EduCS Batch 1（网络英语教学课，老师用中文讲解英文单词、句子和读音；306,055 段 / 1,456.6 h，只有 train）逐段按音频核对上游文本。上游文本是 Gemini 生成后检查过的转写（不是人工），带标点。每段用 Qwen3-ASR-1.7B（自动判语种）转写，Qwen 对不上的再用 FireRedASR2-AED（中英都写，不会把中文讲解直接译成英文）。比较按字（中文）和词（英文）算混合错误率，两边先统一数字写法、去掉语气词、合并紧挨着的重复。规则：标签用上游文本；含国际音标或按音拼写的段丢（不能作训练文本）；上游与 Qwen 或 FireRed 任一 ≤10% 保留，否则丢。门槛在 1,015 段 / 4.86 h 试跑上定（按时长保留 88.2%，门槛 15 为 90.4%）；被丢的段读 8 段，上游对和模型对的都有，门槛不放宽。引擎输入按试跑方式用 ffmpeg 解成 16 kHz（直接送 48 kHz 会让 Qwen 判定在 3.8% 的试跑段上变化）。全量保留 265,676 段 / 1,265.5 h（按时长 86.9%）：含汉字 258,705 段 / 1,244.8 h（其中夹英文 220,564 段 / 1,095.0 h，metadata.code_switch），纯英文 6,971 段 / 20.7 h；丢音标 29,107 段 / 148.7 h，丢对不上 11,272 段 / 42.4 h。文本：含汉字的段 language 记 zh，繁转简，做规则 7（空格）、9（阿拉伯数字），句末补句号（以英文 . ? ! 结尾的不补，同 ASCEND）；不做规则 5（字母连写）：这里用空格隔开的大写字母是老师逐个字母拼单词（D A Y、B U I L D I N G，约 1.3% 的含汉字段），连写会读成单词本身，按上游原样保留。不含汉字的段 language 记 en，按规则 2 标点集合确定性规整，词不改。metadata 留上游 id、说话人、DNSMOS 和两个错误率。说话人只有 21 位网络英语老师（最多的一位约 175 h），多样性有限。音频是版本目录 audio/ 下每段原始 48 kHz Ogg/Opus。CC BY-NC 4.0，原始音视频版权归原权利人，README 写明仅用于学术交流、严禁商用。训练时用 train_exclude_records 排除 9 段（评测隔离）。
+    source: educs@modelscope-b6c52cbad94d
+    method: label = upstream Gemini text; drop IPA; keep when MER(upstream, Qwen3-ASR auto-LID) <= 10 or MER(upstream, FireRedASR2-AED) <= 10; else drop
+    training_exclusions: exclude_records exclude-records-eval-isolation.txt in this version directory (train_exclude_records, eval isolation)
+    eval_isolation: 同句规则（check_text.py，amphion-eval 内置评测集）0 段（eval-overlap/check_text-educs.log）。按词包含检查，中文（逐字，8–19 字的评测句整句出现，或 ≥20 字的评测句有连续 20 字相同）命中 923 处 / 920 段，其中 920 处是 8–12 字的讲课套话（“好我们接着往下看”“好那我们来看一下”“动词的ing形式”），多来自同为英语教学的 TALCS 测试集（496 处）和 NTUML2021（362 处），不排除；≥20 字 3 处 / 3 段是同一句拼写规则（“一个元音字母加一个辅音字母结尾的重读闭音节”），上下文各不相同，不是同一段音频，按惯例列入。英文（6–12 词整句出现，或 ≥13 词连续相同；参照另加 TED-LIUM、Earnings-21/22 整通文本）命中 265 处 / 259 段，其中 255 处是 6–12 词常用短句和谚语，不排除；≥13 词 10 处 / 6 段：勃朗宁的诗 How do I love thee 3 段（LibriSpeech test-clean 的书里有同一首诗）、乔布斯斯坦福演讲 3 段（GigaSpeech test 有同一演讲），按惯例列入（eval-overlap/contain-b4-educs-zh/、contain-b4-educs-en/）。两项合并为 train_exclude_records（9 段）。注册表里没有对应版本的 39 个评测条目读不到（contract-v1-20261113 版和 librispeechmix、librimix，同批测试集的 icefall 版已读）。
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/opensource-label-20261201
+    snapshot_date: '2026-12-11'
