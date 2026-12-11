@@ -2,6 +2,23 @@
 
 目标说话人提取（TSE）的评测集：输入混合音和注册音频，输出目标说话人的声音。由 ts-asr-benchmark 的生成器、说话人池和真实录音构建（Flow AF-630）。只用于评测，不进训练。
 
+## v3（2026-12-11，现行）
+
+**v1/v2 按声学环境（房间）分类，不符合需求，已由 v3 取代。** v3 按李煦 12-11 定稿方案（AF-630）从源语料重建：
+
+| 版本 | 内容 | 条数 |
+|---|---|---|
+| `v3-20261211` | 中文合成：`overlap_high`（重叠率 0.7–1.0）、`overlap_mid`（0.3–0.7）、`overlap_low`（0–0.3）、`turns`（轮次交替）4 类 × `clean`、`enroll_degraded`、`mixture_degraded`、`both_degraded` 4 种条件，每格 150，配对 | 2,400 |
+| `en-v3-20261211` | 英文合成，同上 | 2,400 |
+| `real-v3-20261211` | 中英真实轮次对话（会议远场 + Emilia2-dialog）× `original`、`enroll_degraded`，每格 150，无参考目标 | 600 |
+
+- 不做拒识：目标都在场，不含单人混合音。指标对齐 LTR（DNSMOS、NISQA、SpeechBERTScore、dWER、WER、SIM、静默段插入），不用 SI-SDR。
+- 合成：每人独立 U(−33, −25) LUFS、gpuRIR 几何混响、MUSAN / DNS5 / babble 噪声 SNR U(−5, 15) dB；参考为直达声对齐的干声；注册段是同一人另一条完整原句（≥5 s，不拼接）。
+- 源语句按 DNSMOS / NISQA / SIM / CER 门槛筛选，试跑后中文 NISQA 门槛调为 2.6；AISHELL-1、MagicData、KeSpeech、CS-Dialogue 英文通过率 <30% 弃用。
+- 构建协议、参数和与方案的差别见 `scripts/run_records/tse-benchmark-v3-20261211/PROTOCOL.md`，脚本在同目录。
+
+以下“分类”到“构建命令”各节描述的是 v1/v2。
+
 ## 分类
 
 每条样本按目标说话人所处的声学环境只归一类（`labels.group`，同 `labels.scene`）。前四个房间类的参数取自 RealSSA-Sim（Falcon，arXiv 2610.32749，表 11）；“近讲”是另加的，因为手机、耳麦近讲是我们数据和产品里最多的场景。

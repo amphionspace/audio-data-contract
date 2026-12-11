@@ -1,0 +1,30 @@
+# tse_benchmark v3（AF-630，2026-12-11）
+
+按李煦 12-11 定稿方案（`scheme-lixu-20261211.md`）从源语料重建的 TSE 评测集，取代按房间分类的 v1/v2。构建协议、参数、和方案不一样的地方及原因见 `PROTOCOL.md`。
+
+| 版本 | 内容 | 条数 |
+|---|---|---|
+| `tse_benchmark@v3-20261211` | 中文合成：大 / 中 / 小重叠、轮次交替 4 类 × 干净、注册劣化、混合劣化、双劣化 4 种条件（16 个划分） | 2,400 |
+| `tse_benchmark@en-v3-20261211` | 英文合成，同上 | 2,400 |
+| `tse_benchmark@real-v3-20261211` | 中英真实轮次对话 × 原始、注册劣化（4 个划分），无参考目标 | 600 |
+
+- 合成样本带三个音频槽：`enrollment`、`mixture`、`target_direct`（直达声对齐的干声参考，与混合音同尺度）。真实样本只有前两个。
+- 合成源语句：中文 AISHELL-3、AISHELL-2 test（SE）、Emilia2-short / long；英文 VCTK、LibriSpeech test-clean、test-other（SE）、Emilia2-short / long。AISHELL-1 test、MagicData、KeSpeech、CS-Dialogue 英文筛选通过率 <30%，按方案弃用。
+- Emilia2 说话人来自训练数据，选定说话人与身份合并表随交付包提供，训练侧需排除。
+- 英文真实部分有 16 个 AMI dev 窗口（记录 `labels.known_overlap`），AMI dev 会议出现在 b1/beta ASR 训练数据中。
+
+## 流程（运行目录 `data/amphiondata/tse-benchmark-v3-20261211`）
+
+| 步骤 | 脚本 |
+|---|---|
+| 源语料清单 | `sources/registered.py`、`emilia_short.py`、`emilia_long.py` |
+| 抽待筛语句、100 条/来源校准子集 | `gen/select_screen.py` |
+| SE + 打分（DNSMOS、NISQA、ASR、WeSpeaker） | `gen/run_screen.py` → `tools/se.py`、`tools/screen.py` |
+| 门槛、Emilia2 身份合并 | `gen/apply_screen.py`（`--nisqa-zh 2.6`） |
+| 语句特征（VAD、LUFS、注册裁静音） | `gen/prep_pool.py` |
+| 噪声池 | `gen/noise_pool.py` |
+| 合成：规划 → gpuRIR → 渲染 → 自检 | `gen/build.py`（`gen/run_full.sh`），种子 20261211 |
+| 真实窗口、注册候选、diarization、ASR 一致、漏音 | `real/*.py`、`real/*.sh` |
+| 真实终选与注册劣化渲染 | `gen/real_build.py` |
+| 登记 | `gen/register_v3.py` |
+| 评测（对齐 LTR）、基线、抽听包 | `eval/evaluate_tse.py`、`gen/run_eval.sh`、`gen/run_baselines.sh`、`gen/listen_pack.py` |
