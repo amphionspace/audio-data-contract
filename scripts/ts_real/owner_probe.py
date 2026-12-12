@@ -797,7 +797,7 @@ DESCRIPTION = (
     "机主模式串人探针（交付线任务 42）。客户机主模式串人目前只有一条真实录音能测（tdtech_badcase@v4-20261210:owner，65 秒，机主说 5 次短句，"
     "另一个人在机主的话之间和之后说长段；17 条是同一段录音配不同注册音），相邻存档点在 14/17、5/17、10/17 之间跳，分不开信号和波动。"
     "本版从不进任何训练的真实中文对话里切出同样结构的窗口：来源（labels.corpus）为 MagicData-RAMC dev/test 手机面对面对话"
-    "（有人也出现在 RAMC train 的录音保留，labels.train_split_speaker 为真）、MagicHub 普通话面对面对话 ASR-CCSC（30 段，2017–2018，非 RAMC）、"
+    "（有人也出现在 RAMC train 的录音保留，labels.train_split_speaker 为真）、MagicHub 普通话面对面对话 ASR-CCSC（30 段，2017–2019，非 RAMC）、"
     "MagicHub 多设备对话 ASR-MultiDeviCCSC 的安卓手机那一路（与两人近讲音轨核对时间轴，偏差超过 30 ms 的 7 段不用）、"
     "MagicHub 重口音普通话和中英混说对话（两人各用一部手机、互无串音，混合为两轨相加）、AliMeeting Test/Eval 与 AISHELL-4 test 远场通道 0。"
     "单靠 RAMC dev/test 只有 62 段录音，凑不到 300 个窗口。窗口由完整语句组成，40–70 秒；目标的“轮次”（中间没有别人语句的连续语句）"
