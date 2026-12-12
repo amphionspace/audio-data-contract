@@ -19,6 +19,9 @@ people's speech changes, so a model's leaks can be compared window by window. On
     what still does not fit is cut (with a fade) where the next kept stretch starts;
   - ``refill``: the original utterance itself, cut from the v1 mixture and processed like a take: the control
     that separates what the splicing does from what synthesis does;
+  - ``clone``: Fun-CosyVoice3-0.5B-2512 cloning the person's own voice (``tts_cosyvoice_worker.py``); the reference is
+    their longest replaced utterance in the window that overlaps nobody, of ``PROMPT`` s and ``PROMPT_MIN_CHARS``
+    characters if they have one, cut from the v1 mixture; fitted and picked like ``stock``'s takes;
 * both arms put every replaced utterance through one small-room RIR per person and window (``sim_rir_slr26``,
   medium rooms for the far-field meeting sources) and scale it to the original utterance's level over the bed.
 
@@ -26,13 +29,17 @@ people's speech changes, so a model's leaks can be compared window by window. On
 (``leak_segments.py`` typing), actual start and duration; the replaced ones also carry ``original_duration`` and,
 when it applies, ``tempo`` (speed-up), ``cut_s`` (seconds cut where kept speech starts) and ``tts_asr_ter``.
 
-  plan:      windows, kept / replaced utterances, slots, voices, RIRs -> <run>/plan.json, <run>/jobs-stock.jsonl
-  assemble:  mixtures, records and the catalog entry of the given arms
+  plan:        windows, kept / replaced utterances, slots, voices, RIRs -> <run>/plan.json, <run>/jobs-stock.jsonl
+  clone-plan:  clone references -> <run>/clone-prompts/, <run>/clone-references.json, <run>/jobs-clone.jsonl
+  assemble:    mixtures, records and the catalog entry of the given arms
 
     tts_qwen_worker.py calibrate --out RUN/calibrate
     owner_probe_tts.py plan --roots ROOTS --run RUN --embed-python PY --calibration RUN/calibrate
     tts_qwen_worker.py jobs --jobs RUN/jobs-stock.jsonl --out RUN/tts-stock [--seed N --out RUN/tts-stock-seedN]
     owner_probe_tts.py assemble --roots ROOTS --run RUN --arms refill stock --tts RUN/tts-stock ... --asr SCORES ...
+    owner_probe_tts.py clone-plan --roots ROOTS --run RUN
+    tts_cosyvoice_worker.py --repo COSYVOICE --jobs RUN/jobs-clone.jsonl --out RUN/tts-clone [--seed N ...]
+    owner_probe_tts.py assemble --roots ROOTS --run RUN --arms clone --tts RUN/tts-clone ... --asr SCORES ...
 """
 
 from __future__ import annotations
@@ -93,7 +100,11 @@ ARMS = {
               "text": "别人独说的话换成 Qwen3-TTS 自带音色的合成音"},
     "refill": {"model": None, "voice": "human",
                "text": "别人独说的话放回原句真人录音，处理（拼接、底噪、混响、音量）与合成版相同，是拼接本身的对照"},
+    "clone": {"model": "Fun-CosyVoice3-0.5B-2512", "voice": "tts",
+              "text": "别人独说的话换成 CosyVoice3 克隆这个人自己声音的合成音（参考音是他在本窗口里单独说的一句原声）"},
 }
+PROMPT = (3.0, 10.0)  # seconds of a clone reference
+PROMPT_MIN_CHARS = 8
 
 
 def norm(text):
@@ -322,6 +333,48 @@ def plan(args, roots):
     print("windows", len(out), "utterances", dict(summary), "jobs", len(jobs), flush=True)
 
 
+def reference(utts, st, speaker):
+    """Index of the speaker's clone reference: their longest replaced utterance that overlaps nobody, of ``PROMPT`` s
+    and ``PROMPT_MIN_CHARS`` characters; else their longest replaced one that overlaps nobody; else their longest."""
+    def alone(i):
+        s, e = span(utts[i])
+        return not any(j != i and s < b and e > a for j, (a, b) in enumerate(map(span, utts)))
+
+    mine = [i for i, k in st.items() if k == "replace" and utts[i]["speaker"] == speaker]
+    tiers = [[i for i in mine if alone(i) and PROMPT[0] <= utts[i]["duration"] <= PROMPT[1]
+              and len(norm(utts[i]["text"])) >= PROMPT_MIN_CHARS], [i for i in mine if alone(i)], mine]
+    return max(next(t for t in tiers if t), key=lambda i: utts[i]["duration"])
+
+
+def clone_plan(args, roots):
+    """Each replaced person's reference utterance (cut from the v1 mixture) and the clone arm's jobs."""
+    data_root = Path(roots[DATASET_ID])
+    index, records = read_v1(data_root)
+    windows = json.loads((args.run / "plan.json").read_text())
+    prompts = args.run / "clone-prompts"
+    prompts.mkdir(parents=True, exist_ok=True)
+    refs, jobs = {}, []
+    for r in records["owner-pos"]:
+        wid, utts = slot_cut(r, "mixture"), r["metadata"]["window_utts"]
+        w = windows[wid]
+        st, slots = {int(k): v for k, v in w["status"].items()}, {int(k): v for k, v in w["slots"].items()}
+        mix = audio(data_root, index, wid)
+        refs[wid] = {}
+        for spk in sorted({utts[i]["speaker"] for i, k in st.items() if k == "replace"}):
+            ref = reference(utts, st, spk)
+            s, e = span(utts[ref])
+            sf.write(prompts / f"{wid}-{ref:03d}.wav", mix[round(s * SR):round(e * SR)], SR, subtype="PCM_16")
+            refs[wid][spk] = ref
+        for i in sorted(slots):
+            ref = refs[wid][utts[i]["speaker"]]
+            jobs.append({"id": f"{wid}-{i:03d}", "text": utts[i]["text"], "prompt_wav": str(prompts / f"{wid}-{ref:03d}.wav"),
+                         "prompt_text": utts[ref]["text"], "slot": slots[i],
+                         "language": "Auto" if w["corpus"] == "codemix" else "Chinese"})
+    (args.run / "clone-references.json").write_text(json.dumps(refs, ensure_ascii=False, indent=1))
+    (args.run / "jobs-clone.jsonl").write_text("".join(json.dumps(j, ensure_ascii=False) + "\n" for j in jobs))
+    print("windows", len(refs), "references", sum(map(len, refs.values())), "jobs", len(jobs), flush=True)
+
+
 def take(arm, wid, i, mix, u, results):
     """The replacement's speech (before reverberation) and how it was fitted."""
     if arm == "refill":
@@ -465,6 +518,7 @@ def assemble(args, roots):
                 if best is None or (row["asr_ter"] is not None and row["asr_ter"] < best["asr_ter"]):
                     results[row["id"]] = row
     rir_cache, report = {}, {}
+    refs = json.loads((args.run / "clone-references.json").read_text()) if "clone" in args.arms else {}
     for arm in args.arms:
         out_dir = data_root / "source" / VERSION / "audio" / arm
         if out_dir.exists() or (data_root / "versions" / VERSION / f"audio-index-{arm}.jsonl.gz").exists():
@@ -503,7 +557,8 @@ def assemble(args, roots):
                     labels.update(other_labels(new_utts, w["target"], len(y) / SR))
                 metadata = {**r["metadata"], "window_utts": new_utts,
                             "tts": {"voices": w["voices"] if arm == "stock" else None, "genders": w["genders"],
-                                    "rir": {spk: rid for spk, (rid, _) in w["rir"].items()}}}
+                                    "rir": {spk: rid for spk, (rid, _) in w["rir"].items()},
+                                    **({"references": refs[wid]} if arm == "clone" else {})}}
                 new_split = f"{arm}-{split.removeprefix('owner-')}"
                 enroll = slot_cut(r, "enrollment")
                 index_rows.setdefault(enroll, {**index[enroll]})
@@ -581,14 +636,14 @@ DESCRIPTION = (
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=["plan", "assemble"])
+    parser.add_argument("command", choices=["plan", "clone-plan", "assemble"])
     parser.add_argument("--roots", type=Path, required=True)
     parser.add_argument("--catalog", type=Path, default=Path("/workspace/data/registry/catalog"))
     parser.add_argument("--run", type=Path, required=True, help="run directory: plan.json, jobs")
     parser.add_argument("--embed-python", type=Path, help="plan: Python with onnxruntime and torchaudio")
     parser.add_argument("--speaker-model", type=Path, default=Path(op.real.SPEAKER_MODEL))
     parser.add_argument("--calibration", type=Path, help="plan: tts_qwen_worker.py calibrate output")
-    parser.add_argument("--tts", type=Path, nargs="*", default=[], help="assemble: tts_qwen_worker.py jobs outputs (takes)")
+    parser.add_argument("--tts", type=Path, nargs="*", default=[], help="assemble: synthesis outputs (takes) of one TTS arm")
     parser.add_argument("--asr", type=Path, nargs="*", default=[], help="assemble: Qwen3-ASR scores of the takes (path, ter)")
     parser.add_argument("--arms", nargs="+", choices=sorted(ARMS), default=["stock", "refill"])
     parser.add_argument("--no-register", action="store_true")
@@ -596,6 +651,8 @@ def main():
     roots = json.loads(args.roots.read_text())
     if args.command == "plan":
         plan(args, roots)
+    elif args.command == "clone-plan":
+        clone_plan(args, roots)
     else:
         assemble(args, roots)
 

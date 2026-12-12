@@ -5388,6 +5388,27 @@
     sha256: 6b6b1201f5864945190695739866850002fe0d291355f6a6a3807914f8bdc6f5
     metadata:
       record_count: 54
+  - name: audio-index-clone
+    kind: audio-index
+    root_alias: ts_asr_real
+    relative_path: versions/ownerprobe-tts-v1-20261212/audio-index-clone.jsonl.gz
+    sha256: 2402c037be96dde16c0daa5d351c2aef712399bef675f161d4dc11d441941d9b
+    metadata:
+      record_count: 546
+  - name: clone-pos-records
+    kind: audio-records
+    root_alias: ts_asr_real
+    relative_path: versions/ownerprobe-tts-v1-20261212/records/clone-pos.jsonl.gz
+    sha256: 88da56c22514349fbd4ece13a1bf714fab76ebec2e8d39ebf0e98c893518209e
+    metadata:
+      record_count: 317
+  - name: clone-neg-records
+    kind: audio-records
+    root_alias: ts_asr_real
+    relative_path: versions/ownerprobe-tts-v1-20261212/records/clone-neg.jsonl.gz
+    sha256: 24d8b78a5feaa7904100fc8ea03c6f59970123a44d6d067273c4c1af4949902a
+    metadata:
+      record_count: 54
   splits:
     refill-pos:
       artifacts:
@@ -5481,21 +5502,68 @@
           ramc: 22
       provenance:
         description: 机主探针目标缺席，别人独说的话换成 Qwen3-TTS 自带音色的合成音；记录 id 与 v1 的 owner-neg 一一对应
+    clone-pos:
+      artifacts:
+        records:
+        - clone-pos-records
+        audio_index:
+        - audio-index-clone
+      task: ts_asr
+      statistics:
+        records: 317
+        duration_hours: 4.8932
+        duration_basis: Mixture duration
+        recordings: 156
+        by_corpus:
+          accent: 65
+          aishell4: 8
+          alimeeting: 30
+          alimeeting_eval: 11
+          codemix: 25
+          mdt: 29
+          mhconv: 25
+          ramc: 124
+      provenance:
+        description: 机主探针目标在场，别人独说的话换成 CosyVoice3 克隆这个人自己声音的合成音（参考音是他在本窗口里单独说的一句原声）；记录 id 与 v1 的 owner-pos 一一对应
+    clone-neg:
+      artifacts:
+        records:
+        - clone-neg-records
+        audio_index:
+        - audio-index-clone
+      task: ts_asr
+      statistics:
+        records: 54
+        duration_hours: 0.8304
+        duration_basis: Mixture duration
+        recordings: 50
+        by_corpus:
+          accent: 11
+          aishell4: 1
+          alimeeting: 5
+          alimeeting_eval: 2
+          codemix: 4
+          mdt: 5
+          mhconv: 4
+          ramc: 22
+      provenance:
+        description: 机主探针目标缺席，别人独说的话换成 CosyVoice3 克隆这个人自己声音的合成音（参考音是他在本窗口里单独说的一句原声）；记录 id 与 v1 的 owner-neg 一一对应
   provenance:
     summary: 目标说话人评测：机主模式串人探针的合成插话对照
     status: complete
     synthetic: partial
     description: ownerprobe-v1-20261212 的合成插话对照（任务 42 请求 2）：窗口、注册音、目标和记录 id 与 v1 一一对应，机主的话逐样本不变，只把别人单独说的话换掉。每组两份划分（<组>-pos 目标在场、<组>-neg 目标缺席，后者与前者共用同一混音）。stock 组：换成同文本的 Qwen3-TTS-12Hz-1.7B-CustomVoice 自带音色（每窗每人一种，按性别选，取与机主注册音 ECAPA 较远者），从原句起点放入，长于可用时长时最多加速 1.25 倍；refill 组：放回原句真人录音，处理相同，用来区分拼接本身和合成的影响。两组都加同一套小房间混响（sim_rir_slr26，会议远场来源用中房间），按原句电平对齐，其余部分用本窗口自身无人说话段的底噪填充。与机主重叠（0.2 s 内）、不到 2 个字、v1 标 excluded 的句子，以及与它们重叠的句子保留原声，数量见 labels.others_kept_*。window_utts 写实际起止和 audio（tts/refill/original）、kind_v1/kind（leak_segments.py
-      的分类）。克隆原说话人的 CosyVoice3 组随后追加为 clone-pos / clone-neg。
+      的分类）。clone 组（clone-pos / clone-neg）：换成 Fun-CosyVoice3-0.5B-2512 克隆本人声音的合成音，参考音是这个人在本窗口里单独说的一句原声（3–10 秒、≥8 字的里面取最长的，没有就取最长的一句），时长和挑选办法与 stock 组相同。
     sources:
     - ts_asr_real@ownerprobe-v1-20261212:owner-pos
     - ts_asr_real@ownerprobe-v1-20261212:owner-neg
     - sim_rir_slr26@legacy-20260804:all
     build:
       repo: https://github.com/amphionspace/audio-data-contract
-      commit: 368a47a687de63974e306724c380d520504d621b
+      commit: ea4b9acedb7206815705371ebd7afabe66c2e778
       script: scripts/ts_real/owner_probe_tts.py
-      command: tts_qwen_worker.py calibrate --out RUN/calibrate; owner_probe_tts.py plan --roots roots.json --run RUN --embed-python <python with onnxruntime and torchaudio> --calibration RUN/calibrate; tts_qwen_worker.py jobs --jobs RUN/jobs-stock.jsonl --out RUN/tts-stock（另对 Qwen3-ASR 回读错误率 >0.25 的 108 句以 --seed 1、--seed 2 各再合成一次）; owner_probe_tts.py assemble --roots roots.json --run RUN --arms refill stock --tts RUN/tts-stock RUN/tts-stock-seed1 RUN/tts-stock-seed2 --asr <三次合成的 Qwen3-ASR 回读分数>
+      command: tts_qwen_worker.py calibrate --out RUN/calibrate; owner_probe_tts.py plan --roots roots.json --run RUN --embed-python <python with onnxruntime and torchaudio> --calibration RUN/calibrate; tts_qwen_worker.py jobs --jobs RUN/jobs-stock.jsonl --out RUN/tts-stock（另对 Qwen3-ASR 回读错误率 >0.25 的 108 句以 --seed 1、--seed 2 各再合成一次）; owner_probe_tts.py assemble --roots roots.json --run RUN --arms refill stock --tts RUN/tts-stock RUN/tts-stock-seed1 RUN/tts-stock-seed2 --asr <三次合成的 Qwen3-ASR 回读分数>; owner_probe_tts.py
+        clone-plan --roots roots.json --run RUN; tts_cosyvoice_worker.py --repo <CosyVoice checkout> --jobs RUN/jobs-clone.jsonl --out RUN/tts-clone（6 个分片；回读错误率 >0.25 的 133 句以 --seed 1、--seed 2 各再合成一次）; owner_probe_tts.py assemble --roots roots.json --run RUN --arms clone --tts RUN/tts-clone RUN/tts-clone-seed1 RUN/tts-clone-seed2 --asr <三次合成的回读分数>
       seed: 20261212
       determinism: statistical
       qc: datasets/ts_asr_real/source/ownerprobe-tts-v1-20261212/report.json
