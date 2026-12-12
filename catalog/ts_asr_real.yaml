@@ -5231,3 +5231,110 @@
     description: ts_asr_real@filler-own-v1-20261208 去掉 29 个有问题的窗口（filler-v2 与 filler-own-v2 共用窗口，两边同时去掉），其余记录、ID 与音频不变（音频索引指向 filler-own-v1-20261208 的文件）。人工听审 54 个窗口后定的规则：听不到语气词（远场混合音频 Silero VAD 峰值 < 0.1 且 RMS < -53.5 dBFS；说话人耳麦里有，远场录不到）、有标注外的说话（Qwen3-ASR-1.7B 转写里有语气词以外的汉字；很小声的背景说话抓不到）、听审听不出；听过的窗口以人工判断为准。输入在 source/filler-v2-20261208/qc/，去掉的窗口与证据见 source/filler-v2-20261208/quarantine.jsonl，统计见 report.json。只用于评测，不进训练。生成脚本 scripts/ts_real/filler_screen.py。
     sources:
     - ts_asr_real@filler-own-v1-20261208
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_asr_real
+  version: ownerprobe-v1-20261212
+  languages:
+  - zh
+  tasks:
+  - ts_asr
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: ts_asr_real
+    relative_path: versions/ownerprobe-v1-20261212/audio-index.jsonl.gz
+    sha256: 4c5caa7c81ed02e2e291dacf3438cde6c0a640daf5f2fd67e16ee0ca55a6eb0b
+    metadata:
+      record_count: 546
+  - name: owner-pos-records
+    kind: audio-records
+    root_alias: ts_asr_real
+    relative_path: versions/ownerprobe-v1-20261212/records/owner-pos.jsonl.gz
+    sha256: 8e3265d1ab9933cbd15faf007683075555183321eda3859174ea05ca6ebe7cfc
+    metadata:
+      record_count: 317
+  - name: owner-neg-records
+    kind: audio-records
+    root_alias: ts_asr_real
+    relative_path: versions/ownerprobe-v1-20261212/records/owner-neg.jsonl.gz
+    sha256: 6c25f93c3344fac5f1c098380cfa04dcefb906bc677ae6ab3887bbd9585a4d3b
+    metadata:
+      record_count: 54
+  splits:
+    owner-pos:
+      artifacts:
+        records:
+        - owner-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 317
+        duration_hours: 4.8762
+        duration_basis: Mixture duration
+        recordings: 156
+        by_corpus:
+          accent: 65
+          aishell4: 8
+          alimeeting: 30
+          alimeeting_eval: 11
+          codemix: 25
+          mdt: 29
+          mhconv: 25
+          ramc: 124
+      provenance:
+        description: 机主模式串人探针，目标在场：注册取目标本人（部署规则），答案为目标在窗口内的话；来源见 labels.corpus
+    owner-neg:
+      artifacts:
+        records:
+        - owner-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 54
+        duration_hours: 0.8278
+        duration_basis: Mixture duration
+        recordings: 50
+        by_corpus:
+          accent: 11
+          aishell4: 1
+          alimeeting: 5
+          alimeeting_eval: 2
+          codemix: 4
+          mdt: 5
+          mhconv: 4
+          ramc: 22
+      provenance:
+        description: 机主模式串人探针，目标缺席：注册取同来源另一段录音里的人，答案为空；来源见 labels.corpus
+  provenance:
+    summary: 目标说话人评测：真实对话的机主模式串人探针
+    status: complete
+    synthetic: partial
+    description: 机主模式串人探针（交付线任务 42）。客户机主模式串人目前只有一条真实录音能测（tdtech_badcase@v4-20261210:owner，65 秒，机主说 5 次短句，另一个人在机主的话之间和之后说长段；17 条是同一段录音配不同注册音），相邻存档点在 14/17、5/17、10/17 之间跳，分不开信号和波动。本版从不进任何训练的真实中文对话里切出同样结构的窗口：来源（labels.corpus）为 MagicData-RAMC dev/test 手机面对面对话（有人也出现在 RAMC train 的录音保留，labels.train_split_speaker 为真）、MagicHub 普通话面对面对话 ASR-CCSC（30 段，2017–2019，非 RAMC）、MagicHub 多设备对话 ASR-MultiDeviCCSC 的安卓手机那一路（与两人近讲音轨核对时间轴，偏差超过 30 ms 的 7 段不用）、MagicHub 重口音普通话和中英混说对话（两人各用一部手机、互无串音，混合为两轨相加）、AliMeeting Test/Eval 与 AISHELL-4
+      test 远场通道 0。单靠 RAMC dev/test 只有 62 段录音，凑不到 300 个窗口。窗口由完整语句组成，40–70 秒；目标的“轮次”（中间没有别人语句的连续语句）至少 3 次实际说话 ≥1 秒、每次连停顿不超过 8 秒，说话不到 1 秒的短应答（嗯、对等）允许出现、计入答案（labels.target_backchannels）；目标每两次说话之间和最后一句之后都有别人不碰目标语音（前后 0.2 秒，与 leak_segments.py 相同）的独说；别人在目标语音之外的说话占窗口 ≥40%；目标最后一句之后有一段 ≥5 秒的他人连续说话（语句间隔 ≤0.5 秒算一段）；窗口里 2–3 人说话，目标的语句都听得清、转写完整；目标在窗口里的独说语音与本人在本录音其余部分的声纹，比与窗口里其他人的更像（labels.target_profile_own / target_profile_other），不满足的换同一录音的下一个候选窗口（RAMC 与 ASR-CCSC 两人共用一部手机，个别片段说话人标错或两人声音分不开）。注册按部署规则（meeting_segments.enroll，同训练计划的
+      pos_first）：目标在本录音最早一句可作注册的话（≥3 秒、他人重叠 ≤20%、前 5 秒他人 <0.3 秒）连同其后的干净语句存到 10 秒（客户端取 5 秒），须过声纹核对，不过换下一句；与注册片段相距不到 1 秒的窗口不用。RAMC 的最早一句常是采集员念的“爱数智慧语音采集”开头，labels.enroll_header 标出。每段录音最多 3 个互不重叠的窗口，目标在两人之间轮换。owner-neg：从每个来源的正样本窗口里随机抽约 15%，注册换成同来源另一段录音的人（说话人编号不同，且声纹与窗口内每个人的余弦 <0.5），答案为空。每条记录有 metadata.window_utts（speaker/start/duration/text）、metadata.target_speaker、labels.kind，以及目标句数 target_utts、轮次 target_turns、他人独说语句数 other_solo_utts 与时长 other_solo_s、目标最后一句之后的他人时长 other_after_s 和最长连续段 after_stretch_s、按 leak_segments.py
+      分类的他人语句数 leak_before/leak_between/leak_after/leak_overlap（≥4 字，即泄漏率的分母）、target_sim/impostor_sim/sim_margin（注册前 5 秒与窗口内各人独说的 ECAPA 余弦）。统计见 source/<版本>/report.json。生成脚本 scripts/ts_real/owner_probe.py。只用于评测，不进训练；MagicHub 与 MagicData 数据为 CC BY-NC-ND 4.0，仅内部评测使用。
+    sources:
+    - magicdata_ramc@icefall-20260908:dev
+    - magicdata_ramc@icefall-20260908:test
+    - magichub_zh_conversation@magichub-20211213:all
+    - magichub_zh_conversation_multidevice@magichub-20210813:all
+    - magichub_zh_heavy_accent_conversation@magichub-20220801:all
+    - magichub_zh_en_codemix_conversation@magichub-20220926:dev
+    - magichub_zh_en_codemix_conversation@magichub-20220926:test
+    - alimeeting_sdm@icefall-20260908:test
+    - alimeeting:Test_Ali_near
+    - alimeeting_sdm@icefall-20260908:dev
+    - alimeeting:Eval_Ali_near
+    - aishell4@icefall-20260908:test
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: acee27aea68b2af8bad58efa3b402c2b8df60158
+      script: scripts/ts_real/owner_probe.py
+      command: python scripts/ts_real/owner_probe.py --roots roots.json --embed-python <python with onnxruntime and torchaudio> --extract-dir <empty dir> --sources ramc mhconv mdt accent codemix alimeeting alimeeting_eval aishell4
+      seed: 20261212
+      determinism: statistical
+      qc: datasets/ts_asr_real/source/ownerprobe-v1-20261212/report.json
+      note: --extract-dir 是脚本解压 MagicHub 存档的位置；ECAPA 声纹在 CPU 上算，条数和 QC 统计可复现，余弦末位可能不同
+    eval_isolation: 同句检查对交付线训练配置（oal-clean-teacher runs/ts-overlap-20261119/configs 的 t32-ce-data-noctx-r7、t32-replay-data-r7、t39-ce-data-b4796、t41-ce-data-real、t41-ce-data-syn、t41-replay-data，共 156 个训练来源）：owner-pos 317 条整段答案 0 条重合；按单句比（窗口内所有人 ≥8 字的 3264 句）有 8 句与 WenetSpeech / Emilia 训练句相同，都是常用语（如“那你还有什么问题吗”），没有目标的话，不排除。这些配置只用 RAMC、AliMeeting、AISHELL-4 的 train 划分，MagicHub 对话集不在其中；RAMC dev 与 AliMeeting Eval 在其 validation 里（选存档点用）。
