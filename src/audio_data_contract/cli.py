@@ -38,6 +38,15 @@ def _parser() -> argparse.ArgumentParser:
     validate = commands.add_parser("validate-catalog")
     validate.add_argument("catalog")
 
+    provenance = commands.add_parser(
+        "provenance",
+        help="print where a version's audio, text and speakers come from and what it may be used for",
+    )
+    provenance.add_argument("catalog")
+    provenance.add_argument("dataset_id")
+    provenance.add_argument("version")
+    provenance.add_argument("--split")
+
     records = commands.add_parser("validate-records")
     records.add_argument("records")
 
@@ -201,8 +210,21 @@ def main(argv: list[str] | None = None) -> int:
 
         return run(args)
     if args.command == "validate-catalog":
+        from .provenance import load_undeclared, provenance_problems
+
         catalog = load_catalog(args.catalog)
-        print(json.dumps({"datasets": len(catalog)}, sort_keys=True))
+        problems = provenance_problems(catalog, load_undeclared(args.catalog))
+        result = {"datasets": len(catalog)}
+        if problems:
+            result.update(ok=False, problems=problems)
+        print(json.dumps(result, ensure_ascii=False, sort_keys=True))
+        return 1 if problems else 0
+    if args.command == "provenance":
+        from .provenance import provenance_of
+
+        catalog = load_catalog(args.catalog)
+        result = provenance_of(catalog, args.dataset_id, args.version, args.split)
+        print(json.dumps(result.to_dict(), ensure_ascii=False, sort_keys=True))
         return 0
     if args.command == "validate-records":
         count = sum(1 for _ in load_records(args.records))
@@ -262,10 +284,15 @@ def main(argv: list[str] | None = None) -> int:
         roots = load_roots(args.roots)
         spec = catalog.get(args.dataset_id, args.version)
         from .build import build_gaps, build_problems
+        from .provenance import load_undeclared, record_problems, spec_problems
         from .record_index import index_gaps
 
         problems = check_registration(spec, roots, sample=args.sample, seed=args.seed)
         problems += build_problems(spec)
+        provenance = spec_problems(
+            spec, catalog, undeclared=spec.key in load_undeclared(args.catalog)
+        )
+        problems += provenance or record_problems(catalog, spec, roots)
         warnings = index_gaps(spec)
         if args.require_record_index:
             problems, warnings = problems + warnings, []

@@ -341,13 +341,22 @@ def test_lhotse_gender_spellings_are_normalized(tmp_path):
                     tmp_path / "other", roots)
 
 
-def cli_setup(tmp_path):
+def cli_setup(tmp_path, declared=False):
     from audio_data_contract.declarations import write_declarations
 
     catalog = tmp_path / "catalog"
     catalog.mkdir()
     path = catalog / "demo.yaml"
-    write_declarations(path, [records_spec(tmp_path)])
+    spec = records_spec(tmp_path)
+    if declared:  # check-registration requires the source declaration (catalog/README.md 来源声明)
+        spec["provenance"] = {
+            "audio_construction": "real_recording",
+            "text_source": "unknown",
+            "speaker_source": "unknown",
+            "listening": {"status": "unknown"},
+            "allowed_uses": ["train"],
+        }
+    write_declarations(path, [spec])
     roots = tmp_path / "roots.json"
     roots.write_text(json.dumps({"data": str(tmp_path)}))
     return catalog, path, roots
@@ -361,7 +370,7 @@ def run_cli(capsys, *args):
 
 
 def test_cli_register_writes_catalog_and_check_warns_until_then(tmp_path, capsys):
-    catalog, path, roots = cli_setup(tmp_path)
+    catalog, path, roots = cli_setup(tmp_path, declared=True)
     check = ("check-registration", str(catalog), "demo", "v1", "--roots", str(roots))
     code, result = run_cli(capsys, *check)
     assert code == 0 and result["warnings"] and not result["problems"]

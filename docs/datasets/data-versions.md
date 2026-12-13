@@ -458,7 +458,7 @@ Emilia 英语野外语音（已清洗）
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
-| [hifitts@tts-unified-v0.1](../../catalog/tts_unified.yaml#L823) | 291.7 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/hifitts/`、`amphion-tts-data-1373259071:HiFiTTS/`（原始数据） |
+| [hifitts@tts-unified-v0.1](../../catalog/tts_unified.yaml#L830) | 291.7 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/hifitts/`、`amphion-tts-data-1373259071:HiFiTTS/`（原始数据） |
 
 - `hifitts@tts-unified-v0.1`：音频编码字节存放在 Lance 表内；原始划分在 metadata_json.original_split，统一输出全部为 train。ASR 用 tts_lance.iter_asr_samples（tts-asr-rules/v1）读取，会排除原始 dev/test 等
 
@@ -470,7 +470,7 @@ Emilia 英语野外语音（已清洗）
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
-| [hifitts2@tts-unified-v0.1](../../catalog/tts_unified.yaml#L870) | 35,932.7 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/hifitts2/` |
+| [hifitts2@tts-unified-v0.1](../../catalog/tts_unified.yaml#L877) | 35,932.7 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/hifitts2/` |
 
 - `hifitts2@tts-unified-v0.1`：音频编码字节存放在 Lance 表内；原始划分在 metadata_json.original_split，统一输出全部为 train。ASR 用 tts_lance.iter_asr_samples（tts-asr-rules/v1）读取，会排除原始 dev/test 等
 
@@ -573,7 +573,7 @@ LibriSpeech 外放录制的模拟会议
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
-| [libriheavy@tts-unified-v0.1](../../catalog/tts_unified.yaml#L936) | 51,044.7 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/libriheavy/` |
+| [libriheavy@tts-unified-v0.1](../../catalog/tts_unified.yaml#L943) | 51,044.7 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/libriheavy/` |
 
 - `libriheavy@tts-unified-v0.1`：音频编码字节存放在 Lance 表内；原始划分在 metadata_json.original_split，统一输出全部为 train。ASR 用 tts_lance.iter_asr_samples（tts-asr-rules/v1）读取，会排除原始 dev/test 等
 
@@ -669,7 +669,7 @@ LibriSpeechMix 官方 TS 测试
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
-| [libritts_r@tts-unified-v0.1](../../catalog/tts_unified.yaml#L980) | 583.1 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/libritts_r/`、`amphion-tts-data-1373259071:LibriTTS-R/`（原始数据） |
+| [libritts_r@tts-unified-v0.1](../../catalog/tts_unified.yaml#L987) | 583.1 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/libritts_r/`、`amphion-tts-data-1373259071:LibriTTS-R/`（原始数据） |
 
 - `libritts_r@tts-unified-v0.1`：音频编码字节存放在 Lance 表内；原始划分在 metadata_json.original_split，统一输出全部为 train。ASR 用 tts_lance.iter_asr_samples（tts-asr-rules/v1）读取，会排除原始 dev/test 等
 
@@ -681,7 +681,7 @@ LibriSpeechMix 官方 TS 测试
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
-| [ljspeech@tts-unified-v0.1](../../catalog/tts_unified.yaml#L1027) | 23.9 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/ljspeech/`、`amphion-tts-data-1373259071:LJSpeech/`（原始数据） |
+| [ljspeech@tts-unified-v0.1](../../catalog/tts_unified.yaml#L1034) | 23.9 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/ljspeech/`、`amphion-tts-data-1373259071:LJSpeech/`（原始数据） |
 
 - `ljspeech@tts-unified-v0.1`：音频编码字节存放在 Lance 表内；原始划分在 metadata_json.original_split，统一输出全部为 train。ASR 用 tts_lance.iter_asr_samples（tts-asr-rules/v1）读取，会排除原始 dev/test 等
 
@@ -812,7 +812,7 @@ LibriSpeechMix 官方 TS 测试
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
-| [nonverbaltts@tts-unified-v0.1](../../catalog/tts_unified.yaml#L1186) | 17.6 | 已登记 | 没有 |
+| [nonverbaltts@tts-unified-v0.1](../../catalog/tts_unified.yaml#L1193) | 17.6 | 已登记 | 没有 |
 
 - `nonverbaltts@tts-unified-v0.1`：音频编码字节存放在 Lance 表内；原始划分在 metadata_json.original_split，统一输出全部为 train。ASR 用 tts_lance.iter_asr_samples（tts-asr-rules/v1）读取，会排除原始 dev/test 等
 
@@ -1098,7 +1098,7 @@ URGENT 2024 官方验证集（加噪与干净）
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
-| [vctk@tts-unified-v0.1](../../catalog/tts_unified.yaml#L1438) | 82.7 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/vctk/`、`amphion-tts-data-1373259071:VCTK/`（原始数据） |
+| [vctk@tts-unified-v0.1](../../catalog/tts_unified.yaml#L1445) | 82.7 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/vctk/`、`amphion-tts-data-1373259071:VCTK/`（原始数据） |
 
 - `vctk@tts-unified-v0.1`：音频编码字节存放在 Lance 表内；原始划分在 metadata_json.original_split，统一输出全部为 train。ASR 用 tts_lance.iter_asr_samples（tts-asr-rules/v1）读取，会排除原始 dev/test 等
 
@@ -1776,7 +1776,7 @@ Emilia2 中文对话重排的重叠远场多人数据
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
-| [emilia_nv@tts-unified-v0.1](../../catalog/tts_unified.yaml#L399) | 573.4 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/emilia_nv/` |
+| [emilia_nv@tts-unified-v0.1](../../catalog/tts_unified.yaml#L406) | 573.4 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/emilia_nv/` |
 
 - `emilia_nv@tts-unified-v0.1`：音频编码字节存放在 Lance 表内；原始划分在 metadata_json.original_split，统一输出全部为 train。ASR 用 tts_lance.iter_asr_samples（tts-asr-rules/v1）读取，会排除原始 dev/test 等
 
@@ -2543,7 +2543,7 @@ MagicData-RAMC 对话切窗的按人转写数据
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
-| [police_scene_bench@external-v1-20261029](../../catalog/police_scene_bench.yaml#L1903) | 50.5 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/police_scene_bench/` |
+| [police_scene_bench@external-v1-20261029](../../catalog/police_scene_bench.yaml#L1910) | 50.5 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/police_scene_bench/` |
 | [police_scene_bench@v1-20261028](../../catalog/police_scene_bench.yaml#L1) | 70.7 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/police_scene_bench/` |
 
 - `police_scene_bench@external-v1-20261029`：police_scene_bench@v1-20261028 的对外版：安静、轻度、中度噪声的每个场景从 100 条中删去部分条目，使端侧 SDK 0.3.25（179M）与云侧 AmphionASR 1.7B 在这些场景都达到验收表「关键要求」（端侧通用/术语/号码 ≥98%、机主分开 ≥97%、重叠 ≥70%、热词命中 ≥97%、角色分离 ≤4 人 ≥92%；云侧通用/术语/号码与机主 ≥99%、角色分离 ≤4 人 ≥95%、5–8 人 ≥90%、上下文矫正转写 ≥97%）；重度噪声、极限恶劣两档不删减，保留全部 100 条，数字与原版相同。删去的条目按上述两个系统的识别结果挑选，所以本版数字偏乐观，不代表整体水平，内部评测仍用 v1-20261028。记录内容与 v1-20261028 逐条相同（只改音频引用的版本号），音频共用 v1-20261028 的文件；不含 TTS 听测材料。共 7651 条，选择脚本与逐条清单见本目录 README.md
@@ -2697,7 +2697,7 @@ RealMAN 远场中文转写训练数据
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
-| [smiip_nv@tts-unified-v0.1](../../catalog/tts_unified.yaml#L1245) | 33.1 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/smiip_nv/` |
+| [smiip_nv@tts-unified-v0.1](../../catalog/tts_unified.yaml#L1252) | 33.1 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/smiip_nv/` |
 
 - `smiip_nv@tts-unified-v0.1`：音频编码字节存放在 Lance 表内；原始划分在 metadata_json.original_split，统一输出全部为 train。ASR 用 tts_lance.iter_asr_samples（tts-asr-rules/v1）读取，会排除原始 dev/test 等
 
@@ -2819,7 +2819,7 @@ TAL 中文语音识别数据
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
-| [ts004@tts-unified-v0.1](../../catalog/tts_unified.yaml#L1401) | 1.4 | 已登记 | 没有 |
+| [ts004@tts-unified-v0.1](../../catalog/tts_unified.yaml#L1408) | 1.4 | 已登记 | 没有 |
 
 - `ts004@tts-unified-v0.1`：音频编码字节存放在 Lance 表内；原始划分在 metadata_json.original_split，统一输出全部为 train。ASR 用 tts_lance.iter_asr_samples（tts-asr-rules/v1）读取，会排除原始 dev/test 等
 
@@ -2972,7 +2972,7 @@ WenetSpeech 筛出的中文 TTS 语音
 |---|---:|---|---|
 | [wenetspeech4tts@icefall-20260908](../../catalog/icefall_runtime.yaml#L713) | 7,232.2 | 已登记 | 快照 20260914 |
 | [wenetspeech4tts@legacy-20260804](../../catalog/icefall_base.yaml#L586) | 7,232.2 | 已登记 | 快照 20260914 |
-| [wenetspeech4tts@tts-unified-v0.1](../../catalog/tts_unified.yaml#L1482) | 7,232.2 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/wenetspeech4tts/`、`amphion-tts-data-1373259071:WenetSpeech4TTS/`（原始数据） |
+| [wenetspeech4tts@tts-unified-v0.1](../../catalog/tts_unified.yaml#L1489) | 7,232.2 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/wenetspeech4tts/`、`amphion-tts-data-1373259071:WenetSpeech4TTS/`（原始数据） |
 | [wenetspeech4tts@legacy-20260804](../../catalog/icefall_base.yaml#L586) | 7,700.0 | [参考表](https://ccnuebbmik1f.feishu.cn/wiki/CEXFwEjPoi2bIukVjk9c5FdOn12?sheet=3d4d23) | 快照 20260914 |
 
 - `wenetspeech4tts@tts-unified-v0.1`：音频编码字节存放在 Lance 表内；原始划分在 metadata_json.original_split，统一输出全部为 train。ASR 用 tts_lance.iter_asr_samples（tts-asr-rules/v1）读取，会排除原始 dev/test 等
@@ -3510,7 +3510,7 @@ A 线英文合成对话（Emilia2 短句拼接）
 |---|---:|---|---|
 | [emilia_yodas@ja-train-v1-20261203](../../catalog/ja_train_v1.yaml#L247) | 286.4 | 已登记 | 没有 |
 | [emilia_yodas@ko-train-v1-20261203](../../catalog/ko_train_v1.yaml#L132) | 2,312.7 | 已登记 | 没有 |
-| [emilia_yodas@tts-unified-v0.1](../../catalog/tts_unified.yaml#L461) | 113,820.6 | 已登记 | `amphion-tts-data-1373259071:Emilia-YODAS/`（原始数据） |
+| [emilia_yodas@tts-unified-v0.1](../../catalog/tts_unified.yaml#L468) | 113,820.6 | 已登记 | `amphion-tts-data-1373259071:Emilia-YODAS/`（原始数据） |
 
 - `emilia_yodas@ja-train-v1-20261203`：Emilia-YODAS 日语训练版本：emilia_yodas@tts-unified-v0.1 中 language = 'ja' 的行，重采样为 16 kHz FLAC（scripts/build_emilia_ml.py），按视频以同一比例 0.2633 抽取。文本出自 YouTube 字幕，两个引擎都是独立核对。Qwen3-ASR-1.7B + whisper-large-v3 双引擎清洗（consensus-v9，2026-12-03 起），只用清洗通过的行。训练文本：清洗输入的原文（标点照原样），整理成书面形式但不改词：去掉零宽字符，句末没有 。？！…（及半角 ? ! .）时补「。」（句末的逗号类先去掉）（finalize_ml.written）。去掉与日语评测句相同的行（NFKC、小写、去掉标点符号和空格后整句相同；至少 6 个字，scripts/ml_eval_text.py）、评测说话人（CV dev/test）和含本语种文字、拉丁字母以外文字的行。清洗对超短句（reason too_short）不拿引擎核对，这里补一道：只留至少一个引擎与标注完全一致的（去掉 0 句）。去掉事件标注：括号里的笑声、掌声、音乐等词和 ♪ 从文本里删掉，只剩事件标注的行去掉；不带括号直接写出的笑声（ㅋㅋ、Ха-ха、hahaha 等）整行去掉（1 句）。保留 117,173 句 / 286.36 h（源 119,196 句 / 291.16 h）。custom.hotwords 是 Qwen3.8-27B 标的热词（amphiondata extract_hotword 提示词，12 句一批，不复核），按 NFKC 后去空格的子串在文本里出现才保留（49,975 句有），custom.hotword_labeling 记标注时的文本与模型原始抽取。评测隔离检查（open-audio-llm PR #175 规则，scripts/ml_eval_isolation.py）没有命中。多语种第一版（AF-302；用户 2026-12-03 确认全部来源都用，许可按原样登记）；规则、核对与质检见 run_dir README“收尾”与 finalize/ja/emilia_yodas.json
 - `emilia_yodas@ko-train-v1-20261203`：Emilia-YODAS 韩语训练版本：emilia_yodas@tts-unified-v0.1 中 language = 'ko' 的行，重采样为 16 kHz FLAC（scripts/build_emilia_ml.py），按视频以同一比例 0.326 抽取。文本出自 YouTube 字幕，两个引擎都是独立核对。Qwen3-ASR-1.7B + whisper-large-v3 双引擎清洗（consensus-v9，2026-12-03 起），只用清洗通过的行。训练文本：清洗输入的原文（标点照原样），整理成书面形式但不改词：去掉零宽字符，标点前不留空格，句末没有 . ? ! … 时补句号（finalize_ml.written）。去掉与韩语评测句相同的行（NFKC、小写、去掉标点符号和空格后整句相同；至少 3 个词，scripts/ml_eval_text.py）、评测说话人（CV dev/test，以及 Zeroth-Korean 全部说话人）和含本语种文字、拉丁字母以外文字的行。清洗对超短句（reason too_short）不拿引擎核对，这里补一道：只留至少一个引擎与标注完全一致的（去掉 0 句）。去掉事件标注：括号里的笑声、掌声、音乐等词和 ♪ 从文本里删掉，只剩事件标注的行去掉；不带括号直接写出的笑声（ㅋㅋ、Ха-ха、hahaha 等）整行去掉（97 句）。保留 895,248 句 / 2312.66 h（源 913,713 句 / 2357.6 h）。custom.hotwords 是 Qwen3.8-27B 标的热词（amphiondata extract_hotword 提示词，12 句一批，不复核），按 NFKC 后去空格的子串在文本里出现才保留（353,429 句有），custom.hotword_labeling 记标注时的文本与模型原始抽取。评测隔离（open-audio-llm PR #175 规则，scripts/ml_eval_isolation.py）命中 2 条，列入 train_exclude_records。多语种第一版（AF-302；用户 2026-12-03 确认全部来源都用，许可按原样登记）；规则、核对与质检见 run_dir README“收尾”与 finalize/ko/emilia_yodas.json
@@ -3573,7 +3573,7 @@ A 线英文合成对话（Emilia2 短句拼接）
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
-| [flexivoice@tts-unified-v0.1](../../catalog/tts_unified.yaml#L599) | 9,752.2 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/flexivoice/` |
+| [flexivoice@tts-unified-v0.1](../../catalog/tts_unified.yaml#L606) | 9,752.2 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/flexivoice/` |
 
 - `flexivoice@tts-unified-v0.1`：音频编码字节存放在 Lance 表内；原始划分在 metadata_json.original_split，统一输出全部为 train。ASR 用 tts_lance.iter_asr_samples（tts-asr-rules/v1）读取，会排除原始 dev/test 等
 
@@ -3585,7 +3585,7 @@ A 线英文合成对话（Emilia2 短句拼接）
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
-| [genshin_voice@tts-unified-v0.1](../../catalog/tts_unified.yaml#L731) | 1,039.7 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/genshin_voice/`、`amphion-tts-data-1373259071:genshin-voice/`（原始数据） |
+| [genshin_voice@tts-unified-v0.1](../../catalog/tts_unified.yaml#L738) | 1,039.7 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/genshin_voice/`、`amphion-tts-data-1373259071:genshin-voice/`（原始数据） |
 
 - `genshin_voice@tts-unified-v0.1`：音频编码字节存放在 Lance 表内；原始划分在 metadata_json.original_split，统一输出全部为 train。ASR 用 tts_lance.iter_asr_samples（tts-asr-rules/v1）读取，会排除原始 dev/test 等
 
@@ -3778,7 +3778,7 @@ TS 在线混合用的相近说话人查表
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
-| [mls_sidon@tts-unified-v0.1](../../catalog/tts_unified.yaml#L1071) | 50,834.3 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/mls_sidon/` |
+| [mls_sidon@tts-unified-v0.1](../../catalog/tts_unified.yaml#L1078) | 50,834.3 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/mls_sidon/` |
 
 - `mls_sidon@tts-unified-v0.1`：音频编码字节存放在 Lance 表内；原始划分在 metadata_json.original_split，统一输出全部为 train。ASR 用 tts_lance.iter_asr_samples（tts-asr-rules/v1）读取，会排除原始 dev/test 等
 
@@ -3836,7 +3836,7 @@ AISHELL-1、LibriSpeech 合成的多人对话
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
-| [nonverbalspeech38k@tts-unified-v0.1](../../catalog/tts_unified.yaml#L1123) | 130.6 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/nonverbalspeech38k/` |
+| [nonverbalspeech38k@tts-unified-v0.1](../../catalog/tts_unified.yaml#L1130) | 130.6 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/nonverbalspeech38k/` |
 
 - `nonverbalspeech38k@tts-unified-v0.1`：音频编码字节存放在 Lance 表内；原始划分在 metadata_json.original_split，统一输出全部为 train。ASR 用 tts_lance.iter_asr_samples（tts-asr-rules/v1）读取，会排除原始 dev/test 等
 
@@ -3879,8 +3879,8 @@ Open ASR 榜公开测试集的 HF 快照
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
-| [opendatalab_multilingual@ar-train-v1-20261128](../../catalog/ar_train_v1.yaml#L805) | 1,038.0 | 已登记 | 没有 |
-| [opendatalab_multilingual@ar-train-v1-20261128-hwconf-v1-20261207](../../catalog/ar_train_v1.yaml#L1560) | 382.7 | 已登记 | 没有 |
+| [opendatalab_multilingual@ar-train-v1-20261128](../../catalog/ar_train_v1.yaml#L811) | 1,038.0 | 已登记 | 没有 |
+| [opendatalab_multilingual@ar-train-v1-20261128-hwconf-v1-20261207](../../catalog/ar_train_v1.yaml#L1566) | 382.7 | 已登记 | 没有 |
 | [opendatalab_multilingual@computer-2-20261009](../../catalog/opendatalab_multilingual.yaml#L1) | 8,588.2 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/opendatalab_multilingual/`、`amphion-audio-backup-1373259071:computer-2/audio/`（原始数据）、`amphion-audio-backup-1373259071:opendatalab-multilingual/`（原始数据） |
 | [opendatalab_multilingual@th-train-v1-20261203](../../catalog/th_train_v1.yaml#L472) | 1,048.9 | 已登记 | 没有 |
 
@@ -3978,7 +3978,7 @@ Open ASR 榜公开测试集的 HF 快照
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
-| [starrail_voice@tts-unified-v0.1](../../catalog/tts_unified.yaml#L1307) | 692.6 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/starrail_voice/`、`amphion-tts-data-1373259071:starrail-voice/`（原始数据） |
+| [starrail_voice@tts-unified-v0.1](../../catalog/tts_unified.yaml#L1314) | 692.6 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/starrail_voice/`、`amphion-tts-data-1373259071:starrail-voice/`（原始数据） |
 
 - `starrail_voice@tts-unified-v0.1`：音频编码字节存放在 Lance 表内；原始划分在 metadata_json.original_split，统一输出全部为 train。ASR 用 tts_lance.iter_asr_samples（tts-asr-rules/v1）读取，会排除原始 dev/test 等
 
@@ -5159,7 +5159,7 @@ TSE 评测集：5 类声学环境，合成部分带干净目标
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
-| [wutheringwaves@tts-unified-v0.1](../../catalog/tts_unified.yaml#L1528) | 134.8 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/wutheringwaves/`、`amphion-tts-data-1373259071:WutheringWaves-2.2/`（原始数据） |
+| [wutheringwaves@tts-unified-v0.1](../../catalog/tts_unified.yaml#L1535) | 134.8 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/wutheringwaves/`、`amphion-tts-data-1373259071:WutheringWaves-2.2/`（原始数据） |
 
 - `wutheringwaves@tts-unified-v0.1`：音频编码字节存放在 Lance 表内；原始划分在 metadata_json.original_split，统一输出全部为 train。ASR 用 tts_lance.iter_asr_samples（tts-asr-rules/v1）读取，会排除原始 dev/test 等
 
@@ -5208,7 +5208,7 @@ YouTube 中英混说视频片段（YODAS 子集）
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
-| [zenless_voice@tts-unified-v0.1](../../catalog/tts_unified.yaml#L1620) | 554.4 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/zenless_voice/`、`amphion-tts-data-1373259071:zenless-voice/`（原始数据） |
+| [zenless_voice@tts-unified-v0.1](../../catalog/tts_unified.yaml#L1627) | 554.4 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/zenless_voice/`、`amphion-tts-data-1373259071:zenless-voice/`（原始数据） |
 
 - `zenless_voice@tts-unified-v0.1`：音频编码字节存放在 Lance 表内；原始划分在 metadata_json.original_split，统一输出全部为 train。ASR 用 tts_lance.iter_asr_samples（tts-asr-rules/v1）读取，会排除原始 dev/test 等
 
@@ -5324,7 +5324,7 @@ CV 24.0 阿拉伯语 dev/test
 |---|---:|---|---|
 | [common_voice_ar@ar-eval-v1-20261127](../../catalog/ar_eval_v1.yaml#L2) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_ar/` |
 | [common_voice_ar@ar-train-v1-20261128](../../catalog/ar_train_v1.yaml#L2) | 37.3 | 已登记 | 没有 |
-| [common_voice_ar@ar-train-v1-20261128-hwconf-v1-20261207](../../catalog/ar_train_v1.yaml#L1191) | 6.4 | 已登记 | 没有 |
+| [common_voice_ar@ar-train-v1-20261128-hwconf-v1-20261207](../../catalog/ar_train_v1.yaml#L1197) | 6.4 | 已登记 | 没有 |
 | [common_voice_ar@hf-8262c16bf297](../../catalog/multilingual_asr_sources.yaml#L336) | 60.3 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_ar/` |
 | [common_voice_ar@legacy](../../catalog/legacy_multilingual.yaml#L1) | 58.2 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_ar/` |
 
@@ -5664,7 +5664,7 @@ FLEURS 阿拉伯语 test
 |---|---:|---|---|
 | [fleurs_ar@ar-eval-v1-20261127](../../catalog/ar_eval_v1.yaml#L182) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/fleurs_ar/` |
 | [fleurs_ar@ar-train-v1-20261128](../../catalog/ar_train_v1.yaml#L114) | 6.0 | 已登记 | 没有 |
-| [fleurs_ar@ar-train-v1-20261128-hwconf-v1-20261207](../../catalog/ar_train_v1.yaml#L1317) | 2.8 | 已登记 | 没有 |
+| [fleurs_ar@ar-train-v1-20261128-hwconf-v1-20261207](../../catalog/ar_train_v1.yaml#L1323) | 2.8 | 已登记 | 没有 |
 | [fleurs_ar@hf-70bb2e84b976](../../catalog/multilingual_asr_sources.yaml#L273) | 1.3 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/fleurs_ar/` |
 | [fleurs_ar@legacy](../../catalog/legacy_multilingual.yaml#L71) | 8.2 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/fleurs_ar/` |
 
@@ -5873,7 +5873,7 @@ FLEURS 泰语朗读
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
-| [galgame@tts-unified-v0.1](../../catalog/tts_unified.yaml#L686) | 10,173.7 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/galgame/`、`amphion-tts-data-1373259071:Galgame-VisualNovel-Reupload/`（原始数据） |
+| [galgame@tts-unified-v0.1](../../catalog/tts_unified.yaml#L693) | 10,173.7 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/galgame/`、`amphion-tts-data-1373259071:Galgame-VisualNovel-Reupload/`（原始数据） |
 
 - `galgame@tts-unified-v0.1`：音频编码字节存放在 Lance 表内；原始划分在 metadata_json.original_split，统一输出全部为 train。ASR 用 tts_lance.iter_asr_samples（tts-asr-rules/v1）读取，会排除原始 dev/test 等
 
@@ -6185,8 +6185,8 @@ LibriVox 西语有声书
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
-| [masc@ar-train-lid-20261130](../../catalog/ar_train_v1.yaml#L1062) | 788.8 | 已登记 | 没有 |
-| [masc@ar-train-lid-20261130-hwconf-v1-20261207](../../catalog/ar_train_v1.yaml#L1695) | 123.4 | 已登记 | 没有 |
+| [masc@ar-train-lid-20261130](../../catalog/ar_train_v1.yaml#L1068) | 788.8 | 已登记 | 没有 |
+| [masc@ar-train-lid-20261130-hwconf-v1-20261207](../../catalog/ar_train_v1.yaml#L1701) | 123.4 | 已登记 | 没有 |
 | [masc@ar-train-v1-20261128](../../catalog/ar_train_v1.yaml#L552) | 795.5 | 已登记 | 没有 |
 | [masc@hf-cb7f1f0618bd](../../catalog/masc.yaml#L1) | 907.4 | 已登记 | 没有 |
 
@@ -6218,7 +6218,7 @@ MGB-2 半岛电视台广播 dev/test
 |---|---:|---|---|
 | [mgb2@ar-eval-v1-20261127](../../catalog/ar_eval_v1.yaml#L94) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/mgb2/` |
 | [mgb2@ar-train-v1-20261128](../../catalog/ar_train_v1.yaml#L208) | 914.1 | 已登记 | 没有 |
-| [mgb2@ar-train-v1-20261128-hwconf-v1-20261207](../../catalog/ar_train_v1.yaml#L1424) | 583.6 | 已登记 | 没有 |
+| [mgb2@ar-train-v1-20261128-hwconf-v1-20261207](../../catalog/ar_train_v1.yaml#L1430) | 583.6 | 已登记 | 没有 |
 | [mgb2@legacy](../../catalog/legacy_multilingual.yaml#L141) | 1,215.5 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/mgb2/` |
 
 - `mgb2@ar-eval-v1-20261127`：MGB-2 官方 dev / test 划分的 Lhotse 清单（mgb2@legacy 的同名划分，半岛电视台节目长录音按分段切出，以标准阿拉伯语为主，夹杂方言）。没有说话人编号。与 MGB-2 train 只有少量寒暄短句文本相同，数目记在版本目录 overlap.json，训练版本须去掉。只用于评测，不进训练
@@ -6584,8 +6584,8 @@ YouTube 多语语音阿拉伯语部分（YODAS）
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
-| [yodas_ar@ar-train-lid-20261130](../../catalog/ar_train_v1.yaml#L931) | 91.6 | 已登记 | 没有 |
-| [yodas_ar@ar-train-lid-20261130-hwconf-v1-20261207](../../catalog/ar_train_v1.yaml#L1819) | 20.6 | 已登记 | 没有 |
+| [yodas_ar@ar-train-lid-20261130](../../catalog/ar_train_v1.yaml#L937) | 91.6 | 已登记 | 没有 |
+| [yodas_ar@ar-train-lid-20261130-hwconf-v1-20261207](../../catalog/ar_train_v1.yaml#L1825) | 20.6 | 已登记 | 没有 |
 | [yodas_ar@ar-train-v1-20261128](../../catalog/ar_train_v1.yaml#L321) | 203.4 | 已登记 | 没有 |
 | [yodas_ar@ar-train-v1.1-20261128](../../catalog/ar_train_v1.yaml#L428) | 203.0 | 已登记 | 没有 |
 | [yodas_ar@legacy](../../catalog/legacy_multilingual.yaml#L211) | 289.7 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/yodas_ar/` |
