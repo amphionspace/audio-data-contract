@@ -5569,34 +5569,172 @@
       qc: datasets/ts_asr_real/source/ownerprobe-tts-v1-20261212/report.json
       note: TTS 在 GPU 上采样，重跑音频不逐位相同；--asr 是 Qwen3-ASR-1.7B（vLLM 转写接口）对每次合成的回读，记 path 与归一化后的字词错误率 ter，用来在多次合成里挑读得最准的一次
     eval_isolation: 答案文本与 ownerprobe-v1-20261212 逐条相同（窗口、目标、机主的话都不变，只换别人的话），沿用 v1 的同句检查：对交付线训练配置 156 个训练来源，owner-pos 317 条整段答案 0 条重合；窗口内 ≥8 字的句子有 8 句是常用语，没有目标的话，不排除。
-
-# 占位登记：机主模式串人探针的念稿插话对照（交付线任务 42 请求 3），2026-12-13 开始。构建中，进度见状态文件。
 - schema_version: dataset-catalog/2.0
   dataset_id: ts_asr_real
   version: ownerprobe-read-v1-20261213
   languages:
-    - zh
+  - zh
   tasks:
-    - ts_asr
-  aliases: []
+  - ts_asr
   artifacts:
-    - name: preparation_state
-      kind: dataset-state
-      root_alias: ts_asr_real
-      relative_path: versions/ownerprobe-read-v1-20261213/state.json
+  - name: audio-index-read
+    kind: audio-index
+    root_alias: ts_asr_real
+    relative_path: versions/ownerprobe-read-v1-20261213/audio-index-read.jsonl.gz
+    sha256: 4c9ad52feac73d968929996d7d449ecb44c1848e45d62e09039085f0be8fca8b
+    metadata:
+      record_count: 546
+  - name: read-pos-records
+    kind: audio-records
+    root_alias: ts_asr_real
+    relative_path: versions/ownerprobe-read-v1-20261213/records/read-pos.jsonl.gz
+    sha256: f7e546335bca37d8c0e43db854e5ed656df04bb7210cae68e37a0496b74dcf09
+    metadata:
+      record_count: 317
+  - name: read-neg-records
+    kind: audio-records
+    root_alias: ts_asr_real
+    relative_path: versions/ownerprobe-read-v1-20261213/records/read-neg.jsonl.gz
+    sha256: b180be551af64b6ea8b7034dbd5b29f6b501a985769cc0ecc2e4cc266921b273
+    metadata:
+      record_count: 54
+  - name: audio-index-readtpl
+    kind: audio-index
+    root_alias: ts_asr_real
+    relative_path: versions/ownerprobe-read-v1-20261213/audio-index-readtpl.jsonl.gz
+    sha256: 3946ec4eaa1897cc5f9787389f70daf5929920166173fb018f3db0130387c7a5
+    metadata:
+      record_count: 546
+  - name: readtpl-pos-records
+    kind: audio-records
+    root_alias: ts_asr_real
+    relative_path: versions/ownerprobe-read-v1-20261213/records/readtpl-pos.jsonl.gz
+    sha256: d63b35236e4c1af4d955cddde8b770ec2bc1629e8543278567d39bedc0741eda
+    metadata:
+      record_count: 317
+  - name: readtpl-neg-records
+    kind: audio-records
+    root_alias: ts_asr_real
+    relative_path: versions/ownerprobe-read-v1-20261213/records/readtpl-neg.jsonl.gz
+    sha256: 6d53ea8384d33bff92dfc18fd4377ff8187c7495aa47548daf50ffe563629c83
+    metadata:
+      record_count: 54
   splits:
     read-pos:
       artifacts:
-        preparation_state:
-          - preparation_state
+        records:
+        - read-pos-records
+        audio_index:
+        - audio-index-read
+      task: ts_asr
+      statistics:
+        records: 317
+        duration_hours: 4.8837
+        duration_basis: Mixture duration
+        recordings: 156
+        by_corpus:
+          accent: 65
+          aishell4: 8
+          alimeeting: 30
+          alimeeting_eval: 11
+          codemix: 25
+          mdt: 29
+          mhconv: 25
+          ramc: 124
       provenance:
-        preparation_status: building
+        description: 机主探针目标在场，别人单独说的话按段换成办公室多人朗读里真人念的工作汇报式整句，机主的话不变；记录 id 与 v1 的 owner-pos 一一对应
+    read-neg:
+      artifacts:
+        records:
+        - read-neg-records
+        audio_index:
+        - audio-index-read
+      task: ts_asr
+      statistics:
+        records: 54
+        duration_hours: 0.8292
+        duration_basis: Mixture duration
+        recordings: 50
+        by_corpus:
+          accent: 11
+          aishell4: 1
+          alimeeting: 5
+          alimeeting_eval: 2
+          codemix: 4
+          mdt: 5
+          mhconv: 4
+          ramc: 22
+      provenance:
+        description: 机主探针目标缺席，别人单独说的话按段换成办公室多人朗读里真人念的工作汇报式整句，机主的话不变；记录 id 与 v1 的 owner-neg 一一对应
+    readtpl-pos:
+      artifacts:
+        records:
+        - readtpl-pos-records
+        audio_index:
+        - audio-index-readtpl
+      task: ts_asr
+      statistics:
+        records: 317
+        duration_hours: 5.0596
+        duration_basis: Mixture duration
+        recordings: 156
+        by_corpus:
+          accent: 65
+          aishell4: 8
+          alimeeting: 30
+          alimeeting_eval: 11
+          codemix: 25
+          mdt: 29
+          mhconv: 25
+          ramc: 124
+      provenance:
+        description: 机主探针目标在场，别人单独说的话按段换成真人念稿；机主每次说话换成机主在同一录音里窗口外说的同一句话，和机主重叠的别人的话也换成念稿；记录 id 与 v1 的 owner-pos 一一对应
+    readtpl-neg:
+      artifacts:
+        records:
+        - readtpl-neg-records
+        audio_index:
+        - audio-index-readtpl
+      task: ts_asr
+      statistics:
+        records: 54
+        duration_hours: 0.8621
+        duration_basis: Mixture duration
+        recordings: 50
+        by_corpus:
+          accent: 11
+          aishell4: 1
+          alimeeting: 5
+          alimeeting_eval: 2
+          codemix: 4
+          mdt: 5
+          mhconv: 4
+          ramc: 22
+      provenance:
+        description: 机主探针目标缺席，别人单独说的话按段换成真人念稿；机主每次说话换成机主在同一录音里窗口外说的同一句话，和机主重叠的别人的话也换成念稿；记录 id 与 v1 的 owner-neg 一一对应
   provenance:
-    preparation_status: building
-    owner: mingdong
     summary: 目标说话人评测：机主模式串人探针的念稿插话对照
-    description: >-
-      在 ownerprobe-v1-20261212 的窗口上，沿用 ownerprobe-tts-v1-20261212 原声拼接组的流程，把别人单独说的话按段换成办公室多人朗读（office_group_reading）里真人念的工作汇报式整句（read-pos / read-neg）；
-      readtpl-pos / readtpl-neg 另把机主每次说话换成他在同一录音里窗口外说过的一句话（重复出现），和机主重叠的别人的话也换成念稿。记录 id 与 v1 一一对应，只用于评测。构建中。
-    source: ts_asr_real@ownerprobe-v1-20261212
-    run_dir: /workspace/workspace/mingdong/data/amphiondata/ts-owner-probe-read-20261213
+    status: complete
+    synthetic: partial
+    description: ownerprobe-v1-20261212 的念稿插话对照（任务 42 请求 3）：窗口、注册音和记录 id 与 v1 一一对应，拼接流程与 ownerprobe-tts-v1-20261212 的原声拼接组（refill）相同（同样的挖除范围、底噪、每人每窗的小房间混响和电平对齐），只换插话内容。每组两份划分（<组>-pos 目标在场、<组>-neg 目标缺席，后者与前者共用同一混音）。read 组：机主的话逐样本不变；别人连续单独说的一段话换成 office_group_reading（同事在办公室当面念的工作汇报式稿件，录音时多人同时念，每支麦克风里都串着别人的念稿声）里同一朗读人的整句，从原起点放入，总长接近原段、不超过到下一句话前的空隙，不变速、不截半句；放不下一整句的短段保留原声。朗读人按原说话人的性别选，与机主注册音的 ECAPA 相似度 <0.5，同窗两人不同。句子的平台转写经 Qwen3-ASR 回读核对（字词错误率 ≤0.1）。readtpl 组：在 read 组基础上，机主每次说话（≥1 s）换成机主在同一录音里窗口外单独说过的同一句话（电平对齐到机主在本窗口的原话），不到
+      1 s 的应答删除，答案为该句重复相应次数；与机主 0.2 s 内的别人的话（单声道里分不开）也换成念稿，放不下的删除；模板句放不下时其后内容整体后移（labels.shift_s）。window_utts 写实际起止和 audio（original / read / template）、kind_v1 / kind（leak_segments.py 的分类）。
+    sources:
+    - ts_asr_real@ownerprobe-v1-20261212:owner-pos
+    - ts_asr_real@ownerprobe-v1-20261212:owner-neg
+    - office_group_reading@ts-20261103:target_present
+    - sim_rir_slr26@legacy-20260804:all
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: a1d5317099602950827e15cc27e740ca25731c05
+      script: scripts/ts_real/owner_probe_read.py
+      command: owner_probe_read.py pool --roots roots.json --run RUN --embed-python <python with onnxruntime and torchaudio>;
+        Qwen3-ASR-1.7B（vLLM 转写接口）回读 RUN/pool/clips -> RUN/pool/asr.jsonl（id、hyp、归一化后字词错误率 ter）;
+        owner_probe_read.py plan --roots roots.json --run RUN --embed-python <同上> --extract-dir <ownerprobe-v1 的解压目录>;
+        owner_probe_read.py assemble --roots roots.json --run RUN --arms read readtpl
+      seed: 20261213
+      determinism: exact
+      qc: datasets/ts_asr_real/source/ownerprobe-read-v1-20261213/report.json
+      note: 给定 RUN/pool/asr.jsonl，选句、朗读人、底噪和混响都由种子决定，重跑逐位相同；Qwen3-ASR 回读只用来筛念稿句（ter ≤0.1），重新转写可能有个别句子进出
+    eval_isolation: read 组答案与 ownerprobe-v1-20261212 逐条相同，沿用 v1 的同句检查（对交付线训练配置 156 个训练来源，owner-pos 整段答案 0 条重合；窗口内
+      ≥8 字的句子有 8 句是常用语，没有目标的话）。新放进去的念稿句和 readtpl 的模板句（≥8 字，去重 1010 句）对同样 156 个训练来源逐句比对，0 句重合。念稿语料
+      office_group_reading 登记用途为流程校准与功能测试，不在训练配置里。
