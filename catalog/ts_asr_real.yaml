@@ -5569,3 +5569,34 @@
       qc: datasets/ts_asr_real/source/ownerprobe-tts-v1-20261212/report.json
       note: TTS 在 GPU 上采样，重跑音频不逐位相同；--asr 是 Qwen3-ASR-1.7B（vLLM 转写接口）对每次合成的回读，记 path 与归一化后的字词错误率 ter，用来在多次合成里挑读得最准的一次
     eval_isolation: 答案文本与 ownerprobe-v1-20261212 逐条相同（窗口、目标、机主的话都不变，只换别人的话），沿用 v1 的同句检查：对交付线训练配置 156 个训练来源，owner-pos 317 条整段答案 0 条重合；窗口内 ≥8 字的句子有 8 句是常用语，没有目标的话，不排除。
+
+# 占位登记：机主模式串人探针的念稿插话对照（交付线任务 42 请求 3），2026-12-13 开始。构建中，进度见状态文件。
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_asr_real
+  version: ownerprobe-read-v1-20261213
+  languages:
+    - zh
+  tasks:
+    - ts_asr
+  aliases: []
+  artifacts:
+    - name: preparation_state
+      kind: dataset-state
+      root_alias: ts_asr_real
+      relative_path: versions/ownerprobe-read-v1-20261213/state.json
+  splits:
+    read-pos:
+      artifacts:
+        preparation_state:
+          - preparation_state
+      provenance:
+        preparation_status: building
+  provenance:
+    preparation_status: building
+    owner: mingdong
+    summary: 目标说话人评测：机主模式串人探针的念稿插话对照
+    description: >-
+      在 ownerprobe-v1-20261212 的窗口上，沿用 ownerprobe-tts-v1-20261212 原声拼接组的流程，把别人单独说的话按段换成办公室多人朗读（office_group_reading）里真人念的工作汇报式整句（read-pos / read-neg）；
+      readtpl-pos / readtpl-neg 另把机主每次说话换成他在同一录音里窗口外说过的一句话（重复出现），和机主重叠的别人的话也换成念稿。记录 id 与 v1 一一对应，只用于评测。构建中。
+    source: ts_asr_real@ownerprobe-v1-20261212
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ts-owner-probe-read-20261213
