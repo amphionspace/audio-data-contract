@@ -134,7 +134,7 @@ def record(rid, split, cut_id, duration, utts, labels, extra_meta):
            "audio_slots": [{"name": "primary", "purpose": "primary",
                             "ref": {"cut_id": cut_id, "dataset_id": DATASET_ID, "duration": duration, "split": split,
                                     "version": VERSION}}],
-           "labels": {**labels, **window_labels(segs, duration), "annotation": "human"},
+           "labels": {**labels, **window_labels(segs, duration), "annotation": "human", "reference_kind": "human"},
            "metadata": {"segments": segs, "split": split, **extra_meta}}
     return AudioRecord.from_dict(rec).to_dict()
 
