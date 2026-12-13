@@ -53,8 +53,6 @@ aishell4@asr-20261014-punc-20261102-final-v1-20261120
 aishell4@asr-20261014-punc-20261102-final-v2-20261123
 aishell4@asr-20261014-punc-20261102-final-v4-20261127
 aishell4@diarization-benchmark-v1-20261021
-aishell4@icefall-20260908
-aishell4@legacy-20260804
 aishell4@punc-teacher-v1-20261029
 aishell4@punc-written-v1-20261029
 aishell4@teacher-review-v1-20261010
@@ -107,7 +105,6 @@ alimeeting_sdm@asr-20261014
 alimeeting_sdm@asr-20261014-punc-20261102
 alimeeting_sdm@asr-20261014-punc-20261102-final-v1-20261120
 alimeeting_sdm@asr-20261014-punc-20261102-final-v4-20261127
-alimeeting_sdm@icefall-20260908
 alimeeting_sdm@punc-gold-v1-20261029
 alimeeting_sdm@punc-teacher-v1-20261029
 alimeeting_sdm@punc-written-v1-20261029
@@ -736,8 +733,6 @@ magicdata_ramc@clean-dual-pass-20261027
 magicdata_ramc@clean-dual-qwen-moss-v1-20261008
 magicdata_ramc@diarization-benchmark-v1-20261021
 magicdata_ramc@gap-labels-v1-20261009
-magicdata_ramc@icefall-20260908
-magicdata_ramc@legacy-20260804
 magicdata_ramc@listening-review-v1-20261027
 magicdata_ramc@punc-gold-v1-20261029
 magicdata_ramc@punc-teacher-v1-20261029
@@ -793,11 +788,7 @@ magichub_th_read@magichub-20210319
 magichub_tianjin_dialect_conversation@magichub-20211111
 magichub_wu_accent_mandarin_conversation@magichub-20210709
 magichub_wuhan_dialect_read@magichub-20210709
-magichub_zh_conversation@magichub-20211213
-magichub_zh_conversation_multidevice@magichub-20210813
 magichub_zh_emotional_read@magichub-20250919
-magichub_zh_en_codemix_conversation@magichub-20220926
-magichub_zh_heavy_accent_conversation@magichub-20220801
 magichub_zh_interview_conversation@magichub-20220825
 magichub_zh_read_in_vehicle@magichub-20210421
 magichub_zh_read_in_vehicle_2@magichub-20210910
@@ -1236,10 +1227,6 @@ ts_asr_real@meeting-v3-20261117
 ts_asr_real@meeting-v4-20261125
 ts_asr_real@meeting-v5-20261125
 ts_asr_real@overlap-v1-20261017
-ts_asr_real@ownerprobe-allspk-v1-20261213
-ts_asr_real@ownerprobe-read-v1-20261213
-ts_asr_real@ownerprobe-tts-v1-20261212
-ts_asr_real@ownerprobe-v1-20261212
 ts_asr_real@v1-20261013
 ts_asr_real@v2-20261013
 ts_asr_real@v3-20261022

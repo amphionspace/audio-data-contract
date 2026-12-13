@@ -639,7 +639,7 @@ def main():
             opener_speaker = min(utts)[2]
             opener = f"{name}:{opener_speaker}"
             base_labels = {
-                "group": "ownerprobe", "corpus": name, "recording": rid, "annotation": "human",
+                "group": "ownerprobe", "corpus": name, "recording": rid, "annotation": "human", "reference_kind": "human",
                 "window_id": wid, "window_start_s": round(lo, 3), "duration_s": round(hi - lo, 3),
                 "speakers_in_window": len({u[2] for u in utts}),
                 "mixture_rms_dbfs": round(float(20 * np.log10(np.sqrt(np.mean(mix ** 2)) + 1e-9)), 2),

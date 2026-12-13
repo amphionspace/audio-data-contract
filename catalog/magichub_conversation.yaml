@@ -66,6 +66,13 @@
         sample_formats:
           1ch/16000Hz/PCM_16: 18
   provenance:
+    # 来源声明：MagicHub 中英混说双人自然对话（两人各一轨），发布方人工转写，说话人用语料标注；我们没有听审记录。
+    # 许可 CC BY-NC-ND 4.0，目前只作评测来源，只写 model_selection（2026-12-13 用户确定）。
+    audio_construction: real_conversation
+    text_source: human
+    speaker_source: corpus_labels
+    listening: {status: unknown}
+    allowed_uses: [model_selection]
     summary: 中英混说双人自然对话分轨（MagicHub）
     source: MagicHub
     source_id: dev-set-of-chinese-english-code-mixing-conversational-speech-corpus,chinese-english-code-mixing-conversational-speech-corpus
@@ -128,6 +135,13 @@
         sample_formats:
           1ch/16000Hz/PCM_16: 138
   provenance:
+    # 来源声明：MagicHub 重口音普通话双人对话（两人各一轨），发布方人工转写，说话人用语料标注；我们没有听审记录。
+    # 许可 CC BY-NC-ND 4.0，目前只作评测来源，只写 model_selection（2026-12-13 用户确定）。
+    audio_construction: real_conversation
+    text_source: human
+    speaker_source: corpus_labels
+    listening: {status: unknown}
+    allowed_uses: [model_selection]
     summary: 重口音普通话双人对话分轨（MagicHub）
     source: MagicHub
     source_id: mandarin-heavy-accent-conversational-speech-corpus
@@ -190,6 +204,13 @@
           1ch/16000Hz/PCM_16: 300
           2ch/16000Hz/PCM_16: 60
   provenance:
+    # 来源声明：MagicHub 普通话话题对话多设备同录，发布方人工转写，说话人用语料标注；我们没有听审记录。
+    # 许可 CC BY-NC-ND 4.0，目前只作评测来源，只写 model_selection（2026-12-13 用户确定）。
+    audio_construction: real_conversation
+    text_source: human
+    speaker_source: corpus_labels
+    listening: {status: unknown}
+    allowed_uses: [model_selection]
     summary: 普通话话题对话六路多设备同录（MagicHub）
     source: MagicHub
     source_id: mandarin-chinese-conversational-speech-corpus-mutiple-devices
@@ -419,6 +440,13 @@
         sample_formats:
           1ch/16000Hz/PCM_16: 30
   provenance:
+    # 来源声明：MagicHub 普通话面对面对话，发布方人工转写，说话人用语料标注；我们没有听审记录。
+    # 许可 CC BY-NC-ND 4.0，目前只作评测来源，只写 model_selection（2026-12-13 用户确定）。
+    audio_construction: real_conversation
+    text_source: human
+    speaker_source: corpus_labels
+    listening: {status: unknown}
+    allowed_uses: [model_selection]
     summary: 普通话面对面对话（MagicHub）
     source: MagicHub
     source_id: mandarin-chinese-conversational-speech-corpus

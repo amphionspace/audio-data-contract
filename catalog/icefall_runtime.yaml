@@ -1268,6 +1268,12 @@
           duration_hours: 12.111290916666666
           duration_basis: 'sum of supervisions durations; overlapping segments may count speech more than once; sources: legacy_asr:LHOTSE/data_aishell4/data/manifests/aishell4_supervisions_test.jsonl.gz'
     provenance:
+      # 来源声明：同 aishell4@legacy-20260804（icefall 清单），真实会议、发布方人工转写、语料说话人标注。
+      audio_construction: real_conversation
+      text_source: human
+      speaker_source: corpus_labels
+      listening: {status: unknown}
+      allowed_uses: [train, model_selection]
       source: icefall runtime manifest snapshot
       snapshot_date: '2026-09-08'
   - schema_version: dataset-catalog/2.0
@@ -1496,6 +1502,12 @@
           duration_hours: 17.05525527777777
           duration_basis: 'sum of supervisions durations; overlapping segments may count speech more than once; sources: multilingual:zh/magicdata_ramc/data/manifests/magicdata_ramc_supervisions_test.jsonl.gz'
     provenance:
+      # 来源声明：同 magicdata_ramc@legacy-20260804（icefall 清单），真实对话、发布方人工转写、语料说话人标注。
+      audio_construction: real_conversation
+      text_source: human
+      speaker_source: corpus_labels
+      listening: {status: unknown}
+      allowed_uses: [train, model_selection]
       source: icefall runtime manifest snapshot
       snapshot_date: '2026-09-08'
   - schema_version: dataset-catalog/2.0
@@ -2903,6 +2915,12 @@
           num_recordings: 20
           num_supervisions: 16358
     provenance:
+      # 来源声明：AliMeeting 真实会议的远场录音，发布方人工转写，说话人用语料标注；我们没有听审记录。
+      audio_construction: real_conversation
+      text_source: human
+      speaker_source: corpus_labels
+      listening: {status: unknown}
+      allowed_uses: [train, model_selection]
       source: icefall runtime manifest snapshot
       snapshot_date: '2026-09-08'
       preparation_status: ready
