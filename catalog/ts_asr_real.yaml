@@ -5739,33 +5739,148 @@
       ≥8 字的句子有 8 句是常用语，没有目标的话）。新放进去的念稿句和 readtpl 的模板句（≥8 字，去重 1010 句）对同样 156 个训练来源逐句比对，0 句重合。念稿语料
       office_group_reading 登记用途为流程校准与功能测试，不在训练配置里。
 
-# 占位登记：真实对话的全转普通识别评测（交付线任务 42 请求 4），2026-12-13 开始。构建中，进度见状态文件。
 - schema_version: dataset-catalog/2.0
   dataset_id: ts_asr_real
   version: ownerprobe-allspk-v1-20261213
   languages:
-    - zh
+  - zh
   tasks:
-    - asr
-  aliases: []
+  - asr
   artifacts:
-    - name: preparation_state
-      kind: dataset-state
-      root_alias: ts_asr_real
-      relative_path: versions/ownerprobe-allspk-v1-20261213/state.json
+  - name: audio-index
+    kind: audio-index
+    root_alias: ts_asr_real
+    relative_path: versions/ownerprobe-allspk-v1-20261213/audio-index.jsonl.gz
+    sha256: 3e67ffe666b217eb60855968e54c765b8c8fdae6a07d0ec87284ee725c4951d8
+    metadata:
+      record_count: 544
+  - name: allspk-clear-records
+    kind: audio-records
+    root_alias: ts_asr_real
+    relative_path: versions/ownerprobe-allspk-v1-20261213/records/allspk-clear.jsonl.gz
+    sha256: 1d5de687b20287078da8482ab85c0370ba56c4055345ecd6640ef8da47051d76
+    metadata:
+      record_count: 253
+  - name: allspk-unclear-records
+    kind: audio-records
+    root_alias: ts_asr_real
+    relative_path: versions/ownerprobe-allspk-v1-20261213/records/allspk-unclear.jsonl.gz
+    sha256: 504f5a0f318539c74195fd48eae47f8c8172eb63964fc09af372a146b3d064b9
+    metadata:
+      record_count: 64
+  - name: longopen-records
+    kind: audio-records
+    root_alias: ts_asr_real
+    relative_path: versions/ownerprobe-allspk-v1-20261213/records/longopen.jsonl.gz
+    sha256: 35674768f8e43f7d7bf78d5a857fc33ab642aebb0761dd516052bf4fed552bb7
+    metadata:
+      record_count: 227
   splits:
     allspk-clear:
       artifacts:
-        preparation_state:
-          - preparation_state
+        records:
+        - allspk-clear-records
+        audio_index:
+        - audio-index
+      task: asr
+      statistics:
+        records: 253
+        duration_hours: 3.8978
+        duration_basis: Window duration
+        recordings: 126
+        by_corpus:
+          accent: 48
+          aishell4: 8
+          alimeeting: 30
+          alimeeting_eval: 11
+          codemix: 10
+          mdt: 15
+          mhconv: 7
+          ramc: 124
+        by_opening:
+          0-3s: 85
+          3-6s: 100
+          6-10s: 49
+          '>=10s': 19
       provenance:
-        preparation_status: building
+        description: ownerprobe-v1 owner-pos 里没有不清楚句子的窗口，混音不变，答案为所有人的话；记录 allspk:NNNN 对应 v1 的 owner-pos:NNNN
+    allspk-unclear:
+      artifacts:
+        records:
+        - allspk-unclear-records
+        audio_index:
+        - audio-index
+      task: asr
+      statistics:
+        records: 64
+        duration_hours: 0.9784
+        duration_basis: Window duration
+        recordings: 51
+        by_corpus:
+          accent: 17
+          codemix: 15
+          mdt: 14
+          mhconv: 18
+        by_opening:
+          0-3s: 31
+          3-6s: 20
+          6-10s: 8
+          '>=10s': 5
+      provenance:
+        description: ownerprobe-v1 owner-pos 里含不清楚句子（v1 标 excluded，转写缺字）的窗口，全转时这些位置会多出插入错误，可整体排除；记录 id 规则同上
+    longopen:
+      artifacts:
+        records:
+        - longopen-records
+        audio_index:
+        - audio-index
+      task: asr
+      statistics:
+        records: 227
+        duration_hours: 3.4014
+        duration_basis: Window duration
+        recordings: 227
+        by_corpus:
+          accent: 35
+          aishell4: 20
+          alimeeting: 13
+          alimeeting_eval: 7
+          codemix: 21
+          mdt: 43
+          mhconv: 26
+          ramc: 62
+        by_opening:
+          '>=10s': 227
+      provenance:
+        description: 同来源每段录音补一个窗口：第一个人先单独说 ≥10 s 后才有别人开口，不与 v1 窗口重叠，无不清楚句子
   provenance:
-    preparation_status: building
-    owner: mingdong
     summary: 普通识别评测：真实对话全转，查后开口的人是否被丢
-    description: >-
-      在 ownerprobe-v1-20261212 的 317 个窗口上（混音不变，无注册音），答案换成窗口内所有人的话按开始时间拼接，逐句标说话人、起止、是否后开口、是否重叠和不清楚；
-      另从同来源每段录音补一个“第一个人先单独说 ≥10 秒”的窗口。用来查普通识别会不会丢掉后开口的人，只用于评测。构建中。
-    source: ts_asr_real@ownerprobe-v1-20261212
-    run_dir: /workspace/workspace/mingdong/data/amphiondata/ts-owner-probe-allspk-20261213
+    status: complete
+    synthetic: partial
+    description: 交付线任务 42 请求 4：真实对话上的“全转”普通识别评测（task asr，无注册音），用来查普通识别会不会丢掉后开口的人。答案为窗口内所有人的话按开始时间拼接（人工标注）。allspk-clear / allspk-unclear：ownerprobe-v1-20261212 的 317 个正样本窗口，混音与 v1 相同（音频索引指向 v1 的文件），按窗口里有没有 v1 标 excluded 的不清楚句子分开。longopen：同来源（RAMC dev/test、MagicHub 四个对话集、AliMeeting Test/Eval 和 AISHELL-4 test 远场通道 0）每段录音补一个按 v1 方法切的完整窗口（40–70 s，2–3 人），要求第一个人先单独说 ≥10 s 后才有别人开口、后开口的人至少 10 个字，不与 v1 窗口重叠。metadata.segments 每句写说话人、起止、文本、speaker_order（窗口里第几个开口）、later_speaker、overlap_s 和 excluded；labels 写 opening_s（第二个人开口前的秒数）和
+      opening_bin（scene_opening_report.py 的分档）、later_utts / later_chars、overlap_s / has_overlap。
+    sources:
+    - ts_asr_real@ownerprobe-v1-20261212:owner-pos
+    - magicdata_ramc@icefall-20260908:dev
+    - magicdata_ramc@icefall-20260908:test
+    - magichub_zh_conversation@magichub-20211213:all
+    - magichub_zh_conversation_multidevice@magichub-20210813:all
+    - magichub_zh_heavy_accent_conversation@magichub-20220801:all
+    - magichub_zh_en_codemix_conversation@magichub-20220926:dev
+    - magichub_zh_en_codemix_conversation@magichub-20220926:test
+    - alimeeting_sdm@icefall-20260908:test
+    - alimeeting:Test_Ali_near
+    - alimeeting_sdm@icefall-20260908:dev
+    - alimeeting:Eval_Ali_near
+    - aishell4@icefall-20260908:test
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: 4bef214ddb17d7568fdbea7fb59e5961d9c604bb
+      script: scripts/ts_real/owner_probe_allspk.py
+      command: owner_probe_allspk.py --roots roots.json --extract-dir <ownerprobe-v1 解压 MagicHub 存档的目录>
+      seed: 20261213
+      determinism: exact
+      qc: datasets/ts_asr_real/source/ownerprobe-allspk-v1-20261213/report.json
+      note: v1 窗口的混音不复制，音频索引指向 source/ownerprobe-v1-20261212 的文件；longopen 每段录音的窗口按种子随机取
+    eval_isolation: allspk-clear / allspk-unclear 是 ownerprobe-v1-20261212 的窗口，沿用 v1 的同句检查：窗口内所有人 ≥8 字的 3264 句对交付线训练配置（t32 r7、t39 b4796、t41，156 个训练来源）逐句比对，8 句与 WenetSpeech / Emilia 的训练句相同，都是常用语，不排除。longopen 的 2128 句（≥8 字，去重）对同样 156 个来源比对，2 句相同（“还有一个就是那个”“哦原来是这个样子”），是常用语，不排除。另查了任务 31 起的真实对话 KL 流（dialog-real.jsonl，WenetSpeech / Emilia2 train_120s 的 20 万段）：三份划分 5392 句里 16 句出现在其文本中，都是常用语或俗语。来源都不在训练里（RAMC dev/test、MagicHub 对话集、AliMeeting Test/Eval、AISHELL-4 test）；RAMC dev 和 AliMeeting Eval 在这些配置的 validation 里；RAMC
+      有 34 个窗口的说话人也出现在 RAMC train，labels.train_split_speaker 为真。
