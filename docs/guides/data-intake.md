@@ -47,7 +47,7 @@ ab push ./antispoof-train amphion-audio-backup-1373259071:audio-data-contract/in
 
 1. **核对请求**：字段齐全。来源、授权、划分不清楚的，在任务里问提交人，不猜。
 2. **取数据**：把待入库目录 `ab pull` 到 `/workspace/data/datasets/<dataset_id>/source/`；已在 `/workspace` 下的数据按[数据组织规范](../reference/data-organization.md)放到同样位置。待入库目录只读，不改不删。
-3. **登记**：按[数据声明格式](../../catalog/README.md)和[数据组织规范](../reference/data-organization.md)生成清单、写声明，`root_alias` 用 `dataset_id`。来源和授权写进 `provenance`；评测数据声明 `provenance.holdout`，训练数据声明 `provenance.source_keys`；由别的数据造出来的写 `provenance.build`。
+3. **登记**：按[数据声明格式](../../catalog/README.md)和[数据组织规范](../reference/data-organization.md)生成清单、写声明，`root_alias` 用 `dataset_id`。来源和授权写进 `provenance`，并写全[来源声明](../../catalog/README.md#来源声明五项必填)五项；评测数据声明 `provenance.holdout`，训练数据声明 `provenance.source_keys`；由别的数据造出来的写 `provenance.build`。
 4. **检查**：在数据机器上跑 `check-registration`；训练数据做同句检查，确认和评测集不重叠；运行 `generate-overview`，并在 `docs/datasets/` 写数据说明。
 5. **提合并请求**：写清来源、条数、时长和检查结果，把链接贴回任务，由数据负责人审核合并。
 6. **备份**：合并后，新目录由 [COS 镜像](cos-mirror.md)下一轮自动上传到正式备份区。被评测集引用的数据集还要按[评测集数据镜像](eval-data-mirror.md)推送，并把 `ab-datasets.json` 和声明放在同一个合并请求里。

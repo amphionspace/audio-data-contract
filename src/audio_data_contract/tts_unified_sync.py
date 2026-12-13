@@ -98,6 +98,13 @@ NOTES = {
             "记录在 manifest 的 manifest_correction 字段。登记于 2026-10-18 改为修正后的 sha256，"
             "此前按旧值无法打开本版本。"
         ),
+        # Source declaration (catalog/README.md 来源声明): in-the-wild recordings cut into utterances,
+        # machine transcripts, speakers from Emilia2's per-recording diarization.
+        "audio_construction": "real_recording",
+        "text_source": "machine",
+        "speaker_source": "model_inferred",
+        "listening": {"status": "unknown"},
+        "allowed_uses": ["train"],
     },
 }
 

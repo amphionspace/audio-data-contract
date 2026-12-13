@@ -762,6 +762,12 @@
     clean_parts: 4 parts by Lance shard (index % 4), part 3 as three sub-parts; each node labelled the hotwords of the part
       it cleaned
   provenance:
+    # 来源声明：Emilia2 自带的机器转写（实质是 Qwen3-ASR 伪标签），说话人来自 Emilia2 的说话人分离。
+    audio_construction: real_recording
+    text_source: machine
+    speaker_source: model_inferred
+    listening: {status: unknown}
+    allowed_uses: [train]
     preparation_status: prepared
     owner: mingdong
     description: Emilia2 阿拉伯语训练版本：emilia2@tts-unified-v0.1 中 language = 'ar' 的行（tts-asr-rules/v1 读取，排除原始 dev/test 等），44.1

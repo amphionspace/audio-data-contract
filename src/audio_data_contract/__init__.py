@@ -8,6 +8,7 @@ from .catalog import (
     validate_catalog,
     verify_artifact_file,
 )
+from .provenance import Provenance, provenance_of, reference_kind
 from .records import (
     load_examples,
     load_records,
@@ -75,6 +76,7 @@ __all__ = [
     "PromptAudio",
     "PromptTemplate",
     "PromptText",
+    "Provenance",
     "Split",
     "TextContent",
     "TransformStep",
@@ -88,8 +90,10 @@ __all__ = [
     "load_roots",
     "load_state",
     "load_view_catalog",
+    "provenance_of",
     "read_artifact",
     "record_source_keys",
+    "reference_kind",
     "render_example",
     "resolve_artifact",
     "resolve_split",

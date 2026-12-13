@@ -99,6 +99,44 @@ provenance:
 
 `check-registration` 检查 `build` 的格式；派生版本没写 `build` 时给出 warning，加 `--require-build` 则当作错误。新登记的派生版本应带上 `build`；已登记的版本被训练配方引用时补写（Flow「训练配方」登记前要求每个被引用的派生版本都有 `build`）。
 
+## 来源声明（五项必填）
+
+每个版本都要写明音频怎么来的、文本怎么来的、说话人从哪来、有没有人听过、允许做什么。起因是交付线复盘（open-audio-llm 任务 42）：拼接朗读句被当成真实对话训练，“人工终版文本”被当成合格证，模拟评测被当成产品结论。
+
+```yaml
+provenance:
+  audio_construction: real_recording     # 版本里有几种构造就写成列表
+  text_source: human
+  speaker_source: corpus_labels
+  listening: {status: sampled, coverage: 0.02, records: [<听审记录文件或链接>]}
+  allowed_uses: [train, model_selection]
+```
+
+| 字段 | 取值 |
+|---|---|
+| `audio_construction` | `real_recording` 真实录音（原样或按句切分）；`real_conversation` 真实多人对话录音，或按其时间线切的窗口；`concatenated` 把不同录音 / 句子拼在一起（如拼接朗读“对话”）；`tts` TTS 或其他模型生成的语音（含声音转换）；`simulated_mix` 真实语音叠加噪声、混响、他人语音、设备通道等模拟（在线或离线）；`unknown` |
+| `text_source` | `human` 人工转写；`human_final` 人工转写经规则加工的终版；`machine` 机器转写（含多引擎一致）；`model_output` 其他模型写的或改写的文字（LLM、交付模型输出）；`tts_script` 合成用的稿件；`none` 没有文本；`unknown` |
+| `speaker_source` | 可信：`corpus_labels` 发布方标注、`human_verified` 人工听审确定、`construction` 生成器放进去的说话人；不可信：`model_inferred` 说话人分离或声纹聚类、`unknown`；`none` 没有说话人维度 |
+| `listening` | `status`：`none` 没听过、`sampled` 抽听过、`full` 全听过、`unknown`。`sampled` 要写 `coverage`（0–1 之间的比例）和 `records`（听审记录），`full` 要写 `records` |
+| `allowed_uses` | `train` 训练、`model_selection` 选模、`external_evaluation` 对外评测（对外报告、交付验收）、`internal_diagnosis` 只作内部定位（不能和其他用途同写） |
+
+某个 split 不同时，在这个 split 的 `provenance` 里写要改的几项，覆盖数据集级的值。
+
+`validate-catalog`、`check-registration` 和测试会拒绝：
+
+- 缺任何一项，或取值不在上表里；
+- 机器、模型或未知文本标成人工：`text_source` 写 `human` / `human_final`，但 `derived_from` 和 `provenance.sources` 里登记过的父版本都没有人工文本（除非 `listening.status: full`，即人工逐条转写过）；TTS 音频标成人工文本；
+- 拼接或 TTS 构造标成真实：`real_conversation` 的父版本都不是真实对话、`real_recording` 的父版本都不是真实录音；`provenance.synthetic: full` 却写了真实构造，`synthetic: none` 却写了拼接 / TTS / 模拟混音；
+- 全合成（`synthetic: full`，或构造全是拼接 / TTS / 模拟混音）却允许 `external_evaluation`。
+
+父版本只按 `id@version` 或 `id@version:split` 写法的条目查；父版本没声明时按 `unknown` 算，派生版本就不能声明人工文本或真实音频，要先给父版本补上。
+
+**记录层**：记录的 `labels.reference_kind` 用 `text_source` 的取值（旧写法 `human_speaker_machine_text`、`machine_two_of_three` 按 `machine`，`tts_text` 按 `tts_script`，`delivered_model_output` 按 `model_output`）。不写的按 `unknown`，不默认人工。`check-registration` 逐条读 `records`，记录的来源不在该 split 的 `text_source` 里就报错。
+
+**存量版本**：这几项出现之前登记的版本列在 [`provenance-undeclared.txt`](provenance-undeclared.txt)，读取时五项都是未知。清单只减不增：新登记必须写全；给旧版本补声明时同时删掉它那一行。
+
+**读取**：`provenance_of(catalog, dataset_id, version, split=None)` 返回五项（缺的按未知）和 `training_risks()`，命令行是 `audio-data-contract provenance catalog <dataset_id> <version> [--split <split>]`。`training_risks()` 列出交付训练用之前要另行声明的风险：`undeclared`、`unknown_audio`、`synthetic_audio`、`unknown_text`、`machine_text`、`tts_text`、`unknown_speaker`、`model_speaker`、`not_for_training`。
+
 ## 登记检查
 
 登记新版本时，在能访问数据的机器上运行 `audio-data-contract check-registration catalog <dataset_id> <version> --roots roots.json`。CI 没有数据，这一步只能在数据机器上做；检查项见 `--help`。

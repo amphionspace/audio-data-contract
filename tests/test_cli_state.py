@@ -112,6 +112,13 @@ def test_check_registration_cli(tmp_path, capsys):
             },
         ],
         "splits": {"train": {"artifacts": {"audio_index": ["audio_index"]}}},
+        "provenance": {
+            "audio_construction": "real_recording",
+            "text_source": "human",
+            "speaker_source": "corpus_labels",
+            "listening": {"status": "none"},
+            "allowed_uses": ["train"],
+        },
     }
     catalog_path = tmp_path / "catalog.jsonl"
     catalog_path.write_text(json.dumps(spec) + "\n", encoding="utf-8")
