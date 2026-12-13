@@ -53,7 +53,6 @@
     integrity_method: md5 per part from the Zenodo record API
     local_scan_date: '2026-12-06'
 
-# 占位登记：NPTEL2020 印度英语讲课的双引擎伪标签，2026-12-09 开始，开源数据打标线（amphiondata）。构建中，进度见状态文件。
 - schema_version: dataset-catalog/2.0
   dataset_id: nptel2020
   version: train-label-v1-20261209
@@ -68,18 +67,82 @@
       kind: dataset-state
       root_alias: nptel2020
       relative_path: versions/train-label-v1-20261209/state.json
+    - name: train-audio-index
+      kind: audio-index
+      root_alias: nptel2020
+      relative_path: versions/train-label-v1-20261209/train-audio-index.jsonl.gz
+      expected_bytes: 222251667
+      sha256: 6ab4e7337cc7417a35320e851e1ee311c3d08ce57f095472dbab4d90b66f9bfd
+      metadata:
+        record_count: 4843138
+        description: cut_id → 版本目录 audio/<上游划分>/<前两位>/ 下每句从上游 tar 原样取出的 16 kHz 单声道 wav
+    - name: train-records
+      kind: audio-records
+      root_alias: nptel2020
+      relative_path: versions/train-label-v1-20261209/records/train.jsonl.gz
+      expected_bytes: 636786663
+      sha256: fe248078a0c82bcb3a980be9f01f4da81cd5a250146ff33d5a17e3d33f1babb4
+      metadata:
+        record_count: 4843138
+    - name: segment_verdicts
+      kind: jsonl-metadata
+      root_alias: nptel2020
+      relative_path: versions/train-label-v1-20261209/segment_verdicts.jsonl.gz
+      expected_bytes: 330269298
+      sha256: 874f92293205a30ef346d2d26ad301c5f7095212d3457baffbb8ab529218cb63
+      metadata:
+        description: 全部 6,251,020 句的去留（keep / drop_disagree / drop_lang / drop_non_latin / drop_loop）、上游划分、视频 ID，以及 Qwen3-ASR 与字幕的 WER qs、与 whisper 的 WER qw（whisper 只跑字幕没通过的句子）
+    - name: train_stats
+      kind: json-metadata
+      root_alias: nptel2020
+      relative_path: versions/train-label-v1-20261209/train-stats.json
+      expected_bytes: 930
+      sha256: 0cafa6ff53c9b44e36af760b8e1a652f5429b308d990bf3515b709b66ced5da3
+      metadata:
+        description: 导出统计（段数、小时数，按核对来源和上游划分，筛选统计）
+    - name: train_exclude_records
+      kind: record-id-list
+      root_alias: nptel2020
+      relative_path: versions/train-label-v1-20261209/exclude-records-eval-isolation.txt
+      expected_bytes: 219
+      sha256: e70396d2255d043c312edd0dd33fdff66341a7dc1b534a5219b6ae825eec74a8
+      metadata:
+        record_count: 3
+        description: 训练时的 exclude_records 名单（3 句）：同句规则 1 句、按词包含 ≥13 词 2 句，见 provenance.eval_isolation
+    - name: record_index
+      kind: lance-record-index
+      root_alias: nptel2020
+      relative_path: versions/train-label-v1-20261209/record_index/index.json
+      expected_bytes: 746
+      sha256: ba81b4f5dbe71ba5ce0af5f2f5a5bd16993896e7dc18edb84d13f1b02a57a642
+      metadata:
+        snapshot_version: 13
+        rows: 4843138
+        schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
   splits:
     train:
       artifacts:
-        preparation_state:
-          - preparation_state
+        records:
+          - train-records
+        audio_index:
+          - train-audio-index
+        records_lance:
+          - record_index
+      statistics:
+        records: 4843138
+        duration_hours: 10235.312
+        duration_basis: sum of record audio_slots durations
       provenance:
-        preparation_status: building
+        training_use: train
   provenance:
-    preparation_status: building
+    preparation_status: prepared
     owner: mingdong
-    summary: NPTEL2020 印度英语讲课的双引擎伪标签
+    summary: NPTEL2020 印度英语讲课的双引擎核对标签
     description: >-
-      NPTEL2020 印度英语理工科讲课（train/valid/test 三个划分都用，评测集里没有 NPTEL），按上传字幕切好的短句，字幕全大写、无标点，且常漏词、错词或与音频错位，不直接当标签。每句用 Qwen3-ASR-1.7B（自动判语种）和 whisper-large-v3 转写；Qwen 判为英语、无卡住重复，且 Qwen 与 whisper 或 Qwen 与字幕的 WER ≤10 时用 Qwen 文本，其余丢弃（valid 抽 2,076 句试跑，按时长保留约 77%）。 构建中。
+      NPTEL2020（AI4Bharat 从 NPTEL YouTube 频道抓取的印度英语理工科讲课，按上传字幕切好的短句，平均 7.8 秒）逐句按音频重新转写。上游 train/valid/test 三个划分都并入 train（评测集里没有 NPTEL），原划分记在 metadata.source_split。字幕全大写、无标点、数字拼写，且常漏词、错词或与音频错位（valid 抽 2,076 句试跑：Qwen 与字幕 WER ≤10 只占 52% 时长），不直接当标签。每句用 Qwen3-ASR-1.7B（自动判语种）转写，Qwen 与字幕对不上的再用 whisper-large-v3 转写；比较先去半截词、规整、合并紧挨着的 1–3 词重复，再算边缘容忍 WER（同 UPS）。规则：Qwen 判为英语、无非拉丁字母、没有卡住重复（同一 1–3 词单位连续 ≥50 次），且 Qwen 与字幕或 Qwen 与 whisper 的 WER ≤10 时保留，标签用 Qwen 文本，其余丢。试跑按时长保留 77.3%（只用 whisper 核对 73.2%，印度口音和术语让 whisper 错得多；字幕补救的段抽 6 段 Qwen 都对）。全量 6,251,020 句 / 13,358.1 h（源包里 649 个空 wav 跳过）保留 4,843,138 句 / 10,235.3 h（按时长 76.6%，三个上游划分都在 76.6–76.7%），其中字幕核对通过 3,281,328 句、whisper 核对通过 1,561,810 句（metadata.verified_by），覆盖 17,728 个讲课视频；丢对不上 1,368,003 句 / 3,035.0 h、非英语 34,867 句 / 75.4 h、非拉丁字母 4,933 句 / 12.2 h、卡住重复 79 句 / 0.2 h。文本按规则 2 标点集合确定性规整，词不改。已知局限：字幕切点与说话不齐，句首句尾常是半句话；抽查第一块，约 0.6% 时长的保留句 Qwen 词数不到字幕一半，抽查的句子是字幕与音频错位（Qwen 文字是字幕的一段），按能量看的一句在转写出的话之后基本是静音。音频是版本目录 audio/ 下从上游 tar 原样取出的 16 kHz 单声道 wav。原视频以 YouTube Creative Commons（CC BY）发布。训练时用 train_exclude_records 排除 3 句（评测隔离）。
     source: nptel2020@zenodo-2021-03
+    method: label = Qwen3-ASR-1.7B (auto-LID) text; keep when Qwen says English, no decoding loop, and WER(subtitle, Qwen) <= 10 or WER(whisper-large-v3, Qwen) <= 10; else drop
+    training_exclusions: exclude_records exclude-records-eval-isolation.txt in this version directory (train_exclude_records, eval isolation)
+    eval_isolation: 同句规则（check_text.py，amphion-eval 内置评测集）1 句：讲课里的 This is a very interesting situation. 与 CV 英语测试集一句相同（eval-overlap/check-nptel/）。按词包含（6–12 词的评测句整句出现，或 ≥13 词连续相同；参照另加 TED-LIUM、Earnings-21/22 整通文本）命中 761 处 / 757 句，其中 759 处是 6–12 词常用短句（印度英语测试集 Monsoon 5 处也是 thank you have a nice day 这类），不排除；≥13 词 2 句：一节诗歌课朗读勃朗宁 How do I love thee（LibriSpeech test-clean 的书里有同一首诗）、一节密码学课的口语与 Earnings-22 一通电话会有一段相同，都不是同一段音频，按惯例列入（eval-overlap/contain-b4-nptel-en/）。三句合并为 train_exclude_records。读不到的 68 个评测条目：注册表里没有的 contract-v1-20261113 版，以及 /workspace/data/LHOTSE 不在本机的 icefall 版；其中 LibriSpeech、GigaSpeech、CV 英语测试集的内容经 hotword_bench、open_asr_leaderboard、multilingual_asr_bench 读到，MLS 英语测试集这次没有读到。
     run_dir: /workspace/workspace/mingdong/data/amphiondata/opensource-label-20261201
+    snapshot_date: '2026-12-13'
