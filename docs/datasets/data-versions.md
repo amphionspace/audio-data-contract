@@ -836,16 +836,16 @@ LibriSpeechMix 官方 TS 测试
 
 ### nptel2020
 
-NPTEL2020 印度英语讲课的双引擎伪标签
+NPTEL2020 印度英语讲课的双引擎核对标签
 
 语言：en · 任务：语音识别
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
-| [nptel2020@train-label-v1-20261209](../../catalog/nptel2020.yaml#L57) | — | 未登记 | 没有 |
+| [nptel2020@train-label-v1-20261209](../../catalog/nptel2020.yaml#L56) | 10,235.3 | 已登记 | 没有 |
 | [nptel2020@zenodo-2021-03](../../catalog/nptel2020.yaml#L1) | 13,358.3 | 已登记 | 没有 |
 
-- `nptel2020@train-label-v1-20261209`：NPTEL2020 印度英语理工科讲课（train/valid/test 三个划分都用，评测集里没有 NPTEL），按上传字幕切好的短句，字幕全大写、无标点，且常漏词、错词或与音频错位，不直接当标签。每句用 Qwen3-ASR-1.7B（自动判语种）和 whisper-large-v3 转写；Qwen 判为英语、无卡住重复，且 Qwen 与 whisper 或 Qwen 与字幕的 WER ≤10 时用 Qwen 文本，其余丢弃（valid 抽 2,076 句试跑，按时长保留约 77%）。 构建中
+- `nptel2020@train-label-v1-20261209`：NPTEL2020（AI4Bharat 从 NPTEL YouTube 频道抓取的印度英语理工科讲课，按上传字幕切好的短句，平均 7.8 秒）逐句按音频重新转写。上游 train/valid/test 三个划分都并入 train（评测集里没有 NPTEL），原划分记在 metadata.source_split。字幕全大写、无标点、数字拼写，且常漏词、错词或与音频错位（valid 抽 2,076 句试跑：Qwen 与字幕 WER ≤10 只占 52% 时长），不直接当标签。每句用 Qwen3-ASR-1.7B（自动判语种）转写，Qwen 与字幕对不上的再用 whisper-large-v3 转写；比较先去半截词、规整、合并紧挨着的 1–3 词重复，再算边缘容忍 WER（同 UPS）。规则：Qwen 判为英语、无非拉丁字母、没有卡住重复（同一 1–3 词单位连续 ≥50 次），且 Qwen 与字幕或 Qwen 与 whisper 的 WER ≤10 时保留，标签用 Qwen 文本，其余丢。试跑按时长保留 77.3%（只用 whisper 核对 73.2%，印度口音和术语让 whisper 错得多；字幕补救的段抽 6 段 Qwen 都对）。全量 6,251,020 句 / 13,358.1 h（源包里 649 个空 wav 跳过）保留 4,843,138 句 / 10,235.3 h（按时长 76.6%，三个上游划分都在 76.6–76.7%），其中字幕核对通过 3,281,328 句、whisper 核对通过 1,561,810 句（metadata.verified_by），覆盖 17,728 个讲课视频；丢对不上 1,368,003 句 / 3,035.0 h、非英语 34,867 句 / 75.4 h、非拉丁字母 4,933 句 / 12.2 h、卡住重复 79 句 / 0.2 h。文本按规则 2 标点集合确定性规整，词不改。已知局限：字幕切点与说话不齐，句首句尾常是半句话；抽查第一块，约 0.6% 时长的保留句 Qwen 词数不到字幕一半，抽查的句子是字幕与音频错位（Qwen 文字是字幕的一段），按能量看的一句在转写出的话之后基本是静音。音频是版本目录 audio/ 下从上游 tar 原样取出的 16 kHz 单声道 wav。原视频以 YouTube Creative Commons（CC BY）发布。训练时用 train_exclude_records 排除 3 句（评测隔离）
 - `nptel2020@zenodo-2021-03`：AI4Bharat 2020 年 4 月从 NPTEL-HRD YouTube 频道抓取的讲课视频（只取有人工上传字幕的视频）：印度口音英语，覆盖工程、计算机、数学、自然科学等课程，术语密集。 按 LibriSpeech 格式切成短句，每条一个 16 kHz 单声道 wav、一个 txt 文本和一个 json 元数据。实测 train 5,001,549 条 10,687.9 小时、valid 624,968 条 1,334.7 小时、test 625,152 条 1,335.7 小时，共 6,251,669 条 13,358.3 小时，少于项目 README 说的约 15,700 小时。文本来自视频的人工上传字幕，不是逐字转写， 切分对齐质量不一（作者另给出 Pure-Set 小样本，不在本次下载内）；valid 和 train 各有 1 条 txt 为空、1 条 wav 没有 json。原视频以 YouTube Creative Commons（CC BY）发布。 压缩 1,210.3 GB，Zenodo 上 26 个 .tar.gz 分卷（train 20 个、valid 3 个、test 3 个），同一 split 的分卷按顺序拼接后才是完整的 tar.gz
 - 含派生版本（与源数据可能重叠）
 
