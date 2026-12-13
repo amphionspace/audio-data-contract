@@ -5320,7 +5320,7 @@
     listening: {status: none}
     allowed_uses: [model_selection]
     revision_history:
-    - 2026-12-13 补来源声明（五项），记录逐条加 labels.reference_kind: human，其余内容不变，生成脚本从 218a347 起写这一项；版本号不变，records 校验值更新（adc #PR）
+    - 2026-12-13 补来源声明（五项），记录逐条加 labels.reference_kind: human，其余内容不变，生成脚本从 218a347 起写这一项；版本号不变，records 校验值更新（adc #463）
     description: 机主模式串人探针（交付线任务 42）。客户机主模式串人目前只有一条真实录音能测（tdtech_badcase@v4-20261210:owner，65 秒，机主说 5 次短句，另一个人在机主的话之间和之后说长段；17 条是同一段录音配不同注册音），相邻存档点在 14/17、5/17、10/17 之间跳，分不开信号和波动。本版从不进任何训练的真实中文对话里切出同样结构的窗口：来源（labels.corpus）为 MagicData-RAMC dev/test 手机面对面对话（有人也出现在 RAMC train 的录音保留，labels.train_split_speaker 为真）、MagicHub 普通话面对面对话 ASR-CCSC（30 段，2017–2019，非 RAMC）、MagicHub 多设备对话 ASR-MultiDeviCCSC 的安卓手机那一路（与两人近讲音轨核对时间轴，偏差超过 30 ms 的 7 段不用）、MagicHub 重口音普通话和中英混说对话（两人各用一部手机、互无串音，混合为两轨相加）、AliMeeting Test/Eval 与 AISHELL-4
       test 远场通道 0。单靠 RAMC dev/test 只有 62 段录音，凑不到 300 个窗口。窗口由完整语句组成，40–70 秒；目标的“轮次”（中间没有别人语句的连续语句）至少 3 次实际说话 ≥1 秒、每次连停顿不超过 8 秒，说话不到 1 秒的短应答（嗯、对等）允许出现、计入答案（labels.target_backchannels）；目标每两次说话之间和最后一句之后都有别人不碰目标语音（前后 0.2 秒，与 leak_segments.py 相同）的独说；别人在目标语音之外的说话占窗口 ≥40%；目标最后一句之后有一段 ≥5 秒的他人连续说话（语句间隔 ≤0.5 秒算一段）；窗口里 2–3 人说话，目标的语句都听得清、转写完整；目标在窗口里的独说语音与本人在本录音其余部分的声纹，比与窗口里其他人的更像（labels.target_profile_own / target_profile_other），不满足的换同一录音的下一个候选窗口（RAMC 与 ASR-CCSC 两人共用一部手机，个别片段说话人标错或两人声音分不开）。注册按部署规则（meeting_segments.enroll，同训练计划的
       pos_first）：目标在本录音最早一句可作注册的话（≥3 秒、他人重叠 ≤20%、前 5 秒他人 <0.3 秒）连同其后的干净语句存到 10 秒（客户端取 5 秒），须过声纹核对，不过换下一句；与注册片段相距不到 1 秒的窗口不用。RAMC 的最早一句常是采集员念的“爱数智慧语音采集”开头，labels.enroll_header 标出。每段录音最多 3 个互不重叠的窗口，目标在两人之间轮换。owner-neg：从每个来源的正样本窗口里随机抽约 15%，注册换成同来源另一段录音的人（说话人编号不同，且声纹与窗口内每个人的余弦 <0.5），答案为空。每条记录有 metadata.window_utts（speaker/start/duration/text）、metadata.target_speaker、labels.kind，以及目标句数 target_utts、轮次 target_turns、他人独说语句数 other_solo_utts 与时长 other_solo_s、目标最后一句之后的他人时长 other_after_s 和最长连续段 after_stretch_s、按 leak_segments.py
@@ -5573,7 +5573,7 @@
     listening: {status: none}
     allowed_uses: [internal_diagnosis]
     revision_history:
-    - 2026-12-13 补来源声明（五项），记录逐条加 labels.reference_kind: human，其余内容不变，生成脚本从 v1 记录继承这一项；版本号不变，records 校验值更新（adc #PR）
+    - 2026-12-13 补来源声明（五项），记录逐条加 labels.reference_kind: human，其余内容不变，生成脚本从 v1 记录继承这一项；版本号不变，records 校验值更新（adc #463）
     description: ownerprobe-v1-20261212 的合成插话对照（任务 42 请求 2）：窗口、注册音、目标和记录 id 与 v1 一一对应，机主的话逐样本不变，只把别人单独说的话换掉。每组两份划分（<组>-pos 目标在场、<组>-neg 目标缺席，后者与前者共用同一混音）。stock 组：换成同文本的 Qwen3-TTS-12Hz-1.7B-CustomVoice 自带音色（每窗每人一种，按性别选，取与机主注册音 ECAPA 较远者），从原句起点放入，长于可用时长时最多加速 1.25 倍；refill 组：放回原句真人录音，处理相同，用来区分拼接本身和合成的影响。两组都加同一套小房间混响（sim_rir_slr26，会议远场来源用中房间），按原句电平对齐，其余部分用本窗口自身无人说话段的底噪填充。与机主重叠（0.2 s 内）、不到 2 个字、v1 标 excluded 的句子，以及与它们重叠的句子保留原声，数量见 labels.others_kept_*。window_utts 写实际起止和 audio（tts/refill/original）、kind_v1/kind（leak_segments.py
       的分类）。clone 组（clone-pos / clone-neg）：换成 Fun-CosyVoice3-0.5B-2512 克隆本人声音的合成音，参考音是这个人在本窗口里单独说的一句原声（3–10 秒、≥8 字的里面取最长的，没有就取最长的一句），时长和挑选办法与 stock 组相同。
     sources:
@@ -5747,7 +5747,7 @@
     listening: {status: none}
     allowed_uses: [internal_diagnosis]
     revision_history:
-    - 2026-12-13 补来源声明（五项），记录逐条加 labels.reference_kind: human，其余内容不变，生成脚本从 v1 记录继承这一项；版本号不变，records 校验值更新（adc #PR）
+    - 2026-12-13 补来源声明（五项），记录逐条加 labels.reference_kind: human，其余内容不变，生成脚本从 v1 记录继承这一项；版本号不变，records 校验值更新（adc #463）
     description: ownerprobe-v1-20261212 的念稿插话对照（任务 42 请求 3）：窗口、注册音和记录 id 与 v1 一一对应，拼接流程与 ownerprobe-tts-v1-20261212 的原声拼接组（refill）相同（同样的挖除范围、底噪、每人每窗的小房间混响和电平对齐），只换插话内容。每组两份划分（<组>-pos 目标在场、<组>-neg 目标缺席，后者与前者共用同一混音）。read 组：机主的话逐样本不变；别人连续单独说的一段话换成 office_group_reading（同事在办公室当面念的工作汇报式稿件，录音时多人同时念，每支麦克风里都串着别人的念稿声）里同一朗读人的整句，从原起点放入，总长接近原段、不超过到下一句话前的空隙，不变速、不截半句；放不下一整句的短段保留原声。朗读人按原说话人的性别选，与机主注册音的 ECAPA 相似度 <0.5，同窗两人不同。句子的平台转写经 Qwen3-ASR 回读核对（字词错误率 ≤0.1）。readtpl 组：在 read 组基础上，机主每次说话（≥1 s）换成机主在同一录音里窗口外单独说过的同一句话（电平对齐到机主在本窗口的原话），不到
       1 s 的应答删除，答案为该句重复相应次数；与机主 0.2 s 内的别人的话（单声道里分不开）也换成念稿，放不下的删除；模板句放不下时其后内容整体后移（labels.shift_s）。window_utts 写实际起止和 audio（original / read / template）、kind_v1 / kind（leak_segments.py 的分类）。
     sources:
@@ -5897,7 +5897,7 @@
     listening: {status: none}
     allowed_uses: [model_selection]
     revision_history:
-    - 2026-12-13 补来源声明（五项），记录逐条加 labels.reference_kind: human，其余内容不变，生成脚本从 218a347 起写这一项；版本号不变，records 校验值更新（adc #PR）
+    - 2026-12-13 补来源声明（五项），记录逐条加 labels.reference_kind: human，其余内容不变，生成脚本从 218a347 起写这一项；版本号不变，records 校验值更新（adc #463）
     description: 交付线任务 42 请求 4：真实对话上的“全转”普通识别评测（task asr，无注册音），用来查普通识别会不会丢掉后开口的人。答案为窗口内所有人的话按开始时间拼接（人工标注）。allspk-clear / allspk-unclear：ownerprobe-v1-20261212 的 317 个正样本窗口，混音与 v1 相同（音频索引指向 v1 的文件），按窗口里有没有 v1 标 excluded 的不清楚句子分开。longopen：同来源（RAMC dev/test、MagicHub 四个对话集、AliMeeting Test/Eval 和 AISHELL-4 test 远场通道 0）每段录音补一个按 v1 方法切的完整窗口（40–70 s，2–3 人），要求第一个人先单独说 ≥10 s 后才有别人开口、后开口的人至少 10 个字，不与 v1 窗口重叠。metadata.segments 每句写说话人、起止、文本、speaker_order（窗口里第几个开口）、later_speaker、overlap_s 和 excluded；labels 写 opening_s（第二个人开口前的秒数）和
       opening_bin（scene_opening_report.py 的分档）、later_utts / later_chars、overlap_s / has_overlap。
     sources:
