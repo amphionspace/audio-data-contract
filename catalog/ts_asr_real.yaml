@@ -5738,3 +5738,34 @@
     eval_isolation: read 组答案与 ownerprobe-v1-20261212 逐条相同，沿用 v1 的同句检查（对交付线训练配置 156 个训练来源，owner-pos 整段答案 0 条重合；窗口内
       ≥8 字的句子有 8 句是常用语，没有目标的话）。新放进去的念稿句和 readtpl 的模板句（≥8 字，去重 1010 句）对同样 156 个训练来源逐句比对，0 句重合。念稿语料
       office_group_reading 登记用途为流程校准与功能测试，不在训练配置里。
+
+# 占位登记：真实对话的全转普通识别评测（交付线任务 42 请求 4），2026-12-13 开始。构建中，进度见状态文件。
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_asr_real
+  version: ownerprobe-allspk-v1-20261213
+  languages:
+    - zh
+  tasks:
+    - asr
+  aliases: []
+  artifacts:
+    - name: preparation_state
+      kind: dataset-state
+      root_alias: ts_asr_real
+      relative_path: versions/ownerprobe-allspk-v1-20261213/state.json
+  splits:
+    allspk-clear:
+      artifacts:
+        preparation_state:
+          - preparation_state
+      provenance:
+        preparation_status: building
+  provenance:
+    preparation_status: building
+    owner: mingdong
+    summary: 普通识别评测：真实对话全转，查后开口的人是否被丢
+    description: >-
+      在 ownerprobe-v1-20261212 的 317 个窗口上（混音不变，无注册音），答案换成窗口内所有人的话按开始时间拼接，逐句标说话人、起止、是否后开口、是否重叠和不清楚；
+      另从同来源每段录音补一个“第一个人先单独说 ≥10 秒”的窗口。用来查普通识别会不会丢掉后开口的人，只用于评测。构建中。
+    source: ts_asr_real@ownerprobe-v1-20261212
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ts-owner-probe-allspk-20261213
