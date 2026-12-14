@@ -85,7 +85,7 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [podcast_fillers](data-versions.md#podcast_fillers) | en | 语音识别、带说话人标注的语音识别 | 145.2 | 英语播客整集（PodcastFillers 音频） | 没有 |
 | [primock57](data-versions.md#primock57) | en | 语音识别、带说话人标注的语音识别 | 8.6 | 英文全科医生模拟问诊分轨录音（PriMock57） | 没有 |
 | [sbcsae](data-versions.md#sbcsae) | en | 语音识别、带说话人标注的语音识别 | 23.3 | 美式英语自然口语对话（SBCSAE） | 没有 |
-| [seamless_interaction](data-versions.md#seamless_interaction) | en | 语音识别、带说话人标注的语音识别、说话人分段与归属 | 250.8 | 面对面双人对话音视频 dev/test（Seamless） | 没有 |
+| [seamless_interaction](data-versions.md#seamless_interaction) | en | 语音识别、full_duplex_dialogue、带说话人标注的语音识别、说话人分段与归属 | 7,831.5 | 面对面双人对话音视频 dev/test（Seamless） | 没有 |
 | [singapore_english](data-versions.md#singapore_english) | en | 语音识别 | 3.9 | 新加坡口音英语（Hugging Face 来源） | 快照 20260914、`备份桶:audio-data-contract/datasets/singapore_english/` |
 | [singaporean](data-versions.md#singaporean) | en | 语音识别 | ≈0.2 | 新加坡口音英语小样本 | 快照 20260914、`备份桶:audio-data-contract/datasets/singaporean/` |
 | [slr162_noisy_conversation](data-versions.md#slr162_noisy_conversation) | en | 语音识别、带说话人标注的语音识别、说话人分段与归属 | 1.0 | 约 1 小时多人嘈杂环境英语对话（OpenSLR 162） | 没有 |

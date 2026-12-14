@@ -142,3 +142,93 @@
     method: per-track own-span Qwen3-ASR check, agg<=30; en-v1 marks
     run_dir: /workspace/workspace/mingdong/data/amphiondata/opensource-label-20261201
     snapshot_date: '2026-12-03'
+
+- schema_version: dataset-catalog/2.0
+  dataset_id: seamless_interaction
+  version: train-audio-flac16-20261211
+  languages:
+    - en
+  tasks:
+    - asr
+    - speaker_attributed_asr
+    - full_duplex_dialogue
+  aliases: []
+  artifacts:
+    - name: audio
+      kind: source-directory
+      root_alias: seamless_interaction
+      relative_path: versions/train-audio-flac16-20261211/audio
+      metadata:
+        file_count: 249596
+        expected_bytes: 615575703982
+        tree_sha256: 22fdef9da011bb5a4c8fea940f9cf3c82adc1eb9d110ff7eff96459066c8749d
+    - name: member_index
+      kind: jsonl-metadata
+      root_alias: seamless_interaction
+      relative_path: versions/train-audio-flac16-20261211/index
+      metadata:
+        file_count: 20728
+        expected_bytes: 123348229
+        tree_sha256: 7488671f8d67cf3075c0abedc578f7ae36b9ec2ece9c29630b9165cae4ca6e75
+        description: 每个上游 tar 一个 JSONL：首行是 tar 路径、大小和上游 LFS sha256，其后每个成员一行（名字、偏移、大小、原始字节 sha256，音频另有帧数、采样率、削波样本数和 FLAC 路径；没有声音的音轨记 empty）
+    - name: extraction_state
+      kind: dataset-state
+      root_alias: seamless_interaction
+      relative_path: versions/train-audio-flac16-20261211/state.json
+      expected_bytes: 2354
+      sha256: 09b13348a199623a5b66c3f0664c50580063293f64bd85ac970d11115d277b81
+  splits:
+    naturalistic:
+      artifacts:
+        audio:
+          - audio
+        index:
+          - member_index
+      statistics:
+        count: 90004
+        duration_hours: 5212.1346
+        duration_basis: FLAC header frames / 48000 of every per-participant track extracted from the 15,723 naturalistic/train tars; 474 participant wavs upstream have 0 frames and are listed as empty in the index, not counted
+        speakers: 2860
+        conversations: 45002
+        sample_formats:
+          1ch/48000Hz/PCM_16: 90004
+    improvised:
+      artifacts:
+        audio:
+          - audio
+        index:
+          - member_index
+      statistics:
+        count: 34512
+        duration_hours: 2619.3626
+        duration_basis: FLAC header frames / 48000 of every per-participant track extracted from the 5,005 improvised/train tars; 90 participant wavs upstream have 0 frames and are listed as empty in the index, not counted
+        speakers: 901
+        conversations: 17322
+        sample_formats:
+          1ch/48000Hz/PCM_16: 34512
+  provenance:
+    summary: 面对面双人对话训练集分轨音频（Seamless）
+    source: Hugging Face
+    source_id: facebook/seamless-interaction
+    revision: ba9e212ab927ba05bfd80778f53bf9de69f65e3b
+    url: https://huggingface.co/datasets/facebook/seamless-interaction
+    download_mirror: https://hf-mirror.com
+    release_date: '2025-06-23'
+    license:
+      - cc-by-nc-4.0
+    description: >-
+      Meta Seamless Interaction 的 train 部分，只取音频和转写：每段对话两位参与者各一条去串音后的单人音轨，适合全双工对话训练（每人一路）。上游 train 是 20,728 个
+      WebDataset tar（约 27 TB，大部分是视频），这里用 HTTP 范围请求只读 tar 里的 .wav 和 .json 成员，没下视频（.mp4）和动作特征（.npz），也没下 extras/。
+      wav 原为 48 kHz 单声道 float32，转存为同采样率 16 位 FLAC（没有样本超出 ±1，转换只损失量化精度）；json 是上游转写和 VAD，原样保存。
+      共 124,516 条音轨、7,831.5 小时、3,344 位参与者：naturalistic（自由交谈）45,002 段对话 5,212.1 h，improvised（按情境提示即兴对话）17,322 段 2,619.4 h。
+      564 条上游音轨没有声音（0 帧，转写也为空），只在索引里记为 empty。转写是自动生成的逐词对齐结果（带置信分），不是人工转写，需要打标。
+      和已登记的 dev/test（hf-ba9e212ab927）没有相同的音轨或对话，但有 99 位参与者两边都出现，拿 dev/test 做评测时要按说话人去重。CC BY-NC 4.0。
+    download_scope: .wav and .json members of all 20,728 naturalistic/train and improvised/train WebDataset tars at the pinned revision, read with HTTP range requests (hf-mirror.com and huggingface.co); .mp4/.npz members and extras/ not downloaded; wav transcoded to FLAC PCM_16
+    integrity: verified
+    integrity_method: upstream hashes are per tar and cannot be checked on partial reads; every wav member was checked (RIFF/WAVE header, data size equals member size, decoded frames equal header frames, FLAC re-read frame count), the sha256 of every original member is in the index, and after extraction every index row was re-checked against its file (FLAC size, frames, sample rate; JSON sha256)
+    local_scan_date: '2026-12-14'
+    audio_construction: real_conversation
+    text_source: machine
+    speaker_source: corpus_labels
+    listening: {status: none}
+    allowed_uses: [train, model_selection]
