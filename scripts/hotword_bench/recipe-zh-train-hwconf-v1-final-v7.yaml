@@ -10,6 +10,8 @@ source:
   parent: train-punc-v1-20261102-final-v7-20261214
   recordings: wenetspeech_clean/versions/train-punc-v1-20261102-ctxclean-20261110/recordings/train.jsonl.gz
   supervisions: wenetspeech_clean/versions/train-punc-v1-20261102-final-v7-20261214/text/train_supervisions_punc_0.jsonl.gz
+  # 父版本的评测隔离名单（v7 的名单与 v6 进出各 25 条），名单里的行不收
+  exclude_records: wenetspeech_clean/versions/train-punc-v1-20261102-final-v7-20261214/exclude-records-eval-isolation.txt
 selection: "run_dir select_rows.py over final-v6 (as hwconf-v1-20261207): recordings with >= 20 rows whose share of rows with a filler / discourse marker is >= 0.3; <= 100 random rows per recording with >= 10 Han characters; v6 eval-isolation list excluded; shuffled, first 1,000,000 labelled"
 
 labels:

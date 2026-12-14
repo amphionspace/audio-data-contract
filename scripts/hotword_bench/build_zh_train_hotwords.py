@@ -31,7 +31,8 @@ Per row: a candidate is skipped when it equals (after t2s / squash) one of the r
 distractors, or occurs in the row's text (also in t2s form).
 
 A later parent that rewrote some rows (``labels.labelled_on``: the version and supervisions the labels were taken on)
-keeps the labels: a rewritten row keeps the words that still occur in its new text, and is left out when none does.
+keeps the labels: a rewritten row keeps the words that still occur in its new text, and is left out when none does;
+rows in ``source.exclude_records`` (the parent's eval-isolation list) are left out.
 ``reference_kind`` and ``provenance`` (the five declared fields) go into the records and the catalog entry;
 ``--build-commit`` records the pushed commit of this script.
 
@@ -327,6 +328,10 @@ def load_rows(recipe, labels):
     labelled_on = recipe["labels"].get("labelled_on")
     earlier = ({s["id"]: s["text"] for s in iter_jsonl(DATASETS / labelled_on["supervisions"]) if s["id"] in labels}
                if labelled_on else {})
+    exclude = set()
+    if src.get("exclude_records"):
+        lines = (DATASETS / src["exclude_records"]).read_text(encoding="utf-8").splitlines()
+        exclude = {line.strip().rsplit(":", 1)[-1] for line in lines if line.strip()}
     rows, stats = [], Counter()
     for sup in iter_jsonl(DATASETS / src["supervisions"]):
         lab = labels.get(sup["id"])
@@ -342,7 +347,10 @@ def load_rows(recipe, labels):
             stats["rewritten"] += 1
             stats["rewritten_with_hotwords"] += bool(words)
             stats["rewritten_left_out"] += bool(lab["hotwords"]) and not words
-        if words:
+            lab["hotwords_in_text"] = words  # for the labels artifact; the vocabulary still counts the labels as taken
+        if words and sup["id"] in exclude:
+            stats["in_exclude_list"] += 1
+        elif words:
             rows.append((sup, recordings[sup["recording_id"]], words))
     stats["with_hotwords"] = len(rows)
     if stats["labelled"] != len(labels):
@@ -521,7 +529,8 @@ def main():
     write_jsonl(target / "records" / "train.jsonl.gz", records)
     write_jsonl(target / "audio_index" / "audio-index.jsonl.gz", sorted(index.values(), key=lambda e: e["cut_id"]))
     write_jsonl(target / "labels" / "hotword-labels.jsonl.gz",
-                [{"id": i, "hotwords": labels[i]["hotwords"], "extracted": labels[i].get("extracted")} for i in sorted(labels)])
+                [{"id": i, "hotwords": labels[i].get("hotwords_in_text", labels[i]["hotwords"]), "extracted": labels[i].get("extracted")}
+                 for i in sorted(labels)])
     write_jsonl(target / "mined" / "confusables.jsonl.gz",
                 [{"term": w, "kind": "hotword", "candidates": [{"confusable": c, "kind": k} for c, k in lists.get(w, [])]} for w in used]
                 + [{"term": w, "kind": "span", "candidates": [{"confusable": c, "kind": k} for c, k in span_lists.get(w, [])]} for w in used_spans])
@@ -545,8 +554,10 @@ def declaration(recipe, out, report, vocabulary_size, build_commit=None):
     carried = ""
     if labelled_on:
         lab = report["labels"]
-        carried = (f"热词是在 {labelled_on['version']} 的文本上标的；父版本改了文字的 {lab['rewritten']:,} 行沿用原标注，"
-                   f"只留仍原样出现在新文本里的词（{lab['words_not_in_text']:,} 个词不再出现，{lab['rewritten_left_out']:,} 行因此没有热词、不收）。")
+        carried = (f"热词是在 {labelled_on['version']} 的文本上标的；父版本改了文字的 {lab.get('rewritten', 0):,} 行沿用原标注，"
+                   f"只留仍原样出现在新文本里的词（{lab['words_not_in_text']:,} 个词不再出现，{lab.get('rewritten_left_out', 0):,} 行因此没有热词、不收；"
+                   f"labels/hotword-labels.jsonl.gz 里这些行的 hotwords 也只列新文本里的词，extracted 是模型原始输出）。"
+                   f"父版本评测隔离名单里的行不收（{lab.get('in_exclude_list', 0):,} 行）。")
     build = {}
     if build_commit:
         build = {"build": {
