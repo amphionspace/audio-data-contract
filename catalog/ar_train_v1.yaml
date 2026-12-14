@@ -393,6 +393,12 @@
     hotwords: Qwen3.8-27B, amphiondata extract_hotword prompt, 12 rows per request, no review; kept when the word occurs in
       the text as a whole word after the same mark removal; custom.hotwords
   provenance:
+    # 来源声明：YouTube 音频按字幕时间切段；文本是上传者字幕（可能是人写、翻译或机器生成，任务 43 发现翻译和改写），记 unknown；没有说话人标签；没有人听审过。
+    audio_construction: real_recording
+    text_source: unknown
+    speaker_source: none
+    listening: {status: none}
+    allowed_uses: [train]
     preparation_status: prepared
     owner: mingdong
     description: YODAS 阿拉伯语（YouTube 字幕）训练版本。去掉阿拉伯语评测集（ar-eval-v1-20261127）的 Common Voice 24.0 / 17.0 dev+test 说话人（1,081 人），以及去元音符号、统一
@@ -513,6 +519,12 @@
     hotwords: Qwen3.8-27B, amphiondata extract_hotword prompt, 12 rows per request, no review; kept when the word occurs in
       the text as a whole word after the same mark removal; custom.hotwords
   provenance:
+    # 来源声明：YouTube 音频按字幕时间切段；文本是上传者字幕（可能是人写、翻译或机器生成，任务 43 发现翻译和改写），记 unknown；没有说话人标签；没有人听审过。
+    audio_construction: real_recording
+    text_source: unknown
+    speaker_source: none
+    listening: {status: none}
+    allowed_uses: [train]
     retired:
       date: '2026-11-30'
       superseded_by: yodas_ar@ar-train-lid-20261130
@@ -1027,6 +1039,16 @@
       rule: keep only when Qwen3 tags Arabic and whisper's top language is not another language at >= 0.6
       run_dir: /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/lid-v2
   provenance:
+    retired:
+      date: '2026-12-14'
+      superseded_by: yodas_ar@ar-train-verbatim-20261214
+      reason: 答案很多不是逐字转写（翻译字幕、方言改写成标准语、音乐段配文字；交付线任务 43 训练流听审发现）。consensus-v9 清洗一个引擎 ≤50% 就保留，两个引擎都对不上时还按“替换”保留。按两个引擎都接近（或一个几乎一致）重筛后保留 34.58 h / 91.57 h，改用 yodas_ar@ar-train-verbatim-20261214。
+    # 来源声明：YouTube 音频按字幕时间切段；文本是上传者字幕（可能是人写、翻译或机器生成，任务 43 发现翻译和改写），记 unknown；没有说话人标签；没有人听审过。
+    audio_construction: real_recording
+    text_source: unknown
+    speaker_source: none
+    listening: {status: none}
+    allowed_uses: [train]
     preparation_status: prepared
     owner: mingdong
     description: yodas_ar@ar-train-v1.1-20261128 只留阿拉伯语语音的版本（2026-11-30）。ar-train-v1 的清洗让 Qwen3-ASR 与 whisper 都按 language=ar 强制解码，英文等外语语音被直接“翻”成阿语，与翻译字幕对得上而通过；open-audio-llm-71 在阶段 2 定位（英文普通识别 8.07→28.15，英文口语三分之一被判成阿语并整句翻译）时发现。这里用不强制语种的两个判据重判全部
@@ -1944,3 +1966,162 @@
     - scripts/hotword_bench/judge_confusables.py
     - scripts/hotword_bench/recipe-ar-train-hwconf-v1.yaml
     limitations: 近音按拼写推出的读音键检索，不是声学相似度；近邻表是检索器的文本相似度，过滤规则（包含、词形、缩写）是启发式的，同义、变形与乱码靠 LLM 判断，会有漏网（复核抽样里 qwen-plus 留下的约一成被 qwen3.7-plus 删掉）；热词是 LLM 抽取、未经人工核对。
+- schema_version: dataset-catalog/2.0
+  dataset_id: yodas_ar
+  version: ar-train-verbatim-20261214
+  languages:
+  - ar
+  tasks:
+  - asr
+  aliases: []
+  derived_from: yodas_ar@ar-train-lid-20261130
+  artifacts:
+  - name: train_recordings
+    kind: lhotse-recordings
+    root_alias: aidc_data
+    relative_path: datasets/yodas_ar/versions/ar-train-verbatim-20261214/yodas-ar_recordings_train.jsonl.gz
+    expected_bytes: 560752
+    sha256: ac062499fcf48005230265be75f2c806a220c6513e0da14f0c0c36e07941b941
+    metadata:
+      record_count: 26983
+  - name: train_supervisions
+    kind: lhotse-supervisions
+    root_alias: aidc_data
+    relative_path: datasets/yodas_ar/versions/ar-train-verbatim-20261214/yodas-ar_supervisions_train.jsonl.gz
+    expected_bytes: 1953029
+    sha256: f8f7414e220aef3b286ff4d7b77c48f301be5bcc2277a6107d17cd2a4d566f38
+    metadata:
+      record_count: 26983
+      pass_count: 26983
+      rows_with_hotwords: 5284
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/yodas_ar/versions/ar-train-verbatim-20261214/state.json
+    expected_bytes: 1848
+    sha256: 4501a5e5448f7d10fc8f56350472aea88a9d3ba77f5fb64a8f2b50f3ae89e885
+  - name: train_exclude_records
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/yodas_ar/versions/ar-train-verbatim-20261214/exclude-records-eval-isolation.txt
+    expected_bytes: 78
+    sha256: d9d33e5e9f150be95609c3bc33828220fe367cc09e6ec0a932c056339e247d12
+    metadata:
+      record_count: 1
+      description: '训练时的 exclude_records 名单（1 条）：文本与阿拉伯语测试句相同的训练记录。规则同 open-audio-llm PR #175（NFKC、小写、去掉所有非文字字符含空格后整句相同；测试句至少 5 个词），测试句取 ar-eval-v1-20261127 的 CV 24.0 dev/test、MGB-2 dev/test、FLEURS test，CV
+        17.0 test，Casablanca，以及 ar-v1-20261127 各阿拉伯语基准的目标句。版本本身已按 build_manifests.norm 去掉评测句，这里是只差空格（如 و الله / والله）的残余。ID 写法 <dataset>@<version>:train:<supervision id>。见 run_dir scripts/eval_isolation.py
+        与 eval-isolation/report.json'
+  splits:
+    train:
+      artifacts:
+        recordings:
+        - train_recordings
+        supervisions:
+        - train_supervisions
+        preparation_state:
+        - preparation_state
+      statistics:
+        records: 26983
+        duration_hours: 34.58
+        duration_basis: sum of supervision durations of the kept rows
+        source_records: 269419
+        source_hours: 284.07
+        dropped_records:
+          clean ambiguous: 43332
+          clean bad_annotation: 10802
+          clean implausible_char_rate: 6488
+          clean no_valid_engine: 1312
+          clean insufficient_engines: 10163
+          ar-5 other script: 1117
+          ar-4 Persian letters: 132
+          audio file shorter than declared: 377
+          lid foreign speech (Qwen3 not Arabic): 116984
+          lid no speech (Qwen3 empty): 5434
+          verbatim label differs from both engines: 46170
+          verbatim subtitle markup: 125
+        rows_with_hotwords: 5284
+        hotwords: 6669
+        verbatim_kept:
+          both engines within 0.3: 24652
+          one engine within 0.1: 2331
+  recipe_parameters:
+    filter_rules: consensus-v9
+    engines:
+    - Qwen3-ASR-1.7B
+    - whisper-large-v3
+    language: ar
+    clean_pass_only: true
+    duration_seconds:
+    - 0.3
+    - 30.0
+    eval_exclusion: ar-eval-v1-20261127 speakers (CV 24.0 / 17.0 dev+test) and sentences (build_manifests.norm)
+    text: 'ar-v1 (scripts/ar_text.py: ar-1 no diacritics or tatweel, NFKC; ar-2 Western digits; ar-3 Arabic marks, final mark; ar-4 drop Persian / Urdu letters; ar-5 drop scripts other than Arabic and Latin)'
+    hotwords: Qwen3.8-27B, amphiondata extract_hotword prompt, 12 rows per request, no review; kept when the word occurs in the text as a whole word after the same mark removal; custom.hotwords
+    language_filter:
+      judges:
+      - Qwen3-ASR-1.7B original, automatic language (open-audio-llm-71 probe request)
+      - whisper-large-v3 language-token probabilities
+      rule: keep only when Qwen3 tags Arabic and whisper's top language is not another language at >= 0.6
+      run_dir: /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/lid-v2
+    verbatim_filter:
+      rule: label within 0.3 of both forced-ar Qwen3-ASR-1.7B and whisper-large-v3 (word error rate after the delivery line's two_engine_check.py normalisation; characters under 5 words), or within 0.1
+        of one of them; no subtitle markup (song notes, asterisks, brackets, braces, '=', bullets, emoji, bidi controls)
+      engine_outputs: the consensus-v9 clean's forced-ar outputs on the unaugmented audio
+      text: unchanged except HTML entity residue (&rlm / &lrm) removed on 111 rows
+      run_dir: /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/verbatim-20261214
+  provenance:
+    audio_construction: real_recording
+    text_source: unknown
+    speaker_source: none
+    listening:
+      status: none
+    allowed_uses:
+    - train
+    preparation_status: prepared
+    owner: mingdong
+    description: yodas_ar@ar-train-lid-20261130 只留逐字转写标签的版本（2026-12-14，交付线任务 43）。训练流抽样听审发现旧版本的答案很多不是逐字转写：翻译字幕（阿语音频配土耳其语字幕）、方言口语被改写成标准语、音乐段配文字。原因在 consensus-v9 清洗：只要一个引擎与标签的错误率 ≤50% 就保留，方言改写常在 30–50%；两个引擎都
+      >50% 但彼此不一致、长度正常时按“替换”保留（占旧版本 27% 时长，土耳其语字幕、拉丁字母音译都由此通过）；不到 2 个词的不比较。11-30 的语种重滤只去掉了外语语音。这里用清洗时两个引擎按 language=ar 在原始音频上的输出重新比较，比法与交付线 two_engine_check.py 相同（去元音符号、统一 alef / ya / ta marbuta 后按词算错误率，不到
+      5 个词按字符）：标签与 Qwen3-ASR-1.7B、whisper-large-v3 都在 0.3 以内的保留（24,652 条 / 31.74 h）；否则与其中一个在 0.1 以内也保留（2,331 条 / 2.85 h，抽读的都是另一个引擎听错：数字写成词、whisper 把方言改写成标准语、短句），其余丢（46,170 条 / 56.77 h）；保留的行里带字幕标记（♪、*、方括号引注、花括号、=、列表符号、表情）的再丢
+      125 条。保留 26,983 条 / 34.58 h（旧版本 73,278 条 / 91.57 h 的 38%）。阈值 0.2–0.3 之间的样本读过，差别多是字幕切点多一个或少一个词、引擎听错，标签是逐字的。复查：用交付线的 two_engine_check.py 原样（whisper-large-v3 transformers + Qwen3-ASR-1.7B vLLM，重新转写原始音频）抽
+      300 条新版本：通过 270 条（90%）；其中两个引擎都接近的 282 条通过 268 条（95%，没通过的 14 条读过，都在 0.5 以内，标签逐字，个别句首多或少一个词），一个引擎几乎一致的 18 条按设计只过 2 条（另一个引擎听错，脚本记为无法核对）；同样抽 100 条被丢的只通过 2 条。按比例估算旧版本约 34% 能通过，与交付线听审 10 条确认 2 条相符。文本只去掉
+      111 行里的 HTML 转义残留（&rlm），其余与旧版本逐字相同（热词、custom 字段不变，custom.verbatim 记两个错误率）。已知局限：字幕切点不准，句首句尾多一个或少一个词的仍在 0.3 以内保留。 旧版本说明：yodas_ar@ar-train-v1.1-20261128 只留阿拉伯语语音的版本（2026-11-30）。ar-train-v1 的清洗让 Qwen3-ASR
+      与 whisper 都按 language=ar 强制解码，英文等外语语音被直接“翻”成阿语，与翻译字幕对得上而通过；open-audio-llm-71 在阶段 2 定位（英文普通识别 8.07→28.15，英文口语三分之一被判成阿语并整句翻译）时发现。这里用不强制语种的两个判据重判全部 195,696 条：原版 Qwen3-ASR-1.7B 自动语种（与 71 的探针同一请求）和 whisper-large-v3
+      的语种概率；规则先在 71 的 300 条抽样上校准，每种拒绝原因抽样看过（run_dir README.md）。YODAS 的字幕常是翻译，所以 Qwen3 判为阿语才保留（输出是阿拉伯文、标签不是 Persian/Urdu、whisper 也判阿语 ≥0.5 的也保留，只是标签打错）；whisper 单独否决会误杀阿语短句，没有用。去掉 122,418 条 / 111.42 h：foreign
+      speech (Qwen3 not Arabic) 116,984 条 / 107.51 h、no speech (Qwen3 empty) 5,434 条 / 3.90 h；保留 73,278 句 / 91.57 h。复查：按 71 的探针（同模型、同请求、种子 20261130）在新版本抽 300 条，297 条 Qwen3 标签为 Arabic（99.0%），输出为阿语文本 300/300；其余
+      3 条标签为 English 但输出是阿拉伯文（如 وعليكم السلام ورحمة الله وبركاته）。其余行与原版本逐字相同（文本、热词、custom 字段不变）；评测隔离 exclude 名单只保留仍在的行。 原版本说明：yodas_ar@ar-train-v1-20261128 的修正版：去掉 wav 文件被截短的 377 条（0.467 h），其余行与 ar-train-v1-20261128
+      逐字相同。ar-train-v1-20261128 有 377 条（共 196,073 条）的 wav 文件比录音清单声明的短（中位数短 1.014 秒，最多 9.759 秒），转写却是整句：Lhotse 读取时报 AudioLoadingError，标注也不对。2026-11-28 构建阿拉伯语 TS 干扰人池时发现；其余 v1 版本逐条核对，文件长度与清单一致。 原版本说明：YODAS
+      阿拉伯语（YouTube 字幕）训练版本。去掉阿拉伯语评测集（ar-eval-v1-20261127）的 Common Voice 24.0 / 17.0 dev+test 说话人（1,081 人），以及去元音符号、统一 alef / ya / ta marbuta、去标点后与评测句相同的句子（37,204 句：CV 24.0 dev/test、MGB-2 dev/test、FLEURS
+      test、Casablanca、CV 17.0 test）；时长 0.3–30 秒。Qwen3-ASR-1.7B + whisper-large-v3 双引擎清洗（consensus-v9：阿拉伯语按 AmphionEval 原生打分口径统一写法后再比较），先抽样试跑、看过被拒样本；约四分之一被拒，主要是翻译字幕、音乐和片头。训练文本 ar-v1：去元音符号与延长符、东阿拉伯数字改西式、阿拉伯标点（،
+      ؛ ؟）且句末有标点，与 AmphionEval 原生打分口径一致；含波斯 / 乌尔都字母的行（ar-4）和含阿拉伯、拉丁以外文字的行（ar-5）去掉。保留 196,073 句 / 203.45 h（源 269,419 句 / 284.07 h）。只含清洗通过的行；custom.hotwords 是 Qwen3.8-27B 标的热词（36,612 句有），custom.source_text
+      是规整前的原文。规则、试跑与质检见 run_dir README 和 finalize.json。
+    speaker_label: 没有说话人标签（speaker 为空）；recording_id 前 11 位是 YouTube 视频 ID，一个视频可能有多人。按视频分组共 5,325 组，其中 1–8 秒的句子 ≥6 句的 3,012 组
+    source: yodas_ar@legacy (YODAS ar)
+    license:
+    - cc-by-3.0
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/verbatim-20261214
+    scripts:
+    - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/scripts/build_manifests.py
+    - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/scripts/build_cv17_other.py
+    - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/scripts/build_masc.py
+    - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/scripts/sample_pilot.py
+    - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/scripts/pilot_report.py
+    - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/scripts/clean.sh
+    - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/scripts/masc_spelling.py
+    - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/scripts/masc_rejudge.py
+    - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/scripts/ar_text.py
+    - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/scripts/label_hotwords.sh
+    - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/scripts/finalize.py
+    - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/scripts/register.py
+    - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/scripts/fix_yodas_v11.py
+    - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/scripts/register_v11.py
+    - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/lid-v2/scripts/whisper_lid.py
+    - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/lid-v2/scripts/qwen3_lid.py
+    - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/lid-v2/scripts/serve_qwen3.sh
+    - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/lid-v2/scripts/select_ids.py
+    - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/lid-v2/scripts/calib_table.py
+    - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/lid-v2/scripts/decide_build.py
+    - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/lid-v2/scripts/register_lid.py
+    - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/verbatim-20261214/scripts/table.py
+    - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/verbatim-20261214/scripts/score.py
+    - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/verbatim-20261214/scripts/build.py
+    - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/verbatim-20261214/scripts/register.py
