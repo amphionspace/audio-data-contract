@@ -52,6 +52,12 @@
           duration_hours: 19.4
           duration_basis: sum of the duration column of every row in data/<split>-*.parquet (embedded 16 kHz mono WAV, 32-bit float); pinned upstream file hashes verified
     provenance:
+      # 来源声明：YouTube 音频按字幕切段；文本是上传者字幕（可能是人写、翻译或改写，任务 43 发现标准语改写和整句错配），记 unknown；没有说话人标签；没有人听审过。
+      audio_construction: real_recording
+      text_source: unknown
+      speaker_source: none
+      listening: {status: none}
+      allowed_uses: [train]
       summary: 1,000 小时多方言阿拉伯语网络视频语音（MASC）
       source: Hugging Face
       source_id: MohamedRashad/MASC-Arabic

@@ -605,6 +605,15 @@
       snapshot_version: 13
       rows: 152368
       schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  - name: exclude_records_overlap_others
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/alimeeting_sdm/versions/asr-20261014-punc-20261102-final-v4-20261127/exclude-records-overlap-others.txt
+    expected_bytes: 3015492
+    sha256: 07ec387f7273905971618bd8f91af9246814416c5ef9e6e5cf42b256f6a3a7d1
+    metadata:
+      record_count: 113424
+      description: 训练时的 exclude_records 名单（113424 条）：同时段有别人说话、答案只有本人的切片；保留 38,944 条 / 27.8 h（25.6%），见 provenance.overlap_others
   splits:
     train:
       group: train
@@ -620,6 +629,8 @@
         final_v4_changed_records: 5960
       provenance: {}
   provenance:
+    overlap_others: 2026-12-14 交付线任务 43 第三轮：单人切片当普通识别用，同时段别人的话没转（AliMeeting 152,368 条里 66.6% 与他人重叠 ≥0.5 秒）。别人有标注的说话占本条 0.1 秒以上的列入 exclude-records-overlap-others.txt（0.1 秒留给边界误差），不删记录。别人的说话按源 TextGrid（完整标注，含附和声）算。普通识别要同时转多人的话，用已有的
+      allspk-asr 版本（窗口内所有人的话按时间拼接）。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round3-20261214/meeting/overlap_exclude.py。
     owner: mingdong
     description: alimeeting_sdm@asr-20261014-punc-20261102 的训练文本终版 v4：在 alimeeting_sdm@asr-20261014-punc-20261102-final-v1-20261120 上补做数字写成阿拉伯数字（规则 9，zh-num-v1）5,960 条，value 6,281 处、time 582 处、date 417 处、digits 352 处、latin 344 处、percent 310 处、decimal 24 处，按 audio-data-contract docs/reference/training-text.md（v4）。同一行里的场景文本跟着 target 改，热词表的词各自转换（原样出现在 target 里的不动）；其余字段、录音清单和音频照旧，引用起点版本的产物。
     source: alimeeting_sdm@asr-20261014-punc-20261102-final-v1-20261120
@@ -2083,6 +2094,15 @@
       snapshot_version: 13
       rows: 65000
       schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  - name: exclude_records_transcript_disagree
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/hard-20261016-punchw-20261102-final-v4-20261127/exclude-records-transcript-disagree.txt
+    expected_bytes: 16122
+    sha256: 5522bd2b989c0e2e80f1069cc0793d3438b95b61cb8433c9ec19d9f5a9b8b708
+    metadata:
+      record_count: 394
+      description: 训练时的 exclude_records 名单（394 条，zh 划分）：目标句是被列入的 AISHELL-2 句子的场景记录，见 provenance.transcript_disagree
   splits:
     en:
       artifacts:
@@ -2113,6 +2133,9 @@
         final_v2_changed_records: 5
         final_v4_changed_records: 4260
   provenance:
+    transcript_disagree: 2026-12-14 交付线任务 43 第三轮：源文本错字被继承（AISHELL-2 IC0931W0267 原标“用户”、音频是“手机”；RAMC 原标“我还以为”、音频是“最后还是”）。用 10 月双引擎清洗已有的 Qwen3-ASR-1.7B 和 MOSS-Transcribe-Diarize 转写，两个引擎在同一处把原标换成同样的、读音不同的字（按无声调拼音比，她他它、的地得、作做这类同音不算，语气词和您/你不算，只多写或少写的词不算）的句子列入
+      exclude-records-transcript-disagree.txt，不删记录。按文字抽读约一半是原标错，另一半是引擎把人名、地名、少见词听成常见词，名单会多去掉一些正确的句子。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round3-20261214/scripts/zh_source_disagree.py、zh_exclude.py。这里是
+      zh 划分里目标句（AISHELL-2）被列入的场景记录；en 划分不受影响。
     build:
       repo: https://github.com/amphionspace/audio-data-contract
       commit: 76cd46a4983659ec2c5fb86a483c0220efbeaa63
@@ -2783,6 +2806,15 @@
       snapshot_version: 13
       rows: 44876
       schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  - name: exclude_records_transcript_disagree
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/magicdata_ramc/versions/turn-taking-20261014-utts-punc-20261102-final-v4-20261127/exclude-records-transcript-disagree.txt
+    expected_bytes: 860734
+    sha256: 76036c9aadc882471c9b2b6a6a52c790af86e682d6ffc15dcc4ee2a0bdff9b34
+    metadata:
+      record_count: 10997
+      description: 训练时的 exclude_records 名单（10997 条）：两个引擎在同一处与原标不同的句子（或含这类句子的窗口），见 provenance.transcript_disagree
   splits:
     train_2spk:
       task: ts_asr
@@ -2821,6 +2853,9 @@
     rounds: 数字写成阿拉伯数字（规则 9，zh-num-v1）2,377 条，value 2,345 处、digits 695 处、date 586 处、latin 351 处、time 205 处、percent 75 处、decimal 35 处
     unchanged: 规则没有改动的文本文件、录音清单、音频和 dev/test 划分，引用起点版本的产物
   provenance:
+    transcript_disagree: 2026-12-14 交付线任务 43 第三轮：源文本错字被继承（AISHELL-2 IC0931W0267 原标“用户”、音频是“手机”；RAMC 原标“我还以为”、音频是“最后还是”）。用 10 月双引擎清洗已有的 Qwen3-ASR-1.7B 和 MOSS-Transcribe-Diarize 转写，两个引擎在同一处把原标换成同样的、读音不同的字（按无声调拼音比，她他它、的地得、作做这类同音不算，语气词和您/你不算，只多写或少写的词不算）的句子列入
+      exclude-records-transcript-disagree.txt，不删记录。按文字抽读约一半是原标错，另一半是引擎把人名、地名、少见词听成常见词，名单会多去掉一些正确的句子。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round3-20261214/scripts/zh_source_disagree.py、zh_exclude.py。train_2spk：目标说话人的句子（按开始时间对到源句，误差
+      0.02 秒）被列入才列入；train_neg 不受影响。
     summary: 中文手机通话自然对话（MagicData-RAMC）
     description: magicdata_ramc@turn-taking-20261014-utts-punc-20261102 的训练文本终版 v4：在 magicdata_ramc@turn-taking-20261014-utts-punc-20261102-final-v2-20261123 上补做数字写成阿拉伯数字（规则 9，zh-num-v1）2,377 条，value 2,345 处、digits 695 处、date 586 处、latin 351 处、time 205 处、percent 75 处、decimal 35 处，按 audio-data-contract docs/reference/training-text.md（v4）。同一行里的场景文本跟着 target 改，热词表的词各自转换（原样出现在 target 里的不动）；其余字段、录音清单和音频照旧，引用起点版本的产物。
     owner: mingdong
@@ -3135,6 +3170,15 @@
       snapshot_version: 13
       rows: 1009223
       schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  - name: exclude_records_transcript_disagree
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/aishell2/versions/train-punc-v1-20261102-final-v4-20261127/exclude-records-transcript-disagree.txt
+    expected_bytes: 1523676
+    sha256: 2363ad539b99b57e3195d951acc37af73253986fab10decc0dd139c9d6cc0ff8
+    metadata:
+      record_count: 22407
+      description: 训练时的 exclude_records 名单（22407 条）：两个引擎在同一处与原标不同的句子（或含这类句子的窗口），见 provenance.transcript_disagree
   splits:
     train:
       artifacts:
@@ -3152,6 +3196,8 @@
         final_v4_changed_records: 180996
       provenance: {}
   provenance:
+    transcript_disagree: 2026-12-14 交付线任务 43 第三轮：源文本错字被继承（AISHELL-2 IC0931W0267 原标“用户”、音频是“手机”；RAMC 原标“我还以为”、音频是“最后还是”）。用 10 月双引擎清洗已有的 Qwen3-ASR-1.7B 和 MOSS-Transcribe-Diarize 转写，两个引擎在同一处把原标换成同样的、读音不同的字（按无声调拼音比，她他它、的地得、作做这类同音不算，语气词和您/你不算，只多写或少写的词不算）的句子列入
+      exclude-records-transcript-disagree.txt，不删记录。按文字抽读约一半是原标错，另一半是引擎把人名、地名、少见词听成常见词，名单会多去掉一些正确的句子。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round3-20261214/scripts/zh_source_disagree.py、zh_exclude.py。
     owner: mingdong
     description: aishell2@train-punc-v1-20261102 的训练文本终版 v4：在 aishell2@train-punc-v1-20261102-final-v2-20261123 上补做数字写成阿拉伯数字（规则 9，zh-num-v1）180,996 条，value 102,811 处、digits 40,377 处、decimal 23,652 处、date 17,815 处、percent 9,033 处、latin 5,972 处、time 2,655 处，按 audio-data-contract docs/reference/training-text.md（v4）。同一行里的场景文本跟着 target 改，热词表的词各自转换（原样出现在 target 里的不动）；其余字段、录音清单和音频照旧，引用起点版本的产物。
     source: aishell2@train-punc-v1-20261102-final-v2-20261123
@@ -3204,6 +3250,15 @@
       snapshot_version: 13
       rows: 96998
       schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  - name: exclude_records_overlap_others
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/aishell4/versions/asr-20261014-punc-20261102-final-v4-20261127/exclude-records-overlap-others.txt
+    expected_bytes: 2148014
+    sha256: f004b24f6f3fab27a753a86849b1dc4050aeb02323196cf64ad6bf1d63adaf34
+    metadata:
+      record_count: 54245
+      description: 训练时的 exclude_records 名单（54245 条）：同时段有别人说话、答案只有本人的切片；保留 42,753 条 / 52.1 h（44.1%），见 provenance.overlap_others
   splits:
     train:
       group: train
@@ -3228,6 +3283,8 @@
     rounds: 数字写成阿拉伯数字（规则 9，zh-num-v1）2,954 条，value 2,017 处、digits 1,101 处、date 128 处、percent 120 处、latin 118 处、time 82 处、decimal 1 处
     unchanged: 规则没有改动的文本文件、录音清单、音频和 dev/test 划分，引用起点版本的产物
   provenance:
+    overlap_others: 2026-12-14 交付线任务 43 第三轮：单人切片当普通识别用，同时段别人的话没转（AliMeeting 152,368 条里 66.6% 与他人重叠 ≥0.5 秒）。别人有标注的说话占本条 0.1 秒以上的列入 exclude-records-overlap-others.txt（0.1 秒留给边界误差），不删记录。别人的说话按本版本 0.5–30 秒的句子算（完整标注
+      /workspace/data/LHOTSE 已不在），更短的插话看不到。普通识别要同时转多人的话，用已有的 allspk-asr 版本（窗口内所有人的话按时间拼接）。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round3-20261214/meeting/overlap_exclude.py。
     summary: 中文多人会议（AISHELL-4）；含轮流说话混合版
     description: aishell4@asr-20261014-punc-20261102 的训练文本终版 v4：在 aishell4@asr-20261014-punc-20261102-final-v2-20261123 上补做数字写成阿拉伯数字（规则 9，zh-num-v1）2,954 条，value 2,017 处、digits 1,101 处、date 128 处、percent 120 处、latin 118 处、time 82 处、decimal 1 处，按 audio-data-contract docs/reference/training-text.md（v4）。同一行里的场景文本跟着 target 改，热词表的词各自转换（原样出现在 target 里的不动）；其余字段、录音清单和音频照旧，引用起点版本的产物。
     owner: mingdong
@@ -3348,6 +3405,15 @@
       snapshot_version: 13
       rows: 168459
       schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  - name: exclude_records_transcript_disagree
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/magicdata_ramc/versions/train-punc-v1-20261102-final-v4-20261127/exclude-records-transcript-disagree.txt
+    expected_bytes: 1914122
+    sha256: 545177ecd4ad250a4932e510195f5a6e919fe3b0a5fef0151a15561548ff774a
+    metadata:
+      record_count: 17357
+      description: 训练时的 exclude_records 名单（17357 条）：两个引擎在同一处与原标不同的句子（或含这类句子的窗口），见 provenance.transcript_disagree
   splits:
     train:
       artifacts:
@@ -3373,6 +3439,8 @@
     rounds: 数字写成阿拉伯数字（规则 9，zh-num-v1）3,985 条，value 2,932 处、digits 898 处、date 724 处、latin 521 处、time 254 处、percent 92 处、decimal 51 处
     unchanged: 规则没有改动的文本文件、录音清单、音频和 dev/test 划分，引用起点版本的产物
   provenance:
+    transcript_disagree: 2026-12-14 交付线任务 43 第三轮：源文本错字被继承（AISHELL-2 IC0931W0267 原标“用户”、音频是“手机”；RAMC 原标“我还以为”、音频是“最后还是”）。用 10 月双引擎清洗已有的 Qwen3-ASR-1.7B 和 MOSS-Transcribe-Diarize 转写，两个引擎在同一处把原标换成同样的、读音不同的字（按无声调拼音比，她他它、的地得、作做这类同音不算，语气词和您/你不算，只多写或少写的词不算）的句子列入
+      exclude-records-transcript-disagree.txt，不删记录。按文字抽读约一半是原标错，另一半是引擎把人名、地名、少见词听成常见词，名单会多去掉一些正确的句子。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round3-20261214/scripts/zh_source_disagree.py、zh_exclude.py。
     summary: 中文手机通话自然对话（MagicData-RAMC）
     description: magicdata_ramc@train-punc-v1-20261102 的训练文本终版 v4：在 magicdata_ramc@train-punc-v1-20261102-final-v2-20261123 上补做数字写成阿拉伯数字（规则 9，zh-num-v1）3,985 条，value 2,932 处、digits 898 处、date 724 处、latin 521 处、time 254 处、percent 92 处、decimal 51 处，按 audio-data-contract docs/reference/training-text.md（v4）。同一行里的场景文本跟着 target 改，热词表的词各自转换（原样出现在 target 里的不动）；其余字段、录音清单和音频照旧，引用起点版本的产物。
     owner: mingdong
@@ -3424,6 +3492,15 @@
       snapshot_version: 13
       rows: 9902
       schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  - name: exclude_records_transcript_disagree
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/magicdata_ramc/versions/allspk-asr-v1-20261103-final-v4-20261127/exclude-records-transcript-disagree.txt
+    expected_bytes: 442241
+    sha256: d6ea4204861a41f0e22b778f589ff0245b1d5f9590840bf0ea5148011e1fd1a3
+    metadata:
+      record_count: 6476
+      description: 训练时的 exclude_records 名单（6476 条）：两个引擎在同一处与原标不同的句子（或含这类句子的窗口），见 provenance.transcript_disagree
   splits:
     train:
       group: train
@@ -3443,6 +3520,8 @@
         final_v2_changed_records: 73
         final_v4_changed_records: 1887
   provenance:
+    transcript_disagree: 2026-12-14 交付线任务 43 第三轮：源文本错字被继承（AISHELL-2 IC0931W0267 原标“用户”、音频是“手机”；RAMC 原标“我还以为”、音频是“最后还是”）。用 10 月双引擎清洗已有的 Qwen3-ASR-1.7B 和 MOSS-Transcribe-Diarize 转写，两个引擎在同一处把原标换成同样的、读音不同的字（按无声调拼音比，她他它、的地得、作做这类同音不算，语气词和您/你不算，只多写或少写的词不算）的句子列入
+      exclude-records-transcript-disagree.txt，不删记录。按文字抽读约一半是原标错，另一半是引擎把人名、地名、少见词听成常见词，名单会多去掉一些正确的句子。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round3-20261214/scripts/zh_source_disagree.py、zh_exclude.py。窗口里任一句被列入就整窗列入（目标是所有人的话）。
     build:
       repo: https://github.com/amphionspace/audio-data-contract
       commit: 76cd46a4983659ec2c5fb86a483c0220efbeaa63
@@ -3623,6 +3702,15 @@
       snapshot_version: 13
       rows: 11669
       schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  - name: exclude_records_transcript_disagree
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/magicdata_ramc/versions/allspk-ts-v1-20261104-final-v4-20261127/exclude-records-transcript-disagree.txt
+    expected_bytes: 336239
+    sha256: c9868228ef526045708d97ee0e1e5a5b397e2c9f20b8e7c85e1959cc9b6561ea
+    metadata:
+      record_count: 4466
+      description: 训练时的 exclude_records 名单（4466 条）：两个引擎在同一处与原标不同的句子（或含这类句子的窗口），见 provenance.transcript_disagree
   splits:
     train:
       group: train
@@ -3657,6 +3745,8 @@
         duration_basis: mixture duration (ref.duration)
         zhen_fix_changed_records: 0
   provenance:
+    transcript_disagree: 2026-12-14 交付线任务 43 第三轮：源文本错字被继承（AISHELL-2 IC0931W0267 原标“用户”、音频是“手机”；RAMC 原标“我还以为”、音频是“最后还是”）。用 10 月双引擎清洗已有的 Qwen3-ASR-1.7B 和 MOSS-Transcribe-Diarize 转写，两个引擎在同一处把原标换成同样的、读音不同的字（按无声调拼音比，她他它、的地得、作做这类同音不算，语气词和您/你不算，只多写或少写的词不算）的句子列入
+      exclude-records-transcript-disagree.txt，不删记录。按文字抽读约一半是原标错，另一半是引擎把人名、地名、少见词听成常见词，名单会多去掉一些正确的句子。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round3-20261214/scripts/zh_source_disagree.py、zh_exclude.py。窗口里目标说话人的句子被列入才列入窗口；train_neg（目标不在）不受影响。
     build:
       repo: https://github.com/amphionspace/audio-data-contract
       commit: 76cd46a4983659ec2c5fb86a483c0220efbeaa63
@@ -4065,6 +4155,15 @@
       snapshot_version: 13
       rows: 160000
       schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  - name: exclude_records_transcript_disagree
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/multi-20261017-punchw-20261102-final-v4-20261127/exclude-records-transcript-disagree.txt
+    expected_bytes: 156720
+    sha256: ce9c5e904166697e0018a4906e7e20192ddd4ccdd6a54a3c518355f574d83600
+    metadata:
+      record_count: 5224
+      description: 训练时的 exclude_records 名单（5224 条，zh 划分）：目标句是被列入的 AISHELL-2 句子的场景记录，见 provenance.transcript_disagree
   splits:
     en:
       artifacts:
@@ -4096,6 +4195,9 @@
         final_v2_changed_records: 49
         final_v4_changed_records: 39709
   provenance:
+    transcript_disagree: 2026-12-14 交付线任务 43 第三轮：源文本错字被继承（AISHELL-2 IC0931W0267 原标“用户”、音频是“手机”；RAMC 原标“我还以为”、音频是“最后还是”）。用 10 月双引擎清洗已有的 Qwen3-ASR-1.7B 和 MOSS-Transcribe-Diarize 转写，两个引擎在同一处把原标换成同样的、读音不同的字（按无声调拼音比，她他它、的地得、作做这类同音不算，语气词和您/你不算，只多写或少写的词不算）的句子列入
+      exclude-records-transcript-disagree.txt，不删记录。按文字抽读约一半是原标错，另一半是引擎把人名、地名、少见词听成常见词，名单会多去掉一些正确的句子。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round3-20261214/scripts/zh_source_disagree.py、zh_exclude.py。这里是
+      zh 划分里目标句（AISHELL-2）被列入的场景记录；en 划分不受影响。
     build:
       repo: https://github.com/amphionspace/audio-data-contract
       commit: 76cd46a4983659ec2c5fb86a483c0220efbeaa63
@@ -4185,6 +4287,15 @@
       snapshot_version: 13
       rows: 250000
       schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  - name: exclude_records_transcript_disagree
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/alt-twins-20261024-punchw-20261102-final-v4-20261127/exclude-records-transcript-disagree.txt
+    expected_bytes: 79192
+    sha256: edd096362f4364828c21a0940bc309af31985daa5101d8de74bc26e182a50c81
+    metadata:
+      record_count: 2416
+      description: 训练时的 exclude_records 名单（2416 条，zh 划分）：目标句是被列入的 AISHELL-2 句子的场景记录，见 provenance.transcript_disagree
   splits:
     en:
       artifacts:
@@ -4216,6 +4327,9 @@
         final_v2_changed_records: 24
         final_v4_changed_records: 21041
   provenance:
+    transcript_disagree: 2026-12-14 交付线任务 43 第三轮：源文本错字被继承（AISHELL-2 IC0931W0267 原标“用户”、音频是“手机”；RAMC 原标“我还以为”、音频是“最后还是”）。用 10 月双引擎清洗已有的 Qwen3-ASR-1.7B 和 MOSS-Transcribe-Diarize 转写，两个引擎在同一处把原标换成同样的、读音不同的字（按无声调拼音比，她他它、的地得、作做这类同音不算，语气词和您/你不算，只多写或少写的词不算）的句子列入
+      exclude-records-transcript-disagree.txt，不删记录。按文字抽读约一半是原标错，另一半是引擎把人名、地名、少见词听成常见词，名单会多去掉一些正确的句子。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round3-20261214/scripts/zh_source_disagree.py、zh_exclude.py。这里是
+      zh 划分里目标句（AISHELL-2）被列入的场景记录；en 划分不受影响。
     build:
       repo: https://github.com/amphionspace/audio-data-contract
       commit: 76cd46a4983659ec2c5fb86a483c0220efbeaa63
@@ -4305,6 +4419,15 @@
       snapshot_version: 13
       rows: 80000
       schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  - name: exclude_records_transcript_disagree
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/solo-20261020-punchw-20261102-final-v4-20261127/exclude-records-transcript-disagree.txt
+    expected_bytes: 18300
+    sha256: 99b7ed9bb90169b5a63a25c471d0772377c16c6a6bbba630043f908de47e61b6
+    metadata:
+      record_count: 610
+      description: 训练时的 exclude_records 名单（610 条，zh 划分）：目标句是被列入的 AISHELL-2 句子的场景记录，见 provenance.transcript_disagree
   splits:
     en:
       artifacts:
@@ -4335,6 +4458,9 @@
         final_v2_changed_records: 4
         final_v4_changed_records: 5726
   provenance:
+    transcript_disagree: 2026-12-14 交付线任务 43 第三轮：源文本错字被继承（AISHELL-2 IC0931W0267 原标“用户”、音频是“手机”；RAMC 原标“我还以为”、音频是“最后还是”）。用 10 月双引擎清洗已有的 Qwen3-ASR-1.7B 和 MOSS-Transcribe-Diarize 转写，两个引擎在同一处把原标换成同样的、读音不同的字（按无声调拼音比，她他它、的地得、作做这类同音不算，语气词和您/你不算，只多写或少写的词不算）的句子列入
+      exclude-records-transcript-disagree.txt，不删记录。按文字抽读约一半是原标错，另一半是引擎把人名、地名、少见词听成常见词，名单会多去掉一些正确的句子。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round3-20261214/scripts/zh_source_disagree.py、zh_exclude.py。这里是
+      zh 划分里目标句（AISHELL-2）被列入的场景记录；en 划分不受影响。
     build:
       repo: https://github.com/amphionspace/audio-data-contract
       commit: 76cd46a4983659ec2c5fb86a483c0220efbeaa63
@@ -4424,6 +4550,15 @@
       snapshot_version: 13
       rows: 52000
       schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  - name: exclude_records_transcript_disagree
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/handover-20261021-punchw-20261102-final-v4-20261127/exclude-records-transcript-disagree.txt
+    expected_bytes: 24529
+    sha256: da9484a1dae6b6ec8deb098e5b4b639337757a8cc89376669bfad35ac6e75765
+    metadata:
+      record_count: 626
+      description: 训练时的 exclude_records 名单（626 条，zh 划分）：目标句是被列入的 AISHELL-2 句子的场景记录，见 provenance.transcript_disagree
   splits:
     en:
       artifacts:
@@ -4455,6 +4590,9 @@
         final_v2_changed_records: 8
         final_v4_changed_records: 5160
   provenance:
+    transcript_disagree: 2026-12-14 交付线任务 43 第三轮：源文本错字被继承（AISHELL-2 IC0931W0267 原标“用户”、音频是“手机”；RAMC 原标“我还以为”、音频是“最后还是”）。用 10 月双引擎清洗已有的 Qwen3-ASR-1.7B 和 MOSS-Transcribe-Diarize 转写，两个引擎在同一处把原标换成同样的、读音不同的字（按无声调拼音比，她他它、的地得、作做这类同音不算，语气词和您/你不算，只多写或少写的词不算）的句子列入
+      exclude-records-transcript-disagree.txt，不删记录。按文字抽读约一半是原标错，另一半是引擎把人名、地名、少见词听成常见词，名单会多去掉一些正确的句子。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round3-20261214/scripts/zh_source_disagree.py、zh_exclude.py。这里是
+      zh 划分里目标句（AISHELL-2）被列入的场景记录；en 划分不受影响。
     build:
       repo: https://github.com/amphionspace/audio-data-contract
       commit: 76cd46a4983659ec2c5fb86a483c0220efbeaa63
