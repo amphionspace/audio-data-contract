@@ -230,3 +230,4 @@
     - scripts/hotword_bench/recipe-zh-train-hwconf-v1.yaml
     - /workspace/workspace/mingdong/data/amphiondata/zh-hotword-20261207/select_rows.py
     limitations: 口语判定按语气词占比，是启发式；热词为 LLM 抽取、未经人工核对；近音按拼音推出（多音字靠 pypinyin 词组判断），不是声学相似度；片段切词用 jieba 词典最大匹配，不是分词模型；同义、变形与乱码靠 LLM 判断，会有漏网。
+    superseded_by: wenetspeech_clean@train-punc-v1-20261102-final-v7-20261214-hwconf-v1-20261214
