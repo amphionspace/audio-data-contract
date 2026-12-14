@@ -125,3 +125,47 @@
       - /workspace/workspace/mingdong/data/amphiondata/cleaning-audio-judge-20261212/human/compare-20261214.jsonl
     allowed_uses:
     - train
+# 中文通用热词训练记录 hwconf-v1 换到终版 v7（Flow AF-474）。占位，构建中。
+- schema_version: dataset-catalog/2.0
+  dataset_id: wenetspeech_clean
+  version: train-punc-v1-20261102-final-v7-20261214-hwconf-v1-20261214
+  languages:
+  - zh
+  tasks:
+  - asr_hotwords
+  aliases: []
+  derived_from: wenetspeech_clean@train-punc-v1-20261102-final-v7-20261214
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/wenetspeech_clean/versions/train-punc-v1-20261102-final-v7-20261214-hwconf-v1-20261214/state.json
+  splits:
+    train:
+      artifacts:
+        preparation_state:
+        - preparation_state
+      provenance:
+        preparation_status: building
+  provenance:
+    preparation_status: building
+    owner: mingdong
+    description: wenetspeech_clean@train-punc-v1-20261102-final-v6-20261201-hwconf-v1-20261207 换到训练文本终版 v7：选句、热词标注和两类干扰词的做法不变，文本换成 wenetspeech_clean@train-punc-v1-20261102-final-v7-20261214；v7 改了文字的行沿用 v6 文本上的热词标注，只留仍原样出现在新文本里的词，新出现的片段词按原两轮 LLM 判定补判。构建中。
+    source: wenetspeech_clean@train-punc-v1-20261102-final-v7-20261214
+    method: hwconf-v1
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/zh-hotword-20261207
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: 22614bf01ef923e29ae61759b3de0ca5814a5447
+      script: scripts/hotword_bench/build_zh_train_hotwords.py
+      command: python scripts/hotword_bench/build_zh_train_hotwords.py --recipe scripts/hotword_bench/recipe-zh-train-hwconf-v1-final-v7.yaml --build-commit <commit>
+      seed: 20261207
+      determinism: exact
+      note: 给定配方里的热词标注和 LLM 判定文件逐字节确定（每行的随机数按 seed 和记录 ID 取）；标注和判定由 LLM 生成，不保证逐字节复现。
+    audio_construction: real_recording
+    text_source: machine
+    speaker_source: none
+    listening:
+      status: none
+    allowed_uses:
+    - train
