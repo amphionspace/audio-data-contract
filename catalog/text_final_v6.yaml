@@ -95,6 +95,7 @@
     changed_records: 6623
     build_script: scripts/text_final/build_v6.py
     eval_isolation: 按 catalog/README.md“评测隔离：同句检查”查了一遍（注册表 catalog，2,028 个评测条目里 34 个读不到，都是同一测试集的 contract-v1 副本）：1,323 条与评测参考同句，最多的是 wenetspeech test_net 569、ntuml2021 eval-zhen test 288、aishell3 test 171、magicdata test 83、wenetspeech_chuan test_easy 42；名单见 train_exclude_records，配方用作 exclude_records，不删记录。比 v5 少 1 条：v3 把“不好意思，不好意思。”改成了“boys，不好意思。”，不再同句；本版改动的行不在名单里
+    superseded_by: wenetspeech_clean@train-punc-v1-20261102-final-v7-20261214
 - schema_version: dataset-catalog/2.0
   dataset_id: wenetspeech_clean
   version: train-punc-v1-20261102-final-v6-20261201-hwconf-v1-20261207
