@@ -30,7 +30,12 @@ term (d_garbage_llm); with judgements, a candidate no pass saw is dropped (unjud
 Per row: a candidate is skipped when it equals (after t2s / squash) one of the row's hotwords or chosen
 distractors, or occurs in the row's text (also in t2s form).
 
-    python scripts/hotword_bench/build_zh_train_hotwords.py --recipe scripts/hotword_bench/recipe-zh-train-hwconf-v1.yaml [--out DIR]
+A later parent that rewrote some rows (``labels.labelled_on``: the version and supervisions the labels were taken on)
+keeps the labels: a rewritten row keeps the words that still occur in its new text, and is left out when none does.
+``reference_kind`` and ``provenance`` (the five declared fields) go into the records and the catalog entry;
+``--build-commit`` records the pushed commit of this script.
+
+    python scripts/hotword_bench/build_zh_train_hotwords.py --recipe scripts/hotword_bench/recipe-zh-train-hwconf-v1.yaml [--out DIR] [--build-commit SHA]
     python scripts/hotword_bench/build_zh_train_hotwords.py --recipe ... --dump-pairs DIR   # LLM pass input, (a) and (b) apart
 """
 
@@ -319,16 +324,24 @@ def load_rows(recipe, labels):
     """(sup, recording, hotwords) of the labelled parent rows with hotwords; hotwords kept only as substrings."""
     src = recipe["source"]
     recordings = {r["id"]: r for r in iter_jsonl(DATASETS / src["recordings"])}
+    labelled_on = recipe["labels"].get("labelled_on")
+    earlier = ({s["id"]: s["text"] for s in iter_jsonl(DATASETS / labelled_on["supervisions"]) if s["id"] in labels}
+               if labelled_on else {})
     rows, stats = [], Counter()
     for sup in iter_jsonl(DATASETS / src["supervisions"]):
         lab = labels.get(sup["id"])
         if lab is None:
             continue
         stats["labelled"] += 1
-        if lab["text"] != sup["text"]:
+        rewritten = lab["text"] != sup["text"]
+        if rewritten and lab["text"] != earlier.get(sup["id"]):
             raise ValueError(f"{sup['id']}: label text differs from the parent text")
         words = list(dict.fromkeys(w for w in lab["hotwords"] if w in sup["text"]))
         stats["words_not_in_text"] += len(lab["hotwords"]) - len(words)
+        if rewritten:
+            stats["rewritten"] += 1
+            stats["rewritten_with_hotwords"] += bool(words)
+            stats["rewritten_left_out"] += bool(lab["hotwords"]) and not words
         if words:
             rows.append((sup, recordings[sup["recording_id"]], words))
     stats["with_hotwords"] = len(rows)
@@ -373,7 +386,8 @@ def build(recipe, rows, lists, span_lists, segmenter):
             "audio_slots": [{"name": "primary", "purpose": "primary", "ref": {
                 "dataset_id": dataset_id, "version": version, "split": "train", "cut_id": sup["id"],
                 "start": sup["start"], "duration": sup["duration"]}}],
-            "target": sup["text"], "language": "zh", "hotwords": hotwords, "labels": {},
+            "target": sup["text"], "language": "zh", "hotwords": hotwords,
+            "labels": {"reference_kind": recipe["reference_kind"]} if recipe.get("reference_kind") else {},
             "metadata": {"confusable_hotwords": confusables, "confusable_kinds": kinds, "confusable_targets": targets},
         }).to_dict())
     return records, index, dict(drops)
@@ -437,6 +451,7 @@ def main():
     parser.add_argument("--workers", type=int, default=32)
     parser.add_argument("--out", type=Path, help="write here instead of the version directory (no registration)")
     parser.add_argument("--dump-pairs", type=Path, help="write each word's next DUMP unjudged candidates and stop")
+    parser.add_argument("--build-commit", help="pushed audio-data-contract commit holding this script and the recipe")
     args = parser.parse_args()
     recipe = yaml.safe_load(args.recipe.read_text())
     recipe["recipe_file"] = args.recipe.name
@@ -520,11 +535,27 @@ def main():
     if failures:
         sys.exit("QC failed, not registered:\n  " + "\n  ".join(failures))
     if not args.out:
-        es_train.register([declaration(recipe, target, report, len(vocab))], REPO / "catalog" / recipe["catalog"])
+        es_train.register([declaration(recipe, target, report, len(vocab), args.build_commit)],
+                          REPO / "catalog" / recipe["catalog"])
 
 
-def declaration(recipe, out, report, vocabulary_size):
+def declaration(recipe, out, report, vocabulary_size, build_commit=None):
     parent = f"{recipe['dataset_id']}@{recipe['source']['parent']}"
+    labelled_on = recipe["labels"].get("labelled_on")
+    carried = ""
+    if labelled_on:
+        lab = report["labels"]
+        carried = (f"热词是在 {labelled_on['version']} 的文本上标的；父版本改了文字的 {lab['rewritten']:,} 行沿用原标注，"
+                   f"只留仍原样出现在新文本里的词（{lab['words_not_in_text']:,} 个词不再出现，{lab['rewritten_left_out']:,} 行因此没有热词、不收）。")
+    build = {}
+    if build_commit:
+        build = {"build": {
+            "repo": "https://github.com/amphionspace/audio-data-contract", "commit": build_commit,
+            "script": "scripts/hotword_bench/build_zh_train_hotwords.py",
+            "command": f"python scripts/hotword_bench/build_zh_train_hotwords.py --recipe scripts/hotword_bench/{recipe['recipe_file']} --build-commit <commit>",
+            "seed": recipe["seed"], "determinism": "exact",
+            "note": "给定配方里的热词标注和 LLM 判定文件逐字节确定（每行的随机数按 seed 和记录 ID 取）；标注和判定由 LLM 生成，不保证逐字节复现。",
+        }}
 
     def artifact(name, kind, path, metadata=None):
         row = {"name": name, "kind": kind, "root_alias": ROOT_ALIAS, "relative_path": str(path.relative_to(DATA_ROOT)),
@@ -575,7 +606,7 @@ def declaration(recipe, out, report, vocabulary_size):
             "description": cjk_join(f"""{parent} 口语录音里有热词的行（{report['records']:,} 条，{report['duration_hours']:,} h）的热词训练版本。
                 选句：按录音统计含语气词或口头禅（啊、呃、嗯、吧、呢、就是、然后、那个等）的句子占比，取占比不低于 0.3 的录音（播客、访谈、热线、影视对白，不含新闻播报和朗读），
                 每段录音最多 100 句、每句至少 10 个汉字，随机取 {report['labels']['labelled']:,} 句送标；文本沿用父版本（保留语气词和数字写法，不书面化），v6 的评测隔离名单里的行不选。
-                热词：Qwen3.8-27B 用 amphiondata 的 extract_hotword 提示词抽取（12 句一请求，不复核，同 hotwords-v1），只保留文本里出现的词，{report['labels']['with_hotwords']:,} 句有热词。
+                热词：Qwen3.8-27B 用 amphiondata 的 extract_hotword 提示词抽取（12 句一请求，不复核，同 hotwords-v1），只保留文本里出现的词，{report['labels']['with_hotwords']:,} 句有热词。{carried}
                 metadata.confusable_hotwords 是两类干扰词，metadata.confusable_kinds 标明类别和来源，metadata.confusable_targets 记它模仿的词：
                 (a) 热词的近似词（sound / neighbor），每个热词最多 {recipe['confusables_per_word']} 个，{report['hotword_confusables']:,} 个；
                 (b) 句中非热词片段的近似词（span_sound / span_neighbor），片段是按 jieba 词典最大匹配切出的 2–4 字词（去掉最常用的 {recipe['spans']['stop_top']} 个词和含虚词字的词），
@@ -592,6 +623,8 @@ def declaration(recipe, out, report, vocabulary_size):
                         f"{recipe['run_dir']}/select_rows.py"],
             "limitations": cjk_join("""口语判定按语气词占比，是启发式；热词为 LLM 抽取、未经人工核对；近音按拼音推出（多音字靠 pypinyin 词组判断），不是声学相似度；
                 片段切词用 jieba 词典最大匹配，不是分词模型；同义、变形与乱码靠 LLM 判断，会有漏网。"""),
+            **build,
+            **recipe.get("provenance", {}),
         },
     }
 
