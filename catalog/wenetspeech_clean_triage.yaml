@@ -1,4 +1,4 @@
-# 占位登记：WenetSpeech v3 清洗复核队列按代码规则分流后的新标注版本，2026-12-14 开始，清洗线（amphiondata，Flow AF-151 第 12 行）。构建中，进度见状态文件。
+# WenetSpeech v3 清洗复核队列按代码规则分流后的新标注版本，2026-12-14，清洗线（amphiondata，Flow AF-151 第 12 行）。
   - schema_version: dataset-catalog/2.0
     dataset_id: wenetspeech_clean
     version: clean-v3-triage-v1-20261214
@@ -13,26 +13,116 @@
         kind: dataset-state
         root_alias: aidc_data
         relative_path: datasets/wenetspeech_clean/versions/clean-v3-triage-v1-20261214/state.json
+        expected_bytes: 1344
+        sha256: 6e65063459a9e0d71f467ddec182831473951b419179ece01dc81debd5ecdba5
+      - name: train_recordings
+        kind: lhotse-recordings
+        root_alias: aidc_data
+        relative_path: datasets/wenetspeech/source/cos-backup-20261011/legacy_asr/LHOTSE/WenetSpeech/data/manifests/wenetspeech_recordings_L.jsonl.gz
+        expected_bytes: 1467883
+        sha256: 86bca3ae47be573ee84d13e16c674d0cfb9e34d3f870a4a025d694973f4e8636
+        metadata:
+          record_count: 61127
+          description: 与 clean-v3-20260828 的 train_recordings 同一份录音清单（legacy_asr 的 COS 备份副本）
+      - name: train_supervisions
+        kind: lhotse-supervisions
+        root_alias: aidc_data
+        relative_path: datasets/wenetspeech_clean/versions/clean-v3-triage-v1-20261214/supervisions/wenetspeech_supervisions_L_clean.jsonl.gz
+        expected_bytes: 541339450
+        sha256: 25ecdef576a9537646aff8f4334c0c8dea0b4afd9b4936029efc7e880b46a49c
+        metadata:
+          record_count: 14625245
+          pass_count: 14568791
+          punctuated: false
+      - name: train_supervisions_punc
+        kind: lhotse-supervisions
+        root_alias: aidc_data
+        relative_path: datasets/wenetspeech_clean/versions/clean-v3-triage-v1-20261214/supervisions/wenetspeech_supervisions_L_punc.jsonl.gz
+        expected_bytes: 550063845
+        sha256: 7dc2ddebf6a249c7a09e0188cf7bdc78356fe41c6364366484a6ce7a47247122
+        metadata:
+          record_count: 14625245
+          pass_count: 14568791
+          punctuated: true
+      - name: triage_decisions
+        kind: jsonl-metadata
+        root_alias: aidc_data
+        relative_path: datasets/wenetspeech_clean/versions/clean-v3-triage-v1-20261214/triage/triage.jsonl.gz
+        expected_bytes: 87901229
+        sha256: 85ba351f27ecce99512d1cc5aacbad856b4195889f9e266a42cd7ce59cbe78fe
+        metadata:
+          record_count: 1217311
+          description: 复核队列逐条决定：队列原有字段（原标注、候选、清洗引擎的错误率）加 triage（decision keep/rewrite/review、差异类别 class、对齐编辑 edits、两个额外引擎的投票 votes、规则版本）；decision=review 的 529,465 条是仍待人工的队列
+      - name: extra_engine_hypotheses
+        kind: jsonl-metadata
+        root_alias: aidc_data
+        relative_path: datasets/wenetspeech_clean/versions/clean-v3-triage-v1-20261214/hyps/extra-engines.jsonl.gz
+        expected_bytes: 79792437
+        sha256: 1fe645b0c1eb75d6a070e185cd25fc3d7ddd1dd1463e6088b136eb525f7d99b6
+        metadata:
+          record_count: 2434622
+          description: 两个额外引擎对复核队列每条音频的转写（id、engine、text）：paraformer-zh 和 SenseVoiceSmall 各 1,217,311 条，没有失败条目
+      - name: train_exclude_records
+        kind: record-id-list
+        root_alias: aidc_data
+        relative_path: datasets/wenetspeech_clean/versions/clean-v3-triage-v1-20261214/exclude-records-eval-isolation.txt
+        expected_bytes: 112330
+        sha256: 51d87f456262eac037c5864ca11b07fe66d65e29ecc1735e610ec7c184965b2c
+        metadata:
+          record_count: 1368
+          description: 训练时的 exclude_records 名单（1,368 条）：文本与 amphion-eval 内置评测集参考同句的记录（scripts/eval_overlap/check_text.py，规则同 eval_overlap@oal-text-v1-20261128），ID 带本版本前缀
     splits:
       train:
         artifacts:
-          preparation_state:
-            - preparation_state
-        provenance:
-          preparation_status: building
+          recordings:
+            - train_recordings
+          supervisions:
+            - train_supervisions
+          punctuated_supervisions:
+            - train_supervisions_punc
+        statistics:
+          duration_hours: 9971.09193887743
+          duration_basis: 'sum of supervisions durations; overlapping segments may count speech more than once; custom.clean.pass=true only; sources: aidc_data:datasets/wenetspeech_clean/versions/clean-v3-triage-v1-20261214/supervisions/wenetspeech_supervisions_L_clean.jsonl.gz'
+          triage_rewrite_records: 429873
+          triage_keep_records: 257973
+          triage_review_records: 529465
+    recipe_parameters:
+      filter_rules: consensus-v6
+      rewrite_rules: wenetspeech-faithful-v5
+      triage_rules: content-triage-v2
+      writes:
+        - text
+        - custom.original_text
+        - custom.clean.triage
+      filters: custom.clean.pass=false
+      text_variants:
+        - plain
+        - punctuated
     provenance:
-      preparation_status: building
+      preparation_status: prepared
+      registered_at: '2026-12-14'
       owner: mingdong
       summary: WenetSpeech v3 复核队列规则分流版
-      description: >-
-        clean-v3-20260828 留给人工的内容复核队列（content_review，1,217,311 条：两个清洗引擎一致、但和原标注不同，没有自动改写）用
-        amphion-data triage（规则 content-triage-v2）分流。只差同音字（声调相同）或标点的保留原标注；只差开头结尾多出或少了的字、增删的虚词或语气词，
-        且 paraformer-zh 和 SenseVoiceSmall 两个额外引擎都更接近候选、候选的“儿”不比原标注少、没有重复字词的，改成候选；其余（句中换字或增减实词、
-        数词变化、虚词互换、重复字词、额外引擎转写为空）仍留给人工。改写的条目在 custom.original_text 留原标注，每条分到决定的条目带
-        custom.clean.triage（决定、差异类别、各引擎投票、规则版本）。其余记录与 clean-v3-20260828 相同。规则在 2,500 条分层抽样上定，其中 30 条人工听审。构建中。
+      description: clean-v3-20260828 留给人工的内容复核队列（content_review，1,217,311 条：两个清洗引擎一致、但和原标注不同，没有自动改写）用amphion-data triage（规则 content-triage-v2）分流：改成候选 429,873 条，保留原标注 257,973 条，仍留给人工 529,465 条。只差同音字（声调相同）或标点的保留原标注；只差开头结尾多出或少了的字（约三分之一是切段时截进来的相邻句首尾字）、增删的虚词或语气词，且 paraformer-zh 和 SenseVoiceSmall 两个额外引擎都更接近候选、候选的“儿”不比原标注少、没有重复字词变化的，改成候选；句中换字或增减实词、数字变化、虚词互换、重复字词变化、额外引擎转写为空的仍留给人工。改写的条目在 custom.original_text 留原标注（带标点），队列里每条都带 custom.clean.triage（决定、差异类别、各引擎投票、规则版本）。其余记录、字段、顺序与 clean-v3-20260828 逐条相同，custom.clean.pass 不变，时长相同。规则在 2,500 条分层抽样上定：其中人工听审 30 条，被改写的 7 条里 6 条候选对、1 条两份都不对，人判原标注对的 6 条都留给人工；gpt-6.3 校准 24 条里 23 条站候选。
       source: wenetspeech_clean@clean-v3-20260828
       method: amphion-data triage decide (content-triage-v2, extra engines paraformer-zh + SenseVoiceSmall) then triage apply on the punctuated v3 manifest
+      rules: content-triage-v2
+      changed_records: 429873
       run_dir: /workspace/workspace/mingdong/data/amphiondata/cleaning-audio-judge-20261212
+      verification: 新旧 manifest 逐条比对（run_dir full/verify_outputs.py，报告 full/verify/report.json）：两份各 14,625,245 条，顺序和 id 相同，除 text、custom.original_text、custom.clean.triage 外字段全同，text 只在 429,873 条 rewrite 上变化
+      eval_isolation: 按 catalog/README.md“评测隔离：同句检查”查了一遍（发布注册表 catalog 加本版本，2,925 个评测条目里 39 个读不到：已读到的测试集的 contract-v1 副本，和 librimix、librispeechmix 两个英文混合集）：1,368 条与评测参考同句，最多的是 wenetspeech test_net 584、ntuml2021 eval-zhen test 283、aishell3 test 192、magicdata test 84、aishell test 48；名单见 train_exclude_records，配方用作 exclude_records，不删记录。条数与父版本的名单（eval_overlap@oal-text-v1-20261128）相同，但有 25 条进、25 条出，都是本版改写的条目（例如“发生这么大的事。”改成“发生这么大的事儿。”后与评测句相同）
+      build:
+        repo: https://git.amphiondev.com/amphion/amphiondata
+        commit: b10900fb33f1c55fa5e687ca8da79eb4f506c541
+        script: src/amphiondata/cleaning/triage.py
+        command: >-
+          amphion-data triage decide <aidc_data>/datasets/wenetspeech/source/cos-backup-20261011/legacy_asr/WenetSpeech/lhotse/clean/v3-firered/workdir/wenetspeech_supervisions_L_punc/content_review.jsonl
+          --hyps hyps-paraformer-{0..7}.jsonl --hyps hyps-sensevoice-{0..7}.jsonl -o triage.jsonl &&
+          amphion-data triage apply <aidc_data>/datasets/wenetspeech/source/cos-backup-20261011/legacy_asr/WenetSpeech/lhotse/clean/v3-firered/wenetspeech_supervisions_L_punc.jsonl.gz
+          triage.jsonl -o supervisions/wenetspeech_supervisions_L_punc.jsonl.gz --non-punc supervisions/wenetspeech_supervisions_L_clean.jsonl.gz
+        seed: null
+        determinism: statistical
+        note: hyps 由 scripts/cleaning/transcribe_review_funasr.py 在 8 张 GPU 上分片生成（paraformer-zh、SenseVoiceSmall 各 8 片，--shard i/8），合并后即 extra_engine_hypotheses；GPU 推理不保证逐字节复现。给定 hyps，decide 和 apply 逐字节确定。完整命令见 run_dir full/run_transcribe.sh、full/run_triage.sh。
       # 音频同父版本；文本是弱标注加机器改写；没有说话人标注；规则抽样 2,500 条里人工听了 30 条。
       audio_construction: real_recording
       text_source: machine
