@@ -298,6 +298,15 @@
     metadata:
       record_count: 2799
       description: 训练时的 exclude_records 名单（2799 条）：有 Emilia2 目标句没通过逐字核对的记录，见 provenance.emilia2_targets
+  - name: exclude_records_short_answer_r5b
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ar-alt-twins-20261129-punchw-20261129/exclude-records-short-answer-r5b.txt
+    expected_bytes: 12454
+    sha256: 6207dae958047bbf74204acc3ae904c9e8b5b244018be42affca91183d10b591
+    metadata:
+      record_count: 390
+      description: 训练时的 exclude_records 名单（390 条）：答案只有语气词或一个词的 TS 记录，见 provenance.short_answer_r5b
   splits:
     ar:
       artifacts:
@@ -313,6 +322,8 @@
         duration_hours: 35.34
         duration_basis: clip duration (segment span, or the whole file)
   provenance:
+    short_answer_r5b: 2026-12-14 交付线任务 43 第五轮补充（r5b）：TS 记录的答案只有语气词或一个词（回放 031 答案只有“呃”），核实不了，训练价值也低。答案去掉标点和标签后，全是语气词（嗯、呃、啊、uh、um 等），或者除语气词外只剩一个词（中文按 jieba 分词，或不超过两个字；英文、西语、阿语按空格分词；数字串、字母串不算词）的记录列入 exclude-records-short-answer-r5b.txt，不删记录。目标不在场（答案本来就空）的不算。列入（划分
+      列入/有答案的记录）：ar 390/27,997。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round5-20261214/scripts/short_answers.py。
     emilia2_targets: 2026-12-14 交付线任务 43 第三轮：阿语场景池的 Emilia2 目标句是 Emilia2 自带的机器转写（实质是 Qwen3-ASR 伪标签）。按 yodas_ar@ar-train-verbatim-20261214 的逐字规则（清洗时 Qwen3-ASR-1.7B 与 whisper-large-v3 按 language=ar 的输出，两者都在 0.3
       以内或其中一个在 0.1 以内，且字幕没有切在话中间）检查每个 Emilia2 目标句，117,416 句里 15,449 句没通过；含这类目标句的记录列入 exclude-records-emilia2-targets.txt，不删记录。Common Voice 目标句没查。局限：Qwen 与标签一致不是独立核对（标签本来就出自 Qwen3-ASR），交付线 CE 029 在这里的两个转写都接近答案（0.14
       / 0.29），重新转写却差得远（0.86），这类筛不出来。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round3-20261214/scripts/scene_check.py。
@@ -459,6 +470,15 @@
     metadata:
       record_count: 1101
       description: 训练时的 exclude_records 名单（1101 条）：有 Emilia2 目标句没通过逐字核对的记录，见 provenance.emilia2_targets
+  - name: exclude_records_short_answer_r5b
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ar-hard-20261129-punchw-20261129/exclude-records-short-answer-r5b.txt
+    expected_bytes: 5351
+    sha256: d1284cbbfa23d2b2b12043fc12256ac0095ef3333740ca8793608e331cb3d162
+    metadata:
+      record_count: 133
+      description: 训练时的 exclude_records 名单（133 条）：答案只有语气词或一个词的 TS 记录，见 provenance.short_answer_r5b
   splits:
     ar:
       artifacts:
@@ -474,6 +494,8 @@
         duration_hours: 21.54
         duration_basis: clip duration (segment span, or the whole file)
   provenance:
+    short_answer_r5b: 2026-12-14 交付线任务 43 第五轮补充（r5b）：TS 记录的答案只有语气词或一个词（回放 031 答案只有“呃”），核实不了，训练价值也低。答案去掉标点和标签后，全是语气词（嗯、呃、啊、uh、um 等），或者除语气词外只剩一个词（中文按 jieba 分词，或不超过两个字；英文、西语、阿语按空格分词；数字串、字母串不算词）的记录列入 exclude-records-short-answer-r5b.txt，不删记录。目标不在场（答案本来就空）的不算。列入（划分
+      列入/有答案的记录）：ar 133/11,366。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round5-20261214/scripts/short_answers.py。
     emilia2_targets: 2026-12-14 交付线任务 43 第三轮：阿语场景池的 Emilia2 目标句是 Emilia2 自带的机器转写（实质是 Qwen3-ASR 伪标签）。按 yodas_ar@ar-train-verbatim-20261214 的逐字规则（清洗时 Qwen3-ASR-1.7B 与 whisper-large-v3 按 language=ar 的输出，两者都在 0.3
       以内或其中一个在 0.1 以内，且字幕没有切在话中间）检查每个 Emilia2 目标句，117,416 句里 15,449 句没通过；含这类目标句的记录列入 exclude-records-emilia2-targets.txt，不删记录。Common Voice 目标句没查。局限：Qwen 与标签一致不是独立核对（标签本来就出自 Qwen3-ASR），交付线 CE 029 在这里的两个转写都接近答案（0.14
       / 0.29），重新转写却差得远（0.86），这类筛不出来。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round3-20261214/scripts/scene_check.py。
@@ -620,6 +642,15 @@
     metadata:
       record_count: 1349
       description: 训练时的 exclude_records 名单（1349 条）：有 Emilia2 目标句没通过逐字核对的记录，见 provenance.emilia2_targets
+  - name: exclude_records_short_answer_r5b
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ar-handover-20261129-punchw-20261129/exclude-records-short-answer-r5b.txt
+    expected_bytes: 7671
+    sha256: c84479a2da319b8ac871ae2da40e6b0717b5eb1c818149409ca7a69d649b9216
+    metadata:
+      record_count: 195
+      description: 训练时的 exclude_records 名单（195 条）：答案只有语气词或一个词的 TS 记录，见 provenance.short_answer_r5b
   splits:
     ar:
       artifacts:
@@ -635,6 +666,8 @@
         duration_hours: 17.52
         duration_basis: clip duration (segment span, or the whole file)
   provenance:
+    short_answer_r5b: 2026-12-14 交付线任务 43 第五轮补充（r5b）：TS 记录的答案只有语气词或一个词（回放 031 答案只有“呃”），核实不了，训练价值也低。答案去掉标点和标签后，全是语气词（嗯、呃、啊、uh、um 等），或者除语气词外只剩一个词（中文按 jieba 分词，或不超过两个字；英文、西语、阿语按空格分词；数字串、字母串不算词）的记录列入 exclude-records-short-answer-r5b.txt，不删记录。目标不在场（答案本来就空）的不算。列入（划分
+      列入/有答案的记录）：ar 195/14,010。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round5-20261214/scripts/short_answers.py。
     emilia2_targets: 2026-12-14 交付线任务 43 第三轮：阿语场景池的 Emilia2 目标句是 Emilia2 自带的机器转写（实质是 Qwen3-ASR 伪标签）。按 yodas_ar@ar-train-verbatim-20261214 的逐字规则（清洗时 Qwen3-ASR-1.7B 与 whisper-large-v3 按 language=ar 的输出，两者都在 0.3
       以内或其中一个在 0.1 以内，且字幕没有切在话中间）检查每个 Emilia2 目标句，117,416 句里 15,449 句没通过；含这类目标句的记录列入 exclude-records-emilia2-targets.txt，不删记录。Common Voice 目标句没查。局限：Qwen 与标签一致不是独立核对（标签本来就出自 Qwen3-ASR），交付线 CE 029 在这里的两个转写都接近答案（0.14
       / 0.29），重新转写却差得远（0.86），这类筛不出来。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round3-20261214/scripts/scene_check.py。
@@ -781,6 +814,15 @@
     metadata:
       record_count: 1828
       description: 训练时的 exclude_records 名单（1828 条）：有 Emilia2 目标句没通过逐字核对的记录，见 provenance.emilia2_targets
+  - name: exclude_records_short_answer_r5b
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ar-solo-20261129-punchw-20261129/exclude-records-short-answer-r5b.txt
+    expected_bytes: 12300
+    sha256: 0d81f9604b8288eaaf03b4b47dfdd57caa0dcfb6d91415dafc9f1af9f4c97bcb
+    metadata:
+      record_count: 410
+      description: 训练时的 exclude_records 名单（410 条）：答案只有语气词或一个词的 TS 记录，见 provenance.short_answer_r5b
   splits:
     ar:
       artifacts:
@@ -796,6 +838,8 @@
         duration_hours: 20.15
         duration_basis: clip duration (segment span, or the whole file)
   provenance:
+    short_answer_r5b: 2026-12-14 交付线任务 43 第五轮补充（r5b）：TS 记录的答案只有语气词或一个词（回放 031 答案只有“呃”），核实不了，训练价值也低。答案去掉标点和标签后，全是语气词（嗯、呃、啊、uh、um 等），或者除语气词外只剩一个词（中文按 jieba 分词，或不超过两个字；英文、西语、阿语按空格分词；数字串、字母串不算词）的记录列入 exclude-records-short-answer-r5b.txt，不删记录。目标不在场（答案本来就空）的不算。列入（划分
+      列入/有答案的记录）：ar 410/21,079。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round5-20261214/scripts/short_answers.py。
     emilia2_targets: 2026-12-14 交付线任务 43 第三轮：阿语场景池的 Emilia2 目标句是 Emilia2 自带的机器转写（实质是 Qwen3-ASR 伪标签）。按 yodas_ar@ar-train-verbatim-20261214 的逐字规则（清洗时 Qwen3-ASR-1.7B 与 whisper-large-v3 按 language=ar 的输出，两者都在 0.3
       以内或其中一个在 0.1 以内，且字幕没有切在话中间）检查每个 Emilia2 目标句，117,416 句里 15,449 句没通过；含这类目标句的记录列入 exclude-records-emilia2-targets.txt，不删记录。Common Voice 目标句没查。局限：Qwen 与标签一致不是独立核对（标签本来就出自 Qwen3-ASR），交付线 CE 029 在这里的两个转写都接近答案（0.14
       / 0.29），重新转写却差得远（0.86），这类筛不出来。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round3-20261214/scripts/scene_check.py。
@@ -865,6 +909,15 @@
     metadata:
       record_count: 4439
       description: 训练时的 exclude_records 名单（4439 条）：有 Emilia2 目标句没通过逐字核对的记录，见 provenance.emilia2_targets
+  - name: exclude_records_short_answer_r5b
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ar-1spk-v1-20261129/exclude-records-short-answer-r5b.txt
+    expected_bytes: 81477
+    sha256: 136ccf9aa9d5b6a66783c79656a0cc872e27951b3dfba048efeb4ff1acd74e21
+    metadata:
+      record_count: 971
+      description: 训练时的 exclude_records 名单（971 条）：答案只有语气词或一个词的 TS 记录，见 provenance.short_answer_r5b
   splits:
     ar:
       artifacts:
@@ -878,6 +931,8 @@
         duration_hours: 45.1
         duration_basis: duration of the target (mixture slot) files
   provenance:
+    short_answer_r5b: 2026-12-14 交付线任务 43 第五轮补充（r5b）：TS 记录的答案只有语气词或一个词（回放 031 答案只有“呃”），核实不了，训练价值也低。答案去掉标点和标签后，全是语气词（嗯、呃、啊、uh、um 等），或者除语气词外只剩一个词（中文按 jieba 分词，或不超过两个字；英文、西语、阿语按空格分词；数字串、字母串不算词）的记录列入 exclude-records-short-answer-r5b.txt，不删记录。目标不在场（答案本来就空）的不算。列入（划分
+      列入/有答案的记录）：ar 971/48,867。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round5-20261214/scripts/short_answers.py。
     emilia2_targets: 2026-12-14 交付线任务 43 第三轮：阿语场景池的 Emilia2 目标句是 Emilia2 自带的机器转写（实质是 Qwen3-ASR 伪标签）。按 yodas_ar@ar-train-verbatim-20261214 的逐字规则（清洗时 Qwen3-ASR-1.7B 与 whisper-large-v3 按 language=ar 的输出，两者都在 0.3
       以内或其中一个在 0.1 以内，且字幕没有切在话中间）检查每个 Emilia2 目标句，117,416 句里 15,449 句没通过；含这类目标句的记录列入 exclude-records-emilia2-targets.txt，不删记录。Common Voice 目标句没查。局限：Qwen 与标签一致不是独立核对（标签本来就出自 Qwen3-ASR），交付线 CE 029 在这里的两个转写都接近答案（0.14
       / 0.29），重新转写却差得远（0.86），这类筛不出来。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round3-20261214/scripts/scene_check.py。
