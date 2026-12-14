@@ -84,3 +84,47 @@
       rows with hotwords by duration: 5-8 s 538707, 8-10 s 78547, 10-15 s 17228, 15-20 s 12427, 20-30 s 158
       gsb text-match rows excluded: 1833
       gsb recordings dropped whole: 36
+# 同一份领域热词标注换到训练文本终版 v7（AF-349），2026-12-14。占位，构建中。
+- schema_version: dataset-catalog/2.0
+  dataset_id: wenetspeech_clean
+  version: train-punc-v1-20261102-final-v7-20261214-domainhw-v1-20261214
+  languages:
+  - zh
+  tasks:
+  - asr_hotwords
+  aliases: []
+  derived_from: wenetspeech_clean@train-punc-v1-20261102-final-v7-20261214
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/wenetspeech_clean/versions/train-punc-v1-20261102-final-v7-20261214-domainhw-v1-20261214/state.json
+  splits:
+    train:
+      artifacts:
+        preparation_state:
+        - preparation_state
+      provenance:
+        preparation_status: building
+  provenance:
+    preparation_status: building
+    owner: mingdong
+    description: wenetspeech_clean@train-punc-v1-20261102-final-v6-20261201-domainhw-v1-20261210 换到训练文本终版 v7：在 wenetspeech_clean@train-punc-v1-20261102-final-v7-20261214 上按原规则重新选句（v7 评测隔离名单、GigaSpeechBench Vertical-Domain 中文文本隔离），沿用原来的领域热词标注，v7 改了文字的行只留仍原样出现在新文本里的热词。构建中。
+    source: wenetspeech_clean@train-punc-v1-20261102-final-v7-20261214
+    method: domainhw-v1
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/wenet-hotwords-20261210
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: 22614bf01ef923e29ae61759b3de0ca5814a5447
+      script: scripts/hotword_bench/rebase_domain_hotwords.py
+      command: python -I scripts/hotword_bench/rebase_domain_hotwords.py --labelled <datasets>/wenetspeech_clean/versions/train-punc-v1-20261102-final-v6-20261201-domainhw-v1-20261210 --parent <datasets>/wenetspeech_clean/versions/train-punc-v1-20261102-final-v7-20261214 --gsb <run_dir>/gsb --out <datasets>/wenetspeech_clean/versions/train-punc-v1-20261102-final-v7-20261214-domainhw-v1-20261214
+      seed: 20261214
+      determinism: exact
+      note: 给定旧版本的标注、新父版本和 GSB 文本逐字节确定；标注本身由 LLM 生成（见旧版本），不重跑。
+    audio_construction: real_recording
+    text_source: machine
+    speaker_source: none
+    listening:
+      status: none
+    allowed_uses:
+    - train
