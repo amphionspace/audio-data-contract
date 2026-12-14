@@ -1,6 +1,5 @@
 # 训练文本终版 v7（text-final-v7）：规则 10 复核队列改写（content-triage-v3），只有 wenetspeech_clean，规范见 docs/reference/training-text.md（v7）。
 # 生成脚本 scripts/text_final/build_v7.py。
-# 占位，构建中。
 - schema_version: dataset-catalog/2.0
   dataset_id: wenetspeech_clean
   version: train-punc-v1-20261102-final-v7-20261214
@@ -9,29 +8,105 @@
   tasks:
   - asr
   aliases: []
-  derived_from: wenetspeech_clean@train-punc-v1-20261102-final-v6-20261201
   artifacts:
   - name: preparation_state
     kind: dataset-state
     root_alias: aidc_data
     relative_path: datasets/wenetspeech_clean/versions/train-punc-v1-20261102-final-v7-20261214/state.json
+  - name: train_recordings
+    kind: lhotse-recordings
+    root_alias: aidc_data
+    relative_path: datasets/wenetspeech_clean/versions/train-punc-v1-20261102-ctxclean-20261110/recordings/train.jsonl.gz
+    expected_bytes: 1437000
+    sha256: 792596fc3a2d6b0992ae95f7dbad715d85fae66efc748c0d1249c202bac9acd4
+    metadata:
+      record_count: 60937
+  - name: train_supervisions_punc_0
+    kind: lhotse-supervisions
+    root_alias: aidc_data
+    relative_path: datasets/wenetspeech_clean/versions/train-punc-v1-20261102-final-v7-20261214/text/train_supervisions_punc_0.jsonl.gz
+    expected_bytes: 533644250
+    sha256: d32316c66d044ac363715d0d2cfb77b9b2e92203dbde0cdddcc64f55147e267a
+    metadata:
+      record_count: 14480879
+  - name: zhen_fix_patches
+    kind: jsonl-metadata
+    root_alias: aidc_data
+    relative_path: datasets/wenetspeech_clean/versions/train-punc-v1-20261102-final-v6-20261201/evidence/patches.jsonl
+    expected_bytes: 17077286
+    sha256: 7a8cbff0316ac936d3ab15f420b0459b2d04d539df13879965f6744de1d31f8e
+    metadata:
+      record_count: 20510
+      description: 全部候选的逐条处理（zhen-fix-en-v1、v2 和 v3）：标注原文、改后文本、替换或插入、标注片段和英文、Qwen3-ASR（自动语种、强制中文）、whisper-large-v3、FireRedASR2-AED 的转写、v1 的处理和原因、朗读语料对照（命中次数、写成英文次数）、WenetSpeech 全量里含该片段的条数 N 和 Qwen 写出该英文的条数 Q、估计改错率、v2 和 v3 的处理和原因、终版 v5 原文和改后文本
+  - name: triage_patches
+    kind: jsonl-metadata
+    root_alias: aidc_data
+    relative_path: datasets/wenetspeech_clean/versions/train-punc-v1-20261102-final-v7-20261214/evidence/patches.jsonl
+    expected_bytes: 243467425
+    sha256: 0a3c5050c4ebd7932542f1a7f263cdce8fdbe1bb723e98d7d508e38900453de4
+    metadata:
+      record_count: 420898
+      description: wenetspeech_clean@clean-v3-triage-v1-20261214 的改写在终版里的逐条处理：差异类别和明细、原标注、候选、实际改写文本（同音字保留原标注）、给标点学生的无标点文本和学生输出、终版 v6 原文和 v7 文本、处理（apply/skip）和跳过原因
+  - name: record_index
+    kind: lance-record-index
+    root_alias: aidc_data
+    relative_path: datasets/wenetspeech_clean/versions/train-punc-v1-20261102-final-v7-20261214/record_index/index.json
+    expected_bytes: 796
+    sha256: d8803eaf761ef2122154f6cd77ec02d5f6e5ccaf9a823d5adf16e5eb605e3a97
+    metadata:
+      snapshot_version: 13
+      rows: 14480879
+      schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  - name: train_exclude_records
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/wenetspeech_clean/versions/train-punc-v1-20261102-final-v7-20261214/exclude-records-eval-isolation.txt
+    expected_bytes: 125882
+    sha256: dcc4b3da01a408fce0466c830578e00831786b9c7c7ef5638691de717cc565e7
+    metadata:
+      record_count: 1323
+      description: 训练时的 exclude_records 名单（1,323 条）：文本与 amphion-eval 内置评测集参考同句的记录（scripts/eval_overlap/check_text.py，规则同 eval_overlap@oal-text-v1-20261128），ID 带本版本前缀
   splits:
     train:
       artifacts:
-        preparation_state:
-        - preparation_state
-      provenance:
-        preparation_status: building
+        recordings:
+        - train_recordings
+        supervisions:
+        - train_supervisions_punc_0
+        records_lance:
+        - record_index
+      statistics:
+        records: 14480879
+        recordings: 60937
+        recordings_with_supervisions: 60928
+        duration_hours: 9919.264
+        duration_basis: sum of supervision duration
+        zhen_fix_changed_records: 3727
+        final_v2_changed_records: 8
+        final_v4_changed_records: 446486
+        zhen_fix_v2_changed_records: 4898
+        zhen_fix_v3_changed_records: 2896
+        triage_v7_changed_records: 420818
+  derived_from: wenetspeech_clean@train-punc-v1-20261102-final-v6-20261201
+  recipe_parameters:
+    spec: docs/reference/training-text.md（v7）
+    start: wenetspeech_clean@train-punc-v1-20261102-final-v6-20261201
+    rounds: 规则 10（复核队列改写，content-triage-v3）：wenetspeech_clean@clean-v3-triage-v1-20261214 的改写有 420,898 条在终版里，改 420,818 条（跳过 80 条：numbers_differ 74、final_v6_text_differs 6）
+    unchanged: 其余文本、录音清单、音频和 dev/test 划分，引用起点版本的产物
   provenance:
-    preparation_status: building
+    summary: WenetSpeech 训练文本复核队列改写
+    description: wenetspeech_clean@train-punc-v1-20261102 的训练文本终版 v7：在 wenetspeech_clean@train-punc-v1-20261102-final-v6-20261201 上规则 10（复核队列改写，content-triage-v3）：wenetspeech_clean@clean-v3-triage-v1-20261214 的改写有 420,898 条在终版里，改 420,818 条（跳过 80 条：numbers_differ 74、final_v6_text_differs 6），按 audio-data-contract docs/reference/training-text.md（v7）。清洗时两个引擎一致、但和原标注不同的复核队列，按 amphiondata triage 规则只改开头结尾的字、虚词和语气词，且两个额外引擎（paraformer-zh、SenseVoiceSmall）都更接近候选；只差同音字的位置保留原标注的字。改写后的文本按规则 1 用标点学生模型重新加书面化标点（提示同当初加标点时的 Qwen3-ASR 转写），再做规则 5、7、9。终版 v6 文本已被规则 3、4 改过、或数字写法和 v6 不同的行跳过。原文本存进 custom.content_triage；其余字段、录音清单和音频照旧，引用起点版本的产物。
     owner: mingdong
-    description: wenetspeech_clean@train-punc-v1-20261102 的训练文本终版 v7：在 wenetspeech_clean@train-punc-v1-20261102-final-v6-20261201 上按 content-triage-v3 写入复核队列的改写（规则 10，改写见 wenetspeech_clean@clean-v3-triage-v1-20261214）。构建中。
+    snapshot_date: '2026-12-14'
     source: wenetspeech_clean@train-punc-v1-20261102-final-v6-20261201
-    sources:
-    - wenetspeech_clean@clean-v3-triage-v1-20261214
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/cleaning-audio-judge-20261212/final-v7
     method: text-final-v7
     rules: content-triage-v3
-    run_dir: /workspace/workspace/mingdong/data/amphiondata/cleaning-audio-judge-20261212/final-v7
+    changed_records: 420818
+    build_script: scripts/text_final/build_v7.py
+    eval_isolation: 按 catalog/README.md“评测隔离：同句检查”查了一遍（发布注册表 catalog 加本版本，2,925 个评测条目里 39 个读不到：已读到的测试集的 contract-v1 副本和两个英文混合集）：1,323 条与评测参考同句，最多的是 wenetspeech test_net 579、ntuml2021 eval-zhen test 280、aishell3 test 170、magicdata test 84、wenetspeech_chuan test_easy 42；名单见 train_exclude_records，配方用作 exclude_records，不删记录。条数和 v6 相同，25 条进、25 条出，都是本版改写的行（“无论发生什么事。”改成“……事儿。”后同句，“不知道发生了什么事。”改成“……事儿。”后不再同句）
+    sources:
+    - wenetspeech_clean@clean-v3-triage-v1-20261214
     build:
       repo: https://github.com/amphionspace/audio-data-contract
       commit: 3cefedc82576e951da02ed17512b8ca19c7d0b1d
