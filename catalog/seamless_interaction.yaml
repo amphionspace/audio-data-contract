@@ -227,3 +227,8 @@
     integrity: verified
     integrity_method: upstream hashes are per tar and cannot be checked on partial reads; every wav member was checked (RIFF/WAVE header, data size equals member size, decoded frames equal header frames, FLAC re-read frame count), the sha256 of every original member is in the index, and after extraction every index row was re-checked against its file (FLAC size, frames, sample rate; JSON sha256)
     local_scan_date: '2026-12-14'
+    audio_construction: real_conversation
+    text_source: machine
+    speaker_source: corpus_labels
+    listening: {status: none}
+    allowed_uses: [train, model_selection]
