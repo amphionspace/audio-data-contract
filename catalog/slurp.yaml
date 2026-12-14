@@ -1,0 +1,103 @@
+  - schema_version: dataset-catalog/2.0
+    dataset_id: slurp
+    version: zenodo-4274930
+    languages:
+      - en
+    tasks:
+      - asr
+    aliases: []
+    artifacts:
+      - name: source
+        kind: source-directory
+        root_alias: slurp
+        relative_path: source/zenodo-4274930
+        metadata:
+          file_count: 2
+          expected_bytes: 3918185949
+          tree_sha256: a0c4fd2fa4e0df11e237530bd076444af1e8fe259dc25734011955cf35d58f81
+      - name: annotations
+        kind: source-directory
+        root_alias: slurp
+        relative_path: source/github-8eb1654
+        metadata:
+          file_count: 4
+          expected_bytes: 36707680
+          tree_sha256: bc85ee2a8805365806ff5e9cd0d09443c5861a04a9f04668a06b2251490a10a4
+      - name: download_state
+        kind: dataset-state
+        root_alias: slurp
+        relative_path: versions/zenodo-4274930/download_state/state.json
+        expected_bytes: 920
+        sha256: 5c42dfc7d8c600a32ab9b0334f6c0905caede7341a41e53af03b0000bff26b2f
+    splits:
+      train:
+        artifacts:
+          source:
+            - source
+            - annotations
+        statistics:
+          count: 50628
+          duration_hours: 40.2276
+          duration_basis: FLAC header duration of every recording listed in dataset/slurp/train.jsonl (one recording is listed under two utterances and counted twice); headset 24,210 recordings / 18.8741 h, far-field 26,418 / 21.3535 h
+          utterances: 11514
+          speakers: 166
+          sample_formats:
+            1ch/16000Hz/PCM_16: 50628
+      devel:
+        artifacts:
+          source:
+            - source
+            - annotations
+        statistics:
+          count: 8690
+          duration_hours: 6.902
+          duration_basis: FLAC header duration of every recording listed in dataset/slurp/devel.jsonl; headset 4,173 recordings / 3.234 h, far-field 4,517 / 3.668 h
+          utterances: 2033
+          speakers: 137
+          sample_formats:
+            1ch/16000Hz/PCM_16: 8690
+      test:
+        artifacts:
+          source:
+            - source
+            - annotations
+        statistics:
+          count: 13078
+          duration_hours: 10.2533
+          duration_basis: FLAC header duration of every recording listed in dataset/slurp/test.jsonl; headset 6,281 recordings / 4.8357 h, far-field 6,797 / 5.4177 h
+          utterances: 2974
+          speakers: 142
+          sample_formats:
+            1ch/16000Hz/PCM_16: 13078
+    provenance:
+      # 来源声明：真人对着设备念众包写好的智能家居口令，耳麦和远场设备同时录；文本是口令原文（人写），说话人编号来自发布方的 metadata.json；没有人听审过。
+      audio_construction: real_recording
+      text_source: human
+      speaker_source: corpus_labels
+      listening: {status: none}
+      allowed_uses: [train, model_selection]
+      summary: 英语智能家居口令真人录音（SLURP）
+      source: Zenodo
+      source_id: zenodo:4274930
+      revision: '4274930'
+      url: https://zenodo.org/records/4274930
+      paper: https://arxiv.org/abs/2011.13205
+      release_date: '2020-11'
+      description: >-
+        Spoken Language Understanding Resource Package（EMNLP 2020）：真人对着设备念众包写好的智能家居口令
+        （18 个场景、46 种动作、93 种意图，带实体标注），每句同时用近讲耳麦（文件名带 -headset）和若干远场设备录音，共 72,395 条
+        16 kHz 单声道 FLAC、57.4 小时。官方划分 train 11,514 句 / 50,628 条录音、devel 2,033 / 8,690、test 2,974 / 13,078；
+        三个划分之间没有相同录音，但说话人大量重合（metadata.json 里有 174 个说话人编号，train 与 test 共有 136 个），
+        不是按说话人切分的。文本取 GitHub 仓库 pswietojanski/slurp 的 train/devel/test.jsonl（口令原文、规范化文本、意图、实体、
+        每条录音的文件名）和 metadata.json（每条录音的说话人编号和众包核对状态）。同一份 Zenodo 记录里的 slurp_synth（TTS 合成）
+        和 GitHub 里的 train_synthetic.jsonl 不收。音频 CC BY-NC 4.0（不可商用），文本 CC BY 4.0。
+      license:
+        - cc-by-nc-4.0
+        - cc-by-4.0
+      download_scope: slurp_real.tar.gz and LICENSE.txt from Zenodo record 4274930 (slurp_synth.tar.gz skipped); dataset/slurp/{train,devel,test}.jsonl and metadata.json from GitHub pswietojanski/slurp at commit 8eb16545762be97ace75334109d73824217311f1 (train_synthetic.jsonl and lm.txt skipped)
+      expected_download_files: 6
+      expected_download_bytes: 3954893629
+      download_mirror: Zenodo record files API (direct); GitHub contents API and raw.githubusercontent.com via the configured proxy
+      integrity: verified
+      integrity_method: md5 from the Zenodo record API for both Zenodo files; git blob sha1 from the pinned tree for the GitHub files (journal in versions/zenodo-4274930/annotations_state/)
+      local_scan_date: '2026-12-14'

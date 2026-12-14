@@ -992,6 +992,18 @@ NPTEL2020 印度英语讲课的双引擎核对标签
 - `slr162_noisy_conversation@train-label-v1-20261201`：OpenSLR 162（本科生项目录制的嘈杂多人英文对话，189 段、每段约 20 秒，audio_189.wav 只有文件头，已跳过）。MOSS-Transcribe-Diarize 0.9B 打说话人和文本，每段整段作为一个窗口用 Qwen3-ASR-1.7B 核对（WER ≤15）：保留 176 段 / 0.94 h。说话人没有独立核对。文本按规则 2 标点集合确定性规整
 - 含派生版本（与源数据可能重叠）
 
+### slurp
+
+英语智能家居口令真人录音（SLURP）
+
+语言：en · 任务：语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [slurp@zenodo-4274930](../../catalog/slurp.yaml#L1) | 57.4 | 已登记 | 没有 |
+
+- `slurp@zenodo-4274930`：Spoken Language Understanding Resource Package（EMNLP 2020）：真人对着设备念众包写好的智能家居口令 （18 个场景、46 种动作、93 种意图，带实体标注），每句同时用近讲耳麦（文件名带 -headset）和若干远场设备录音，共 72,395 条 16 kHz 单声道 FLAC、57.4 小时。官方划分 train 11,514 句 / 50,628 条录音、devel 2,033 / 8,690、test 2,974 / 13,078； 三个划分之间没有相同录音，但说话人大量重合（metadata.json 里有 174 个说话人编号，train 与 test 共有 136 个）， 不是按说话人切分的。文本取 GitHub 仓库 pswietojanski/slurp 的 train/devel/test.jsonl（口令原文、规范化文本、意图、实体、 每条录音的文件名）和 metadata.json（每条录音的说话人编号和众包核对状态）。同一份 Zenodo 记录里的 slurp_synth（TTS 合成） 和 GitHub 里的 train_synthetic.jsonl 不收。音频 CC BY-NC 4.0（不可商用），文本 CC BY 4.0
+
 ### spgispeech
 
 SPGISpeech 1.0 开发集（dev 三分之一）
