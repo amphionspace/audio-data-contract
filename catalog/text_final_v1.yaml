@@ -1227,6 +1227,15 @@
       snapshot_version: 13
       rows: 42051
       schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  - name: exclude_records_window_edge
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ami_sdm/versions/turn-taking-20261014-utts-punc-20261102-final-v1-20261120/exclude-records-window-edge.txt
+    expected_bytes: 312309
+    sha256: 3e671b2f89255a93b8d642ad02c1e896f88e702af12a313ca9b753a6cfcf630c
+    metadata:
+      record_count: 6903
+      description: 训练时的 exclude_records 名单（6903 条）：窗口起止切在相关说话人一句话中间（≥0.2 秒）的记录，见 provenance.window_edge
   splits:
     train_2spk:
       task: ts_asr
@@ -1265,6 +1274,9 @@
         records: 13117
       provenance: {}
   provenance:
+    window_edge: 2026-12-14 交付线任务 43 第四轮：真实多人窗口的起点或终点切在一句话中间，音频和答案对不上（回放 090：注册人“…大家都有时间的话，就是”有 2.41 秒在窗口里，答案里没有）。按 AMI icefall-20260908 标注（训练划分里有 18 个 icefall dev 会议，也用 dev 标注）查：相关说话人的句子跨过窗口边界时，没进答案的句子在窗口内的部分
+      ≥0.2 秒，或进了答案的句子在窗口外的部分 ≥0.2 秒，就列入 exclude-records-window-edge.txt，不删记录。相关说话人按答案规格定：TS 只看注册人，train_neg 看注册人的话有没有跨进窗口。只有语气词的句子不算。各划分列入：train_2spk 387/5,081；train_3spk 3,853/23,853；train_neg 2,663/13,117。脚本
+      /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round4-20261214/scripts/window_edges.py、edge_lists.py。
     owner: mingdong
     description: ami_sdm@turn-taking-20261014-utts-punc-20261102（交付配方 v7set34 训练用的版本）的训练文本终版，按 audio-data-contract docs/reference/training-text.md（v1） 应用全部已执行的文本修正，替代配方原来的版本和中间修正版本。起点 ami_sdm@turn-taking-20261014-utts-punc-20261102；已含修正：无（各轮修正对本数据都没有改动）。其余字段、录音清单和音频照旧，引用起点版本的产物。
     source: ami_sdm@turn-taking-20261014-utts-punc-20261102
@@ -1478,6 +1490,15 @@
     relative_path: datasets/chime6/versions/turn-taking-20261014/duration_distribution.json
     expected_bytes: 14407
     sha256: 6ee51771a4e6609a457dc04f68e52fdcf4fa2fb8b1003ff10135304740137a82
+  - name: exclude_records_window_edge
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/chime6/versions/turn-taking-20261014-final-v1-20261120/exclude-records-window-edge.txt
+    expected_bytes: 327742
+    sha256: d65a3d389fb9e27e481451831f3a11afcfa27c624c85113b25ffb0ae70894c1f
+    metadata:
+      record_count: 7973
+      description: 训练时的 exclude_records 名单（7973 条）：窗口起止切在相关说话人一句话中间（≥0.2 秒）的记录，见 provenance.window_edge
   splits:
     eval_2spk:
       group: eval
@@ -1671,6 +1692,8 @@
     rounds: 书面化标点（底版本自带）；其余修正对本数据没有改动
     unchanged: 规则没有改动的文本文件、录音清单、音频和非 train 划分，引用起点版本的产物
   provenance:
+    window_edge: 2026-12-14 交付线任务 43 第四轮：真实多人窗口的起点或终点切在一句话中间，音频和答案对不上（回放 090：注册人“…大家都有时间的话，就是”有 2.41 秒在窗口里，答案里没有）。按 CHiME-6 修订版转写查：相关说话人的句子跨过窗口边界时，没进答案的句子在窗口内的部分 ≥0.2 秒，或进了答案的句子在窗口外的部分 ≥0.2 秒，就列入 exclude-records-window-edge.txt，不删记录。相关说话人按答案规格定：TS
+      只看注册人，train_neg 看注册人的话有没有跨进窗口。只有语气词的句子不算。各划分列入：train_2spk 66/1,181；train_3spk 4,170/25,258；train_neg 3,737/10,959。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round4-20261214/scripts/window_edges.py、edge_lists.py。
     description: chime6@turn-taking-20261014（交付配方 v7set34 训练用的版本）的训练文本终版，按 audio-data-contract docs/reference/training-text.md（v1） 应用全部已执行的文本修正，替代配方原来的版本和中间修正版本。起点 chime6@turn-taking-20261014；已含修正：无（各轮修正对本数据都没有改动）。其余字段、录音清单和音频照旧，引用起点版本的产物。
     snapshot_date: '2026-11-20'
     source: chime6@turn-taking-20261014
@@ -5001,6 +5024,15 @@
       snapshot_version: 13
       rows: 24486
       schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  - name: exclude_records_window_edge
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ts_real_train/versions/en-v1-20261101-utts-punc-20261102-final-v1-20261120/exclude-records-window-edge.txt
+    expected_bytes: 540
+    sha256: 2219d1011c4573e503299fcff34f76446692b149eff75a8254adcb26e6348438
+    metadata:
+      record_count: 18
+      description: 训练时的 exclude_records 名单（18 条）：窗口起止切在相关说话人一句话中间（≥0.2 秒）的记录，见 provenance.window_edge
   splits:
     ami:
       task: ts_asr
@@ -5027,6 +5059,8 @@
         records: 432
       provenance: {}
   provenance:
+    window_edge: 2026-12-14 交付线任务 43 第四轮：真实多人窗口的起点或终点切在一句话中间，音频和答案对不上（回放 090：注册人“…大家都有时间的话，就是”有 2.41 秒在窗口里，答案里没有）。按各来源的源标注（AliMeeting TextGrid、AISHELL-4 lhotse 标注、RAMC legacy-20260804、AMI icefall-20260908）查：相关说话人的句子跨过窗口边界时，没进答案的句子在窗口内的部分
+      ≥0.2 秒，或进了答案的句子在窗口外的部分 ≥0.2 秒，就列入 exclude-records-window-edge.txt，不删记录。相关说话人按答案规格定：TS 只看注册人，train_neg 看注册人的话有没有跨进窗口。只有语气词的句子不算。各划分列入：ami 18/24,054。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round4-20261214/scripts/window_edges.py、edge_lists.py。
     owner: mingdong
     description: ts_real_train@en-v1-20261101-utts-punc-20261102（交付配方 v7set34 训练用的版本）的训练文本终版，按 audio-data-contract docs/reference/training-text.md（v1） 应用全部已执行的文本修正，替代配方原来的版本和中间修正版本。起点 ts_real_train@en-v1-20261101-utts-punc-20261102；已含修正：无（各轮修正对本数据都没有改动）。其余字段、录音清单和音频照旧，引用起点版本的产物。
     source: ts_real_train@en-v1-20261101-utts-punc-20261102
