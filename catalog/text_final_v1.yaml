@@ -3800,6 +3800,15 @@
       snapshot_version: 13
       rows: 24000
       schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  - name: exclude_records_babble_intelligible
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ts_nonspeech_pool/versions/babble-20261024-final-v1-20261120/exclude-records-babble-intelligible.txt
+    expected_bytes: 69842
+    sha256: e548636bd99909410692ea31c4f47c4b793b86b2b8b63f61243b59f6f1c7faed
+    metadata:
+      record_count: 1486
+      description: 训练时的 exclude_records 名单（1486 条）：背景人声里有能听出的词的片段，见 provenance.babble_intelligible
   splits:
     all:
       artifacts:
@@ -3815,6 +3824,8 @@
         duration_hours: 38.7
         duration_basis: clip duration (segment span, or the whole file)
   provenance:
+    babble_intelligible: 2026-12-14 交付线任务 43 第三轮：空目标池局部听得清（ts_nonspeech_pool babble_noise_train-zh:001361，Qwen3-ASR 转出“从市场需求开始，金融领域明确的”，源台词里确有这些词）。按 docs/guides/empty-audio.md 的双引擎规则筛：Qwen3-ASR-1.7B（自动语种）加
+      FireRedASR2-AED（中英）或 whisper-large-v3（西、阿），任一引擎的输出（至少 4 个字或 3 个词）有 ≥20% 的字 / 词二元组出现在片段内说话人的台词里，或两个引擎写出相近的同一句，就算有可懂内容，列入 exclude-records-babble-intelligible.txt，不删记录。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round3-20261214/scripts/babble_items.py、babble_score.py。
     build:
       repo: https://github.com/amphionspace/audio-data-contract
       commit: db5fc506ff19c563effdc00413c9f197208da206
