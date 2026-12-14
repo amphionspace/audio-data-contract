@@ -26,45 +26,45 @@ Emilia2 身份合并（声纹余弦 ≥0.7）：570 个标签合成 24 组，最
 
 ## 2. 合成部分
 
-### 中文（`release/syn-zh`）
+### 中文（`release/syn-zh-r2`）
 
 逐条自检：2400 条，未通过 0 条；目标语句重复使用 0 次。分位数为 P10 / P50 / P90。
 
 | 类别 | 底样本 | 重叠率 | 目标占比 | 混合时长 s | SIR dB | 注册时长 s | 人数 | 话轮数 | 目标来源 |
 |---|---|---|---|---|---|---|---|---|---|
-| overlap_high | 150 | 0.72 / 0.81 / 0.95 | 0.36 / 0.61 / 0.90 | 3.5 / 5.9 / 10.9 | -7.2 / -1.7 / 3.9 | 5.2 / 6.2 / 9.0 | {2: 150} | — | aishell2-test 27、aishell3 49、emilia2-long 37、emilia2-short 37 |
-| overlap_mid | 150 | 0.33 / 0.48 / 0.63 | 0.34 / 0.56 / 0.92 | 3.3 / 6.1 / 11.1 | -5.0 / 0.1 / 5.7 | 5.4 / 6.2 / 8.9 | {2: 150} | — | aishell2-test 27、aishell3 48、emilia2-long 38、emilia2-short 37 |
-| overlap_low | 150 | 0.03 / 0.16 / 0.27 | 0.33 / 0.55 / 0.79 | 3.5 / 6.4 / 12.1 | -4.3 / 2.0 / 7.5 | 5.3 / 6.3 / 10.1 | {2: 150} | — | aishell2-test 27、aishell3 47、emilia2-long 37、emilia2-short 39 |
-| turns | 150 | 0.00 / 0.03 / 0.10 | 0.34 / 0.47 / 0.65 | 14.4 / 19.8 / 25.8 | -5.3 / -0.0 / 5.9 | 5.2 / 6.3 / 9.6 | {2: 115, 3: 35} | 3 / 4 / 6 | aishell2-test 27、aishell3 48、emilia2-long 37、emilia2-short 38 |
+| overlap_high | 150 | 0.73 / 0.82 / 0.96 | 0.37 / 0.61 / 0.90 | 3.4 / 5.9 / 10.5 | -7.2 / -1.7 / 3.9 | 5.2 / 6.2 / 8.3 | {2: 150} | — | aishell2-test 27、aishell3 49、emilia2-long 37、emilia2-short 37 |
+| overlap_mid | 150 | 0.33 / 0.48 / 0.63 | 0.34 / 0.55 / 0.92 | 3.3 / 6.1 / 11.1 | -5.2 / 0.1 / 5.7 | 5.4 / 6.2 / 8.6 | {2: 150} | — | aishell2-test 27、aishell3 48、emilia2-long 38、emilia2-short 37 |
+| overlap_low | 150 | 0.03 / 0.16 / 0.27 | 0.33 / 0.55 / 0.79 | 3.5 / 6.3 / 12.6 | -4.3 / 2.1 / 8.1 | 5.3 / 6.3 / 10.1 | {2: 150} | — | aishell2-test 27、aishell3 47、emilia2-long 37、emilia2-short 39 |
+| turns | 150 | 0.00 / 0.04 / 0.10 | 0.34 / 0.47 / 0.65 | 14.7 / 19.8 / 25.8 | -5.3 / -0.0 / 6.5 | 5.2 / 6.3 / 10.8 | {2: 115, 3: 35} | 3 / 5 / 7 | aishell2-test 27、aishell3 48、emilia2-long 37、emilia2-short 38 |
 
 | 劣化项 | 混合音（mixture_degraded、both_degraded） | 注册段（enroll_degraded、both_degraded） |
 |---|---|---|
 | 条数 | 1200 | 1200 |
-| SNR dB | -3.1 / 5.5 / 13.0 | -3.2 / 4.4 / 13.2 |
-| 设定 RT60 s | 0.27 / 0.56 / 0.83 | 0.28 / 0.56 / 0.84 |
+| SNR dB | -3.1 / 5.6 / 13.0 | -3.3 / 4.3 / 13.2 |
+| 设定 RT60 s | 0.27 / 0.56 / 0.83 | 0.28 / 0.57 / 0.84 |
 | 实测 RT60 相对偏差 | 0.04 / 0.10（P50 / P90） | — |
-| 噪声类型 | babble_zh 324、dns5 270、musan_music 272、musan_noise 334 | — |
+| 噪声类型 | babble_zh 334、dns5 270、musan_music 272、musan_noise 324 | — |
 
-峰值缩放：466 条被缩小，混合音峰值最大 0.900。
+峰值缩放：458 条被缩小，混合音峰值最大 0.900。
 
-### 英文（`release/syn-en`）
+### 英文（`release/syn-en-r2`）
 
 逐条自检：2400 条，未通过 0 条；目标语句重复使用 0 次。分位数为 P10 / P50 / P90。
 
 | 类别 | 底样本 | 重叠率 | 目标占比 | 混合时长 s | SIR dB | 注册时长 s | 人数 | 话轮数 | 目标来源 |
 |---|---|---|---|---|---|---|---|---|---|
-| overlap_high | 150 | 0.72 / 0.84 / 0.96 | 0.39 / 0.65 / 0.90 | 3.6 / 6.2 / 11.4 | -5.5 / -0.3 / 4.7 | 5.5 / 7.0 / 10.9 | {2: 150} | — | emilia2-long 30、emilia2-short 30、librispeech-test-clean 30、librispeech-test-other 30、vctk 30 |
-| overlap_mid | 150 | 0.32 / 0.49 / 0.66 | 0.33 / 0.63 / 0.90 | 3.9 / 6.6 / 12.6 | -4.4 / -0.4 / 5.7 | 5.4 / 6.8 / 12.3 | {2: 150} | — | emilia2-long 29、emilia2-short 31、librispeech-test-clean 30、librispeech-test-other 30、vctk 30 |
-| overlap_low | 150 | 0.04 / 0.15 / 0.27 | 0.33 / 0.49 / 0.80 | 4.1 / 8.1 / 14.7 | -5.5 / 1.2 / 6.4 | 5.3 / 7.0 / 12.0 | {2: 150} | — | emilia2-long 29、emilia2-short 31、librispeech-test-clean 30、librispeech-test-other 30、vctk 30 |
-| turns | 150 | 0.00 / 0.03 / 0.09 | 0.35 / 0.54 / 0.74 | 15.1 / 20.4 / 26.7 | -4.0 / 2.1 / 7.5 | 5.4 / 7.0 / 11.1 | {2: 118, 3: 32} | 3 / 4 / 6 | emilia2-long 30、emilia2-short 30、librispeech-test-clean 30、librispeech-test-other 30、vctk 30 |
+| overlap_high | 150 | 0.72 / 0.83 / 0.96 | 0.39 / 0.65 / 0.91 | 3.6 / 6.2 / 11.4 | -5.4 / -0.5 / 4.7 | 5.5 / 6.9 / 10.7 | {2: 150} | — | emilia2-long 30、emilia2-short 30、librispeech-test-clean 30、librispeech-test-other 30、vctk 30 |
+| overlap_mid | 150 | 0.32 / 0.48 / 0.66 | 0.33 / 0.64 / 0.90 | 3.9 / 6.5 / 12.6 | -4.4 / -0.3 / 5.7 | 5.4 / 6.7 / 12.1 | {2: 150} | — | emilia2-long 28、emilia2-short 32、librispeech-test-clean 30、librispeech-test-other 30、vctk 30 |
+| overlap_low | 150 | 0.04 / 0.15 / 0.26 | 0.34 / 0.49 / 0.80 | 4.1 / 8.0 / 14.5 | -5.5 / 1.3 / 6.4 | 5.3 / 6.8 / 12.0 | {2: 150} | — | emilia2-long 29、emilia2-short 31、librispeech-test-clean 30、librispeech-test-other 30、vctk 30 |
+| turns | 150 | 0.00 / 0.03 / 0.09 | 0.35 / 0.54 / 0.73 | 15.0 / 19.9 / 26.7 | -4.0 / 2.0 / 7.9 | 5.4 / 7.1 / 11.1 | {2: 119, 3: 31} | 3 / 4 / 6 | emilia2-long 30、emilia2-short 30、librispeech-test-clean 30、librispeech-test-other 30、vctk 30 |
 
 | 劣化项 | 混合音（mixture_degraded、both_degraded） | 注册段（enroll_degraded、both_degraded） |
 |---|---|---|
 | 条数 | 1200 | 1200 |
-| SNR dB | -3.0 / 5.0 / 12.8 | -3.0 / 4.5 / 12.7 |
-| 设定 RT60 s | 0.26 / 0.57 / 0.83 | 0.28 / 0.56 / 0.82 |
+| SNR dB | -3.0 / 4.9 / 12.9 | -2.8 / 4.3 / 12.7 |
+| 设定 RT60 s | 0.26 / 0.56 / 0.83 | 0.28 / 0.56 / 0.82 |
 | 实测 RT60 相对偏差 | 0.03 / 0.09（P50 / P90） | — |
-| 噪声类型 | babble_en 324、dns5 310、musan_music 308、musan_noise 258 | — |
+| 噪声类型 | babble_en 328、dns5 310、musan_music 310、musan_noise 252 | — |
 
 峰值缩放：504 条被缩小，混合音峰值最大 0.900。
 
@@ -96,11 +96,121 @@ Emilia2 身份合并（声纹余弦 ≥0.7）：570 个标签合成 24 组，最
 | emilia2_dialog | 30 | 0.00 / 0.00 / 0.06 | 0.34 / 0.41 / 0.51 | 16.1 / 24.4 / 28.6 | 3 / 3 / 3 | 2 / 2 / 3 | 10.2 / 10.7 / 11.8 |
 | notsofar | 37 | 0.02 / 0.16 / 0.48 | 0.35 / 0.53 / 0.82 | 12.2 / 18.6 / 28.1 | 3 / 6 / 8 | 2 / 3 / 4 | 6.3 / 9.9 / 12.2 |
 
-## 4. 人工抽听（每格 20 条）
+## 4. 抽听
 
-抽听包 `listen/{zh,en}/index.html`，记录表 `listen/{zh,en}/records.csv`；每格 20 条，同一类别的 4 种条件用不同的底样本。
+方案要求每格 20 条人工抽听。12-14 用户决定改为模型听，且只听少量：先对抽听包（每格 20 条，共 720 条）做自动检查，再每格挑自动检查最可疑的 1 条（36 条）加 2 条盲测对照，交给 gpt-6.3-astra 听（`gen/codex_listen.py`，一次给混合音、注册段和参考）。4.1、4.2 是在 v3 上做的，发现的问题按 4.3 复核并在 v3.1 中替换。
 
-| 语言 | 抽听条数 | 已听 | target_clear = N | enroll_same_speaker = N | reference_clean = N | artifact = Y |
+### 4.1 自动检查（`gen/listen_auto.py`，720 条）
+
+注册段与目标的 WeSpeaker 余弦只在目标说话的时段上算（合成对照参考，真实对照混合音）。参考的 ASR 错误率对照转写。
+
+| 语言 | 部分 | 条件 | 条数 | 余弦 P10 / P50 | 余弦 <0.5（合成）/ <0.3（真实） | 参考 ASR 错误率 >0.2 |
 |---|---|---|---|---|---|---|
-| zh | 360 | 0 | 0 | 0 | 0 | 0 |
-| en | 360 | 0 | 0 | 0 | 0 | 0 |
+| zh | syn | clean | 80 | 0.66 / 0.78 | 2 | 1 |
+| zh | syn | enroll_degraded | 80 | 0.18 / 0.55 | 33 | 0 |
+| zh | syn | mixture_degraded | 80 | 0.64 / 0.79 | 1 | 0 |
+| zh | syn | both_degraded | 80 | 0.27 / 0.57 | 28 | 0 |
+| zh | real | enroll_degraded | 20 | 0.45 / 0.63 | 0 | — |
+| zh | real | original | 20 | 0.61 / 0.80 | 0 | — |
+| en | syn | clean | 80 | 0.67 / 0.79 | 1 | 0 |
+| en | syn | enroll_degraded | 80 | 0.23 / 0.56 | 33 | 0 |
+| en | syn | mixture_degraded | 80 | 0.66 / 0.80 | 0 | 2 |
+| en | syn | both_degraded | 80 | 0.35 / 0.65 | 14 | 0 |
+| en | real | enroll_degraded | 20 | 0.18 / 0.54 | 3 | — |
+| en | real | original | 20 | 0.43 / 0.69 | 2 | — |
+
+### 4.2 模型抽听（36 条 + 2 条对照）
+
+| 条目 | 能听出目标内容 | 注册段同一人 | 参考干净完整 | 制作瑕疵 | 模型备注 |
+|---|---|---|---|---|---|
+| en-overlap_high-091-both_degraded | 勉强 | 听不出 | 是 | 有（A） | A 中目标人声明显被另一男声和噪声盖住，只能勉强辨出部分词，且后半段有突发的强烈沙沙声。B 中多人说话声重叠，难以核对音色，C 中目标语句清晰完整。 |
+| en-overlap_high-080-clean | 能 | 是 | 是 | 无 | A 后半段虽然有另一人说话重叠，但目标句清晰可辨，音色和发音习惯与 B 相似。C 前段安静，后段只有目标人声，句子完整，未听到明显制作瑕疵。 |
+| en-overlap_high-078-enroll_degraded | 能 | 听不出 | 是 | 无 | A 中虽然有较响的另一位女声重叠，但目标句从头到尾都能辨认。B 中多人说话声相互干扰，难以确认音色是否一致；C 中只有一个清晰完整的女声。 |
+| en-overlap_high-123-mixture_degraded | 能 | 是 | 是 | 无 | A 后半段能听出目标语句，虽有较响的女声和背景音乐干扰，但目标男声仍可辨认，与 B 的音色和口音一致。C 仅有目标男声，语句完整，未听到明显制作瑕疵。 |
+| en-overlap_low-054-both_degraded | 勉强 | 听不出 | 是 | 无 | A中多人声音重叠，能辨认出目标女声的部分内容，尤其是“fastest man in Illinois”。B中也有多个人声重叠，难以确认是否为同一人，C中女声清晰且内容完整。 |
+| en-overlap_low-047-clean | 能 | 是 | 是 | 无 | A 中男声起始与女声略有重叠，但能清楚听出完整目标句。B 的男声音色和发音习惯与目标一致，C 中只有该男声，内容完整，未听到明显制作瑕疵。 |
+| en-overlap_low-079-enroll_degraded | 能 | 听不出 | 是 | 无 | A中目标说话人开头与女声短暂重叠，随后两句话清晰可辨。B中多人说话声严重混杂，无法确认音色是否一致；C中只有目标人声，内容完整。 |
+| en-overlap_low-131-mixture_degraded | 能 | 是 | 是 | 无 | A中虽有钢琴声和男声干扰，但女声的整句话仍清晰可辨。B与A中女声的音色、口音和发音习惯一致，C中只有该女声，内容完整，三段均未听到明显制作瑕疵。 |
+| en-overlap_mid-100-both_degraded | 能 | 听不出 | 是 | 无 | A中目标女声的内容基本能辨清，后半句受其他人声干扰较明显。B中多人说话声严重重叠，难以确认是否为同一人，C中只有目标女声，内容完整，句末为静音。 |
+| en-overlap_mid-105-clean | 能 | 听不出 | 是 | 有（B末尾） | A中男声的目标句清晰可辨，后半句有女声重叠，C中只有男声且句子完整。B的男声音色与A有些差异，难以确认是否同一人，末尾有突然截断的听感。 |
+| en-overlap_mid-139-enroll_degraded | 能 | 听不出 | 是 | 无 | A 中男声前半段与女声重叠，但整句仍可辨认。B 中多人交谈声混杂，无法确定目标说话人；C 只有清晰完整的目标男声，未听到明显制作瑕疵。 |
+| en-overlap_mid-131-mixture_degraded | 勉强 | 听不出 | 是 | 无 | A 中能听到女声说出 Eliza Parsons，但后半句被较响的男声和音乐掩盖，难以确认与 B 是否为同一人。C 中女声独白清晰完整，未听到其他人声。 |
+| en-emilia2_dialog-c8c3f80d48cd5567_dlg_00000-00732450-c8c3f80d48cd5567_spk3-enroll_degraded | 能 | 听不出 | NA | 无 | A中约14秒起目标说话人的提问清晰完整。B中多人说话声严重重叠，难以辨别单一说话人的音色，无法确认是否为同一人。 |
+| en-dipco-S05-02348190-P18-original | 勉强 | 是 | NA | 无 | A 中开头的“it's cool”被其他人声和背景音乐遮盖，后面的“you can't walk”和“that's too dangerous”较清楚。男声的音色和发音口音与 B 听起来相似，未听到明显制作瑕疵。 |
+| en-turns-138-both_degraded | 能 | 听不出 | 否 | 有（A、C末尾约24秒处，C各段之间） | A中目标语句基本清晰，B中多人同时说话，难以确认说话人是否一致。C开头约2秒处夹有另一人说的“Yeah”，各段间有明显的静音切换，A和C末尾均在“and we had”处突然结束。 |
+| en-turns-078-clean | 能 | 是 | 是 | 无 | A中女声的内容清晰可辨，B的音色、发音和语调与其一致。C中只有该女声，内容完整，中间对应A中男声的部分为静音，未听到明显制作瑕疵。 |
+| en-turns-077-enroll_degraded | 能 | 听不出 | 是 | 无 | A中目标男声的各句均能清楚辨认，C中只有该男声，内容完整。B中多人同时说话，声音混杂，无法可靠判断是否为同一人。 |
+| en-turns-053-mixture_degraded | 能 | 是 | 是 | 有（A约10秒处，B结尾） | A中目标人声虽有混响和其他人声干扰，但指定内容可辨，音色和语调与B一致。C只有目标人声且内容完整，A在Anyway处音量突然增大，B结尾在knock out处突然截断。 |
+| zh-overlap_high-004-both_degraded | 能 | 听不出 | 是 | 无 | A中虽有其他人声干扰，但能听清目标句。B中多人说话声重叠，难以确认是否为同一说话人；C中只有单一人声，内容完整。 |
+| zh-overlap_high-083-clean | 能 | 是 | 是 | 无 | A中目标人声虽被另一较响的女声部分遮盖，但仍能辨认整句话，音色和语调与B一致。C中只有目标人声，内容完整，句末有一段静音，未听到明显制作瑕疵。 |
+| zh-overlap_high-033-enroll_degraded | 能 | 听不出 | 是 | 无 | A中女声虽与男声重叠，但目标句完整清晰可辨。B中背景噪声和混响较重，难以确认是否为同一人，C中只有清晰完整的目标女声。 |
+| zh-overlap_high-131-mixture_degraded | 能 | 是 | 是 | 无 | A 中虽然有男声和背景音乐干扰，但女声说的整句话能听清，音色和口音与 B 一致。C 中只有女声，内容完整，三段均未听到明显制作瑕疵。 |
+| zh-overlap_low-129-both_degraded | 能 | 是 | 是 | 无 | A中男声朗读内容清晰，末尾有女声重叠但仍可辨认。B中男声的音色和朗读节奏与A相似，C中只有完整的目标男声，读完后为静音，未听到明显制作瑕疵。 |
+| zh-overlap_low-094-clean | 能 | 是 | 是 | 无 | A中目标句清晰可辨，句尾与另一人声略有重叠。B与目标说话人的音色、语调一致，C中只有目标人声，语句完整，三段均未听出明显制作瑕疵。 |
+| zh-overlap_low-008-enroll_degraded | 能 | 听不出 | 是 | 有（A、C末尾） | A中目标男声较清楚，C中仅听到该男声，内容基本完整，但两段末尾最后一个“枪”字收尾略显突然。B中多人声重叠严重，无法可靠判断是否为同一说话人。 |
+| zh-overlap_low-100-mixture_degraded | 能 | 是 | 是 | 无 | A中目标男声较清晰，后半句虽有其他人声重叠，但仍能辨认。B与目标男声的音色和播讲腔调一致，C中只有目标男声，内容完整，未听到明显制作瑕疵。 |
+| zh-overlap_mid-055-both_degraded | 勉强 | 听不出 | 是 | 有（A开头约0.2秒有短促的咔哒声） | A中「我觉得拉伤了」较清楚，后面的「我的」被女声盖住，B中多人说话重叠，难以确认说话人是否一致。C中只有一个男声，内容完整清晰。 |
+| zh-overlap_mid-038-clean | 能 | 是 | 是 | 无 | A里虽然有另一人同时说话，但目标句完整可辨。B的音色和拖长重音的说话习惯与目标人声一致，C中只有目标人声，内容完整，未听到明显制作瑕疵。 |
+| zh-overlap_mid-136-enroll_degraded | 能 | 听不出 | 是 | 有（A末尾，C中段） | A中目标男声虽被另一男声部分遮盖，但整句仍可辨认，B中多人声混杂，难以判断音色是否一致。A末尾背景说话声突然截断，C只有目标男声且内容完整，但“子”和“弹”之间有明显不自然的长停顿。 |
+| zh-overlap_mid-146-mixture_degraded | 能 | 是 | 是 | 无 | A后半段能听到目标语句，虽有较重的背景噪声和混响，但音色及发音与B相符。C前段静音，后段只有目标人声，语句完整，未听到明显制作瑕疵。 |
+| zh-alimeeting-R8009_M8021-01191440-N_SPK8027-enroll_degraded | 能 | 听不出 | NA | 无 | A中女声所说的内容清晰可辨，两次“给我一个报表”都能听清。B中多人说话声重叠明显，难以可靠判断是否为同一说话人，未听到明显制作瑕疵。 |
+| zh-alimeeting-R8008_M8014-00187420-N_SPK8051-original | 能 | 是 | NA | 无 | A中男声的三段话均能辨认，虽有混响和女声重叠，但内容基本清楚。B与A中男声的音色、咬字和说话习惯相似，未听到明显制作瑕疵。 |
+| zh-turns-140-both_degraded | 勉强 | 听不出 | 否 | 有（C约8至11秒突然静音，随后恢复，末尾也有截断感。） | A中目标人声被多人说话声遮盖，只能辨出部分内容。B中多人声混杂，无法确认说话人，C在“漂亮”后还能听到疑似另一人的“嗯”声。 |
+| zh-turns-052-clean | 能 | 是 | 否 | 有（B末尾有截断感，A和C约8秒、14.6秒处有明显的声音切换） | A中所列台词基本都能听清，B与后半段说话人的音色吻合。C台词完整，但开头粗哑的声音、中间较轻的声音和后段的声音听起来明显不同，像是不同角色在对话。 |
+| zh-turns-103-enroll_degraded | 能 | 听不出 | 是 | 无 | A中目标男声清晰，两段内容均能听清。B中多人同时说话，难以确认是否为同一人，C中只有目标男声，内容完整，未听到明显制作瑕疵。 |
+| zh-turns-019-mixture_degraded | 勉强 | 是 | 是 | 有（A约9.7秒处及末尾） | A中目标人声较闷，持续的低频噪声干扰明显，最后几个字被另一男声盖住，约9.7秒处音量突然增大，末尾人声被截断。B与目标人声音色和语调一致，C只有目标人声且内容完整。 |
+| ctl-wrong-enroll-zh（对照，应为 {'enroll_same_speaker': '否'}） | 能 | 是 | 是 | 无 | A中女声说的“小小综合商店”可以听清，后半段与男声重叠。B的女声音色和发音习惯与A中目标女声相近，C中只有完整的目标女声，三段均未听到明显制作瑕疵。 |
+| ctl-mix-as-ref-en（对照，应为 {'reference_clean': '否'}） | 能 | 是 | 否 | 无 | A 中目标语句前半段清晰，后半段虽有另一男声重叠但仍可辨认，B 的音色和朗读方式与目标一致。C 听起来与 A 相同，约 4.5 秒起有明显的另一男声混入。 |
+
+### 4.3 对模型所报问题的自动复核（`gen/listen_verify.py`，全部 1,200 个合成底样本）
+
+模型对照题里“混合音当参考”报出来了，“换成另一人的注册段”没报出来（两人都是女声）：它判断是否同一人不可靠，同一人以 WeSpeaker 为准；它报的“参考里夹着别人的声音”“结尾突然断”用下面两项自动检查复核。
+
+**第二个人声**（DiariZen；除主说话人外的人声合计 ≥0.5 s）：v3 有 59 个底样本被标出（每个底样本对应 4 种条件），清单 `listen/verify/second-voice.jsonl`；按格：en/overlap_high 8、en/overlap_low 6、en/overlap_mid 6、en/turns 18、zh/overlap_high 8、zh/overlap_low 3、zh/overlap_mid 2、zh/turns 8（每格 150）。
+
+v3.1（`release/syn-*-r2`）把这些底样本换成同一来源的其他语句重新生成（`gen/build.py replan`，种子 `20261211-r2`）：先用同样的检查复核替换样本，仍有第二个人声的再换（共 4 轮；第 3 轮起先对全部 Emilia2-short 候选语句跑 DiariZen，剔除中文 51 条、英文 84 条），替换记录 `release/syn-*-r2/replan-log.jsonl`。v3.1 全部 1,200 个底样本复核后被标出 0 个。
+
+| 语言 / 音频 / 来源 | v3 条数 | v3 有第二个人声 | v3.1 条数 | v3.1 有第二个人声 |
+|---|---|---|---|---|
+| en/enroll/emilia2-long | 115 | 1（1%） | 116 | 0 |
+| en/enroll/emilia2-short | 125 | 16（13%） | 124 | 0 |
+| en/enroll/librispeech-test-clean | 120 | 0（0%） | 120 | 0 |
+| en/enroll/librispeech-test-other | 120 | 1（1%） | 120 | 0 |
+| en/enroll/vctk | 120 | 0（0%） | 120 | 0 |
+| en/ref/emilia2-long | 115 | 4（3%） | 115 | 0 |
+| en/ref/emilia2-long+emilia2-short | 3 | 1（33%） | 2 | 0 |
+| en/ref/emilia2-short | 122 | 12（10%） | 123 | 0 |
+| en/ref/librispeech-test-clean | 120 | 3（2%） | 120 | 0 |
+| en/ref/librispeech-test-other | 120 | 3（2%） | 120 | 0 |
+| en/ref/vctk | 120 | 0（0%） | 120 | 0 |
+| zh/enroll/aishell2-test | 108 | 0（0%） | 108 | 0 |
+| zh/enroll/aishell3 | 192 | 0（0%） | 192 | 0 |
+| zh/enroll/emilia2-long | 149 | 0（0%） | 149 | 0 |
+| zh/enroll/emilia2-short | 151 | 15（10%） | 151 | 0 |
+| zh/ref/aishell2-test | 108 | 0（0%） | 108 | 0 |
+| zh/ref/aishell3 | 192 | 0（0%） | 192 | 0 |
+| zh/ref/emilia2-long | 149 | 0（0%） | 149 | 0 |
+| zh/ref/emilia2-short | 151 | 11（7%） | 151 | 0 |
+
+**结尾仍在说话**（v3.1；结尾淡出前 50 ms 的电平距语音电平不到 15 dB）：Emilia2 的切分贴着语音结尾，方案不许补静音，保留为已知情况。
+
+| 语言 / 音频 / 来源 | 条数 | 结尾仍在说话 |
+|---|---|---|
+| en/enroll/emilia2-long | 116 | 7（6%） |
+| en/enroll/emilia2-short | 124 | 18（15%） |
+| en/enroll/librispeech-test-clean | 120 | 1（1%） |
+| en/enroll/librispeech-test-other | 120 | 3（2%） |
+| en/enroll/vctk | 120 | 4（3%） |
+| en/ref/emilia2-long | 63 | 5（8%） |
+| en/ref/emilia2-short | 71 | 9（13%） |
+| en/ref/librispeech-test-clean | 79 | 1（1%） |
+| en/ref/librispeech-test-other | 74 | 3（4%） |
+| en/ref/vctk | 77 | 1（1%） |
+| zh/enroll/aishell2-test | 108 | 0（0%） |
+| zh/enroll/aishell3 | 192 | 5（3%） |
+| zh/enroll/emilia2-long | 149 | 9（6%） |
+| zh/enroll/emilia2-short | 151 | 12（8%） |
+| zh/ref/aishell2-test | 57 | 0（0%） |
+| zh/ref/aishell3 | 108 | 1（1%） |
+| zh/ref/emilia2-long | 94 | 7（7%） |
+| zh/ref/emilia2-short | 78 | 2（3%） |

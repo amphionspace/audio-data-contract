@@ -1829,6 +1829,7 @@
   provenance:
     status: complete
     synthetic: full
+    superseded_by: tse_benchmark@v3.1-20261214
     summary: TSE 评测集 v3：重叠程度 × 劣化条件
     owner: mingdong
     snapshot_date: '2026-12-11'
@@ -2181,6 +2182,7 @@
   provenance:
     status: complete
     synthetic: full
+    superseded_by: tse_benchmark@en-v3.1-20261214
     summary: TSE 评测集 v3：重叠程度 × 劣化条件
     owner: mingdong
     snapshot_date: '2026-12-11'
@@ -2310,3 +2312,710 @@
     - musan@legacy-20260804
     - dns5_noise_train@v1-20261016
     - noise_open:babble_synth
+- schema_version: dataset-catalog/2.0
+  dataset_id: tse_benchmark
+  version: v3.1-20261214
+  derived_from: tse_benchmark@v3-20261211
+  languages:
+  - zh
+  tasks:
+  - tse
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: tse_benchmark
+    relative_path: versions/v3.1-20261214/audio-index.jsonl.gz
+    sha256: 81c75821d07debfd808384db890dd1894b91f7121fa85654e5796f11d0c07ea2
+    metadata:
+      record_count: 7200
+  - name: overlap_high-both_degraded-records
+    kind: audio-records
+    root_alias: tse_benchmark
+    relative_path: versions/v3.1-20261214/records/overlap_high-both_degraded.jsonl.gz
+    sha256: 784f55092898e580edef128e765fe57d824362499e15e80654b7971d593a7b40
+    metadata:
+      record_count: 150
+  - name: overlap_high-clean-records
+    kind: audio-records
+    root_alias: tse_benchmark
+    relative_path: versions/v3.1-20261214/records/overlap_high-clean.jsonl.gz
+    sha256: 51811db916f046ea4b3dada4f8f61588756c91c54266e324fbff6f2b3c1ce2b0
+    metadata:
+      record_count: 150
+  - name: overlap_high-enroll_degraded-records
+    kind: audio-records
+    root_alias: tse_benchmark
+    relative_path: versions/v3.1-20261214/records/overlap_high-enroll_degraded.jsonl.gz
+    sha256: fbbb1250426fd40fccc5a1d09460e25b32a357e5f27b3ec885484d80e9b8b360
+    metadata:
+      record_count: 150
+  - name: overlap_high-mixture_degraded-records
+    kind: audio-records
+    root_alias: tse_benchmark
+    relative_path: versions/v3.1-20261214/records/overlap_high-mixture_degraded.jsonl.gz
+    sha256: 6764bd76adf4a3d11191e4048155eb59360d293be31f8bd60898d6a5d942885d
+    metadata:
+      record_count: 150
+  - name: overlap_low-both_degraded-records
+    kind: audio-records
+    root_alias: tse_benchmark
+    relative_path: versions/v3.1-20261214/records/overlap_low-both_degraded.jsonl.gz
+    sha256: e206a04193b028d89c2def9180a395455d5d47848eacaab25380118b5d7525a0
+    metadata:
+      record_count: 150
+  - name: overlap_low-clean-records
+    kind: audio-records
+    root_alias: tse_benchmark
+    relative_path: versions/v3.1-20261214/records/overlap_low-clean.jsonl.gz
+    sha256: 10f91124ea1c9aee7794d37425663bf2151913dba57d3ac3ae11fb61aafb011e
+    metadata:
+      record_count: 150
+  - name: overlap_low-enroll_degraded-records
+    kind: audio-records
+    root_alias: tse_benchmark
+    relative_path: versions/v3.1-20261214/records/overlap_low-enroll_degraded.jsonl.gz
+    sha256: 661707d1ad2581afa8325aae86bb4c6f2fa22732551e482dec7a36d24c53e9ff
+    metadata:
+      record_count: 150
+  - name: overlap_low-mixture_degraded-records
+    kind: audio-records
+    root_alias: tse_benchmark
+    relative_path: versions/v3.1-20261214/records/overlap_low-mixture_degraded.jsonl.gz
+    sha256: 5ebcb8cdebd33a3e87134ceef4f7d433d4d27cf1ca675e0223caf49835e6def5
+    metadata:
+      record_count: 150
+  - name: overlap_mid-both_degraded-records
+    kind: audio-records
+    root_alias: tse_benchmark
+    relative_path: versions/v3.1-20261214/records/overlap_mid-both_degraded.jsonl.gz
+    sha256: 73db2f5e8dc91ef511bf7d5d576c5a157a782b0515973ba87b6f5075ae66624f
+    metadata:
+      record_count: 150
+  - name: overlap_mid-clean-records
+    kind: audio-records
+    root_alias: tse_benchmark
+    relative_path: versions/v3.1-20261214/records/overlap_mid-clean.jsonl.gz
+    sha256: 2c3692758fd9b2d84ed6c942a6baaa82dabfc8160fdea70acd14d808e73917c2
+    metadata:
+      record_count: 150
+  - name: overlap_mid-enroll_degraded-records
+    kind: audio-records
+    root_alias: tse_benchmark
+    relative_path: versions/v3.1-20261214/records/overlap_mid-enroll_degraded.jsonl.gz
+    sha256: 4c41297efaa610916906623083c423199e3bf2ec970b0f6b30135a2d4dcf0036
+    metadata:
+      record_count: 150
+  - name: overlap_mid-mixture_degraded-records
+    kind: audio-records
+    root_alias: tse_benchmark
+    relative_path: versions/v3.1-20261214/records/overlap_mid-mixture_degraded.jsonl.gz
+    sha256: b6d42200c7a32c88a8c8a02e1a1e8f11d8f1be28613972fc9b56d9f4afc6457b
+    metadata:
+      record_count: 150
+  - name: turns-both_degraded-records
+    kind: audio-records
+    root_alias: tse_benchmark
+    relative_path: versions/v3.1-20261214/records/turns-both_degraded.jsonl.gz
+    sha256: 67a50789826342709ea29f18a8fb68b58e3d167c684dd2dbe919e81f4279d992
+    metadata:
+      record_count: 150
+  - name: turns-clean-records
+    kind: audio-records
+    root_alias: tse_benchmark
+    relative_path: versions/v3.1-20261214/records/turns-clean.jsonl.gz
+    sha256: 4428f80c310aebf58ff60af02f8a71304c0ee76b60bddc8a70734e4fcc3eb3ce
+    metadata:
+      record_count: 150
+  - name: turns-enroll_degraded-records
+    kind: audio-records
+    root_alias: tse_benchmark
+    relative_path: versions/v3.1-20261214/records/turns-enroll_degraded.jsonl.gz
+    sha256: cfc11a3c666c921ae493265c973230ef0b3895977e9cf691baec5eebd8ad11a8
+    metadata:
+      record_count: 150
+  - name: turns-mixture_degraded-records
+    kind: audio-records
+    root_alias: tse_benchmark
+    relative_path: versions/v3.1-20261214/records/turns-mixture_degraded.jsonl.gz
+    sha256: d5f46d64e2ce20641a4878b168ab33a898464299167c8ebc0971b78b77b0bfd0
+    metadata:
+      record_count: 150
+  splits:
+    overlap_high-both_degraded:
+      artifacts:
+        records:
+        - overlap_high-both_degraded-records
+        audio_index:
+        - audio-index
+      task: tse
+      statistics:
+        records: 150
+        duration_hours: 0.2668
+        duration_basis: Mixture duration
+      provenance:
+        description: 合成：overlap_high，条件 both_degraded，带直达声对齐的干声参考
+    overlap_high-clean:
+      artifacts:
+        records:
+        - overlap_high-clean-records
+        audio_index:
+        - audio-index
+      task: tse
+      statistics:
+        records: 150
+        duration_hours: 0.2668
+        duration_basis: Mixture duration
+      provenance:
+        description: 合成：overlap_high，条件 clean，带直达声对齐的干声参考
+    overlap_high-enroll_degraded:
+      artifacts:
+        records:
+        - overlap_high-enroll_degraded-records
+        audio_index:
+        - audio-index
+      task: tse
+      statistics:
+        records: 150
+        duration_hours: 0.2668
+        duration_basis: Mixture duration
+      provenance:
+        description: 合成：overlap_high，条件 enroll_degraded，带直达声对齐的干声参考
+    overlap_high-mixture_degraded:
+      artifacts:
+        records:
+        - overlap_high-mixture_degraded-records
+        audio_index:
+        - audio-index
+      task: tse
+      statistics:
+        records: 150
+        duration_hours: 0.2668
+        duration_basis: Mixture duration
+      provenance:
+        description: 合成：overlap_high，条件 mixture_degraded，带直达声对齐的干声参考
+    overlap_low-both_degraded:
+      artifacts:
+        records:
+        - overlap_low-both_degraded-records
+        audio_index:
+        - audio-index
+      task: tse
+      statistics:
+        records: 150
+        duration_hours: 0.3108
+        duration_basis: Mixture duration
+      provenance:
+        description: 合成：overlap_low，条件 both_degraded，带直达声对齐的干声参考
+    overlap_low-clean:
+      artifacts:
+        records:
+        - overlap_low-clean-records
+        audio_index:
+        - audio-index
+      task: tse
+      statistics:
+        records: 150
+        duration_hours: 0.3108
+        duration_basis: Mixture duration
+      provenance:
+        description: 合成：overlap_low，条件 clean，带直达声对齐的干声参考
+    overlap_low-enroll_degraded:
+      artifacts:
+        records:
+        - overlap_low-enroll_degraded-records
+        audio_index:
+        - audio-index
+      task: tse
+      statistics:
+        records: 150
+        duration_hours: 0.3108
+        duration_basis: Mixture duration
+      provenance:
+        description: 合成：overlap_low，条件 enroll_degraded，带直达声对齐的干声参考
+    overlap_low-mixture_degraded:
+      artifacts:
+        records:
+        - overlap_low-mixture_degraded-records
+        audio_index:
+        - audio-index
+      task: tse
+      statistics:
+        records: 150
+        duration_hours: 0.3108
+        duration_basis: Mixture duration
+      provenance:
+        description: 合成：overlap_low，条件 mixture_degraded，带直达声对齐的干声参考
+    overlap_mid-both_degraded:
+      artifacts:
+        records:
+        - overlap_mid-both_degraded-records
+        audio_index:
+        - audio-index
+      task: tse
+      statistics:
+        records: 150
+        duration_hours: 0.2775
+        duration_basis: Mixture duration
+      provenance:
+        description: 合成：overlap_mid，条件 both_degraded，带直达声对齐的干声参考
+    overlap_mid-clean:
+      artifacts:
+        records:
+        - overlap_mid-clean-records
+        audio_index:
+        - audio-index
+      task: tse
+      statistics:
+        records: 150
+        duration_hours: 0.2775
+        duration_basis: Mixture duration
+      provenance:
+        description: 合成：overlap_mid，条件 clean，带直达声对齐的干声参考
+    overlap_mid-enroll_degraded:
+      artifacts:
+        records:
+        - overlap_mid-enroll_degraded-records
+        audio_index:
+        - audio-index
+      task: tse
+      statistics:
+        records: 150
+        duration_hours: 0.2775
+        duration_basis: Mixture duration
+      provenance:
+        description: 合成：overlap_mid，条件 enroll_degraded，带直达声对齐的干声参考
+    overlap_mid-mixture_degraded:
+      artifacts:
+        records:
+        - overlap_mid-mixture_degraded-records
+        audio_index:
+        - audio-index
+      task: tse
+      statistics:
+        records: 150
+        duration_hours: 0.2775
+        duration_basis: Mixture duration
+      provenance:
+        description: 合成：overlap_mid，条件 mixture_degraded，带直达声对齐的干声参考
+    turns-both_degraded:
+      artifacts:
+        records:
+        - turns-both_degraded-records
+        audio_index:
+        - audio-index
+      task: tse
+      statistics:
+        records: 150
+        duration_hours: 0.835
+        duration_basis: Mixture duration
+      provenance:
+        description: 合成：turns，条件 both_degraded，带直达声对齐的干声参考
+    turns-clean:
+      artifacts:
+        records:
+        - turns-clean-records
+        audio_index:
+        - audio-index
+      task: tse
+      statistics:
+        records: 150
+        duration_hours: 0.835
+        duration_basis: Mixture duration
+      provenance:
+        description: 合成：turns，条件 clean，带直达声对齐的干声参考
+    turns-enroll_degraded:
+      artifacts:
+        records:
+        - turns-enroll_degraded-records
+        audio_index:
+        - audio-index
+      task: tse
+      statistics:
+        records: 150
+        duration_hours: 0.835
+        duration_basis: Mixture duration
+      provenance:
+        description: 合成：turns，条件 enroll_degraded，带直达声对齐的干声参考
+    turns-mixture_degraded:
+      artifacts:
+        records:
+        - turns-mixture_degraded-records
+        audio_index:
+        - audio-index
+      task: tse
+      statistics:
+        records: 150
+        duration_hours: 0.835
+        duration_basis: Mixture duration
+      provenance:
+        description: 合成：turns，条件 mixture_degraded，带直达声对齐的干声参考
+  provenance:
+    status: complete
+    synthetic: full
+    summary: TSE 评测集 v3.1：重叠程度 × 劣化条件
+    owner: mingdong
+    snapshot_date: '2026-12-14'
+    build_script: scripts/run_records/tse-benchmark-v3-20261211/gen/build.py
+    description: TSE 评测集 v3 合成部分：大 / 中 / 小重叠与轮次交替 4 类 × 干净、注册劣化、混合劣化、双劣化 4 种条件（配对），每人独立 LUFS、gpuRIR 几何混响、MUSAN/DNS5/babble 噪声，参考为直达声对齐的干声；源语句经 DNSMOS/NISQA/SIM/CER 筛选。按 AF-630 李煦定稿方案构建。只用于评测，不进训练。 构建协议见 scripts/run_records/tse-benchmark-v3-20261211/PROTOCOL.md。 v3.1（2026-12-14）替换 v3-20261211：抽听后用 DiariZen 复核，21 个底样本（4 种条件共 84 条）的参考或注册段里有第二个人声（合计 ≥0.5 s，都来自 Emilia2-short），换成同一来源、复核无第二个人声的其他语句重新生成；其余 2,316 条与 v3 字节相同，音频直接引用 v3 的文件。 复核记录见 scripts/run_records/tse-benchmark-v3-20261211/QC.md。
+    sources:
+    - aishell3@legacy-20260804:test
+    - aishell2@legacy-20260804:test
+    - emilia2_short@short-lance-20261023:train_zh
+    - emilia2@extracted-enzh-flac16k-20261012:zh/long
+    - musan@legacy-20260804
+    - dns5_noise_train@v1-20261016
+    - noise_open:babble_synth/zh/test
+- schema_version: dataset-catalog/2.0
+  dataset_id: tse_benchmark
+  version: en-v3.1-20261214
+  derived_from: tse_benchmark@en-v3-20261211
+  languages:
+  - en
+  tasks:
+  - tse
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: tse_benchmark
+    relative_path: versions/en-v3.1-20261214/audio-index.jsonl.gz
+    sha256: a4d315cfaacf9ec12ca10b29863939eae163faf3ac261a0672437f8197fd634d
+    metadata:
+      record_count: 7200
+  - name: overlap_high-both_degraded-records
+    kind: audio-records
+    root_alias: tse_benchmark
+    relative_path: versions/en-v3.1-20261214/records/overlap_high-both_degraded.jsonl.gz
+    sha256: db94eea518e21198e77bc448f5cd330f30c3c859e30cbd3d78cdae57241acf53
+    metadata:
+      record_count: 150
+  - name: overlap_high-clean-records
+    kind: audio-records
+    root_alias: tse_benchmark
+    relative_path: versions/en-v3.1-20261214/records/overlap_high-clean.jsonl.gz
+    sha256: b7f8c106c46d40a568cd1ec835168a649628e5840bdb0a6a194209545d3b79ab
+    metadata:
+      record_count: 150
+  - name: overlap_high-enroll_degraded-records
+    kind: audio-records
+    root_alias: tse_benchmark
+    relative_path: versions/en-v3.1-20261214/records/overlap_high-enroll_degraded.jsonl.gz
+    sha256: 6fbf67c887d937f53ef2a9fbe53c9a3ec7553301a0f5b0d57345fcab70e243a3
+    metadata:
+      record_count: 150
+  - name: overlap_high-mixture_degraded-records
+    kind: audio-records
+    root_alias: tse_benchmark
+    relative_path: versions/en-v3.1-20261214/records/overlap_high-mixture_degraded.jsonl.gz
+    sha256: 0b37818c4c289fba8daebf7ebf93293cbde6164763d3353e4f2f49f3f9c6ed89
+    metadata:
+      record_count: 150
+  - name: overlap_low-both_degraded-records
+    kind: audio-records
+    root_alias: tse_benchmark
+    relative_path: versions/en-v3.1-20261214/records/overlap_low-both_degraded.jsonl.gz
+    sha256: b20ba5d46e189840a7d8f52254e40e2f4707ff691cf64484f738b53d2c7c051a
+    metadata:
+      record_count: 150
+  - name: overlap_low-clean-records
+    kind: audio-records
+    root_alias: tse_benchmark
+    relative_path: versions/en-v3.1-20261214/records/overlap_low-clean.jsonl.gz
+    sha256: ec1c29f1d948a76bb759b6e2f94ffb3c7dcad71c8c2b9dfd965cdc9c2b9c71eb
+    metadata:
+      record_count: 150
+  - name: overlap_low-enroll_degraded-records
+    kind: audio-records
+    root_alias: tse_benchmark
+    relative_path: versions/en-v3.1-20261214/records/overlap_low-enroll_degraded.jsonl.gz
+    sha256: 592d480e8bb4a35d5a6e276cf6b1439280a360a61f2bbdc6ff364f97ab033298
+    metadata:
+      record_count: 150
+  - name: overlap_low-mixture_degraded-records
+    kind: audio-records
+    root_alias: tse_benchmark
+    relative_path: versions/en-v3.1-20261214/records/overlap_low-mixture_degraded.jsonl.gz
+    sha256: 29b29c32b94e3b666c5d92a4b7cb2d30dc8dcdbb4a52fcda5b0b4d997369303f
+    metadata:
+      record_count: 150
+  - name: overlap_mid-both_degraded-records
+    kind: audio-records
+    root_alias: tse_benchmark
+    relative_path: versions/en-v3.1-20261214/records/overlap_mid-both_degraded.jsonl.gz
+    sha256: ad66cc4d4664e9c2f2b0385877e21b0439e790aa90ff248691d62c3ddf11db90
+    metadata:
+      record_count: 150
+  - name: overlap_mid-clean-records
+    kind: audio-records
+    root_alias: tse_benchmark
+    relative_path: versions/en-v3.1-20261214/records/overlap_mid-clean.jsonl.gz
+    sha256: ce606f9b629f53d07a25888add3cba90f0e781d45dc595c2499f82b7107bbcf5
+    metadata:
+      record_count: 150
+  - name: overlap_mid-enroll_degraded-records
+    kind: audio-records
+    root_alias: tse_benchmark
+    relative_path: versions/en-v3.1-20261214/records/overlap_mid-enroll_degraded.jsonl.gz
+    sha256: be2c29488e3473c7d4a7d10b2a8293dd0fef1571c721a31729c383508a68da5c
+    metadata:
+      record_count: 150
+  - name: overlap_mid-mixture_degraded-records
+    kind: audio-records
+    root_alias: tse_benchmark
+    relative_path: versions/en-v3.1-20261214/records/overlap_mid-mixture_degraded.jsonl.gz
+    sha256: 4fc4470b9fecbdfefd8da0c0a159b4b188605f8a89f626729df671c82eeecc47
+    metadata:
+      record_count: 150
+  - name: turns-both_degraded-records
+    kind: audio-records
+    root_alias: tse_benchmark
+    relative_path: versions/en-v3.1-20261214/records/turns-both_degraded.jsonl.gz
+    sha256: c25c83a3f31109b92df0fef1d094062266bbb48127726d63c9b2729e154cba7c
+    metadata:
+      record_count: 150
+  - name: turns-clean-records
+    kind: audio-records
+    root_alias: tse_benchmark
+    relative_path: versions/en-v3.1-20261214/records/turns-clean.jsonl.gz
+    sha256: da24c918511311cf74435a8b407732d823261e710cda554e88183cf03ee03ecb
+    metadata:
+      record_count: 150
+  - name: turns-enroll_degraded-records
+    kind: audio-records
+    root_alias: tse_benchmark
+    relative_path: versions/en-v3.1-20261214/records/turns-enroll_degraded.jsonl.gz
+    sha256: 6fefc2e12c3abcb42a79b9f85627effa11e497f3427138076846b3ee6fe7fe3e
+    metadata:
+      record_count: 150
+  - name: turns-mixture_degraded-records
+    kind: audio-records
+    root_alias: tse_benchmark
+    relative_path: versions/en-v3.1-20261214/records/turns-mixture_degraded.jsonl.gz
+    sha256: 7e6878ffaa02c75900fbaf8e03fc2e2f796d380323f759c39be977038dff7aec
+    metadata:
+      record_count: 150
+  splits:
+    overlap_high-both_degraded:
+      artifacts:
+        records:
+        - overlap_high-both_degraded-records
+        audio_index:
+        - audio-index
+      task: tse
+      statistics:
+        records: 150
+        duration_hours: 0.2879
+        duration_basis: Mixture duration
+      provenance:
+        description: 合成：overlap_high，条件 both_degraded，带直达声对齐的干声参考
+    overlap_high-clean:
+      artifacts:
+        records:
+        - overlap_high-clean-records
+        audio_index:
+        - audio-index
+      task: tse
+      statistics:
+        records: 150
+        duration_hours: 0.2879
+        duration_basis: Mixture duration
+      provenance:
+        description: 合成：overlap_high，条件 clean，带直达声对齐的干声参考
+    overlap_high-enroll_degraded:
+      artifacts:
+        records:
+        - overlap_high-enroll_degraded-records
+        audio_index:
+        - audio-index
+      task: tse
+      statistics:
+        records: 150
+        duration_hours: 0.2879
+        duration_basis: Mixture duration
+      provenance:
+        description: 合成：overlap_high，条件 enroll_degraded，带直达声对齐的干声参考
+    overlap_high-mixture_degraded:
+      artifacts:
+        records:
+        - overlap_high-mixture_degraded-records
+        audio_index:
+        - audio-index
+      task: tse
+      statistics:
+        records: 150
+        duration_hours: 0.2879
+        duration_basis: Mixture duration
+      provenance:
+        description: 合成：overlap_high，条件 mixture_degraded，带直达声对齐的干声参考
+    overlap_low-both_degraded:
+      artifacts:
+        records:
+        - overlap_low-both_degraded-records
+        audio_index:
+        - audio-index
+      task: tse
+      statistics:
+        records: 150
+        duration_hours: 0.3684
+        duration_basis: Mixture duration
+      provenance:
+        description: 合成：overlap_low，条件 both_degraded，带直达声对齐的干声参考
+    overlap_low-clean:
+      artifacts:
+        records:
+        - overlap_low-clean-records
+        audio_index:
+        - audio-index
+      task: tse
+      statistics:
+        records: 150
+        duration_hours: 0.3684
+        duration_basis: Mixture duration
+      provenance:
+        description: 合成：overlap_low，条件 clean，带直达声对齐的干声参考
+    overlap_low-enroll_degraded:
+      artifacts:
+        records:
+        - overlap_low-enroll_degraded-records
+        audio_index:
+        - audio-index
+      task: tse
+      statistics:
+        records: 150
+        duration_hours: 0.3684
+        duration_basis: Mixture duration
+      provenance:
+        description: 合成：overlap_low，条件 enroll_degraded，带直达声对齐的干声参考
+    overlap_low-mixture_degraded:
+      artifacts:
+        records:
+        - overlap_low-mixture_degraded-records
+        audio_index:
+        - audio-index
+      task: tse
+      statistics:
+        records: 150
+        duration_hours: 0.3684
+        duration_basis: Mixture duration
+      provenance:
+        description: 合成：overlap_low，条件 mixture_degraded，带直达声对齐的干声参考
+    overlap_mid-both_degraded:
+      artifacts:
+        records:
+        - overlap_mid-both_degraded-records
+        audio_index:
+        - audio-index
+      task: tse
+      statistics:
+        records: 150
+        duration_hours: 0.3108
+        duration_basis: Mixture duration
+      provenance:
+        description: 合成：overlap_mid，条件 both_degraded，带直达声对齐的干声参考
+    overlap_mid-clean:
+      artifacts:
+        records:
+        - overlap_mid-clean-records
+        audio_index:
+        - audio-index
+      task: tse
+      statistics:
+        records: 150
+        duration_hours: 0.3108
+        duration_basis: Mixture duration
+      provenance:
+        description: 合成：overlap_mid，条件 clean，带直达声对齐的干声参考
+    overlap_mid-enroll_degraded:
+      artifacts:
+        records:
+        - overlap_mid-enroll_degraded-records
+        audio_index:
+        - audio-index
+      task: tse
+      statistics:
+        records: 150
+        duration_hours: 0.3108
+        duration_basis: Mixture duration
+      provenance:
+        description: 合成：overlap_mid，条件 enroll_degraded，带直达声对齐的干声参考
+    overlap_mid-mixture_degraded:
+      artifacts:
+        records:
+        - overlap_mid-mixture_degraded-records
+        audio_index:
+        - audio-index
+      task: tse
+      statistics:
+        records: 150
+        duration_hours: 0.3108
+        duration_basis: Mixture duration
+      provenance:
+        description: 合成：overlap_mid，条件 mixture_degraded，带直达声对齐的干声参考
+    turns-both_degraded:
+      artifacts:
+        records:
+        - turns-both_degraded-records
+        audio_index:
+        - audio-index
+      task: tse
+      statistics:
+        records: 150
+        duration_hours: 0.8453
+        duration_basis: Mixture duration
+      provenance:
+        description: 合成：turns，条件 both_degraded，带直达声对齐的干声参考
+    turns-clean:
+      artifacts:
+        records:
+        - turns-clean-records
+        audio_index:
+        - audio-index
+      task: tse
+      statistics:
+        records: 150
+        duration_hours: 0.8453
+        duration_basis: Mixture duration
+      provenance:
+        description: 合成：turns，条件 clean，带直达声对齐的干声参考
+    turns-enroll_degraded:
+      artifacts:
+        records:
+        - turns-enroll_degraded-records
+        audio_index:
+        - audio-index
+      task: tse
+      statistics:
+        records: 150
+        duration_hours: 0.8453
+        duration_basis: Mixture duration
+      provenance:
+        description: 合成：turns，条件 enroll_degraded，带直达声对齐的干声参考
+    turns-mixture_degraded:
+      artifacts:
+        records:
+        - turns-mixture_degraded-records
+        audio_index:
+        - audio-index
+      task: tse
+      statistics:
+        records: 150
+        duration_hours: 0.8453
+        duration_basis: Mixture duration
+      provenance:
+        description: 合成：turns，条件 mixture_degraded，带直达声对齐的干声参考
+  provenance:
+    status: complete
+    synthetic: full
+    summary: TSE 评测集 v3.1：重叠程度 × 劣化条件
+    owner: mingdong
+    snapshot_date: '2026-12-14'
+    build_script: scripts/run_records/tse-benchmark-v3-20261211/gen/build.py
+    description: TSE 评测集 v3 合成部分：大 / 中 / 小重叠与轮次交替 4 类 × 干净、注册劣化、混合劣化、双劣化 4 种条件（配对），每人独立 LUFS、gpuRIR 几何混响、MUSAN/DNS5/babble 噪声，参考为直达声对齐的干声；源语句经 DNSMOS/NISQA/SIM/CER 筛选。按 AF-630 李煦定稿方案构建。只用于评测，不进训练。 构建协议见 scripts/run_records/tse-benchmark-v3-20261211/PROTOCOL.md。 v3.1（2026-12-14）替换 en-v3-20261211：抽听后用 DiariZen 复核，38 个底样本（4 种条件共 152 条）的参考或注册段里有第二个人声（合计 ≥0.5 s，多数来自 Emilia2-short），换成同一来源、复核无第二个人声的其他语句重新生成；其余 2,248 条与 v3 字节相同，音频直接引用 v3 的文件。 复核记录见 scripts/run_records/tse-benchmark-v3-20261211/QC.md。
+    sources:
+    - vctk@tts-unified-v0.1:train (mic1 export)
+    - librispeech@legacy-20260804:test_clean
+    - librispeech@legacy-20260804:test_other
+    - emilia2_short@short-lance-20261023:train_en
+    - emilia2@extracted-enzh-flac16k-20261012:en/long
+    - musan@legacy-20260804
+    - dns5_noise_train@v1-20261016
+    - noise_open:babble_synth/en/test

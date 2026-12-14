@@ -5,6 +5,7 @@ Tables per language: synthetic by class (mean over the 4 conditions) and by cond
 real by condition, each per system, plus the macro (mean over cells) row per system.
 
     python summarize.py --out ../eval/RESULTS.md
+    python summarize.py --syn-suffix=-r2 --out ../eval/RESULTS.md     # v3.1 synthetic sets (eval/runs/syn-<lang>-r2-<system>)
 """
 
 from __future__ import annotations
@@ -51,8 +52,9 @@ def table(title, cols, rows):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
+    ap.add_argument("--syn-suffix", default="")
     args = ap.parse_args()
-    lines = ["# TSE benchmark v3 基线结果", "",
+    lines = [f"# TSE benchmark {'v3.1' if args.syn_suffix else 'v3'} 基线结果", "",
              "指标对齐 LTR `evaluation/evaluate.py`；CER/WER、dCER/dWER 为每格按字/词合计，其余为每条平均；“合计”= 各格不加权平均。"
              "SIM-WeSp 为 WeSpeaker ResNet221 余弦（LTR 打印的是 (cos+1)/2）。合成部分 SIM 对照干净参考，真实部分对照注册段。"
              "中文 SpeechBERT 用 chinese-hubert-base。LTR-STSE、WeSep 都是英文训练的模型。"]
@@ -60,7 +62,7 @@ def main():
         lines.append(f"\n## {'中文' if lang == 'zh' else '英文'}")
         by_class, by_cond, macro, real = [], [], [], []
         for s in SYSTEMS:
-            p = V / "eval/runs" / f"syn-{lang}-{s}" / "report.json"
+            p = V / "eval/runs" / f"syn-{lang}{args.syn_suffix}-{s}" / "report.json"
             if p.exists():
                 d = json.loads(p.read_text())
                 cells = {k: norm(v) for k, v in d["cells"].items()}

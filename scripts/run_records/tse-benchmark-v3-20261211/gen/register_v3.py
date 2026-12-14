@@ -9,6 +9,7 @@ Splits: synthetic <class>-<condition> (16), real <lang>-real_turns-<condition> (
     python register_v3.py --version v3-20261211 --sets syn-zh --decl-out decl-v3.yaml
     python register_v3.py --version en-v3-20261211 --sets syn-en --decl-out decl-en-v3.yaml
     python register_v3.py --version real-v3-20261211 --sets real-zh real-en --decl-out decl-real-v3.yaml
+    python register_v3.py --version v3.1-20261214 --sets syn-zh-r2 --reuse-version v3-20261211 --decl-out decl-v3.1.yaml
 """
 
 from __future__ import annotations
@@ -51,7 +52,12 @@ def write_jsonl_gz(path, rows):
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
 
 
-def place(src, version, split, cut_id):
+def place(src, version, split, cut_id, reuse=None):
+    """Copy one audio file into the version's source tree; with `reuse` (cut_id -> audio-index entry of an earlier
+    version), a byte-identical file is referenced at its existing path instead of being copied again."""
+    old = (reuse or {}).get(cut_id)
+    if old is not None and sha256_file(src) == old["sha256"]:
+        return dict(old)
     rel = f"source/{version}/audio/{split}/{cut_id}.wav"
     dst = ROOT / rel
     dst.parent.mkdir(parents=True, exist_ok=True)
@@ -68,8 +74,13 @@ def main():
     ap.add_argument("--version", required=True)
     ap.add_argument("--sets", nargs="+", required=True)
     ap.add_argument("--decl-out", required=True)
+    ap.add_argument("--reuse-version", help="earlier version whose byte-identical audio files are referenced, not copied")
     args = ap.parse_args()
     version = args.version
+    reuse = None
+    if args.reuse_version:
+        with gzip.open(ROOT / "versions" / args.reuse_version / "audio-index.jsonl.gz", "rt") as f:
+            reuse = {e["cut_id"]: e for e in map(json.loads, f)}
     by_split, index_rows, languages = defaultdict(list), [], set()
     for s in args.sets:
         root = V / "release" / s
@@ -90,7 +101,7 @@ def main():
                 slots.append(("target_direct", "reference", r["reference"]))
             refs = []
             for name, purpose, rel in slots:
-                e = place(root / rel, version, split, f"{split}-{i:04d}-{name}")
+                e = place(root / rel, version, split, f"{split}-{i:04d}-{name}", reuse)
                 index_rows.append(e)
                 refs.append({"name": name, "purpose": purpose,
                              "ref": {"dataset_id": ALIAS, "version": version, "split": split, "cut_id": e["cut_id"],

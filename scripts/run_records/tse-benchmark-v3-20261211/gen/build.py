@@ -151,9 +151,9 @@ def scene_stats(placed, target, total):
 # --- planning -------------------------------------------------------------------------------------------------------
 
 class Pool:
-    def __init__(self, path, lang):
+    def __init__(self, path, lang, exclude=()):
         self.lang = lang
-        self.utts = [r for r in rows(path) if "error" not in r]
+        self.utts = [r for r in rows(path) if "error" not in r and r["id"] not in exclude]
         self.by_speaker = defaultdict(list)
         for u in self.utts:
             self.by_speaker[u["speaker"]].append(u)
@@ -346,6 +346,41 @@ class Planner:
             return placed, enroll, total, len(seq), changes
         return None
 
+    def make_plan(self, rng, lang, cls, base, speaker, got):
+        """Plan record of one base sample from a planned scene; marks its utterances as used."""
+        placed, enroll, total, n_turns, changes = got
+        st = scene_stats(placed, speaker, total)
+        speakers = sorted({u["speaker"] for u, _ in placed}, key=lambda s: (s != speaker, s))
+        levels = {s: round(rng.uniform(*LUFS), 2) for s in speakers}
+        mix_room = sample_room(rng, len(speakers))
+        enr_room = sample_room(rng, 1)
+        enr_seconds = enroll["trim"][1] - enroll["trim"][0]
+        plan = {
+            "base_id": base, "lang": lang, "class": cls, "target": speaker, "speakers": speakers,
+            "levels_lufs": levels, "mixture_seconds": round(total, 3),
+            "utterances": [{"id": u["id"], "corpus": u["corpus"], "speaker": u["speaker"],
+                            "role": "target" if u["speaker"] == speaker else "interferer",
+                            "path": u["path"], "start": u.get("start"), "end": u.get("end"),
+                            "seconds": u["seconds"], "offset": round(o, 3), "text": u["text"],
+                            "lufs": u["lufs"], "gain_db": round(levels[u["speaker"]] - u["lufs"], 2),
+                            "vad": u["vad"]} for u, o in sorted(placed, key=lambda p: p[1])],
+            "enrollment": {"id": enroll["id"], "corpus": enroll["corpus"], "path": enroll["path"],
+                           "start": enroll.get("start"), "trim": enroll["trim"],
+                           "seconds": round(enr_seconds, 3), "text": enroll["text"],
+                           "gain_db": round(levels[speaker] - enroll["lufs"], 2)},
+            "turns": n_turns, "speaker_changes": changes, **st,
+            "mixture_room": {**mix_room, "order": speakers},
+            "mixture_noise": sample_noise(rng, self.noise_pool, self.noise_kinds, total),
+            "enroll_room": enr_room,
+            "enroll_noise": sample_noise(rng, self.noise_pool, self.noise_kinds, enr_seconds),
+        }
+        for u, _ in placed:
+            if u["speaker"] == speaker:
+                self.used_target_utts.add(u["id"])
+            else:
+                self.interferer_uses[u["id"]] += 1
+        return plan
+
     def run(self, lang):
         plans = []
         corpora = sorted(self.pool.targets)
@@ -370,41 +405,9 @@ class Planner:
                     misses[corpus] += 1
                 if not got:
                     break
-                placed, enroll, total, n_turns, changes = got
-                st = scene_stats(placed, speaker, total)
-                speakers = sorted({u["speaker"] for u, _ in placed}, key=lambda s: (s != speaker, s))
-                levels = {s: round(rng.uniform(*LUFS), 2) for s in speakers}
-                base = f"{lang}-{cls}-{i:03d}"
-                mix_room = sample_room(rng, len(speakers))
-                enr_room = sample_room(rng, 1)
-                enr_seconds = enroll["trim"][1] - enroll["trim"][0]
-                plan = {
-                    "base_id": base, "lang": lang, "class": cls, "target": speaker, "speakers": speakers,
-                    "levels_lufs": levels, "mixture_seconds": round(total, 3),
-                    "utterances": [{"id": u["id"], "corpus": u["corpus"], "speaker": u["speaker"],
-                                    "role": "target" if u["speaker"] == speaker else "interferer",
-                                    "path": u["path"], "start": u.get("start"), "end": u.get("end"),
-                                    "seconds": u["seconds"], "offset": round(o, 3), "text": u["text"],
-                                    "lufs": u["lufs"], "gain_db": round(levels[u["speaker"]] - u["lufs"], 2),
-                                    "vad": u["vad"]} for u, o in sorted(placed, key=lambda p: p[1])],
-                    "enrollment": {"id": enroll["id"], "corpus": enroll["corpus"], "path": enroll["path"],
-                                   "start": enroll.get("start"), "trim": enroll["trim"],
-                                   "seconds": round(enr_seconds, 3), "text": enroll["text"],
-                                   "gain_db": round(levels[speaker] - enroll["lufs"], 2)},
-                    "turns": n_turns, "speaker_changes": changes, **st,
-                    "mixture_room": {**mix_room, "order": speakers},
-                    "mixture_noise": sample_noise(rng, self.noise_pool, self.noise_kinds, total),
-                    "enroll_room": enr_room,
-                    "enroll_noise": sample_noise(rng, self.noise_pool, self.noise_kinds, enr_seconds),
-                }
-                for u, _ in placed:
-                    if u["speaker"] == speaker:
-                        self.used_target_utts.add(u["id"])
-                    else:
-                        self.interferer_uses[u["id"]] += 1
+                plans.append(self.make_plan(rng, lang, cls, f"{lang}-{cls}-{i:03d}", speaker, got))
                 counts[speaker] += 1
                 per_corpus[corpus] += 1
-                plans.append(plan)
                 i += 1
             print(json.dumps({"class": cls, "planned": i, "skipped_corpus_slots": misses,
                               "target_corpora": per_corpus}), flush=True)
@@ -421,6 +424,76 @@ def cmd_plan(args):
     (out / "plan-args.json").write_text(json.dumps({**vars(args), "generator": GENERATOR_VERSION,
                                                      "target_corpora": {c: len(s) for c, s in pool.targets.items()}},
                                                     ensure_ascii=False, indent=1))
+
+
+def cmd_replan(args):
+    """Re-plan only the listed base samples (same base ids), without the excluded utterances.
+
+    Unchanged base samples keep their plan, room responses, manifest part and audio: these are symlinked from
+    --base-dir into --out. Target utterances of unchanged samples are not reused; the new target speaker is taken
+    from the same corpus as the replaced one when possible. Re-running on an existing --out replaces further base
+    samples in it (files of replaced samples in --out are removed first).
+    """
+    base_dir, out = Path(args.base_dir).resolve(), Path(args.out)
+    src = out if (out / "plan.jsonl.gz").exists() else base_dir
+    plans = list(rows(src / "plan.jsonl.gz"))
+    replace = {x.strip() for x in open(args.replace) if x.strip()}
+    exclude = {x.strip() for x in open(args.exclude) if x.strip()}
+    assert replace <= {p["base_id"] for p in plans}, sorted(replace - {p["base_id"] for p in plans})[:5]
+    pool = Pool(args.pool, args.lang, exclude)
+    noise = json.loads(Path(args.noise).read_text())["pool"]
+    planner = Planner(pool, noise, args.seed, 0)
+    kept = [p for p in plans if p["base_id"] not in replace]
+    for p in kept:
+        for u in p["utterances"]:
+            if u["role"] == "target":
+                planner.used_target_utts.add(u["id"])
+            else:
+                planner.interferer_uses[u["id"]] += 1
+    corpus_of = {s: c for c, ss in pool.targets.items() for s in ss}
+    new, log = {}, []
+    for p in plans:
+        if p["base_id"] not in replace:
+            continue
+        cls, i = p["class"], int(p["base_id"].rsplit("-", 1)[1])
+        rng = random.Random(f"{args.seed}:{args.lang}:{cls}:{i}")
+        counts = Counter(q["target"] for q in kept + list(new.values()) if q["class"] == cls)
+        want = corpus_of.get(p["target"]) or next(u["corpus"] for u in p["utterances"] if u["role"] == "target")
+        got = None
+        for corpus in [want] + [c for c in sorted(pool.targets) if c != want]:
+            for speaker in planner.pick_target(rng, corpus, counts)[:20]:
+                got = planner.plan_pair(rng, cls, speaker) if cls != "turns" else planner.plan_turns(rng, speaker)
+                if got:
+                    break
+            if got:
+                break
+        if not got:
+            raise RuntimeError(f"no replacement for {p['base_id']}")
+        new[p["base_id"]] = planner.make_plan(rng, args.lang, cls, p["base_id"], speaker, got)
+        log.append({"base_id": p["base_id"], "seed": args.seed, "old_target": p["target"], "new_target": speaker,
+                    "old_corpus": want, "new_corpus": corpus,
+                    "old_utterances": [u["id"] for u in p["utterances"]] + [p["enrollment"]["id"]],
+                    "new_utterances": [u["id"] for u in new[p["base_id"]]["utterances"]]
+                    + [new[p["base_id"]]["enrollment"]["id"]]})
+    merged = [new.get(p["base_id"], p) for p in plans]
+    out.mkdir(parents=True, exist_ok=True)
+    for p in plans:  # stage files: symlink unchanged samples from base-dir, remove replaced ones from out
+        b = p["base_id"]
+        rels = [f"rir/{b}.npz", f"manifest-parts/{b}.jsonl"] + [
+            f"audio/{p['lang']}/{p['class']}/{c}/{b}-{c}.{k}.wav" for c in CONDITIONS for k in ("mix", "enroll", "ref")]
+        for rel in rels:
+            dst = out / rel
+            if b in replace:
+                if dst.is_symlink() or dst.exists():
+                    dst.unlink()
+            elif not (dst.is_symlink() or dst.exists()):
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                dst.symlink_to(base_dir / rel)
+    write_jsonl(out / "plan.jsonl.gz", merged)
+    with open(out / "replan-log.jsonl", "a") as f:
+        for x in log:
+            f.write(json.dumps(x, ensure_ascii=False) + "\n")
+    print(json.dumps({"replaced": len(new), "corpora": Counter(x["new_corpus"] for x in log)}))
 
 
 # --- room responses -------------------------------------------------------------------------------------------------
@@ -755,6 +828,15 @@ def main():
     p.add_argument("--out", required=True)
     p.add_argument("--n", type=int, default=150)
     p.add_argument("--seed", default="20261211")
+    q = sub.add_parser("replan")
+    q.add_argument("--base-dir", required=True)
+    q.add_argument("--out", required=True)
+    q.add_argument("--replace", required=True, help="file with base ids to re-plan, one per line")
+    q.add_argument("--exclude", required=True, help="file with utterance ids to drop from the pool, one per line")
+    q.add_argument("--pool", required=True)
+    q.add_argument("--noise", required=True)
+    q.add_argument("--lang", required=True, choices=["zh", "en"])
+    q.add_argument("--seed", required=True)
     r = sub.add_parser("rir")
     r.add_argument("--out", required=True)
     r.add_argument("--backend", default="pra", choices=["pra", "gpurir"])
@@ -765,7 +847,7 @@ def main():
     c = sub.add_parser("check")
     c.add_argument("--out", required=True)
     args = ap.parse_args()
-    {"plan": cmd_plan, "rir": cmd_rir, "render": cmd_render, "check": cmd_check}[args.cmd](args)
+    {"plan": cmd_plan, "replan": cmd_replan, "rir": cmd_rir, "render": cmd_render, "check": cmd_check}[args.cmd](args)
 
 
 if __name__ == "__main__":

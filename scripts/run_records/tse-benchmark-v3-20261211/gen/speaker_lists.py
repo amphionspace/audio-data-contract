@@ -6,11 +6,12 @@
 - emilia2-episodes.tsv: every Emilia2 episode selected as test candidate (short / long screening input, dialog windows),
   with whether it ended up in the benchmark; the training side excludes these episodes
 
-    python speaker_lists.py
+    python speaker_lists.py --syn-suffix=-r2     # v3.1 synthetic sets (release/syn-<lang>-r2)
 """
 
 from __future__ import annotations
 
+import argparse
 import gzip
 import json
 from collections import Counter, defaultdict
@@ -33,6 +34,9 @@ def write(name, header, lines):
 
 
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--syn-suffix", default="")
+    args = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     labels = defaultdict(list)  # merged Emilia2 identity -> original per-episode speaker labels
     for label, ident in json.loads((V / "screen/keep/speaker-map.json").read_text()).items():
@@ -40,7 +44,7 @@ def main():
     used_episodes = set()
     for lang in ("zh", "en"):
         role = defaultdict(Counter)
-        for r in rows(V / "release" / f"syn-{lang}" / "manifest.jsonl"):
+        for r in rows(V / "release" / f"syn-{lang}{args.syn_suffix}" / "manifest.jsonl"):
             if r["condition"] != "clean":
                 continue
             for u in r["utterances"]:

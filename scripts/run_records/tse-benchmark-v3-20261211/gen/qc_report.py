@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """QC report of TSE benchmark v3 (scheme §9): per-source per-threshold pass rates, synthetic self-check and
-distributions per cell, real-scene selection, and the human listening records (listen/<lang>/records.csv).
+distributions per cell, real-scene selection, and the listening checks (listen/auto by gen/listen_auto.py,
+listen/codex by gen/codex_listen.py).
 
-    python qc_report.py --out ../release/QC.md
+    python qc_report.py --syn-suffix=-r2 --out ../release/QC.md     # v3.1 synthetic sets
 """
 
 from __future__ import annotations
 
 import argparse
-import csv
 import json
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -21,8 +21,6 @@ CONDS = ["clean", "enroll_degraded", "mixture_degraded", "both_degraded"]
 GATES = [("ovl", "DNSMOS OVL"), ("sig", "DNSMOS SIG"), ("nisqa", "NISQA"), ("sim_pre", "SIM 处理前后"),
          ("sim_same", "同人 SIM"), ("err", "CER/WER"), ("err_worsen", "SE 后恶化")]
 TIER = {"direct": "直接用", "screen": "只筛选", "screen_se": "筛选 + SE"}
-LISTEN = ["target_clear (Y/N)", "enroll_same_speaker (Y/N)", "reference_clean (Y/N/NA)", "artifact (Y/N)"]
-BAD = {"artifact (Y/N)": "Y"}  # answer that marks a problem; N for the other columns
 
 
 def q(xs, p=(10, 50, 90), nd=2):
@@ -59,8 +57,8 @@ def screening():
     return out
 
 
-def synthetic(lang):
-    name = f"syn-{lang}"
+def synthetic(lang, suffix):
+    name = f"syn-{lang}{suffix}"
     chk = json.loads((V / "release" / name / "check.json").read_text())
     rs = manifest(name)
     out = [f"\n### {'中文' if lang == 'zh' else '英文'}（`release/{name}`）", "",
@@ -123,32 +121,81 @@ def real():
 
 
 def listening():
-    out = ["## 4. 人工抽听（每格 20 条）", "",
-           "抽听包 `listen/{zh,en}/index.html`，记录表 `listen/{zh,en}/records.csv`；每格 20 条，同一类别的 4 种条件用不同的底样本。", "",
-           "| 语言 | 抽听条数 | 已听 | " + " | ".join(c.split(" ")[0] + " = " + BAD.get(c, "N") for c in LISTEN) + " |",
-           "|---|---|---|" + "---|" * len(LISTEN)]
-    notes = []
+    out = ["## 4. 抽听", "",
+           "方案要求每格 20 条人工抽听。12-14 用户决定改为模型听，且只听少量：先对抽听包（每格 20 条，共 720 条）做自动检查，"
+           "再每格挑自动检查最可疑的 1 条（36 条）加 2 条盲测对照，交给 gpt-6.3-astra 听（`gen/codex_listen.py`，"
+           "一次给混合音、注册段和参考）。4.1、4.2 是在 v3 上做的，发现的问题按 4.3 复核并在 v3.1 中替换。", "",
+           "### 4.1 自动检查（`gen/listen_auto.py`，720 条）", "",
+           "注册段与目标的 WeSpeaker 余弦只在目标说话的时段上算（合成对照参考，真实对照混合音）。参考的 ASR 错误率对照转写。", "",
+           "| 语言 | 部分 | 条件 | 条数 | 余弦 P10 / P50 | 余弦 <0.5（合成）/ <0.3（真实） | 参考 ASR 错误率 >0.2 |",
+           "|---|---|---|---|---|---|---|"]
+    auto = [json.loads(x) for x in open(V / "listen/auto/auto.jsonl")]
     for lang in ("zh", "en"):
-        rows = list(csv.DictReader(open(V / "listen" / lang / "records.csv", encoding="utf-8-sig")))
-        done = [r for r in rows if any((r.get(c) or "").strip() for c in LISTEN)]
-        bad = [sum((r.get(c) or "").strip().upper() == BAD.get(c, "N") for r in done) for c in LISTEN]
-        out.append(f"| {lang} | {len(rows)} | {len(done)} | " + " | ".join(map(str, bad)) + " |")
-        notes += [f"- {r['id']}：{r['note']}" for r in done if (r.get("note") or "").strip()]
-    if notes:
-        out += ["", "听审备注：", *notes]
+        for part in ("syn", "real"):
+            for cond in CONDS + ["original"]:
+                b = [r for r in auto if r["lang"] == lang and r["set"].startswith(part) and r["cell"].endswith("/" + cond)]
+                if not b:
+                    continue
+                k = "cos_enroll_ref" if part == "syn" else "cos_enroll_mix"
+                low = sum(f in r["flags"] for r in b for f in ("enroll_ref_cos", "enroll_mix_cos"))
+                out.append(f"| {lang} | {part} | {cond} | {len(b)} | {q([r[k] for r in b], (10, 50))} | {low} | "
+                           f"{sum('ref_err' in r['flags'] for r in b) if part == 'syn' else '—'} |")
+    ans = [json.loads(x) for x in open(V / "listen/codex/answers.jsonl")]
+    keys = ["target_clear", "enroll_same_speaker", "reference_clean", "artifact"]
+    out += ["", f"### 4.2 模型抽听（{sum(a['kind'] == 'pick' for a in ans)} 条 + {sum(a['kind'] == 'control' for a in ans)} 条对照）", "",
+            "| 条目 | 能听出目标内容 | 注册段同一人 | 参考干净完整 | 制作瑕疵 | 模型备注 |", "|---|---|---|---|---|---|"]
+    for a in ans:
+        try:
+            j = json.loads(a["answer"][a["answer"].index("{"):a["answer"].rindex("}") + 1])
+        except ValueError:
+            j = {"note": a["answer"][:200]}
+        label = a["key"] + (f"（对照，应为 {a['expect']}）" if a["kind"] == "control" else "")
+        cells = [str(j.get(k, "")) + (f"（{j.get('artifact_where')}）" if k == "artifact" and j.get("artifact_where") else "")
+                 for k in keys]
+        out.append(f"| {label} | " + " | ".join(cells) + f" | {str(j.get('note', '')).replace('|', '/')} |")
+    ver = json.loads((V / "listen/verify/summary.json").read_text())
+    new = V / "listen/verify-r2/summary.json"
+    ver2 = json.loads(new.read_text()) if new.exists() else None
+    out += ["", "### 4.3 对模型所报问题的自动复核（`gen/listen_verify.py`，全部 1,200 个合成底样本）", "",
+            "模型对照题里“混合音当参考”报出来了，“换成另一人的注册段”没报出来（两人都是女声）：它判断是否同一人不可靠，同一人以 WeSpeaker 为准；"
+            "它报的“参考里夹着别人的声音”“结尾突然断”用下面两项自动检查复核。", "",
+            f"**第二个人声**（DiariZen；除主说话人外的人声合计 ≥0.5 s）：v3 有 {ver['flagged']} 个底样本被标出（每个底样本对应 4 种条件），"
+            "清单 `listen/verify/second-voice.jsonl`；按格："
+            + "、".join(f"{k} {v}" for k, v in sorted(ver["flagged_by_cell"].items())) + "（每格 150）。"]
+    if ver2 is not None:
+        out += ["", f"v3.1（`release/syn-*-r2`）把这些底样本换成同一来源的其他语句重新生成（`gen/build.py replan`，种子 `20261211-r2`）："
+                "先用同样的检查复核替换样本，仍有第二个人声的再换（共 4 轮；第 3 轮起先对全部 Emilia2-short 候选语句跑 DiariZen，"
+                "剔除中文 51 条、英文 84 条），替换记录 `release/syn-*-r2/replan-log.jsonl`。"
+                f"v3.1 全部 1,200 个底样本复核后被标出 {ver2['flagged']} 个。"]
+    out += ["", "| 语言 / 音频 / 来源 | v3 条数 | v3 有第二个人声 |" + (" v3.1 条数 | v3.1 有第二个人声 |" if ver2 else ""),
+            "|---|---|---|" + ("---|---|" if ver2 else "")]
+    for k in sorted(set(ver["second_voice"]) | set((ver2 or {}).get("second_voice", {}))):
+        v = ver["second_voice"].get(k, {"n": 0, "second_voice": 0})
+        row = f"| {k} | {v['n']} | {v['second_voice']}（{v['second_voice'] / max(v['n'], 1):.0%}） |"
+        if ver2:
+            w = ver2["second_voice"].get(k, {"n": 0, "second_voice": 0})
+            row += f" {w['n']} | {w['second_voice']} |"
+        out.append(row)
+    tail = (ver2 or ver)["abrupt_end"]
+    out += ["", f"**结尾仍在说话**（{'v3.1；' if ver2 else ''}结尾淡出前 50 ms 的电平距语音电平不到 15 dB）："
+            "Emilia2 的切分贴着语音结尾，方案不许补静音，保留为已知情况。", "",
+            "| 语言 / 音频 / 来源 | 条数 | 结尾仍在说话 |", "|---|---|---|"]
+    for k, v in tail.items():
+        out.append(f"| {k} | {v['n']} | {v['ends_in_speech']}（{v['ends_in_speech'] / v['n']:.0%}） |")
     return out
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
+    ap.add_argument("--syn-suffix", default="")
     args = ap.parse_args()
     lines = ["# TSE benchmark v3 质检报告", "",
              "由 `gen/qc_report.py` 从筛选结果、清单和抽听记录生成。构建做法见 `PROTOCOL.md`。", ""]
     lines += screening()
     lines += ["", "## 2. 合成部分"]
     for lang in ("zh", "en"):
-        lines += synthetic(lang)
+        lines += synthetic(lang, args.syn_suffix)
     lines += [""] + real() + listening()
     Path(args.out).write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"wrote {args.out}")
