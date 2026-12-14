@@ -213,6 +213,15 @@
       snapshot_version: 13
       rows: 83949
       schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  - name: exclude_records_window_edge
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/alimeeting_sdm/versions/turn-taking-20261014-utts-punc-20261102-final-v4-20261127/exclude-records-window-edge.txt
+    expected_bytes: 1304081
+    sha256: cc0aff4c3ffef64cb737497762209eabf1fee98ec766de869299987293563fdb
+    metadata:
+      record_count: 25302
+      description: 训练时的 exclude_records 名单（25302 条）：窗口起止切在相关说话人一句话中间（≥0.2 秒）的记录，见 provenance.window_edge
   splits:
     train_2spk:
       task: ts_asr
@@ -253,6 +262,8 @@
         records: 26581
       provenance: {}
   provenance:
+    window_edge: 2026-12-14 交付线任务 43 第四轮：真实多人窗口的起点或终点切在一句话中间，音频和答案对不上（回放 090：注册人“…大家都有时间的话，就是”有 2.41 秒在窗口里，答案里没有）。按 AliMeeting 源 TextGrid查：相关说话人的句子跨过窗口边界时，没进答案的句子在窗口内的部分 ≥0.2 秒，或进了答案的句子在窗口外的部分 ≥0.2 秒，就列入 exclude-records-window-edge.txt，不删记录。相关说话人按答案规格定：TS
+      只看注册人，train_neg 看注册人的话有没有跨进窗口。只有语气词的句子不算。各划分列入：train_2spk 910/10,020；train_3spk 13,943/47,348；train_neg 10,449/26,581。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round4-20261214/scripts/window_edges.py、edge_lists.py。
     owner: mingdong
     description: alimeeting_sdm@turn-taking-20261014-utts-punc-20261102 的训练文本终版 v4：在 alimeeting_sdm@turn-taking-20261014-utts-punc-20261102-final-v1-20261120 上补做数字写成阿拉伯数字（规则 9，zh-num-v1）4,327 条，value 5,713 处、time 549 处、date 392 处、digits 308 处、latin 291 处、percent 268 处、decimal 26 处，按 audio-data-contract docs/reference/training-text.md（v4）。同一行里的场景文本跟着 target 改，热词表的词各自转换（原样出现在 target 里的不动）；其余字段、录音清单和音频照旧，引用起点版本的产物。
     source: alimeeting_sdm@turn-taking-20261014-utts-punc-20261102-final-v1-20261120
@@ -1114,6 +1125,15 @@
     metadata:
       record_count: 2161
       description: 训练时的 exclude_records 名单（2161 条，empty_zh 1729、empty_en 432）：答案为空、但有模型听出了部分原话的片段，见 provenance.empty_intelligible
+  - name: exclude_records_empty_heard
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/asr_distant_talk_pool/versions/v1-20261102-punc-20261102-final-v4-20261127/exclude-records-empty-heard.txt
+    expected_bytes: 127776
+    sha256: e4fe2ac21a756bdabb80e46fb79ae9168290ea9ce0c1ed28e4ead46d5d36e4da
+    metadata:
+      record_count: 3993
+      description: 训练时的 exclude_records 名单（3993 条，empty_zh/empty_en）：至少一个引擎能听出词的空答案记录，替代 exclude_records_empty_intelligible，见 provenance.empty_heard
   splits:
     empty_en:
       task: asr
@@ -1153,6 +1173,8 @@
         final_v4_changed_records: 292
       provenance: {}
   provenance:
+    empty_heard: 2026-12-14 交付线任务 43 第四轮：远场空答案里，只要有一个引擎能听出词也要去掉（CE 097 zh:023304：答案为空，Qwen3-ASR 转出“…现在多少？多少？”，GPT 也听到“价钱”“多少”）。第一轮名单 exclude-records-empty-intelligible.txt 的规则是引擎输出与原话的二元组重合 ≥0.2。097 的输出与原话只重合
+      5%，原话描述的不是这段能听到的话，所以没列入。exclude-records-empty-heard.txt 在第一轮名单上，加上两个存下的引擎（Qwen3-ASR、FireRedASR）任一写出 ≥4 个字或 ≥3 个词（去掉语气词，不算噪声上的套话）的空答案记录，替代第一轮名单。两个引擎都没写出东西的仍保留为空。不删记录。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round4-20261214/scripts/distant_heard.py。
     empty_intelligible: 2026-12-14 交付线任务 43 听审发现 empty_zh（答案为空）里有能转出人话的片段。原因：空类按“模型输出与整段原文的字错率 ≥0.7”判“跟不上”，模型只听出一段较长对话里的几句时，对整段原文的错误率仍很高，于是被标成空。这里反过来看每个模型自己的输出有多少在这段对话的原文里（中文字二元组、英文词二元组，去掉语气词；输出至少 4 个字或 3 个词）：比例
       ≥0.2 说明模型听出了部分原话，片段里有能听清的人声，按 12-04 空音频规格不能当空，列入 exclude-records-empty-intelligible.txt：empty_zh 1,729 / 8,677 条（5.32 h）、empty_en 432 / 5,609 条（1.43 h）。同样的输出对照随机另一段的原文，达到 0.2 的只占中文 1.0%、英文 0.2%（偶然水平）。抽读
       0.2–0.4 一档，模型输出里都有原文的短语（“我个人觉得还是”“参加过那种”）。输出 ≥12 个字但与原文对不上的中文片段 1,191 条仍按空保留（模型听错或编造），抽 30 条做了听审页，等人听后再定。不删记录。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/verbatim-20261214/scripts/distant_screen.py、distant_exclude.py。
@@ -1413,6 +1435,24 @@
       snapshot_version: 13
       rows: 91410
       schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  - name: exclude_records_ramc_dropped_segment
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ts_real_train/versions/v1-20261017-utts-punc-20261102-final-v4-20261127/exclude-records-ramc-dropped-segment.txt
+    expected_bytes: 69998
+    sha256: e6a004d384fcb1897153d507db17583f4b94a40384ec13749186e0caffe04c52
+    metadata:
+      record_count: 2258
+      description: 训练时的 exclude_records 名单（2258 条）：含 RAMC 源标注删掉、MOSS 听到有人说话的段的窗口，见 provenance.ramc_dropped_segment
+  - name: exclude_records_window_edge
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ts_real_train/versions/v1-20261017-utts-punc-20261102-final-v4-20261127/exclude-records-window-edge.txt
+    expected_bytes: 1367
+    sha256: c64e84bd53d87d48b881f3293cdf5ec9ef84720eed2a738012bcbf097c0cb64d
+    metadata:
+      record_count: 39
+      description: 训练时的 exclude_records 名单（39 条）：窗口起止切在相关说话人一句话中间（≥0.2 秒）的记录，见 provenance.window_edge
   splits:
     aishell4:
       task: ts_asr
@@ -1454,6 +1494,10 @@
         final_v4_changed_records: 1301
       provenance: {}
   provenance:
+    window_edge: 2026-12-14 交付线任务 43 第四轮：真实多人窗口的起点或终点切在一句话中间，音频和答案对不上（回放 090：注册人“…大家都有时间的话，就是”有 2.41 秒在窗口里，答案里没有）。按各来源的源标注（AliMeeting TextGrid、AISHELL-4 lhotse 标注、RAMC legacy-20260804、AMI icefall-20260908）查：相关说话人的句子跨过窗口边界时，没进答案的句子在窗口内的部分
+      ≥0.2 秒，或进了答案的句子在窗口外的部分 ≥0.2 秒，就列入 exclude-records-window-edge.txt，不删记录。相关说话人按答案规格定：TS 只看注册人，train_neg 看注册人的话有没有跨进窗口。只有语气词的句子不算。各划分列入：aishell4 17/30,012；alimeeting 15/24,750；ramc 7/36,648。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round4-20261214/scripts/window_edges.py、edge_lists.py。
+    ramc_dropped_segment: 2026-12-14 交付线任务 43 第四轮：RAMC 训练标注（magicdata_ramc@legacy-20260804）删掉了 8% 的源段（段号跳号，共 14,439 段），其中多数有人说话，窗口答案就少了这些话（回放 030 的“跟、跟以前一样啊”，CE 115 的“做完”）。用 10 月 MOSS-Transcribe-Diarize 的整段转写（gap-labels-v1-20261009）判断：被删段留下的空当里
+      MOSS 有一段话（重合 ≥0.2 秒，并且 ≥0.5 秒或占这段话的一半以上），就把窗口列入 exclude-records-ramc-dropped-segment.txt，不删记录。TS 窗口只看 MOSS 说话人对到注册人的段。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round4-20261214/scripts/window_edges.py、edge_lists.py。
     owner: mingdong
     description: ts_real_train@v1-20261017-utts-punc-20261102 的训练文本终版 v4：在 ts_real_train@v1-20261017-utts-punc-20261102-final-v1-20261120 上补做数字写成阿拉伯数字（规则 9，zh-num-v1）3,475 条，value 3,633 处、digits 767 处、date 495 处、latin 365 处、time 320 处、percent 195 处、decimal 31 处，按 audio-data-contract docs/reference/training-text.md（v4）。同一行里的场景文本跟着 target 改，热词表的词各自转换（原样出现在 target 里的不动）；其余字段、录音清单和音频照旧，引用起点版本的产物。
     source: ts_real_train@v1-20261017-utts-punc-20261102-final-v1-20261120
@@ -1525,6 +1569,15 @@
       snapshot_version: 13
       rows: 71918
       schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  - name: exclude_records_window_edge
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ts_real_train/versions/v2-20261018-utts-punc-20261102-final-v4-20261127/exclude-records-window-edge.txt
+    expected_bytes: 10468
+    sha256: e08b9ce4838b42ca0fff5415df9b770915ec27bc0bca7c46ef2b0980f7ea705b
+    metadata:
+      record_count: 286
+      description: 训练时的 exclude_records 名单（286 条）：窗口起止切在相关说话人一句话中间（≥0.2 秒）的记录，见 provenance.window_edge
   splits:
     aishell4:
       task: ts_asr
@@ -1553,6 +1606,8 @@
         final_v4_changed_records: 2013
       provenance: {}
   provenance:
+    window_edge: 2026-12-14 交付线任务 43 第四轮：真实多人窗口的起点或终点切在一句话中间，音频和答案对不上（回放 090：注册人“…大家都有时间的话，就是”有 2.41 秒在窗口里，答案里没有）。按各来源的源标注（AliMeeting TextGrid、AISHELL-4 lhotse 标注、RAMC legacy-20260804、AMI icefall-20260908）查：相关说话人的句子跨过窗口边界时，没进答案的句子在窗口内的部分
+      ≥0.2 秒，或进了答案的句子在窗口外的部分 ≥0.2 秒，就列入 exclude-records-window-edge.txt，不删记录。相关说话人按答案规格定：TS 只看注册人，train_neg 看注册人的话有没有跨进窗口。只有语气词的句子不算。各划分列入：aishell4 57/29,918；alimeeting 229/42,000。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round4-20261214/scripts/window_edges.py、edge_lists.py。
     owner: mingdong
     description: ts_real_train@v2-20261018-utts-punc-20261102 的训练文本终版 v4：在 ts_real_train@v2-20261018-utts-punc-20261102-final-v1-20261120 上补做数字写成阿拉伯数字（规则 9，zh-num-v1）2,902 条，value 3,422 处、digits 414 处、time 348 处、date 253 处、percent 193 处、latin 183 处、decimal 9 处，按 audio-data-contract docs/reference/training-text.md（v4）。同一行里的场景文本跟着 target 改，热词表的词各自转换（原样出现在 target 里的不动）；其余字段、录音清单和音频照旧，引用起点版本的产物。
     source: ts_real_train@v2-20261018-utts-punc-20261102-final-v1-20261120
@@ -1641,6 +1696,15 @@
       snapshot_version: 13
       rows: 79152
       schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  - name: exclude_records_window_edge
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ts_real_train/versions/v3-20261020-utts-punc-20261102-final-v4-20261127/exclude-records-window-edge.txt
+    expected_bytes: 1548
+    sha256: efb1c03f946ea095ade376aa33d157a404259a0a3cfd9c59cd2efe9df41945d8
+    metadata:
+      record_count: 36
+      description: 训练时的 exclude_records 名单（36 条）：窗口起止切在相关说话人一句话中间（≥0.2 秒）的记录，见 provenance.window_edge
   splits:
     alimeeting_en_mf:
       task: ts_asr
@@ -1682,6 +1746,8 @@
         final_v4_changed_records: 2245
       provenance: {}
   provenance:
+    window_edge: 2026-12-14 交付线任务 43 第四轮：真实多人窗口的起点或终点切在一句话中间，音频和答案对不上（回放 090：注册人“…大家都有时间的话，就是”有 2.41 秒在窗口里，答案里没有）。按各来源的源标注（AliMeeting TextGrid、AISHELL-4 lhotse 标注、RAMC legacy-20260804、AMI icefall-20260908）查：相关说话人的句子跨过窗口边界时，没进答案的句子在窗口内的部分
+      ≥0.2 秒，或进了答案的句子在窗口外的部分 ≥0.2 秒，就列入 exclude-records-window-edge.txt，不删记录。相关说话人按答案规格定：TS 只看注册人，train_neg 看注册人的话有没有跨进窗口。只有语气词的句子不算。各划分列入：alimeeting_en_mf 17/24,840；alimeeting_en_mn 19/24,762。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round4-20261214/scripts/window_edges.py、edge_lists.py。
     owner: mingdong
     description: ts_real_train@v3-20261020-utts-punc-20261102 的训练文本终版 v4：在 ts_real_train@v3-20261020-utts-punc-20261102-final-v1-20261120 上补做数字写成阿拉伯数字（规则 9，zh-num-v1）4,754 条，value 5,674 处、digits 704 处、date 565 处、time 519 处、latin 382 处、percent 368 处、decimal 140 处，按 audio-data-contract docs/reference/training-text.md（v4）。同一行里的场景文本跟着 target 改，热词表的词各自转换（原样出现在 target 里的不动）；其余字段、录音清单和音频照旧，引用起点版本的产物。
     source: ts_real_train@v3-20261020-utts-punc-20261102-final-v1-20261120
@@ -2698,6 +2764,15 @@
       snapshot_version: 13
       rows: 46557
       schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  - name: exclude_records_window_edge
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/aishell4/versions/turn-taking-20261014-utts-punc-20261102-final-v4-20261127/exclude-records-window-edge.txt
+    expected_bytes: 239482
+    sha256: 801a867d9644f72db6ad79316863ae6c1134df3c4284b582cc0b8ef4f232076d
+    metadata:
+      record_count: 3698
+      description: 训练时的 exclude_records 名单（3698 条）：窗口起止切在相关说话人一句话中间（≥0.2 秒）的记录，见 provenance.window_edge
   splits:
     train_2spk:
       task: ts_asr
@@ -2752,6 +2827,9 @@
     rounds: 数字写成阿拉伯数字（规则 9，zh-num-v1）2,414 条，value 1,818 处、digits 1,053 处、date 113 处、percent 105 处、latin 103 处、time 71 处、decimal 1 处
     unchanged: 规则没有改动的文本文件、录音清单、音频和 dev/test 划分，引用起点版本的产物
   provenance:
+    window_edge: 2026-12-14 交付线任务 43 第四轮：真实多人窗口的起点或终点切在一句话中间，音频和答案对不上（回放 090：注册人“…大家都有时间的话，就是”有 2.41 秒在窗口里，答案里没有）。按 AISHELL-4 lhotse 标注（train_L 在 legacy-20260804，train_M/S 在 icefall-20260908）查：相关说话人的句子跨过窗口边界时，没进答案的句子在窗口内的部分
+      ≥0.2 秒，或进了答案的句子在窗口外的部分 ≥0.2 秒，就列入 exclude-records-window-edge.txt，不删记录。相关说话人按答案规格定：TS 只看注册人，train_neg 看注册人的话有没有跨进窗口。只有语气词的句子不算。各划分列入：train_2spk 631/10,506；train_3spk 2,053/21,923；train_neg 1,014/14,128。脚本
+      /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round4-20261214/scripts/window_edges.py、edge_lists.py。
     summary: 中文多人会议（AISHELL-4）；含轮流说话混合版
     description: aishell4@turn-taking-20261014-utts-punc-20261102 的训练文本终版 v4：在 aishell4@turn-taking-20261014-utts-punc-20261102-final-v2-20261123 上补做数字写成阿拉伯数字（规则 9，zh-num-v1）2,414 条，value 1,818 处、digits 1,053 处、date 113 处、percent 105 处、latin 103 处、time 71 处、decimal 1 处，按 audio-data-contract docs/reference/training-text.md（v4）。同一行里的场景文本跟着 target 改，热词表的词各自转换（原样出现在 target 里的不动）；其余字段、录音清单和音频照旧，引用起点版本的产物。
     owner: mingdong
@@ -2827,6 +2905,15 @@
     metadata:
       record_count: 10997
       description: 训练时的 exclude_records 名单（10997 条）：两个引擎在同一处与原标不同的句子（或含这类句子的窗口），见 provenance.transcript_disagree
+  - name: exclude_records_ramc_dropped_segment
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/magicdata_ramc/versions/turn-taking-20261014-utts-punc-20261102-final-v4-20261127/exclude-records-ramc-dropped-segment.txt
+    expected_bytes: 429082
+    sha256: 378c8742345f73b22176c6c52598286323332824cb4ad3ea8613ea9917dfe668
+    metadata:
+      record_count: 5482
+      description: 训练时的 exclude_records 名单（5482 条）：含 RAMC 源标注删掉、MOSS 听到有人说话的段的窗口，见 provenance.ramc_dropped_segment
   splits:
     train_2spk:
       task: ts_asr
@@ -2865,6 +2952,8 @@
     rounds: 数字写成阿拉伯数字（规则 9，zh-num-v1）2,377 条，value 2,345 处、digits 695 处、date 586 处、latin 351 处、time 205 处、percent 75 处、decimal 35 处
     unchanged: 规则没有改动的文本文件、录音清单、音频和 dev/test 划分，引用起点版本的产物
   provenance:
+    ramc_dropped_segment: 2026-12-14 交付线任务 43 第四轮：RAMC 训练标注（magicdata_ramc@legacy-20260804）删掉了 8% 的源段（段号跳号，共 14,439 段），其中多数有人说话，窗口答案就少了这些话（回放 030 的“跟、跟以前一样啊”，CE 115 的“做完”）。用 10 月 MOSS-Transcribe-Diarize 的整段转写（gap-labels-v1-20261009）判断：被删段留下的空当里
+      MOSS 有一段话（重合 ≥0.2 秒，并且 ≥0.5 秒或占这段话的一半以上），就把窗口列入 exclude-records-ramc-dropped-segment.txt，不删记录。TS 窗口只看 MOSS 说话人对到注册人的段。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round4-20261214/scripts/window_edges.py、edge_lists.py。
     transcript_disagree: 2026-12-14 交付线任务 43 第三轮：源文本错字被继承（AISHELL-2 IC0931W0267 原标“用户”、音频是“手机”；RAMC 原标“我还以为”、音频是“最后还是”）。用 10 月双引擎清洗已有的 Qwen3-ASR-1.7B 和 MOSS-Transcribe-Diarize 转写，两个引擎在同一处把原标换成同样的、读音不同的字（按无声调拼音比，她他它、的地得、作做这类同音不算，语气词和您/你不算，只多写或少写的词不算）的句子列入
       exclude-records-transcript-disagree.txt，不删记录。按文字抽读约一半是原标错，另一半是引擎把人名、地名、少见词听成常见词，名单会多去掉一些正确的句子。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round3-20261214/scripts/zh_source_disagree.py、zh_exclude.py。train_2spk：目标说话人的句子（按开始时间对到源句，误差
       0.02 秒）被列入才列入；train_neg 不受影响。
@@ -3513,6 +3602,15 @@
     metadata:
       record_count: 6476
       description: 训练时的 exclude_records 名单（6476 条）：两个引擎在同一处与原标不同的句子（或含这类句子的窗口），见 provenance.transcript_disagree
+  - name: exclude_records_ramc_dropped_segment
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/magicdata_ramc/versions/allspk-asr-v1-20261103-final-v4-20261127/exclude-records-ramc-dropped-segment.txt
+    expected_bytes: 213258
+    sha256: 2db10e6461a8b3695e530c87e4ed786258d3378572ef94a9eb6a9bd3845028ab
+    metadata:
+      record_count: 3123
+      description: 训练时的 exclude_records 名单（3123 条）：含 RAMC 源标注删掉、MOSS 听到有人说话的段的窗口，见 provenance.ramc_dropped_segment
   splits:
     train:
       group: train
@@ -3532,6 +3630,8 @@
         final_v2_changed_records: 73
         final_v4_changed_records: 1887
   provenance:
+    ramc_dropped_segment: 2026-12-14 交付线任务 43 第四轮：RAMC 训练标注（magicdata_ramc@legacy-20260804）删掉了 8% 的源段（段号跳号，共 14,439 段），其中多数有人说话，窗口答案就少了这些话（回放 030 的“跟、跟以前一样啊”，CE 115 的“做完”）。用 10 月 MOSS-Transcribe-Diarize 的整段转写（gap-labels-v1-20261009）判断：被删段留下的空当里
+      MOSS 有一段话（重合 ≥0.2 秒，并且 ≥0.5 秒或占这段话的一半以上），就把窗口列入 exclude-records-ramc-dropped-segment.txt，不删记录。TS 窗口只看 MOSS 说话人对到注册人的段。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round4-20261214/scripts/window_edges.py、edge_lists.py。
     transcript_disagree: 2026-12-14 交付线任务 43 第三轮：源文本错字被继承（AISHELL-2 IC0931W0267 原标“用户”、音频是“手机”；RAMC 原标“我还以为”、音频是“最后还是”）。用 10 月双引擎清洗已有的 Qwen3-ASR-1.7B 和 MOSS-Transcribe-Diarize 转写，两个引擎在同一处把原标换成同样的、读音不同的字（按无声调拼音比，她他它、的地得、作做这类同音不算，语气词和您/你不算，只多写或少写的词不算）的句子列入
       exclude-records-transcript-disagree.txt，不删记录。按文字抽读约一半是原标错，另一半是引擎把人名、地名、少见词听成常见词，名单会多去掉一些正确的句子。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round3-20261214/scripts/zh_source_disagree.py、zh_exclude.py。窗口里任一句被列入就整窗列入（目标是所有人的话）。
     build:
@@ -3723,6 +3823,15 @@
     metadata:
       record_count: 4466
       description: 训练时的 exclude_records 名单（4466 条）：两个引擎在同一处与原标不同的句子（或含这类句子的窗口），见 provenance.transcript_disagree
+  - name: exclude_records_ramc_dropped_segment
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/magicdata_ramc/versions/allspk-ts-v1-20261104-final-v4-20261127/exclude-records-ramc-dropped-segment.txt
+    expected_bytes: 164055
+    sha256: 6e7e977620715680bd71a72ee88786185f1c622a839a681b07fd20fbe051cf30
+    metadata:
+      record_count: 2179
+      description: 训练时的 exclude_records 名单（2179 条）：含 RAMC 源标注删掉、MOSS 听到有人说话的段的窗口，见 provenance.ramc_dropped_segment
   splits:
     train:
       group: train
@@ -3757,6 +3866,8 @@
         duration_basis: mixture duration (ref.duration)
         zhen_fix_changed_records: 0
   provenance:
+    ramc_dropped_segment: 2026-12-14 交付线任务 43 第四轮：RAMC 训练标注（magicdata_ramc@legacy-20260804）删掉了 8% 的源段（段号跳号，共 14,439 段），其中多数有人说话，窗口答案就少了这些话（回放 030 的“跟、跟以前一样啊”，CE 115 的“做完”）。用 10 月 MOSS-Transcribe-Diarize 的整段转写（gap-labels-v1-20261009）判断：被删段留下的空当里
+      MOSS 有一段话（重合 ≥0.2 秒，并且 ≥0.5 秒或占这段话的一半以上），就把窗口列入 exclude-records-ramc-dropped-segment.txt，不删记录。TS 窗口只看 MOSS 说话人对到注册人的段。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round4-20261214/scripts/window_edges.py、edge_lists.py。
     transcript_disagree: 2026-12-14 交付线任务 43 第三轮：源文本错字被继承（AISHELL-2 IC0931W0267 原标“用户”、音频是“手机”；RAMC 原标“我还以为”、音频是“最后还是”）。用 10 月双引擎清洗已有的 Qwen3-ASR-1.7B 和 MOSS-Transcribe-Diarize 转写，两个引擎在同一处把原标换成同样的、读音不同的字（按无声调拼音比，她他它、的地得、作做这类同音不算，语气词和您/你不算，只多写或少写的词不算）的句子列入
       exclude-records-transcript-disagree.txt，不删记录。按文字抽读约一半是原标错，另一半是引擎把人名、地名、少见词听成常见词，名单会多去掉一些正确的句子。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round3-20261214/scripts/zh_source_disagree.py、zh_exclude.py。窗口里目标说话人的句子被列入才列入窗口；train_neg（目标不在）不受影响。
     build:
