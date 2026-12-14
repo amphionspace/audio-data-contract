@@ -618,6 +618,15 @@
     sha256: f5a5a122aa1cfd28421dbeeae135e7abed08e43efef5a94a749c43dd28fa01b1
     metadata:
       record_count: 262978
+  - name: exclude_records_short_answer_r5b
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/es-1spk-v2-20261110-final-v1-20261120/exclude-records-short-answer-r5b.txt
+    expected_bytes: 4935
+    sha256: ce1aff7ea5173bdaae5cd80a72f299959e79d13d6cc37f88879ab3e581640e63
+    metadata:
+      record_count: 105
+      description: 训练时的 exclude_records 名单（105 条）：答案只有语气词或一个词的 TS 记录，见 provenance.short_answer_r5b
   splits:
     es:
       artifacts:
@@ -632,6 +641,8 @@
         duration_basis: duration of the target (mixture slot) files
         final_es_changed_records: 45
   provenance:
+    short_answer_r5b: 2026-12-14 交付线任务 43 第五轮补充（r5b）：TS 记录的答案只有语气词或一个词（回放 031 答案只有“呃”），核实不了，训练价值也低。答案去掉标点和标签后，全是语气词（嗯、呃、啊、uh、um 等），或者除语气词外只剩一个词（中文按 jieba 分词，或不超过两个字；英文、西语、阿语按空格分词；数字串、字母串不算词）的记录列入 exclude-records-short-answer-r5b.txt，不删记录。目标不在场（答案本来就空）的不算。列入（划分
+      列入/有答案的记录）：es 105/262,978。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round5-20261214/scripts/short_answers.py。
     build:
       repo: https://github.com/amphionspace/audio-data-contract
       commit: 68ee2336e3ad503960e5cd5a055d64ce930b5ad7
@@ -704,6 +715,15 @@
       snapshot_version: 13
       rows: 40000
       schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  - name: exclude_records_short_answer_r5b
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/es-alt-twins-20261109-punchw-20261109-final-v1-20261120/exclude-records-short-answer-r5b.txt
+    expected_bytes: 1748
+    sha256: 8e472f9a9c811f334deaac0089b41ebaa6a02670501f619ac3809f2fbd6f6109
+    metadata:
+      record_count: 56
+      description: 训练时的 exclude_records 名单（56 条）：答案只有语气词或一个词的 TS 记录，见 provenance.short_answer_r5b
   splits:
     es:
       artifacts:
@@ -720,6 +740,8 @@
         duration_basis: clip duration (segment span, or the whole file)
         final_es_changed_records: 20
   provenance:
+    short_answer_r5b: 2026-12-14 交付线任务 43 第五轮补充（r5b）：TS 记录的答案只有语气词或一个词（回放 031 答案只有“呃”），核实不了，训练价值也低。答案去掉标点和标签后，全是语气词（嗯、呃、啊、uh、um 等），或者除语气词外只剩一个词（中文按 jieba 分词，或不超过两个字；英文、西语、阿语按空格分词；数字串、字母串不算词）的记录列入 exclude-records-short-answer-r5b.txt，不删记录。目标不在场（答案本来就空）的不算。列入（划分
+      列入/有答案的记录）：es 56/28,060。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round5-20261214/scripts/short_answers.py。
     build:
       repo: https://github.com/amphionspace/audio-data-contract
       commit: 68ee2336e3ad503960e5cd5a055d64ce930b5ad7
@@ -792,6 +814,15 @@
       snapshot_version: 13
       rows: 20000
       schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  - name: exclude_records_short_answer_r5b
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/es-handover-20261109-punchw-20261109-final-v1-20261120/exclude-records-short-answer-r5b.txt
+    expected_bytes: 535
+    sha256: 0e7c81159d52efa3b0b348fef2007dc6270862568dc119e87c64cb1729c74fe2
+    metadata:
+      record_count: 14
+      description: 训练时的 exclude_records 名单（14 条）：答案只有语气词或一个词的 TS 记录，见 provenance.short_answer_r5b
   splits:
     es:
       artifacts:
@@ -808,6 +839,8 @@
         duration_basis: clip duration (segment span, or the whole file)
         final_es_changed_records: 3
   provenance:
+    short_answer_r5b: 2026-12-14 交付线任务 43 第五轮补充（r5b）：TS 记录的答案只有语气词或一个词（回放 031 答案只有“呃”），核实不了，训练价值也低。答案去掉标点和标签后，全是语气词（嗯、呃、啊、uh、um 等），或者除语气词外只剩一个词（中文按 jieba 分词，或不超过两个字；英文、西语、阿语按空格分词；数字串、字母串不算词）的记录列入 exclude-records-short-answer-r5b.txt，不删记录。目标不在场（答案本来就空）的不算。列入（划分
+      列入/有答案的记录）：es 14/14,016。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round5-20261214/scripts/short_answers.py。
     build:
       repo: https://github.com/amphionspace/audio-data-contract
       commit: 68ee2336e3ad503960e5cd5a055d64ce930b5ad7
@@ -880,6 +913,15 @@
       snapshot_version: 13
       rows: 25000
       schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  - name: exclude_records_short_answer_r5b
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/es-hard-20261109-punchw-20261109-final-v1-20261120/exclude-records-short-answer-r5b.txt
+    expected_bytes: 987
+    sha256: b2e9ffeb1a13f06cd4950d6987226f7a08d0b77679f5c945769b73524e439c52
+    metadata:
+      record_count: 25
+      description: 训练时的 exclude_records 名单（25 条）：答案只有语气词或一个词的 TS 记录，见 provenance.short_answer_r5b
   splits:
     es:
       artifacts:
@@ -896,6 +938,8 @@
         duration_basis: clip duration (segment span, or the whole file)
         final_es_changed_records: 6
   provenance:
+    short_answer_r5b: 2026-12-14 交付线任务 43 第五轮补充（r5b）：TS 记录的答案只有语气词或一个词（回放 031 答案只有“呃”），核实不了，训练价值也低。答案去掉标点和标签后，全是语气词（嗯、呃、啊、uh、um 等），或者除语气词外只剩一个词（中文按 jieba 分词，或不超过两个字；英文、西语、阿语按空格分词；数字串、字母串不算词）的记录列入 exclude-records-short-answer-r5b.txt，不删记录。目标不在场（答案本来就空）的不算。列入（划分
+      列入/有答案的记录）：es 25/11,261。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round5-20261214/scripts/short_answers.py。
     build:
       repo: https://github.com/amphionspace/audio-data-contract
       commit: 68ee2336e3ad503960e5cd5a055d64ce930b5ad7
@@ -1056,6 +1100,15 @@
       snapshot_version: 13
       rows: 30000
       schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  - name: exclude_records_short_answer_r5b
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/es-solo-20261109-punchw-20261109-final-v1-20261120/exclude-records-short-answer-r5b.txt
+    expected_bytes: 4410
+    sha256: 01be69f6f6134ced6c41d51a4962a377e15f69d1bd67f5492800ea322e31495d
+    metadata:
+      record_count: 147
+      description: 训练时的 exclude_records 名单（147 条）：答案只有语气词或一个词的 TS 记录，见 provenance.short_answer_r5b
   splits:
     es:
       artifacts:
@@ -1072,6 +1125,8 @@
         duration_basis: clip duration (segment span, or the whole file)
         final_es_changed_records: 7
   provenance:
+    short_answer_r5b: 2026-12-14 交付线任务 43 第五轮补充（r5b）：TS 记录的答案只有语气词或一个词（回放 031 答案只有“呃”），核实不了，训练价值也低。答案去掉标点和标签后，全是语气词（嗯、呃、啊、uh、um 等），或者除语气词外只剩一个词（中文按 jieba 分词，或不超过两个字；英文、西语、阿语按空格分词；数字串、字母串不算词）的记录列入 exclude-records-short-answer-r5b.txt，不删记录。目标不在场（答案本来就空）的不算。列入（划分
+      列入/有答案的记录）：es 147/21,036。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round5-20261214/scripts/short_answers.py。
     build:
       repo: https://github.com/amphionspace/audio-data-contract
       commit: 68ee2336e3ad503960e5cd5a055d64ce930b5ad7
