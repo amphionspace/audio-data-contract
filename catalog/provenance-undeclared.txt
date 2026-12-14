@@ -1712,11 +1712,7 @@ wutheringwaves@tts-unified-v0.1
 yo_cpt_kk@hf-a8c2d1a23de4
 yo_cpt_ru@hf-f2f92c5ecf6b
 yodas3@hf-81d802f45a1c
-yodas_ar@ar-train-lid-20261130
 yodas_ar@ar-train-lid-20261130-hwconf-v1-20261207
-yodas_ar@ar-train-v1-20261128
-yodas_ar@ar-train-v1.1-20261128
-yodas_ar@legacy
 yodas_bn@legacy
 yodas_de@legacy
 yodas_es@legacy

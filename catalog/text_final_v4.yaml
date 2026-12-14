@@ -1082,6 +1082,15 @@
       snapshot_version: 13
       rows: 18735
       schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  - name: train_exclude_records
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/asr_distant_talk_pool/versions/v1-20261102-punc-20261102-final-v4-20261127/exclude-records-empty-intelligible.txt
+    expected_bytes: 69152
+    sha256: ad6fd4a2a08e55137792be67577cb206271cc0c4fa82a5fac21169c3c48d9c8e
+    metadata:
+      record_count: 2161
+      description: 训练时的 exclude_records 名单（2161 条，empty_zh 1729、empty_en 432）：答案为空、但有模型听出了部分原话的片段，见 provenance.empty_intelligible
   splits:
     empty_en:
       task: asr
@@ -1121,6 +1130,9 @@
         final_v4_changed_records: 292
       provenance: {}
   provenance:
+    empty_intelligible: 2026-12-14 交付线任务 43 听审发现 empty_zh（答案为空）里有能转出人话的片段。原因：空类按“模型输出与整段原文的字错率 ≥0.7”判“跟不上”，模型只听出一段较长对话里的几句时，对整段原文的错误率仍很高，于是被标成空。这里反过来看每个模型自己的输出有多少在这段对话的原文里（中文字二元组、英文词二元组，去掉语气词；输出至少 4 个字或 3 个词）：比例
+      ≥0.2 说明模型听出了部分原话，片段里有能听清的人声，按 12-04 空音频规格不能当空，列入 exclude-records-empty-intelligible.txt：empty_zh 1,729 / 8,677 条（5.32 h）、empty_en 432 / 5,609 条（1.43 h）。同样的输出对照随机另一段的原文，达到 0.2 的只占中文 1.0%、英文 0.2%（偶然水平）。抽读
+      0.2–0.4 一档，模型输出里都有原文的短语（“我个人觉得还是”“参加过那种”）。输出 ≥12 个字但与原文对不上的中文片段 1,191 条仍按空保留（模型听错或编造），抽 30 条做了听审页，等人听后再定。不删记录。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/verbatim-20261214/scripts/distant_screen.py、distant_exclude.py。
     owner: mingdong
     description: asr_distant_talk_pool@v1-20261102-punc-20261102 的训练文本终版 v4：在 asr_distant_talk_pool@v1-20261102-punc-20261102-final-v1-20261120 上补做数字写成阿拉伯数字（规则 9，zh-num-v1）292 条，value 253 处、digits 90 处、latin 56 处、date 49 处、time 23 处、percent 10 处、decimal 6 处，按 audio-data-contract docs/reference/training-text.md（v4）。同一行里的场景文本和热词列表一起改；其余字段、录音清单和音频照旧，引用起点版本的产物。
     source: asr_distant_talk_pool@v1-20261102-punc-20261102-final-v1-20261120
