@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build the final training-text version v7 (text-final-v7): rule 10 of docs/reference/training-text.md, the rewrites
-of the WenetSpeech content review queue (amphiondata ``triage``, content-triage-v2). Only wenetspeech_clean.
+of the WenetSpeech content review queue (amphiondata ``triage``, content-triage-v3). Only wenetspeech_clean.
 
 The edits are planned in the run dir (``final-v7/plan_inputs.py`` -> punctuation student -> ``make_patches.py`` ->
 ``patches.jsonl``): for every rewrite of ``wenetspeech_clean@clean-v3-triage-v1-20261214`` whose final-v6 text is still
@@ -49,7 +49,7 @@ START = "train-punc-v1-20261102-final-v6-20261201"
 VERSION = "train-punc-v1-20261102-final-v7-20261214"
 TRIAGE = "wenetspeech_clean@clean-v3-triage-v1-20261214"
 ARTIFACT = "train_supervisions_punc_0"
-RULES = "content-triage-v2"
+RULES = "content-triage-v3"
 SPEC = "docs/reference/training-text.md（v7）"
 RUN_DIR = "/workspace/workspace/mingdong/data/amphiondata/cleaning-audio-judge-20261212/final-v7"
 # The rewritten text comes from the triage version (declared); final-v6 predates the declarations.
