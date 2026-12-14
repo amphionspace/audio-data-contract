@@ -1,0 +1,45 @@
+# 占位登记：WenetSpeech v3 清洗复核队列按代码规则分流后的新标注版本，2026-12-14 开始，清洗线（amphiondata，Flow AF-151 第 12 行）。构建中，进度见状态文件。
+  - schema_version: dataset-catalog/2.0
+    dataset_id: wenetspeech_clean
+    version: clean-v3-triage-v1-20261214
+    languages:
+      - zh
+    tasks:
+      - asr
+    aliases: []
+    derived_from: wenetspeech_clean@clean-v3-20260828
+    artifacts:
+      - name: preparation_state
+        kind: dataset-state
+        root_alias: aidc_data
+        relative_path: datasets/wenetspeech_clean/versions/clean-v3-triage-v1-20261214/state.json
+    splits:
+      train:
+        artifacts:
+          preparation_state:
+            - preparation_state
+        provenance:
+          preparation_status: building
+    provenance:
+      preparation_status: building
+      owner: mingdong
+      summary: WenetSpeech v3 复核队列规则分流版
+      description: >-
+        clean-v3-20260828 留给人工的内容复核队列（content_review，1,217,311 条：两个清洗引擎一致、但和原标注不同，没有自动改写）用
+        amphion-data triage（规则 content-triage-v2）分流。只差同音字（声调相同）或标点的保留原标注；只差开头结尾多出或少了的字、增删的虚词或语气词，
+        且 paraformer-zh 和 SenseVoiceSmall 两个额外引擎都更接近候选、候选的“儿”不比原标注少、没有重复字词的，改成候选；其余（句中换字或增减实词、
+        数词变化、虚词互换、重复字词、额外引擎转写为空）仍留给人工。改写的条目在 custom.original_text 留原标注，每条分到决定的条目带
+        custom.clean.triage（决定、差异类别、各引擎投票、规则版本）。其余记录与 clean-v3-20260828 相同。规则在 2,500 条分层抽样上定，其中 30 条人工听审。构建中。
+      source: wenetspeech_clean@clean-v3-20260828
+      method: amphion-data triage decide (content-triage-v2, extra engines paraformer-zh + SenseVoiceSmall) then triage apply on the punctuated v3 manifest
+      run_dir: /workspace/workspace/mingdong/data/amphiondata/cleaning-audio-judge-20261212
+      # 音频同父版本；文本是弱标注加机器改写；没有说话人标注；规则抽样 2,500 条里人工听了 30 条。
+      audio_construction: real_recording
+      text_source: machine
+      speaker_source: none
+      listening:
+        status: sampled
+        coverage: 0.000002
+        records:
+          - /workspace/workspace/mingdong/data/amphiondata/cleaning-audio-judge-20261212/human/compare-20261214.jsonl
+      allowed_uses: [train]

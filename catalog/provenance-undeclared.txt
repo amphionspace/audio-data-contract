@@ -1651,7 +1651,6 @@ wenetspeech_chuan@legacy-20260804
 wenetspeech_chuan@listening-review-v1-20261026
 wenetspeech_chuan@qwen3-asr-full-v1-20261023
 wenetspeech_clean@clean-v1-20260805
-wenetspeech_clean@clean-v3-20260828
 wenetspeech_clean@clean-v3-pass-20261027
 wenetspeech_clean@punc-gold-v1-20261029
 wenetspeech_clean@punc-teacher-v1-20261029
