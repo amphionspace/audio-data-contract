@@ -2036,6 +2036,15 @@
     metadata:
       record_count: 1028
       description: 训练时的 exclude_records 名单（1028 条）：字幕切在话中间、答案漏了句首或句尾的词，见 provenance.edge_missing
+  - name: exclude_records_edge_one_engine
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/yodas_ar/versions/ar-train-verbatim-20261214/exclude-records-edge-one-engine.txt
+    expected_bytes: 117858
+    sha256: 479b39955b20f4cbd6e042aad5ee486966f243c95504c5885fdc87dac7060305
+    metadata:
+      record_count: 1511
+      description: 训练时的 exclude_records 名单（1511 条）：只有一个引擎在答案首尾多听出实词（字幕切在话中间）的行，见 provenance.edge_one_engine
   splits:
     train:
       artifacts:
@@ -2095,6 +2104,9 @@
       text: unchanged except HTML entity residue (&rlm / &lrm) removed on 111 rows
       run_dir: /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/verbatim-20261214
   provenance:
+    edge_one_engine: 2026-12-14 交付线任务 43 第五轮：字幕切在话中间，答案少了句尾或句首的词，但只有一个引擎听出来（CE 082 masc_00140_001596：答案到“قوي”为止，音频还说了“يحتل منطـ…”，Qwen3-ASR 多写出“يحتلم”，whisper 没写），第三轮“两个引擎都听出才丢”的规则漏了这类。规则改为：任一引擎在答案首词之前或末词之后多写出实词就列入
+      exclude-records-edge-one-engine.txt，不删记录。实词指不是语气词、连词或虚词，不是噪声上的套话，且至少 2 个字母。列入 1,511 / 26,983 条（5.6%，2.26 h）。与第三轮的 exclude-records-edge-missing.txt 不重复，两份一起用。准确率：yodas 里只有 Qwen 多写的词，在同一视频相邻字幕里能找到的比例（句首
+      26%、句尾 45%）与第三轮两个引擎都听出的切口（约 25%、48%）相当，偶然水平约 2–5%；只有 whisper 多写的较低（句首 20%、句尾 29%）。MASC 只保留部分字幕行，相邻字幕对不上，改为抽读 32 条，约 25 条是真切口。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round5-20261214/scripts/edge_one.py、edge_neighbor.py、edge_one_lists.py。
     edge_missing: 2026-12-14 交付线任务 43 第三轮（MASC CE 056：答案少了句首的 وفاة）：两个引擎都在答案首词之前或末词之后多听出词的行（字幕切在话中间）列入 exclude-records-edge-missing.txt（1,028 条 / 1.67 h），不删记录。抽读的都是真漏了，包括句首的否定词（لا）。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round3-20261214/scripts/yodas_edge.py。
     audio_construction: real_recording
     text_source: unknown
@@ -2196,6 +2208,15 @@
       description: '训练时的 exclude_records 名单（10 条）：文本与阿拉伯语测试句相同的训练记录。规则同 open-audio-llm PR #175（NFKC、小写、去掉所有非文字字符含空格后整句相同；测试句至少 5 个词），测试句取 ar-eval-v1-20261127 的 CV 24.0 dev/test、MGB-2 dev/test、FLEURS test，CV
         17.0 test，Casablanca，以及 ar-v1-20261127 各阿拉伯语基准的目标句。版本本身已按 build_manifests.norm 去掉评测句，这里是只差空格（如 و الله / والله）的残余。ID 写法 <dataset>@<version>:train:<supervision id>。见 run_dir scripts/eval_isolation.py
         与 eval-isolation/report.json'
+  - name: exclude_records_edge_one_engine
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/masc/versions/ar-train-verbatim-20261214/exclude-records-edge-one-engine.txt
+    expected_bytes: 1128232
+    sha256: 031792d912d0208f5f38e71bfff83a09cd53957eee336ddf1aa375e6cad20763
+    metadata:
+      record_count: 20147
+      description: 训练时的 exclude_records 名单（20147 条）：只有一个引擎在答案首尾多听出实词（字幕切在话中间）的行，见 provenance.edge_one_engine
   splits:
     train:
       artifacts:
@@ -2254,6 +2275,9 @@
       engine_outputs: the consensus-v9 clean's forced-ar outputs on the unaugmented audio
       run_dir: /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round3-20261214
   provenance:
+    edge_one_engine: 2026-12-14 交付线任务 43 第五轮：字幕切在话中间，答案少了句尾或句首的词，但只有一个引擎听出来（CE 082 masc_00140_001596：答案到“قوي”为止，音频还说了“يحتل منطـ…”，Qwen3-ASR 多写出“يحتلم”，whisper 没写），第三轮“两个引擎都听出才丢”的规则漏了这类。规则改为：任一引擎在答案首词之前或末词之后多写出实词就列入
+      exclude-records-edge-one-engine.txt，不删记录。实词指不是语气词、连词或虚词，不是噪声上的套话，且至少 2 个字母。列入 20,147 / 448,876 条（4.5%，26.08 h）。准确率：yodas 里只有 Qwen 多写的词，在同一视频相邻字幕里能找到的比例（句首 26%、句尾 45%）与第三轮两个引擎都听出的切口（约 25%、48%）相当，偶然水平约
+      2–5%；只有 whisper 多写的较低（句首 20%、句尾 29%）。MASC 只保留部分字幕行，相邻字幕对不上，改为抽读 32 条，约 25 条是真切口。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round5-20261214/scripts/edge_one.py、edge_neighbor.py、edge_one_lists.py。
     preparation_status: prepared
     owner: mingdong
     description: masc@ar-train-lid-20261130 只留逐字转写标签的版本（2026-12-14，交付线任务 43 第三轮）。听审里 MASC 13 条两引擎只确认 2 条，GPT-6.3 确认整句错配（答案是片头字幕，音频是诵读）和漏句首实词（答案少了 وفاة）。规则同 yodas_ar@ar-train-verbatim-20261214：用清洗时两个引擎（language=ar，原始音频）的输出，标签与

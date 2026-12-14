@@ -2459,6 +2459,15 @@
       snapshot_version: 13
       rows: 2533840
       schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  - name: exclude_records_speaker_echo
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/emilia2_dialog/versions/dialog-turn-taking-20261013-enroll-final-v4-20261127/exclude-records-speaker-echo.txt
+    expected_bytes: 9421616
+    sha256: b7423880f391170fa3cf222aa91c37c98692b449f23bb0e5807953e77af7a629
+    metadata:
+      record_count: 123881
+      description: 训练时的 exclude_records 名单（123881 条）：同一窗口里两个说话人的答案大段重复（说话人标签重复）的 TS 记录，见 provenance.speaker_echo
   splits:
     train_2spk:
       group: train
@@ -2676,6 +2685,9 @@
     rounds: 数字写成阿拉伯数字（规则 9，zh-num-v1）86,204 条，value 88,696 处、digits 18,201 处、latin 15,250 处、date 6,295 处、decimal 5,341 处、time 4,771 处、percent 4,724 处
     unchanged: 规则没有改动的文本文件、录音清单、音频和 dev/test 划分，引用起点版本的产物
   provenance:
+    speaker_echo: 2026-12-14 交付线任务 43 第五轮：TS 窗口答案缺了注册人的一整段（回放 030 71e287386fd66afe_D0000-0118670-0141250，注册人 S3）。原因是 Emilia2 的机器对话标注把同一个人的话记在两个说话人名下：S3 的答案是 S1 同一时段旁白的片段，注册音说的话却在 S1、S4 名下。同一窗口里，一个说话人的答案有 ≥50%
+      的字三元组（中文）或词二元组（英文）出现在另一个说话人的答案里（至少 6 个字或 3 个词），就说明说话人标签重复，两条答案至少有一条是错的，又分不清哪条，所以这两个说话人的 TS 记录都列入 exclude-records-speaker-echo.txt，不删记录。train_neg 不查（目标在窗口里没有文字）。抽读 14 个窗口都是同一段话被记到两个说话人名下。列入：train_2spk
+      80,576/1,118,820 条记录（40,288/659,055 个窗口）；train_3spk 43,305/436,478 条记录（20,792/197,234 个窗口）。窗口里漏掉说话人某一轮的（按对话 JSON 的轮次顺序比对）抽样只有约 0.2%，没出名单。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round5-20261214/scripts/dialog_echo.py、dialog_gap.py。
     summary: Emilia2 中英对话的轮流说话目标说话人数据
     description: emilia2_dialog@dialog-turn-taking-20261013-enroll 的训练文本终版 v4：在 emilia2_dialog@dialog-turn-taking-20261013-enroll-final-v2-20261123 上补做数字写成阿拉伯数字（规则 9，zh-num-v1）86,204 条，value 88,696 处、digits 18,201 处、latin 15,250 处、date 6,295 处、decimal 5,341 处、time 4,771 处、percent 4,724 处，按 audio-data-contract docs/reference/training-text.md（v4）。同一行里的场景文本跟着 target 改，热词表的词各自转换（原样出现在 target 里的不动）；其余字段、录音清单和音频照旧，引用起点版本的产物。
     owner: mingdong
