@@ -1,0 +1,52 @@
+# 训练文本终版 v7（text-final-v7）：规则 10 复核队列改写（content-triage-v3），只有 wenetspeech_clean，规范见 docs/reference/training-text.md（v7）。
+# 生成脚本 scripts/text_final/build_v7.py。
+# 占位，构建中。
+- schema_version: dataset-catalog/2.0
+  dataset_id: wenetspeech_clean
+  version: train-punc-v1-20261102-final-v7-20261214
+  languages:
+  - zh
+  tasks:
+  - asr
+  aliases: []
+  derived_from: wenetspeech_clean@train-punc-v1-20261102-final-v6-20261201
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/wenetspeech_clean/versions/train-punc-v1-20261102-final-v7-20261214/state.json
+  splits:
+    train:
+      artifacts:
+        preparation_state:
+        - preparation_state
+      provenance:
+        preparation_status: building
+  provenance:
+    preparation_status: building
+    owner: mingdong
+    description: wenetspeech_clean@train-punc-v1-20261102 的训练文本终版 v7：在 wenetspeech_clean@train-punc-v1-20261102-final-v6-20261201 上按 content-triage-v3 写入复核队列的改写（规则 10，改写见 wenetspeech_clean@clean-v3-triage-v1-20261214）。构建中。
+    source: wenetspeech_clean@train-punc-v1-20261102-final-v6-20261201
+    sources:
+    - wenetspeech_clean@clean-v3-triage-v1-20261214
+    method: text-final-v7
+    rules: content-triage-v3
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/cleaning-audio-judge-20261212/final-v7
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: 3cefedc82576e951da02ed17512b8ca19c7d0b1d
+      script: scripts/text_final/build_v7.py
+      command: python -I scripts/text_final/build_v7.py --catalog catalog --patches <run_dir>/patches.jsonl --out-yaml catalog/text_final_v7.yaml --build-commit <commit>
+      seed:
+      determinism: exact
+      note: 给定 patches.jsonl 逐字节确定；patches 由运行目录 plan_inputs.py、标点学生（punc-student-v1，vLLM）和 make_patches.py 生成，学生推理不保证逐字节复现。
+    audio_construction: real_recording
+    text_source: machine
+    speaker_source: none
+    listening:
+      status: sampled
+      coverage: 2e-06
+      records:
+      - /workspace/workspace/mingdong/data/amphiondata/cleaning-audio-judge-20261212/human/compare-20261214.jsonl
+    allowed_uses:
+    - train
