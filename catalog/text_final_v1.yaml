@@ -2771,6 +2771,15 @@
       snapshot_version: 13
       rows: 85414
       schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  - name: exclude_records_overlap_others
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ami_sdm/versions/asr-20261014-punc-20261102-final-v1-20261120/exclude-records-overlap-others.txt
+    expected_bytes: 843732
+    sha256: 4ef4b4ee980759aba96e3f1bfe1944554f853c81d7fff4963c78eb738cbe4543
+    metadata:
+      record_count: 47388
+      description: 训练时的 exclude_records 名单（47388 条）：同时段有别人说话、答案只有本人的切片；保留 38,026 条 / 38.8 h（44.5%），见 provenance.overlap_others
   splits:
     train:
       group: train
@@ -2785,6 +2794,8 @@
         records: 85414
       provenance: {}
   provenance:
+    overlap_others: 2026-12-14 交付线任务 43 第三轮：单人切片当普通识别用，同时段别人的话没转（AliMeeting 152,368 条里 66.6% 与他人重叠 ≥0.5 秒）。别人有标注的说话占本条 0.1 秒以上的列入 exclude-records-overlap-others.txt（0.1 秒留给边界误差），不删记录。别人的说话按本版本 0.5–30 秒的句子算（完整标注
+      /workspace/data/LHOTSE 已不在），更短的插话看不到。普通识别要同时转多人的话，用已有的 allspk-asr 版本（窗口内所有人的话按时间拼接）。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round3-20261214/meeting/overlap_exclude.py。
     owner: mingdong
     description: ami_sdm@asr-20261014-punc-20261102（交付配方 v7set34 训练用的版本）的训练文本终版，按 audio-data-contract docs/reference/training-text.md（v1） 应用全部已执行的文本修正，替代配方原来的版本和中间修正版本。起点 ami_sdm@asr-20261014-punc-20261102；已含修正：无（各轮修正对本数据都没有改动）。其余字段、录音清单和音频照旧，引用起点版本的产物。
     source: ami_sdm@asr-20261014-punc-20261102
