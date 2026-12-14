@@ -1038,6 +1038,13 @@
       registered_at: '2026-08-28'
       integrity: verified
       verification_report: WenetSpeech/lhotse/clean/v3-firered/verification_report.json
+      # 2026-12-14 补来源声明：音频是 WenetSpeech 原始录音按句切分；文本是 WenetSpeech 的弱标注（视频字幕 OCR、播客 ASR）经清洗规则受控改写，不是人工逐条转写；
+      # 语料没有说话人标注；全量没有逐条听过，抽听记录不完整，按 unknown 写。
+      audio_construction: real_recording
+      text_source: machine
+      speaker_source: none
+      listening: {status: unknown}
+      allowed_uses: [train]
       cos_locations:
         - uri: cos://amphion-audio-backup-1373259071/audio-data-contract/datasets/wenetspeech/
           content: files
