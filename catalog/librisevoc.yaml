@@ -22,6 +22,24 @@
     sha256: c5fb1b2ac52d9c7349614a1f83509ee2d1ffe69b0607e3548f1d191e715204d4
     metadata:
       record_count: 92407
+  - name: bench-overlap-librisevoc-all
+    kind: record-id-list
+    root_alias: librisevoc
+    relative_path: versions/zenodo-15127251/bench-overlap/librisevoc-all.txt
+    sha256: e2c303568081f53bf1a106c8b33375602b3afffd0224958cffeed456261da3ec
+    expected_bytes: 5873663
+    metadata:
+      record_count: 92407
+      description: 源语句（同一语料的同一句录音，编码可不同）被 speech_deepfake_bench 的 librisevoc-all 划分用到的记录 ID（92,407 条），可作 exclude_records
+  - name: bench-overlap-librisevoc-test
+    kind: record-id-list
+    root_alias: librisevoc
+    relative_path: versions/zenodo-15127251/bench-overlap/librisevoc-test.txt
+    sha256: 68843ec35012dc1ea85b5270969c7d9bdc8ab67b6c6d5965169165a89601da61
+    expected_bytes: 1174814
+    metadata:
+      record_count: 18487
+      description: 源语句（同一语料的同一句录音，编码可不同）被 speech_deepfake_bench 的 librisevoc-test 划分用到的记录 ID（18,487 条），可作 exclude_records
   - name: spoofradar_test-records
     kind: audio-records
     root_alias: librisevoc
@@ -110,7 +128,7 @@
     url: https://zenodo.org/records/15127251
     paper: https://arxiv.org/abs/2302.09198
     release_date: 2023-05
-    description: LibriSeVoc（Sun et al., CVPR 2023 workshop）：LibriTTS 的真人语句（gt）及其用 6 种神经声码器（DiffWave、MelGAN、Parallel WaveGAN、WaveGrad、WaveNet、WaveRNN）逐句重合成的版本，每种 13,201 条，共 92,407 条 24 kHz 单声道 wav、242.91 小时；labels.generator 为声码器名或 bonafide，说话人取文件名里的 LibriTTS 读者编号。这 92,407 个文件和 speech_deepfake_bench 里的 LibriSeVoc 音频逐字节相同：spoofradar 的 librisevoc-test 用其中 18,487 条，df-arena 的 librisevoc-all 用全部。这里把 spoofradar 用的 18,487 条单列为 spoofradar_test（只作内部定位，不进训练），其余 73,920 条为 train；用 train 训练后，df-arena 的 librisevoc-all 成绩不再是盲测，要另报或排除。 经 COS 暂存目录 incoming/majunjie/20261210-deepfake/ 入库（AF-642，马浚杰从官方源下载上传，每个文件上传后读回比对 SHA256；开发机拉取后逐个文件对照上传清单 partial-batch-*.json 的 SHA256 和字节数核对）。
+    description: LibriSeVoc（Sun et al., CVPR 2023 workshop）：LibriTTS 的真人语句（gt）及其用 6 种神经声码器（DiffWave、MelGAN、Parallel WaveGAN、WaveGrad、WaveNet、WaveRNN）逐句重合成的版本，每种 13,201 条，共 92,407 条 24 kHz 单声道 wav、242.91 小时；labels.generator 为声码器名或 bonafide，说话人取文件名里的 LibriTTS 读者编号。这 92,407 个文件和 speech_deepfake_bench 里的 LibriSeVoc 音频逐字节相同：spoofradar 的 librisevoc-test 用其中 18,487 条，df-arena 的 librisevoc-all 用全部。这里把 spoofradar 用的 18,487 条单列为 spoofradar_test（只作内部定位，不进训练），其余 73,920 条为 train；用 train 训练后，df-arena 的 librisevoc-all 成绩不再是盲测，要另报或排除。 经 COS 暂存目录 incoming/majunjie/20261210-deepfake/ 入库（AF-642，马浚杰从官方源下载上传，每个文件上传后读回比对 SHA256；开发机拉取后逐个文件对照上传清单 partial-batch-*.json 的 SHA256 和字节数核对）。 评测隔离：按语料原始语句编号（LibriTTS、VCTK、AISHELL-1/3、LJSpeech）和 speech_deepfake_bench 比对，源语句被评测集用到的记录登记为 bench-overlap-<划分> 名单（librisevoc-all 92,407；librisevoc-test 18,487），记录仍留在 train，要报某个评测集的盲测成绩时用对应名单作 exclude_records。
     license:
     - cc-by-sa-4.0
     download_scope: Zenodo 15127251 的全部 wav（gt 和 6 个声码器目录），另存 Zenodo 记录元数据（record/zenodo-record.json）

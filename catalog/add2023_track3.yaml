@@ -1,0 +1,114 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: add2023_track3
+  version: zenodo-12179632
+  languages:
+  - zh
+  tasks:
+  - deepfake_detection
+  aliases: []
+  artifacts:
+  - name: source
+    kind: source-directory
+    root_alias: add2023_track3
+    relative_path: source/zenodo-12179632
+    metadata:
+      file_count: 22406
+      expected_bytes: 7846900492
+      tree_sha256: 3d72eab4473f94d8fe927f3ddb535257bd7e4dc285a2801b2aa78357d305987e
+  - name: audio-index
+    kind: audio-index
+    root_alias: add2023_track3
+    relative_path: versions/zenodo-12179632/audio-index.jsonl.gz
+    sha256: 4f9b750c8746153c9883045c662082fc20e2ddb3b3ee01ed214caeb8ddad2093
+    metadata:
+      record_count: 22397
+  - name: download_state
+    kind: dataset-state
+    root_alias: add2023_track3
+    relative_path: versions/zenodo-12179632/download_state/state.json
+    sha256: 745c94cfb2dcc696df34cc0289123d192bf8905a7ab3cad55e08358e8de42e8c
+    expected_bytes: 1004
+  - name: bench-overlap-codecfake
+    kind: record-id-list
+    root_alias: add2023_track3
+    relative_path: versions/zenodo-12179632/bench-overlap/codecfake.txt
+    sha256: c4655b6fd667e1d00dee8f831c1d0ddf69ad94ec91c97afe70497abe69bc25e4
+    expected_bytes: 742400
+    metadata:
+      record_count: 12800
+      description: 源语句（同一语料的同一句录音，编码可不同）被 speech_deepfake_bench 的 codecfake 划分用到的记录 ID（12,800 条），可作 exclude_records
+  - name: bench-overlap-xmad-bench
+    kind: record-id-list
+    root_alias: add2023_track3
+    relative_path: versions/zenodo-12179632/bench-overlap/xmad-bench.txt
+    sha256: 473c837c115c9c268b3b99e5cae036921e563ae42e5ced7bce0c39020cd21fed
+    expected_bytes: 10324
+    metadata:
+      record_count: 178
+      description: 源语句（同一语料的同一句录音，编码可不同）被 speech_deepfake_bench 的 xmad-bench 划分用到的记录 ID（178 条），可作 exclude_records
+  - name: train-records
+    kind: audio-records
+    root_alias: add2023_track3
+    relative_path: versions/zenodo-12179632/records/train.jsonl.gz
+    sha256: 7e23309b94a4865c617f564ab6ac55443347acc18f9a84833cf552671ba7ef8d
+    metadata:
+      record_count: 22397
+  splits:
+    train:
+      artifacts:
+        records:
+        - train-records
+        audio_index:
+        - audio-index
+        source:
+        - source
+      task: deepfake_detection
+      statistics:
+        records: 22397
+        bonafide: 3200
+        spoof: 19197
+        duration_hours: 34.9228
+        duration_basis: audio header duration (soundfile) of every file in the split
+        sample_formats:
+          1ch/24000Hz: 6400
+          1ch/16000Hz: 15997
+        by_attack:
+          class3: 3200
+          bonafide: 3200
+          class5: 3200
+          class0: 3200
+          class1: 3200
+          class4: 3200
+          class2: 3197
+  provenance:
+    audio_construction:
+    - real_recording
+    - tts
+    text_source: none
+    speaker_source: none
+    listening:
+      status: none
+    allowed_uses:
+    - train
+    - model_selection
+    summary: ADD 2023 赛道 3 训练集（伪造算法识别）
+    source: Zenodo
+    source_id: zenodo:12179632
+    revision: '12179632'
+    url: https://zenodo.org/records/12179632
+    paper: https://arxiv.org/abs/2305.13774
+    release_date: 2024-06
+    description: ADD 2023 赛道 3（伪造算法识别）的训练集：中文，7 类各 3,200 条（1 类真人、6 类伪造算法），标签取官方 label.txt（0–6），labels.algorithm_class 为原始类号。官方没写哪一类是真人：类 6 的原始文件名是 AISHELL-3 的语句编号（log_train.txt），抽一条和 AISHELL-3 原录音比对相关系数 0.9997，判为真人；类 0 来自商用 TTS 音色 xiaoyun，是伪造。登记 22,397 条、34.92 小时（16 kHz 15,997 条、24 kHz 6,400 条），真人 3,200、伪造 19,197；类 2 有 3 个上游文件只有 163–174 字节、没有音频，没生成记录。metadata.original_file 为 log_train.txt 里的原始路径（目录 A–G 对应类 0–6）。只收训练集，开发集没有下载；本地鉴伪评测集里没有这个赛道，两边音频哈希没有重合。 AF-642 第四批：开发机直接从官方源下载（不经 COS 暂存目录），每个文件和发布方公布的校验值核对。许可原样为非商用（CC BY-NC-ND 4.0）；创始人 12-15 决定可入库并用于训练。 评测隔离：按语料原始语句编号（LibriTTS、VCTK、AISHELL-1/3、LJSpeech）和 speech_deepfake_bench 比对，源语句被评测集用到的记录登记为 bench-overlap-<划分> 名单（codecfake 12,800；xmad-bench 178），记录仍留在 train，要报某个评测集的盲测成绩时用对应名单作 exclude_records。
+    license:
+    - cc-by-nc-nd-4.0
+    license_terms: CC BY-NC-ND 4.0（非商用、不得演绎）；创始人 12-15 决定可入库并用于训练
+    download_scope: Zenodo 12179632 的 track3-train.tar.gz.00 和 .01（开发集没有下载），在 source 目录原样解压
+    integrity: verified
+    integrity_method: track3-train.tar.gz.00 / .01 的 MD5 与 Zenodo 记录 API 一致，两卷拼接后解压；解压后的文件逐个记 SHA256，source 目录树哈希按 路径\0字节数\0SHA256 排序累加
+    source_keys:
+    - namespace: add2023_t3
+      fields:
+      - id
+      pattern: ADD2023_T3_T_\d{8}
+    intake_task: AF-642
+    local_scan_date: '2026-12-15'
