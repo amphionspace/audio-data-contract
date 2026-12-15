@@ -252,5 +252,7 @@
   "ljspeech": "/workspace/data/datasets/ljspeech",
   "asvspoof2019_la": "/workspace/data/datasets/asvspoof2019_la",
   "fakeorreal_norm": "/workspace/data/datasets/fakeorreal_norm",
-  "librisevoc": "/workspace/data/datasets/librisevoc"
+  "librisevoc": "/workspace/data/datasets/librisevoc",
+  "wavefake": "/workspace/data/datasets/wavefake",
+  "dfadd": "/workspace/data/datasets/dfadd"
 }

@@ -1,0 +1,95 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: wavefake
+  version: zenodo-5642694
+  languages:
+  - en
+  - ja
+  tasks:
+  - deepfake_detection
+  aliases: []
+  artifacts:
+  - name: source
+    kind: source-directory
+    root_alias: wavefake
+    relative_path: source/zenodo-5642694
+    metadata:
+      file_count: 101725
+      expected_bytes: 29038512156
+      tree_sha256: 1fe18858765f1e3b4937d8795fe92b4756909de4b15a73d026bf25528bba134b
+  - name: audio-index
+    kind: audio-index
+    root_alias: wavefake
+    relative_path: versions/zenodo-5642694/audio-index.jsonl.gz
+    sha256: ac8ec4b90888e665a69eb6329ca84c370cacd1bfd9adc0ba548d5b671dc88327
+    metadata:
+      record_count: 101700
+  - name: train-records
+    kind: audio-records
+    root_alias: wavefake
+    relative_path: versions/zenodo-5642694/records/train.jsonl.gz
+    sha256: 5d80c2c10154b3ac725eb5e627134275e5b680c3046f84456e88a94c83a39349
+    metadata:
+      record_count: 101700
+  splits:
+    train:
+      artifacts:
+        records:
+        - train-records
+        audio_index:
+        - audio-index
+        source:
+        - source
+      task: deepfake_detection
+      statistics:
+        records: 101700
+        bonafide: 0
+        spoof: 101700
+        duration_hours: 181.098
+        duration_basis: audio header duration (soundfile) of every file in the split
+        sample_formats:
+          1ch/24000Hz: 10000
+          1ch/22050Hz: 91700
+        speakers: 2
+        by_attack:
+          jsut_multi_band_melgan: 5000
+          jsut_parallel_wavegan: 5000
+          ljspeech_full_band_melgan: 13100
+          ljspeech_hifiGAN: 13100
+          ljspeech_melgan: 13100
+          ljspeech_melgan_large: 13100
+          ljspeech_multi_band_melgan: 13100
+          ljspeech_parallel_wavegan: 13100
+          ljspeech_waveglow: 13100
+  provenance:
+    audio_construction: tts
+    text_source: none
+    speaker_source: corpus_labels
+    listening:
+      status: none
+    allowed_uses:
+    - train
+    - model_selection
+    summary: WaveFake 1.2.0 声码器伪造语音
+    source: Zenodo
+    source_id: zenodo:5642694
+    revision: 1.2.0
+    url: https://zenodo.org/records/5642694
+    paper: https://arxiv.org/abs/2111.02813
+    release_date: 2021-08
+    description: WaveFake 1.2.0（Frank & Schönherr, NeurIPS 2021 Datasets）：用多种声码器把 LJSpeech（英文）和 JSUT（日文）的录音重合成或由 TTS 生成的伪造语音。这里收训练配方用到的 9 个目录：ljspeech_ 前缀 7 个（MelGAN、MelGAN-large、Multi-band MelGAN、Full-band MelGAN、HiFi-GAN、Parallel WaveGAN、WaveGlow，各 13,100 条，22.05 kHz）和 jsut_ 前缀 2 个（Multi-band MelGAN、Parallel WaveGAN，各 5,000 条，24 kHz），共 101,700 条、181.10 小时，全部 target 为 spoof，labels.generator 为目录名。真人侧是 ljspeech@1.1（同样的 LJ 录音编号，来源键共用 ljspeech 命名空间）；JSUT 真人录音没有收。WaveFake 里的 common_voices_prompts_from_conformer_fastspeech2_pwg_ljspeech（TTS）目录没有收。 经 COS 暂存目录 incoming/majunjie/20261210-deepfake/ 入库（AF-642，马浚杰从官方源下载上传，每个文件上传后读回比对 SHA256；开发机拉取后逐个文件对照上传清单 partial-batch-*.json 的 SHA256 和字节数核对）。
+    license:
+    - cc-by-sa-4.0
+    download_scope: Zenodo 5642694 generated_audio.zip 中 9 个目录（7 个 ljspeech_*、2 个 jsut_*），另存 LICENSE、datasheet.pdf 和 Zenodo 记录元数据
+    integrity: verified
+    integrity_method: 每个文件对照上传清单 partial-batch-*.json 的 SHA256 和字节数（上传方从官方归档读出后计算）；source 目录树哈希按 路径\0字节数\0SHA256 排序累加
+    source_keys:
+    - namespace: ljspeech
+      fields:
+      - id
+      pattern: LJ\d{3}-\d{4}
+    - namespace: jsut
+      fields:
+      - id
+      pattern: (?:BASIC5000|basic5000)_\d{4}
+    intake_task: AF-642
+    local_scan_date: '2026-12-15'
