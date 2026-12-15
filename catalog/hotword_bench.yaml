@@ -126,6 +126,7 @@
           k50_no_gold: 1334
           official: 1334
       provenance:
+        audio_construction: real_recording
         description: SeACo-Paraformer 的 Dev-AISHELL1-NE：AISHELL-1 开发集 1,334 句，全局热词表 600 词（R1 子集 371 词），用于挑选
     aishell1_ne_test:
       artifacts:
@@ -147,6 +148,7 @@
           k50_no_gold: 808
           official: 808
       provenance:
+        audio_construction: real_recording
         description: SeACo-Paraformer 的 Test-AISHELL1-NE：AISHELL-1 测试集中含命名实体热词的 808 句，全局热词表 400 词（R1 子集 226 词）
     aishell2:
       artifacts:
@@ -167,6 +169,7 @@
           k50: 1169
           k50_no_gold: 1169
       provenance:
+        audio_construction: real_recording
         description: AISHELL-2 测试集，沿用已有热词标注，全部正例
     aishell3:
       artifacts:
@@ -187,6 +190,7 @@
           k50: 2000
           k50_no_gold: 2000
       provenance:
+        audio_construction: real_recording
         description: AISHELL-3 测试集，沿用已有热词标注，按 sha256(id) 取前 N 条正例
     contextasr_speech_zh:
       artifacts:
@@ -207,6 +211,7 @@
           k50: 15498
           k50_no_gold: 15498
       provenance:
+        audio_construction: tts
         description: ContextASR-Bench Speech-Mandarin 全量：DeepSeek-R1 生成的多领域实体文本、零样本 TTS 合成；正确词为上游 entity_list 中出现在转写里的实体
     cv_en:
       artifacts:
@@ -227,6 +232,7 @@
           k50: 2000
           k50_no_gold: 2000
       provenance:
+        audio_construction: real_recording
         description: Common Voice en 测试集，沿用已有热词标注，按 sha256(id) 取前 N 条正例；干扰词只取随机词
     cv_zh:
       artifacts:
@@ -247,6 +253,7 @@
           k50: 2000
           k50_no_gold: 2000
       provenance:
+        audio_construction: real_recording
         description: Common Voice zh-CN 测试集，沿用已有热词标注（AmphionData amphion-data hotwords），按 sha256(id) 取前 N 条正例
     gigaspeech_test:
       artifacts:
@@ -269,6 +276,7 @@
           l50: 25373
           l50_no_gold: 6807
       provenance:
+        audio_construction: real_recording
         description: GigaSpeech 测试集全量，按 SALMONN-2 的协议重建稀有词列表（L=20/50/100）
     kespeech:
       artifacts:
@@ -289,6 +297,7 @@
           k50: 2000
           k50_no_gold: 2000
       provenance:
+        audio_construction: real_recording
         description: KeSpeech 测试集（各地方言口音普通话），沿用已有热词标注，按 sha256(id) 取前 N 条正例
     librispeech_test_clean:
       artifacts:
@@ -310,6 +319,7 @@
           n1000: 2620
           n100_no_gold: 1980
       provenance:
+        audio_construction: real_recording
         description: LibriSpeech test-clean，Le et al. 2021 官方稀有词列表（N=100/1000）
     librispeech_test_other:
       artifacts:
@@ -331,6 +341,7 @@
           n1000: 2939
           n100_no_gold: 2141
       provenance:
+        audio_construction: real_recording
         description: LibriSpeech test-other，Le et al. 2021 官方稀有词列表（N=100/1000）
     quarantine:
       artifacts:
@@ -348,6 +359,8 @@
         gold_words: 68
         conditions: {}
       provenance:
+        audio_construction: real_recording
+        allowed_uses: [internal_diagnosis]
         description: 不参与打分：上游质检未通过、无可用热词、两个 LLM 意见不一致或时长越界的条目，保留原因
     real_zh:
       artifacts:
@@ -368,8 +381,17 @@
           k50: 5487
           k50_no_gold: 5487
       provenance:
+        audio_construction: real_recording
         description: 真实口语：SpeechIO 27 个子集与 WenetSpeech test_net / test_meeting；热词按 AmphionData EXTRACT_HOTWORD 由 LLM 抽取、另一模型家族复核，每子集按 sha256(id) 取前 N 条正例
   provenance:
+    # 来源声明：除 contextasr_speech_zh（ContextASR-Bench，DeepSeek-R1 写的文本 + 零样本 TTS 合成）外，各 split 都是公开测试集的真人录音原样整句使用，
+    # 不拼接、不加噪；quarantine 不参与打分，来源也都是真人录音（SpeechIO、GigaSpeech、WenetSpeech、CV、KeSpeech）。参考文本是上游原句，
+    # 但记录没写 labels.reference_kind，按规则只能写 unknown。记录没有说话人字段。没人听审；热词由 LLM 抽取、未经人工核对，所以只写选模。
+    audio_construction: [real_recording, tts]
+    text_source: unknown
+    speaker_source: none
+    listening: {status: none}
+    allowed_uses: [model_selection]
     summary: 中英热词评测集，仅评测
     status: complete
     synthetic: partial
@@ -519,6 +541,7 @@
           pool50: 1334
           pool50_no_gold: 1334
       provenance:
+        audio_construction: real_recording
         description: SeACo-Paraformer 的 Dev-AISHELL1-NE：AISHELL-1 开发集 1,334 句，全局热词表 600 词（R1 子集 371 词），用于挑选
     aishell1_ne_test:
       artifacts:
@@ -540,6 +563,7 @@
           pool50: 808
           pool50_no_gold: 808
       provenance:
+        audio_construction: real_recording
         description: SeACo-Paraformer 的 Test-AISHELL1-NE：AISHELL-1 测试集中含命名实体热词的 808 句，全局热词表 400 词（R1 子集 226 词）
     aishell2:
       artifacts:
@@ -560,6 +584,7 @@
           pool50: 1169
           pool50_no_gold: 1169
       provenance:
+        audio_construction: real_recording
         description: AISHELL-2 测试集，沿用已有热词标注，全部正例
     aishell3:
       artifacts:
@@ -580,6 +605,7 @@
           pool50: 2000
           pool50_no_gold: 2000
       provenance:
+        audio_construction: real_recording
         description: AISHELL-3 测试集，沿用已有热词标注，按 sha256(id) 取前 N 条正例
     contextasr_speech_zh:
       artifacts:
@@ -600,6 +626,7 @@
           pool50: 15498
           pool50_no_gold: 15498
       provenance:
+        audio_construction: tts
         description: ContextASR-Bench Speech-Mandarin 全量：DeepSeek-R1 生成的多领域实体文本、零样本 TTS 合成；正确词为上游 entity_list 中出现在转写里的实体
     cv_en:
       artifacts:
@@ -620,6 +647,7 @@
           k50: 2000
           k50_no_gold: 2000
       provenance:
+        audio_construction: real_recording
         description: Common Voice en 测试集，沿用已有热词标注，按 sha256(id) 取前 N 条正例；干扰词只取随机词
     cv_zh:
       artifacts:
@@ -640,6 +668,7 @@
           pool50: 2000
           pool50_no_gold: 2000
       provenance:
+        audio_construction: real_recording
         description: Common Voice zh-CN 测试集，沿用已有热词标注（AmphionData amphion-data hotwords），按 sha256(id) 取前 N 条正例
     gigaspeech_test:
       artifacts:
@@ -662,6 +691,7 @@
           l50: 25373
           l50_no_gold: 6807
       provenance:
+        audio_construction: real_recording
         description: GigaSpeech 测试集全量，按 SALMONN-2 的协议重建稀有词列表（L=20/50/100）
     kespeech:
       artifacts:
@@ -682,6 +712,7 @@
           pool50: 2000
           pool50_no_gold: 2000
       provenance:
+        audio_construction: real_recording
         description: KeSpeech 测试集（各地方言口音普通话），沿用已有热词标注，按 sha256(id) 取前 N 条正例
     librispeech_test_clean:
       artifacts:
@@ -703,6 +734,7 @@
           n1000: 2620
           n100_no_gold: 1980
       provenance:
+        audio_construction: real_recording
         description: LibriSpeech test-clean，Le et al. 2021 官方稀有词列表（N=100/1000）
     librispeech_test_other:
       artifacts:
@@ -724,6 +756,7 @@
           n1000: 2939
           n100_no_gold: 2141
       provenance:
+        audio_construction: real_recording
         description: LibriSpeech test-other，Le et al. 2021 官方稀有词列表（N=100/1000）
     quarantine:
       artifacts:
@@ -741,6 +774,8 @@
         gold_words: 68
         conditions: {}
       provenance:
+        audio_construction: real_recording
+        allowed_uses: [internal_diagnosis]
         description: 不参与打分：上游质检未通过、无可用热词、两个 LLM 意见不一致或时长越界的条目，保留原因
     real_zh:
       artifacts:
@@ -761,8 +796,17 @@
           pool50: 5487
           pool50_no_gold: 5487
       provenance:
+        audio_construction: real_recording
         description: 真实口语：SpeechIO 27 个子集与 WenetSpeech test_net / test_meeting；热词按 AmphionData EXTRACT_HOTWORD 由 LLM 抽取、另一模型家族复核，每子集按 sha256(id) 取前 N 条正例
   provenance:
+    # 来源声明：除 contextasr_speech_zh（ContextASR-Bench，DeepSeek-R1 写的文本 + 零样本 TTS 合成）外，各 split 都是公开测试集的真人录音原样整句使用，
+    # 不拼接、不加噪；quarantine 不参与打分，来源也都是真人录音（SpeechIO、GigaSpeech、WenetSpeech、CV、KeSpeech）。参考文本是上游原句，
+    # 但记录没写 labels.reference_kind，按规则只能写 unknown。记录没有说话人字段。没人听审；热词由 LLM 抽取、未经人工核对，所以只写选模。
+    audio_construction: [real_recording, tts]
+    text_source: unknown
+    speaker_source: none
+    listening: {status: none}
+    allowed_uses: [model_selection]
     status: complete
     synthetic: partial
     usage: evaluation_only
@@ -916,6 +960,7 @@
           term: 11
           work: 3
       provenance:
+        audio_construction: real_recording
         description: SeACo-Paraformer 的 Dev-AISHELL1-NE：AISHELL-1 开发集 1,334 句，全局热词表 600 词（R1 子集 371 词），用于挑选
     aishell1_ne_test:
       artifacts:
@@ -946,6 +991,7 @@
           term: 8
           work: 3
       provenance:
+        audio_construction: real_recording
         description: SeACo-Paraformer 的 Test-AISHELL1-NE：AISHELL-1 测试集中含命名实体热词的 808 句，全局热词表 400 词（R1 子集 226 词）
     aishell2:
       artifacts:
@@ -975,6 +1021,7 @@
           term: 26
           work: 18
       provenance:
+        audio_construction: real_recording
         description: AISHELL-2 测试集，沿用已有热词标注，全部正例
     aishell3:
       artifacts:
@@ -1004,6 +1051,7 @@
           term: 46
           work: 240
       provenance:
+        audio_construction: real_recording
         description: AISHELL-3 测试集，沿用已有热词标注，按 sha256(id) 取前 N 条正例
     contextasr_speech_zh:
       artifacts:
@@ -1047,6 +1095,7 @@
           sports: 889
           travel_life: 854
       provenance:
+        audio_construction: tts
         description: ContextASR-Bench Speech-Mandarin 全量：DeepSeek-R1 生成的多领域实体文本、零样本 TTS 合成；正确词为上游 entity_list 中出现在转写里的实体
     cv_en:
       artifacts:
@@ -1076,6 +1125,7 @@
           term: 119
           work: 124
       provenance:
+        audio_construction: real_recording
         description: Common Voice en 测试集，沿用已有热词标注，按 sha256(id) 取前 N 条正例；干扰词只取随机词
     cv_zh:
       artifacts:
@@ -1105,6 +1155,7 @@
           term: 624
           work: 20
       provenance:
+        audio_construction: real_recording
         description: Common Voice zh-CN 测试集，沿用已有热词标注（AmphionData amphion-data hotwords），按 sha256(id) 取前 N 条正例
     gigaspeech_test:
       artifacts:
@@ -1136,6 +1187,7 @@
           term: 1262
           work: 175
       provenance:
+        audio_construction: real_recording
         description: GigaSpeech 测试集全量，按 SALMONN-2 的协议重建稀有词列表（L=20/50/100）
     kespeech:
       artifacts:
@@ -1165,6 +1217,7 @@
           term: 61
           work: 23
       provenance:
+        audio_construction: real_recording
         description: KeSpeech 测试集（各地方言口音普通话），沿用已有热词标注，按 sha256(id) 取前 N 条正例
     librispeech_test_clean:
       artifacts:
@@ -1195,6 +1248,7 @@
           term: 401
           work: 27
       provenance:
+        audio_construction: real_recording
         description: LibriSpeech test-clean，Le et al. 2021 官方稀有词列表（N=100/1000）
     librispeech_test_other:
       artifacts:
@@ -1225,6 +1279,7 @@
           term: 275
           work: 6
       provenance:
+        audio_construction: real_recording
         description: LibriSpeech test-other，Le et al. 2021 官方稀有词列表（N=100/1000）
     quarantine:
       artifacts:
@@ -1242,6 +1297,8 @@
         gold_words: 68
         conditions: {}
       provenance:
+        audio_construction: real_recording
+        allowed_uses: [internal_diagnosis]
         description: 不参与打分：上游质检未通过、无可用热词、两个 LLM 意见不一致或时长越界的条目，保留原因
     real_zh:
       artifacts:
@@ -1271,8 +1328,17 @@
           term: 944
           work: 233
       provenance:
+        audio_construction: real_recording
         description: 真实口语：SpeechIO 27 个子集与 WenetSpeech test_net / test_meeting；热词按 AmphionData EXTRACT_HOTWORD 由 LLM 抽取、另一模型家族复核，每子集按 sha256(id) 取前 N 条正例
   provenance:
+    # 来源声明：除 contextasr_speech_zh（ContextASR-Bench，DeepSeek-R1 写的文本 + 零样本 TTS 合成）外，各 split 都是公开测试集的真人录音原样整句使用，
+    # 不拼接、不加噪；quarantine 不参与打分，来源也都是真人录音（SpeechIO、GigaSpeech、WenetSpeech、CV、KeSpeech）。参考文本是上游原句，
+    # 但记录没写 labels.reference_kind，按规则只能写 unknown。记录没有说话人字段。没人听审；热词由 LLM 抽取、未经人工核对，所以只写选模。
+    audio_construction: [real_recording, tts]
+    text_source: unknown
+    speaker_source: none
+    listening: {status: none}
+    allowed_uses: [model_selection]
     status: complete
     synthetic: partial
     usage: evaluation_only
