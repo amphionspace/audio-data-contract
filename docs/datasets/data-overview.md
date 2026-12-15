@@ -203,7 +203,7 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [seniortalk](data-versions.md#seniortalk) | zh | 语音识别、带说话人标注的语音识别、说话人分段与归属 | 55.5 | 75–85 岁老人普通话对话（SeniorTalk） | 没有 |
 | [shalcas22a](data-versions.md#shalcas22a) | zh | 语音识别、声纹验证 | 20.0 | 普通话高保真朗读口令短词长句（SHALCAS22A） | 没有 |
 | [smiip_nv](data-versions.md#smiip_nv) | zh | 语音合成 | 33.1 | — | `备份桶:audio-data-contract/DATA-TTS-UNIFIED/datasets/smiip_nv/` |
-| [smoothconv](data-versions.md#smoothconv) | zh | 语音识别、带说话人标注的语音识别、说话人分段与归属 | 100.5 | 中文多人自然对话，多声道人工精标（SmoothConv） | 没有 |
+| [smoothconv](data-versions.md#smoothconv) | zh | 语音识别、语音情感识别、带说话人标注的语音识别、说话人分段与归属 | 100.5 | 中文多人自然对话，多声道人工精标（SmoothConv） | 没有 |
 | [speechio](data-versions.md#speechio) | zh | 语音识别 | 63.8 | SpeechIO 中文 ASR 排行榜评测集 | 快照 20260914、`备份桶:audio-data-contract/datasets/speechio/` |
 | [tal100_zh](data-versions.md#tal100_zh) | zh | 语音识别 | 5.5 | TAL 中文语音识别数据 | 快照 20260914、`备份桶:audio-data-contract/datasets/tal100_zh/` |
 | [tdtech_badcase](data-versions.md#tdtech_badcase) | zh | 热词增强语音识别、目标说话人语音识别 | 0.5 | 鼎桥反馈的识别回退样本（e警保 × 多种热词表），仅评测 | `备份桶:audio-data-contract/datasets/tdtech_badcase/` |
