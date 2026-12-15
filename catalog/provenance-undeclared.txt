@@ -270,8 +270,6 @@ common_voice_ko@ko-eval-v1-20261203
 common_voice_ko@ko-train-v1-20261203
 common_voice_ko@legacy
 common_voice_pt@hf-8262c16bf297
-common_voice_pt@mdc-27.0
-common_voice_pt@pt-eval-v1-20261117
 common_voice_pt@pt-train-v1-20261117
 common_voice_pt@pt-train-v3-20261204
 common_voice_pt@pt-train-v3-20261204-hwconf-v1-20261207
@@ -530,8 +528,6 @@ fleurs_ko@hf-70bb2e84b976
 fleurs_ko@ko-eval-v1-20261203
 fleurs_ko@ko-train-v1-20261203
 fleurs_ko@legacy
-fleurs_pt@hf-70bb2e84b976
-fleurs_pt@pt-eval-v1-20261117
 fleurs_pt@pt-train-v2-20261129
 fleurs_pt@pt-train-v2-20261129-hwconf-v1-20261207
 fleurs_ru@hf-70bb2e84b976
@@ -606,7 +602,6 @@ hotword_bench@id-v2-20261211
 hotword_bench@ja-v1-20261203
 hotword_bench@ja-v2-20261211
 hotword_bench@ko-v1-20261203
-hotword_bench@pt-v1-20261117
 hotword_bench@ru-v1-20261203
 hotword_bench@ru-v2-20261211
 hotword_bench@th-v1-20261203
@@ -842,8 +837,6 @@ mls_es@es-train-v1-20261108
 mls_es@es-train-v1-20261108-final-v1-20261120
 mls_es@legacy
 mls_fr@legacy
-mls_pt@openslr-94
-mls_pt@pt-eval-v1-20261117
 mls_pt@pt-train-v1-20261117
 mls_pt@pt-train-v1-20261117-hwconf-v1-20261207
 mls_sidon@tts-unified-v0.1

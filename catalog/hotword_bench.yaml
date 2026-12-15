@@ -1498,6 +1498,7 @@
         train_text_overlap: 0
       provenance:
         description: Common Voice 27.0 pt 测试集（众包朗读，多为巴西口音），葡语热词标注（Qwen3.8-27B 抽取 + 复核），按 sha256(id) 取前 N 条正例
+        speaker_source: corpus_labels
     fleurs_pt:
       artifacts:
         records:
@@ -1520,6 +1521,7 @@
         train_text_overlap: 0
       provenance:
         description: FLEURS pt_br 测试集（朗读维基句子，同一句话有多个说话人），葡语热词标注，全部正例
+        speaker_source: none
     mls_pt:
       artifacts:
         records:
@@ -1542,7 +1544,16 @@
         train_text_overlap: 0
       provenance:
         description: MLS pt 测试集（LibriVox 有声书，原标注全小写无标点），葡语热词标注，全部正例
+        speaker_source: corpus_labels
   provenance:
+    # 来源声明：三个公开测试集的真人录音原样整段使用，不拼接、不加噪。参考文本是父版本原句（CV、FLEURS 人写，MLS 是
+    # 发布方 ASR 对齐的书原文），但记录没写 labels.reference_kind，按规则只能写 unknown。说话人 CV、MLS 用语料标注，FLEURS 没有（按 split 写）。
+    # 没人听审；热词是 Qwen3.8-27B 抽取 + 复核、未经人工核对，所以只写选模，不写对外评测。
+    audio_construction: real_recording
+    text_source: unknown
+    speaker_source: [corpus_labels, none]
+    listening: {status: none}
+    allowed_uses: [model_selection]
     status: complete
     synthetic: none
     usage: evaluation_only

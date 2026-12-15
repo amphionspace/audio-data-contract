@@ -70,6 +70,8 @@
           count: 2793
           duration_hours: 10.1789
           duration_basis: sum of TSV num_samples / 16000; pinned upstream file hashes verified
+        provenance:
+          allowed_uses: [train]
       dev:
         artifacts:
           source:
@@ -82,6 +84,8 @@
           count: 386
           duration_hours: 1.291
           duration_basis: sum of TSV num_samples / 16000; pinned upstream file hashes verified
+        provenance:
+          allowed_uses: [model_selection]
       test:
         artifacts:
           source:
@@ -94,7 +98,15 @@
           count: 919
           duration_hours: 3.2389
           duration_basis: sum of TSV num_samples / 16000; pinned upstream file hashes verified
+        provenance:
+          allowed_uses: [model_selection, external_evaluation]
     provenance:
+      # 来源声明：母语者朗读 FLoRes 维基句子，文本是所读原句（人写）；FLEURS 不给说话人编号；本方没人听审。
+      # 用途按官方划分：train 可训练，dev 选模，test 选模和对外评测。
+      audio_construction: real_recording
+      text_source: human
+      speaker_source: none
+      listening: {status: none}
       summary: FLEURS 巴西葡语朗读
       source: Hugging Face
       source_id: google/fleurs
