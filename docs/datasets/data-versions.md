@@ -927,6 +927,18 @@ NPTEL2020 印度英语讲课的双引擎核对标签
 
 - `otospeech_task_oriented_v2@hf-352cd782f344`：oto 发布的英语双人任务型全双工对话第二批：在 otoSpeech-full-duplex-task-oriented-20h 之后采集，那 58 段不重复。11 类任务（看图聊天 13 段、找不同 10、 NASA 求生排序 8、文字游戏 5、和 AI 一起聊 3、七巧板指挥 3、招聘决策 2、画像描述 2、口述填表 2、协同浏览 2、AI 任务 1），每段一个 48 kHz 双声道 FLAC， 一人一个声道。共 47 段、17.38 小时、29 个说话人编号，8,301 个和录音时间线对齐的交互事件、10 个参与者产出物。没有转写。 注意：发布方的导出清单 export-manifest.json 标 release_eligible: false，未完成项写的是“音频、事件和产出物的人工隐私审核”和“任务素材再分发许可审核”， 但仓库按 CC BY 4.0 公开发布；用于训练没有问题，对外再分发前先确认这两项。自动做过 PII 静音处理，参与者编号是 HMAC 假名。 这是 gated 数据集，用 Boxp 账号在 Hugging Face 点同意后下载（创始人 12-15 决定）。CC BY 4.0（可商用）；卡片要求不得识别说话人、不得还原被静音的内容
 
+### otospeech_video_full_duplex_21h
+
+英语真人双人全双工对话带视频（oto）
+
+语言：en · 任务：full_duplex_dialogue
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [otospeech_video_full_duplex_21h@hf-63ba6ad7cabf](../../catalog/otospeech_video_full_duplex_21h.yaml#L1) | 20.7 | 已登记 | 没有 |
+
+- `otospeech_video_full_duplex_21h@hf-63ba6ad7cabf`：oto 发布的英语双人全双工对话带视频版：两位真人在线自由交谈（random-chat），每人一路摄像头和一个音频声道。共 81 段、20.65 小时、27 个说话人编号， 每段一个 48 kHz 双声道 FLAC、两路单人 MP4 视频、两份单人逐词带时间戳的转写（发布方给的自动识别结果，带置信分，卡片说明可能有识别和对齐错误、没有人工校对）， 以及说话人资料、话题和问卷。会话编号和 otospeech_full_duplex_280h 没有重合。这是 gated 数据集，用 Boxp 账号点同意后下载（创始人 12-15 决定）。 许可不是 CC：见 license_terms，商用训练允许，但有不得再分发、不得克隆声音、对外模型条款须带限制、收到移除通知 30 天内删除等义务
+
 ### perit_duplex_support
 
 英语客服角色扮演对话双声道（Perit）

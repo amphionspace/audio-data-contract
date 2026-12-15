@@ -255,5 +255,6 @@
   "otospeech_task_oriented_20h": "/workspace/data/datasets/otospeech_task_oriented_20h",
   "otospeech_task_oriented_v2": "/workspace/data/datasets/otospeech_task_oriented_v2",
   "voicebench": "/workspace/data/datasets/voicebench",
-  "vcb_bench": "/workspace/data/datasets/vcb_bench"
+  "vcb_bench": "/workspace/data/datasets/vcb_bench",
+  "otospeech_video_full_duplex_21h": "/workspace/data/datasets/otospeech_video_full_duplex_21h"
 }

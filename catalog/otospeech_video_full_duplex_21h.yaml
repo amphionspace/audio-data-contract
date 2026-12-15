@@ -1,0 +1,66 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: otospeech_video_full_duplex_21h
+  version: hf-63ba6ad7cabf
+  languages:
+    - en
+  tasks:
+    - full_duplex_dialogue
+  aliases:
+    - otoSpeech-video-full-duplex-21h
+  artifacts:
+    - name: source
+      kind: hf-dataset-snapshot
+      root_alias: otospeech_video_full_duplex_21h
+      relative_path: source/hf-63ba6ad7cabf
+      metadata:
+        file_count: 14
+        expected_bytes: 26066350055
+    - name: download_state
+      kind: dataset-state
+      root_alias: otospeech_video_full_duplex_21h
+      relative_path: versions/hf-63ba6ad7cabf/download_state/state.json
+      sha256: 7bb7760e88b111ed86c92b29799f98fca5f3401f210eaf633165eff336f0abd7
+      expected_bytes: 1022
+  splits:
+    train:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 81
+        duration_hours: 20.6536
+        duration_basis: FLAC header duration of all 81 session recordings in the 9 data tars (equal to release-manifest.json duration_hours 20.6536); each recording is one two-speaker session, one speaker per channel
+        speakers: 27
+        sample_formats:
+          2ch/48000Hz/PCM_16: 81
+  provenance:
+    # 来源声明：两位真人在线自由交谈，各自开摄像头，每人一个声道；转写是发布方给的自动识别结果（带置信分，没有人工校对）；说话人编号和声道对应来自发布方的 json；没有人听审过。
+    audio_construction: real_conversation
+    text_source: machine
+    speaker_source: corpus_labels
+    listening: {status: none}
+    allowed_uses: [train, model_selection]
+    summary: 英语真人双人全双工对话带视频（oto）
+    source: Hugging Face
+    source_id: otoearth/otoSpeech-video-full-duplex-21h
+    revision: 63ba6ad7cabff7091f3eb4e65ac522fc95414c8b
+    url: https://huggingface.co/datasets/otoearth/otoSpeech-video-full-duplex-21h
+    download_mirror: https://hf-mirror.com（后段经 huggingface.co 原站）
+    license:
+      - otospeech-video-license-1.0
+    license_terms: >-
+      otoSpeech Video Dataset License 1.0（LICENSE.md，Boxp 账号申请时点了同意）：可免费用于研究、开发和商用，包括训练和商用 AI 模型；不得再分发数据或任何派生数据，
+      不得识别或联系参与者，不得克隆他们的声音或面孔（第 4.2 条明确允许把语音当对话模型的输入和训练样本），不得训练或评测人脸 / 说话人识别与验证，
+      不得未经 oto 书面许可在论文、演示、宣传里发布其中的音频、视频或截图；对外提供用它训练的模型（权重或 API）时，使用条款要带上这些限制（第 3.4 条）。
+      参与者撤回时 oto 会把会话列进 REMOVALS.md 并发邮件，被移除的数据要在 30 天内删除（第 5.2 条）；12-15 下载时 REMOVALS.md 为空。
+    description: >-
+      oto 发布的英语双人全双工对话带视频版：两位真人在线自由交谈（random-chat），每人一路摄像头和一个音频声道。共 81 段、20.65 小时、27 个说话人编号，
+      每段一个 48 kHz 双声道 FLAC、两路单人 MP4 视频、两份单人逐词带时间戳的转写（发布方给的自动识别结果，带置信分，卡片说明可能有识别和对齐错误、没有人工校对），
+      以及说话人资料、话题和问卷。会话编号和 otospeech_full_duplex_280h 没有重合。这是 gated 数据集，用 Boxp 账号点同意后下载（创始人 12-15 决定）。
+      许可不是 CC：见 license_terms，商用训练允许，但有不得再分发、不得克隆声音、对外模型条款须带限制、收到移除通知 30 天内删除等义务。
+    download_scope: Complete repository at the pinned revision (9 WebDataset tars under data/train, LICENSE.md, REMOVALS.md, release-manifest.json, README, .gitattributes)
+    expected_download_files: 14
+    expected_download_bytes: 26066350055
+    integrity: verified
+    integrity_method: pinned upstream LFS sha256 per file (git blob sha1 for the small non-LFS files); journal in versions/hf-63ba6ad7cabf/download_state/
+    local_scan_date: '2026-12-16'
