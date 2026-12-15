@@ -733,6 +733,15 @@
         5 个词），测试句取 ar-eval-v1-20261127 的 CV 24.0 dev/test、MGB-2 dev/test、FLEURS test，CV 17.0 test，Casablanca，以及 ar-v1-20261127
         各阿拉伯语基准的目标句。版本本身已按 build_manifests.norm 去掉评测句，这里是只差空格（如 و الله / والله）的残余。ID 写法 <dataset>@<version>:train:<supervision
         id>。见 run_dir scripts/eval_isolation.py 与 eval-isolation/report.json'
+  - name: exclude_records_ar_label_r6
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/emilia2/versions/ar-train-v1-20261128/exclude-records-ar-label-r6.txt
+    expected_bytes: 34630700
+    sha256: fa09e07ae2272b9b077403254c3d0a37ce47f601782f08229cd2a6422be54b16
+    metadata:
+      record_count: 346307
+      description: 训练时的 exclude_records 名单（346307 条）：Emilia2 阿语机器标注和 whisper 对不上的行，见 provenance.ar_label_r6
   splits:
     train:
       artifacts:
@@ -780,6 +789,9 @@
     clean_parts: 4 parts by Lance shard (index % 4), part 3 as three sub-parts; each node labelled the hotwords of the part
       it cleaned
   provenance:
+    ar_label_r6: 2026-12-15 交付线任务 43 第六轮（CE 034 阿语场景池目标句机器标注错）：Emilia2 阿语的文本是 Emilia2 自己的 Qwen3-ASR 伪标注，清洗时存下的 Qwen3-ASR 输出和它几乎一样，不能算独立核对（第三轮任一引擎 ≤0.1 就保留，CE 034 靠 Qwen 0.0 过关，whisper 0.70）。本轮只用存下的 whisper-large-v3
+      输出作独立核对：去掉音标、统一 alef / ya / ta marbuta、去掉数字和拉丁字母后按字母比，差距 >0.5（whisper 写了数字时 >0.8；whisper 自我重复的输出不算证据）的列入 exclude-records-ar-label-r6.txt，不删记录。抽读 30 条：约 13 条标注明显错或只是碎片，约 12 条标注像是对的（whisper 把方言改写成标准语或写成数字、外来词），5
+      条判断不了。本版本 10,366,492 行列入 346,307（3.3%）。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round6-20261215/scripts/c3_scan.py、c3_char.py、c3_lists.py。
     # 来源声明：Emilia2 自带的机器转写（实质是 Qwen3-ASR 伪标签），说话人来自 Emilia2 的说话人分离。
     audio_construction: real_recording
     text_source: machine
