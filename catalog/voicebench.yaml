@@ -1,0 +1,393 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: voicebench
+  version: hf-b02edcef
+  languages:
+  - en
+  tasks:
+  - spoken_qa
+  aliases: []
+  artifacts:
+  - name: openbookqa-parquet
+    kind: source-directory
+    root_alias: voicebench
+    relative_path: source/hf-b02edcef/openbookqa
+    metadata:
+      files: 1
+  - name: sd-qa-parquet
+    kind: source-directory
+    root_alias: voicebench
+    relative_path: source/hf-b02edcef/sd-qa
+    metadata:
+      files: 11
+  - name: upstream-sha256
+    kind: file-inventory
+    root_alias: voicebench
+    relative_path: source/hf-b02edcef/SHA256SUMS.upstream
+    expected_bytes: 1200
+    sha256: 2caadca7b0272fbbeead5a8357f287195e2768ad440a218381b6279c95d9a9e0
+    metadata:
+      description: 12 个 parquet 的 Git LFS sha256（下载后逐个核对通过）
+  - name: readme
+    kind: metadata
+    root_alias: voicebench
+    relative_path: source/hf-b02edcef/README.md
+    expected_bytes: 10147
+    sha256: 1b67e66c6f3e50071a5e1553c6498aab9d1b5ba35b6b999b1421f7d975b476e8
+  splits:
+    all:
+      artifacts:
+        source_directory:
+        - openbookqa-parquet
+        - sd-qa-parquet
+      statistics:
+        records: 6538
+  provenance:
+    summary: VoiceBench 语音助手评测（两个子集）
+    source: Hugging Face
+    source_id: hlt-lab/voicebench
+    revision: b02edcef1330480be3a11bd6f7434ac32f05ad08
+    url: https://huggingface.co/datasets/hlt-lab/voicebench
+    snapshot_date: '2026-12-16'
+    synthetic: partial
+    license: Apache-2.0（HF 数据卡）；SD-QA 上游仓库 github.com/ffaisal93/SD-QA 为 Apache-2.0；OpenBookQA 题目为 Apache-2.0（AllenAI），语音由 Google TTS 合成。
+    audio_construction:
+    - real_recording
+    - tts
+    text_source:
+    - human
+    - tts_script
+    speaker_source: none
+    listening:
+      status: none
+    allowed_uses:
+    - model_selection
+    - external_evaluation
+    usage: evaluation_only
+    description: VoiceBench（Chen et al., TACL 2026）只下载了两个子集：openbookqa（455 道 OpenBookQA 四选一，题干、选项和指令由 Google TTS 读出，合成语音）和 sd-qa（SD-QA，即 TyDi-QA 的问题由
+      真人用 11 种英语口音朗读，每种口音 553 题，参考答案人工标注）。音频以字节存在 parquet 里。
+    integrity: upstream_lfs_sha256_verified
+    run_dir: /workspace/data/staging/s2-data-20261215
+- schema_version: dataset-catalog/2.0
+  dataset_id: voicebench
+  version: qa-20261216
+  languages:
+  - en
+  tasks:
+  - spoken_qa
+  aliases: []
+  derived_from: voicebench@hf-b02edcef
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: voicebench
+    relative_path: versions/qa-20261216/audio_index.jsonl.gz
+    expected_bytes: 70513
+    sha256: 40db90c0f658e98bbd96698ad9a92371e92a9bd4809192168da5e9fcba04ca7a
+    metadata:
+      record_count: 6538
+  - name: openbookqa-records
+    kind: audio-records
+    root_alias: voicebench
+    relative_path: versions/qa-20261216/records_openbookqa.jsonl.gz
+    expected_bytes: 37871
+    sha256: 35fda28c6227db5522f39657ab4ad0d9fa5e8916bea48b6cbd6b340e3885bc3b
+    metadata:
+      record_count: 455
+  - name: sd_qa_aus-records
+    kind: audio-records
+    root_alias: voicebench
+    relative_path: versions/qa-20261216/records_sd_qa_aus.jsonl.gz
+    expected_bytes: 32004
+    sha256: 30fade17ed0f3f8a59d33e2712e3787dce9e7bbcab481f308cbf3b38da078c80
+    metadata:
+      record_count: 553
+  - name: sd_qa_gbr-records
+    kind: audio-records
+    root_alias: voicebench
+    relative_path: versions/qa-20261216/records_sd_qa_gbr.jsonl.gz
+    expected_bytes: 31404
+    sha256: 9ad0236f47c0c78b592059eda6de9afcf696dde39acf1a0e62e10e7ca1a17a57
+    metadata:
+      record_count: 553
+  - name: sd_qa_ind_n-records
+    kind: audio-records
+    root_alias: voicebench
+    relative_path: versions/qa-20261216/records_sd_qa_ind_n.jsonl.gz
+    expected_bytes: 31464
+    sha256: 99ffb59c8e45ec4144c965f388bf1cf7c5b01ffb3e4372e0dd3d08e8629b8bb7
+    metadata:
+      record_count: 553
+  - name: sd_qa_ind_s-records
+    kind: audio-records
+    root_alias: voicebench
+    relative_path: versions/qa-20261216/records_sd_qa_ind_s.jsonl.gz
+    expected_bytes: 31588
+    sha256: 183024000c16453cf4fd89fea272a680bf2b1f8af356e531a552884f9a282c41
+    metadata:
+      record_count: 553
+  - name: sd_qa_irl-records
+    kind: audio-records
+    root_alias: voicebench
+    relative_path: versions/qa-20261216/records_sd_qa_irl.jsonl.gz
+    expected_bytes: 31774
+    sha256: 3a5a47b50ed0d0cfab611da509b0f3f188c4648925ee99d98a57d428c281479d
+    metadata:
+      record_count: 553
+  - name: sd_qa_kenya-records
+    kind: audio-records
+    root_alias: voicebench
+    relative_path: versions/qa-20261216/records_sd_qa_kenya.jsonl.gz
+    expected_bytes: 31874
+    sha256: f36fb00df89feece283b4effcd32753d509f2613efdcd2e0d2216978faa9803b
+    metadata:
+      record_count: 553
+  - name: sd_qa_nga-records
+    kind: audio-records
+    root_alias: voicebench
+    relative_path: versions/qa-20261216/records_sd_qa_nga.jsonl.gz
+    expected_bytes: 31787
+    sha256: 6421b531ccd8fdb884f30a629fd245668e95eacce38d6f4eaf334e87c2f9106c
+    metadata:
+      record_count: 553
+  - name: sd_qa_nzl-records
+    kind: audio-records
+    root_alias: voicebench
+    relative_path: versions/qa-20261216/records_sd_qa_nzl.jsonl.gz
+    expected_bytes: 31733
+    sha256: 14510234b26f4ab079f367910c37f3ae373d9fafd7afa1d37e0f3436b25448c3
+    metadata:
+      record_count: 553
+  - name: sd_qa_phl-records
+    kind: audio-records
+    root_alias: voicebench
+    relative_path: versions/qa-20261216/records_sd_qa_phl.jsonl.gz
+    expected_bytes: 31565
+    sha256: 7093c4030ad25e4192666a2496abc1c964374ecf9d566d71be497a9340ef526c
+    metadata:
+      record_count: 553
+  - name: sd_qa_usa-records
+    kind: audio-records
+    root_alias: voicebench
+    relative_path: versions/qa-20261216/records_sd_qa_usa.jsonl.gz
+    expected_bytes: 32044
+    sha256: 7f73cfc0b6a5ea76ed8ce051ff9b1921edfad2c381011df0dd342514bfcf2844
+    metadata:
+      record_count: 553
+  - name: sd_qa_zaf-records
+    kind: audio-records
+    root_alias: voicebench
+    relative_path: versions/qa-20261216/records_sd_qa_zaf.jsonl.gz
+    expected_bytes: 31522
+    sha256: e1b860ce3201a5495ef7c9caf38684ef4306c485aae052f4b7a8bd2e30eb9cbc
+    metadata:
+      record_count: 553
+  - name: report
+    kind: quality-report
+    root_alias: voicebench
+    relative_path: versions/qa-20261216/report.json
+    expected_bytes: 1035
+    sha256: 1c6e676030c740462b4dba23de09015cb177ce42ca086989a7d3f92f4fe3fedc
+  splits:
+    openbookqa:
+      artifacts:
+        records:
+        - openbookqa-records
+        audio_index:
+        - audio-index
+      task: spoken_qa
+      statistics:
+        records: 455
+        duration_hours: 2.388
+        duration_basis: sum of record audio_slots durations (question audio only)
+      provenance:
+        audio_construction: tts
+        text_source: tts_script
+        allowed_uses:
+        - model_selection
+    sd_qa_aus:
+      artifacts:
+        records:
+        - sd_qa_aus-records
+        audio_index:
+        - audio-index
+      task: spoken_qa
+      statistics:
+        records: 553
+        duration_hours: 0.656
+        duration_basis: sum of record audio_slots durations (question audio only)
+      provenance:
+        audio_construction: real_recording
+        text_source: human
+    sd_qa_gbr:
+      artifacts:
+        records:
+        - sd_qa_gbr-records
+        audio_index:
+        - audio-index
+      task: spoken_qa
+      statistics:
+        records: 553
+        duration_hours: 0.703
+        duration_basis: sum of record audio_slots durations (question audio only)
+      provenance:
+        audio_construction: real_recording
+        text_source: human
+    sd_qa_ind_n:
+      artifacts:
+        records:
+        - sd_qa_ind_n-records
+        audio_index:
+        - audio-index
+      task: spoken_qa
+      statistics:
+        records: 553
+        duration_hours: 0.693
+        duration_basis: sum of record audio_slots durations (question audio only)
+      provenance:
+        audio_construction: real_recording
+        text_source: human
+    sd_qa_ind_s:
+      artifacts:
+        records:
+        - sd_qa_ind_s-records
+        audio_index:
+        - audio-index
+      task: spoken_qa
+      statistics:
+        records: 553
+        duration_hours: 0.745
+        duration_basis: sum of record audio_slots durations (question audio only)
+      provenance:
+        audio_construction: real_recording
+        text_source: human
+    sd_qa_irl:
+      artifacts:
+        records:
+        - sd_qa_irl-records
+        audio_index:
+        - audio-index
+      task: spoken_qa
+      statistics:
+        records: 553
+        duration_hours: 0.659
+        duration_basis: sum of record audio_slots durations (question audio only)
+      provenance:
+        audio_construction: real_recording
+        text_source: human
+    sd_qa_kenya:
+      artifacts:
+        records:
+        - sd_qa_kenya-records
+        audio_index:
+        - audio-index
+      task: spoken_qa
+      statistics:
+        records: 553
+        duration_hours: 0.51
+        duration_basis: sum of record audio_slots durations (question audio only)
+      provenance:
+        audio_construction: real_recording
+        text_source: human
+    sd_qa_nga:
+      artifacts:
+        records:
+        - sd_qa_nga-records
+        audio_index:
+        - audio-index
+      task: spoken_qa
+      statistics:
+        records: 553
+        duration_hours: 0.856
+        duration_basis: sum of record audio_slots durations (question audio only)
+      provenance:
+        audio_construction: real_recording
+        text_source: human
+    sd_qa_nzl:
+      artifacts:
+        records:
+        - sd_qa_nzl-records
+        audio_index:
+        - audio-index
+      task: spoken_qa
+      statistics:
+        records: 553
+        duration_hours: 0.703
+        duration_basis: sum of record audio_slots durations (question audio only)
+      provenance:
+        audio_construction: real_recording
+        text_source: human
+    sd_qa_phl:
+      artifacts:
+        records:
+        - sd_qa_phl-records
+        audio_index:
+        - audio-index
+      task: spoken_qa
+      statistics:
+        records: 553
+        duration_hours: 0.721
+        duration_basis: sum of record audio_slots durations (question audio only)
+      provenance:
+        audio_construction: real_recording
+        text_source: human
+    sd_qa_usa:
+      artifacts:
+        records:
+        - sd_qa_usa-records
+        audio_index:
+        - audio-index
+      task: spoken_qa
+      statistics:
+        records: 553
+        duration_hours: 0.727
+        duration_basis: sum of record audio_slots durations (question audio only)
+      provenance:
+        audio_construction: real_recording
+        text_source: human
+    sd_qa_zaf:
+      artifacts:
+        records:
+        - sd_qa_zaf-records
+        audio_index:
+        - audio-index
+      task: spoken_qa
+      statistics:
+        records: 553
+        duration_hours: 0.655
+        duration_basis: sum of record audio_slots durations (question audio only)
+      provenance:
+        audio_construction: real_recording
+        text_source: human
+  provenance:
+    summary: VoiceBench 问答：SD-QA 真人、OBQA 合成
+    status: complete
+    synthetic: partial
+    snapshot_date: '2026-12-16'
+    license: 同 voicebench@hf-b02edcef（Apache-2.0）。
+    audio_construction:
+    - real_recording
+    - tts
+    text_source:
+    - human
+    - tts_script
+    speaker_source: none
+    listening:
+      status: none
+    allowed_uses:
+    - model_selection
+    - external_evaluation
+    usage: evaluation_only
+    description: AmphionLive 下一代 S2 的 G7 内容问答评测（Flow AF-795、AF-894，需求单第 7 项）。openbookqa：455 道四选一，合成语音（Google TTS），target 是选项字母。
+      sd_qa_<口音>：真人朗读的英文事实问答，11 种口音各 553 题，同一行在各口音里是同一道题（脚本逐行核对过），labels.question_id 相同，可做逐题配对；target 是人工参考答案。
+      labels.question_text 是题面文字（给“真实转写”和“只给选项”两种对照输入用）。音频原样从 parquet 写出。
+    sources:
+    - voicebench@hf-b02edcef:all
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: a5b05fbdc9a1e416ae72ececee89169e866a6735
+      script: scripts/s2/build_spoken_qa.py
+      command: python scripts/s2/build_spoken_qa.py --mode voicebench --source-dir <voicebench>/source/hf-b02edcef --version qa-20261216 --output-dir <voicebench>/versions/qa-20261216
+      seed: null
+      determinism: exact
+      qc: versions/qa-20261216/report.json
+    run_dir: /workspace/data/staging/s2-data-20261215

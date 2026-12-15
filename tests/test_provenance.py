@@ -151,6 +151,22 @@ def test_construction_must_agree_with_the_synthetic_marker(synthetic, constructi
     assert any(message in p for p in _problems(row))
 
 
+def test_partial_synthetic_is_judged_across_splits():
+    def splits(*constructions):
+        return {f"s{i}": {"artifacts": {"records": ["records"]}, "provenance": {"audio_construction": c}}
+                for i, c in enumerate(constructions)}
+
+    mixed = _declared(audio_construction=["real_recording", "simulated_mix"])
+    assert _problems(_row(splits=splits(["real_recording", "simulated_mix"], "real_recording"),
+                          synthetic="partial", **mixed)) == []
+    real = _row(splits=splits("real_recording", "real_recording"), synthetic="partial", **mixed)
+    assert any("all real at the version level or in every split" in p for p in _problems(real))
+    # read without a split, an all-real version level would hide the noisy split
+    hidden = _row(splits={**splits("simulated_mix"), "inherits": {"artifacts": {"records": ["records"]}}},
+                  synthetic="partial", **REAL_HUMAN)
+    assert any("all real at the version level or in every split" in p for p in _problems(hidden))
+
+
 def test_fully_synthetic_audio_is_not_for_external_evaluation():
     marked = _row(synthetic="full", **_declared(
         audio_construction="simulated_mix", allowed_uses=["model_selection", "external_evaluation"]))
@@ -186,6 +202,7 @@ def test_record_reference_kind_defaults_to_unknown_and_must_match_text_source():
     assert reference_kind({"labels": {}}) == "unknown"
     assert reference_kind({"labels": {"reference_kind": "human"}}) == "human"
     assert reference_kind({"labels": {"reference_kind": "machine_two_of_three"}}) == "machine"
+    assert reference_kind({"labels": {"reference_kind": "machine_official_lexicon_aligned"}}) == "machine"
     catalog = validate_catalog([DatasetSpec.from_dict(_row(**REAL_HUMAN))])
     human = provenance_of(catalog, "demo", "v1", "test")
     records = [{"labels": {"reference_kind": "human"}}, {"labels": {}}, {"labels": {"reference_kind": "asr"}}]

@@ -277,7 +277,8 @@ def test_cos_column_reads_backups_and_declared_copies():
         "| 快照 20260914、`备份桶:audio-data-contract/datasets/3dspeaker/` |"
     )
     assert "`TTS 桶:HiFiTTS/`（原始数据）" in row("hifitts")
-    assert row("fsd50k").endswith("| `备份桶:audio-data-contract/datasets/noise_open/` |")
+    # A new version stays "部分版本" until the COS mirror backs it up.
+    assert row("fsd50k").endswith("`备份桶:audio-data-contract/datasets/noise_open/` |")
     versions = render_data_versions(ROOT / "catalog", ROOT / "views")
     assert (
         "`amphion-audio-backup-1373259071:audio-data-contract/datasets/wenetspeech/`"

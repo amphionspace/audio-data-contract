@@ -57,6 +57,7 @@ HUMAN_TEXT = {"human", "human_final"}
 REFERENCE_KIND_ALIASES = {
     "human_speaker_machine_text": "machine",
     "machine_two_of_three": "machine",
+    "machine_official_lexicon_aligned": "machine",  # tdtech police commands: the group's command word, glossary-aligned
     "tts_text": "tts_script",
     "delivered_model_output": "model_output",
 }
@@ -191,6 +192,7 @@ def spec_problems(spec, catalog=None, *, undeclared: bool = False) -> list[str]:
         ] if present else []
     problems = []
     overridden = [name for name, s in spec.splits.items() if any(field in s.provenance for field in FIELDS)]
+    synthetic = spec.provenance.get("synthetic")
     for split in sorted(spec.splits) if overridden else [None]:
         where = f"{spec.key}" + (f":{split}" if split else "") + ": provenance"
         fields = _fields(spec, split)
@@ -201,9 +203,21 @@ def spec_problems(spec, catalog=None, *, undeclared: bool = False) -> list[str]:
         malformed = _format_problems(where, fields)
         problems += malformed
         if not malformed:
-            problems += _claim_problems(where, fields, spec.provenance.get("synthetic"))
+            # partial describes the whole version: one all-real split of a partly synthetic version is fine
+            problems += _claim_problems(where, fields, None if split and synthetic == "partial" else synthetic)
             if catalog is not None:
                 problems += _parent_problems(where, fields, spec, catalog)
+    if overridden and synthetic == "partial":
+        # read without a split, the version-level value must show the synthetic part too
+        top = set(_enum(spec.provenance.get("audio_construction"), AUDIO_CONSTRUCTIONS))
+        audio = set().union(
+            *(_enum(_fields(spec, s).get("audio_construction"), AUDIO_CONSTRUCTIONS) for s in spec.splits)
+        )
+        if any(found and found <= REAL_AUDIO for found in (top, audio)):
+            problems.append(
+                f"{spec.key}: provenance.audio_construction is all real at the version level or in every split "
+                "but provenance.synthetic is partial"
+            )
     return problems
 
 
