@@ -95,6 +95,7 @@
     changed_records: 6623
     build_script: scripts/text_final/build_v6.py
     eval_isolation: 按 catalog/README.md“评测隔离：同句检查”查了一遍（注册表 catalog，2,028 个评测条目里 34 个读不到，都是同一测试集的 contract-v1 副本）：1,323 条与评测参考同句，最多的是 wenetspeech test_net 569、ntuml2021 eval-zhen test 288、aishell3 test 171、magicdata test 83、wenetspeech_chuan test_easy 42；名单见 train_exclude_records，配方用作 exclude_records，不删记录。比 v5 少 1 条：v3 把“不好意思，不好意思。”改成了“boys，不好意思。”，不再同句；本版改动的行不在名单里
+    superseded_by: wenetspeech_clean@train-punc-v1-20261102-final-v7-20261214
 - schema_version: dataset-catalog/2.0
   dataset_id: wenetspeech_clean
   version: train-punc-v1-20261102-final-v6-20261201-hwconf-v1-20261207
@@ -229,3 +230,4 @@
     - scripts/hotword_bench/recipe-zh-train-hwconf-v1.yaml
     - /workspace/workspace/mingdong/data/amphiondata/zh-hotword-20261207/select_rows.py
     limitations: 口语判定按语气词占比，是启发式；热词为 LLM 抽取、未经人工核对；近音按拼音推出（多音字靠 pypinyin 词组判断），不是声学相似度；片段切词用 jieba 词典最大匹配，不是分词模型；同义、变形与乱码靠 LLM 判断，会有漏网。
+    superseded_by: wenetspeech_clean@train-punc-v1-20261102-final-v7-20261214-hwconf-v1-20261214

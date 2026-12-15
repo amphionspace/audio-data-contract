@@ -4718,3 +4718,1215 @@
     - magicdata@legacy-20260804:test
     - aishell2@legacy-20260804:test
     - aishell@legacy-20260804:test
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_asr_farfield
+  version: id-v1-audit-20261211
+  languages:
+  - id
+  tasks:
+  - ts_asr
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: ts_asr_farfield
+    relative_path: versions/id-v1-audit-20261211/audio-index.jsonl.gz
+    sha256: 67b2a07d42ae51799625d2c2c6332f793846a1d8c07e942e47ad9a57ee52dd18
+    metadata:
+      record_count: 3360
+  - name: panel-base-pos-records
+    kind: audio-records
+    root_alias: ts_asr_farfield
+    relative_path: versions/id-v1-audit-20261211/records/panel-base-pos.jsonl.gz
+    sha256: 93efcb5d479d18c509276e46c846a33903008d2c6f83ac7734d4b38f6c642cad
+    metadata:
+      record_count: 120
+  - name: panel-base-neg-records
+    kind: audio-records
+    root_alias: ts_asr_farfield
+    relative_path: versions/id-v1-audit-20261211/records/panel-base-neg.jsonl.gz
+    sha256: a6e0c18051c452feb6d232f6dc1f6069a93db848dc9090b42fa1990945052173
+    metadata:
+      record_count: 120
+  - name: rirtgt-pos-records
+    kind: audio-records
+    root_alias: ts_asr_farfield
+    relative_path: versions/id-v1-audit-20261211/records/rirtgt-pos.jsonl.gz
+    sha256: 3fe988d3285fd338393dffb55f73be54bbe4ccf3fd8f984ba1c556b83340439c
+    metadata:
+      record_count: 120
+  - name: rirtgt-neg-records
+    kind: audio-records
+    root_alias: ts_asr_farfield
+    relative_path: versions/id-v1-audit-20261211/records/rirtgt-neg.jsonl.gz
+    sha256: c014193e69d0012a67d1566e7a2767e92fc673429bb94528315e4e7f9d51ae2d
+    metadata:
+      record_count: 120
+  - name: rirint-pos-records
+    kind: audio-records
+    root_alias: ts_asr_farfield
+    relative_path: versions/id-v1-audit-20261211/records/rirint-pos.jsonl.gz
+    sha256: 9879169ddc0c40765cde0d9ca1432bad6ed9a027876095445708b43054be557e
+    metadata:
+      record_count: 120
+  - name: rirint-neg-records
+    kind: audio-records
+    root_alias: ts_asr_farfield
+    relative_path: versions/id-v1-audit-20261211/records/rirint-neg.jsonl.gz
+    sha256: 27abb31ca06fdb55a9f99c39b60b3d83cacc67a442a521de29db2c104a3d63ec
+    metadata:
+      record_count: 120
+  - name: rirsame-pos-records
+    kind: audio-records
+    root_alias: ts_asr_farfield
+    relative_path: versions/id-v1-audit-20261211/records/rirsame-pos.jsonl.gz
+    sha256: 73bbf60e6f607783d3b5ea00a7e667cd65dce0dadb9821f7370cdef796f8b5e0
+    metadata:
+      record_count: 120
+  - name: rirsame-neg-records
+    kind: audio-records
+    root_alias: ts_asr_farfield
+    relative_path: versions/id-v1-audit-20261211/records/rirsame-neg.jsonl.gz
+    sha256: daa200135866e4f1f5fc55e1b675dc6d3cba126ba90c51f1f9d839c5cd913e9d
+    metadata:
+      record_count: 120
+  - name: rirdiff-pos-records
+    kind: audio-records
+    root_alias: ts_asr_farfield
+    relative_path: versions/id-v1-audit-20261211/records/rirdiff-pos.jsonl.gz
+    sha256: 1a637bd864b951b77845750470cc29b1b08c35ab30735c38482623a5334f5a28
+    metadata:
+      record_count: 120
+  - name: rirdiff-neg-records
+    kind: audio-records
+    root_alias: ts_asr_farfield
+    relative_path: versions/id-v1-audit-20261211/records/rirdiff-neg.jsonl.gz
+    sha256: 320ad3821f2f4ae1e7dcf2f00277f491c8b26162ec82211adfb7702862c79900
+    metadata:
+      record_count: 120
+  - name: mmfarfar-pos-records
+    kind: audio-records
+    root_alias: ts_asr_farfield
+    relative_path: versions/id-v1-audit-20261211/records/mmfarfar-pos.jsonl.gz
+    sha256: 06602b2554ee9b4fe73cb5a05e7a41fc000487402df5b62ff2961feb982f7403
+    metadata:
+      record_count: 120
+  - name: mmfarfar-neg-records
+    kind: audio-records
+    root_alias: ts_asr_farfield
+    relative_path: versions/id-v1-audit-20261211/records/mmfarfar-neg.jsonl.gz
+    sha256: fb99658a58f838c79cdcbc724b8f1df4a306825f8cfdbe4543fbc60ea335d555
+    metadata:
+      record_count: 120
+  - name: mmfarnear-pos-records
+    kind: audio-records
+    root_alias: ts_asr_farfield
+    relative_path: versions/id-v1-audit-20261211/records/mmfarnear-pos.jsonl.gz
+    sha256: bdec103f12ee40cd5f8c726bfff3cbfe1847da28e53f03b22826c2b816ac4896
+    metadata:
+      record_count: 120
+  - name: mmfarnear-neg-records
+    kind: audio-records
+    root_alias: ts_asr_farfield
+    relative_path: versions/id-v1-audit-20261211/records/mmfarnear-neg.jsonl.gz
+    sha256: 1856a71160dee5a6ce936f97f9665a2cc6bae9ad97f30e2b921f441fd9cb99bd
+    metadata:
+      record_count: 120
+  splits:
+    panel-base-pos:
+      artifacts:
+        records:
+        - panel-base-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.361
+        duration_basis: Mixture duration
+      provenance:
+        description: 'farfield: {"kind": "pos", "schedule": "full", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "pair": "panel-pos", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "id"}'
+    panel-base-neg:
+      artifacts:
+        records:
+        - panel-base-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.354
+        duration_basis: Mixture duration
+      provenance:
+        description: 'farfield: {"kind": "neg", "k": [1, 2], "duration": [6, 15], "pair": "panel-neg", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "id"}'
+    rirtgt-pos:
+      artifacts:
+        records:
+        - rirtgt-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.361
+        duration_basis: Mixture duration
+      provenance:
+        description: 'farfield: {"kind": "pos", "schedule": "full", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "rir": {"target": "real"}, "pair": "panel-pos", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "id"}'
+    rirtgt-neg:
+      artifacts:
+        records:
+        - rirtgt-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.354
+        duration_basis: Mixture duration
+      provenance:
+        description: 'farfield: {"kind": "neg", "k": [1, 2], "duration": [6, 15], "rir": {"target": "real"}, "pair": "panel-neg", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "id"}'
+    rirint-pos:
+      artifacts:
+        records:
+        - rirint-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.361
+        duration_basis: Mixture duration
+      provenance:
+        description: 'farfield: {"kind": "pos", "schedule": "full", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "rir": {"interferer": "real"}, "pair": "panel-pos", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "id"}'
+    rirint-neg:
+      artifacts:
+        records:
+        - rirint-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.354
+        duration_basis: Mixture duration
+      provenance:
+        description: 'farfield: {"kind": "neg", "k": [1, 2], "duration": [6, 15], "rir": {"interferer": "real"}, "pair": "panel-neg", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "id"}'
+    rirsame-pos:
+      artifacts:
+        records:
+        - rirsame-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.361
+        duration_basis: Mixture duration
+      provenance:
+        description: 'farfield: {"kind": "pos", "schedule": "full", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "rir": {"target": "real", "interferer": "real", "share": true}, "pair": "panel-pos", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "id"}'
+    rirsame-neg:
+      artifacts:
+        records:
+        - rirsame-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.354
+        duration_basis: Mixture duration
+      provenance:
+        description: 'farfield: {"kind": "neg", "k": [1, 2], "duration": [6, 15], "rir": {"target": "real", "interferer": "real", "share": true}, "pair": "panel-neg", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "id"}'
+    rirdiff-pos:
+      artifacts:
+        records:
+        - rirdiff-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.361
+        duration_basis: Mixture duration
+      provenance:
+        description: 'farfield: {"kind": "pos", "schedule": "full", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "rir": {"target": "real", "interferer": "real"}, "pair": "panel-pos", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "id"}'
+    rirdiff-neg:
+      artifacts:
+        records:
+        - rirdiff-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.354
+        duration_basis: Mixture duration
+      provenance:
+        description: 'farfield: {"kind": "neg", "k": [1, 2], "duration": [6, 15], "rir": {"target": "real", "interferer": "real"}, "pair": "panel-neg", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "id"}'
+    mmfarfar-pos:
+      artifacts:
+        records:
+        - mmfarfar-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.361
+        duration_basis: Mixture duration
+      provenance:
+        description: 'farfield: {"kind": "pos", "schedule": "full", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "rir": {"target": "real", "interferer": "real"}, "enroll": "reverb", "enroll_rir_pool": "real", "pair": "panel-pos", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "id"}'
+    mmfarfar-neg:
+      artifacts:
+        records:
+        - mmfarfar-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.354
+        duration_basis: Mixture duration
+      provenance:
+        description: 'farfield: {"kind": "neg", "k": [1, 2], "duration": [6, 15], "rir": {"target": "real", "interferer": "real"}, "enroll": "reverb", "enroll_rir_pool": "real", "pair": "panel-neg", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "id"}'
+    mmfarnear-pos:
+      artifacts:
+        records:
+        - mmfarnear-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.361
+        duration_basis: Mixture duration
+      provenance:
+        description: 'farfield: {"kind": "pos", "schedule": "full", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "enroll": "reverb", "enroll_rir_pool": "real", "pair": "panel-pos", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "id"}'
+    mmfarnear-neg:
+      artifacts:
+        records:
+        - mmfarnear-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.354
+        duration_basis: Mixture duration
+      provenance:
+        description: 'farfield: {"kind": "neg", "k": [1, 2], "duration": [6, 15], "enroll": "reverb", "enroll_rir_pool": "real", "pair": "panel-neg", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "id"}'
+  provenance:
+    status: complete
+    synthetic: full
+    description: ts_asr_farfield id-v1-20261203 的质检修正版（20261211）：只含下列拆分，未受影响的记录与 id-v1-20261203（注册修正的拆分与 *-enroll-fix-20261209）逐条相同。受影响的记录用同一随机种子重抽场景，避开质检查出的源数据问题：一个说话人标签下其实是两个人、句子里没有人声、注册和目标句不是同一个声音、缺席样本里的干扰人疑似就是注册人（换了标签）；成对的拆分一起重抽，仍然共用场景。enroll-quiet 的 −25 dB 改在加底噪之后，与干净注册同样的信噪比（原来先降音量再加底噪，约四分之一的注册被底噪盖住）。新记录带 target_segments / target_silence。由 scripts/ts_benchmark/recipe-farfield-id.yaml（version 换成本版本）加 --exclude 和 --only 生成。只用于评测，不进训练。
+    sources:
+    - common_voice_id@id-eval-v1-20261203:dev
+    - common_voice_id@id-eval-v1-20261203:test
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_asr_farfield
+  version: ja-v1-audit-20261211
+  languages:
+  - ja
+  tasks:
+  - ts_asr
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: ts_asr_farfield
+    relative_path: versions/ja-v1-audit-20261211/audio-index.jsonl.gz
+    sha256: cba41af79e1ae590804e29ac2698d3022ea08ac50252939a34106cb0f8f4d0e8
+    metadata:
+      record_count: 3360
+  - name: panel-base-pos-records
+    kind: audio-records
+    root_alias: ts_asr_farfield
+    relative_path: versions/ja-v1-audit-20261211/records/panel-base-pos.jsonl.gz
+    sha256: f749b6a1c51cabcce280bbd7b26769ffacf8ef07c479fc44942f1e15c3a6f2d7
+    metadata:
+      record_count: 120
+  - name: panel-base-neg-records
+    kind: audio-records
+    root_alias: ts_asr_farfield
+    relative_path: versions/ja-v1-audit-20261211/records/panel-base-neg.jsonl.gz
+    sha256: ecddef7506261a1f9481ea63b0dcc567a3f8c71ba75bea21fff0d4e9e788b676
+    metadata:
+      record_count: 120
+  - name: rirtgt-pos-records
+    kind: audio-records
+    root_alias: ts_asr_farfield
+    relative_path: versions/ja-v1-audit-20261211/records/rirtgt-pos.jsonl.gz
+    sha256: 492179ecd9a59b2a33680536a95f9d8746be840bcc7fe9842b1858dc8d15b470
+    metadata:
+      record_count: 120
+  - name: rirtgt-neg-records
+    kind: audio-records
+    root_alias: ts_asr_farfield
+    relative_path: versions/ja-v1-audit-20261211/records/rirtgt-neg.jsonl.gz
+    sha256: 13c3c3d5fdd607d69863764374893ebef7ee93bac13d674c72402ff9d769ce73
+    metadata:
+      record_count: 120
+  - name: rirint-pos-records
+    kind: audio-records
+    root_alias: ts_asr_farfield
+    relative_path: versions/ja-v1-audit-20261211/records/rirint-pos.jsonl.gz
+    sha256: 44e72428ded0a32b8f0366f4e99554e5f87524c66437e7d8a9220dabefe8f573
+    metadata:
+      record_count: 120
+  - name: rirint-neg-records
+    kind: audio-records
+    root_alias: ts_asr_farfield
+    relative_path: versions/ja-v1-audit-20261211/records/rirint-neg.jsonl.gz
+    sha256: fc1cd6c27301a6a9782ed4c66186d03515652bfb0ee71f998d829e6992535a52
+    metadata:
+      record_count: 120
+  - name: rirsame-pos-records
+    kind: audio-records
+    root_alias: ts_asr_farfield
+    relative_path: versions/ja-v1-audit-20261211/records/rirsame-pos.jsonl.gz
+    sha256: f6e455180c1ef2904c6651645eab8e66f86092ea389fb2d1d3d233ea2536613b
+    metadata:
+      record_count: 120
+  - name: rirsame-neg-records
+    kind: audio-records
+    root_alias: ts_asr_farfield
+    relative_path: versions/ja-v1-audit-20261211/records/rirsame-neg.jsonl.gz
+    sha256: fe894230a0b06f2dd27155c3f02b56598d6663e6342255243f81663b45d7bc52
+    metadata:
+      record_count: 120
+  - name: rirdiff-pos-records
+    kind: audio-records
+    root_alias: ts_asr_farfield
+    relative_path: versions/ja-v1-audit-20261211/records/rirdiff-pos.jsonl.gz
+    sha256: 15816a003576947b2d475d5a66d642f9a19969478e135d12ceef4ee1a41829d9
+    metadata:
+      record_count: 120
+  - name: rirdiff-neg-records
+    kind: audio-records
+    root_alias: ts_asr_farfield
+    relative_path: versions/ja-v1-audit-20261211/records/rirdiff-neg.jsonl.gz
+    sha256: 0e59b9f1747a60ac161e1735cec193b7e7ac3771b97add1c81d9ef17e71e2437
+    metadata:
+      record_count: 120
+  - name: mmfarfar-pos-records
+    kind: audio-records
+    root_alias: ts_asr_farfield
+    relative_path: versions/ja-v1-audit-20261211/records/mmfarfar-pos.jsonl.gz
+    sha256: 67846716350ba6a2da96b7c78e41e397ab419b138b31a078c59d821765f92936
+    metadata:
+      record_count: 120
+  - name: mmfarfar-neg-records
+    kind: audio-records
+    root_alias: ts_asr_farfield
+    relative_path: versions/ja-v1-audit-20261211/records/mmfarfar-neg.jsonl.gz
+    sha256: 8e800957a91252741061722b7223c2c3e981582b0a498e6aeacabec0125169e6
+    metadata:
+      record_count: 120
+  - name: mmfarnear-pos-records
+    kind: audio-records
+    root_alias: ts_asr_farfield
+    relative_path: versions/ja-v1-audit-20261211/records/mmfarnear-pos.jsonl.gz
+    sha256: f82a75d66c61692d26ff35b3acf934facfe5d938311a9248d68c064f2957280f
+    metadata:
+      record_count: 120
+  - name: mmfarnear-neg-records
+    kind: audio-records
+    root_alias: ts_asr_farfield
+    relative_path: versions/ja-v1-audit-20261211/records/mmfarnear-neg.jsonl.gz
+    sha256: 39c8f265fd56954a9a7937f819fcdf57525eae7de0726c437e9a102422af1712
+    metadata:
+      record_count: 120
+  splits:
+    panel-base-pos:
+      artifacts:
+        records:
+        - panel-base-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.3622
+        duration_basis: Mixture duration
+      provenance:
+        description: 'farfield: {"kind": "pos", "schedule": "full", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "pair": "panel-pos", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ja"}'
+    panel-base-neg:
+      artifacts:
+        records:
+        - panel-base-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.3518
+        duration_basis: Mixture duration
+      provenance:
+        description: 'farfield: {"kind": "neg", "k": [1, 2], "duration": [6, 15], "pair": "panel-neg", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ja"}'
+    rirtgt-pos:
+      artifacts:
+        records:
+        - rirtgt-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.3622
+        duration_basis: Mixture duration
+      provenance:
+        description: 'farfield: {"kind": "pos", "schedule": "full", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "rir": {"target": "real"}, "pair": "panel-pos", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ja"}'
+    rirtgt-neg:
+      artifacts:
+        records:
+        - rirtgt-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.3518
+        duration_basis: Mixture duration
+      provenance:
+        description: 'farfield: {"kind": "neg", "k": [1, 2], "duration": [6, 15], "rir": {"target": "real"}, "pair": "panel-neg", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ja"}'
+    rirint-pos:
+      artifacts:
+        records:
+        - rirint-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.3622
+        duration_basis: Mixture duration
+      provenance:
+        description: 'farfield: {"kind": "pos", "schedule": "full", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "rir": {"interferer": "real"}, "pair": "panel-pos", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ja"}'
+    rirint-neg:
+      artifacts:
+        records:
+        - rirint-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.3518
+        duration_basis: Mixture duration
+      provenance:
+        description: 'farfield: {"kind": "neg", "k": [1, 2], "duration": [6, 15], "rir": {"interferer": "real"}, "pair": "panel-neg", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ja"}'
+    rirsame-pos:
+      artifacts:
+        records:
+        - rirsame-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.3622
+        duration_basis: Mixture duration
+      provenance:
+        description: 'farfield: {"kind": "pos", "schedule": "full", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "rir": {"target": "real", "interferer": "real", "share": true}, "pair": "panel-pos", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ja"}'
+    rirsame-neg:
+      artifacts:
+        records:
+        - rirsame-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.3518
+        duration_basis: Mixture duration
+      provenance:
+        description: 'farfield: {"kind": "neg", "k": [1, 2], "duration": [6, 15], "rir": {"target": "real", "interferer": "real", "share": true}, "pair": "panel-neg", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ja"}'
+    rirdiff-pos:
+      artifacts:
+        records:
+        - rirdiff-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.3622
+        duration_basis: Mixture duration
+      provenance:
+        description: 'farfield: {"kind": "pos", "schedule": "full", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "rir": {"target": "real", "interferer": "real"}, "pair": "panel-pos", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ja"}'
+    rirdiff-neg:
+      artifacts:
+        records:
+        - rirdiff-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.3518
+        duration_basis: Mixture duration
+      provenance:
+        description: 'farfield: {"kind": "neg", "k": [1, 2], "duration": [6, 15], "rir": {"target": "real", "interferer": "real"}, "pair": "panel-neg", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ja"}'
+    mmfarfar-pos:
+      artifacts:
+        records:
+        - mmfarfar-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.3622
+        duration_basis: Mixture duration
+      provenance:
+        description: 'farfield: {"kind": "pos", "schedule": "full", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "rir": {"target": "real", "interferer": "real"}, "enroll": "reverb", "enroll_rir_pool": "real", "pair": "panel-pos", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ja"}'
+    mmfarfar-neg:
+      artifacts:
+        records:
+        - mmfarfar-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.3518
+        duration_basis: Mixture duration
+      provenance:
+        description: 'farfield: {"kind": "neg", "k": [1, 2], "duration": [6, 15], "rir": {"target": "real", "interferer": "real"}, "enroll": "reverb", "enroll_rir_pool": "real", "pair": "panel-neg", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ja"}'
+    mmfarnear-pos:
+      artifacts:
+        records:
+        - mmfarnear-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.3622
+        duration_basis: Mixture duration
+      provenance:
+        description: 'farfield: {"kind": "pos", "schedule": "full", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "enroll": "reverb", "enroll_rir_pool": "real", "pair": "panel-pos", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ja"}'
+    mmfarnear-neg:
+      artifacts:
+        records:
+        - mmfarnear-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.3518
+        duration_basis: Mixture duration
+      provenance:
+        description: 'farfield: {"kind": "neg", "k": [1, 2], "duration": [6, 15], "enroll": "reverb", "enroll_rir_pool": "real", "pair": "panel-neg", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ja"}'
+  provenance:
+    status: complete
+    synthetic: full
+    description: ts_asr_farfield ja-v1-20261203 的质检修正版（20261211）：只含下列拆分，未受影响的记录与 ja-v1-20261203（注册修正的拆分与 *-enroll-fix-20261209）逐条相同。受影响的记录用同一随机种子重抽场景，避开质检查出的源数据问题：一个说话人标签下其实是两个人、句子里没有人声、注册和目标句不是同一个声音、缺席样本里的干扰人疑似就是注册人（换了标签）；成对的拆分一起重抽，仍然共用场景。enroll-quiet 的 −25 dB 改在加底噪之后，与干净注册同样的信噪比（原来先降音量再加底噪，约四分之一的注册被底噪盖住）。新记录带 target_segments / target_silence。由 scripts/ts_benchmark/recipe-farfield-ja.yaml（version 换成本版本）加 --exclude 和 --only 生成。只用于评测，不进训练。
+    sources:
+    - common_voice_ja@ja-eval-v1-20261203:dev
+    - common_voice_ja@ja-eval-v1-20261203:test
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_asr_farfield
+  version: ru-v1-audit-20261211
+  languages:
+  - ru
+  tasks:
+  - ts_asr
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: ts_asr_farfield
+    relative_path: versions/ru-v1-audit-20261211/audio-index.jsonl.gz
+    sha256: 13f7cdaf0c9892f5b14d37f0a66f2fbfe6f0ae69d13d5fcaf576cc021b210104
+    metadata:
+      record_count: 3360
+  - name: panel-base-pos-records
+    kind: audio-records
+    root_alias: ts_asr_farfield
+    relative_path: versions/ru-v1-audit-20261211/records/panel-base-pos.jsonl.gz
+    sha256: ec6bbbd7e3a0f8c42af6ce16f3ebab3ce2349c29471f8705f51701a211f28d19
+    metadata:
+      record_count: 120
+  - name: panel-base-neg-records
+    kind: audio-records
+    root_alias: ts_asr_farfield
+    relative_path: versions/ru-v1-audit-20261211/records/panel-base-neg.jsonl.gz
+    sha256: 54093d8c483cf43a3a054d14018d6ad8e15772d70bc5def518ad1c1d1af1dbf4
+    metadata:
+      record_count: 120
+  - name: rirtgt-pos-records
+    kind: audio-records
+    root_alias: ts_asr_farfield
+    relative_path: versions/ru-v1-audit-20261211/records/rirtgt-pos.jsonl.gz
+    sha256: 31337ff72d2193fa764e41b2772f479b3b0e5e2b3f6922d9ece7bf8f76f26e1d
+    metadata:
+      record_count: 120
+  - name: rirtgt-neg-records
+    kind: audio-records
+    root_alias: ts_asr_farfield
+    relative_path: versions/ru-v1-audit-20261211/records/rirtgt-neg.jsonl.gz
+    sha256: 1d7018d8b6f16a47322abcc30994475c919bb925641012145706c39e38d209d7
+    metadata:
+      record_count: 120
+  - name: rirint-pos-records
+    kind: audio-records
+    root_alias: ts_asr_farfield
+    relative_path: versions/ru-v1-audit-20261211/records/rirint-pos.jsonl.gz
+    sha256: 90a3e942f9f9408f08460fb033b8217050ba0b940ac9b04014d945b126be3acd
+    metadata:
+      record_count: 120
+  - name: rirint-neg-records
+    kind: audio-records
+    root_alias: ts_asr_farfield
+    relative_path: versions/ru-v1-audit-20261211/records/rirint-neg.jsonl.gz
+    sha256: d66c7e8ecbd6add476420e2e51b2a5282a2025b55ea35cf09d4543401e8ff2d9
+    metadata:
+      record_count: 120
+  - name: rirsame-pos-records
+    kind: audio-records
+    root_alias: ts_asr_farfield
+    relative_path: versions/ru-v1-audit-20261211/records/rirsame-pos.jsonl.gz
+    sha256: 57b4972d074ea1b3dafd4b9360336a3c7c97142a0a190a07d06a59b5f102f7d3
+    metadata:
+      record_count: 120
+  - name: rirsame-neg-records
+    kind: audio-records
+    root_alias: ts_asr_farfield
+    relative_path: versions/ru-v1-audit-20261211/records/rirsame-neg.jsonl.gz
+    sha256: 9fdc63c6c75e5503d629e1581a43d28c6ed764f5994ac0db41778ac559cd6f33
+    metadata:
+      record_count: 120
+  - name: rirdiff-pos-records
+    kind: audio-records
+    root_alias: ts_asr_farfield
+    relative_path: versions/ru-v1-audit-20261211/records/rirdiff-pos.jsonl.gz
+    sha256: 41e9fbf11f00e3230d97e9885fb7cbd9599f766d2dfb1da0794d03f72b4bc6d1
+    metadata:
+      record_count: 120
+  - name: rirdiff-neg-records
+    kind: audio-records
+    root_alias: ts_asr_farfield
+    relative_path: versions/ru-v1-audit-20261211/records/rirdiff-neg.jsonl.gz
+    sha256: 45f3d8dce66b03746ab9c5e55a9be902f0ce83a8902d4b0dfccd233615d3064e
+    metadata:
+      record_count: 120
+  - name: mmfarfar-pos-records
+    kind: audio-records
+    root_alias: ts_asr_farfield
+    relative_path: versions/ru-v1-audit-20261211/records/mmfarfar-pos.jsonl.gz
+    sha256: baddfdccfc3ad5c23887017bc8ee486e94f2a225c93326617c0aa569fa24a085
+    metadata:
+      record_count: 120
+  - name: mmfarfar-neg-records
+    kind: audio-records
+    root_alias: ts_asr_farfield
+    relative_path: versions/ru-v1-audit-20261211/records/mmfarfar-neg.jsonl.gz
+    sha256: b0a2fb741aa87c8e8558ec28d7fab77b593712b5817f987cdb734e5b2d6a5546
+    metadata:
+      record_count: 120
+  - name: mmfarnear-pos-records
+    kind: audio-records
+    root_alias: ts_asr_farfield
+    relative_path: versions/ru-v1-audit-20261211/records/mmfarnear-pos.jsonl.gz
+    sha256: ead37e234b00d8fe68cb3e6176a2e4d1c02b7f805ecec6785ba189bceb10b986
+    metadata:
+      record_count: 120
+  - name: mmfarnear-neg-records
+    kind: audio-records
+    root_alias: ts_asr_farfield
+    relative_path: versions/ru-v1-audit-20261211/records/mmfarnear-neg.jsonl.gz
+    sha256: fc3f824bc9c6b13e348a36fa47a143ba84e96845bd1822195324e106267d2eb1
+    metadata:
+      record_count: 120
+  splits:
+    panel-base-pos:
+      artifacts:
+        records:
+        - panel-base-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.3669
+        duration_basis: Mixture duration
+      provenance:
+        description: 'farfield: {"kind": "pos", "schedule": "full", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "pair": "panel-pos", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ru"}'
+    panel-base-neg:
+      artifacts:
+        records:
+        - panel-base-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.3523
+        duration_basis: Mixture duration
+      provenance:
+        description: 'farfield: {"kind": "neg", "k": [1, 2], "duration": [6, 15], "pair": "panel-neg", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ru"}'
+    rirtgt-pos:
+      artifacts:
+        records:
+        - rirtgt-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.3669
+        duration_basis: Mixture duration
+      provenance:
+        description: 'farfield: {"kind": "pos", "schedule": "full", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "rir": {"target": "real"}, "pair": "panel-pos", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ru"}'
+    rirtgt-neg:
+      artifacts:
+        records:
+        - rirtgt-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.3523
+        duration_basis: Mixture duration
+      provenance:
+        description: 'farfield: {"kind": "neg", "k": [1, 2], "duration": [6, 15], "rir": {"target": "real"}, "pair": "panel-neg", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ru"}'
+    rirint-pos:
+      artifacts:
+        records:
+        - rirint-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.3669
+        duration_basis: Mixture duration
+      provenance:
+        description: 'farfield: {"kind": "pos", "schedule": "full", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "rir": {"interferer": "real"}, "pair": "panel-pos", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ru"}'
+    rirint-neg:
+      artifacts:
+        records:
+        - rirint-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.3523
+        duration_basis: Mixture duration
+      provenance:
+        description: 'farfield: {"kind": "neg", "k": [1, 2], "duration": [6, 15], "rir": {"interferer": "real"}, "pair": "panel-neg", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ru"}'
+    rirsame-pos:
+      artifacts:
+        records:
+        - rirsame-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.3669
+        duration_basis: Mixture duration
+      provenance:
+        description: 'farfield: {"kind": "pos", "schedule": "full", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "rir": {"target": "real", "interferer": "real", "share": true}, "pair": "panel-pos", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ru"}'
+    rirsame-neg:
+      artifacts:
+        records:
+        - rirsame-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.3523
+        duration_basis: Mixture duration
+      provenance:
+        description: 'farfield: {"kind": "neg", "k": [1, 2], "duration": [6, 15], "rir": {"target": "real", "interferer": "real", "share": true}, "pair": "panel-neg", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ru"}'
+    rirdiff-pos:
+      artifacts:
+        records:
+        - rirdiff-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.3669
+        duration_basis: Mixture duration
+      provenance:
+        description: 'farfield: {"kind": "pos", "schedule": "full", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "rir": {"target": "real", "interferer": "real"}, "pair": "panel-pos", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ru"}'
+    rirdiff-neg:
+      artifacts:
+        records:
+        - rirdiff-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.3523
+        duration_basis: Mixture duration
+      provenance:
+        description: 'farfield: {"kind": "neg", "k": [1, 2], "duration": [6, 15], "rir": {"target": "real", "interferer": "real"}, "pair": "panel-neg", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ru"}'
+    mmfarfar-pos:
+      artifacts:
+        records:
+        - mmfarfar-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.3669
+        duration_basis: Mixture duration
+      provenance:
+        description: 'farfield: {"kind": "pos", "schedule": "full", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "rir": {"target": "real", "interferer": "real"}, "enroll": "reverb", "enroll_rir_pool": "real", "pair": "panel-pos", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ru"}'
+    mmfarfar-neg:
+      artifacts:
+        records:
+        - mmfarfar-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.3523
+        duration_basis: Mixture duration
+      provenance:
+        description: 'farfield: {"kind": "neg", "k": [1, 2], "duration": [6, 15], "rir": {"target": "real", "interferer": "real"}, "enroll": "reverb", "enroll_rir_pool": "real", "pair": "panel-neg", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ru"}'
+    mmfarnear-pos:
+      artifacts:
+        records:
+        - mmfarnear-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.3669
+        duration_basis: Mixture duration
+      provenance:
+        description: 'farfield: {"kind": "pos", "schedule": "full", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "enroll": "reverb", "enroll_rir_pool": "real", "pair": "panel-pos", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ru"}'
+    mmfarnear-neg:
+      artifacts:
+        records:
+        - mmfarnear-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.3523
+        duration_basis: Mixture duration
+      provenance:
+        description: 'farfield: {"kind": "neg", "k": [1, 2], "duration": [6, 15], "enroll": "reverb", "enroll_rir_pool": "real", "pair": "panel-neg", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ru"}'
+  provenance:
+    status: complete
+    synthetic: full
+    description: ts_asr_farfield ru-v1-20261203 的质检修正版（20261211）：只含下列拆分，未受影响的记录与 ru-v1-20261203（注册修正的拆分与 *-enroll-fix-20261209）逐条相同。受影响的记录用同一随机种子重抽场景，避开质检查出的源数据问题：一个说话人标签下其实是两个人、句子里没有人声、注册和目标句不是同一个声音、缺席样本里的干扰人疑似就是注册人（换了标签）；成对的拆分一起重抽，仍然共用场景。enroll-quiet 的 −25 dB 改在加底噪之后，与干净注册同样的信噪比（原来先降音量再加底噪，约四分之一的注册被底噪盖住）。新记录带 target_segments / target_silence。由 scripts/ts_benchmark/recipe-farfield-ru.yaml（version 换成本版本）加 --exclude 和 --only 生成。只用于评测，不进训练。
+    sources:
+    - common_voice_ru@ru-eval-v1-20261203:dev
+    - common_voice_ru@ru-eval-v1-20261203:test
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_asr_farfield
+  version: th-v1-audit-20261211
+  languages:
+  - th
+  tasks:
+  - ts_asr
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: ts_asr_farfield
+    relative_path: versions/th-v1-audit-20261211/audio-index.jsonl.gz
+    sha256: f051d5fb2971f15142e9a9acaab8c2ba8b7a63cd83f583a404ae6b7a03d23edb
+    metadata:
+      record_count: 3360
+  - name: panel-base-pos-records
+    kind: audio-records
+    root_alias: ts_asr_farfield
+    relative_path: versions/th-v1-audit-20261211/records/panel-base-pos.jsonl.gz
+    sha256: c69d27dc77b36d851bb96e71e32c308a1a813f06cd43324d54981dfc61b6d683
+    metadata:
+      record_count: 120
+  - name: panel-base-neg-records
+    kind: audio-records
+    root_alias: ts_asr_farfield
+    relative_path: versions/th-v1-audit-20261211/records/panel-base-neg.jsonl.gz
+    sha256: e7578d6d7e537badc86cf9558e318a48d997d8842af59ac05a308893cd1a50cb
+    metadata:
+      record_count: 120
+  - name: rirtgt-pos-records
+    kind: audio-records
+    root_alias: ts_asr_farfield
+    relative_path: versions/th-v1-audit-20261211/records/rirtgt-pos.jsonl.gz
+    sha256: 1235c15683324237be9d07b4c9bb43dc389eb4881ddd961db143457408d142ca
+    metadata:
+      record_count: 120
+  - name: rirtgt-neg-records
+    kind: audio-records
+    root_alias: ts_asr_farfield
+    relative_path: versions/th-v1-audit-20261211/records/rirtgt-neg.jsonl.gz
+    sha256: a63bd51b3c7f94b41e4628c6717801f1b8ec25b353832d9fd21b5b8036dc9439
+    metadata:
+      record_count: 120
+  - name: rirint-pos-records
+    kind: audio-records
+    root_alias: ts_asr_farfield
+    relative_path: versions/th-v1-audit-20261211/records/rirint-pos.jsonl.gz
+    sha256: 5ad99cdfca2b2ea0c7a8555905e98aa1d6d371df4a45d428731e551309050827
+    metadata:
+      record_count: 120
+  - name: rirint-neg-records
+    kind: audio-records
+    root_alias: ts_asr_farfield
+    relative_path: versions/th-v1-audit-20261211/records/rirint-neg.jsonl.gz
+    sha256: bd008254d80e78e0156dddcf0b11637c91d6c032bbc359881b0850e9464a6891
+    metadata:
+      record_count: 120
+  - name: rirsame-pos-records
+    kind: audio-records
+    root_alias: ts_asr_farfield
+    relative_path: versions/th-v1-audit-20261211/records/rirsame-pos.jsonl.gz
+    sha256: 4d4751c73963469e727fd539813393bba51c7f73801b1c02ada6415b27e8f5d7
+    metadata:
+      record_count: 120
+  - name: rirsame-neg-records
+    kind: audio-records
+    root_alias: ts_asr_farfield
+    relative_path: versions/th-v1-audit-20261211/records/rirsame-neg.jsonl.gz
+    sha256: 6fa826bea695f110b48e7912166ed42f8a16b21cedb9b192bce71d5f8989e4b0
+    metadata:
+      record_count: 120
+  - name: rirdiff-pos-records
+    kind: audio-records
+    root_alias: ts_asr_farfield
+    relative_path: versions/th-v1-audit-20261211/records/rirdiff-pos.jsonl.gz
+    sha256: 00b980b1a72c7fd17ec797f8ef0b4ec6256b176f57c0cd4224d702a20356ce17
+    metadata:
+      record_count: 120
+  - name: rirdiff-neg-records
+    kind: audio-records
+    root_alias: ts_asr_farfield
+    relative_path: versions/th-v1-audit-20261211/records/rirdiff-neg.jsonl.gz
+    sha256: 247617ec243ec1c66c2412d4b1e06694bbe7cf758332eef6bbd5ee3f94b4b14a
+    metadata:
+      record_count: 120
+  - name: mmfarfar-pos-records
+    kind: audio-records
+    root_alias: ts_asr_farfield
+    relative_path: versions/th-v1-audit-20261211/records/mmfarfar-pos.jsonl.gz
+    sha256: f70d733a138bebe6160216fd9e546fb49ad5215dbe7cffef4b6aa2340827a7a2
+    metadata:
+      record_count: 120
+  - name: mmfarfar-neg-records
+    kind: audio-records
+    root_alias: ts_asr_farfield
+    relative_path: versions/th-v1-audit-20261211/records/mmfarfar-neg.jsonl.gz
+    sha256: ce7838c3aa95007366fba94d1f29303c7e1dfeb4e44ba460822ee3101efc97e2
+    metadata:
+      record_count: 120
+  - name: mmfarnear-pos-records
+    kind: audio-records
+    root_alias: ts_asr_farfield
+    relative_path: versions/th-v1-audit-20261211/records/mmfarnear-pos.jsonl.gz
+    sha256: 072dac56f32af52b14f0626a48e1a3c9ce2be0b9f50e61a2b8a5c8facc1d767c
+    metadata:
+      record_count: 120
+  - name: mmfarnear-neg-records
+    kind: audio-records
+    root_alias: ts_asr_farfield
+    relative_path: versions/th-v1-audit-20261211/records/mmfarnear-neg.jsonl.gz
+    sha256: c485f11005a581a7be9dfa8febd8d29bb2c9cdf5229fd01b2f7af5fe8b3edd3f
+    metadata:
+      record_count: 120
+  splits:
+    panel-base-pos:
+      artifacts:
+        records:
+        - panel-base-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.3636
+        duration_basis: Mixture duration
+      provenance:
+        description: 'farfield: {"kind": "pos", "schedule": "full", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "pair": "panel-pos", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "th"}'
+    panel-base-neg:
+      artifacts:
+        records:
+        - panel-base-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.3523
+        duration_basis: Mixture duration
+      provenance:
+        description: 'farfield: {"kind": "neg", "k": [1, 2], "duration": [6, 15], "pair": "panel-neg", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "th"}'
+    rirtgt-pos:
+      artifacts:
+        records:
+        - rirtgt-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.3636
+        duration_basis: Mixture duration
+      provenance:
+        description: 'farfield: {"kind": "pos", "schedule": "full", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "rir": {"target": "real"}, "pair": "panel-pos", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "th"}'
+    rirtgt-neg:
+      artifacts:
+        records:
+        - rirtgt-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.3523
+        duration_basis: Mixture duration
+      provenance:
+        description: 'farfield: {"kind": "neg", "k": [1, 2], "duration": [6, 15], "rir": {"target": "real"}, "pair": "panel-neg", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "th"}'
+    rirint-pos:
+      artifacts:
+        records:
+        - rirint-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.3636
+        duration_basis: Mixture duration
+      provenance:
+        description: 'farfield: {"kind": "pos", "schedule": "full", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "rir": {"interferer": "real"}, "pair": "panel-pos", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "th"}'
+    rirint-neg:
+      artifacts:
+        records:
+        - rirint-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.3523
+        duration_basis: Mixture duration
+      provenance:
+        description: 'farfield: {"kind": "neg", "k": [1, 2], "duration": [6, 15], "rir": {"interferer": "real"}, "pair": "panel-neg", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "th"}'
+    rirsame-pos:
+      artifacts:
+        records:
+        - rirsame-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.3636
+        duration_basis: Mixture duration
+      provenance:
+        description: 'farfield: {"kind": "pos", "schedule": "full", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "rir": {"target": "real", "interferer": "real", "share": true}, "pair": "panel-pos", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "th"}'
+    rirsame-neg:
+      artifacts:
+        records:
+        - rirsame-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.3523
+        duration_basis: Mixture duration
+      provenance:
+        description: 'farfield: {"kind": "neg", "k": [1, 2], "duration": [6, 15], "rir": {"target": "real", "interferer": "real", "share": true}, "pair": "panel-neg", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "th"}'
+    rirdiff-pos:
+      artifacts:
+        records:
+        - rirdiff-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.3636
+        duration_basis: Mixture duration
+      provenance:
+        description: 'farfield: {"kind": "pos", "schedule": "full", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "rir": {"target": "real", "interferer": "real"}, "pair": "panel-pos", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "th"}'
+    rirdiff-neg:
+      artifacts:
+        records:
+        - rirdiff-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.3523
+        duration_basis: Mixture duration
+      provenance:
+        description: 'farfield: {"kind": "neg", "k": [1, 2], "duration": [6, 15], "rir": {"target": "real", "interferer": "real"}, "pair": "panel-neg", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "th"}'
+    mmfarfar-pos:
+      artifacts:
+        records:
+        - mmfarfar-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.3636
+        duration_basis: Mixture duration
+      provenance:
+        description: 'farfield: {"kind": "pos", "schedule": "full", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "rir": {"target": "real", "interferer": "real"}, "enroll": "reverb", "enroll_rir_pool": "real", "pair": "panel-pos", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "th"}'
+    mmfarfar-neg:
+      artifacts:
+        records:
+        - mmfarfar-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.3523
+        duration_basis: Mixture duration
+      provenance:
+        description: 'farfield: {"kind": "neg", "k": [1, 2], "duration": [6, 15], "rir": {"target": "real", "interferer": "real"}, "enroll": "reverb", "enroll_rir_pool": "real", "pair": "panel-neg", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "th"}'
+    mmfarnear-pos:
+      artifacts:
+        records:
+        - mmfarnear-pos-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.3636
+        duration_basis: Mixture duration
+      provenance:
+        description: 'farfield: {"kind": "pos", "schedule": "full", "k": [1, 2], "duration": [6, 15], "sir_db": [-3, 3], "enroll": "reverb", "enroll_rir_pool": "real", "pair": "panel-pos", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "th"}'
+    mmfarnear-neg:
+      artifacts:
+        records:
+        - mmfarnear-neg-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 120
+        duration_hours: 0.3523
+        duration_basis: Mixture duration
+      provenance:
+        description: 'farfield: {"kind": "neg", "k": [1, 2], "duration": [6, 15], "enroll": "reverb", "enroll_rir_pool": "real", "pair": "panel-neg", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "th"}'
+  provenance:
+    status: complete
+    synthetic: full
+    description: ts_asr_farfield th-v1-20261203 的质检修正版（20261211）：只含下列拆分，未受影响的记录与 th-v1-20261203（注册修正的拆分与 *-enroll-fix-20261209）逐条相同。受影响的记录用同一随机种子重抽场景，避开质检查出的源数据问题：一个说话人标签下其实是两个人、句子里没有人声、注册和目标句不是同一个声音、缺席样本里的干扰人疑似就是注册人（换了标签）；成对的拆分一起重抽，仍然共用场景。enroll-quiet 的 −25 dB 改在加底噪之后，与干净注册同样的信噪比（原来先降音量再加底噪，约四分之一的注册被底噪盖住）。新记录带 target_segments / target_silence。由 scripts/ts_benchmark/recipe-farfield-th.yaml（version 换成本版本）加 --exclude 和 --only 生成。只用于评测，不进训练。
+    sources:
+    - common_voice_th@th-eval-v1-20261203:dev
+    - common_voice_th@th-eval-v1-20261203:test

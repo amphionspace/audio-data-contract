@@ -1,6 +1,6 @@
 # 数据总览
 
-当前登记 **377 个数据集**；另有 **33 个下载来源声明**和 **1 个训练混合配方**。登记不代表本机文件已齐备。
+当前登记 **379 个数据集**；另有 **33 个下载来源声明**和 **1 个训练混合配方**。登记不代表本机文件已齐备。
 
 时长取单个版本的最大值，不跨版本相加；≈ 为参考表或估算值，— 为暂无完整时长。各版本的时长、说明、COS 地址和质量证据见[版本明细](data-versions.md)。
 
@@ -78,17 +78,18 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [msp_podcast_ser](data-versions.md#msp_podcast_ser) | en | 语音情感识别 | — | 英文播客情感识别评测（MSP-Podcast） | 快照 20260914、`备份桶:audio-data-contract/datasets/msp_podcast_ser/` |
 | [nonverbaltts](data-versions.md#nonverbaltts) | en | 语音合成 | 17.6 | — | 没有 |
 | [notsofar](data-versions.md#notsofar) | en | 语音识别、连续语音分离、diarization、重叠语音检测、带说话人标注的语音识别、说话人分段与归属 | ≈200.0 | 微软英文远场会议，真实录制与模拟（NOTSOFAR） | 快照 20260914、`备份桶:audio-data-contract/datasets/notsofar/`、`备份桶:audio-data-contract/datasets/notsofar_sdm/` |
-| [nptel2020](data-versions.md#nptel2020) | en | 语音识别 | 13,358.3 | NPTEL2020 印度英语讲课的双引擎伪标签 | 没有 |
+| [nptel2020](data-versions.md#nptel2020) | en | 语音识别 | 13,358.3 | NPTEL2020 印度英语讲课的双引擎核对标签 | 没有 |
 | [open_clinical_conversations](data-versions.md#open_clinical_conversations) | en | 语音识别 | 51.9 | 英文模拟问诊录音合集（含 OSCE 272 场） | 没有 |
 | [open_yap](data-versions.md#open_yap) | en | 语音识别、带说话人标注的语音识别 | 8.9 | 熟人之间的英文双声道自然对话样本（Open Yap 1K） | 没有 |
 | [perit_duplex_support](data-versions.md#perit_duplex_support) | en | 语音识别、带说话人标注的语音识别 | 5.1 | 英语客服角色扮演对话双声道（Perit） | 没有 |
 | [podcast_fillers](data-versions.md#podcast_fillers) | en | 语音识别、带说话人标注的语音识别 | 145.2 | 英语播客整集（PodcastFillers 音频） | 没有 |
 | [primock57](data-versions.md#primock57) | en | 语音识别、带说话人标注的语音识别 | 8.6 | 英文全科医生模拟问诊分轨录音（PriMock57） | 没有 |
 | [sbcsae](data-versions.md#sbcsae) | en | 语音识别、带说话人标注的语音识别 | 23.3 | 美式英语自然口语对话（SBCSAE） | 没有 |
-| [seamless_interaction](data-versions.md#seamless_interaction) | en | 语音识别、带说话人标注的语音识别、说话人分段与归属 | 250.8 | 面对面双人对话音视频 dev/test（Seamless） | 没有 |
+| [seamless_interaction](data-versions.md#seamless_interaction) | en | 语音识别、full_duplex_dialogue、带说话人标注的语音识别、说话人分段与归属 | 7,831.5 | 面对面双人对话音视频 dev/test（Seamless） | 没有 |
 | [singapore_english](data-versions.md#singapore_english) | en | 语音识别 | 3.9 | 新加坡口音英语（Hugging Face 来源） | 快照 20260914、`备份桶:audio-data-contract/datasets/singapore_english/` |
 | [singaporean](data-versions.md#singaporean) | en | 语音识别 | ≈0.2 | 新加坡口音英语小样本 | 快照 20260914、`备份桶:audio-data-contract/datasets/singaporean/` |
 | [slr162_noisy_conversation](data-versions.md#slr162_noisy_conversation) | en | 语音识别、带说话人标注的语音识别、说话人分段与归属 | 1.0 | 约 1 小时多人嘈杂环境英语对话（OpenSLR 162） | 没有 |
+| [slurp](data-versions.md#slurp) | en | 语音识别 | 57.4 | 英语智能家居口令真人录音（SLURP） | 没有 |
 | [spgispeech](data-versions.md#spgispeech) | en | 语音识别 | — | SPGISpeech 1.0 开发集（dev 三分之一） | 没有 |
 | [spgispeech2](data-versions.md#spgispeech2) | en | 语音识别、带说话人标注的语音识别 | 3,649.2 | 财报电话会议多说话人英语（SPGISpeech 2.0） | 部分版本：`备份桶:audio-data-contract/datasets/spgispeech2/` |
 | [tal100_en](data-versions.md#tal100_en) | en | 语音识别 | 4.8 | TAL 英语语音识别数据 | 快照 20260914、`备份桶:audio-data-contract/datasets/tal100_en/` |
@@ -252,6 +253,7 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [emilia2_mix](data-versions.md#emilia2_mix) | en、zh | 目标说话人语音识别 | 35,744.6 | Emilia2 长音频合成的 2/3 人目标说话人混合 | 部分版本：`备份桶:audio-data-contract/datasets/emilia2-mix/`、`备份桶:audio-data-contract/datasets/emilia2_mix/` |
 | [emilia2_short](data-versions.md#emilia2_short) | en、zh | 语音识别 | 5,102.9 | A 线英文合成对话（Emilia2 短句拼接） | 部分版本：`备份桶:audio-data-contract/datasets/emilia2_short/` |
 | [emilia_yodas](data-versions.md#emilia_yodas) | de、en、fr、ja、ko、zh | 语音识别、语音合成 | 113,820.6 | 日语普通识别训练 v1（清洗 + 热词） | 部分版本：`TTS 桶:Emilia-YODAS/`（原始数据） |
+| [emiliaduplex_compact](data-versions.md#emiliaduplex_compact) | de、en、es、fr、it、ja、ko、pt、ru、zh | full_duplex_dialogue | 64,784.2 | 合成全双工对话用户音轨（EmiliaDuplex） | 没有 |
 | [eval_overlap](data-versions.md#eval_overlap) | ar、en、es、ja、pt、zh | 语音识别 | — | 评测隔离名单（标出不删）：英文榜单 | 没有 |
 | [farfield_speech_noise_1spk](data-versions.md#farfield_speech_noise_1spk) | en、zh | noise | 32.7 | 1–3 人远场人声噪声（Emilia 干声加混响） | `备份桶:audio-data-contract/datasets/` 下 3 个目录 |
 | [flexivoice](data-versions.md#flexivoice) | en、ja、ko、zh | 语音合成 | 9,752.2 | — | `备份桶:audio-data-contract/DATA-TTS-UNIFIED/datasets/flexivoice/` |
@@ -291,7 +293,7 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [ts_asr_hotwords](data-versions.md#ts_asr_hotwords) | ar、en、es、id、ja、ko、pt、ru、th、zh | 目标说话人语音识别 | — | — | 部分版本：`备份桶:audio-data-contract/datasets/ts_asr_hotwords/` |
 | [ts_asr_nearshort](data-versions.md#ts_asr_nearshort) | en、zh | 目标说话人语音识别 | 2.5 | 目标说话人评测：他人只说一句约 1 秒短话 | `备份桶:audio-data-contract/datasets/ts_asr_nearshort/` |
 | [ts_asr_noise](data-versions.md#ts_asr_noise) | ar、en、es、id、ja、ko、pt、ru、th、zh | 目标说话人语音识别 | 5.9 | 目标说话人评测：噪声与背景人声 | `备份桶:audio-data-contract/datasets/ts_asr_noise/` |
-| [ts_asr_real](data-versions.md#ts_asr_real) | en、zh | 目标说话人语音识别 | 96.5 | 真实会议对话的目标说话人评测集 | 部分版本：`备份桶:audio-data-contract/datasets/ts_asr_real/` |
+| [ts_asr_real](data-versions.md#ts_asr_real) | en、zh | 语音识别、目标说话人语音识别 | 96.5 | 真实会议对话的目标说话人评测集 | 部分版本：`备份桶:audio-data-contract/datasets/ts_asr_real/` |
 | [ts_asr_shortseg](data-versions.md#ts_asr_shortseg) | ar、en、es、id、ja、ko、pt、ru、th、zh | 目标说话人语音识别 | 0.8 | 目标说话人评测：他人说话的 1–6 秒短片段 | `备份桶:audio-data-contract/datasets/ts_asr_shortseg/` |
 | [ts_asr_singing](data-versions.md#ts_asr_singing) | ar、en、es、id、ja、ko、pt、ru、th、zh | 目标说话人语音识别 | 0.3 | 目标说话人评测：歌声干扰 | `备份桶:audio-data-contract/datasets/ts_asr_singing/` |
 | [ts_hw_test](data-versions.md#ts_hw_test) | en、zh | 目标说话人语音识别 | 7.7 | 目标说话人加热词评测（LibriSpeech 风格） | 快照 20260914 |
@@ -353,7 +355,7 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [fleurs_pt](data-versions.md#fleurs_pt) | pt | 语音识别、热词增强语音识别 | 14.7 | FLEURS 巴西葡语朗读 | 部分版本：`备份桶:audio-data-contract/datasets/fleurs_pt/` |
 | [fleurs_ru](data-versions.md#fleurs_ru) | ru | 语音识别 | 11.6 | 多语朗读俄语部分（FLEURS） | 部分版本：快照 20260914、`备份桶:audio-data-contract/datasets/fleurs_ru/` |
 | [fleurs_th](data-versions.md#fleurs_th) | th | 语音识别 | 13.3 | FLEURS 泰语朗读 | 没有 |
-| [fsd50k](data-versions.md#fsd50k) | und | noise、sound_event | 108.6 | 200 类声音事件（FSD50K） | `备份桶:audio-data-contract/datasets/noise_open/` |
+| [fsd50k](data-versions.md#fsd50k) | und | noise、sound_event | 108.6 | 200 类声音事件（FSD50K）：单一主事件训练子集 | 部分版本：`备份桶:audio-data-contract/datasets/noise_open/` |
 | [galgame](data-versions.md#galgame) | ja | 语音合成 | 10,173.7 | 日语视觉小说配音，TTS 用 | `备份桶:audio-data-contract/DATA-TTS-UNIFIED/datasets/galgame/`、`TTS 桶:Galgame-VisualNovel-Reupload/`（原始数据） |
 | [gigaspeech2_id](data-versions.md#gigaspeech2_id) | id | 语音识别、热词增强语音识别 | 1,980.1 | GigaSpeech 2 印尼语 test | 部分版本：快照 20260914、`备份桶:audio-data-contract/datasets/gigaspeech2_id/`、`备份桶:audio-data-contract/datasets/gigaspeech2_id_hotwords/` |
 | [gigaspeech2_th](data-versions.md#gigaspeech2_th) | th | 语音识别 | 3,411.6 | GigaSpeech 2 泰语 dev/test | 没有 |

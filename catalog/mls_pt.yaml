@@ -30,6 +30,8 @@
           count: 37533
           duration_hours: 160.9632
           duration_basis: sum of segments.txt end minus start inside the archive; archive md5 matches the official MLS md5 list
+        provenance:
+          allowed_uses: [train]
       dev:
         artifacts:
           source_archive:
@@ -38,6 +40,8 @@
           count: 826
           duration_hours: 3.6443
           duration_basis: sum of segments.txt end minus start inside the archive; archive md5 matches the official MLS md5 list
+        provenance:
+          allowed_uses: [model_selection]
       test:
         artifacts:
           source_archive:
@@ -46,7 +50,15 @@
           count: 871
           duration_hours: 3.7382
           duration_basis: sum of segments.txt end minus start inside the archive; archive md5 matches the official MLS md5 list
+        provenance:
+          allowed_uses: [model_selection, external_evaluation]
     provenance:
+      # 来源声明：LibriVox 有声书真人录音；文本是书的原文，由发布方用 ASR 对齐切句、按匹配度挑选，不是逐句人工转写，
+      # 从严写 machine。说话人编号来自发布方。本方没人听审。用途按官方划分：train 可训练，dev 选模，test 选模和对外评测。
+      audio_construction: real_recording
+      text_source: machine
+      speaker_source: corpus_labels
+      listening: {status: none}
       summary: MLS 葡语有声书朗读
       source: OpenSLR
       source_id: SLR94

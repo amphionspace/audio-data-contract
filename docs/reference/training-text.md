@@ -1,10 +1,10 @@
-# 训练文本规范（终版 v6）
+# 训练文本规范（终版 v7）
 
 适用于 open-audio-llm 训练用的中文、英文和西语训练文本（中英最早按交付配方 v7set34 建，西语见[西语（es-v1）](#西语es-v1)，阿拉伯语见[阿拉伯语（ar-v1）](#阿拉伯语ar-v1)）。各轮文本修正都按这份规范执行，并合进同一个终版。训练时每个来源只用它的终版，范围见[使用范围](#使用范围)。
 
-- **终版版本名**：v1 是 `<配方原来用的版本>-final-v1-20261120`，登记在 `catalog/text_final_v1.yaml`，生成脚本是 `scripts/text_final/build.py`。v2（2026-11-23）是 `<配方原来用的版本>-final-v2-20261123`，在 v1 上加规则 7（空格），另含没有 v1 的朗读语料，登记在 `catalog/text_final_v2.yaml`，生成脚本是 `scripts/text_final/build_v2.py`，见[终版 v2](#终版-v2)。规则改不到的来源不建 v2，v1 仍是终版；建了 v2 的 v1 写 `superseded_by` 指向 v2。v3（2026-11-24）是 `<配方原来用的版本>-final-v3-20261124`，在 v2 上加规则 8（拉丁文括注），目前只有 `fleurs_zh`，登记在 `catalog/text_final_v3.yaml`，生成脚本是 `scripts/text_final/build_v3.py`，见[终版 v3](#终版-v3)。v4（2026-11-27）是 `<配方原来用的版本>-final-v4-20261127`，在各来源最新终版上加规则 9（数字写成阿拉伯数字），登记在 `catalog/text_final_v4.yaml`，生成脚本是 `scripts/text_final/build_v4.py`，见[终版 v4](#终版-v4)。v5（2026-12-01）是 `<配方原来用的版本>-final-v5-20261201`，在 v4 上把规则 4 改用 zhen-fix-en-v2，只有 `wenetspeech_clean`，登记在 `catalog/text_final_v5.yaml`，生成脚本是 `scripts/text_final/build_v5.py`，见[终版 v5](#终版-v5)。v6（2026-12-01）是 `<配方原来用的版本>-final-v6-20261201`，在 v5 上把规则 4 改用 zhen-fix-en-v3，只有 `wenetspeech_clean`，登记在 `catalog/text_final_v6.yaml`，生成脚本是 `scripts/text_final/build_v6.py`，见[终版 v6](#终版-v6)。**查终版时按 `superseded_by` 跳到最后一个版本。**
+- **终版版本名**：v1 是 `<配方原来用的版本>-final-v1-20261120`，登记在 `catalog/text_final_v1.yaml`，生成脚本是 `scripts/text_final/build.py`。v2（2026-11-23）是 `<配方原来用的版本>-final-v2-20261123`，在 v1 上加规则 7（空格），另含没有 v1 的朗读语料，登记在 `catalog/text_final_v2.yaml`，生成脚本是 `scripts/text_final/build_v2.py`，见[终版 v2](#终版-v2)。规则改不到的来源不建 v2，v1 仍是终版；建了 v2 的 v1 写 `superseded_by` 指向 v2。v3（2026-11-24）是 `<配方原来用的版本>-final-v3-20261124`，在 v2 上加规则 8（拉丁文括注），目前只有 `fleurs_zh`，登记在 `catalog/text_final_v3.yaml`，生成脚本是 `scripts/text_final/build_v3.py`，见[终版 v3](#终版-v3)。v4（2026-11-27）是 `<配方原来用的版本>-final-v4-20261127`，在各来源最新终版上加规则 9（数字写成阿拉伯数字），登记在 `catalog/text_final_v4.yaml`，生成脚本是 `scripts/text_final/build_v4.py`，见[终版 v4](#终版-v4)。v5（2026-12-01）是 `<配方原来用的版本>-final-v5-20261201`，在 v4 上把规则 4 改用 zhen-fix-en-v2，只有 `wenetspeech_clean`，登记在 `catalog/text_final_v5.yaml`，生成脚本是 `scripts/text_final/build_v5.py`，见[终版 v5](#终版-v5)。v6（2026-12-01）是 `<配方原来用的版本>-final-v6-20261201`，在 v5 上把规则 4 改用 zhen-fix-en-v3，只有 `wenetspeech_clean`，登记在 `catalog/text_final_v6.yaml`，生成脚本是 `scripts/text_final/build_v6.py`，见[终版 v6](#终版-v6)。v7（2026-12-14）是 `<配方原来用的版本>-final-v7-20261214`，在 v6 上加规则 10（复核队列改写），只有 `wenetspeech_clean`，登记在 `catalog/text_final_v7.yaml`，生成脚本是 `scripts/text_final/build_v7.py`，见[终版 v7](#终版-v7)。**查终版时按 `superseded_by` 跳到最后一个版本。**
 - **做法**：从每个来源已登记的修正版本里最深的那个出发，再把下表中适用的规则补齐。规则没有改动的文本文件和录音、音频都引用原文件，不复制。
-- **以后增加规则**：先把规则写进本文，再在当前终版上补做新规则，建下一版（`-final-v7-<日期>`），并在上一版的登记里写 `superseded_by`。不要在终版上再派生一层修正后缀。
+- **以后增加规则**：先把规则写进本文，再在当前终版上补做新规则，建下一版（`-final-v8-<日期>`），并在上一版的登记里写 `superseded_by`。不要在终版上再派生一层修正后缀。
 - **切换到终版时检查记录名单**：大多数来源的记录 ID 是 `<split>:<id>`，与版本无关，`include_records` / `exclude_records` 名单可以照搬。从 Lhotse cut 构建的来源（如 `wenetspeech_clean`）的记录 ID 是 `<dataset_id>@<版本>:<split>:<id>`，带版本号；按旧版本写的名单在终版上一条也匹配不上，会报 `Empty source`。这类名单要把前缀换成终版版本号。只做 dry-run 发现不了这个问题，要真正加载才会报错。v7set34 的名单都不带版本号，不受影响。
 
 ## 规则
@@ -20,6 +20,7 @@
 | 7 | 空格（中英规范规则 5）：英文词之间留一个空格，汉字之间、汉字和英文之间都不加空格 | 含汉字的全部文本 | v2（`build_v2.py` 的 `rule5`）：连续空白压成一个空格；紧挨汉字、假名或全角符号一侧的空格删掉；两侧都是英文、数字或半角符号的空格保留。只处理含汉字的文本，纯英文句子不动。v2 对全部训练划分执行（含 v7set34 以外的划分），同时补做规则 5 |
 | 8 | 中文文本里的拉丁文括注（括号里有拉丁字母、没有汉字，如“孙德尔本斯（Sundarbans）”）：朗读人没读的整段删掉，读了的只去括号、保留内容（再按规则 7 处理空格） | FLEURS 中文训练集 | v3（`build_v3.py`）：每条录音逐处判断，whisper-large-v3（语种 zh）写出括注里的字母，或 whisper 和 Qwen3-ASR-1.7B 都在括注处多出一段音译汉字，算读了；两个 ASR 写出的括注逐处人工复核。Qwen3-ASR 单独写出括注不算证据，它会复现 FLEURS 的括注写法。issue #299 |
 | 9 | 数字写成阿拉伯数字（中英规范规则 3 扩展到全部数字；只改数字，其他字不动）：10 及以上的数、逐位读的数字串（年份、电话、证件号、车牌）、挨着字母的数字（5G、A4、H265）、小数、百分数（50%）、日期里的月和日、钟点改成阿拉伯数字；一位数的计数和序数（三个人、第一次）、概数（三四个、十几个）、分数、星期和农历、固定词和成语（一下、十分、千万、五四运动、三点一线、十三香）、约定写汉字的专名（春风十里、降龙十八掌、十八大、十八届三中全会、十二指肠、十里堡）、说一个字怎么写的（数字一百的百）保留汉字 | 含汉字的全部训练文本 | v4（`build_v4.py`，规则 `scripts/text_final/zh_numbers.py`，zh-num-v1）。参照 GB/T 15835-2011；同一行的场景文本和上下文纠偏标签（`labels.context_correction`）跟着改，热词表的词各自转换（原样出现在 target 里的不动）。评测参考文本不改写，打分时两边统一，见[终版 v4](#终版-v4) |
+| 10 | 复核队列改写：清洗时两个识别引擎一致、但和原标注不同的句子，只差开头结尾多出或少了的字、增删的虚词或语气词，且另外两个识别引擎都更接近候选的，改成候选；只差同音字的位置保留原标注的字（她/他、地/的）；句中换字、增减实词、数字、重复字词不改 | WenetSpeech 训练集 | v7（`build_v7.py`）：改写来自 `wenetspeech_clean@clean-v3-triage-v1-20261214`（amphiondata `triage`，规则 content-triage-v3）；改写后的文本按规则 1 用标点学生模型重新加书面化标点，再做规则 5、7、9；终版文本已被规则 3、4 改过的行不改 |
 
 中英写法的细则和评测口径见 [zh-en-transcription.md](zh-en-transcription.md)。
 
@@ -256,10 +257,22 @@ open-audio-llm A 线（英文榜单版，open-audio-llm PR #174）用的新英�
 - **抽查**（文本层面，随机 40 条）：大多和上下文或 whisper 吻合（Switch、case、Zoom、Wind 的数据显示）；明显不对的 1–2 条，拿不准的约 5 条（混蛋→bug、也是→yes），和听审估计一致。
 - **逐条记录**：`zhen_fix_patches`（v6 版本目录 `evidence/patches.jsonl`）在 v5 的字段之外加 v2 的处理和原因；改动的行在 `custom.zhen_fix` 存 v5 原文，`rules` 是 `zhen-fix-en-v3`。
 
+## 终版 v7
+
+2026-12-14 起。只有 `wenetspeech_clean@train-punc-v1-20261102-final-v7-20261214`，在 v6 上写入 WenetSpeech 清洗复核队列的改写（规则 10）。运行目录 `/workspace/workspace/mingdong/data/amphiondata/cleaning-audio-judge-20261212`（README “全量结果（12-14）”一节，终版的步骤在 `final-v7/`）。
+
+- **为什么改**：WenetSpeech 清洗时，两个识别引擎一致、但和原标注不同的 121.7 万条没有自动改写，留给人工，一直没人听过，原标注一直进训练。amphiondata `triage` 按规则分流：只差开头结尾的字、虚词、语气词，且另外两个识别引擎（paraformer-zh、SenseVoiceSmall）都更接近候选的改成候选，只差同音字或标点的保留原标注，其余仍留给人工。规则在 2,500 条试点上定：人工听过的改写 7 条里 6 条对、1 条两份都不对；人判原标注对的 6 条都没有改。
+- **写进终版**：改写后的文本去掉标点，按规则 1 交给标点学生模型（punc-student-v1）重新加书面化标点，提示用当初给这一句加标点时的 Qwen3-ASR 转写；再做规则 5、7、9。终版 v6 文本已被规则 3（说字写法）、4（英文写回）改过的行不改，以免把这些修正改回去。
+- **结果**：triage 版本的 429,892 条改写里，420,898 条在终版里（其余 8,994 条已被规则 3、6 去掉），改 420,818 条。跳过的：v6 文本已被规则 3、4 改过的 6 条（4 条英文写回，2 条数字写法），数字写法和 v6 不同的 74 条（规则 9 依赖上下文，例如“一七十多岁”改写成“一个70多岁”）。标点学生保留原文的 420,662 条，改了字、按字对齐搬回标点的 230 条。
+- **改动的样子**：补“儿”（事→事儿、这→这儿）、语气词（呢、啊、呃）、开头结尾截进来的字（“回来非把少爷气死不可。”）、虚词（万里挑→万里挑一）。同音字一律保留原标注的字，所以她/他、地/的不会被改。
+- **核对**：和 v6 逐条比对，记录条数（14,480,879）、顺序、id 和其余字段都相同，只有这 420,818 条的 text 变了。
+- **评测隔离**：1,323 条与评测参考同句，和 v6 条数相同；25 条进、25 条出，都是本版改写的行（如“无论发生什么事。”改成“……事儿。”后同句，“不知道发生了什么事。”改成“……事儿。”后不再同句）。名单见 `train_exclude_records`。
+- **逐条记录**：`triage_patches`（v7 版本目录 `evidence/patches.jsonl`）；改动的行在 `custom.content_triage` 存 v6 原文。
+
 ## 使用范围
 
 - **open-audio-llm 的所有训练任务都用终版**（2026-11-21 起）：有 `-final-v1-20261120` 版本的来源用它；规则对它没有改动的来源不另建版本，下表列出的原版本就是终版。已经训完的实验按历史保留，不改。
-- **终版登记在多个文件里**：中英 v1 `catalog/text_final_v1.yaml`、v2 `catalog/text_final_v2.yaml`、v3 `catalog/text_final_v3.yaml`、v4 `catalog/text_final_v4.yaml`、v5 `catalog/text_final_v5.yaml`、v6 `catalog/text_final_v6.yaml`，西语 `catalog/text_final_v1_es.yaml`。按登记查终版的脚本要读全部 `catalog/text_final_v*.yaml`，并按 `superseded_by` 跳到最后一个版本；只读一个文件会漏掉 v2–v6 或西语。
+- **终版登记在多个文件里**：中英 v1 `catalog/text_final_v1.yaml`、v2 `catalog/text_final_v2.yaml`、v3 `catalog/text_final_v3.yaml`、v4 `catalog/text_final_v4.yaml`、v5 `catalog/text_final_v5.yaml`、v6 `catalog/text_final_v6.yaml`、v7 `catalog/text_final_v7.yaml`，西语 `catalog/text_final_v1_es.yaml`。按登记查终版的脚本要读全部 `catalog/text_final_v*.yaml`，并按 `superseded_by` 跳到最后一个版本；只读一个文件会漏掉 v2–v7 或西语。
 - **icefall 暂不切换**：等下一次从头预训练，再按 icefall 的无标点写法另建 `<数据集>@icefall-20260908-final-v1-20261120`（只补改动字词的修正，评测条目一并登记）。
 - 切换时注意带版本号的记录名单，见上文"切换到终版时检查记录名单"。
 - **按记录关联的标注表也要换成对应终版**：它们按 `(dataset@version, record_id)` 关联训练记录，配方切到终版后键对不上（加载器会报错）。已建：`context_correction_clean_zh@think-v2-20261113-final-v1-20261120`（上下文纠偏 SFT 的 think 表，dataset 键按 `superseded_by` 换成终版，Lhotse 来源的 record_id 换前缀）。

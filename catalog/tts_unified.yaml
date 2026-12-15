@@ -396,6 +396,13 @@
         - uri: cos://amphion-tts-data-1373259071/Emilia2/
           content: source
       manifest_correction: 2026-10-12 发布方修正 manifest，只补 spec-10 字段（finished_at、code_sha256、speakers 等），Lance 表与快照版本 3 不变；原 manifest sha256 24779fb04467d1926d5ed7e90b310cffd1101059de6406c9eb6fbe424a1102c7（7,290,534 字节）记录在 manifest 的 manifest_correction 字段。登记于 2026-10-18 改为修正后的 sha256，此前按旧值无法打开本版本。
+      audio_construction: real_recording
+      text_source: machine
+      speaker_source: model_inferred
+      listening:
+        status: unknown
+      allowed_uses:
+        - train
   - schema_version: dataset-catalog/2.0
     dataset_id: emilia_nv
     version: tts-unified-v0.1

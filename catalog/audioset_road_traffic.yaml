@@ -11,12 +11,23 @@
         name: recordings
         relative_path: noise/AudioSet_RoadTraffic/data/manifests/audioset_road_traffic_recordings_noise.jsonl.gz
         root_alias: multilingual
+      - name: exclude_media_voice_r6_all
+        kind: media-path-list
+        root_alias: aidc_data
+        relative_path: datasets/audioset_road_traffic/versions/legacy-20260804/exclude-media-voice-r6-all.txt
+        expected_bytes: 1383993
+        sha256: edd97f0b951ed6d515b899cff0ebcf3cc32e5ba4882bb098a97c1fe759650488
+        metadata:
+          record_count: 11829
+          description: 训练配置 exclude_media 名单（11829 个文件）：all 划分里有能转出成句人声的噪声文件，见 provenance.voice_r6_all
     splits:
       all:
         artifacts:
           recordings:
             - recordings
     provenance:
+      voice_r6_all: 2026-12-15 交付线任务 43 第六轮（CE 109 加的噪声 music-fma-0026 里有清楚的英语旁白，压过了目标）：本版本被 t43 训练配置当噪声 / 地板噪声 / 非语音素材用。每个文件切成 ≤30 秒的段，Qwen3-ASR-1.7B（自动语种）和 whisper-large-v3（语种取 Qwen 判的）都写出成句的话（≥5 个词或 ≥8 个中日韩文字，去掉语气词和“感谢观看”之类的套话）且两者对得上（词二元组重合
+        ≥0.3），整个文件列入 exclude-media-voice-r6-all.txt。歌词能转出成句的也算。名单是文件路径，和训练配置 exclude_media 的写法一样，不删文件。all 划分 109,406 个文件列入 11,829（10.8%）。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round6-20261215/scripts/c4_items.py、c4_score.py。
       summary: AudioSet 道路交通噪声
       snapshot_date: '2026-08-07'
       source: AmphionASR augmentation registry

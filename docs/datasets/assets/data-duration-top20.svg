@@ -28,90 +28,90 @@
 <rect x="640" y="214" width="440" height="23" rx="3" fill="#f1f5f9"/>
 <rect x="640" y="214" width="305.68" height="23" rx="3" fill="#2563eb"/>
 <text x="1094" y="231" font-size="14">101,655.6 小时</text>
-<text x="24" y="278" font-size="15" font-weight="600">libriheavy</text>
-<text x="24" y="296" font-size="11" fill="#475569">libriheavy@tts-unified-v0.1</text>
+<text x="24" y="278" font-size="15" font-weight="600">emiliaduplex_compact</text>
+<text x="24" y="296" font-size="11" fill="#475569">emiliaduplex_compact@hf-2886d4dd33b0</text>
 <rect x="640" y="266" width="440" height="23" rx="3" fill="#f1f5f9"/>
-<rect x="640" y="266" width="153.49" height="23" rx="3" fill="#2563eb"/>
-<text x="1094" y="283" font-size="14">51,044.7 小时</text>
-<text x="24" y="330" font-size="15" font-weight="600">mls_sidon</text>
-<text x="24" y="348" font-size="11" fill="#475569">mls_sidon@tts-unified-v0.1</text>
+<rect x="640" y="266" width="194.81" height="23" rx="3" fill="#2563eb"/>
+<text x="1094" y="283" font-size="14">64,784.2 小时</text>
+<text x="24" y="330" font-size="15" font-weight="600">libriheavy</text>
+<text x="24" y="348" font-size="11" fill="#475569">libriheavy@tts-unified-v0.1</text>
 <rect x="640" y="318" width="440" height="23" rx="3" fill="#f1f5f9"/>
-<rect x="640" y="318" width="152.86" height="23" rx="3" fill="#2563eb"/>
-<text x="1094" y="335" font-size="14">50,834.3 小时</text>
-<text x="24" y="382" font-size="15" font-weight="600">mls</text>
-<text x="24" y="400" font-size="11" fill="#475569">mls@legacy-20260804</text>
+<rect x="640" y="318" width="153.49" height="23" rx="3" fill="#2563eb"/>
+<text x="1094" y="335" font-size="14">51,044.7 小时</text>
+<text x="24" y="382" font-size="15" font-weight="600">mls_sidon</text>
+<text x="24" y="400" font-size="11" fill="#475569">mls_sidon@tts-unified-v0.1</text>
 <rect x="640" y="370" width="440" height="23" rx="3" fill="#f1f5f9"/>
-<rect x="640" y="370" width="134.39" height="23" rx="3" fill="#2563eb"/>
-<text x="1094" y="387" font-size="14">44,691.0 小时</text>
-<text x="24" y="434" font-size="15" font-weight="600">emilia_en</text>
-<text x="24" y="452" font-size="11" fill="#475569">emilia_en@legacy</text>
+<rect x="640" y="370" width="152.86" height="23" rx="3" fill="#2563eb"/>
+<text x="1094" y="387" font-size="14">50,834.3 小时</text>
+<text x="24" y="434" font-size="15" font-weight="600">mls</text>
+<text x="24" y="452" font-size="11" fill="#475569">mls@legacy-20260804</text>
 <rect x="640" y="422" width="440" height="23" rx="3" fill="#f1f5f9"/>
-<rect x="640" y="422" width="131.18" height="23" rx="3" fill="#2563eb"/>
-<text x="1094" y="439" font-size="14">43,624.0 小时</text>
-<text x="24" y="486" font-size="15" font-weight="600">emilia_zh</text>
-<text x="24" y="504" font-size="11" fill="#475569">emilia_zh@legacy</text>
+<rect x="640" y="422" width="134.39" height="23" rx="3" fill="#2563eb"/>
+<text x="1094" y="439" font-size="14">44,691.0 小时</text>
+<text x="24" y="486" font-size="15" font-weight="600">emilia_en</text>
+<text x="24" y="504" font-size="11" fill="#475569">emilia_en@legacy</text>
 <rect x="640" y="474" width="440" height="23" rx="3" fill="#f1f5f9"/>
-<rect x="640" y="474" width="122.83" height="23" rx="3" fill="#2563eb"/>
-<text x="1094" y="491" font-size="14">40,848.4 小时</text>
-<text x="24" y="538" font-size="15" font-weight="600">hifitts2</text>
-<text x="24" y="556" font-size="11" fill="#475569">hifitts2@tts-unified-v0.1</text>
+<rect x="640" y="474" width="131.18" height="23" rx="3" fill="#2563eb"/>
+<text x="1094" y="491" font-size="14">43,624.0 小时</text>
+<text x="24" y="538" font-size="15" font-weight="600">emilia_zh</text>
+<text x="24" y="556" font-size="11" fill="#475569">emilia_zh@legacy</text>
 <rect x="640" y="526" width="440" height="23" rx="3" fill="#f1f5f9"/>
-<rect x="640" y="526" width="108.05" height="23" rx="3" fill="#2563eb"/>
-<text x="1094" y="543" font-size="14">35,932.7 小时</text>
-<text x="24" y="590" font-size="15" font-weight="600">emilia2_mix</text>
-<text x="24" y="608" font-size="11" fill="#475569">emilia2_mix@mix-20261013</text>
+<rect x="640" y="526" width="122.83" height="23" rx="3" fill="#2563eb"/>
+<text x="1094" y="543" font-size="14">40,848.4 小时</text>
+<text x="24" y="590" font-size="15" font-weight="600">hifitts2</text>
+<text x="24" y="608" font-size="11" fill="#475569">hifitts2@tts-unified-v0.1</text>
 <rect x="640" y="578" width="440" height="23" rx="3" fill="#f1f5f9"/>
-<rect x="640" y="578" width="107.48" height="23" rx="3" fill="#2563eb"/>
-<text x="1094" y="595" font-size="14">35,744.6 小时</text>
-<text x="24" y="642" font-size="15" font-weight="600">unsupervised_peoples_speech</text>
-<text x="24" y="660" font-size="11" fill="#475569">unsupervised_peoples_speech@hf-d917e17e86f6</text>
+<rect x="640" y="578" width="108.05" height="23" rx="3" fill="#2563eb"/>
+<text x="1094" y="595" font-size="14">35,932.7 小时</text>
+<text x="24" y="642" font-size="15" font-weight="600">emilia2_mix</text>
+<text x="24" y="660" font-size="11" fill="#475569">emilia2_mix@mix-20261013</text>
 <rect x="640" y="630" width="440" height="23" rx="3" fill="#f1f5f9"/>
-<rect x="640" y="630" width="97.09" height="23" rx="3" fill="#2563eb"/>
-<text x="1094" y="647" font-size="14">32,287.2 小时</text>
-<text x="24" y="694" font-size="15" font-weight="600">voxpopuli_unlabelled_en</text>
-<text x="24" y="712" font-size="11" fill="#475569">voxpopuli_unlabelled_en@fair-v2</text>
+<rect x="640" y="630" width="107.48" height="23" rx="3" fill="#2563eb"/>
+<text x="1094" y="647" font-size="14">35,744.6 小时</text>
+<text x="24" y="694" font-size="15" font-weight="600">unsupervised_peoples_speech</text>
+<text x="24" y="712" font-size="11" fill="#475569">unsupervised_peoples_speech@hf-d917e17e86f6</text>
 <rect x="640" y="682" width="440" height="23" rx="3" fill="#f1f5f9"/>
-<rect x="640" y="682" width="84.58" height="23" rx="3" fill="#2563eb"/>
-<text x="1094" y="699" font-size="14">28,127.5 小时</text>
-<text x="24" y="746" font-size="15" font-weight="600">legco_speech</text>
-<text x="24" y="764" font-size="11" fill="#475569">legco_speech@legacy-20260804</text>
+<rect x="640" y="682" width="97.09" height="23" rx="3" fill="#2563eb"/>
+<text x="1094" y="699" font-size="14">32,287.2 小时</text>
+<text x="24" y="746" font-size="15" font-weight="600">voxpopuli_unlabelled_en</text>
+<text x="24" y="764" font-size="11" fill="#475569">voxpopuli_unlabelled_en@fair-v2</text>
 <rect x="640" y="734" width="440" height="23" rx="3" fill="#f1f5f9"/>
-<rect x="640" y="734" width="60.82" height="23" rx="3" fill="#2563eb"/>
-<text x="1094" y="751" font-size="14">20,227.2 小时</text>
-<text x="24" y="798" font-size="15" font-weight="600">wenetspeech_yue_all</text>
-<text x="24" y="816" font-size="11" fill="#475569">wenetspeech_yue@nonclean-qwen3-asr-full-v1-20261025</text>
+<rect x="640" y="734" width="84.58" height="23" rx="3" fill="#2563eb"/>
+<text x="1094" y="751" font-size="14">28,127.5 小时</text>
+<text x="24" y="798" font-size="15" font-weight="600">legco_speech</text>
+<text x="24" y="816" font-size="11" fill="#475569">legco_speech@legacy-20260804</text>
 <rect x="640" y="786" width="440" height="23" rx="3" fill="#f1f5f9"/>
-<rect x="640" y="786" width="52.24" height="23" rx="3" fill="#2563eb"/>
-<text x="1094" y="803" font-size="14">17,373.9 小时</text>
-<text x="24" y="850" font-size="15" font-weight="600">emilia2_dialog</text>
-<text x="24" y="868" font-size="11" fill="#475569">emilia2_dialog@dialog-turn-taking-20261013-enroll-final-v4-20261127</text>
+<rect x="640" y="786" width="60.82" height="23" rx="3" fill="#2563eb"/>
+<text x="1094" y="803" font-size="14">20,227.2 小时</text>
+<text x="24" y="850" font-size="15" font-weight="600">wenetspeech_yue_all</text>
+<text x="24" y="868" font-size="11" fill="#475569">wenetspeech_yue@nonclean-qwen3-asr-full-v1-20261025</text>
 <rect x="640" y="838" width="440" height="23" rx="3" fill="#f1f5f9"/>
-<rect x="640" y="838" width="45.20" height="23" rx="3" fill="#2563eb"/>
-<text x="1094" y="855" font-size="14">15,031.0 小时</text>
-<text x="24" y="902" font-size="15" font-weight="600">nptel2020</text>
-<text x="24" y="920" font-size="11" fill="#475569">nptel2020@zenodo-2021-03</text>
+<rect x="640" y="838" width="52.24" height="23" rx="3" fill="#2563eb"/>
+<text x="1094" y="855" font-size="14">17,373.9 小时</text>
+<text x="24" y="902" font-size="15" font-weight="600">emilia2_dialog</text>
+<text x="24" y="920" font-size="11" fill="#475569">emilia2_dialog@dialog-turn-taking-20261013-enroll-final-v4-20261127</text>
 <rect x="640" y="890" width="440" height="23" rx="3" fill="#f1f5f9"/>
-<rect x="640" y="890" width="40.17" height="23" rx="3" fill="#2563eb"/>
-<text x="1094" y="907" font-size="14">13,358.3 小时</text>
-<text x="24" y="954" font-size="15" font-weight="600">wenetspeech_chuan</text>
-<text x="24" y="972" font-size="11" fill="#475569">wenetspeech_chuan@legacy-20260804</text>
+<rect x="640" y="890" width="45.20" height="23" rx="3" fill="#2563eb"/>
+<text x="1094" y="907" font-size="14">15,031.0 小时</text>
+<text x="24" y="954" font-size="15" font-weight="600">nptel2020</text>
+<text x="24" y="972" font-size="11" fill="#475569">nptel2020@zenodo-2021-03</text>
 <rect x="640" y="942" width="440" height="23" rx="3" fill="#f1f5f9"/>
-<rect x="640" y="942" width="30.85" height="23" rx="3" fill="#2563eb"/>
-<text x="1094" y="959" font-size="14">10,259.6 小时</text>
-<text x="24" y="1006" font-size="15" font-weight="600">galgame</text>
-<text x="24" y="1024" font-size="11" fill="#475569">galgame@tts-unified-v0.1</text>
+<rect x="640" y="942" width="40.17" height="23" rx="3" fill="#2563eb"/>
+<text x="1094" y="959" font-size="14">13,358.3 小时</text>
+<text x="24" y="1006" font-size="15" font-weight="600">wenetspeech_chuan</text>
+<text x="24" y="1024" font-size="11" fill="#475569">wenetspeech_chuan@legacy-20260804</text>
 <rect x="640" y="994" width="440" height="23" rx="3" fill="#f1f5f9"/>
-<rect x="640" y="994" width="30.59" height="23" rx="3" fill="#2563eb"/>
-<text x="1094" y="1011" font-size="14">10,173.7 小时</text>
-<text x="24" y="1058" font-size="15" font-weight="600">gigaspeech</text>
-<text x="24" y="1076" font-size="11" fill="#475569">gigaspeech@legacy-20260804</text>
+<rect x="640" y="994" width="30.85" height="23" rx="3" fill="#2563eb"/>
+<text x="1094" y="1011" font-size="14">10,259.6 小时</text>
+<text x="24" y="1058" font-size="15" font-weight="600">galgame</text>
+<text x="24" y="1076" font-size="11" fill="#475569">galgame@tts-unified-v0.1</text>
 <rect x="640" y="1046" width="440" height="23" rx="3" fill="#f1f5f9"/>
-<rect x="640" y="1046" width="30.22" height="23" rx="3" fill="#2563eb"/>
-<text x="1094" y="1063" font-size="14">10,050.7 小时</text>
-<text x="24" y="1110" font-size="15" font-weight="600">wenetspeech</text>
-<text x="24" y="1128" font-size="11" fill="#475569">wenetspeech@legacy-20260804</text>
+<rect x="640" y="1046" width="30.59" height="23" rx="3" fill="#2563eb"/>
+<text x="1094" y="1063" font-size="14">10,173.7 小时</text>
+<text x="24" y="1110" font-size="15" font-weight="600">gigaspeech</text>
+<text x="24" y="1128" font-size="11" fill="#475569">gigaspeech@legacy-20260804</text>
 <rect x="640" y="1098" width="440" height="23" rx="3" fill="#f1f5f9"/>
-<rect x="640" y="1098" width="30.15" height="23" rx="3" fill="#2563eb"/>
-<text x="1094" y="1115" font-size="14">10,025.4 小时</text>
+<rect x="640" y="1098" width="30.22" height="23" rx="3" fill="#2563eb"/>
+<text x="1094" y="1115" font-size="14">10,050.7 小时</text>
 </g>
 </svg>

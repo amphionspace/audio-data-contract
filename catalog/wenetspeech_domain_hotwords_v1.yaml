@@ -84,3 +84,107 @@
       rows with hotwords by duration: 5-8 s 538707, 8-10 s 78547, 10-15 s 17228, 15-20 s 12427, 20-30 s 158
       gsb text-match rows excluded: 1833
       gsb recordings dropped whole: 36
+    superseded_by: wenetspeech_clean@train-punc-v1-20261102-final-v7-20261214-domainhw-v1-20261214
+# 同一份领域热词标注换到训练文本终版 v7（AF-349），2026-12-14。脚本 scripts/hotword_bench/rebase_domain_hotwords.py。
+- schema_version: dataset-catalog/2.0
+  dataset_id: wenetspeech_clean
+  version: train-punc-v1-20261102-final-v7-20261214-domainhw-v1-20261214
+  languages:
+  - zh
+  tasks:
+  - asr_hotwords
+  aliases: []
+  derived_from: wenetspeech_clean@train-punc-v1-20261102-final-v7-20261214
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/wenetspeech_clean/versions/train-punc-v1-20261102-final-v7-20261214-domainhw-v1-20261214/state.json
+    expected_bytes: 577
+    sha256: 6758841919904d5e434f18760109aab4b79d259ec82d1d5f73ccda41f5f28283
+  - name: train_recordings
+    kind: lhotse-recordings
+    root_alias: aidc_data
+    relative_path: datasets/wenetspeech_clean/versions/train-punc-v1-20261102-ctxclean-20261110/recordings/train.jsonl.gz
+    expected_bytes: 1437000
+    sha256: 792596fc3a2d6b0992ae95f7dbad715d85fae66efc748c0d1249c202bac9acd4
+    metadata:
+      record_count: 60937
+  - name: train_supervisions_hotwords_0
+    kind: lhotse-supervisions
+    root_alias: aidc_data
+    relative_path: datasets/wenetspeech_clean/versions/train-punc-v1-20261102-final-v7-20261214-domainhw-v1-20261214/text/train_supervisions_hotwords_0.jsonl.gz
+    expected_bytes: 97099844
+    sha256: 0b3952132c9534a597c804f45de4906040f0dbda9e189caafacfb20caa6f43ab
+    metadata:
+      record_count: 1143711
+      punctuated: true
+  - name: gsb_isolation_matches
+    kind: jsonl-metadata
+    root_alias: aidc_data
+    relative_path: datasets/wenetspeech_clean/versions/train-punc-v1-20261102-final-v7-20261214-domainhw-v1-20261214/evidence/gsb_isolation_matches.jsonl
+    expected_bytes: 373997
+    sha256: df9cc6a8104f1888e39a335f957637b3d6b399809dbe9543aef7dde78d82678f
+    metadata:
+      record_count: 1836
+      description: 父版本 3–30 秒、不在评测隔离名单里的句子中，与 GigaSpeechBench Vertical-Domain 中文 524 条原始录音文本重合的（10 字 n-gram 或 6–9 字整句包含），都不在本版本；recording_dropped 为真表示所在视频命中 3 句以上，整段未进入
+  splits:
+    train:
+      artifacts:
+        preparation_state:
+        - preparation_state
+        recordings:
+        - train_recordings
+        supervisions:
+        - train_supervisions_hotwords_0
+      statistics:
+        records: 1143711
+        records_with_hotwords: 646866
+        duration_hours: 2182.4
+        duration_hours_with_hotwords: 1265.1
+        duration_basis: sum of supervision durations
+  recipe_parameters:
+    adds:
+    - custom.hotwords
+    - custom.domain
+    - custom.hotword_labeling
+    rows: labelled utterances only (5-30 s)
+    labels_from: wenetspeech_clean@train-punc-v1-20261102-final-v6-20261201-domainhw-v1-20261210
+  provenance:
+    preparation_status: prepared
+    lineage_status: exact
+    materialization: full
+    owner: mingdong
+    source: wenetspeech_clean@train-punc-v1-20261102-final-v7-20261214
+    sources:
+    - wenetspeech_clean@train-punc-v1-20261102-final-v6-20261201-domainhw-v1-20261210
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/wenet-hotwords-20261210
+    summary: WenetSpeech 中文句子的领域热词标注（终版 v7）
+    description: wenetspeech_clean@train-punc-v1-20261102-final-v6-20261201-domainhw-v1-20261210 的领域热词标注换到训练文本终版 v7（wenetspeech_clean@train-punc-v1-20261102-final-v7-20261214）。选句规则不变，在 v7 文本上重做：5–30 秒的句子，去掉 v7 评测隔离名单（1,323 句），与 GigaSpeechBench Vertical-Domain 中文 12 个领域的全部 524 条原始录音（gsb_vd_zh、gsb_vd_zh_long 的来源）做文本隔离：10 字 n-gram 或 6–9 字整句包含即去掉，同一视频命中 3 句以上整段去掉（v7 文本下 1,836 句命中，34 个视频整段去掉）。只收旧版本标过的句子：旧版本 1,143,726 句里 1 句进了 v7 评测隔离名单、14 句改写后与 GSB 文本重合，不收；v7 下新符合条件、但旧版本没标的 299 句（主要是不再整段去掉的 2 个视频）也不收。标注（custom.hotwords、custom.domain、custom.hotword_labeling，Qwen3.8-27B）沿用旧版本，不重跑：v7 改了文字的 82,804 句只留仍原样出现在新文本里的热词（删 437 个，193 句因此没有热词，仍作无热词行保留），custom.hotword_labeling.text 仍是标注时看到的 v6 文本；文本没变的句子与旧版本逐字节相同。1,143,711 句中 646,866 句有热词（1,265.1 小时，105.6 万个词）。录音沿用父版本，不复制音频。
+    facts:
+      rows: 1143711
+      rows with hotwords: 646866
+      hotwords: 1055849
+      rows with hotwords by domain: HUM 155622, ENT 144391, OTH 129373, LAW 55488, MIL 34135, FIN 33565, MED 27926, ENG 16012, ART 15122, AIT 12560, ECM 8743, AGR 6961, BIO 6954, none 14
+      rows with hotwords by duration: 5-8 s 538531, 8-10 s 78526, 10-15 s 17226, 15-20 s 12425, 20-30 s 158
+      rewritten rows (v7 text differs from the labelled text): 82804
+      hotwords dropped on rewritten rows: 437
+      rewritten rows left without hotwords: 193
+      gsb text-match rows excluded: 1836
+      gsb recordings dropped whole: 34
+    eval_isolation: 按 catalog/README.md“评测隔离：同句检查”查了一遍（发布注册表 catalog 加本版本，2,925 个评测条目里 39 个读不到，同 final-v7 那次：已读到的测试集的 contract-v1 副本和两个英文混合集）：0 条与评测参考同句，不需要排除名单。选句时已去掉 v7 的评测隔离名单（命中 1 句）。
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: c20490d9118fe8b652af52a01c8af0b0ed258945
+      script: scripts/hotword_bench/rebase_domain_hotwords.py
+      command: python -I scripts/hotword_bench/rebase_domain_hotwords.py --labelled <datasets>/wenetspeech_clean/versions/train-punc-v1-20261102-final-v6-20261201-domainhw-v1-20261210 --parent <datasets>/wenetspeech_clean/versions/train-punc-v1-20261102-final-v7-20261214 --gsb <run_dir>/gsb --out <datasets>/wenetspeech_clean/versions/train-punc-v1-20261102-final-v7-20261214-domainhw-v1-20261214
+      seed: 20261214
+      determinism: exact
+      note: 给定旧版本的标注、新父版本和 GSB 文本逐字节确定；标注本身由 LLM 生成（见旧版本），不重跑。
+    audio_construction: real_recording
+    text_source: machine
+    speaker_source: none
+    listening:
+      status: none
+    allowed_uses:
+    - train

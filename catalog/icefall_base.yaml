@@ -934,6 +934,12 @@
           duration_hours: 12.111290916666666
           duration_basis: 'sum of supervisions durations; overlapping segments may count speech more than once; sources: legacy_asr:LHOTSE/data_aishell4/data/manifests/aishell4_supervisions_test.jsonl.gz'
     provenance:
+      # 来源声明：AISHELL-4 真实会议的远场阵列录音，发布方人工转写，说话人用语料标注；我们没有听审记录。
+      audio_construction: real_conversation
+      text_source: human
+      speaker_source: corpus_labels
+      listening: {status: unknown}
+      allowed_uses: [train, model_selection]
       source: icefall pre-migration registry
       snapshot_date: '2026-08-04'
       upstream_version: unknown
@@ -1144,6 +1150,12 @@
           duration_hours: 17.05525527777777
           duration_basis: 'sum of supervisions durations; overlapping segments may count speech more than once; sources: multilingual:zh/magicdata_ramc/data/manifests/magicdata_ramc_supervisions_test.jsonl.gz'
     provenance:
+      # 来源声明：MagicData-RAMC 两人共用一部手机录的面对面对话，发布方人工转写，说话人用语料标注；我们没有听审记录。
+      audio_construction: real_conversation
+      text_source: human
+      speaker_source: corpus_labels
+      listening: {status: unknown}
+      allowed_uses: [train, model_selection]
       source: icefall pre-migration registry
       snapshot_date: '2026-08-04'
       upstream_version: unknown

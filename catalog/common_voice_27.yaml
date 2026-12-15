@@ -145,6 +145,14 @@
       CV 17.0 (common_voice_pt@hf-8262c16bf297) dev/test splits, minus empty sentences
     text: original Common Voice sentence; custom.cv_split, age, accents, variant, up_votes, down_votes kept
   provenance:
+    # 来源声明：真人对着网页念 Common Voice 的句子，文本是原句、未改写。validated 的录音有至少两人投票确认与原句一致，
+    # other（15.72 h）没投够票，只靠 Qwen3-ASR + whisper 双引擎一致把关，所以文本写 human 和 machine。
+    # 说话人是发布方的 client_id。清洗试跑只看过被拒样本，留下的数据没人听审。
+    audio_construction: real_recording
+    text_source: [human, machine]
+    speaker_source: corpus_labels
+    listening: {status: none}
+    allowed_uses: [train]
     preparation_status: prepared
     owner: mingdong
     description: >-
