@@ -255,5 +255,6 @@
   "librisevoc": "/workspace/data/datasets/librisevoc",
   "wavefake": "/workspace/data/datasets/wavefake",
   "dfadd": "/workspace/data/datasets/dfadd",
-  "asvspoof5": "/workspace/data/datasets/asvspoof5"
+  "asvspoof5": "/workspace/data/datasets/asvspoof5",
+  "asvspoof2015": "/workspace/data/datasets/asvspoof2015"
 }
