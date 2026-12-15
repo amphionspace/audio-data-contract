@@ -139,3 +139,162 @@
     - icsi:modelscope-argmaxinc-20261025
     - sim_rir_slr28:legacy-20260804
     - meeting_room_noise:v2-20261014
+- schema_version: dataset-catalog/2.0
+  dataset_id: asr_distant_talk_pool
+  version: s2-split-20261215
+  languages:
+  - zh
+  - en
+  tasks:
+  - asr
+  aliases: []
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/asr_distant_talk_pool/versions/s2-split-20261215/audio_index.jsonl.gz
+    expected_bytes: 69881
+    sha256: e5ad83987634f7e5c4f9ca68b7a87ffa674b02f24e6bd1e104f77434472e9af1
+    metadata:
+      record_count: 5003
+  - name: text_en_train-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/asr_distant_talk_pool/versions/s2-split-20261215/records_text_en_train.jsonl.gz
+    expected_bytes: 66719
+    sha256: 434c845381fcb2b5c27f06807ec3f06d8c26010d21df38e17d08bb2dceef815e
+    metadata:
+      record_count: 447
+  - name: text_en_holdout-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/asr_distant_talk_pool/versions/s2-split-20261215/records_text_en_holdout.jsonl.gz
+    expected_bytes: 15178
+    sha256: 35242f9f83032817d847941ec57dcc03688a2135555c335a1357bc2a1ae1e249
+    metadata:
+      record_count: 107
+  - name: text_zh_train-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/asr_distant_talk_pool/versions/s2-split-20261215/records_text_zh_train.jsonl.gz
+    expected_bytes: 678488
+    sha256: 811b5803b121165dad5a0ffab74a9b665f07a157fd201a9d73327d4737792e0b
+    metadata:
+      record_count: 3993
+  - name: text_zh_holdout-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/asr_distant_talk_pool/versions/s2-split-20261215/records_text_zh_holdout.jsonl.gz
+    expected_bytes: 79672
+    sha256: a96351419cb3ad71c58d7d412ffb93c73f4bbef2a982758254e657b771740ed1
+    metadata:
+      record_count: 456
+  - name: report
+    kind: quality-report
+    root_alias: aidc_data
+    relative_path: datasets/asr_distant_talk_pool/versions/s2-split-20261215/report.json
+    expected_bytes: 2517
+    sha256: 3db67eb1d0233dab70cdbed9a935c21cea722389b09dc4e795057b9c6398e8d4
+  splits:
+    text_en_train:
+      artifacts:
+        records:
+        - text_en_train-records
+        audio_index:
+        - audio-index
+      task: asr
+      statistics:
+        records: 447
+        duration_hours: 1.199
+        duration_basis: sum of record audio_slots durations
+      provenance:
+        text_source: human
+        allowed_uses:
+        - train
+        source_keys:
+        - namespace: icsi
+          fields:
+          - metadata.source_dataset
+    text_en_holdout:
+      artifacts:
+        records:
+        - text_en_holdout-records
+        audio_index:
+        - audio-index
+      task: asr
+      statistics:
+        records: 107
+        duration_hours: 0.28
+        duration_basis: sum of record audio_slots durations
+      provenance:
+        text_source: human
+        allowed_uses:
+        - model_selection
+    text_zh_train:
+      artifacts:
+        records:
+        - text_zh_train-records
+        audio_index:
+        - audio-index
+      task: asr
+      statistics:
+        records: 3993
+        duration_hours: 11.331
+        duration_basis: sum of record audio_slots durations
+      provenance:
+        text_source: human_final
+        allowed_uses:
+        - train
+        source_keys:
+        - namespace: magicdata_ramc
+          fields:
+          - metadata.source_dataset
+          pattern: '(?<=magicdata_ramc_)\S+'
+    text_zh_holdout:
+      artifacts:
+        records:
+        - text_zh_holdout-records
+        audio_index:
+        - audio-index
+      task: asr
+      statistics:
+        records: 456
+        duration_hours: 1.33
+        duration_basis: sum of record audio_slots durations
+      provenance:
+        text_source: human_final
+        allowed_uses:
+        - model_selection
+  provenance:
+    summary: 远处背景人声训练池：S2 正例划分
+    status: complete
+    snapshot_date: '2026-12-15'
+    audio_construction: simulated_mix
+    text_source:
+    - human_final
+    - human
+    speaker_source: none
+    listening:
+      status: none
+    allowed_uses:
+    - train
+    - model_selection
+    description: AmphionLive 下一代 S2 的“听得清的远处或旁人说话”正例（目标是原转写，不是空），给转写回放和 G2 误拒识切片用（Flow AF-795、AF-894，需求单第 2 项）。记录照抄交付线在训的版本：中文取
+      v1-20261102-punc-20261102-final-v4-20261127 的 text_zh（MagicData-RAMC 人工转写，标点由模型补、再按规则成终版），英文取 v1-20261102-final-v4-20261127 的 text_en（ICSI 人工转写）；两者都是
+      Qwen3-ASR-1.7B 与 FireRedASR2-AED 都接近原转写（字错率 ≤0.3）的片段，交付线排除名单里没有这两个划分的记录。按原对话留出：中文 RAMC 场次、英文 ICSI 会议按种子哈希顺序取，直到覆盖 10% 的记录，留出不截断；英文只有
+      11 个会议，留出 2 个（Bed006、Bed008，107 条）。约 30% 片段叠了第二段对话，第二段的场次没有记录，按场次划分只对主对话成立。没有声明全局 provenance.holdout，理由同 ts_nonspeech_pool@s2-split-20261215。
+    sources:
+    - asr_distant_talk_pool@v1-20261102-punc-20261102-final-v4-20261127:text_zh
+    - asr_distant_talk_pool@v1-20261102-final-v4-20261127:text_en
+    - magicdata_ramc@legacy-20260804
+    - icsi@modelscope-argmaxinc-20261025
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: 606db5780797fb8013e5efb84ad1ae4989004367
+      script: scripts/s2/build_nonspeech_split.py
+      command: python -I scripts/s2/build_nonspeech_split.py --mode distant --data-root <aidc_data> --version s2-split-20261215 --output-dir
+        <aidc_data>/datasets/asr_distant_talk_pool/versions/s2-split-20261215
+      seed: 20261215
+      determinism: exact
+      qc: datasets/asr_distant_talk_pool/versions/s2-split-20261215/report.json
+    run_dir: /workspace/data/staging/s2-data-20261215

@@ -42,6 +42,23 @@
 
 不含 WHAM：它录自咖啡馆和酒吧，里面有听得出内容的人声，不能当作「没有人声」。
 
+### S2 划分（s2-split-20261215）
+
+`ts_nonspeech_pool@s2-split-20261215` 和 `asr_distant_talk_pool@s2-split-20261215` 给 AmphionLive 下一代 S2 用（Flow AF-795 / AF-894）：每个声源一个训练划分、一个留出划分，留出供 G2 按声源分层判误输出和误拒识。记录照抄已登记版本，先去掉交付线清理名单里的记录，所以 S2 配方不需要另配排除名单。
+
+| 声源 | 训练 | 留出 | 清理 |
+|---|---|---|---|
+| MUSAN 噪声 `musan_noise_*` | 21,541 条 / 24.9 h | 552 条 / 92 个文件 | 去掉两个引擎听出字的 13 段及其 2 个文件 |
+| MUSAN 纯器乐 `musan_music_*` | 13,786 条 / 21.9 h | 516 条 / 43 个文件 | 只用没被任何名单标过的文件：去掉含可懂唱词片段的 232 个文件、整文件判为有成句人声的 182 个文件 |
+| 背景人声 `babble_zh_*` / `babble_en_*` | 8,229 条 / 12.5 h、10,378 条 / 16.3 h | 560 条、596 条 | 去掉两个引擎听出词的片段（中文 2,854、英文 466） |
+| 人声事件 `events_*` | 2,331 条 / 3.2 h | 259 条 / 72 个上传者 | 已过双引擎检查 |
+| 听得清的远处说话 `text_zh_*` / `text_en_*`（目标是原转写） | 3,993 条 / 11.3 h、447 条 / 1.2 h | 456 条 / 32 个场次、107 条 / 2 个会议 | 两个引擎都接近原转写 |
+
+- 留出按来源组划分（MUSAN 文件、背景人声渲染、Freesound 上传者、RAMC 场次、ICSI 会议），同一组不会同时出现在训练和留出里。按种子哈希顺序取组，直到覆盖该声源 10% 的记录；无语音的留出超过 500 条时每组等量截断，被截掉的记录两边都不用。
+- 事件留出组的上传者在 `fsd50k@single-event-train-20261215` 里还有 749 条，名单是 `exclude-fsd50k-single-event-train.txt`，S2 事件题训练用 `exclude_records` 排除。
+- 没有声明全局 `provenance.holdout`：这些留出只供 S2 选模，声明后会让以后所有声明同一来源键的训练自动丢掉这些组。
+- 不含数字静音和底噪，训练时生成。
+
 ## ts_scene_pool
 
 每条记录给出一个场景里的全部语句，加载时只负责放到时间线上，混响、电平、噪声底仍在训练时随机。三种模式对应评测集的同名时机：
@@ -153,4 +170,4 @@ DNS5 噪声包里的 AudioSet 和 Freesound 噪声（16 kHz 单声道 FLAC，≤
 
 ## 生成脚本
 
-`scripts/ts_robust/`：`build_interference_pool.py`、`build_interference_pool_v3.py`、`build_nonspeech_pool.py`、`build_ts_scene_pool.py`、`qc_ts_scene_pool.py`（登记前检查场景池）、`speaker_neighbors.py`、`prepare_training_noise.py`、`register_training_noise.py`、`register_records_pool.py`（把 `records` + `audio_index` 版本写成声明）、`build_ts_real_train.py`、`register_babble_noise.py`。登记后用 `build-record-index --register` 建索引。
+`scripts/ts_robust/`：`build_interference_pool.py`、`build_interference_pool_v3.py`、`build_nonspeech_pool.py`、`build_ts_scene_pool.py`、`qc_ts_scene_pool.py`（登记前检查场景池）、`speaker_neighbors.py`、`prepare_training_noise.py`、`register_training_noise.py`、`register_records_pool.py`（把 `records` + `audio_index` 版本写成声明）、`build_ts_real_train.py`、`register_babble_noise.py`。登记后用 `build-record-index --register` 建索引。S2 划分的脚本是 `scripts/s2/build_nonspeech_split.py`。

@@ -3288,16 +3288,18 @@ WenetSpeech L 中的 YouTube 部分
 
 ### asr_distant_talk_pool
 
-—
+远处背景人声训练池：S2 正例划分
 
 语言：en、zh · 任务：语音识别
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
+| [asr_distant_talk_pool@s2-split-20261215](../../catalog/asr_distant_talk_pool.yaml#L142) | 14.1 | 已登记 | 没有 |
 | [asr_distant_talk_pool@v1-20261102](../../catalog/asr_distant_talk_pool.yaml#L1) | 55.2 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/asr_distant_talk_pool/` |
 | [asr_distant_talk_pool@v1-20261102-final-v4-20261127](../../catalog/text_final_v4.yaml#L1307) | 55.2 | 已登记 | 没有 |
 | [asr_distant_talk_pool@v1-20261102-punc-20261102-final-v4-20261127](../../catalog/text_final_v4.yaml#L1157) | — | 未登记 | 没有 |
 
+- `asr_distant_talk_pool@s2-split-20261215`：AmphionLive 下一代 S2 的“听得清的远处或旁人说话”正例（目标是原转写，不是空），给转写回放和 G2 误拒识切片用（Flow AF-795、AF-894，需求单第 2 项）。记录照抄交付线在训的版本：中文取 v1-20261102-punc-20261102-final-v4-20261127 的 text_zh（MagicData-RAMC 人工转写，标点由模型补、再按规则成终版），英文取 v1-20261102-final-v4-20261127 的 text_en（ICSI 人工转写）；两者都是 Qwen3-ASR-1.7B 与 FireRedASR2-AED 都接近原转写（字错率 ≤0.3）的片段，交付线排除名单里没有这两个划分的记录。按原对话留出：中文 RAMC 场次、英文 ICSI 会议按种子哈希顺序取，直到覆盖 10% 的记录，留出不截断；英文只有 11 个会议，留出 2 个（Bed006、Bed008，107 条）。约 30% 片段叠了第二段对话，第二段的场次没有记录，按场次划分只对主对话成立。没有声明全局 provenance.holdout，理由同 ts_nonspeech_pool@s2-split-20261215
 - `asr_distant_talk_pool@v1-20261102`：普通 ASR 用的「远处背景人声」训练池：把真实对话（中文 MagicData-RAMC train，英文 ICSI 非评测会议的耳麦混音）渲染成房间另一头的说话声，约 30% 片段同时有两段对话；SLR28 模拟房间冲激响应（中、大房间）并削弱直达声 0–15 dB，高频衰减，叠真实会议室底噪，信噪比 −8 到 8 dB，帧级 p95 −36 到 −21 dBFS。目标不由渲染决定：由基线 Qwen3-ASR-1.7B 与 FireRedASR2-AED 独立转写，对照原转写判定。empty_*：两者都跟不上（都为空，或都偏离原转写且彼此不一致），目标为空；text_*：两者都接近原转写（字错率不超过 0.3），目标为原转写，作为对照，防止安静的真实远场语音也被学成空。其余丢弃。脚本 scripts/ts_robust/{build,label,finalize}_distant_talk_pool.py
 - `asr_distant_talk_pool@v1-20261102-final-v4-20261127`：asr_distant_talk_pool@v1-20261102 的训练文本终版 v4：在 asr_distant_talk_pool@v1-20261102-final-v1-20261120 上补做数字写成阿拉伯数字（规则 9，zh-num-v1）294 条，value 251 处、digits 90 处、latin 57 处、date 49 处、time 23 处、percent 10 处、decimal 6 处，按 audio-data-contract docs/reference/training-text.md（v4）。同一行里的场景文本和热词列表一起改；其余字段、录音清单和音频照旧，引用起点版本的产物
 - `asr_distant_talk_pool@v1-20261102-punc-20261102-final-v4-20261127`：asr_distant_talk_pool@v1-20261102-punc-20261102 的训练文本终版 v4：在 asr_distant_talk_pool@v1-20261102-punc-20261102-final-v1-20261120 上补做数字写成阿拉伯数字（规则 9，zh-num-v1）292 条，value 253 处、digits 90 处、latin 56 处、date 49 处、time 23 处、percent 10 处、decimal 6 处，按 audio-data-contract docs/reference/training-text.md（v4）。同一行里的场景文本和热词列表一起改；其余字段、录音清单和音频照旧，引用起点版本的产物
@@ -4609,6 +4611,7 @@ Open ASR 榜公开测试集的 HF 快照
 | [ts_nonspeech_pool@pt-babble-20261117](../../catalog/ts_nonspeech_pool.yaml#L245) | 19.2 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_nonspeech_pool/` |
 | [ts_nonspeech_pool@pt-babble-v2-20261129](../../catalog/ts_nonspeech_pool.yaml#L360) | 19.2 | 已登记 | 没有 |
 | [ts_nonspeech_pool@ru-babble-20261203](../../catalog/ts_nonspeech_pool.yaml#L526) | 19.2 | 已登记 | 没有 |
+| [ts_nonspeech_pool@s2-split-20261215](../../catalog/ts_nonspeech_pool.yaml#L714) | 82.5 | 已登记 | 没有 |
 | [ts_nonspeech_pool@th-babble-20261203](../../catalog/ts_nonspeech_pool.yaml#L667) | 19.5 | 已登记 | 没有 |
 | [ts_nonspeech_pool@v1-20261016](../../catalog/ts_nonspeech_pool.yaml#L1) | 65.7 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_nonspeech_pool/` |
 | [ts_nonspeech_pool@v1-20261016-final-v1-20261120](../../catalog/text_final_v1.yaml#L3792) | 65.7 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_nonspeech_pool/` |
@@ -4625,6 +4628,7 @@ Open ASR 榜公开测试集的 HF 快照
 - `ts_nonspeech_pool@pt-babble-20261117`：葡萄牙语普通 ASR 的背景人声空输出训练数据（对应西语 es-babble-20261110、中英 babble-20261024）：取 babble_noise_train@pt-v1-20261117 的房间背景人声（16–24 人同时说话，听不出某一个人说的内容）片段，时长 0.3–26 s（对数均匀），共 12,000 条 / 19.2 h，目标为空，语言 pt。电平在训练时按数据源配置随机。脚本 scripts/ts_robust/build_nonspeech_pool.py --source babble-pt
 - `ts_nonspeech_pool@pt-babble-v2-20261129`：葡萄牙语普通 ASR 的背景人声空输出训练数据第二版（同 pt-babble-20261117、阿语 ar-babble-20261129）：取 babble_noise_train@pt-v2-20261129 的房间背景人声（16–24 人同时说话，听不出某一个人说的内容；说话人含 Emilia2 pt，去掉声音像评测说话人的 CV pt ID）片段，时长 0.3–26 s（对数均匀），共 12,000 条 / 19.24 h，目标为空，语言 pt。电平在训练时按数据源配置随机。pt-babble-20261117 不变。脚本 scripts/ts_robust/build_nonspeech_pool.py --source babble-pt-v2
 - `ts_nonspeech_pool@ru-babble-20261203`：俄语普通 ASR 的背景人声空输出训练数据（对应阿语 ar-babble-20261129）：取 babble_noise_train@ru-v1-20261203 的房间背景人声（16–24 人同时说话，听不出某一个人说的内容）片段，时长 0.3–26 s（对数均匀），共 12,000 条 / 19.21 h，目标为空，语言 ru。电平在训练时按数据源配置随机。脚本 scripts/ts_robust/build_nonspeech_pool.py --source babble-ru
+- `ts_nonspeech_pool@s2-split-20261215`：AmphionLive 下一代 S2 的“转写 → 空”训练数据和 G2 按声源分层的留出集（Flow AF-795、AF-894，需求单第 2 项）。记录照抄已登记版本，目标为空，先去掉交付线清理名单里的全部记录：MUSAN 音乐去掉两个引擎都写出唱词的 2,191 段所在的 232 个文件（任务 32）和 Qwen3-ASR + whisper 判为整文件有成句人声的 182 个文件（第六轮），只留没被任何名单标过的文件，即纯器乐；MUSAN 噪声去掉两个引擎听出字的 13 段及其 2 个文件（任务 35）；背景人声去掉两个引擎听出词的片段（登记名单 + 交付线 excl-r8 名单，中文 2,854、英文 466）；人声事件照用（已过双引擎检查）。每个声源按来源组（MUSAN 文件、背景人声渲染、Freesound 上传者）留出：按种子哈希顺序取组，直到覆盖该声源 10% 的记录，这些组的记录全部不进训练，留出超过 500 条时每组等量截断。exclude-fsd50k-single-event-train.txt 是 fsd50k@single-event-train-20261215 里上传者属于事件留出组的 749 条，S2 事件题训练要排除。不含数字静音和底噪（训练时生成）。没有声明全局 provenance.holdout：留出只供 S2 选模，按组划分已保证与训练不重叠
 - `ts_nonspeech_pool@th-babble-20261203`：泰语普通 ASR 的背景人声空输出训练数据（对应阿语 ar-babble-20261129）：取 babble_noise_train@th-v1-20261203 的房间背景人声（16–24 人同时说话，听不出某一个人说的内容）片段，时长 0.3–26 s（对数均匀），共 12,000 条 / 19.47 h，目标为空，语言 th。电平在训练时按数据源配置随机。脚本 scripts/ts_robust/build_nonspeech_pool.py --source babble-th
 - `ts_nonspeech_pool@v1-20261016`：普通 ASR 的非人声空输出训练数据：MUSAN 噪声与音乐的片段（0.3–26 s，对数均匀），目标为空。电平在训练时按数据源配置随机。不含 WHAM（咖啡馆底噪里可能有可懂的人声）
 - `ts_nonspeech_pool@v1-20261016-final-v1-20261120`：ts_nonspeech_pool@v1-20261016（交付配方 v7set34 训练用的版本）的训练文本终版，按 audio-data-contract docs/reference/training-text.md（v1） 应用全部已执行的文本修正，替代配方原来的版本和中间修正版本。起点 ts_nonspeech_pool@v1-20261016；已含修正：无（各轮修正对本数据都没有改动）。其余字段、录音清单和音频照旧，引用起点版本的产物
