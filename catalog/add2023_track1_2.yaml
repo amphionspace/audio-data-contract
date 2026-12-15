@@ -22,6 +22,12 @@
     sha256: d69ce555d6df42fdf170ae5be58163964bf448d3b8a6f9d21b6ec17ae0c20d8d
     metadata:
       record_count: 27084
+  - name: download_state
+    kind: dataset-state
+    root_alias: add2023_track1_2
+    relative_path: versions/zenodo-12151404/download_state/state.json
+    sha256: adaa98ee9b619ef6360da8e34c8af2c9c56235dbdd4a1975fa5f4e2996886e7f
+    expected_bytes: 993
   - name: train-records
     kind: audio-records
     root_alias: add2023_track1_2

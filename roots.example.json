@@ -257,5 +257,6 @@
   "dfadd": "/workspace/data/datasets/dfadd",
   "asvspoof5": "/workspace/data/datasets/asvspoof5",
   "asvspoof2015": "/workspace/data/datasets/asvspoof2015",
-  "add2023_track1_2": "/workspace/data/datasets/add2023_track1_2"
+  "add2023_track1_2": "/workspace/data/datasets/add2023_track1_2",
+  "replaydf": "/workspace/data/datasets/replaydf"
 }
