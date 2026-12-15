@@ -386,7 +386,8 @@
   provenance:
     # 来源声明：除 contextasr_speech_zh（ContextASR-Bench，DeepSeek-R1 写的文本 + 零样本 TTS 合成）外，各 split 都是公开测试集的真人录音原样整句使用，
     # 不拼接、不加噪；quarantine 不参与打分，来源也都是真人录音（SpeechIO、GigaSpeech、WenetSpeech、CV、KeSpeech）。参考文本是上游原句，
-    # 但记录没写 labels.reference_kind，按规则只能写 unknown。记录没有说话人字段。没人听审；热词由 LLM 抽取、未经人工核对，所以只写选模。
+    # 但记录没写 labels.reference_kind，按规则只能写 unknown。记录没有说话人字段。没人听审；本地热词集（aishell2/3、cv_zh/en、kespeech）和 real_zh 的
+    # 正确词由 LLM 抽取，中文易混干扰词也是 LLM 生成，都没人工核对（aishell1_ne、librispeech 用官方表，gigaspeech 按 SALMONN-2 规则重建），所以只写选模。
     audio_construction: [real_recording, tts]
     text_source: unknown
     speaker_source: none
@@ -801,7 +802,8 @@
   provenance:
     # 来源声明：除 contextasr_speech_zh（ContextASR-Bench，DeepSeek-R1 写的文本 + 零样本 TTS 合成）外，各 split 都是公开测试集的真人录音原样整句使用，
     # 不拼接、不加噪；quarantine 不参与打分，来源也都是真人录音（SpeechIO、GigaSpeech、WenetSpeech、CV、KeSpeech）。参考文本是上游原句，
-    # 但记录没写 labels.reference_kind，按规则只能写 unknown。记录没有说话人字段。没人听审；热词由 LLM 抽取、未经人工核对，所以只写选模。
+    # 但记录没写 labels.reference_kind，按规则只能写 unknown。记录没有说话人字段。没人听审；本地热词集（aishell2/3、cv_zh/en、kespeech）和 real_zh 的
+    # 正确词由 LLM 抽取，中文易混干扰词也是 LLM 生成，都没人工核对（aishell1_ne、librispeech 用官方表，gigaspeech 按 SALMONN-2 规则重建），所以只写选模。
     audio_construction: [real_recording, tts]
     text_source: unknown
     speaker_source: none
@@ -1333,7 +1335,8 @@
   provenance:
     # 来源声明：除 contextasr_speech_zh（ContextASR-Bench，DeepSeek-R1 写的文本 + 零样本 TTS 合成）外，各 split 都是公开测试集的真人录音原样整句使用，
     # 不拼接、不加噪；quarantine 不参与打分，来源也都是真人录音（SpeechIO、GigaSpeech、WenetSpeech、CV、KeSpeech）。参考文本是上游原句，
-    # 但记录没写 labels.reference_kind，按规则只能写 unknown。记录没有说话人字段。没人听审；热词由 LLM 抽取、未经人工核对，所以只写选模。
+    # 但记录没写 labels.reference_kind，按规则只能写 unknown。记录没有说话人字段。没人听审；本地热词集（aishell2/3、cv_zh/en、kespeech）和 real_zh 的
+    # 正确词由 LLM 抽取，中文易混干扰词也是 LLM 生成，都没人工核对（aishell1_ne、librispeech 用官方表，gigaspeech 按 SALMONN-2 规则重建），所以只写选模。
     audio_construction: [real_recording, tts]
     text_source: unknown
     speaker_source: none
