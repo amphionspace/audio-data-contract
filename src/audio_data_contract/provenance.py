@@ -57,6 +57,7 @@ HUMAN_TEXT = {"human", "human_final"}
 REFERENCE_KIND_ALIASES = {
     "human_speaker_machine_text": "machine",
     "machine_two_of_three": "machine",
+    "machine_official_lexicon_aligned": "machine",  # tdtech police commands: the group's command word, glossary-aligned
     "tts_text": "tts_script",
     "delivered_model_output": "model_output",
 }

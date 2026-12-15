@@ -202,6 +202,7 @@ def test_record_reference_kind_defaults_to_unknown_and_must_match_text_source():
     assert reference_kind({"labels": {}}) == "unknown"
     assert reference_kind({"labels": {"reference_kind": "human"}}) == "human"
     assert reference_kind({"labels": {"reference_kind": "machine_two_of_three"}}) == "machine"
+    assert reference_kind({"labels": {"reference_kind": "machine_official_lexicon_aligned"}}) == "machine"
     catalog = validate_catalog([DatasetSpec.from_dict(_row(**REAL_HUMAN))])
     human = provenance_of(catalog, "demo", "v1", "test")
     records = [{"labels": {"reference_kind": "human"}}, {"labels": {}}, {"labels": {"reference_kind": "asr"}}]
