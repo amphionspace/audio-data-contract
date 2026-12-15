@@ -891,6 +891,42 @@ NPTEL2020 印度英语讲课的双引擎核对标签
 - `open_yap@train-label-v1-20261201`：Open Yap 1K 公开样本（16 段、8.92 h，每人一条音轨）。说话人按音轨定；上游 Deepgram Nova-3 词级转写按 0.6 秒间隔拼成语句，在两轨都没人说话的停顿处切 30–120 秒窗口，每条音轨只取本人发言片段拼起来用 Qwen3-ASR-1.7B 转写比对，窗口内总编辑数 / 参照词数 ≤30% 保留：300 窗全部通过（中位 5%，p99 15%）。文本按规则 2 标点集合确定性规整。整窗用长静音时 Qwen 会编句子，所以核对用裁剪拼接的音频。样本附带请求：不要识别说话人、不要克隆具体某人的声音
 - 含派生版本（与源数据可能重叠）
 
+### otospeech_full_duplex_280h
+
+英语真人双人全双工对话（otoSpeech 280h）
+
+语言：en · 任务：full_duplex_dialogue
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [otospeech_full_duplex_280h@hf-2414bdaaa9c9](../../catalog/otospeech_full_duplex_280h.yaml#L1) | 289.0 | 已登记 | 没有 |
+
+- `otospeech_full_duplex_280h@hf-2414bdaaa9c9`：oto 发布的英语双人全双工对话：两位真人参与者按话题提示（random-chat 927 段）或产品点评（product-review 198 段）在线交谈， 每段一个 48 kHz 双声道 FLAC，一人一个声道，保留重叠、打断、笑声，录音设备和房间各不相同。共 1,125 段、289.01 小时（卡片写约 280 小时）， 425 个说话人编号。每段一个 json：时长、话题和提示、静音处理过的区间（redacted_segments，共约 0.52 小时，因隐私被静音，训练时宜跳过）、 说话人资料（年龄、性别、母语、居住国等，自愿填写可能缺）、会后问卷和人工 / 内部评级。没有转写，原始未处理版本。 这是 gated 数据集，用 Boxp 账号在 Hugging Face 点同意后下载（创始人 12-15 决定）。CC BY 4.0（可商用）；卡片要求不得识别或去匿名化说话人、 不得还原被静音的内容。发布方另有处理过的 141 小时版本和 1,125 小时商用版，这里没有收
+
+### otospeech_task_oriented_20h
+
+英语真人双人任务型全双工对话（20h）
+
+语言：en · 任务：full_duplex_dialogue
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [otospeech_task_oriented_20h@hf-1a575fae19e8](../../catalog/otospeech_task_oriented_20h.yaml#L1) | 20.0 | 已登记 | 没有 |
+
+- `otospeech_task_oriented_20h@hf-1a575fae19e8`：oto 发布的英语双人任务型全双工对话：两位真人在线合作完成 7 类任务（看图聊天 photo-talk 35 段、找不同 18、NASA 求生排序 11、画像描述 9、招聘决策 8、 七巧板指挥 5、口述填表 2），每段一个 48 kHz 双声道 FLAC，一人一个声道。共 58 段、20.01 小时、27 个说话人编号。每段 json 带和录音时间线对齐的 交互事件（点击、翻页、提交等，带时间戳）、任务状态、参与者产出物（artifacts/）、说话人资料和会后问卷；任务素材在 resources/， 其中 Photo Talk 用的 YFCC/Flickr 图片没有随包分发，只给了链接和署名。没有转写。会话类型都是 task-session，和 otoSpeech 280h 的 random-chat / product-review 会话不重复。发布方导出清单标 release_eligible: true，自动做过 PII 静音处理，参与者编号是 HMAC 假名。 这是 gated 数据集，用 Boxp 账号在 Hugging Face 点同意后下载（创始人 12-15 决定）。CC BY 4.0（可商用）；卡片要求不得识别说话人、不得还原被静音的内容， 任务素材按 resources 里记录的各自许可署名
+
+### otospeech_task_oriented_v2
+
+英语真人双人任务型全双工对话（v2）
+
+语言：en · 任务：full_duplex_dialogue
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [otospeech_task_oriented_v2@hf-352cd782f344](../../catalog/otospeech_task_oriented_v2.yaml#L1) | 17.4 | 已登记 | 没有 |
+
+- `otospeech_task_oriented_v2@hf-352cd782f344`：oto 发布的英语双人任务型全双工对话第二批：在 otoSpeech-full-duplex-task-oriented-20h 之后采集，那 58 段不重复。11 类任务（看图聊天 13 段、找不同 10、 NASA 求生排序 8、文字游戏 5、和 AI 一起聊 3、七巧板指挥 3、招聘决策 2、画像描述 2、口述填表 2、协同浏览 2、AI 任务 1），每段一个 48 kHz 双声道 FLAC， 一人一个声道。共 47 段、17.38 小时、29 个说话人编号，8,301 个和录音时间线对齐的交互事件、10 个参与者产出物。没有转写。 注意：发布方的导出清单 export-manifest.json 标 release_eligible: false，未完成项写的是“音频、事件和产出物的人工隐私审核”和“任务素材再分发许可审核”， 但仓库按 CC BY 4.0 公开发布；用于训练没有问题，对外再分发前先确认这两项。自动做过 PII 静音处理，参与者编号是 HMAC 假名。 这是 gated 数据集，用 Boxp 账号在 Hugging Face 点同意后下载（创始人 12-15 决定）。CC BY 4.0（可商用）；卡片要求不得识别说话人、不得还原被静音的内容
+
 ### perit_duplex_support
 
 英语客服角色扮演对话双声道（Perit）
