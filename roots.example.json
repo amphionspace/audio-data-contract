@@ -254,5 +254,6 @@
   "fakeorreal_norm": "/workspace/data/datasets/fakeorreal_norm",
   "librisevoc": "/workspace/data/datasets/librisevoc",
   "wavefake": "/workspace/data/datasets/wavefake",
-  "dfadd": "/workspace/data/datasets/dfadd"
+  "dfadd": "/workspace/data/datasets/dfadd",
+  "asvspoof5": "/workspace/data/datasets/asvspoof5"
 }
