@@ -251,6 +251,9 @@
   "slurp": "/workspace/data/datasets/slurp",
   "fsd50k": "/workspace/data/datasets/fsd50k",
   "crema_d": "/workspace/data/datasets/crema_d",
+  "otospeech_full_duplex_280h": "/workspace/data/datasets/otospeech_full_duplex_280h",
+  "otospeech_task_oriented_20h": "/workspace/data/datasets/otospeech_task_oriented_20h",
+  "otospeech_task_oriented_v2": "/workspace/data/datasets/otospeech_task_oriented_v2",
   "voicebench": "/workspace/data/datasets/voicebench",
   "vcb_bench": "/workspace/data/datasets/vcb_bench"
 }

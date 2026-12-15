@@ -1,6 +1,6 @@
 # 数据总览
 
-当前登记 **382 个数据集**；另有 **33 个下载来源声明**和 **1 个训练混合配方**。登记不代表本机文件已齐备。
+当前登记 **385 个数据集**；另有 **33 个下载来源声明**和 **1 个训练混合配方**。登记不代表本机文件已齐备。
 
 时长取单个版本的最大值，不跨版本相加；≈ 为参考表或估算值，— 为暂无完整时长。各版本的时长、说明、COS 地址和质量证据见[版本明细](data-versions.md)。
 
@@ -82,6 +82,9 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [nptel2020](data-versions.md#nptel2020) | en | 语音识别 | 13,358.3 | NPTEL2020 印度英语讲课的双引擎核对标签 | 没有 |
 | [open_clinical_conversations](data-versions.md#open_clinical_conversations) | en | 语音识别 | 51.9 | 英文模拟问诊录音合集（含 OSCE 272 场） | 没有 |
 | [open_yap](data-versions.md#open_yap) | en | 语音识别、带说话人标注的语音识别 | 8.9 | 熟人之间的英文双声道自然对话样本（Open Yap 1K） | 没有 |
+| [otospeech_full_duplex_280h](data-versions.md#otospeech_full_duplex_280h) | en | full_duplex_dialogue | 289.0 | 英语真人双人全双工对话（otoSpeech 280h） | 没有 |
+| [otospeech_task_oriented_20h](data-versions.md#otospeech_task_oriented_20h) | en | full_duplex_dialogue | 20.0 | 英语真人双人任务型全双工对话（20h） | 没有 |
+| [otospeech_task_oriented_v2](data-versions.md#otospeech_task_oriented_v2) | en | full_duplex_dialogue | 17.4 | 英语真人双人任务型全双工对话（v2） | 没有 |
 | [perit_duplex_support](data-versions.md#perit_duplex_support) | en | 语音识别、带说话人标注的语音识别 | 5.1 | 英语客服角色扮演对话双声道（Perit） | 没有 |
 | [podcast_fillers](data-versions.md#podcast_fillers) | en | 语音识别、带说话人标注的语音识别 | 145.2 | 英语播客整集（PodcastFillers 音频） | 没有 |
 | [primock57](data-versions.md#primock57) | en | 语音识别、带说话人标注的语音识别 | 8.6 | 英文全科医生模拟问诊分轨录音（PriMock57） | 没有 |
