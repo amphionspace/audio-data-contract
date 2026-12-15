@@ -248,5 +248,8 @@
   "librimix_test": "/workspace/data/datasets/librimix_test",
   "tse_benchmark": "/workspace/data/datasets/tse_benchmark",
   "emiliaduplex_compact": "/workspace/data/datasets/emiliaduplex_compact",
-  "slurp": "/workspace/data/datasets/slurp"
+  "slurp": "/workspace/data/datasets/slurp",
+  "ljspeech": "/workspace/data/datasets/ljspeech",
+  "asvspoof2019_la": "/workspace/data/datasets/asvspoof2019_la",
+  "fakeorreal_norm": "/workspace/data/datasets/fakeorreal_norm"
 }

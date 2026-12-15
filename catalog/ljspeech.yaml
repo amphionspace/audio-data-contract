@@ -1,0 +1,80 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: ljspeech
+  version: '1.1'
+  languages:
+  - en
+  tasks:
+  - deepfake_detection
+  aliases: []
+  artifacts:
+  - name: source
+    kind: source-directory
+    root_alias: ljspeech
+    relative_path: source/1.1
+    metadata:
+      file_count: 13106
+      expected_bytes: 3811723748
+      tree_sha256: e72d1fcc7c2b3b09a8ae8a383b9a311e7fd96ac6486459d7164bbb61c44bcaee
+  - name: audio-index
+    kind: audio-index
+    root_alias: ljspeech
+    relative_path: versions/1.1/audio-index.jsonl.gz
+    sha256: 6944baf9404b5a75c44e781cac0bad4edb33ec2dedf5a5d0b0fcfe5337dc3ecd
+    metadata:
+      record_count: 13100
+  - name: train-records
+    kind: audio-records
+    root_alias: ljspeech
+    relative_path: versions/1.1/records/train.jsonl.gz
+    sha256: 0947d1145c104205c0147d1ecce7137deb3f3ea50eec62c7cc921af09af3af66
+    metadata:
+      record_count: 13100
+  splits:
+    train:
+      artifacts:
+        records:
+        - train-records
+        audio_index:
+        - audio-index
+        source:
+        - source
+      task: deepfake_detection
+      statistics:
+        records: 13100
+        bonafide: 13100
+        spoof: 0
+        duration_hours: 23.9214
+        duration_basis: audio header duration (soundfile) of every file in the split
+        sample_formats:
+          1ch/22050Hz: 13100
+        speakers: 1
+        by_attack:
+          bonafide: 13100
+  provenance:
+    audio_construction: real_recording
+    text_source: none
+    speaker_source: corpus_labels
+    listening:
+      status: none
+    allowed_uses:
+    - train
+    - model_selection
+    summary: LJSpeech 1.1 英语单人朗读（伪造检测真人侧）
+    source: keithito.com
+    source_id: ljspeech:1.1
+    revision: '1.1'
+    url: https://keithito.com/LJ-Speech-Dataset/
+    release_date: 2017-07
+    description: LJ Speech 1.1：一位女性朗读 7 本非虚构书籍的英文片段，13,100 条 22.05 kHz 单声道 wav、23.92 小时，带人工转写 metadata.csv。记录里不带文本（人工转写在 source 目录的 metadata.csv）。这里登记为伪造语音检测的真人（bonafide）样本，和 wavefake@zenodo-5642694 里 7 个 ljspeech_* 声码器重合成目录成对使用（WaveFake 配方的真人侧）；发布方没有官方划分，全部放在 train。记录 target 全为 bonafide，labels.speaker 为 LJ。来源键 ljspeech:LJxxx-xxxx 与 WaveFake 的 LJSpeech 重合成共用，按录音编号排除时会同时排除两边。原始归档 LJSpeech-1.1.tar.bz2 的 SHA256（be1a3045…）由上传方核对过。公有领域。 经 COS 暂存目录 incoming/majunjie/20261210-deepfake/ 入库（AF-642，马浚杰从官方源下载上传，每个文件上传后读回比对 SHA256；开发机拉取后逐个文件对照上传清单 partial-batch-*.json 的 SHA256 和字节数核对）。
+    license:
+    - public-domain
+    download_scope: LJSpeech-1.1.tar.bz2 全部 13,100 个 wav 加 metadata.csv、README
+    integrity: verified
+    integrity_method: 每个文件对照上传清单 partial-batch-*.json 的 SHA256 和字节数（上传方从官方归档读出后计算）；source 目录树哈希按 路径\0字节数\0SHA256 排序累加
+    source_keys:
+    - namespace: ljspeech
+      fields:
+      - id
+      pattern: LJ\d{3}-\d{4}
+    intake_task: AF-642
+    local_scan_date: '2026-12-15'
