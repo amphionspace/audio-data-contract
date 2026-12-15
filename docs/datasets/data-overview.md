@@ -142,7 +142,7 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [emilia_zh](data-versions.md#emilia_zh) | zh | 语音识别 | 40,848.4 | Emilia 中文野外语音（已清洗） | 快照 20260914、`备份桶:audio-data-contract/datasets/emilia_zh/` |
 | [emotion1200_zh](data-versions.md#emotion1200_zh) | zh | 说话人情感分类、情感与说话风格描述、语音情感识别 | 4.9 | 中文情感识别与描述评测（Emotion1200） | 快照 20260914、`备份桶:audio-data-contract/datasets/` 下 3 个目录 |
 | [fleurs_zh](data-versions.md#fleurs_zh) | zh | 语音识别 | 14.1 | 多语朗读中文部分（FLEURS） | 部分版本：快照 20260914、`备份桶:audio-data-contract/datasets/fleurs_zh/` |
-| [fourhz_meeting](data-versions.md#fourhz_meeting) | zh | 带说话人标注的语音识别 | 10.4 | 4Hz 会议服务真实录音回归，无参考答案 | 没有 |
+| [fourhz_meeting](data-versions.md#fourhz_meeting) | zh | 带说话人标注的语音识别 | 10.4 | 4Hz 会议服务真实录音回归，无参考答案 | `备份桶:audio-data-contract/datasets/fourhz_meeting/` |
 | [hi_mia](data-versions.md#hi_mia) | zh | 说话人身份识别、声纹验证 | 533.6 | 固定中文唤醒词的远场声纹验证（HI-MIA） | 快照 20260914、`备份桶:audio-data-contract/datasets/hi_mia/` |
 | [hw_grpo_candidates](data-versions.md#hw_grpo_candidates) | zh | 热词增强语音识别 | 62.1 | GRPO 热词挖掘候选（未背过的中文热词提示，含近音易混词） | `备份桶:audio-data-contract/datasets/hw_grpo_candidates/` |
 | [kespeech](data-versions.md#kespeech) | zh | 语音识别、热词增强语音识别 | 1,434.8 | 普通话与 8 种次方言（KeSpeech）；含清洗和热词版 | 部分版本：快照 20260914、`备份桶:audio-data-contract/datasets/kespeech/`、`备份桶:audio-data-contract/datasets/kespeech_hotwords/` |
