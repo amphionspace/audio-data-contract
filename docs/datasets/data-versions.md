@@ -188,6 +188,21 @@ Common Voice 英语众包朗读；含清洗、热词、加噪版
 
 - `coraal@uoregon-2023.06`：俄勒冈大学 Corpus of Regional African American Language v2023.06：8 个地区组件、271 段社会语言学访谈录音、160.9 小时、226 位说话人， 44.1 kHz 单声道 WAV，录音年代从 1966 到 2019 年。每段有带时间戳和说话人的人工逐句转写（textfiles、Praat TextGrid、ELAN 三种格式）， 元数据表给出说话人性别、年龄组、出生年份、受教育程度、职业等社会背景。真实的长篇自然对话，包含方言语法和发音，是检验英语 ASR 在非标准口音和老旧录音上表现的常用长音频评测（Open ASR Leaderboard 的长音频项也用到它），也可用于训练。官方没有公布哈希， 下载时对每个压缩包做了完整 gzip 校验。官方文件清单里 LES、VLD 两个元数据文件的链接写错了版本号，已改用实际的 *_metadata_2021.07.txt；VLD 元数据里的 VLD_se0_ag2_f_01_2 实际音频名为 VLD_se0_ag3_f_01_2。CC BY-NC-SA 4.0
 
+### crema_d
+
+英文表演情绪语音（CREMA-D）
+
+语言：en · 任务：语音情感识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [crema_d@github-1658cd34](../../catalog/crema_d.yaml#L1) | — | 未登记 | 没有 |
+| [crema_d@ser-split-20261215](../../catalog/crema_d.yaml#L91) | 5.3 | 已登记 | 没有 |
+
+- `crema_d@github-1658cd34`：CREMA-D：91 位演员（男 48、女 43，20–74 岁，多族裔）用六种情绪（生气、厌恶、害怕、高兴、中性、悲伤）和四档强度读 12 句固定的话，共 7,442 段，16 kHz 单声道 WAV； 每段有众包评分（只听声音、只看画面、音画同看），summaryTable.csv 给出多数票和平均强度。只下载了 AudioWAV 和元数据，没有下载视频和 MP3
+- `crema_d@ser-split-20261215`：AmphionLive 下一代 S2 的英文情绪训练集和 G3 表演类留出说话人测试集（Flow AF-795、AF-894，需求单第 3 项）。target 和 labels.emotion 是演员被要求表演的情绪，labels.emotion4 映射 S2 的四类（neutral、happy、angry、sad），厌恶和害怕为 null；labels.speaker 是演员编号，另带性别、年龄、族裔、句子和强度；metadata.voice_vote 是众包只听声音时的多数票，可用来挑出听感和表演 标签不一致的片段（训练 2416 / 4989、测试 1147 / 2452 条一致）。测试划分：男女各 15 位演员，按种子哈希顺序取，共 30 位、2452 条； 其余 61 位训练、4989 条；两边都含全部六种情绪，四类共 3285 / 1614 条。provenance.holdout 声明测试演员，任何训练读到这些演员的 CREMA-D 记录都会被去掉。12 句话在训练和测试里都出现（每句都有全部情绪），文字不泄露情绪。去掉时长不在 0.5–10 秒内的片段（README 说 1076_MTI_SAD_XX 没有声音），名单见 report.json。 与本地 6 个情绪评测集（Emotion1200、IEMOCAP、MELD、MSP-Podcast、BIIC-Podcast、M3ED）来源不同，没有重叠
+- 含派生版本（与源数据可能重叠）
+
 ### cs_dialogue_en
 
 CS-Dialogue 对话中的纯英文语句

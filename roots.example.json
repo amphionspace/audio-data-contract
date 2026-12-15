@@ -249,5 +249,6 @@
   "tse_benchmark": "/workspace/data/datasets/tse_benchmark",
   "emiliaduplex_compact": "/workspace/data/datasets/emiliaduplex_compact",
   "slurp": "/workspace/data/datasets/slurp",
-  "fsd50k": "/workspace/data/datasets/fsd50k"
+  "fsd50k": "/workspace/data/datasets/fsd50k",
+  "crema_d": "/workspace/data/datasets/crema_d"
 }

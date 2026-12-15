@@ -1,6 +1,6 @@
 # 数据总览
 
-当前登记 **379 个数据集**；另有 **33 个下载来源声明**和 **1 个训练混合配方**。登记不代表本机文件已齐备。
+当前登记 **380 个数据集**；另有 **33 个下载来源声明**和 **1 个训练混合配方**。登记不代表本机文件已齐备。
 
 时长取单个版本的最大值，不跨版本相加；≈ 为参考表或估算值，— 为暂无完整时长。各版本的时长、说明、COS 地址和质量证据见[版本明细](data-versions.md)。
 
@@ -34,6 +34,7 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [chime6](data-versions.md#chime6) | en | 语音识别、重叠语音检测、带说话人标注的语音识别、说话人分段与归属、目标说话人语音识别 | 174.5 | 家庭聚会英文对话，多通道远场重叠（CHiME-6） | 快照 20260914、`备份桶:audio-data-contract/datasets/chime6/` |
 | [common_voice_en](data-versions.md#common_voice_en) | en | 语音识别、热词增强语音识别 | 1,862.7 | Common Voice 英语众包朗读；含清洗、热词、加噪版 | 快照 20260914、`备份桶:audio-data-contract/datasets/` 下 26 个目录 |
 | [coraal](data-versions.md#coraal) | en | 语音识别、带说话人标注的语音识别 | 160.9 | 非裔美国英语社会语言学访谈（CORAAL） | 没有 |
+| [crema_d](data-versions.md#crema_d) | en | 语音情感识别 | 5.3 | 英文表演情绪语音（CREMA-D） | 没有 |
 | [cs_dialogue_en](data-versions.md#cs_dialogue_en) | en | 语音识别、热词增强语音识别 | 26.6 | CS-Dialogue 对话中的纯英文语句 | 快照 20260914、`备份桶:audio-data-contract/datasets/cs_dialogue_en/` |
 | [datahive_en_conversations](data-versions.md#datahive_en_conversations) | en | 语音识别、带说话人标注的语音识别、说话人分段与归属 | 5.0 | 美式英语熟人双声道通话（DataHive 公开样本） | 没有 |
 | [dipco](data-versions.md#dipco) | en | 语音识别、带说话人标注的语音识别、说话人分段与归属 | 6.5 | 家庭晚宴英文对话，近讲与远场阵列（DiPCo） | `备份桶:audio-data-contract/datasets/dipco/` |

@@ -25,6 +25,7 @@
 | [普通 ASR 背景人声评测集](datasets/asr-babble-bench.md) | 只有背景人声时的误输出率，以及一句话前后有背景人声时的字错率 |
 | [目标说话人训练素材池](datasets/ts-robust-pools.md) | 干扰人、非人声、多句场景、DNS5 训练噪声与房间响应，与评测集的隔离 |
 | [FSD50K 单一主事件片段](datasets/fsd50k-single-event.md) | 声音事件选择题训练素材：筛选规则、逐条许可与署名、200 类中文译名、构题时的层级注意 |
+| [CREMA-D 情绪识别](datasets/crema-d.md) | 英文表演情绪：按演员留出的测试划分、四类映射、众包听感投票、许可义务 |
 | [说话人数据](datasets/speaker-preparation.md) | CN-Celeb、3D-Speaker、HI-MIA、CHiME-6 的训练和评测入口 |
 | [Diarization 评测切片](datasets/diarization-benchmark.md) | 六组冻结的本地说话人分段评测切片的身份映射、格式和来源限制 |
 | [SOT 时间戳](datasets/sot-timestamps.md) | 时间戳来源、版本状态和进度查询 |
