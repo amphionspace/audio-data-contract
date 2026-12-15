@@ -73,6 +73,13 @@
           sentences: 0
           against: common_voice_pt / mls_pt @pt-train-v1-20261117 train (kept and pre-clean rows)
   provenance:
+    # 来源声明：Common Voice 官方 dev / test 都取自 validated（至少两人投票确认录音与原句一致），文本是原句、未改写；
+    # 说话人是发布方的 client_id；本方没人听审。公开测试集、与训练零重叠，可对外评测。
+    audio_construction: real_recording
+    text_source: human
+    speaker_source: corpus_labels
+    listening: {status: none}
+    allowed_uses: [model_selection, external_evaluation]
     summary: Common Voice 27.0 葡语 dev/test
     preparation_status: prepared
     owner: mingdong
@@ -155,6 +162,13 @@
           sentences: 0
           against: common_voice_pt / mls_pt @pt-train-v1-20261117 train (kept and pre-clean rows)
   provenance:
+    # 来源声明：MLS 官方 dev / test 原样（有声书真人录音，文本是发布方 ASR 对齐切出的书原文，从严写 machine）；
+    # 说话人编号来自发布方；本方没人听审。公开测试集、与训练零重叠，可对外评测。
+    audio_construction: real_recording
+    text_source: machine
+    speaker_source: corpus_labels
+    listening: {status: none}
+    allowed_uses: [model_selection, external_evaluation]
     summary: MLS 葡语有声书 dev/test
     preparation_status: prepared
     owner: mingdong
@@ -205,6 +219,13 @@
           sentences: 0
           against: common_voice_pt / mls_pt @pt-train-v1-20261117 train (kept and pre-clean rows)
   provenance:
+    # 来源声明：FLEURS 官方 test 原样（母语者朗读维基句子，文本是所读原句）；FLEURS 没有说话人编号；本方没人听审。
+    # 公开测试集、与训练零重叠，可对外评测。
+    audio_construction: real_recording
+    text_source: human
+    speaker_source: none
+    listening: {status: none}
+    allowed_uses: [model_selection, external_evaluation]
     summary: FLEURS 巴西葡语 test
     preparation_status: prepared
     owner: mingdong

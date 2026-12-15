@@ -3651,14 +3651,14 @@ A 线英文合成对话（Emilia2 短句拼接）
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
-| [hotword_bench@ar-v1-20261127](../../catalog/hotword_bench.yaml#L1559) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/hotword_bench/` |
+| [hotword_bench@ar-v1-20261127](../../catalog/hotword_bench.yaml#L1568) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/hotword_bench/` |
 | [hotword_bench@es-v1-20261111](../../catalog/hotword_bench.yaml#L1284) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/hotword_bench/` |
-| [hotword_bench@id-v2-20261211](../../catalog/hotword_bench.yaml#L2645) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/hotword_bench/` |
-| [hotword_bench@ja-v2-20261211](../../catalog/hotword_bench.yaml#L2379) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/hotword_bench/` |
-| [hotword_bench@ko-v1-20261203](../../catalog/hotword_bench.yaml#L1956) | — | 未登记 | 没有 |
+| [hotword_bench@id-v2-20261211](../../catalog/hotword_bench.yaml#L2654) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/hotword_bench/` |
+| [hotword_bench@ja-v2-20261211](../../catalog/hotword_bench.yaml#L2388) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/hotword_bench/` |
+| [hotword_bench@ko-v1-20261203](../../catalog/hotword_bench.yaml#L1965) | — | 未登记 | 没有 |
 | [hotword_bench@pt-v1-20261117](../../catalog/hotword_bench.yaml#L1428) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/hotword_bench/` |
-| [hotword_bench@ru-v2-20261211](../../catalog/hotword_bench.yaml#L2512) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/hotword_bench/` |
-| [hotword_bench@th-v1-20261203](../../catalog/hotword_bench.yaml#L2249) | — | 未登记 | 没有 |
+| [hotword_bench@ru-v2-20261211](../../catalog/hotword_bench.yaml#L2521) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/hotword_bench/` |
+| [hotword_bench@th-v1-20261203](../../catalog/hotword_bench.yaml#L2258) | — | 未登记 | 没有 |
 | [hotword_bench@v1-20261018](../../catalog/hotword_bench.yaml#L1) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/hotword_bench/` |
 | [hotword_bench@v2-20261019](../../catalog/hotword_bench.yaml#L386) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/hotword_bench/` |
 | [hotword_bench@v3-20261020](../../catalog/hotword_bench.yaml#L774) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/hotword_bench/` |
@@ -5830,7 +5830,7 @@ FLEURS 巴西葡语朗读
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [fleurs_pt@hf-70bb2e84b976](../../catalog/fleurs_pt.yaml#L1) | 14.7 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/fleurs_pt/` |
-| [fleurs_pt@pt-eval-v1-20261117](../../catalog/pt_eval_v1.yaml#L166) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/fleurs_pt/` |
+| [fleurs_pt@pt-eval-v1-20261117](../../catalog/pt_eval_v1.yaml#L180) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/fleurs_pt/` |
 | [fleurs_pt@pt-train-v2-20261129](../../catalog/pt_train_v2.yaml#L602) | 10.2 | 已登记 | 没有 |
 | [fleurs_pt@pt-train-v2-20261129-hwconf-v1-20261207](../../catalog/pt_train_v3.yaml#L1734) | 5.3 | 已登记 | 没有 |
 
@@ -6317,7 +6317,7 @@ MLS 葡语有声书朗读
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [mls_pt@openslr-94](../../catalog/mls_pt.yaml#L1) | 168.3 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/mls_pt/` |
-| [mls_pt@pt-eval-v1-20261117](../../catalog/pt_eval_v1.yaml#L84) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/mls_pt/` |
+| [mls_pt@pt-eval-v1-20261117](../../catalog/pt_eval_v1.yaml#L91) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/mls_pt/` |
 | [mls_pt@pt-train-v1-20261117](../../catalog/pt_train_v1.yaml#L88) | 154.9 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/mls_pt/` |
 | [mls_pt@pt-train-v1-20261117-hwconf-v1-20261207](../../catalog/pt_train_v3.yaml#L1514) | 76.8 | 已登记 | 没有 |
 
