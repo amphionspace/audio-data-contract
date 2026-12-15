@@ -1829,6 +1829,17 @@
   provenance:
     status: complete
     synthetic: full
+    # 来源声明：真实语句（AISHELL-2/3 test、Emilia2）按生成器放置的房间、电平和噪声模拟混合，全合成，只作选模。
+    # 文本：AISHELL 是语料人工转写，Emilia2 是机器转写（另经 ASR 错误率筛选）；记录没有逐条标 labels.reference_kind，
+    # AISHELL 父版本也还没声明来源，所以人工那部分按 unknown 写。说话人：目标和干扰人由生成器放置；注册段配对用的身份，
+    # AISHELL 来自语料标注，Emilia2 是每期节目一人、按声纹合并的（model_inferred）。
+    audio_construction: simulated_mix
+    text_source: [machine, unknown]
+    speaker_source: [construction, corpus_labels, model_inferred]
+    listening:
+      status: none
+      note: 没有人听审；模型抽听（gpt-6.3，每格 1 条）和 DiariZen 复核全部底样本见 scripts/run_records/tse-benchmark-v3-20261211/QC.md
+    allowed_uses: [model_selection]
     superseded_by: tse_benchmark@v3.1-20261214
     summary: TSE 评测集 v3：重叠程度 × 劣化条件
     owner: mingdong
@@ -2182,6 +2193,17 @@
   provenance:
     status: complete
     synthetic: full
+    # 来源声明：真实语句（VCTK、LibriSpeech test、Emilia2）按生成器放置的房间、电平和噪声模拟混合，全合成，只作选模。
+    # 文本：VCTK 是朗读稿，LibriSpeech 是书本原文经 ASR 对齐（同 mls_pt 从严算机器），Emilia2 是机器转写（另经 ASR 错误率筛选）；
+    # 记录没有逐条标 labels.reference_kind，父版本也还没声明来源，所以 VCTK 那部分按 unknown 写。说话人：目标和干扰人由生成器放置；
+    # 注册段配对用的身份，VCTK、LibriSpeech 来自语料标注，Emilia2 是每期节目一人、按声纹合并的（model_inferred）。
+    audio_construction: simulated_mix
+    text_source: [machine, unknown]
+    speaker_source: [construction, corpus_labels, model_inferred]
+    listening:
+      status: none
+      note: 没有人听审；模型抽听（gpt-6.3，每格 1 条）和 DiariZen 复核全部底样本见 scripts/run_records/tse-benchmark-v3-20261211/QC.md
+    allowed_uses: [model_selection]
     superseded_by: tse_benchmark@en-v3.1-20261214
     summary: TSE 评测集 v3：重叠程度 × 劣化条件
     owner: mingdong
@@ -2296,7 +2318,18 @@
         description: 真实轮次对话窗口，无参考目标（方案 A）
   provenance:
     status: complete
-    synthetic: none
+    synthetic: partial
+    # 来源声明：会议远场与 Emilia2-dialog 的真实对话窗口按原时间线切（real_conversation）；enroll_degraded 的注册段是真实注册段
+    # 加模拟房间和噪声（simulated_mix），所以 synthetic 是 partial。文本：会议用语料人工转写，Emilia2-dialog 用两个 ASR 一致的
+    # 机器转写；记录没有逐条标 labels.reference_kind，unknown 一并列上。说话人：会议用语料标注，Emilia2-dialog 来自说话人分离。
+    # 含内部数据 Emilia2-dialog，CHiME-6 的使用条款还没核对，先只写 model_selection；要对外评测时按来源拆开再定。
+    audio_construction: [real_conversation, simulated_mix]
+    text_source: [human, machine, unknown]
+    speaker_source: [corpus_labels, model_inferred]
+    listening:
+      status: none
+      note: 没有人听审；模型抽听只覆盖合成部分，真实部分的注册段漏音和窗口人数用 DiariZen 复核，见 scripts/run_records/tse-benchmark-v3-20261211/PROTOCOL.md
+    allowed_uses: [model_selection]
     superseded_by: tse_benchmark@real-v4-20261215
     summary: TSE 评测集 v3：重叠程度 × 劣化条件
     owner: mingdong
@@ -2304,12 +2337,19 @@
     build_script: scripts/run_records/tse-benchmark-v3-20261211/gen/real_build.py
     description: TSE 评测集 v3 真实部分：会议远场（AliMeeting、AMI、CHiME-6、DiPCo、NOTSOFAR）与 Emilia2-dialog 的轮次对话窗口，注册段为同场单人段（近讲优先、SE、筛选、漏音检查），原始与注册劣化两种条件，无参考目标。按 AF-630 李煦定稿方案构建。只用于评测，不进训练。 构建协议见 scripts/run_records/tse-benchmark-v3-20261211/PROTOCOL.md。
     sources:
-    - alimeeting (openslr-119 Eval/Test far ch0 + near)
-    - ami_sdm / ami_ihm (test, dev)
-    - chime6 (eval, dev)
-    - dipco (eval, dev)
-    - notsofar (eval, dev1)
-    - emilia2_dialog@dialog-turn-taking-20261013-enroll (eval/test)
+    - alimeeting@openslr-119-local-20260826:dev
+    - alimeeting@openslr-119-local-20260826:test
+    - ami_sdm 本机官方目录 ami_full-0690e5f9/sdm 的 Array1-01（test、dev 会议，未登记）
+    - ami_ihm@hf-edinburghcstr-20261023:test
+    - ami_ihm@hf-edinburghcstr-20261023:dev
+    - chime6@speaker-records-v1-20260912:test
+    - chime6@speaker-records-v1-20260912:dev
+    - dipco@zenodo-8122551-20261023:eval
+    - dipco@zenodo-8122551-20261023:dev
+    - notsofar@hf-ba8fd0f034ce-recorded-240825.1:eval
+    - notsofar@hf-ba8fd0f034ce-recorded-240825.1:dev
+    - emilia2_dialog@dialog-turn-taking-20261013-enroll:eval
+    - emilia2_dialog@dialog-turn-taking-20261013-enroll:test
     - musan@legacy-20260804
     - dns5_noise_train@v1-20261016
     - noise_open:babble_synth
@@ -2653,6 +2693,17 @@
   provenance:
     status: complete
     synthetic: full
+    # 来源声明：真实语句（AISHELL-2/3 test、Emilia2）按生成器放置的房间、电平和噪声模拟混合，全合成，只作选模。
+    # 文本：AISHELL 是语料人工转写，Emilia2 是机器转写（另经 ASR 错误率筛选）；记录没有逐条标 labels.reference_kind，
+    # AISHELL 父版本也还没声明来源，所以人工那部分按 unknown 写。说话人：目标和干扰人由生成器放置；注册段配对用的身份，
+    # AISHELL 来自语料标注，Emilia2 是每期节目一人、按声纹合并的（model_inferred）。
+    audio_construction: simulated_mix
+    text_source: [machine, unknown]
+    speaker_source: [construction, corpus_labels, model_inferred]
+    listening:
+      status: none
+      note: 没有人听审；模型抽听（gpt-6.3，每格 1 条）和 DiariZen 复核全部底样本见 scripts/run_records/tse-benchmark-v3-20261211/QC.md
+    allowed_uses: [model_selection]
     superseded_by: tse_benchmark@v4-20261215
     summary: TSE 评测集 v3.1：重叠程度 × 劣化条件
     owner: mingdong
@@ -3007,6 +3058,17 @@
   provenance:
     status: complete
     synthetic: full
+    # 来源声明：真实语句（VCTK、LibriSpeech test、Emilia2）按生成器放置的房间、电平和噪声模拟混合，全合成，只作选模。
+    # 文本：VCTK 是朗读稿，LibriSpeech 是书本原文经 ASR 对齐（同 mls_pt 从严算机器），Emilia2 是机器转写（另经 ASR 错误率筛选）；
+    # 记录没有逐条标 labels.reference_kind，父版本也还没声明来源，所以 VCTK 那部分按 unknown 写。说话人：目标和干扰人由生成器放置；
+    # 注册段配对用的身份，VCTK、LibriSpeech 来自语料标注，Emilia2 是每期节目一人、按声纹合并的（model_inferred）。
+    audio_construction: simulated_mix
+    text_source: [machine, unknown]
+    speaker_source: [construction, corpus_labels, model_inferred]
+    listening:
+      status: none
+      note: 没有人听审；模型抽听（gpt-6.3，每格 1 条）和 DiariZen 复核全部底样本见 scripts/run_records/tse-benchmark-v3-20261211/QC.md
+    allowed_uses: [model_selection]
     superseded_by: tse_benchmark@en-v4-20261215
     summary: TSE 评测集 v3.1：重叠程度 × 劣化条件
     owner: mingdong
@@ -3362,6 +3424,17 @@
   provenance:
     status: complete
     synthetic: full
+    # 来源声明：真实语句（AISHELL-2/3 test、Emilia2）按生成器放置的房间、电平和噪声模拟混合，全合成，只作选模。
+    # 文本：AISHELL 是语料人工转写，Emilia2 是机器转写（另经 ASR 错误率筛选）；记录没有逐条标 labels.reference_kind，
+    # AISHELL 父版本也还没声明来源，所以人工那部分按 unknown 写。说话人：目标和干扰人由生成器放置；注册段配对用的身份，
+    # AISHELL 来自语料标注，Emilia2 是每期节目一人、按声纹合并的（model_inferred）。
+    audio_construction: simulated_mix
+    text_source: [machine, unknown]
+    speaker_source: [construction, corpus_labels, model_inferred]
+    listening:
+      status: none
+      note: 没有人听审；模型抽听（gpt-6.3，每格 1 条）和 DiariZen 复核全部底样本见 scripts/run_records/tse-benchmark-v3-20261211/QC.md
+    allowed_uses: [model_selection]
     summary: TSE 评测集 v4：重叠程度 × 劣化条件（劣化调轻）
     owner: mingdong
     snapshot_date: '2026-12-15'
@@ -3715,6 +3788,17 @@
   provenance:
     status: complete
     synthetic: full
+    # 来源声明：真实语句（VCTK、LibriSpeech test、Emilia2）按生成器放置的房间、电平和噪声模拟混合，全合成，只作选模。
+    # 文本：VCTK 是朗读稿，LibriSpeech 是书本原文经 ASR 对齐（同 mls_pt 从严算机器），Emilia2 是机器转写（另经 ASR 错误率筛选）；
+    # 记录没有逐条标 labels.reference_kind，父版本也还没声明来源，所以 VCTK 那部分按 unknown 写。说话人：目标和干扰人由生成器放置；
+    # 注册段配对用的身份，VCTK、LibriSpeech 来自语料标注，Emilia2 是每期节目一人、按声纹合并的（model_inferred）。
+    audio_construction: simulated_mix
+    text_source: [machine, unknown]
+    speaker_source: [construction, corpus_labels, model_inferred]
+    listening:
+      status: none
+      note: 没有人听审；模型抽听（gpt-6.3，每格 1 条）和 DiariZen 复核全部底样本见 scripts/run_records/tse-benchmark-v3-20261211/QC.md
+    allowed_uses: [model_selection]
     summary: TSE 评测集 v4：重叠程度 × 劣化条件（劣化调轻）
     owner: mingdong
     snapshot_date: '2026-12-15'
@@ -3829,19 +3913,37 @@
         description: 真实轮次对话窗口，无参考目标（方案 A）
   provenance:
     status: complete
-    synthetic: none
+    synthetic: partial
+    # 来源声明：会议远场与 Emilia2-dialog 的真实对话窗口按原时间线切（real_conversation）；enroll_degraded 的注册段是真实注册段
+    # 加模拟房间和噪声（simulated_mix），所以 synthetic 是 partial。文本：会议用语料人工转写，Emilia2-dialog 用两个 ASR 一致的
+    # 机器转写；记录没有逐条标 labels.reference_kind，unknown 一并列上。说话人：会议用语料标注，Emilia2-dialog 来自说话人分离。
+    # 含内部数据 Emilia2-dialog，CHiME-6 的使用条款还没核对，先只写 model_selection；要对外评测时按来源拆开再定。
+    audio_construction: [real_conversation, simulated_mix]
+    text_source: [human, machine, unknown]
+    speaker_source: [corpus_labels, model_inferred]
+    listening:
+      status: none
+      note: 没有人听审；模型抽听只覆盖合成部分，真实部分的注册段漏音和窗口人数用 DiariZen 复核，见 scripts/run_records/tse-benchmark-v3-20261211/PROTOCOL.md
+    allowed_uses: [model_selection]
     summary: TSE 评测集 v4：重叠程度 × 劣化条件（劣化调轻）
     owner: mingdong
     snapshot_date: '2026-12-15'
     build_script: scripts/run_records/tse-benchmark-v3-20261211/gen/real_regrade.py
     description: TSE 评测集 v4 真实部分：会议远场（AliMeeting、AMI、CHiME-6、DiPCo、NOTSOFAR）与 Emilia2-dialog 的轮次对话窗口，注册段为同场单人段（近讲优先、SE、筛选、漏音检查），原始与注册劣化两种条件，无参考目标。按 AF-630 李煦定稿方案构建。只用于评测，不进训练。 构建协议见 scripts/run_records/tse-benchmark-v3-20261211/PROTOCOL.md。 v4（2026-12-15）取代 real-v3-20261211：按 AF-630 李煦 12-14 的要求把劣化调轻——声源到麦克风距离 ≤2 m（原 ≤3 m）、噪声 SNR 0–20 dB（原 −5–15 dB），其他参数不变。窗口与 v3 相同；原始条件 300 条与上一版字节相同，音频直接引用上一版的文件。用清单、房间响应和脚本重新生成的音频与发布的逐字节相同，见 scripts/run_records/tse-benchmark-v3-20261211/PROTOCOL.md 第 6、7 节。
     sources:
-    - alimeeting (openslr-119 Eval/Test far ch0 + near)
-    - ami_sdm / ami_ihm (test, dev)
-    - chime6 (eval, dev)
-    - dipco (eval, dev)
-    - notsofar (eval, dev1)
-    - emilia2_dialog@dialog-turn-taking-20261013-enroll (eval/test)
+    - alimeeting@openslr-119-local-20260826:dev
+    - alimeeting@openslr-119-local-20260826:test
+    - ami_sdm 本机官方目录 ami_full-0690e5f9/sdm 的 Array1-01（test、dev 会议，未登记）
+    - ami_ihm@hf-edinburghcstr-20261023:test
+    - ami_ihm@hf-edinburghcstr-20261023:dev
+    - chime6@speaker-records-v1-20260912:test
+    - chime6@speaker-records-v1-20260912:dev
+    - dipco@zenodo-8122551-20261023:eval
+    - dipco@zenodo-8122551-20261023:dev
+    - notsofar@hf-ba8fd0f034ce-recorded-240825.1:eval
+    - notsofar@hf-ba8fd0f034ce-recorded-240825.1:dev
+    - emilia2_dialog@dialog-turn-taking-20261013-enroll:eval
+    - emilia2_dialog@dialog-turn-taking-20261013-enroll:test
     - musan@legacy-20260804
     - dns5_noise_train@v1-20261016
     - noise_open:babble_synth

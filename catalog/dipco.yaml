@@ -154,6 +154,7 @@
         duration_basis: session length, each session counted once
         audio_files: 195
       provenance:
+        allowed_uses: [model_selection]
         source_split: dev (S02, S04, S05, S09, S10)
         layout: audio/dev/<session>_<P<id>|U0<n>.CH<c>>.wav; transcriptions/dev/<session>.json
     eval:
@@ -172,9 +173,16 @@
         duration_basis: session length, each session counted once
         audio_files: 195
       provenance:
+        allowed_uses: [model_selection, external_evaluation]
         source_split: eval (S01, S03, S06, S07, S08)
         layout: audio/eval/<session>_<P<id>|U0<n>.CH<c>>.wav; transcriptions/eval/<session>.json
   provenance:
+    # 来源声明：晚宴真实多人对话（近讲麦克风与远场设备同录），官方逐句人工转写，说话人用语料标注；我们没有听审记录。
+    # 用途按官方划分写在 split 上：dev 选模，eval 选模和对外评测（CDLA-Permissive-1.0）。
+    audio_construction: real_conversation
+    text_source: human
+    speaker_source: corpus_labels
+    listening: {status: unknown}
     source: DiPCo (Amazon, JHU CLSP), official session-level release on Zenodo record 8122551
     url: https://zenodo.org/records/8122551
     snapshot_date: '2026-10-23'

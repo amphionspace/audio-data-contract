@@ -5050,12 +5050,12 @@ TSE 评测集：5 类声学环境，合成部分带干净目标
 |---|---:|---|---|
 | [tse_benchmark@en-v1-20261209](../../catalog/tse_benchmark.yaml#L311) | 6.0 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/tse_benchmark/` |
 | [tse_benchmark@en-v2-20261210](../../catalog/tse_benchmark.yaml#L1184) | 6.0 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/tse_benchmark/` |
-| [tse_benchmark@en-v4-20261215](../../catalog/tse_benchmark.yaml#L3378) | 7.2 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/tse_benchmark/` |
+| [tse_benchmark@en-v4-20261215](../../catalog/tse_benchmark.yaml#L3451) | 7.2 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/tse_benchmark/` |
 | [tse_benchmark@real-v1-20261209](../../catalog/tse_benchmark.yaml#L620) | 3.0 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/tse_benchmark/` |
-| [tse_benchmark@real-v4-20261215](../../catalog/tse_benchmark.yaml#L3732) | 3.5 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/tse_benchmark/` |
+| [tse_benchmark@real-v4-20261215](../../catalog/tse_benchmark.yaml#L3816) | 3.5 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/tse_benchmark/` |
 | [tse_benchmark@v1-20261209](../../catalog/tse_benchmark.yaml#L1) | 5.8 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/tse_benchmark/` |
 | [tse_benchmark@v2-20261210](../../catalog/tse_benchmark.yaml#L874) | 5.8 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/tse_benchmark/` |
-| [tse_benchmark@v4-20261215](../../catalog/tse_benchmark.yaml#L3025) | 6.8 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/tse_benchmark/` |
+| [tse_benchmark@v4-20261215](../../catalog/tse_benchmark.yaml#L3087) | 6.8 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/tse_benchmark/` |
 
 - `tse_benchmark@en-v1-20261209`：目标说话人提取（TSE）评测集的合成部分（英文）：VCTK、LibriSpeech test-clean 的干净录音作目标，VCTK、LibriSpeech test-clean/test-other、CS-Dialogue 英文 test 作干扰人，按近讲、小房间、中房间、大房间、室外 5 类声学环境合成，每条目标在场的样本带与混合音对齐的干净目标参考。只用于评测，不进训练。配方见 scripts/ts_benchmark/recipe-tse-en.yaml
 - `tse_benchmark@en-v2-20261210`：目标说话人提取（TSE）评测集的合成部分（英文）：VCTK、LibriSpeech test-clean 的干净录音作目标，VCTK、LibriSpeech test-clean/test-other、CS-Dialogue 英文 test 作干扰人，按近讲、小房间、中房间、大房间、室外 5 类声学环境合成， 每条目标在场的样本带与混合音对齐的干净目标参考。注册音频每句去掉首尾静音后拼满 10 秒（v2，混合音与 v1 相同）。只用于评测，不进训练。配方见 scripts/ts_benchmark/recipe-tse-en.yaml
