@@ -5878,15 +5878,18 @@ FLEURS 泰语朗读
 
 ### fsd50k
 
-200 类声音事件（FSD50K）
+200 类声音事件（FSD50K）：单一主事件训练子集
 
 语言：und · 任务：noise、sound_event
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
+| [fsd50k@single-event-train-20261215](../../catalog/open_noise.yaml#L190) | 27.8 | 已登记 | 没有 |
 | [fsd50k@zenodo-4060432-20261013](../../catalog/open_noise.yaml#L1) | 108.6 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/noise_open/`、`amphion-audio-backup-1373259071:audio-data-contract/datasets/noise_open/fsd50k/` |
 
-- `fsd50k@zenodo-4060432-20261013`：FSD50K：200 类 AudioSet 本体声音事件，44.1 kHz 单声道 16 bit，共 51197 条（dev 40966、eval 10231）；可按 ground_truth 的 Crowd、Chatter 等标签筛选背景人声
+- `fsd50k@single-event-train-20261215`：给 AmphionLive 下一代 S2 声音事件选择题（五选一）用的训练素材（Flow AF-795、AF-894）。取 FSD50K dev 中官方划分为 train 的片段（官方 val 4,170 条即 probe-e1 的 val/test，全部不进），许可只取 CC0 和 CC BY；去掉祖先类后只剩一个被核实的事件、且至少两名标注员评为主导（PP）；原始标签在 AudioSet 本体里是一条链，最深标签是答案；去掉答案为 Speech_synthesizer 的 48 条。合格 24,103 条，每个答案类最多 120 条，类内按上传者轮流取、同一上传者先取 ts_nonspeech_pool@events-fsd50k-20261205 里的片段（选中 1,218 条），得 14,500 条、193 类。Freesound 编号（即文件名）逐条核对无重复。target 和 labels.event 是答案标签，labels.fsd50k_labels 原样保留多标签，metadata 带 PP/PNP 评分、许可、署名；5,972 条的上传者也有片段在官方 val（metadata.uploader_in_dev_val）。4 个文件长于 30 s，记录只取前 30 s。labels_zh.tsv 是 200 类中文译名表（带词表内祖先类）。目标是类别标签，同句检查不适用。构题时答案的祖先类、子孙类都不能当干扰项，见 docs/datasets/fsd50k-single-event.md
+- `fsd50k@zenodo-4060432-20261013`：FSD50K：200 类 AudioSet 本体声音事件，44.1 kHz 单声道 16 bit，共 51197 条（dev 40966、eval 10231）；可按 ground_truth 的 Crowd、Chatter 等标签筛选背景人声。来源声明（2026-12-15 补）：音频是 Freesound 用户上传的录音，Speech_synthesizer 类（dev 59 条、eval 61 条）是合成语音，所以构造另列 tts；文本只有 200 类事件标签（ground_truth，经 Freesound Annotator 人工核实，PP/PNP 评分见 FSD50K.metadata），没有语音转写；Speech 等类的片段没有说话人编号；本方没有听审。dev 用于训练，eval 留作评测
+- 含派生版本（与源数据可能重叠）
 
 ### galgame
 
@@ -6582,7 +6585,7 @@ WHAM! 噪声训练划分
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
-| [wham_noise@official-20261013](../../catalog/open_noise.yaml#L177) | 81.7 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/noise_open/`、`amphion-audio-backup-1373259071:audio-data-contract/datasets/noise_open/wham_noise/` |
+| [wham_noise@official-20261013](../../catalog/open_noise.yaml#L293) | 81.7 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/noise_open/`、`amphion-audio-backup-1373259071:audio-data-contract/datasets/noise_open/wham_noise/` |
 
 - `wham_noise@official-20261013`：WHAM! 噪声：旧金山湾区餐厅、咖啡馆、酒吧和公园的真实环境噪声，双声道 16 kHz float32，共 28000 条（tr 20000、cv 5000、tt 3000）；已切掉听得清的人声，保留含糊的背景人声
 

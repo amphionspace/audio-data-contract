@@ -170,10 +170,126 @@
     license: dataset CC-BY 4.0; each clip keeps its own Freesound license (CC0, CC-BY, CC-BY-NC, CC Sampling+) in dev/eval_clips_info_FSD50K.json;
       filter out CC-BY-NC clips for commercial use
     description: FSD50K：200 类 AudioSet 本体声音事件，44.1 kHz 单声道 16 bit，共 51197 条（dev 40966、eval 10231）；可按 ground_truth 的 Crowd、Chatter
-      等标签筛选背景人声。
+      等标签筛选背景人声。来源声明（2026-12-15 补）：音频是 Freesound 用户上传的录音，Speech_synthesizer 类（dev 59 条、eval 61 条）是合成语音，所以构造另列 tts；文本只有 200
+      类事件标签（ground_truth，经 Freesound Annotator 人工核实，PP/PNP 评分见 FSD50K.metadata），没有语音转写；Speech 等类的片段没有说话人编号；本方没有听审。dev 用于训练，eval
+      留作评测。
     acquisition: Zenodo was throttled to about 8 KB/s from this host, so the original split zips were taken from the ModelScope
       mirror OmniData/FSD50K (raw/FSD50K.tar.gz); all 11 files match the Zenodo md5.
     integrity: upstream_md5_and_local_sha256_verified
+    audio_construction:
+    - real_recording
+    - tts
+    text_source: human
+    speaker_source: none
+    listening:
+      status: none
+    allowed_uses:
+    - train
+    - model_selection
+    - external_evaluation
+- schema_version: dataset-catalog/2.0
+  dataset_id: fsd50k
+  version: single-event-train-20261215
+  languages:
+  - und
+  tasks:
+  - sound_event
+  aliases: []
+  derived_from: fsd50k@zenodo-4060432-20261013
+  artifacts:
+  - name: train-records
+    kind: audio-records
+    root_alias: fsd50k
+    relative_path: versions/single-event-train-20261215/records_train.jsonl.gz
+    expected_bytes: 964521
+    sha256: 6e2faf6024bf12c76f775a47bc14a5e87b54188e158ff56c590d91bd33df4504
+    metadata:
+      record_count: 14500
+  - name: train-audio-index
+    kind: audio-index
+    root_alias: fsd50k
+    relative_path: versions/single-event-train-20261215/audio_index_train.jsonl.gz
+    expected_bytes: 248824
+    sha256: a7646465dcf28cd15f4b0a0d8aeb7729b21d355b379456e8c5f96ff60d918f0a
+    metadata:
+      record_count: 14500
+      description: cut_id → open_noise 根下 fsd50k/extracted/FSD50K.dev_audio/<Freesound 编号>.wav（44.1 kHz 单声道）
+  - name: labels-zh
+    kind: label-table
+    root_alias: fsd50k
+    relative_path: versions/single-event-train-20261215/labels_zh.tsv
+    expected_bytes: 12414
+    sha256: a303dc97b8d51dcd79e387841c2e6232493f12863e6f2de87258a91313c462f0
+    metadata:
+      description: 200 类标签：英文名、mid、中文译名、词表内全部祖先类（| 分隔）、本版本选中条数、可选条数
+  - name: audioset-ontology
+    kind: json-metadata
+    root_alias: fsd50k
+    relative_path: versions/single-event-train-20261215/audioset_ontology.json
+    expected_bytes: 342780
+    sha256: 9c685f4403eecc3ca9be37fd7285cf212feaaea6ff7229d3e7ca89e0d1f2d15d
+    metadata:
+      source_url: "https://github.com/audioset/ontology/blob/d417d32bf59c711abb5910fd2f76a0eb44697991/ontology.json"
+      license: CC BY-SA 4.0（Google）
+      description: AudioSet 本体，用于判断父类/子类
+  - name: report
+    kind: quality-report
+    root_alias: fsd50k
+    relative_path: versions/single-event-train-20261215/report.json
+    expected_bytes: 5742
+    sha256: 0c839016fc95e44bc4d6583ce1b14a68c1f9859a549b6f3f40abbc3da18d6fd4
+  splits:
+    train:
+      artifacts:
+        records:
+        - train-records
+        audio_index:
+        - train-audio-index
+      task: sound_event
+      statistics:
+        records: 14500
+        duration_hours: 27.763
+        duration_basis: sum of record audio_slots durations (files longer than 30 s count as 30 s)
+  provenance:
+    summary: 200 类声音事件（FSD50K）：单一主事件训练子集
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-12-15'
+    audio_construction: real_recording
+    text_source: human
+    speaker_source: none
+    listening:
+      status: none
+    allowed_uses:
+    - train
+    license: per-clip Freesound license, CC0 1.0 (6,920) or CC BY 3.0 (7,580), both allow commercial use; CC BY clips need the
+      attribution in metadata.attribution; FSD50K as a whole is CC BY 4.0; the hierarchy comes from the AudioSet ontology (CC BY-SA 4.0).
+      CC BY-NC and Sampling+ clips are excluded.
+    description: 给 AmphionLive 下一代 S2 声音事件选择题（五选一）用的训练素材（Flow AF-795、AF-894）。取 FSD50K dev 中官方划分为 train 的片段（官方 val 4,170 条即 probe-e1
+      的 val/test，全部不进），许可只取 CC0 和 CC BY；去掉祖先类后只剩一个被核实的事件、且至少两名标注员评为主导（PP）；原始标签在 AudioSet 本体里是一条链，最深标签是答案；去掉答案为
+      Speech_synthesizer 的 48 条。合格 24,103 条，每个答案类最多 120 条，类内按上传者轮流取、同一上传者先取 ts_nonspeech_pool@events-fsd50k-20261205 里的片段（选中 1,218 条），得 14,500
+      条、193 类。Freesound 编号（即文件名）逐条核对无重复。target 和 labels.event 是答案标签，labels.fsd50k_labels 原样保留多标签，metadata 带 PP/PNP 评分、许可、署名；5,972 条的上传者也有片段在官方
+      val（metadata.uploader_in_dev_val）。4 个文件长于 30 s，记录只取前 30 s。labels_zh.tsv 是 200 类中文译名表（带词表内祖先类）。目标是类别标签，同句检查不适用。构题时答案的祖先类、子孙类都不能当干扰项，见
+      docs/datasets/fsd50k-single-event.md。
+    sources:
+    - fsd50k@zenodo-4060432-20261013:dev
+    source_keys:
+    - namespace: freesound
+      fields:
+      - metadata.freesound_id
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: 6a44c6bc2e11299e360e7f8cef383c1c1f7ea633
+      script: scripts/fsd50k/build_single_event.py
+      command: python -I scripts/fsd50k/build_single_event.py --fsd50k-dir <open_noise>/fsd50k/extracted --ontology ontology.json --events-pool
+        <aidc_data>/datasets/ts_nonspeech_pool/versions/events-fsd50k-20261205/records_all.jsonl.gz --version single-event-train-20261215 --output-dir
+        <fsd50k>/versions/single-event-train-20261215
+      seed: 20261215
+      determinism: exact
+      qc: versions/single-event-train-20261215/report.json
+      note: ontology.json 是 https://github.com/audioset/ontology 提交 d417d32bf59c711abb5910fd2f76a0eb44697991 的 ontology.json，版本目录里的 audioset_ontology.json
+        是它的副本。
+    run_dir: /workspace/data/staging/s2-data-20261215
 - schema_version: dataset-catalog/2.0
   dataset_id: wham_noise
   version: official-20261013
