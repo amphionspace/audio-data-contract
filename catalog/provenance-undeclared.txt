@@ -1711,7 +1711,6 @@ yodas3@hf-81d802f45a1c
 yodas_ar@ar-train-lid-20261130-hwconf-v1-20261207
 yodas_bn@legacy
 yodas_de@legacy
-yodas_es@legacy
 yodas_fr@legacy
 yodas_granary_es_pt@es000-clean-v1-20261111
 yodas_granary_es_pt@hf-969944574ea3

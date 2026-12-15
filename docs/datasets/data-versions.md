@@ -1804,7 +1804,7 @@ Emilia 中文野外语音（已清洗）
 |---|---:|---|---|
 | [emilia_zh@clean-dual-qwen-moss-v1-20261009](../../catalog/zh_source_clean_20261009.yaml#L982) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/emilia_zh/` |
 | [emilia_zh@icefall-20260908](../../catalog/icefall_runtime.yaml#L982) | 23,956.0 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/emilia_zh/` |
-| [emilia_zh@legacy](../../catalog/legacy_multilingual.yaml#L2408) | 40,848.4 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/emilia_zh/` |
+| [emilia_zh@legacy](../../catalog/legacy_multilingual.yaml#L2414) | 40,848.4 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/emilia_zh/` |
 | [emilia_zh@legacy-20260804](../../catalog/icefall_base.yaml#L676) | 23,956.0 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/emilia_zh/` |
 | [emilia_zh@punc-written-v1-20261109](../../catalog/punc_written_mls_emilia.yaml#L59) | 23,956.0 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/emilia_zh/` |
 | [emilia_zh@legacy-20260804](../../catalog/icefall_base.yaml#L676) | 23,956.0 | [参考表](https://ccnuebbmik1f.feishu.cn/wiki/CEXFwEjPoi2bIukVjk9c5FdOn12?sheet=3d4d23) | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/emilia_zh/` |
@@ -1839,7 +1839,7 @@ Emilia 中文野外语音（已清洗）
 |---|---:|---|---|
 | [fleurs_zh@hf-70bb2e84b976](../../catalog/multilingual_asr_sources.yaml#L1) | 3.1 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/fleurs_zh/` |
 | [fleurs_zh@icefall-20260908](../../catalog/icefall_runtime.yaml#L1907) | 14.1 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/fleurs_zh/` |
-| [fleurs_zh@legacy](../../catalog/legacy_multilingual.yaml#L2338) | 14.1 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/fleurs_zh/` |
+| [fleurs_zh@legacy](../../catalog/legacy_multilingual.yaml#L2344) | 14.1 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/fleurs_zh/` |
 | [fleurs_zh@legacy-20260804-final-v4-20261127](../../catalog/text_final_v4.yaml#L6003) | 14.1 | 已登记 | 没有 |
 
 - `fleurs_zh@hf-70bb2e84b976`：Google FLEURS 的 cmn_hans_cn 子集（音频归档和 TSV 转写），只下载了 test，与 fleurs_pt 同一修订
@@ -2736,7 +2736,7 @@ SpeechIO 中文 ASR 排行榜评测集
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [speechio@eval-original-20261011](../../catalog/zh_asr_eval.yaml#L64) | 63.8 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/speechio/` |
-| [speechio@legacy](../../catalog/legacy_multilingual.yaml#L2448) | 63.8 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/speechio/` |
+| [speechio@legacy](../../catalog/legacy_multilingual.yaml#L2454) | 63.8 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/speechio/` |
 
 - 有含标点版本
 
@@ -4555,24 +4555,28 @@ Open ASR 榜公开测试集的 HF 快照
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
-| [ts_interference_pool@ar-v1-20261129](../../catalog/ts_interference_pool.yaml#L375) | 46.9 | 已登记 | 没有 |
+| [ts_interference_pool@ar-v1-20261129](../../catalog/ts_interference_pool.yaml#L514) | 46.9 | 已登记 | 没有 |
 | [ts_interference_pool@es-v1-20261110](../../catalog/ts_interference_pool.yaml#L220) | 176.6 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_interference_pool/` |
-| [ts_interference_pool@es-v2-20261110](../../catalog/ts_interference_pool.yaml#L266) | 225.2 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_interference_pool/` |
-| [ts_interference_pool@id-v1-20261203](../../catalog/ts_interference_pool.yaml#L496) | 29.7 | 已登记 | 没有 |
-| [ts_interference_pool@ja-v1-20261203](../../catalog/ts_interference_pool.yaml#L598) | 50.9 | 已登记 | 没有 |
-| [ts_interference_pool@ja-v1.1-20261214](../../catalog/ts_interference_pool.yaml#L657) | 50.9 | 已登记 | 没有 |
-| [ts_interference_pool@ko-v1-20261203](../../catalog/ts_interference_pool.yaml#L721) | 51.1 | 已登记 | 没有 |
-| [ts_interference_pool@pt-v1-20261117](../../catalog/ts_interference_pool.yaml#L326) | 60.2 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_interference_pool/` |
-| [ts_interference_pool@pt-v2-20261129](../../catalog/ts_interference_pool.yaml#L442) | 53.1 | 已登记 | 没有 |
-| [ts_interference_pool@ru-v1-20261203](../../catalog/ts_interference_pool.yaml#L546) | 41.1 | 已登记 | 没有 |
-| [ts_interference_pool@th-v1-20261203](../../catalog/ts_interference_pool.yaml#L772) | 25.1 | 已登记 | 没有 |
+| [ts_interference_pool@es-v1.1-20261215](../../catalog/ts_interference_pool.yaml#L271) | 176.6 | 已登记 | 没有 |
+| [ts_interference_pool@es-v2-20261110](../../catalog/ts_interference_pool.yaml#L335) | 225.2 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_interference_pool/` |
+| [ts_interference_pool@es-v2.1-20261215](../../catalog/ts_interference_pool.yaml#L400) | 225.2 | 已登记 | 没有 |
+| [ts_interference_pool@id-v1-20261203](../../catalog/ts_interference_pool.yaml#L635) | 29.7 | 已登记 | 没有 |
+| [ts_interference_pool@ja-v1-20261203](../../catalog/ts_interference_pool.yaml#L737) | 50.9 | 已登记 | 没有 |
+| [ts_interference_pool@ja-v1.1-20261214](../../catalog/ts_interference_pool.yaml#L796) | 50.9 | 已登记 | 没有 |
+| [ts_interference_pool@ko-v1-20261203](../../catalog/ts_interference_pool.yaml#L860) | 51.1 | 已登记 | 没有 |
+| [ts_interference_pool@pt-v1-20261117](../../catalog/ts_interference_pool.yaml#L465) | 60.2 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_interference_pool/` |
+| [ts_interference_pool@pt-v2-20261129](../../catalog/ts_interference_pool.yaml#L581) | 53.1 | 已登记 | 没有 |
+| [ts_interference_pool@ru-v1-20261203](../../catalog/ts_interference_pool.yaml#L685) | 41.1 | 已登记 | 没有 |
+| [ts_interference_pool@th-v1-20261203](../../catalog/ts_interference_pool.yaml#L911) | 25.1 | 已登记 | 没有 |
 | [ts_interference_pool@v1-20261015](../../catalog/ts_interference_pool.yaml#L1) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_interference_pool/` |
 | [ts_interference_pool@v2-20261016](../../catalog/ts_interference_pool.yaml#L38) | 656.6 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_interference_pool/` |
 | [ts_interference_pool@v3-20261018](../../catalog/ts_interference_pool.yaml#L130) | 656.6 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_interference_pool/` |
 
 - `ts_interference_pool@ar-v1-20261129`：阿拉伯语干扰人素材池（对应葡语 pt-v1-20261117，同一构建脚本与质量门槛）：MGB-2 train 段落 8,000 条 / 16.7 h（2,175 组），MASC train 8,000 条 / 7.8 h（4,378 组），YODAS ar（v1.1） 8,000 条 / 8.2 h（2,420 组），Emilia2 另一侧标签 8,000 条 / 6.3 h（6,313 组），Common Voice ar train 非目标说话人 6,500 条 / 7.9 h（171 组）。CV 声音约占 17%，所以 CV 的声音并不总是目标（西语 v70 的错误）。阿语 TS 目标（ts_scene_pool ar-*-20261129、ar-1spk-v1-20261129）是 ar-voice-identities-20261128 对半分的目标侧：这里的 Emilia2 与 CV 只取另一侧（不含目标侧标签和与评测说话人相像而剔除的标签），并逐条声纹核对（ERes2NetV2）：与任一目标声音余弦 ≥0.7、与 CV 24.0 ar dev/test 说话人余弦 ≥0.8 的片段丢掉（没有说话人标签的 MGB-2 / MASC / YODAS 同样核对），每条记 target_cosine_max / eval_cosine_max。CV 24.0 / 17.0 ar dev/test 说话人不在 train；与阿语测试句相同的片段已剔除。评测隔离（ts_eval_isolation.py，规则同阿语训练版本）命中 0 条。共 38,500 条 / 46.9 h。生成脚本 scripts/ts_robust/build_interference_pool.py --languages ar --version ar-v1-20261129 --voice-check
 - `ts_interference_pool@es-v1-20261110`：西班牙语干扰人素材池（只有 es 划分，与 zh/en 的 v3-20261018 并列使用）：YODAS es（YouTube 句子，每视频最多 10 条，100,000 条 / 134.8 h / 23,605 个视频）与 MLS es train（有声书，按说话人每人最多 400 条，12,000 条 / 41.8 h / 81 人），1–15 秒，质量门槛同 v2（有声比例 ≥ 0.5、响度 ≥ −50 dBFS）。Common Voice es 不进池：西语 TS 目标（ts_scene_pool es-*）都来自它，同 LibriSpeech / AISHELL-2 不进 zh/en 池的原因。生成脚本 scripts/ts_robust/build_interference_pool.py --languages es --version es-v1-20261110
+- `ts_interference_pool@es-v1.1-20261215`：ts_interference_pool@es-v1-20261110 的修正版：去掉 14 条 wav 被截短的 YODAS es 片段，其余 111,986 条与 es-v1-20261110 相同（记录里的版本号改成本版本，并加 labels.reference_kind: none）。es-v1-20261110 有 14 条 YODAS es 片段（短 0.028–0.484 秒）wav 文件比清单声明的短：这些片段都延伸到所在 YouTube 视频的结尾，字幕时间超过了音频结尾，wav 只有实际存在的部分，清单却按字幕区间声明时长。Lhotse 读取时报 AudioLoadingError（声明的样本数与读到的不符）；日语同一问题曾让 S1 训练中途崩溃（见 ts_interference_pool@ja-v1.1-20261214）。去掉的 cut id：yodas_es:06NkpJf9yNM-00015-00010755-00011144, yodas_es:1pCIhF1GNx0-00030-00014126-00015256, yodas_es:2xBWhF4frcE-00117-00050330-00050920, yodas_es:4E9m6qzWCwQ-00013-00026327-00026952, yodas_es:6mghnjGrH4k-00042-00030427-00031110, yodas_es:91eo-15Mtbo-00059-00079977-00080333, yodas_es:BMY9Tab9syc-00012-00006695-00007033, yodas_es:CsDNMuHPLK8-00071-00054237-00054888, yodas_es:HteR8qUU0gM-00171-00065992-00066188, yodas_es:I1I4C-MXndk-00066-00028095-00028626, yodas_es:J3gPf4U0Asc-00015-00008448-00008836, yodas_es:dPpA3pQEuVY-00030-00014630-00015136, yodas_es:qtoMwGLcmJc-00038-00020700-00021000, yodas_es:v02NnJn_2v4-00033-00020838-00021219。原版本说明：西班牙语干扰人素材池（只有 es 划分，与 zh/en 的 v3-20261018 并列使用）：YODAS es（YouTube 句子，每视频最多 10 条，100,000 条 / 134.8 h / 23,605 个视频）与 MLS es train（有声书，按说话人每人最多 400 条，12,000 条 / 41.8 h / 81 人），1–15 秒，质量门槛同 v2（有声比例 ≥ 0.5、响度 ≥ −50 dBFS）。Common Voice es 不进池：西语 TS 目标（ts_scene_pool es-*）都来自它，同 LibriSpeech / AISHELL-2 不进 zh/en 池的原因。生成脚本 scripts/ts_robust/build_interference_pool.py --languages es --version es-v1-20261110
 - `ts_interference_pool@es-v2-20261110`：西班牙语干扰人素材池 v2 = es-v1-20261110 的全部 112,000 条（YODAS es + MLS es，不变）+ Common Voice es train 里没有口音标注的说话人（30,000 条 / 48.5 h / 2,702 人，每人最多 20 句，质量门槛同 v2）。西语 TS 目标是有口音标注的 CV es 说话人（西语场景池与 ts_scene_pool@es-1spk-v2-20261110），两者不共用说话人。es-v1 里没有 CV 的声音、CV 声音在训练里永远是目标，用它训练的 v70 西语 TS 误报 102 -> 587（ts-asr-benchmark-es 的他人是 CV es dev 说话人）。生成脚本 scripts/ts_robust/build_interference_pool.py --languages es --version es-v2-20261110
+- `ts_interference_pool@es-v2.1-20261215`：ts_interference_pool@es-v2-20261110 的修正版：去掉 14 条 wav 被截短的 YODAS es 片段，其余 141,986 条与 es-v2-20261110 相同（记录里的版本号改成本版本，并加 labels.reference_kind: none）。es-v2-20261110 有 14 条 YODAS es 片段（短 0.028–0.484 秒）wav 文件比清单声明的短：这些片段都延伸到所在 YouTube 视频的结尾，字幕时间超过了音频结尾，wav 只有实际存在的部分，清单却按字幕区间声明时长。Lhotse 读取时报 AudioLoadingError（声明的样本数与读到的不符）；日语同一问题曾让 S1 训练中途崩溃（见 ts_interference_pool@ja-v1.1-20261214）。去掉的 cut id：yodas_es:06NkpJf9yNM-00015-00010755-00011144, yodas_es:1pCIhF1GNx0-00030-00014126-00015256, yodas_es:2xBWhF4frcE-00117-00050330-00050920, yodas_es:4E9m6qzWCwQ-00013-00026327-00026952, yodas_es:6mghnjGrH4k-00042-00030427-00031110, yodas_es:91eo-15Mtbo-00059-00079977-00080333, yodas_es:BMY9Tab9syc-00012-00006695-00007033, yodas_es:CsDNMuHPLK8-00071-00054237-00054888, yodas_es:HteR8qUU0gM-00171-00065992-00066188, yodas_es:I1I4C-MXndk-00066-00028095-00028626, yodas_es:J3gPf4U0Asc-00015-00008448-00008836, yodas_es:dPpA3pQEuVY-00030-00014630-00015136, yodas_es:qtoMwGLcmJc-00038-00020700-00021000, yodas_es:v02NnJn_2v4-00033-00020838-00021219。原版本说明：西班牙语干扰人素材池 v2 = es-v1-20261110 的全部 112,000 条（YODAS es + MLS es，不变）+ Common Voice es train 里没有口音标注的说话人（30,000 条 / 48.5 h / 2,702 人，每人最多 20 句，质量门槛同 v2）。西语 TS 目标是有口音标注的 CV es 说话人（西语场景池与 ts_scene_pool@es-1spk-v2-20261110），两者不共用说话人。es-v1 里没有 CV 的声音、CV 声音在训练里永远是目标，用它训练的 v70 西语 TS 误报 102 -> 587（ts-asr-benchmark-es 的他人是 CV es dev 说话人）。生成脚本 scripts/ts_robust/build_interference_pool.py --languages es --version es-v2-20261110
 - `ts_interference_pool@id-v1-20261203`：印尼语干扰人素材池（对应阿语 ar-v1-20261129，同一构建脚本与质量门槛）：GigaSpeech 2 id 另一侧视频 24,000 条 / 22.1 h（6,991 组），Common Voice id train 非目标说话人 2,000 条 / 3.1 h（4 组），FLEURS id 1,500 条 / 4.5 h（1,500 组）。CV 声音约占 7%。印尼语 TS 目标（ts_scene_pool id-*-20261203、id-1spk-v1-20261203）是 ts_scene_pool/source/id-voice-identities-20261203 对半分的目标侧：这里的 GigaSpeech 2 id 与 CV 只取另一侧（不含目标侧标签和与评测说话人相像而剔除的标签），并逐条声纹核对（ERes2NetV2）：与任一目标声音余弦 ≥0.7、与印尼语评测说话人余弦 ≥0.8 的片段丢掉（没有说话人标签的来源同样核对），每条记 target_cosine_max / eval_cosine_max。训练版本已剔除印尼语评测集说话人与评测句。评测隔离（ts_eval_isolation.py）命中 0 条。共 27,500 条 / 29.7 h。生成脚本 scripts/ts_robust/build_interference_pool.py --languages id --version id-v1-20261203 --voice-check
 - `ts_interference_pool@ja-v1-20261203`：日语干扰人素材池（对应阿语 ar-v1-20261129，同一构建脚本与质量门槛）：Emilia2 另一侧标签 8,000 条 / 6.4 h（6,466 组），Common Voice ja train 非目标说话人 4,500 条 / 6.0 h（806 组），Emilia 8,000 条 / 13.9 h（3,688 组），Emilia-YODAS 8,000 条 / 15.4 h（2,942 组），YODAS ja（按视频分组） 8,000 条 / 9.2 h（1,788 组）。CV 声音约占 12%。日语 TS 目标（ts_scene_pool ja-*-20261203、ja-1spk-v1-20261203）是 ts_scene_pool/source/ja-voice-identities-20261203 对半分的目标侧：这里的 Emilia2 与 CV 只取另一侧（不含目标侧标签和与评测说话人相像而剔除的标签），并逐条声纹核对（ERes2NetV2）：与任一目标声音余弦 ≥0.7、与日语评测说话人余弦 ≥0.8 的片段丢掉（没有说话人标签的来源同样核对），每条记 target_cosine_max / eval_cosine_max。训练版本已剔除日语评测集说话人与评测句。评测隔离（ts_eval_isolation.py）命中 0 条。共 36,500 条 / 50.9 h。生成脚本 scripts/ts_robust/build_interference_pool.py --languages ja --version ja-v1-20261203 --voice-check
 - `ts_interference_pool@ja-v1.1-20261214`：ts_interference_pool@ja-v1-20261203 的修正版：去掉 3 条 wav 被截短的 YODAS ja 片段，其余 36,497 条与 ja-v1-20261203 相同（记录里的版本号改成本版本）。ja-v1-20261203 有 3 条 YODAS ja 片段（OLGLW07qJbE-00009-00000908-00001008, OYpkBUUXT14-00012-00003162-00003367, qnVFlSu-DwM-00061-00039084-00039613）wav 文件比清单声明的短：这些片段都是 YouTube 视频的最后一段，字幕时间超过了音频结尾，wav 只有实际存在的部分，清单却按字幕区间声明时长，转写也是整句。Lhotse 读取时报 AudioLoadingError（声明的样本数与读到的不符），训练中途崩溃（S1 对齐短跑第 ~150 步），标注也不对。原版本说明：日语干扰人素材池（对应阿语 ar-v1-20261129，同一构建脚本与质量门槛）：Emilia2 另一侧标签 8,000 条 / 6.4 h（6,466 组），Common Voice ja train 非目标说话人 4,500 条 / 6.0 h（806 组），Emilia 8,000 条 / 13.9 h（3,688 组），Emilia-YODAS 8,000 条 / 15.4 h（2,942 组），YODAS ja（按视频分组） 8,000 条 / 9.2 h（1,788 组）。CV 声音约占 12%。日语 TS 目标（ts_scene_pool ja-*-20261203、ja-1spk-v1-20261203）是 ts_scene_pool/source/ja-voice-identities-20261203 对半分的目标侧：这里的 Emilia2 与 CV 只取另一侧（不含目标侧标签和与评测说话人相像而剔除的标签），并逐条声纹核对（ERes2NetV2）：与任一目标声音余弦 ≥0.7、与日语评测说话人余弦 ≥0.8 的片段丢掉（没有说话人标签的来源同样核对），每条记 target_cosine_max / eval_cosine_max。训练版本已剔除日语评测集说话人与评测句。评测隔离（ts_eval_isolation.py）命中 0 条。共 36,500 条 / 50.9 h。生成脚本 scripts/ts_robust/build_interference_pool.py --languages ja --version ja-v1-20261203 --voice-check
@@ -5329,7 +5333,7 @@ Casablanca 八种阿拉伯语方言
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
-| [cml_tts_fr@legacy](../../catalog/legacy_multilingual.yaml#L1252) | 316.0 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/cml_tts_fr/` |
+| [cml_tts_fr@legacy](../../catalog/legacy_multilingual.yaml#L1258) | 316.0 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/cml_tts_fr/` |
 
 - 有含标点版本
 
@@ -5417,7 +5421,7 @@ CV 24.0 阿拉伯语 dev/test
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [common_voice_fr@hf-8262c16bf297](../../catalog/multilingual_asr_sources.yaml#L660) | 26.1 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_fr/` |
-| [common_voice_fr@legacy](../../catalog/legacy_multilingual.yaml#L1322) | 924.1 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_fr/` |
+| [common_voice_fr@legacy](../../catalog/legacy_multilingual.yaml#L1328) | 924.1 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_fr/` |
 
 - `common_voice_fr@hf-8262c16bf297`：Common Voice 17.0 fr 的非官方 HF 镜像（官方 Mozilla 仓库需要授权），只下载了 test，与 common_voice_pt@hf-8262c16bf297 同一修订
 - 有含标点版本
@@ -5464,7 +5468,7 @@ CV 24.0 日语 dev/test
 | [common_voice_ja@hf-8262c16bf297](../../catalog/multilingual_asr_sources.yaml#L932) | 8.9 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_ja/` |
 | [common_voice_ja@ja-eval-v1-20261203](../../catalog/ml_eval_v1.yaml#L324) | — | 未登记 | 没有 |
 | [common_voice_ja@ja-train-v1-20261203](../../catalog/ja_train_v1.yaml#L360) | 20.8 | 已登记 | 没有 |
-| [common_voice_ja@legacy](../../catalog/legacy_multilingual.yaml#L1611) | 48.2 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_ja/` |
+| [common_voice_ja@legacy](../../catalog/legacy_multilingual.yaml#L1617) | 48.2 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_ja/` |
 
 - `common_voice_ja@hf-8262c16bf297`：Common Voice 17.0 ja 的非官方 HF 镜像（官方 Mozilla 仓库需要授权），只下载了 test，与 common_voice_pt@hf-8262c16bf297 同一修订
 - `common_voice_ja@ja-eval-v1-20261203`：日语评测用的 Common Voice 24.0 官方 dev / test 划分的 Lhotse 清单（common_voice_ja@legacy，音频为 mp3 原件，文本为原句，未清洗、未改写；dev 1,137 人、test 2,316 人）。dev 与 test 一起供 TS-ASR、跨语言注册与背景人声评测集取说话人，test 供普通 ASR 与热词评测集取目标句。说话人与同一版本的 train 零重叠，dev 与 test 说话人不重叠；与训练候选文本相同的句子数记在版本目录 overlap.json，日语训练版本须去掉这些说话人（ml-benchmarks-20261203/eval-speakers/ja.txt）和句子。只用于评测，不进训练
@@ -5483,7 +5487,7 @@ CV 24.0 韩语 dev/test
 | [common_voice_ko@hf-8262c16bf297](../../catalog/multilingual_asr_sources.yaml#L1068) | 0.5 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_ko/` |
 | [common_voice_ko@ko-eval-v1-20261203](../../catalog/ml_eval_v1.yaml#L1055) | — | 未登记 | 没有 |
 | [common_voice_ko@ko-train-v1-20261203](../../catalog/ko_train_v1.yaml#L372) | 1.1 | 已登记 | 没有 |
-| [common_voice_ko@legacy](../../catalog/legacy_multilingual.yaml#L1825) | 2.6 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_ko/` |
+| [common_voice_ko@legacy](../../catalog/legacy_multilingual.yaml#L1831) | 2.6 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_ko/` |
 
 - `common_voice_ko@hf-8262c16bf297`：Common Voice 17.0 ko 的非官方 HF 镜像（官方 Mozilla 仓库需要授权），只下载了 test，与 common_voice_pt@hf-8262c16bf297 同一修订
 - `common_voice_ko@ko-eval-v1-20261203`：韩语评测用的 Common Voice 24.0 官方 dev / test 划分的 Lhotse 清单（common_voice_ko@legacy，音频为 mp3 原件，文本为原句，未清洗、未改写；dev 9 人、test 94 人）。dev 与 test 一起供 TS-ASR、跨语言注册与背景人声评测集取说话人，test 供普通 ASR 与热词评测集取目标句。说话人与同一版本的 train 零重叠，dev 与 test 说话人不重叠；与训练候选文本相同的句子数记在版本目录 overlap.json，韩语训练版本须去掉这些说话人（ml-benchmarks-20261203/eval-speakers/ko.txt）和句子。只用于评测，不进训练
@@ -5522,7 +5526,7 @@ Common Voice 17 葡语朗读
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [common_voice_ru@hf-8262c16bf297](../../catalog/multilingual_asr_sources.yaml#L1393) | 15.9 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_ru/` |
-| [common_voice_ru@legacy](../../catalog/legacy_multilingual.yaml#L2091) | 69.9 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_ru/` |
+| [common_voice_ru@legacy](../../catalog/legacy_multilingual.yaml#L2097) | 69.9 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_ru/` |
 | [common_voice_ru@ru-eval-v1-20261203](../../catalog/ml_eval_v1.yaml#L111) | — | 未登记 | 没有 |
 | [common_voice_ru@ru-train-v1-20261203](../../catalog/ru_train_v1.yaml#L117) | 38.0 | 已登记 | 没有 |
 
@@ -5657,7 +5661,7 @@ Emilia 日语野外语音
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
-| [emilia_ja@legacy](../../catalog/legacy_multilingual.yaml#L1681) | 1,715.5 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/emilia_ja/` |
+| [emilia_ja@legacy](../../catalog/legacy_multilingual.yaml#L1687) | 1,715.5 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/emilia_ja/` |
 
 - 有含标点版本
 
@@ -5669,7 +5673,7 @@ Emilia 韩语野外语音
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
-| [emilia_ko@legacy](../../catalog/legacy_multilingual.yaml#L1895) | 217.2 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/emilia_ko/` |
+| [emilia_ko@legacy](../../catalog/legacy_multilingual.yaml#L1901) | 217.2 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/emilia_ko/` |
 
 - 有含标点版本
 
@@ -5743,7 +5747,7 @@ FLEURS 阿拉伯语 test
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [fleurs_fr@hf-70bb2e84b976](../../catalog/multilingual_asr_sources.yaml#L597) | 2.0 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/fleurs_fr/` |
-| [fleurs_fr@legacy](../../catalog/legacy_multilingual.yaml#L1392) | 13.1 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/fleurs_fr/` |
+| [fleurs_fr@legacy](../../catalog/legacy_multilingual.yaml#L1398) | 13.1 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/fleurs_fr/` |
 
 - `fleurs_fr@hf-70bb2e84b976`：Google FLEURS 的 fr_fr 子集（音频归档和 TSV 转写），只下载了 test，与 fleurs_pt 同一修订
 - 有含标点版本
@@ -5790,7 +5794,7 @@ FLEURS 日语 test
 | [fleurs_ja@hf-70bb2e84b976](../../catalog/multilingual_asr_sources.yaml#L869) | 2.4 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/fleurs_ja/` |
 | [fleurs_ja@ja-eval-v1-20261203](../../catalog/ml_eval_v1.yaml#L409) | — | 未登记 | 没有 |
 | [fleurs_ja@ja-train-v1-20261203](../../catalog/ja_train_v1.yaml#L470) | 7.4 | 已登记 | 没有 |
-| [fleurs_ja@legacy](../../catalog/legacy_multilingual.yaml#L1715) | 10.7 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/fleurs_ja/` |
+| [fleurs_ja@legacy](../../catalog/legacy_multilingual.yaml#L1721) | 10.7 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/fleurs_ja/` |
 
 - `fleurs_ja@hf-70bb2e84b976`：Google FLEURS 的 ja_jp 子集（音频归档和 TSV 转写），只下载了 test，与 fleurs_pt 同一修订
 - `fleurs_ja@ja-eval-v1-20261203`：FLEURS ja 官方 test 划分的 Lhotse 清单（multilingual_asr_bench@v2-20261110，16 kHz wav，raw transcription 原文）。朗读维基句子，没有说话人编号，同一句话有多个说话人。与 FLEURS train 相同的句子数记在版本目录 overlap.json。只用于评测，不进训练
@@ -5809,7 +5813,7 @@ FLEURS 韩语 test
 | [fleurs_ko@hf-70bb2e84b976](../../catalog/multilingual_asr_sources.yaml#L1005) | 1.3 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/fleurs_ko/` |
 | [fleurs_ko@ko-eval-v1-20261203](../../catalog/ml_eval_v1.yaml#L1140) | — | 未登记 | 没有 |
 | [fleurs_ko@ko-train-v1-20261203](../../catalog/ko_train_v1.yaml#L477) | 7.9 | 已登记 | 没有 |
-| [fleurs_ko@legacy](../../catalog/legacy_multilingual.yaml#L1929) | 10.1 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/fleurs_ko/` |
+| [fleurs_ko@legacy](../../catalog/legacy_multilingual.yaml#L1935) | 10.1 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/fleurs_ko/` |
 
 - `fleurs_ko@hf-70bb2e84b976`：Google FLEURS 的 ko_kr 子集（音频归档和 TSV 转写），只下载了 test，与 fleurs_pt 同一修订
 - `fleurs_ko@ko-eval-v1-20261203`：FLEURS ko 官方 test 划分的 Lhotse 清单（multilingual_asr_bench@v2-20261110，16 kHz wav，raw transcription 原文）。朗读维基句子，没有说话人编号，同一句话有多个说话人。与 FLEURS train 相同的句子数记在版本目录 overlap.json。只用于评测，不进训练
@@ -5845,7 +5849,7 @@ FLEURS 巴西葡语朗读
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [fleurs_ru@hf-70bb2e84b976](../../catalog/multilingual_asr_sources.yaml#L1330) | 2.5 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/fleurs_ru/` |
-| [fleurs_ru@legacy](../../catalog/legacy_multilingual.yaml#L2161) | 11.6 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/fleurs_ru/` |
+| [fleurs_ru@legacy](../../catalog/legacy_multilingual.yaml#L2167) | 11.6 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/fleurs_ru/` |
 | [fleurs_ru@ru-eval-v1-20261203](../../catalog/ml_eval_v1.yaml#L196) | — | 未登记 | 没有 |
 | [fleurs_ru@ru-train-v1-20261203](../../catalog/ru_train_v1.yaml#L224) | 8.1 | 已登记 | 没有 |
 
@@ -5997,7 +6001,7 @@ Kathbath 印地语手机朗读评测划分
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
-| [koreaspeech@legacy](../../catalog/legacy_multilingual.yaml#L1999) | 3,828.3 | 已登记 | 快照 20260914 |
+| [koreaspeech@legacy](../../catalog/legacy_multilingual.yaml#L2005) | 3,828.3 | 已登记 | 快照 20260914 |
 
 - 有含标点版本
 
@@ -6300,7 +6304,7 @@ MIT 日常环境实测冲激响应（270 条）
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
-| [mls_fr@legacy](../../catalog/legacy_multilingual.yaml#L1462) | 1,096.7 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/mls_fr/` |
+| [mls_fr@legacy](../../catalog/legacy_multilingual.yaml#L1468) | 1,096.7 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/mls_fr/` |
 
 - 有无标点版本
 
@@ -6378,7 +6382,7 @@ MLS 葡语有声书朗读
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
-| [rulibrispeech_ru@legacy](../../catalog/legacy_multilingual.yaml#L2231) | 98.2 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/rulibrispeech_ru/` |
+| [rulibrispeech_ru@legacy](../../catalog/legacy_multilingual.yaml#L2237) | 98.2 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/rulibrispeech_ru/` |
 | [rulibrispeech_ru@ru-train-v1-20261203](../../catalog/ru_train_v1.yaml#L325) | 39.4 | 已登记 | 没有 |
 
 - `rulibrispeech_ru@ru-train-v1-20261203`：RuLibriSpeech train 训练版本（俄语有声书朗读，rulibrispeech_ru@legacy，音频不复制；scripts/build_manifests_ml.py）。原标注小写、没有标点，不是书面文本：只留 Qwen3-ASR-1.7B 输出与标注按清洗规整后完全一致的行（per_engine_cer 0），文本用 Qwen 的书面输出（有标点和大小写），原标注存 custom.label_text（未保留 27,522 行，以后需要时可按 Qwen CER 放宽补回）。Qwen3-ASR-1.7B + whisper-large-v3 双引擎清洗（consensus-v9，2026-12-03 起），只用清洗通过的行。训练文本：清洗输入的原文（标点、大小写照原样），整理成书面形式但不改词：去掉零宽字符，标点前不留空格，首字母大写，句末没有 . ? ! … 时补句号（finalize_ml.written）。去掉与俄语评测句相同的行（NFKC、小写、去掉标点符号和空格后整句相同；至少 3 个词，scripts/ml_eval_text.py）、评测说话人（CV dev/test）和含本语种文字、拉丁字母以外文字的行。清洗对超短句（reason too_short）不拿引擎核对，这里补一道：只留至少一个引擎与标注完全一致的（去掉 0 句）。去掉事件标注：括号里的笑声、掌声、音乐等词和 ♪ 从文本里删掉，只剩事件标注的行去掉。保留 26,918 句 / 39.44 h（源 54,470 句 / 92.78 h）。custom.hotwords 是 Qwen3.8-27B 标的热词（amphiondata extract_hotword 提示词，12 句一批，不复核），按整词在文本里出现才保留（4,294 句有），custom.hotword_labeling 记标注时的文本与模型原始抽取。评测隔离检查（open-audio-llm PR #175 规则，scripts/ml_eval_isolation.py）没有命中。多语种第一版（AF-302；用户 2026-12-03 确认全部来源都用，许可按原样登记）；规则、核对与质检见 run_dir README“收尾”与 finalize/ru/rulibrispeech_ru.json
@@ -6664,7 +6668,7 @@ YouTube 多语语音法语部分（YODAS）
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
-| [yodas_fr@legacy](../../catalog/legacy_multilingual.yaml#L1574) | 2,423.7 | 已登记 | 快照 20260914 |
+| [yodas_fr@legacy](../../catalog/legacy_multilingual.yaml#L1580) | 2,423.7 | 已登记 | 快照 20260914 |
 
 - 有含标点版本
 
@@ -6678,7 +6682,7 @@ YouTube 多语语音法语部分（YODAS）
 |---|---:|---|---|
 | [yodas_ja@ja-train-v1-20261203](../../catalog/ja_train_v1.yaml#L573) | 211.8 | 已登记 | 没有 |
 | [yodas_ja@ja-train-v1.1-20261214](../../catalog/ja_train_v1.yaml#L713) | 211.6 | 已登记 | 没有 |
-| [yodas_ja@legacy](../../catalog/legacy_multilingual.yaml#L1785) | 1,094.2 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/yodas_ja/` |
+| [yodas_ja@legacy](../../catalog/legacy_multilingual.yaml#L1791) | 1,094.2 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/yodas_ja/` |
 
 - `yodas_ja@ja-train-v1-20261203`：YODAS 日语（YouTube 字幕）训练版本（yodas_ja@legacy，音频不复制），按视频以同一比例 0.2633 抽取（scripts/build_manifests_ml.py）；清洗拒掉 63,637 行，主要是字幕与语音对不上。Qwen3-ASR-1.7B + whisper-large-v3 双引擎清洗（consensus-v9，2026-12-03 起），只用清洗通过的行。训练文本：清洗输入的原文（标点照原样），整理成书面形式但不改词：去掉零宽字符，句末没有 。？！…（及半角 ? ! .）时补「。」（句末的逗号类先去掉）（finalize_ml.written）。去掉与日语评测句相同的行（NFKC、小写、去掉标点符号和空格后整句相同；至少 6 个字，scripts/ml_eval_text.py）、评测说话人（CV dev/test）和含本语种文字、拉丁字母以外文字的行。清洗对超短句（reason too_short）不拿引擎核对，这里补一道：只留至少一个引擎与标注完全一致的（去掉 1,340 句）。去掉事件标注：括号里的笑声、掌声、音乐等词和 ♪ 从文本里删掉，只剩事件标注的行去掉；YouTube 字幕里带括号或 ♪ 的行（说话人名、[音楽]、（笑）等）整行去掉（3,423 句）。保留 179,098 句 / 211.82 h（源 247,632 句 / 287.33 h）。custom.hotwords 是 Qwen3.8-27B 标的热词（amphiondata extract_hotword 提示词，12 句一批，不复核），按 NFKC 后去空格的子串在文本里出现才保留（48,384 句有），custom.hotword_labeling 记标注时的文本与模型原始抽取。评测隔离检查（open-audio-llm PR #175 规则，scripts/ml_eval_isolation.py）没有命中。多语种第一版（AF-302；用户 2026-12-03 确认全部来源都用，许可按原样登记）；规则、核对与质检见 run_dir README“收尾”与 finalize/ja/yodas_ja.json
 - `yodas_ja@ja-train-v1.1-20261214`：yodas_ja@ja-train-v1-20261203 的修正版：去掉 wav 文件被截短的 154 条（0.258 h），其余行与 ja-train-v1-20261203 逐字相同；保留 178,944 句 / 211.56 h。ja-train-v1-20261203 有 154 条（共 179,098 条）wav 文件比清单声明的短：这些片段都是 YouTube 视频的最后一段，字幕时间超过了音频结尾，wav 只有实际存在的部分，清单却按字幕区间声明时长，转写也是整句。Lhotse 读取时报 AudioLoadingError（声明的样本数与读到的不符），训练中途崩溃（S1 对齐短跑第 ~150 步），标注也不对。短的中位数 1.077 秒，最多 14.963 秒。阿语 yodas_ar 11-28 修过同一问题（ar-train-v1.1-20261128）。全部文件逐条核对见 /workspace/workspace/mingdong/data/amphiondata/short-audio-20261214/README.md。原版本说明：YODAS 日语（YouTube 字幕）训练版本（yodas_ja@legacy，音频不复制），按视频以同一比例 0.2633 抽取（scripts/build_manifests_ml.py）；清洗拒掉 63,637 行，主要是字幕与语音对不上。Qwen3-ASR-1.7B + whisper-large-v3 双引擎清洗（consensus-v9，2026-12-03 起），只用清洗通过的行。训练文本：清洗输入的原文（标点照原样），整理成书面形式但不改词：去掉零宽字符，句末没有 。？！…（及半角 ? ! .）时补「。」（句末的逗号类先去掉）（finalize_ml.written）。去掉与日语评测句相同的行（NFKC、小写、去掉标点符号和空格后整句相同；至少 6 个字，scripts/ml_eval_text.py）、评测说话人（CV dev/test）和含本语种文字、拉丁字母以外文字的行。清洗对超短句（reason too_short）不拿引擎核对，这里补一道：只留至少一个引擎与标注完全一致的（去掉 1,340 句）。去掉事件标注：括号里的笑声、掌声、音乐等词和 ♪ 从文本里删掉，只剩事件标注的行去掉；YouTube 字幕里带括号或 ♪ 的行（说话人名、[音楽]、（笑）等）整行去掉（3,423 句）。保留 179,098 句 / 211.82 h（源 247,632 句 / 287.33 h）。custom.hotwords 是 Qwen3.8-27B 标的热词（amphiondata extract_hotword 提示词，12 句一批，不复核），按 NFKC 后去空格的子串在文本里出现才保留（48,384 句有），custom.hotword_labeling 记标注时的文本与模型原始抽取。评测隔离检查（open-audio-llm PR #175 规则，scripts/ml_eval_isolation.py）没有命中。多语种第一版（AF-302；用户 2026-12-03 确认全部来源都用，许可按原样登记）；规则、核对与质检见 run_dir README“收尾”与 finalize/ja/yodas_ja.json
@@ -6693,7 +6697,7 @@ YouTube 多语语音韩语部分（YODAS）
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
-| [yodas_ko@legacy](../../catalog/legacy_multilingual.yaml#L2054) | 2,774.3 | 已登记 | 快照 20260914 |
+| [yodas_ko@legacy](../../catalog/legacy_multilingual.yaml#L2060) | 2,774.3 | 已登记 | 快照 20260914 |
 
 - 有含标点版本
 
@@ -6705,7 +6709,7 @@ YouTube 多语语音俄语部分（YODAS）
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
-| [yodas_ru@legacy](../../catalog/legacy_multilingual.yaml#L2301) | 5,596.0 | 已登记 | 快照 20260914 |
+| [yodas_ru@legacy](../../catalog/legacy_multilingual.yaml#L2307) | 5,596.0 | 已登记 | 快照 20260914 |
 
 - 有含标点版本
 

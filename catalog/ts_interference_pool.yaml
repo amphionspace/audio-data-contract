@@ -253,6 +253,11 @@
         duration_hours: 176.63
         duration_basis: clip duration (segment span, or the whole file)
   provenance:
+    retired:
+      date: '2026-12-15'
+      superseded_by: ts_interference_pool@es-v1.1-20261215
+      reason: es-v1-20261110 有 14 条 YODAS es 片段（短 0.028–0.484 秒）wav 文件比清单声明的短：这些片段都延伸到所在 YouTube 视频的结尾，字幕时间超过了音频结尾，wav 只有实际存在的部分，清单却按字幕区间声明时长。Lhotse
+        读取时报 AudioLoadingError（声明的样本数与读到的不符）；日语同一问题曾让 S1 训练中途崩溃（见 ts_interference_pool@ja-v1.1-20261214）。 改用 ts_interference_pool@es-v1.1-20261215。
     status: complete
     synthetic: none
     snapshot_date: '2026-11-10'
@@ -263,6 +268,70 @@
     sources:
     - yodas_es@legacy:all
     - mls_es@legacy:train
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_interference_pool
+  version: es-v1.1-20261215
+  languages:
+  - es
+  tasks:
+  - ts_asr_interference
+  aliases: []
+  artifacts:
+  - name: es-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_interference_pool/versions/es-v1.1-20261215/records_es.jsonl.gz
+    sha256: 015180af18d4781ec78bde7dc4dc59608b30ebf1b684067f81c7b4e367e85c8c
+    metadata:
+      record_count: 111986
+    expected_bytes: 2826077
+  - name: es-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_interference_pool/versions/es-v1.1-20261215/audio_index_es.jsonl.gz
+    sha256: aac01651a85d71e704922a632ef717d8519f9f260bf3b57f68ab2babd45bdeca
+    metadata:
+      record_count: 111986
+    expected_bytes: 2568942
+  splits:
+    es:
+      artifacts:
+        records:
+        - es-records
+        audio_index:
+        - es-audio-index
+      task: ts_asr_interference
+      statistics:
+        records: 111986
+        duration_hours: 176.61
+        duration_basis: clip duration (segment span, or the whole file)
+  provenance:
+    audio_construction: real_recording
+    text_source: none
+    speaker_source: unknown
+    listening:
+      status: none
+    allowed_uses:
+    - train
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-12-15'
+    description: 'ts_interference_pool@es-v1-20261110 的修正版：去掉 14 条 wav 被截短的 YODAS es 片段，其余 111,986 条与 es-v1-20261110 相同（记录里的版本号改成本版本，并加
+      labels.reference_kind: none）。es-v1-20261110 有 14 条 YODAS es 片段（短 0.028–0.484 秒）wav 文件比清单声明的短：这些片段都延伸到所在 YouTube 视频的结尾，字幕时间超过了音频结尾，wav
+      只有实际存在的部分，清单却按字幕区间声明时长。Lhotse 读取时报 AudioLoadingError（声明的样本数与读到的不符）；日语同一问题曾让 S1 训练中途崩溃（见 ts_interference_pool@ja-v1.1-20261214）。去掉的
+      cut id：yodas_es:06NkpJf9yNM-00015-00010755-00011144, yodas_es:1pCIhF1GNx0-00030-00014126-00015256, yodas_es:2xBWhF4frcE-00117-00050330-00050920,
+      yodas_es:4E9m6qzWCwQ-00013-00026327-00026952, yodas_es:6mghnjGrH4k-00042-00030427-00031110, yodas_es:91eo-15Mtbo-00059-00079977-00080333,
+      yodas_es:BMY9Tab9syc-00012-00006695-00007033, yodas_es:CsDNMuHPLK8-00071-00054237-00054888, yodas_es:HteR8qUU0gM-00171-00065992-00066188,
+      yodas_es:I1I4C-MXndk-00066-00028095-00028626, yodas_es:J3gPf4U0Asc-00015-00008448-00008836, yodas_es:dPpA3pQEuVY-00030-00014630-00015136,
+      yodas_es:qtoMwGLcmJc-00038-00020700-00021000, yodas_es:v02NnJn_2v4-00033-00020838-00021219。原版本说明：西班牙语干扰人素材池（只有 es 划分，与
+      zh/en 的 v3-20261018 并列使用）：YODAS es（YouTube 句子，每视频最多 10 条，100,000 条 / 134.8 h / 23,605 个视频）与 MLS es train（有声书，按说话人每人最多
+      400 条，12,000 条 / 41.8 h / 81 人），1–15 秒，质量门槛同 v2（有声比例 ≥ 0.5、响度 ≥ −50 dBFS）。Common Voice es 不进池：西语 TS 目标（ts_scene_pool
+      es-*）都来自它，同 LibriSpeech / AISHELL-2 不进 zh/en 池的原因。生成脚本 scripts/ts_robust/build_interference_pool.py --languages es --version
+      es-v1-20261110。'
+    sources:
+    - yodas_es@legacy:all
+    - mls_es@legacy:train
+  derived_from: ts_interference_pool@es-v1-20261110
 - schema_version: dataset-catalog/2.0
   dataset_id: ts_interference_pool
   version: es-v2-20261110
@@ -299,6 +368,11 @@
         duration_hours: 225.2
         duration_basis: clip duration (segment span, or the whole file)
   provenance:
+    retired:
+      date: '2026-12-15'
+      superseded_by: ts_interference_pool@es-v2.1-20261215
+      reason: es-v2-20261110 有 14 条 YODAS es 片段（短 0.028–0.484 秒）wav 文件比清单声明的短：这些片段都延伸到所在 YouTube 视频的结尾，字幕时间超过了音频结尾，wav 只有实际存在的部分，清单却按字幕区间声明时长。Lhotse
+        读取时报 AudioLoadingError（声明的样本数与读到的不符）；日语同一问题曾让 S1 训练中途崩溃（见 ts_interference_pool@ja-v1.1-20261214）。 改用 ts_interference_pool@es-v2.1-20261215。
     build:
       repo: https://github.com/amphionspace/audio-data-contract
       commit: 6d332b919a91ab574fb2e638a0ffbe923b98a78e
@@ -323,6 +397,71 @@
     - yodas_es@legacy:all
     - mls_es@legacy:train
     - common_voice_es@es-train-v1-20261108:train
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_interference_pool
+  version: es-v2.1-20261215
+  languages:
+  - es
+  tasks:
+  - ts_asr_interference
+  aliases: []
+  artifacts:
+  - name: es-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_interference_pool/versions/es-v2.1-20261215/records_es.jsonl.gz
+    sha256: 986e3dc529f5ee267bef78b7ca4676a6e1411695c5a824d33576eaf468831507
+    metadata:
+      record_count: 141986
+    expected_bytes: 3594857
+  - name: es-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_interference_pool/versions/es-v2.1-20261215/audio_index_es.jsonl.gz
+    sha256: 3ff989f3a3f1df5ba28b9ea1ad0a8d0d908e5c4ab7ae4c66dc9c414154748d74
+    metadata:
+      record_count: 141986
+    expected_bytes: 2947251
+  splits:
+    es:
+      artifacts:
+        records:
+        - es-records
+        audio_index:
+        - es-audio-index
+      task: ts_asr_interference
+      statistics:
+        records: 141986
+        duration_hours: 225.16
+        duration_basis: clip duration (segment span, or the whole file)
+  provenance:
+    audio_construction: real_recording
+    text_source: none
+    speaker_source: unknown
+    listening:
+      status: none
+    allowed_uses:
+    - train
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-12-15'
+    description: 'ts_interference_pool@es-v2-20261110 的修正版：去掉 14 条 wav 被截短的 YODAS es 片段，其余 141,986 条与 es-v2-20261110 相同（记录里的版本号改成本版本，并加
+      labels.reference_kind: none）。es-v2-20261110 有 14 条 YODAS es 片段（短 0.028–0.484 秒）wav 文件比清单声明的短：这些片段都延伸到所在 YouTube 视频的结尾，字幕时间超过了音频结尾，wav
+      只有实际存在的部分，清单却按字幕区间声明时长。Lhotse 读取时报 AudioLoadingError（声明的样本数与读到的不符）；日语同一问题曾让 S1 训练中途崩溃（见 ts_interference_pool@ja-v1.1-20261214）。去掉的
+      cut id：yodas_es:06NkpJf9yNM-00015-00010755-00011144, yodas_es:1pCIhF1GNx0-00030-00014126-00015256, yodas_es:2xBWhF4frcE-00117-00050330-00050920,
+      yodas_es:4E9m6qzWCwQ-00013-00026327-00026952, yodas_es:6mghnjGrH4k-00042-00030427-00031110, yodas_es:91eo-15Mtbo-00059-00079977-00080333,
+      yodas_es:BMY9Tab9syc-00012-00006695-00007033, yodas_es:CsDNMuHPLK8-00071-00054237-00054888, yodas_es:HteR8qUU0gM-00171-00065992-00066188,
+      yodas_es:I1I4C-MXndk-00066-00028095-00028626, yodas_es:J3gPf4U0Asc-00015-00008448-00008836, yodas_es:dPpA3pQEuVY-00030-00014630-00015136,
+      yodas_es:qtoMwGLcmJc-00038-00020700-00021000, yodas_es:v02NnJn_2v4-00033-00020838-00021219。原版本说明：西班牙语干扰人素材池 v2 = es-v1-20261110
+      的全部 112,000 条（YODAS es + MLS es，不变）+ Common Voice es train 里没有口音标注的说话人（30,000 条 / 48.5 h / 2,702 人，每人最多 20 句，质量门槛同 v2）。西语
+      TS 目标是有口音标注的 CV es 说话人（西语场景池与 ts_scene_pool@es-1spk-v2-20261110），两者不共用说话人。es-v1 里没有 CV 的声音、CV 声音在训练里永远是目标，用它训练的 v70
+      西语 TS 误报 102 -> 587（ts-asr-benchmark-es 的他人是 CV es dev 说话人）。生成脚本 scripts/ts_robust/build_interference_pool.py --languages
+      es --version es-v2-20261110。'
+    sources:
+    - yodas_es@legacy:all
+    - mls_es@legacy:train
+    - common_voice_es@es-train-v1-20261108:train
+  derived_from: ts_interference_pool@es-v2-20261110
 - schema_version: dataset-catalog/2.0
   dataset_id: ts_interference_pool
   version: pt-v1-20261117
