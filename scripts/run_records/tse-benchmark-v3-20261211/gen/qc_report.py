@@ -4,6 +4,7 @@ distributions per cell, real-scene selection, and the listening checks (listen/a
 listen/codex by gen/codex_listen.py).
 
     python qc_report.py --syn-suffix=-r2 --out ../release/QC.md     # v3.1 synthetic sets
+    python qc_report.py --title v4 --syn-suffix=-v4 --real-suffix=-v4 --out ../release/QC.md
 """
 
 from __future__ import annotations
@@ -84,6 +85,8 @@ def synthetic(lang, suffix):
             "|---|---|---|",
             f"| 条数 | {len(mix)} | {len(enr)} |",
             f"| SNR dB | {q([r['snr_db'] for r in mix], nd=1)} | {q([r['enroll_snr_db'] for r in enr], nd=1)} |",
+            f"| 声源到麦克风距离 m | {q([d for x in rt for d in x['distances']], nd=2)}（所有说话人） | "
+            f"{q([r['enroll_room']['distances'][0] for r in enr if r['enroll_room']], nd=2)} |",
             f"| 设定 RT60 s | {q([x['rt60'] for x in rt])} | {q([r['enroll_room']['rt60'] for r in enr if r['enroll_room']])} |",
             f"| 实测 RT60 相对偏差 | {q(rel, (50, 90))}（P50 / P90） | — |",
             f"| 噪声类型 | {'、'.join(f'{k} {v}' for k, v in sorted(noise.items()))} | — |"]
@@ -92,11 +95,12 @@ def synthetic(lang, suffix):
     return out
 
 
-def real():
-    out = ["## 3. 真实场景（`release/real-{zh,en}`）", ""]
+def real(suffix):
+    out = [f"## 3. 真实场景（`release/real-{{zh,en}}{suffix}`）", ""]
     for lang in ("zh", "en"):
         rep = json.loads((V / "release" / f"real-{lang}" / "select-report.json").read_text())
-        rs = [r for r in manifest(f"real-{lang}") if r["condition"] == "original"]
+        deg = [r for r in manifest(f"real-{lang}{suffix}") if r["condition"] == "enroll_degraded"]
+        rs = [r for r in manifest(f"real-{lang}{suffix}") if r["condition"] == "original"]
         ep = dict(rep["enrollment_pass"])
         passed = ep.pop("pass")
         out += [f"### {'中文' if lang == 'zh' else '英文'}", "",
@@ -106,6 +110,9 @@ def real():
                 + "、".join(f"{k} {v}" for k, v in sorted(ep.items(), key=lambda x: -x[1])) + "。",
                 "- 选用：" + "、".join(f"{k} {v}" for k, v in rep["picked_by_source"].items())
                 + f"；每目标 ≤{rep['max_per_target']} 个窗口；记录 {rep['records']} 条（原始、注册劣化各一半）。"]
+        out.append(f"- 注册劣化：SNR {q([r['enroll_snr_db'] for r in deg], nd=1)} dB，声源距离 "
+                   f"{q([r['enroll_room']['distances'][0] for r in deg], nd=2)} m，设定 RT60 "
+                   f"{q([r['enroll_room']['rt60'] for r in deg])} s（P10 / P50 / P90）。")
         if any(r.get("known_overlap") for r in rs):
             out.append(f"- 标注 `known_overlap`（与训练数据重合）的窗口：{sum(bool(r.get('known_overlap')) for r in rs)}。")
         out += ["", "| 来源 | 窗口 | 重叠率 | 目标占比 | 时长 s | 话轮数 | 人数 | 注册时长 s |", "|---|---|---|---|---|---|---|---|"]
@@ -189,14 +196,16 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
     ap.add_argument("--syn-suffix", default="")
+    ap.add_argument("--real-suffix", default="")
+    ap.add_argument("--title", default="v3")
     args = ap.parse_args()
-    lines = ["# TSE benchmark v3 质检报告", "",
+    lines = [f"# TSE benchmark {args.title} 质检报告", "",
              "由 `gen/qc_report.py` 从筛选结果、清单和抽听记录生成。构建做法见 `PROTOCOL.md`。", ""]
     lines += screening()
     lines += ["", "## 2. 合成部分"]
     for lang in ("zh", "en"):
         lines += synthetic(lang, args.syn_suffix)
-    lines += [""] + real() + listening()
+    lines += [""] + real(args.real_suffix) + listening()
     Path(args.out).write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"wrote {args.out}")
 

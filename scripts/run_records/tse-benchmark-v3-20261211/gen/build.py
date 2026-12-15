@@ -8,6 +8,7 @@ clean), both_degraded; a degradation is reverberation (geometric image-source ro
 
 Stages, each resumable and deterministic given the inputs:
     build.py plan   --pool pool-zh.jsonl.gz --noise noise-pool.json --lang zh --out OUT [--n 150]
+    build.py regrade --base-dir OLD --out OUT   (v4: OLD's base samples, lighter degradation)
     build.py rir    --out OUT [--backend pra|gpurir] [--workers 64]
     build.py render --out OUT [--workers 64]
     build.py check  --out OUT
@@ -43,6 +44,9 @@ FADE = 0.03
 PEAK = 0.9
 MAX_TARGET_PER_CELL = 3
 GENERATOR_VERSION = "v3-1"
+# v4 (AF-630, 李煦 12-14): lighter degradation, other parameters unchanged
+DISTANCE_V4 = (0.5, 2.0)  # source-to-microphone distance <= 2 m (was ROOM["distance"])
+SNR_SHIFT_V4 = 5.0  # noise SNR U(0, 20) dB (was SNR): the v3.1 SNR + 5 dB, same noise clips
 
 
 # --- io -------------------------------------------------------------------------------------------------------------
@@ -165,31 +169,47 @@ class Pool:
                 self.targets[us[0]["corpus"]].append(s)
 
 
+def place_sources(rng, dims, mic, sources, distance):
+    """Source positions around the microphone (each >= 0.5 m apart, >= 0.3 m from the walls); may return fewer."""
+    pos = []
+    for _ in range(sources):
+        for _ in range(200):
+            d = rng.uniform(*distance)
+            z = rng.uniform(1.1, 1.8)
+            dz = z - mic[2]
+            if abs(dz) >= d:
+                continue
+            h, az = math.sqrt(d * d - dz * dz), rng.uniform(0, 2 * math.pi)
+            p = [mic[0] + h * math.cos(az), mic[1] + h * math.sin(az), z]
+            if not (0.3 <= p[0] <= dims[0] - 0.3 and 0.3 <= p[1] <= dims[1] - 0.3):
+                continue
+            if any(math.dist(p, q) < 0.5 for q in pos):
+                continue
+            pos.append(p)
+            break
+    return pos
+
+
 def sample_room(rng, sources):
     for _ in range(1000):
         dims = [rng.uniform(*ROOM["length"]), rng.uniform(*ROOM["width"]), rng.uniform(*ROOM["height"])]
         mic = [rng.uniform(0.5, dims[0] - 0.5), rng.uniform(0.5, dims[1] - 0.5), rng.uniform(0.8, 1.5)]
-        pos = []
-        for _ in range(sources):
-            for _ in range(200):
-                d = rng.uniform(*ROOM["distance"])
-                z = rng.uniform(1.1, 1.8)
-                dz = z - mic[2]
-                if abs(dz) >= d:
-                    continue
-                h, az = math.sqrt(d * d - dz * dz), rng.uniform(0, 2 * math.pi)
-                p = [mic[0] + h * math.cos(az), mic[1] + h * math.sin(az), z]
-                if not (0.3 <= p[0] <= dims[0] - 0.3 and 0.3 <= p[1] <= dims[1] - 0.3):
-                    continue
-                if any(math.dist(p, q) < 0.5 for q in pos):
-                    continue
-                pos.append(p)
-                break
+        pos = place_sources(rng, dims, mic, sources, ROOM["distance"])
         if len(pos) == sources:
             return {"dims": [round(x, 3) for x in dims], "rt60": round(rng.uniform(*ROOM["rt60"]), 3),
                     "mic": [round(x, 3) for x in mic], "sources": [[round(x, 3) for x in p] for p in pos],
                     "distances": [round(math.dist(p, mic), 3) for p in pos]}
     raise RuntimeError("no room layout")
+
+
+def regrade_room(rng, room, sources):
+    """v4: the same room (size, RT60, microphone) with its sources re-placed at DISTANCE_V4 from the microphone."""
+    for _ in range(1000):
+        pos = place_sources(rng, room["dims"], room["mic"], sources, DISTANCE_V4)
+        if len(pos) == sources:
+            return {**room, "sources": [[round(x, 3) for x in p] for p in pos],
+                    "distances": [round(math.dist(p, room["mic"]), 3) for p in pos]}
+    raise RuntimeError("no source layout")
 
 
 def sample_noise(rng, noise_pool, kinds, seconds):
@@ -494,6 +514,30 @@ def cmd_replan(args):
         for x in log:
             f.write(json.dumps(x, ensure_ascii=False) + "\n")
     print(json.dumps({"replaced": len(new), "corpora": Counter(x["new_corpus"] for x in log)}))
+
+
+def cmd_regrade(args):
+    """v4: the base samples of --base-dir (plan, utterances, levels unchanged) with lighter degradation.
+
+    Every room keeps its size, RT60 and microphone; its sources are re-placed at DISTANCE_V4 from the microphone
+    (rng seeded per base sample). Noise keeps its clips; its SNR becomes the old one + SNR_SHIFT_V4 (U(-5, 15) ->
+    U(0, 20) dB). Clean-condition audio does not depend on either, so it renders byte-identical to --base-dir.
+    Then run rir (new room responses) and render on --out.
+    """
+    base_dir, out = Path(args.base_dir).resolve(), Path(args.out)
+    plans = []
+    for p in rows(base_dir / "plan.jsonl.gz"):
+        rng = random.Random(f"{args.seed}:{p['base_id']}")
+        plans.append({**p, "mixture_room": regrade_room(rng, p["mixture_room"], len(p["speakers"])),
+                      "enroll_room": regrade_room(rng, p["enroll_room"], 1),
+                      **{k: {**p[k], "snr_db": round(p[k]["snr_db"] + SNR_SHIFT_V4, 2)}
+                         for k in ("mixture_noise", "enroll_noise")}})
+    write_jsonl(out / "plan.jsonl.gz", plans)
+    (out / "plan-args.json").write_text(json.dumps({**vars(args), "base_dir": str(base_dir), "generator": "v4",
+                                                     "distance_m": DISTANCE_V4, "snr_shift_db": SNR_SHIFT_V4},
+                                                    ensure_ascii=False, indent=1))
+    print(json.dumps({"plans": len(plans), "distance_max": max(d for p in plans for r in ("mixture_room", "enroll_room")
+                                                                for d in p[r]["distances"])}))
 
 
 # --- room responses -------------------------------------------------------------------------------------------------
@@ -837,6 +881,10 @@ def main():
     q.add_argument("--noise", required=True)
     q.add_argument("--lang", required=True, choices=["zh", "en"])
     q.add_argument("--seed", required=True)
+    g = sub.add_parser("regrade")
+    g.add_argument("--base-dir", required=True)
+    g.add_argument("--out", required=True)
+    g.add_argument("--seed", default="20261215")
     r = sub.add_parser("rir")
     r.add_argument("--out", required=True)
     r.add_argument("--backend", default="pra", choices=["pra", "gpurir"])
@@ -847,7 +895,7 @@ def main():
     c = sub.add_parser("check")
     c.add_argument("--out", required=True)
     args = ap.parse_args()
-    {"plan": cmd_plan, "replan": cmd_replan, "rir": cmd_rir, "render": cmd_render, "check": cmd_check}[args.cmd](args)
+    {"plan": cmd_plan, "replan": cmd_replan, "regrade": cmd_regrade, "rir": cmd_rir, "render": cmd_render, "check": cmd_check}[args.cmd](args)
 
 
 if __name__ == "__main__":
