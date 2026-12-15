@@ -72,14 +72,16 @@
           speakers: 0
           sentences: 0
           against: common_voice_pt / mls_pt @pt-train-v1-20261117 train (kept and pre-clean rows)
+      provenance:
+        allowed_uses: [model_selection, external_evaluation]
   provenance:
     # 来源声明：Common Voice 官方 dev / test 都取自 validated（至少两人投票确认录音与原句一致），文本是原句、未改写；
-    # 说话人是发布方的 client_id；本方没人听审。公开测试集、与训练零重叠，可对外评测。
+    # 说话人是发布方的 client_id；本方没人听审。与训练零重叠；test 是公开测试集，可对外评测，dev 只用于选模。
     audio_construction: real_recording
     text_source: human
     speaker_source: corpus_labels
     listening: {status: none}
-    allowed_uses: [model_selection, external_evaluation]
+    allowed_uses: [model_selection]
     summary: Common Voice 27.0 葡语 dev/test
     preparation_status: prepared
     owner: mingdong
@@ -161,14 +163,16 @@
           speakers: 0
           sentences: 0
           against: common_voice_pt / mls_pt @pt-train-v1-20261117 train (kept and pre-clean rows)
+      provenance:
+        allowed_uses: [model_selection, external_evaluation]
   provenance:
     # 来源声明：MLS 官方 dev / test 原样（有声书真人录音，文本是发布方 ASR 对齐切出的书原文，从严写 machine）；
-    # 说话人编号来自发布方；本方没人听审。公开测试集、与训练零重叠，可对外评测。
+    # 说话人编号来自发布方；本方没人听审。与训练零重叠；test 是公开测试集，可对外评测，dev 只用于选模。
     audio_construction: real_recording
     text_source: machine
     speaker_source: corpus_labels
     listening: {status: none}
-    allowed_uses: [model_selection, external_evaluation]
+    allowed_uses: [model_selection]
     summary: MLS 葡语有声书 dev/test
     preparation_status: prepared
     owner: mingdong
