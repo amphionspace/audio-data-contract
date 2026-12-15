@@ -1,6 +1,6 @@
 # 数据总览
 
-当前登记 **379 个数据集**；另有 **33 个下载来源声明**和 **1 个训练混合配方**。登记不代表本机文件已齐备。
+当前登记 **390 个数据集**；另有 **33 个下载来源声明**和 **1 个训练混合配方**。登记不代表本机文件已齐备。
 
 时长取单个版本的最大值，不跨版本相加；≈ 为参考表或估算值，— 为暂无完整时长。各版本的时长、说明、COS 地址和质量证据见[版本明细](data-versions.md)。
 
@@ -29,6 +29,9 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [ami_ihm](data-versions.md#ami_ihm) | en | 语音识别 | 95.5 | AMI 英文会议的近讲耳麦版 | 部分版本：`备份桶:audio-data-contract/datasets/ami_ihm/` |
 | [apollo_telephony](data-versions.md#apollo_telephony) | en | 语音识别 | 38.4 | 阿波罗任务真实空地通话（8 kHz） | 没有 |
 | [apptek_callcenter](data-versions.md#apptek_callcenter) | en | 语音识别、带说话人标注的语音识别、说话人分段与归属 | 151.1 | 英文多口音客服长对话评测（AppTek） | 没有 |
+| [asvspoof2015](data-versions.md#asvspoof2015) | en | deepfake_detection | 232.9 | ASVspoof 2015 欺骗检测语料（伪造检测） | 没有 |
+| [asvspoof2019_la](data-versions.md#asvspoof2019_la) | en | deepfake_detection | 24.2 | ASVspoof 2019 逻辑访问训练集（伪造检测） | 没有 |
+| [asvspoof5](data-versions.md#asvspoof5) | en | deepfake_detection | 604.0 | ASVspoof 5 训练集（伪造检测） | 没有 |
 | [audioset_esc_test](data-versions.md#audioset_esc_test) | en | 背景声场景描述 | 6.8 | AudioSet 背景声场景描述评测集 | 快照 20260914、`备份桶:audio-data-contract/datasets/audioset_esc_test/` |
 | [chime4](data-versions.md#chime4) | en | 语音识别 | 10.1 | 四种噪声环境的英文朗读评测集（CHiME-4） | `备份桶:audio-data-contract/datasets/chime4/` |
 | [chime6](data-versions.md#chime6) | en | 语音识别、重叠语音检测、带说话人标注的语音识别、说话人分段与归属、目标说话人语音识别 | 174.5 | 家庭聚会英文对话，多通道远场重叠（CHiME-6） | 快照 20260914、`备份桶:audio-data-contract/datasets/chime6/` |
@@ -36,6 +39,7 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [coraal](data-versions.md#coraal) | en | 语音识别、带说话人标注的语音识别 | 160.9 | 非裔美国英语社会语言学访谈（CORAAL） | 没有 |
 | [cs_dialogue_en](data-versions.md#cs_dialogue_en) | en | 语音识别、热词增强语音识别 | 26.6 | CS-Dialogue 对话中的纯英文语句 | 快照 20260914、`备份桶:audio-data-contract/datasets/cs_dialogue_en/` |
 | [datahive_en_conversations](data-versions.md#datahive_en_conversations) | en | 语音识别、带说话人标注的语音识别、说话人分段与归属 | 5.0 | 美式英语熟人双声道通话（DataHive 公开样本） | 没有 |
+| [dfadd](data-versions.md#dfadd) | en | deepfake_detection | 213.3 | DFADD 扩散与流匹配 TTS 伪造训练集 | 没有 |
 | [dipco](data-versions.md#dipco) | en | 语音识别、带说话人标注的语音识别、说话人分段与归属 | 6.5 | 家庭晚宴英文对话，近讲与远场阵列（DiPCo） | `备份桶:audio-data-contract/datasets/dipco/` |
 | [disfluencyspeech](data-versions.md#disfluencyspeech) | en | 语音合成 | 9.5 | — | 没有 |
 | [duplex_cue](data-versions.md#duplex_cue) | en | 语音识别、带说话人标注的语音识别 | 2.0 | 英语双人自然对话分轨（Duplex Cue） | 没有 |
@@ -48,6 +52,7 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [emilia_en](data-versions.md#emilia_en) | en | 语音识别 | 43,624.0 | Emilia 英语野外语音（已清洗） | 快照 20260914 |
 | [emotion1200_en](data-versions.md#emotion1200_en) | en | 说话人情感分类、情感与说话风格描述、语音情感识别 | 5.2 | 英文情感识别与描述评测（Emotion1200） | 快照 20260914、`备份桶:audio-data-contract/datasets/` 下 3 个目录 |
 | [eurospeech](data-versions.md#eurospeech) | en | 语音识别 | 3,788.3 | 英国议会发言语音（EuroSpeech） | 没有 |
+| [fakeorreal_norm](data-versions.md#fakeorreal_norm) | en | deepfake_detection | 47.6 | FoR for-norm 伪造检测训练集 | 没有 |
 | [fleurs_en](data-versions.md#fleurs_en) | en | 语音识别 | 10.3 | 多语朗读英语部分（FLEURS） | 快照 20260914、`备份桶:audio-data-contract/datasets/fleurs_en/` |
 | [gigaspeech](data-versions.md#gigaspeech) | en | 语音识别、diarization、带说话人标注的语音识别 | 10,050.7 | 有声书、播客和 YouTube 英语（GigaSpeech） | 部分版本：快照 20260914、`备份桶:audio-data-contract/datasets/gigaspeech/` |
 | [groundtruth_meetings_en_in](data-versions.md#groundtruth_meetings_en_in) | en | 语音识别、带说话人标注的语音识别、说话人分段与归属 | 15.0 | 印度英语三人会议，房间麦加领夹麦（GroundTruth） | 没有 |
@@ -63,10 +68,11 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [libriheavy](data-versions.md#libriheavy) | en | 语音识别、语音合成 | 51,044.7 | 英文有声书，带标点和大小写（Libriheavy） | `备份桶:audio-data-contract/DATA-TTS-UNIFIED/datasets/libriheavy/` |
 | [librimix](data-versions.md#librimix) | en | 目标说话人语音识别 | 6,921.9 | LibriSpeech 混合的目标说话人数据 | 快照 20260914、`备份桶:audio-data-contract/datasets/librimix/` |
 | [librimix_test](data-versions.md#librimix_test) | en | 目标说话人语音识别 | — | LibriMix 官方测试 + SpeakerBeam 注册 | `备份桶:audio-data-contract/datasets/librimix_test/` |
+| [librisevoc](data-versions.md#librisevoc) | en | deepfake_detection | 242.9 | LibriSeVoc 声码器重合成（伪造检测） | 没有 |
 | [librispeech](data-versions.md#librispeech) | en | 语音识别、热词增强语音识别 | 971.6 | 英文有声书朗读（LibriSpeech）；含热词和加噪版 | 快照 20260914、`备份桶:audio-data-contract/datasets/` 下 8 个目录 |
 | [librispeechmix](data-versions.md#librispeechmix) | en | 目标说话人语音识别 | — | LibriSpeechMix 官方 TS 测试 | `备份桶:audio-data-contract/datasets/librispeechmix/` |
 | [libritts_r](data-versions.md#libritts_r) | en | 语音识别、语音合成 | 583.1 | 英文有声书 TTS 语料，音频经修复（LibriTTS-R） | `备份桶:audio-data-contract/DATA-TTS-UNIFIED/datasets/libritts_r/`、`TTS 桶:LibriTTS-R/`（原始数据） |
-| [ljspeech](data-versions.md#ljspeech) | en | 语音识别、语音合成 | 23.9 | 单人英文朗读（LJSpeech） | `备份桶:audio-data-contract/DATA-TTS-UNIFIED/datasets/ljspeech/`、`TTS 桶:LJSpeech/`（原始数据） |
+| [ljspeech](data-versions.md#ljspeech) | en | 语音识别、deepfake_detection、语音合成 | 23.9 | LJSpeech 1.1 英语单人朗读（伪造检测真人侧） | 部分版本：`备份桶:audio-data-contract/DATA-TTS-UNIFIED/datasets/ljspeech/`、`TTS 桶:LJSpeech/`（原始数据） |
 | [magicdata_multistream_en](data-versions.md#magicdata_multistream_en) | en | 语音识别、带说话人标注的语音识别 | 2.8 | 英文双人自然对话分轨录音（MagicData 样本） | 没有 |
 | [magichub_en_children_read](data-versions.md#magichub_en_children_read) | en | 语音识别 | 1.7 | 中国儿童英语朗读（MagicHub） | 没有 |
 | [magichub_en_pakistani_read](data-versions.md#magichub_en_pakistani_read) | en | 语音识别 | 4.0 | 巴基斯坦口音英语朗读（MagicHub） | 没有 |
@@ -111,6 +117,8 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 |---|---|---|---:|---|---|
 | [3dspeaker](data-versions.md#3dspeaker) | zh | 说话人身份识别、声纹验证 | 1,275.3 | 跨设备、距离和方言的中文声纹数据（3D-Speaker） | 快照 20260914、`备份桶:audio-data-contract/datasets/3dspeaker/` |
 | [OpenSLR 159 AISHELL-5](data-versions.md#openslr-159-aishell-5) | zh | 语音识别、带说话人标注的语音识别 | 445.4 | 车内多人中文对话，远场麦克风（AISHELL-5） | `备份桶:audio-data-contract/datasets/aishell5/` |
+| [add2023_track1_2](data-versions.md#add2023_track1_2) | zh | deepfake_detection | 23.7 | ADD 2023 赛道 1.2 训练集（伪造检测） | 没有 |
+| [add2023_track3](data-versions.md#add2023_track3) | zh | deepfake_detection | 34.9 | ADD 2023 赛道 3 训练集（伪造算法识别） | 没有 |
 | [aidatatang](data-versions.md#aidatatang) | zh | 语音识别、热词增强语音识别 | 145.5 | 中文手机朗读（aidatatang）；含清洗和热词版 | 快照 20260914、`备份桶:audio-data-contract/datasets/aidatatang/`、`备份桶:audio-data-contract/datasets/aidatatang_hotwords/` |
 | [aishell](data-versions.md#aishell) | zh | 语音识别、热词增强语音识别 | 179.0 | 中文朗读（AISHELL-1）；含清洗和热词版 | 部分版本：快照 20260914、`备份桶:audio-data-contract/datasets/` 下 3 个目录 |
 | [aishell2](data-versions.md#aishell2) | zh | 语音识别、热词增强语音识别 | ≈1,036.0 | 中文朗读（AISHELL-2）；含清洗和热词版 | 部分版本：快照 20260914、`备份桶:audio-data-contract/datasets/` 下 3 个目录 |
@@ -280,10 +288,12 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [opendatalab_multilingual](data-versions.md#opendatalab_multilingual) | ar、cs、hu、ko、ru、sr、th、vi | 语音识别、热词增强语音识别 | 8,588.2 | 8 个语种的语音识别数据（OpenDataLab） | 部分版本：`备份桶:audio-data-contract/datasets/opendatalab_multilingual/`、`备份桶:computer-2/audio/`（原始数据）、`备份桶:opendatalab-multilingual/`（原始数据） |
 | [opendialog](data-versions.md#opendialog) | en、zh | 语音识别、带说话人标注的语音识别、说话人分段与归属 | 6,832.5 | 网络真实音频中挖出的中英双人对话（OpenDialog） | 没有 |
 | [real_t](data-versions.md#real_t) | en、zh | 目标说话人语音识别 | 11.3 | 真实会议目标说话人提取评测（REAL-T） | 没有 |
+| [replaydf](data-versions.md#replaydf) | de、en、es、fr、it、pl | deepfake_detection | 133.8 | ReplayDF 扬声器重放录音（伪造检测） | 没有 |
 | [retention_replay](data-versions.md#retention_replay) | ar、de、fr、it、ja、ko、nl、pt、ru | 语音识别 | — | 原版 Qwen3-ASR 标注的多语种保持数据 | `备份桶:audio-data-contract/datasets/retention_replay/` |
 | [sot_many_speaker_word_zh_en](data-versions.md#sot_many_speaker_word_zh_en) | en、zh | 带说话人标注的语音识别 | 2,128.0 | — | `备份桶:audio-data-contract/datasets/sot_many_speaker_word_zh_en/` |
 | [sot_multispeaker_zh_en](data-versions.md#sot_multispeaker_zh_en) | en、zh、zh-en | 带说话人标注的语音识别 | 7,664.4 | 1–5 人中英合成混音，按人完整转写 | 没有 |
 | [speech_deepfake_bench](data-versions.md#speech_deepfake_bench) | ar、de、en、es、ro、ru、zh | deepfake_detection | 3,463.7 | 伪造语音检测评测集（SpoofRadar、DF-Arena） | `备份桶:audio-data-contract/datasets/speech_deepfake_bench/` |
+| [speechfake](data-versions.md#speechfake) | en、es、et、fa、fi、fr、gl、he、hi、hu、id、is、it、ja、ka、ko、lv、zh | deepfake_detection | 1,098.0 | SpeechFake 双语伪造训练集（BD 部分） | 没有 |
 | [starrail_voice](data-versions.md#starrail_voice) | en、ja、ko、zh-CN | 语音合成 | 692.6 | 《崩坏：星穹铁道》多语配音，TTS 用 | `备份桶:audio-data-contract/DATA-TTS-UNIFIED/datasets/starrail_voice/`、`TTS 桶:starrail-voice/`（原始数据） |
 | [talcs](data-versions.md#talcs) | en、zh | 语音识别、热词增强语音识别 | 587.6 | 中英语码转换课堂语音（TALCS）；含热词和加噪版 | 快照 20260914、`备份桶:audio-data-contract/datasets/` 下 7 个目录 |
 | [ts_asr_benchmark](data-versions.md#ts_asr_benchmark) | ar、en、es、id、ja、ko、pt、ru、th、zh | 目标说话人语音识别 | 46.5 | 合成的中文目标说话人 ASR 评测集 | `备份桶:audio-data-contract/datasets/ts_asr_benchmark/` |
@@ -305,6 +315,7 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [tts_crosslingual_enroll](data-versions.md#tts_crosslingual_enroll) | en、zh | 目标说话人语音识别 | 10.9 | — | 部分版本：`备份桶:audio-data-contract/datasets/tts_crosslingual_enroll/` |
 | [verifier_calibration](data-versions.md#verifier_calibration) | ar、en、es、pt、zh | verifier-calibration | — | 核对模型校准集：已知答案的样本，测核对方判不判得准 | 部分版本：`备份桶:audio-data-contract/datasets/context_correction_zh/` |
 | [vitw](data-versions.md#vitw) | en、zh | 语音识别 | 1,085.4 | 真实场景中英语音（VITW）；含回声、远场等评测 | 部分版本：快照 20260914、`备份桶:audio-data-contract/datasets/` 下 18 个目录 |
+| [wavefake](data-versions.md#wavefake) | en、ja | deepfake_detection | 181.1 | WaveFake 1.2.0 声码器伪造语音 | 没有 |
 | [waxal-asr](data-versions.md#waxal-asr) | ach、aka、am、dag、dga、ee、ff、kpo、lg、ln、mas、mg、nyn、om、sid、sn、sog、ti、wal | 语音识别 | — | 19 种非洲语言语音（WAXAL） | 快照 20260914 |
 | [worldspeech](data-versions.md#worldspeech) | en、zh | 语音识别 | 6,741.7 | 台湾立法院与英语国家议会语音（WorldSpeech） | 没有 |
 | [wutheringwaves](data-versions.md#wutheringwaves) | en、ja、ko、zh | 语音合成 | 134.8 | 《鸣潮》多语配音，TTS 用 | `备份桶:audio-data-contract/DATA-TTS-UNIFIED/datasets/wutheringwaves/`、`TTS 桶:WutheringWaves-2.2/`（原始数据） |

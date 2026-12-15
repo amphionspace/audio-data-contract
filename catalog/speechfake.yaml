@@ -1,0 +1,150 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: speechfake
+  version: modelscope-master-20261215
+  languages:
+  - en
+  - zh
+  - es
+  - et
+  - fa
+  - fi
+  - fr
+  - gl
+  - he
+  - hi
+  - hu
+  - id
+  - is
+  - it
+  - ja
+  - ka
+  - ko
+  - lv
+  tasks:
+  - deepfake_detection
+  aliases: []
+  artifacts:
+  - name: source
+    kind: source-directory
+    root_alias: speechfake
+    relative_path: source/modelscope-master-20261215
+    metadata:
+      file_count: 869975
+      expected_bytes: 127511289146
+      tree_sha256: 032ac442a6e751916f4b2bc0a11efbf8bd78d0208bffe712c767cfdf303522fd
+  - name: audio-index
+    kind: audio-index
+    root_alias: speechfake
+    relative_path: versions/modelscope-master-20261215/audio-index.jsonl.gz
+    sha256: 5fc2d62eec49ec4b02d30d007e8eef905854866a3354cabed6d6b92660cab795
+    metadata:
+      record_count: 869790
+  - name: bench-overlap-codecfake
+    kind: record-id-list
+    root_alias: speechfake
+    relative_path: versions/modelscope-master-20261215/bench-overlap/codecfake.txt
+    sha256: e712e4632de2e68e9652ffe41d30a3b74ac9782c2ae1c1a5e63a976cfe274ea9
+    expected_bytes: 17395625
+    metadata:
+      record_count: 333576
+      description: 源语句（同一语料的同一句录音，编码可不同）被 speech_deepfake_bench 的 codecfake 划分用到的记录 ID（333,576 条），可作 exclude_records
+  - name: bench-overlap-dfadd
+    kind: record-id-list
+    root_alias: speechfake
+    relative_path: versions/modelscope-master-20261215/bench-overlap/dfadd.txt
+    sha256: 8a81cf0f009e69ae9bb1bde403a7dd52c45449c6e44237daa24afd742ef0401a
+    expected_bytes: 424248
+    metadata:
+      record_count: 9297
+      description: 源语句（同一语料的同一句录音，编码可不同）被 speech_deepfake_bench 的 dfadd 划分用到的记录 ID（9,297 条），可作 exclude_records
+  - name: bench-overlap-librisevoc-all
+    kind: record-id-list
+    root_alias: speechfake
+    relative_path: versions/modelscope-master-20261215/bench-overlap/librisevoc-all.txt
+    sha256: 79de09f598e7dd97038510d5626fd4262c94104dc6e7a686fcd6d7392a7c68cf
+    expected_bytes: 11848998
+    metadata:
+      record_count: 134625
+      description: 源语句（同一语料的同一句录音，编码可不同）被 speech_deepfake_bench 的 librisevoc-all 划分用到的记录 ID（134,625 条），可作 exclude_records
+  - name: bench-overlap-librisevoc-test
+    kind: record-id-list
+    root_alias: speechfake
+    relative_path: versions/modelscope-master-20261215/bench-overlap/librisevoc-test.txt
+    sha256: 3eead59ea80b07856950c2d43e231a18a6f074c560b846bd47b1ea0da140b653
+    expected_bytes: 2031674
+    metadata:
+      record_count: 23187
+      description: 源语句（同一语料的同一句录音，编码可不同）被 speech_deepfake_bench 的 librisevoc-test 划分用到的记录 ID（23,187 条），可作 exclude_records
+  - name: bench-overlap-xmad-bench
+    kind: record-id-list
+    root_alias: speechfake
+    relative_path: versions/modelscope-master-20261215/bench-overlap/xmad-bench.txt
+    sha256: 3e2e76fa493cfed52cafc2f9bbffe1b4a07284503b701b68b8ac91168d96f399
+    expected_bytes: 213027
+    metadata:
+      record_count: 3818
+      description: 源语句（同一语料的同一句录音，编码可不同）被 speech_deepfake_bench 的 xmad-bench 划分用到的记录 ID（3,818 条），可作 exclude_records
+  - name: train-records
+    kind: audio-records
+    root_alias: speechfake
+    relative_path: versions/modelscope-master-20261215/records/train.jsonl.gz
+    sha256: 9fb84b349c1e45801139257591e2994b11d7bdf0693615816efe2bf0f677f644
+    metadata:
+      record_count: 869790
+  splits:
+    train:
+      artifacts:
+        records:
+        - train-records
+        audio_index:
+        - audio-index
+        source:
+        - source
+      task: deepfake_detection
+      statistics:
+        records: 869790
+        bonafide: 240636
+        spoof: 629154
+        duration_hours: 1097.9549
+        duration_basis: audio header duration (soundfile) of every file in the split
+        sample_formats:
+          1ch/16000Hz: 869789
+          1ch/32000Hz: 1
+        speakers: 873
+        by_attack:
+          NV: 160522
+          TTS: 276422
+          VC: 192210
+          bonafide: 240636
+  provenance:
+    audio_construction:
+    - real_recording
+    - tts
+    text_source: none
+    speaker_source: corpus_labels
+    listening:
+      status: none
+    allowed_uses:
+    - train
+    - model_selection
+    summary: SpeechFake 双语伪造训练集（BD 部分）
+    source: ModelScope
+    source_id: modelscope:inclusionAI/SPEECHFAKE
+    revision: master（12-14 至 12-15 下载，仓库树快照在 record/modelscope-tree*.json）
+    url: https://www.modelscope.cn/datasets/inclusionAI/SPEECHFAKE
+    release_date: '2025'
+    description: SpeechFake（Ant Group 2025）：大规模伪造语音检测数据。这里只收官方 baseline 实验的训练清单 metadata/experiments/baseline/train_all.csv 用到的双语（BD）部分和真人部分，再加上传方训练配方额外用的 Real/CommonVoice：共 869,790 条 16 kHz 单声道 wav（1 条 32 kHz）、1,097.95 小时，真人 240,636、伪造 629,154。伪造按生成方式分 TTS 276,422、语音转换 VC 192,210、神经声码器重合成 NV 160,522，来自 30 个模型（CosyVoice、OpenVoice、HiFiGAN、Tortoise、MeloTTS、ChatTTS、Seed-VC、FireRedTTS 等），labels.generator 为 TTS / VC / NV 或 bonafide，labels.model 为模型名，labels.speaker 为清单里的说话人编号（873 个）。语言以英文（475,622）和中文（326,596）为主，Common Voice 真人另有 16 种语言各约 5,000 条（不在 train_all.csv 里，labels.note 注明）。baseline 的 dev / test 和多语（MD）部分没有下载，完整元数据（metadata.zip）、README、LICENSE 存在 record/。 经 COS 暂存目录 incoming/majunjie/20261210-deepfake/ 入库（AF-642，马浚杰从官方源下载上传，每个文件上传后读回比对 SHA256；开发机拉取后逐个文件对照上传清单 partial-batch-*.json 的 SHA256 和字节数核对）。 评测隔离：按语料原始语句编号（LibriTTS、VCTK、AISHELL-1/3、LJSpeech）和 speech_deepfake_bench 比对，源语句被评测集用到的记录登记为 bench-overlap-<划分> 名单（codecfake 333,576；dfadd 9,297；librisevoc-all 134,625；librisevoc-test 23,187；xmad-bench 3,818），记录仍留在 train，要报某个评测集的盲测成绩时用对应名单作 exclude_records。
+    license:
+    - cc-by-4.0
+    - gpl-3.0
+    - mpl-2.0
+    license_terms: 数据整体 CC BY 4.0（Ant Group）。LICENSE 原文的例外条款：用 ChatTTS、EdgeTTS、Seed-VC（GPL-3.0）和 FireRedTTS（MPL-2.0）生成的部分，这些工具的许可“可能要求生成结果或流程遵守原条款”，再分发由这些工具生成的数据时要遵守其许可；其余组件为 MIT、Apache-2.0、CC 等宽松许可。真人部分来自 AISHELL-1、AISHELL-3、LibriTTS、VCTK、Common Voice，按各自许可。用途：训练（创始人 12-15 决定前三批正式入库，许可限制原样登记）
+    download_scope: ModelScope inclusionAI/SPEECHFAKE 的 BD 与 Real 压缩包中 train_all.csv 列出的文件和 Real/CommonVoice，另存 metadata.zip、README、LICENSE 和仓库树快照
+    integrity: verified
+    integrity_method: 每个文件对照上传清单 partial-batch-*.json 的 SHA256 和字节数（上传方从官方归档读出后计算）；source 目录树哈希按 路径\0字节数\0SHA256 排序累加
+    source_keys:
+    - namespace: speechfake
+      fields:
+      - id
+    intake_task: AF-642
+    local_scan_date: '2026-12-15'
