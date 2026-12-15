@@ -1,6 +1,6 @@
 # 数据总览
 
-当前登记 **379 个数据集**；另有 **33 个下载来源声明**和 **1 个训练混合配方**。登记不代表本机文件已齐备。
+当前登记 **380 个数据集**；另有 **33 个下载来源声明**和 **1 个训练混合配方**。登记不代表本机文件已齐备。
 
 时长取单个版本的最大值，不跨版本相加；≈ 为参考表或估算值，— 为暂无完整时长。各版本的时长、说明、COS 地址和质量证据见[版本明细](data-versions.md)。
 
@@ -34,6 +34,7 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [chime6](data-versions.md#chime6) | en | 语音识别、重叠语音检测、带说话人标注的语音识别、说话人分段与归属、目标说话人语音识别 | 174.5 | 家庭聚会英文对话，多通道远场重叠（CHiME-6） | 快照 20260914、`备份桶:audio-data-contract/datasets/chime6/` |
 | [common_voice_en](data-versions.md#common_voice_en) | en | 语音识别、热词增强语音识别 | 1,862.7 | Common Voice 英语众包朗读；含清洗、热词、加噪版 | 快照 20260914、`备份桶:audio-data-contract/datasets/` 下 26 个目录 |
 | [coraal](data-versions.md#coraal) | en | 语音识别、带说话人标注的语音识别 | 160.9 | 非裔美国英语社会语言学访谈（CORAAL） | 没有 |
+| [crema_d](data-versions.md#crema_d) | en | 语音情感识别 | 5.3 | 英文表演情绪语音（CREMA-D） | 没有 |
 | [cs_dialogue_en](data-versions.md#cs_dialogue_en) | en | 语音识别、热词增强语音识别 | 26.6 | CS-Dialogue 对话中的纯英文语句 | 快照 20260914、`备份桶:audio-data-contract/datasets/cs_dialogue_en/` |
 | [datahive_en_conversations](data-versions.md#datahive_en_conversations) | en | 语音识别、带说话人标注的语音识别、说话人分段与归属 | 5.0 | 美式英语熟人双声道通话（DataHive 公开样本） | 没有 |
 | [dipco](data-versions.md#dipco) | en | 语音识别、带说话人标注的语音识别、说话人分段与归属 | 6.5 | 家庭晚宴英文对话，近讲与远场阵列（DiPCo） | `备份桶:audio-data-contract/datasets/dipco/` |
@@ -203,7 +204,7 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [seniortalk](data-versions.md#seniortalk) | zh | 语音识别、带说话人标注的语音识别、说话人分段与归属 | 55.5 | 75–85 岁老人普通话对话（SeniorTalk） | 没有 |
 | [shalcas22a](data-versions.md#shalcas22a) | zh | 语音识别、声纹验证 | 20.0 | 普通话高保真朗读口令短词长句（SHALCAS22A） | 没有 |
 | [smiip_nv](data-versions.md#smiip_nv) | zh | 语音合成 | 33.1 | — | `备份桶:audio-data-contract/DATA-TTS-UNIFIED/datasets/smiip_nv/` |
-| [smoothconv](data-versions.md#smoothconv) | zh | 语音识别、带说话人标注的语音识别、说话人分段与归属 | 100.5 | 中文多人自然对话，多声道人工精标（SmoothConv） | 没有 |
+| [smoothconv](data-versions.md#smoothconv) | zh | 语音识别、语音情感识别、带说话人标注的语音识别、说话人分段与归属 | 100.5 | 中文多人自然对话，多声道人工精标（SmoothConv） | 没有 |
 | [speechio](data-versions.md#speechio) | zh | 语音识别 | 63.8 | SpeechIO 中文 ASR 排行榜评测集 | 快照 20260914、`备份桶:audio-data-contract/datasets/speechio/` |
 | [tal100_zh](data-versions.md#tal100_zh) | zh | 语音识别 | 5.5 | TAL 中文语音识别数据 | 快照 20260914、`备份桶:audio-data-contract/datasets/tal100_zh/` |
 | [tdtech_badcase](data-versions.md#tdtech_badcase) | zh | 热词增强语音识别、目标说话人语音识别 | 0.5 | 鼎桥反馈的识别回退样本（e警保 × 多种热词表），仅评测 | `备份桶:audio-data-contract/datasets/tdtech_badcase/` |

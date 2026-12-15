@@ -1,0 +1,209 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: crema_d
+  version: github-1658cd34
+  languages:
+  - en
+  tasks:
+  - ser
+  aliases: []
+  artifacts:
+  - name: audio-wav
+    kind: source-directory
+    root_alias: crema_d
+    relative_path: source/github-1658cd34/AudioWAV
+    metadata:
+      audio_files: 7442
+      audio_bytes: 605899936
+  - name: lfs-pointers
+    kind: file-inventory
+    root_alias: crema_d
+    relative_path: source/github-1658cd34.lfs-pointers.tsv
+    expected_bytes: 678123
+    sha256: 9f4a74dfd75056e8b8735497a276dd1a03a588faf5ac083ebf7f5ca6ad590227
+    metadata:
+      description: AudioWAV 每个文件的 Git LFS 指针（文件名、sha256、字节数），下载后逐个按它校验
+  - name: demographics
+    kind: metadata
+    root_alias: crema_d
+    relative_path: source/github-1658cd34/VideoDemographics.csv
+    expected_bytes: 4033
+    sha256: e33ddc8b60bedf98541735801127cbb67098b5957271adbdd5dea8a44294eec3
+  - name: summary-votes
+    kind: metadata
+    root_alias: crema_d
+    relative_path: source/github-1658cd34/processedResults/summaryTable.csv
+    expected_bytes: 449048
+    sha256: fb0e382700d32c0d9adc0c6815292215a36bcf912f2657048862c91e3bd2b317
+  - name: tabulated-votes
+    kind: metadata
+    root_alias: crema_d
+    relative_path: source/github-1658cd34/processedResults/tabulatedVotes.csv
+    expected_bytes: 4057953
+    sha256: 774d9d759cb5caf2542758a39eca8c0f1d2777f9987ff5d5adf8066d192f377b
+  - name: sentence-filenames
+    kind: metadata
+    root_alias: crema_d
+    relative_path: source/github-1658cd34/SentenceFilenames.csv
+    expected_bytes: 170087
+    sha256: d88cb50e84bbc30b2e159cdfc25e1cf87777ad97c7c41d6ab8f75d3383b8f740
+  - name: license
+    kind: license
+    root_alias: crema_d
+    relative_path: source/github-1658cd34/LICENSE.txt
+    expected_bytes: 312
+    sha256: e76747a4efa4b338914bb3f930b5d3d3c3ac15b886bbabf897f6a19731f987f8
+  - name: readme
+    kind: metadata
+    root_alias: crema_d
+    relative_path: source/github-1658cd34/README.md
+    expected_bytes: 13316
+    sha256: bf3d3a070bf3dfb8eaceb0378fdb007388796bd24924e71fb17d0f65564136da
+  splits:
+    all:
+      artifacts:
+        source_directory:
+        - audio-wav
+      statistics:
+        num_clips: 7442
+        speakers: 91
+  provenance:
+    summary: 英文表演情绪语音（CREMA-D）
+    source: GitHub
+    url: https://github.com/CheyneyComputerScience/CREMA-D
+    revision: 1658cd342dff90010aa843eaeebd53610a08b1dc
+    snapshot_date: '2026-12-15'
+    license: ODbL 1.0（数据库，opendatacommons.org/licenses/odbl/1.0）；单条内容 DbCL 1.0（opendatacommons.org/licenses/dbcl/1.0）。允许商用。义务：对外使用或分发本数据库或
+      改编后的数据库（含这里整理的记录清单）要署名、按 ODbL 发布并保持开放；用它做出的成果（如模型）公开时要注明含 CREMA-D 数据；论文引用 Cao et al. 2014, IEEE TAC。
+    audio_construction: real_recording
+    text_source: human
+    speaker_source: corpus_labels
+    listening:
+      status: none
+    allowed_uses:
+    - train
+    - model_selection
+    - external_evaluation
+    description: CREMA-D：91 位演员（男 48、女 43，20–74 岁，多族裔）用六种情绪（生气、厌恶、害怕、高兴、中性、悲伤）和四档强度读 12 句固定的话，共 7,442 段，16 kHz 单声道 WAV；
+      每段有众包评分（只听声音、只看画面、音画同看），summaryTable.csv 给出多数票和平均强度。只下载了 AudioWAV 和元数据，没有下载视频和 MP3。
+    acquisition: 普通 git clone（不带 LFS）取得仓库和每个 WAV 的 LFS 指针，再从 media.githubusercontent.com 按提交号逐个下载 WAV，sha256 和字节数都与指针一致才替换（7,442 个全部通过）。
+    integrity: lfs_pointer_sha256_verified
+    run_dir: /workspace/data/staging/s2-data-20261215
+- schema_version: dataset-catalog/2.0
+  dataset_id: crema_d
+  version: ser-split-20261215
+  languages:
+  - en
+  tasks:
+  - ser
+  aliases: []
+  derived_from: crema_d@github-1658cd34
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: crema_d
+    relative_path: versions/ser-split-20261215/audio_index.jsonl.gz
+    expected_bytes: 71709
+    sha256: 389f2a9fe5912c3748a5cbadcc5c8fcc901281a73319f45eaf2a7b707b1f1130
+    metadata:
+      record_count: 7441
+  - name: train-records
+    kind: audio-records
+    root_alias: crema_d
+    relative_path: versions/ser-split-20261215/records_train.jsonl.gz
+    expected_bytes: 123470
+    sha256: ccf4c3c3b069df7f45ed7eac81665b345ae45464f2b7e100232ac0d225d54e24
+    metadata:
+      record_count: 4989
+  - name: test-records
+    kind: audio-records
+    root_alias: crema_d
+    relative_path: versions/ser-split-20261215/records_test.jsonl.gz
+    expected_bytes: 60960
+    sha256: 830b72bb28c6dc2ebc1d4b556edc60e68461ba999f1354dcd69239858f73e3b6
+    metadata:
+      record_count: 2452
+  - name: test-speakers
+    kind: source-keys
+    root_alias: crema_d
+    relative_path: versions/ser-split-20261215/test-speakers.txt
+    expected_bytes: 390
+    sha256: 283c84cee1d9e7063872088949696358a2f998e1fb0886054f0a51a972e3f31f
+    metadata:
+      record_count: 30
+      description: 测试划分的 30 位演员（crema_d:<演员编号>）
+  - name: report
+    kind: quality-report
+    root_alias: crema_d
+    relative_path: versions/ser-split-20261215/report.json
+    expected_bytes: 1808
+    sha256: 05a8195584b13d20e3765b5aa4c7483ed62b6b9070bc034de85e85ebb5cba23e
+  splits:
+    train:
+      artifacts:
+        records:
+        - train-records
+        audio_index:
+        - audio-index
+      task: ser
+      statistics:
+        records: 4989
+        duration_hours: 3.502
+        speakers: 61
+        duration_basis: sum of record audio_slots durations
+      provenance:
+        allowed_uses:
+        - train
+        source_keys:
+        - namespace: crema_d_speaker
+          fields:
+          - labels.speaker
+    test:
+      artifacts:
+        records:
+        - test-records
+        audio_index:
+        - audio-index
+      task: ser
+      statistics:
+        records: 2452
+        duration_hours: 1.754
+        speakers: 30
+        duration_basis: sum of record audio_slots durations
+      provenance:
+        allowed_uses:
+        - model_selection
+  provenance:
+    summary: CREMA-D 情绪识别：按演员留出测试
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-12-15'
+    license: ODbL 1.0（数据库，opendatacommons.org/licenses/odbl/1.0）；单条内容 DbCL 1.0（opendatacommons.org/licenses/dbcl/1.0）。允许商用。义务：对外使用或分发本数据库或
+      改编后的数据库（含这里整理的记录清单）要署名、按 ODbL 发布并保持开放；用它做出的成果（如模型）公开时要注明含 CREMA-D 数据；论文引用 Cao et al. 2014, IEEE TAC。
+    audio_construction: real_recording
+    text_source: human
+    speaker_source: corpus_labels
+    listening:
+      status: none
+    allowed_uses:
+    - train
+    - model_selection
+    holdout:
+    - namespace: crema_d_speaker
+      artifact: test-speakers
+    description: AmphionLive 下一代 S2 的英文情绪训练集和 G3 表演类留出说话人测试集（Flow AF-795、AF-894，需求单第 3 项）。target 和 labels.emotion 是演员被要求表演的情绪，labels.emotion4
+      映射 S2 的四类（neutral、happy、angry、sad），厌恶和害怕为 null；labels.speaker 是演员编号，另带性别、年龄、族裔、句子和强度；metadata.voice_vote 是众包只听声音时的多数票，可用来挑出听感和表演
+      标签不一致的片段（训练 2416 / 4989、测试 1147 / 2452 条一致）。测试划分：男女各 15 位演员，按种子哈希顺序取，共 30 位、2452 条；
+      其余 61 位训练、4989 条；两边都含全部六种情绪，四类共 3285 / 1614 条。provenance.holdout 声明测试演员，任何训练读到这些演员的
+      CREMA-D 记录都会被去掉。12 句话在训练和测试里都出现（每句都有全部情绪），文字不泄露情绪。去掉时长不在 0.5–10 秒内的片段（README 说 1076_MTI_SAD_XX 没有声音），名单见 report.json。
+      与本地 6 个情绪评测集（Emotion1200、IEMOCAP、MELD、MSP-Podcast、BIIC-Podcast、M3ED）来源不同，没有重叠。
+    sources:
+    - crema_d@github-1658cd34:all
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: 20b84f08ca562199b7e4d0e1fdc6878fe120f5c1
+      script: scripts/s2/build_crema_d.py
+      command: python -I scripts/s2/build_crema_d.py --source-dir <crema_d>/source/github-1658cd34 --version ser-split-20261215 --output-dir <crema_d>/versions/ser-split-20261215
+      seed: 20261215
+      determinism: exact
+      qc: versions/ser-split-20261215/report.json
+    run_dir: /workspace/data/staging/s2-data-20261215

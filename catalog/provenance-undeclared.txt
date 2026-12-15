@@ -959,7 +959,6 @@ slr162_noisy_conversation@train-label-v1-20261201
 slr37_bn@legacy
 smiip_nv@tts-unified-v0.1
 smiip_tv@openslr-156
-smoothconv@hf-cd74b4fca285
 sot_many_speaker_word_zh_en@pilot-v1-20261008
 sot_many_speaker_word_zh_en@word-v1-20261008
 sot_multispeaker_zh_en@synthetic-v2-20260915
