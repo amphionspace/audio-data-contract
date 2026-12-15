@@ -1,0 +1,64 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: otospeech_task_oriented_20h
+  version: hf-1a575fae19e8
+  languages:
+    - en
+  tasks:
+    - full_duplex_dialogue
+  aliases:
+    - otoSpeech-full-duplex-task-oriented-20h
+  artifacts:
+    - name: source
+      kind: hf-dataset-snapshot
+      root_alias: otospeech_task_oriented_20h
+      relative_path: source/hf-1a575fae19e8
+      metadata:
+        file_count: 184
+        expected_bytes: 3879911571
+    - name: download_state
+      kind: dataset-state
+      root_alias: otospeech_task_oriented_20h
+      relative_path: versions/hf-1a575fae19e8/download_state/state.json
+      sha256: 82bc9d911995cb9532bd80b9253d7af73a96230afca177a69d2b5bf1782effb7
+      expected_bytes: 1041
+  splits:
+    train:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 58
+        duration_hours: 20.006
+        duration_basis: FLAC header duration of all 58 session recordings in the 13 data tars (equal to export-manifest.json exact_duration_hours 20.005954); each recording is one two-speaker session, one speaker per channel
+        speakers: 27
+        sample_formats:
+          2ch/48000Hz/PCM_16: 58
+  provenance:
+    # 来源声明：两位真人在线合作完成任务时的全双工对话，每人一个声道；没有转写；说话人编号和声道对应来自发布方的 json；没有人听审过。
+    audio_construction: real_conversation
+    text_source: none
+    speaker_source: corpus_labels
+    listening: {status: none}
+    allowed_uses: [train, model_selection]
+    summary: 英语真人双人任务型全双工对话（20h）
+    source: Hugging Face
+    source_id: otoearth/otoSpeech-full-duplex-task-oriented-20h
+    revision: 1a575fae19e8d6c4ccbe1a3a315fcaa11c352ce0
+    url: https://huggingface.co/datasets/otoearth/otoSpeech-full-duplex-task-oriented-20h
+    download_mirror: https://hf-mirror.com
+    license:
+      - cc-by-4.0
+    description: >-
+      oto 发布的英语双人任务型全双工对话：两位真人在线合作完成 7 类任务（看图聊天 photo-talk 35 段、找不同 18、NASA 求生排序 11、画像描述 9、招聘决策 8、
+      七巧板指挥 5、口述填表 2），每段一个 48 kHz 双声道 FLAC，一人一个声道。共 58 段、20.01 小时、27 个说话人编号。每段 json 带和录音时间线对齐的
+      交互事件（点击、翻页、提交等，带时间戳）、任务状态、参与者产出物（artifacts/）、说话人资料和会后问卷；任务素材在 resources/，
+      其中 Photo Talk 用的 YFCC/Flickr 图片没有随包分发，只给了链接和署名。没有转写。会话类型都是 task-session，和 otoSpeech 280h 的 random-chat /
+      product-review 会话不重复。发布方导出清单标 release_eligible: true，自动做过 PII 静音处理，参与者编号是 HMAC 假名。
+      这是 gated 数据集，用 Boxp 账号在 Hugging Face 点同意后下载（创始人 12-15 决定）。CC BY 4.0（可商用）；卡片要求不得识别说话人、不得还原被静音的内容，
+      任务素材按 resources 里记录的各自许可署名。
+    download_scope: Complete repository at the pinned revision (13 data tars, artifact tar, resources/, schemas/, export-manifest.json, README, .gitattributes)
+    expected_download_files: 184
+    expected_download_bytes: 3879911571
+    integrity: verified
+    integrity_method: pinned upstream LFS sha256 per file (git blob sha1 for the small non-LFS files); journal in versions/hf-1a575fae19e8/download_state/
+    local_scan_date: '2026-12-15'

@@ -1,0 +1,63 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: otospeech_full_duplex_280h
+  version: hf-2414bdaaa9c9
+  languages:
+    - en
+  tasks:
+    - full_duplex_dialogue
+  aliases:
+    - otoSpeech-full-duplex-280h
+  artifacts:
+    - name: source
+      kind: hf-dataset-snapshot
+      root_alias: otospeech_full_duplex_280h
+      relative_path: source/hf-2414bdaaa9c9
+      metadata:
+        file_count: 153
+        expected_bytes: 48757553576
+    - name: download_state
+      kind: dataset-state
+      root_alias: otospeech_full_duplex_280h
+      relative_path: versions/hf-2414bdaaa9c9/download_state/state.json
+      sha256: e69608bb62f8ad0dece7ec09ddeb3070b510cf0d8cc78a9eb335c8e2999454e9
+      expected_bytes: 971
+  splits:
+    train:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 1125
+        duration_hours: 289.0135
+        duration_basis: FLAC header duration of all 1,125 session recordings in the 151 WebDataset tars (equal to the sum of the json duration fields); each recording is one two-speaker session, one speaker per channel
+        speakers: 425
+        sample_formats:
+          2ch/48000Hz/PCM_16: 1125
+  provenance:
+    # 来源声明：两位真人各用自己的设备在线自由交谈，每人一个声道；没有转写；说话人编号和声道对应来自发布方的 json；没有人听审过。
+    audio_construction: real_conversation
+    text_source: none
+    speaker_source: corpus_labels
+    listening: {status: none}
+    allowed_uses: [train, model_selection]
+    summary: 英语真人双人全双工对话（otoSpeech 280h）
+    source: Hugging Face
+    source_id: otoearth/otoSpeech-full-duplex-280h
+    revision: 2414bdaaa9c9ea8e189f5baae4b736a0fa3a759e
+    url: https://huggingface.co/datasets/otoearth/otoSpeech-full-duplex-280h
+    download_mirror: https://hf-mirror.com（后段经 huggingface.co 原站）
+    license:
+      - cc-by-4.0
+    description: >-
+      oto 发布的英语双人全双工对话：两位真人参与者按话题提示（random-chat 927 段）或产品点评（product-review 198 段）在线交谈，
+      每段一个 48 kHz 双声道 FLAC，一人一个声道，保留重叠、打断、笑声，录音设备和房间各不相同。共 1,125 段、289.01 小时（卡片写约 280 小时），
+      425 个说话人编号。每段一个 json：时长、话题和提示、静音处理过的区间（redacted_segments，共约 0.52 小时，因隐私被静音，训练时宜跳过）、
+      说话人资料（年龄、性别、母语、居住国等，自愿填写可能缺）、会后问卷和人工 / 内部评级。没有转写，原始未处理版本。
+      这是 gated 数据集，用 Boxp 账号在 Hugging Face 点同意后下载（创始人 12-15 决定）。CC BY 4.0（可商用）；卡片要求不得识别或去匿名化说话人、
+      不得还原被静音的内容。发布方另有处理过的 141 小时版本和 1,125 小时商用版，这里没有收。
+    download_scope: Complete repository at the pinned revision (151 WebDataset tars under data/train, README, .gitattributes)
+    expected_download_files: 153
+    expected_download_bytes: 48757553576
+    integrity: verified
+    integrity_method: pinned upstream LFS sha256 per file (git blob sha1 for the small non-LFS files); journal in versions/hf-2414bdaaa9c9/download_state/
+    local_scan_date: '2026-12-15'
