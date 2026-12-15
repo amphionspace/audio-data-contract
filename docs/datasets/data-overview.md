@@ -355,7 +355,7 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [fleurs_pt](data-versions.md#fleurs_pt) | pt | 语音识别、热词增强语音识别 | 14.7 | FLEURS 巴西葡语朗读 | 部分版本：`备份桶:audio-data-contract/datasets/fleurs_pt/` |
 | [fleurs_ru](data-versions.md#fleurs_ru) | ru | 语音识别 | 11.6 | 多语朗读俄语部分（FLEURS） | 部分版本：快照 20260914、`备份桶:audio-data-contract/datasets/fleurs_ru/` |
 | [fleurs_th](data-versions.md#fleurs_th) | th | 语音识别 | 13.3 | FLEURS 泰语朗读 | 没有 |
-| [fsd50k](data-versions.md#fsd50k) | und | noise、sound_event | 108.6 | 200 类声音事件（FSD50K） | `备份桶:audio-data-contract/datasets/noise_open/` |
+| [fsd50k](data-versions.md#fsd50k) | und | noise、sound_event | 108.6 | 200 类声音事件（FSD50K）：单一主事件训练子集 | 部分版本：`备份桶:audio-data-contract/datasets/noise_open/` |
 | [galgame](data-versions.md#galgame) | ja | 语音合成 | 10,173.7 | 日语视觉小说配音，TTS 用 | `备份桶:audio-data-contract/DATA-TTS-UNIFIED/datasets/galgame/`、`TTS 桶:Galgame-VisualNovel-Reupload/`（原始数据） |
 | [gigaspeech2_id](data-versions.md#gigaspeech2_id) | id | 语音识别、热词增强语音识别 | 1,980.1 | GigaSpeech 2 印尼语 test | 部分版本：快照 20260914、`备份桶:audio-data-contract/datasets/gigaspeech2_id/`、`备份桶:audio-data-contract/datasets/gigaspeech2_id_hotwords/` |
 | [gigaspeech2_th](data-versions.md#gigaspeech2_th) | th | 语音识别 | 3,411.6 | GigaSpeech 2 泰语 dev/test | 没有 |

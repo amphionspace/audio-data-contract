@@ -546,7 +546,6 @@ fleurs_zh@legacy-20260804-final-v2-20261123
 fleurs_zh@legacy-20260804-final-v3-20261124
 fleurs_zh@legacy-20260804-final-v4-20261127
 flexivoice@tts-unified-v0.1
-fsd50k@zenodo-4060432-20261013
 galgame@tts-unified-v0.1
 genshin_voice@tts-unified-v0.1
 gigaspeech2@hf-8dc0d0e502b7
