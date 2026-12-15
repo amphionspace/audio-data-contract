@@ -633,6 +633,12 @@
         duration_hours: 50.9
         duration_basis: clip duration (segment span, or the whole file)
   provenance:
+    retired:
+      date: '2026-12-14'
+      superseded_by: ts_interference_pool@ja-v1.1-20261214
+      reason: ja-v1-20261203 有 3 条 YODAS ja 片段（OLGLW07qJbE-00009-00000908-00001008, OYpkBUUXT14-00012-00003162-00003367, qnVFlSu-DwM-00061-00039084-00039613）wav
+        文件比清单声明的短：这些片段都是 YouTube 视频的最后一段，字幕时间超过了音频结尾，wav 只有实际存在的部分，清单却按字幕区间声明时长，转写也是整句。Lhotse 读取时报 AudioLoadingError（声明的样本数与读到的不符），训练中途崩溃（S1
+        对齐短跑第 ~150 步），标注也不对。 改用 ts_interference_pool@ja-v1.1-20261214。
     status: complete
     synthetic: none
     snapshot_date: '2026-12-03'
@@ -648,6 +654,70 @@
     - emilia@ja-train-v1-20261203:train
     - emilia_yodas@ja-train-v1-20261203:train
     - yodas_ja@ja-train-v1-20261203:train
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_interference_pool
+  version: ja-v1.1-20261214
+  languages:
+  - ja
+  tasks:
+  - ts_asr_interference
+  aliases: []
+  artifacts:
+  - name: ja-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_interference_pool/versions/ja-v1.1-20261214/records_ja.jsonl.gz
+    expected_bytes: 2253658
+    sha256: 0bc0b9d5fd5499c7426e07b0a492baac0c1c9c04f99df38202e2ac4aa64633d7
+    metadata:
+      record_count: 36497
+  - name: ja-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_interference_pool/versions/ja-v1.1-20261214/audio_index_ja.jsonl.gz
+    expected_bytes: 1517811
+    sha256: a40535bf336b6416b0e22ed59e4ff49a26d9df183754291e59a79aa09b5b35d7
+    metadata:
+      record_count: 36497
+  splits:
+    ja:
+      artifacts:
+        records:
+        - ja-records
+        audio_index:
+        - ja-audio-index
+      task: ts_asr_interference
+      statistics:
+        records: 36497
+        duration_hours: 50.9
+        duration_basis: clip duration (segment span, or the whole file)
+  provenance:
+    audio_construction: real_recording
+    text_source: none
+    speaker_source: unknown
+    listening:
+      status: none
+    allowed_uses:
+    - train
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-12-14'
+    description: ts_interference_pool@ja-v1-20261203 的修正版：去掉 3 条 wav 被截短的 YODAS ja 片段，其余 36,497 条与 ja-v1-20261203 相同（记录里的版本号改成本版本）。ja-v1-20261203
+      有 3 条 YODAS ja 片段（OLGLW07qJbE-00009-00000908-00001008, OYpkBUUXT14-00012-00003162-00003367, qnVFlSu-DwM-00061-00039084-00039613）wav
+      文件比清单声明的短：这些片段都是 YouTube 视频的最后一段，字幕时间超过了音频结尾，wav 只有实际存在的部分，清单却按字幕区间声明时长，转写也是整句。Lhotse 读取时报 AudioLoadingError（声明的样本数与读到的不符），训练中途崩溃（S1
+      对齐短跑第 ~150 步），标注也不对。原版本说明：日语干扰人素材池（对应阿语 ar-v1-20261129，同一构建脚本与质量门槛）：Emilia2 另一侧标签 8,000 条 / 6.4 h（6,466 组），Common Voice
+      ja train 非目标说话人 4,500 条 / 6.0 h（806 组），Emilia 8,000 条 / 13.9 h（3,688 组），Emilia-YODAS 8,000 条 / 15.4 h（2,942 组），YODAS
+      ja（按视频分组） 8,000 条 / 9.2 h（1,788 组）。CV 声音约占 12%。日语 TS 目标（ts_scene_pool ja-*-20261203、ja-1spk-v1-20261203）是 ts_scene_pool/source/ja-voice-identities-20261203
+      对半分的目标侧：这里的 Emilia2 与 CV 只取另一侧（不含目标侧标签和与评测说话人相像而剔除的标签），并逐条声纹核对（ERes2NetV2）：与任一目标声音余弦 ≥0.7、与日语评测说话人余弦 ≥0.8 的片段丢掉（没有说话人标签的来源同样核对），每条记
+      target_cosine_max / eval_cosine_max。训练版本已剔除日语评测集说话人与评测句。评测隔离（ts_eval_isolation.py）命中 0 条。共 36,500 条 / 50.9 h。生成脚本 scripts/ts_robust/build_interference_pool.py
+      --languages ja --version ja-v1-20261203 --voice-check。
+    sources:
+    - common_voice_ja@ja-train-v1-20261203:train
+    - emilia2@ja-train-v1-20261203:train
+    - emilia@ja-train-v1-20261203:train
+    - emilia_yodas@ja-train-v1-20261203:train
+    - yodas_ja@ja-train-v1-20261203:train
+  derived_from: ts_interference_pool@ja-v1-20261203
 - schema_version: dataset-catalog/2.0
   dataset_id: ts_interference_pool
   version: ko-v1-20261203

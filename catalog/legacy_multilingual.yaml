@@ -1811,6 +1811,12 @@
           recordings: 920125
           supervisions: 920125
     provenance:
+      # 来源声明：YouTube 音频按字幕切段；文本是上传者字幕（可能是人写、翻译或改写），记 unknown；没有说话人标签；没有人听审过。
+      audio_construction: real_recording
+      text_source: unknown
+      speaker_source: none
+      listening: {status: none}
+      allowed_uses: [train]
       summary: YouTube 多语语音日语部分（YODAS）
       has_punctuation: true
       has_true_casing: true

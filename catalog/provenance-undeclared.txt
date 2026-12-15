@@ -1719,8 +1719,6 @@ yodas_granary_es_pt@pt-train-v2-20261129
 yodas_granary_es_pt@pt-train-v3-20261204
 yodas_granary_es_pt@pt-train-v3-20261204-hwconf-v1-20261207
 yodas_granary_es_pt@pt000-clean-v1-20261114
-yodas_ja@ja-train-v1-20261203
-yodas_ja@legacy
 yodas_ko@legacy
 yodas_ru@legacy
 yodas_zh_codeswitch@clean-zhen-v1-20261117
