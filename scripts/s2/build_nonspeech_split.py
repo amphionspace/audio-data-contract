@@ -15,7 +15,8 @@ the train split and form the holdout split, cut to an equal share per group when
   musan_noise   v1-20261016 MUSAN noise, without the 13 clips (2 files) where two engines heard words (task 35)
   musan_music   v1-20261016 MUSAN music, only files no list flags: not the 232 files holding a clip with lyrics
                 both engines wrote (task 32), not the 182 files flagged whole by Qwen3-ASR + whisper (round 6)
-  babble_zh/en  babble-20261024, without the clips where engines heard words (exclude-records-babble-heard-r7.txt)
+  babble_en     babble-20261024, without the clips where engines heard words (exclude-records-babble-heard-r7.txt);
+                babble_zh is left out until its license is confirmed (LICENSE_HOLD)
   events        events-fsd50k-20261205 as registered (already double-engine checked); groups are uploaders.
                 exclude-fsd50k-single-event-train.txt lists the fsd50k@single-event-train-20261215 records from
                 the held-out uploaders, for S2 to exclude from its event questions.
@@ -72,6 +73,9 @@ DISTANT_INPUTS = {
     "index": [f"{DISTANT}/v1-20261102/audio_index_text_zh.jsonl.gz", f"{DISTANT}/v1-20261102/audio_index_text_en.jsonl.gz"],
 }
 REFERENCE_KIND = {"text_zh": "human_final", "text_en": "human"}
+# Left out until their license is confirmed: every zh babble rendering mixes KeSpeech speech, and the KeSpeech
+# license (github.com/KeSpeech/KeSpeech dataset_license.md) grants "no rights to make Adaptations".
+LICENSE_HOLD = {"babble_zh"}
 
 
 def read_jsonl(path):
@@ -116,6 +120,9 @@ def nonspeech_sources(root, report):
                 group = file_id
             elif name == "babble":
                 source = "babble_" + rec["language"]
+                if source in LICENSE_HOLD:
+                    dropped[f"{source}: license not confirmed"] += 1
+                    continue
                 if rec["id"] in excluded:
                     dropped[f"{source}: clip on a cleaning list"] += 1
                     continue
