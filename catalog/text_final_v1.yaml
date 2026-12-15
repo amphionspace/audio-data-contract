@@ -5117,6 +5117,15 @@
     metadata:
       record_count: 252
       description: 训练时的 exclude_records 名单（252 条）：答案只有语气词或一个词的 TS 记录，见 provenance.short_answer_r5b
+  - name: exclude_records_enroll_others_0p5_r5c
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ts_real_train/versions/en-v1-20261101-utts-punc-20261102-final-v1-20261120/exclude-records-enroll-others-0p5-r5c.txt
+    expected_bytes: 13200
+    sha256: f933b192a2e2ba9722c1507787ae06a4b4d69aa9c125cbf59458c1a2016151e9
+    metadata:
+      record_count: 440
+      description: 训练时的 exclude_records 名单（440 条）：注册片段里别人说话 ≥0.5 秒的 TS 记录，见 provenance.enroll_others_0p5_r5c
   splits:
     ami:
       task: ts_asr
@@ -5143,6 +5152,8 @@
         records: 432
       provenance: {}
   provenance:
+    enroll_others_0p5_r5c: 2026-12-14 交付线任务 43 r5c：用户定注册片段里别人说话按 ≥0.5 秒去掉（r5b 的 0.2 秒名单只备查）。判据和 r5b 相同（完整人工标注，注册片段里除注册人以外的人说话按并集计时，重叠只算一次），门槛改成 ≥0.5 秒，列入 exclude-records-enroll-others-0p5-r5c.txt，不删记录；0 条的版本也放一份空名单，方便训练配置统一引用。列入（划分
+      列入/查过）：ami 440/24,054。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round5-20261214/scripts/enroll_others.py、r5c_lists.py。
     short_answer_r5b: 2026-12-14 交付线任务 43 第五轮补充（r5b）：TS 记录的答案只有语气词或一个词（回放 031 答案只有“呃”），核实不了，训练价值也低。答案去掉标点和标签后，全是语气词（嗯、呃、啊、uh、um 等），或者除语气词外只剩一个词（中文按 jieba 分词，或不超过两个字；英文、西语、阿语按空格分词；数字串、字母串不算词）的记录列入 exclude-records-short-answer-r5b.txt，不删记录。目标不在场（答案本来就空）的不算。列入（划分
       列入/有答案的记录）：ami 234/12,027；dipco 18/216。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round5-20261214/scripts/short_answers.py。
     enroll_others_r5b: 2026-12-14 交付线任务 43 第五轮补充（r5b）：真实对话 TS 的注册音里有别人说话（回放 048 GPT 说注册音多人声，认不出目标是谁）。按完整人工标注（AliMeeting TextGrid、AISHELL-4/AMI/RAMC lhotse、CHiME-6 转写；RAMC 另算 MOSS 在删段空洞里听到的别人），注册片段里除注册人以外的人说话合计
