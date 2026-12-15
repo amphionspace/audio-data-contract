@@ -131,7 +131,7 @@ provenance:
 
 父版本只按 `id@version` 或 `id@version:split` 写法的条目查；父版本没声明时按 `unknown` 算，派生版本就不能声明人工文本或真实音频，要先给父版本补上。
 
-**记录层**：记录的 `labels.reference_kind` 用 `text_source` 的取值（旧写法 `human_speaker_machine_text`、`machine_two_of_three` 按 `machine`，`tts_text` 按 `tts_script`，`delivered_model_output` 按 `model_output`）。不写的按 `unknown`，不默认人工。`check-registration` 逐条读 `records`，记录的来源不在该 split 的 `text_source` 里就报错。
+**记录层**：记录的 `labels.reference_kind` 用 `text_source` 的取值（旧写法 `human_speaker_machine_text`、`machine_two_of_three` 按 `machine`；`machine_official_lexicon_aligned`（说话人照念的指令词按术语表自动对齐，没人核过）也按 `machine`，所以 `machine` 不只是 ASR 输出，泛指没经人工核验的自动参考；`tts_text` 按 `tts_script`，`delivered_model_output` 按 `model_output`）。不写的按 `unknown`，不默认人工。`check-registration` 逐条读 `records`，记录的来源不在该 split 的 `text_source` 里就报错。
 
 **存量版本**：这几项出现之前登记的版本列在 [`provenance-undeclared.txt`](provenance-undeclared.txt)，读取时五项都是未知。清单只减不增：新登记必须写全；给旧版本补声明时同时删掉它那一行。
 
