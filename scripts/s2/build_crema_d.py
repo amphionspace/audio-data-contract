@@ -8,8 +8,8 @@ HAP, NEU, SAD) at four levels (LO, MD, HI, XX = unspecified). File names are <ac
   classes (neutral, happy, angry, sad) and is null for disgust and fear.
 - metadata.voice_vote / voice_level are the crowd's audio-only majority vote(s) and mean intensity per vote
   (processedResults/summaryTable.csv), kept to filter clips whose sound does not carry the asked-for emotion.
-- Clips whose WAV is shorter than --min-seconds or longer than --max-seconds are dropped (the README lists
-  1076_MTI_SAD_XX as having no audio); report.json names them.
+- Clips whose WAV is shorter than --min-seconds, longer than --max-seconds or digitally silent are dropped (the
+  README lists 1076_MTI_SAD_XX as having no audio: its WAV is 2.6 s of zeros); report.json names them.
 - Test speakers: --test-per-sex actors of each sex, taken in seeded hash order; the rest train. Every split keeps
   all six emotions.
 
@@ -18,6 +18,7 @@ HAP, NEU, SAD) at four levels (LO, MD, HI, XX = unspecified). File names are <ac
 """
 
 import argparse
+import array
 import csv
 import gzip
 import hashlib
@@ -80,9 +81,13 @@ def main():
         actor, sentence, emotion, level = name.split("_")
         with wave.open(str(path)) as w:
             rate, channels, frames = w.getframerate(), w.getnchannels(), w.getnframes()
+            samples = array.array("h", w.readframes(frames)) if w.getsampwidth() == 2 else None
         duration = frames / rate
         if not args.min_seconds <= duration <= args.max_seconds:
-            dropped[name] = round(duration, 3)
+            dropped[name] = f"{duration:.3f} s"
+            continue
+        if samples is not None and not any(samples):
+            dropped[name] = "silent"
             continue
         split = "test" if actor in test else "train"
         cut_id = f"crema_d:{name}"
