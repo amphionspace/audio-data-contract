@@ -434,6 +434,10 @@
         duration_basis: recording duration
       provenance:
         description: 通用识别（远场、长语音、PTT、警务 badcase 等客户录音）：EvalHub 机器参考（Qwen-audio-3.1 / MOSS）、FireRedASR2-AED、MiMo-V2.5-ASR 三份转写中有两份在原生打分口径下逐字一致才保留，参考取一致的那份（含 EvalHub 参考时取 EvalHub 的文本），未经人工听审。
+        audio_construction: [real_recording, simulated_mix]
+        text_source: machine
+        speaker_source: none
+        listening: {status: none}
     police-cmd:
       artifacts:
         records:
@@ -447,6 +451,10 @@
         duration_basis: recording duration
       provenance:
         description: '警务指令（PTT 短句）客户录音：参考为录音分组对应的指令词（按《警言警语 V6.0》对齐），其中 39 条经人工听原音确认（reference_kind: human），其余为按术语表对齐的机器参考。'
+        audio_construction: real_recording
+        text_source: [human, machine]
+        speaker_source: none
+        listening: {status: sampled, coverage: 0.285, records: [source/evalhub/asr_dingqiao-asr-police-cmd@20261020-jyjy-v6-human04/manifest.jsonl], note: 每条的人工确认记在 annotation.status}
     police-cmd-builtin:
       artifacts:
         records:
@@ -460,6 +468,10 @@
         duration_basis: recording duration
       provenance:
         description: 警务指令（出厂内置热词表）：音频和参考与 police-cmd 相同，每条带 audiollm-go main-td 出厂内置热词表（builtin-hotwords-20261102.txt，1296 条，按文件顺序）整表；35 个指令词中 32 个在表里（不在表里的条目 labels.term_in_pool 为 false）。
+        audio_construction: real_recording
+        text_source: [human, machine]
+        speaker_source: none
+        listening: {status: sampled, coverage: 0.285, records: [source/evalhub/asr_dingqiao-asr-police-cmd@20261020-jyjy-v6-human04/manifest.jsonl], note: 每条的人工确认记在 annotation.status}
       group: police-cmd
     owner:
       artifacts:
@@ -474,6 +486,10 @@
         duration_basis: mixture duration
       provenance:
         description: '机主识别（目标说话人转写）客户录音 6 段（5 段机主说话，其余机主没说话、参考为空），注册音用同组近场录音。机主是谁由人工听审确定；机主说的文字每句取本机 MOSS、MOSS-pro、百炼、Qwen3-ASR 中至少两份一致的转写，文字未经人工逐字校对（reference_kind: human_speaker_machine_text）。'
+        audio_construction: real_recording
+        text_source: machine
+        speaker_source: human_verified
+        listening: {status: full, records: [source/listening-review-20261105.json], note: 每段都有人听过并选定机主，文字没人逐字校对}
     hotword:
       artifacts:
         records:
@@ -487,9 +503,22 @@
         duration_basis: recording duration
       provenance:
         description: 人名热词客户录音 2 段，参考文本经人工听审确认。每条带客户 Demo 的人名表（余祈根、黄晋飞、文赋成、王光辉、潘聪）；“黄晋飞”的写法由客户确认（听审时与“黄静飞/黄敬飞”同音分不出）。
+        audio_construction: real_recording
+        text_source: human
+        speaker_source: none
+        listening: {status: full, records: [source/listening-review-20261105.json]}
   provenance:
+    # 来源声明：鼎桥客户真实录音，按 split 不同：通用识别 18 条里 6 条是客户在同一句录音上人工加粉红噪声（far_field_snr），算模拟混音，
+    # 其余 split 都是原样录音。文本：警务指令 39 条人工听原音确认，其余是说话人照念的指令词按术语表对齐（记录写
+    # machine_official_lexicon_aligned，按 machine 算）；通用识别、机主文字是多引擎一致的机器转写；人名热词 2 段人工确认。
+    # 只有机主识别有说话人维度（人工听审选定机主）。没查到把这些数字对外报告或作客户验收的记录，用途只写选模。
+    audio_construction: [real_recording, simulated_mix]
+    text_source: [human, machine]
+    speaker_source: [human_verified, none]
+    listening: {status: sampled, coverage: 0.29, records: [source/evalhub/asr_dingqiao-asr-police-cmd@20261020-jyjy-v6-human04/manifest.jsonl, source/listening-review-20261105.json]}
+    allowed_uses: [model_selection]
     status: complete
-    synthetic: none
+    synthetic: partial
     summary: 鼎桥客户真实录音的语音识别评测，仅评测
     run_dir: /workspace/data/runs/tdtech-customer-v4
     description: 鼎桥（td-tech）客户提供的真实录音（邮件/Wiki 基线 2026-09-30，由 EvalHub 整理发布），只用于评测，不进训练。参考文本未全部经人工听审：通用识别只保留三份机器转写中两份一致的条目，难样例被筛掉，数字偏乐观；警务指令的参考来自录音分组的指令词，39 条经人工确认；警务指令另有一份带 audiollm-go 出厂内置热词表（1296 条）的副本（police-cmd-builtin），音频相同。v4 加机主识别（6 段，机主由人工听审确定，文字取多模型一致转写）和人名热词（2 段，参考经人工听审）；角色分离的多模型打标一致率太低（约 12%），不进本版本。v5 按客户确认把人名“黄晋飞”写进参考和人名表，其余与 v4 相同。
