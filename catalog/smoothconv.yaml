@@ -237,3 +237,112 @@
         qc: versions/s2-labels-20261216/report.json
         note: data.jsonl 从 FastTurn-Testset 发布包（hf-mirror，修订 4194458）流式取出，副本是版本目录里的 fastturn-testset-data.jsonl。
       run_dir: /workspace/data/staging/s2-data-20261215
+  - schema_version: dataset-catalog/2.0
+    dataset_id: smoothconv
+    version: s2-nv-pairs-20261216
+    languages:
+      - zh
+    tasks:
+      - ser
+    aliases: []
+    derived_from: smoothconv@s2-labels-20261216
+    artifacts:
+      - name: audio-index
+        kind: audio-index
+        root_alias: smoothconv
+        relative_path: versions/s2-nv-pairs-20261216/audio_index.jsonl.gz
+        expected_bytes: 55530
+        sha256: 83dbe6c87e6f5393537a3e83458c51d9ed65c96425a8da6ad67c4b6f7118ea7c
+        metadata:
+          record_count: 1817
+      - name: train-records
+        kind: audio-records
+        root_alias: smoothconv
+        relative_path: versions/s2-nv-pairs-20261216/records_train.jsonl.gz
+        expected_bytes: 1040518
+        sha256: 843221807262ece5113cabd7912bb775980f562dc050279fbbaac3f22cc43059
+        metadata:
+          record_count: 13014
+      - name: holdout-records
+        kind: audio-records
+        root_alias: smoothconv
+        relative_path: versions/s2-nv-pairs-20261216/records_holdout.jsonl.gz
+        expected_bytes: 103731
+        sha256: 36b246b45856d8987a31744de42d2d29af792905776f9fd56c1ccce63e4d2504
+        metadata:
+          record_count: 1256
+      - name: report
+        kind: quality-report
+        root_alias: smoothconv
+        relative_path: versions/s2-nv-pairs-20261216/report.json
+        expected_bytes: 695
+        sha256: abeb26b2b8f1a7c6c2fbfc91a44b8d6fee622758706a933e797c47e21b02cec8
+    splits:
+      train:
+        task: ser
+        artifacts:
+          records:
+            - train-records
+          audio_index:
+            - audio-index
+        statistics:
+          records: 13014
+          pairs: 6507
+          duration_hours: 8.561
+          duration_basis: sum of record audio_slots durations
+        provenance:
+          allowed_uses:
+            - train
+          source_keys:
+            - namespace: smoothconv_session
+              fields:
+                - metadata.session
+      holdout:
+        task: ser
+        artifacts:
+          records:
+            - holdout-records
+          audio_index:
+            - audio-index
+        statistics:
+          records: 1256
+          pairs: 628
+          duration_hours: 0.909
+          duration_basis: sum of record audio_slots durations
+        provenance:
+          allowed_uses:
+            - model_selection
+    provenance:
+      summary: SmoothConv 笑声咳嗽叹气正负例对（S2）
+      status: complete
+      synthetic: none
+      snapshot_date: '2026-12-16'
+      audio_construction: real_conversation
+      text_source: human
+      speaker_source: corpus_labels
+      listening:
+        status: none
+      allowed_uses:
+        - train
+        - model_selection
+      license:
+        - cc-by-nc-4.0
+      usage: research_only
+      description: >-
+        AmphionLive 下一代 S2 需求单第 6 项（Flow AF-795、AF-894）：人工核实的笑声、咳嗽、叹气正例，每条配一个同源、同说话条件的负例，给 G5 和副语言训练用。仅研究用途（CC BY-NC 4.0）。
+        取自 smoothconv@s2-labels-20261216（人工标注，已排除与 FastTurn、DuplexConv 同源的会话）：正例是 labels.events 含笑、咳嗽或叹气的段；负例是同一会话、同一说话人（同一声道）里没有任何事件、
+        时长最接近的段，每个负例只用一次，按时长从长到短配。找不到负例的正例不收（数目见 report.json）。划分沿用上游（按会话留出）。labels.nv 是三个标记，labels.nv_in_speech 表示正例里同时有说话（边说边笑），
+        labels.pair_id 把正负例连起来，labels.role 标正 / 负。
+        train 6507 对（笑 5086、咳嗽 541、叹气 933，边说边笑等 4119），holdout 628 对（笑 498、咳嗽 41、叹气 91）；正负例平均时长差 0.569 / 0.846 秒。
+      sources:
+        - smoothconv@s2-labels-20261216:train
+        - smoothconv@s2-labels-20261216:holdout
+      build:
+        repo: https://github.com/amphionspace/audio-data-contract
+        commit: 4eb38e5643605c620901b75d251b11899406e13a
+        script: scripts/s2/build_nv_pairs.py
+        command: python -I scripts/s2/build_nv_pairs.py --labels-dir <smoothconv>/versions/s2-labels-20261216 --version s2-nv-pairs-20261216 --output-dir <smoothconv>/versions/s2-nv-pairs-20261216
+        seed: null
+        determinism: exact
+        qc: versions/s2-nv-pairs-20261216/report.json
+      run_dir: /workspace/data/staging/s2-data-20261215
