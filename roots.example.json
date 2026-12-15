@@ -251,5 +251,6 @@
   "slurp": "/workspace/data/datasets/slurp",
   "ljspeech": "/workspace/data/datasets/ljspeech",
   "asvspoof2019_la": "/workspace/data/datasets/asvspoof2019_la",
-  "fakeorreal_norm": "/workspace/data/datasets/fakeorreal_norm"
+  "fakeorreal_norm": "/workspace/data/datasets/fakeorreal_norm",
+  "librisevoc": "/workspace/data/datasets/librisevoc"
 }

@@ -1,0 +1,125 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: librisevoc
+  version: zenodo-15127251
+  languages:
+  - en
+  tasks:
+  - deepfake_detection
+  aliases: []
+  artifacts:
+  - name: source
+    kind: source-directory
+    root_alias: librisevoc
+    relative_path: source/zenodo-15127251
+    metadata:
+      file_count: 92427
+      expected_bytes: 54153768715
+      tree_sha256: 7147f3ee90a5f5cb8919c5e855cd657fa13f2b544e82a38a48dff34e3de3122d
+  - name: audio-index
+    kind: audio-index
+    root_alias: librisevoc
+    relative_path: versions/zenodo-15127251/audio-index.jsonl.gz
+    sha256: c5fb1b2ac52d9c7349614a1f83509ee2d1ffe69b0607e3548f1d191e715204d4
+    metadata:
+      record_count: 92407
+  - name: spoofradar_test-records
+    kind: audio-records
+    root_alias: librisevoc
+    relative_path: versions/zenodo-15127251/records/spoofradar_test.jsonl.gz
+    sha256: 21d3627366a2b3f234115a87987da9a65f28c1866501304e45c262e18ecc8a04
+    metadata:
+      record_count: 18487
+  - name: train-records
+    kind: audio-records
+    root_alias: librisevoc
+    relative_path: versions/zenodo-15127251/records/train.jsonl.gz
+    sha256: b1c8d257e40858d938782024a790d758020968c71464e53caf18c2aae56fb4e3
+    metadata:
+      record_count: 73920
+  splits:
+    spoofradar_test:
+      artifacts:
+        records:
+        - spoofradar_test-records
+        audio_index:
+        - audio-index
+        source:
+        - source
+      task: deepfake_detection
+      statistics:
+        records: 18487
+        bonafide: 2641
+        spoof: 15846
+        duration_hours: 48.8595
+        duration_basis: audio header duration (soundfile) of every file in the split
+        sample_formats:
+          1ch/24000Hz: 18487
+        speakers: 207
+        by_attack:
+          diffwave: 2641
+          bonafide: 2641
+          melgan: 2641
+          parallel_wave_gan: 2641
+          wavegrad: 2641
+          wavenet: 2641
+          wavernn: 2641
+      provenance:
+        allowed_uses:
+        - internal_diagnosis
+    train:
+      artifacts:
+        records:
+        - train-records
+        audio_index:
+        - audio-index
+        source:
+        - source
+      task: deepfake_detection
+      statistics:
+        records: 73920
+        bonafide: 10560
+        spoof: 63360
+        duration_hours: 194.0545
+        duration_basis: audio header duration (soundfile) of every file in the split
+        sample_formats:
+          1ch/24000Hz: 73920
+        speakers: 219
+        by_attack:
+          diffwave: 10560
+          bonafide: 10560
+          melgan: 10560
+          parallel_wave_gan: 10560
+          wavegrad: 10560
+          wavenet: 10560
+          wavernn: 10560
+  provenance:
+    audio_construction:
+    - real_recording
+    - tts
+    text_source: none
+    speaker_source: corpus_labels
+    listening:
+      status: none
+    allowed_uses:
+    - train
+    - model_selection
+    summary: LibriSeVoc 声码器重合成（伪造检测）
+    source: Zenodo
+    source_id: zenodo:15127251
+    revision: '15127251'
+    url: https://zenodo.org/records/15127251
+    paper: https://arxiv.org/abs/2302.09198
+    release_date: 2023-05
+    description: LibriSeVoc（Sun et al., CVPR 2023 workshop）：LibriTTS 的真人语句（gt）及其用 6 种神经声码器（DiffWave、MelGAN、Parallel WaveGAN、WaveGrad、WaveNet、WaveRNN）逐句重合成的版本，每种 13,201 条，共 92,407 条 24 kHz 单声道 wav、242.91 小时；labels.generator 为声码器名或 bonafide，说话人取文件名里的 LibriTTS 读者编号。这 92,407 个文件和 speech_deepfake_bench 里的 LibriSeVoc 音频逐字节相同：spoofradar 的 librisevoc-test 用其中 18,487 条，df-arena 的 librisevoc-all 用全部。这里把 spoofradar 用的 18,487 条单列为 spoofradar_test（只作内部定位，不进训练），其余 73,920 条为 train；用 train 训练后，df-arena 的 librisevoc-all 成绩不再是盲测，要另报或排除。 经 COS 暂存目录 incoming/majunjie/20261210-deepfake/ 入库（AF-642，马浚杰从官方源下载上传，每个文件上传后读回比对 SHA256；开发机拉取后逐个文件对照上传清单 partial-batch-*.json 的 SHA256 和字节数核对）。
+    license:
+    - cc-by-sa-4.0
+    download_scope: Zenodo 15127251 的全部 wav（gt 和 6 个声码器目录），另存 Zenodo 记录元数据（record/zenodo-record.json）
+    integrity: verified
+    integrity_method: 每个文件对照上传清单 partial-batch-*.json 的 SHA256 和字节数（上传方从官方归档读出后计算）；source 目录树哈希按 路径\0字节数\0SHA256 排序累加
+    source_keys:
+    - namespace: librisevoc
+      fields:
+      - id
+      pattern: \d+_\d+_\d+_\d+
+    intake_task: AF-642
+    local_scan_date: '2026-12-15'
