@@ -1,0 +1,134 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: fourhz_meeting
+  version: v1-20261214
+  languages:
+  - zh
+  tasks:
+  - speaker_attributed_asr
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: fourhz_meeting
+    relative_path: versions/v1-20261214/audio-index.jsonl.gz
+    sha256: ef5dd6e6e67efd616d9d2e0579e8355349b47fcbb49194b3bac7bbbf223d52bd
+    metadata:
+      record_count: 85
+  - name: web_demo-records
+    kind: audio-records
+    root_alias: fourhz_meeting
+    relative_path: versions/v1-20261214/records/web_demo.jsonl.gz
+    sha256: bc61caeadfb222588b79b36c3bfd4f3a032ec4052c95422099797898030d9569
+    metadata:
+      record_count: 28
+  - name: meeting-records
+    kind: audio-records
+    root_alias: fourhz_meeting
+    relative_path: versions/v1-20261214/records/meeting.jsonl.gz
+    sha256: 2412b7e5c024aaa3fe0939df8779828b7345e904754c656e94afbfbeecefbd7c
+    metadata:
+      record_count: 5
+  - name: kith_phone-records
+    kind: audio-records
+    root_alias: fourhz_meeting
+    relative_path: versions/v1-20261214/records/kith_phone.jsonl.gz
+    sha256: 848d7f735bde24dd29ee7f0339fa079e56b5c0c27a9778afda6eb46c95d2202d
+    metadata:
+      record_count: 3
+  - name: api_feedback-records
+    kind: audio-records
+    root_alias: fourhz_meeting
+    relative_path: versions/v1-20261214/records/api_feedback.jsonl.gz
+    sha256: 77e56d90fae1076595313f1d2f3c78c25b23465b06a124459521e70c088c1554
+    metadata:
+      record_count: 3
+  splits:
+    web_demo:
+      artifacts:
+        records:
+        - web_demo-records
+        audio_index:
+        - audio-index
+      task: speaker_attributed_asr
+      statistics:
+        records: 28
+        recordings: 28
+        duration_hours: 4.6706
+        duration_basis: whole-recording (mixture) duration; enrollment audio not counted
+        known_speaker_records: 0
+      provenance:
+        description: 网页演示页录音 28 段（11 月），页面写明录音会保存并公开列出；没有已知的人。
+    meeting:
+      artifacts:
+        records:
+        - meeting-records
+        audio_index:
+        - audio-index
+      task: speaker_attributed_asr
+      statistics:
+        records: 5
+        recordings: 5
+        duration_hours: 5.3617
+        duration_basis: whole-recording (mixture) duration; enrollment audio not counted
+        known_speaker_records: 4
+      provenance:
+        description: 会议录音 5 段：11-12 会议（6 位已知的人），以及 4Hz 桌面端问题反馈里的 11-18 19:15（14 位）、11-19 16:36（不带名单）、12-01 14:32 与 12-02 11:02（同一份 16 位名单）。名单和热词里多是团队成员的名字，但参会人和授权没有逐一核实，不能当作确认过的内部数据。
+    kith_phone:
+      artifacts:
+        records:
+        - kith_phone-records
+        audio_index:
+        - audio-index
+      task: speaker_attributed_asr
+      statistics:
+        records: 3
+        recordings: 3
+        duration_hours: 0.0826
+        duration_basis: whole-recording (mixture) duration; enrollment audio not counted
+        known_speaker_records: 2
+      provenance:
+        description: Kith 安卓端、同一台内部手机 3 段（11-14，同一机主）：s0 安静单人对照，s1、s2 嘈杂，分别带 7、10 位已知的人。
+    api_feedback:
+      artifacts:
+        records:
+        - api_feedback-records
+        audio_index:
+        - audio-index
+      task: speaker_attributed_asr
+      statistics:
+        records: 3
+        recordings: 3
+        duration_hours: 0.3312
+        duration_basis: whole-recording (mixture) duration; enrollment audio not counted
+        known_speaker_records: 0
+      provenance:
+        description: 接口客户端反馈 3 段（11-16）。是否含外部客户的数据没有核实，不能提供给团队以外的人。
+  provenance:
+    summary: 4Hz 会议服务真实录音回归，无参考答案
+    status: complete
+    synthetic: none
+    audio_construction:
+    - real_conversation
+    - real_recording
+    text_source: none
+    speaker_source: unknown
+    listening:
+      status: unknown
+    allowed_uses:
+    - internal_diagnosis
+    description: 39 段真实录音，共 10.45 小时。旧多人会议服务 speaker-enroll（12-08 停止，不再恢复）的回归输入，整理给 fourhz-solution 对齐用（Flow AF-766 及子任务 AF-833/835/837/839/841/843）。每条是一整段录音（mixture），加上客户端在推音频前发送的已知的人（enrollment，按发送顺序，labels.known_speakers 里是编号、名字和各人热词），以及旧回放实际发送的会议热词（hotwords；旧回放怎么发的见 metadata.old_replay，m1112 输入里有但没发送的会议热词在 metadata.unsent_hotwords）。没有参考答案，没有做过系统听审；旧服务的结果不是标准答案，只按路径记在 metadata.old_results（在 amphion-119，不随本数据集复制）。12-02 两场的 16 人名单里有 3 人注册音频只有 2.0–2.4 秒，且同一人有两份档案（4a2927e8、9c4bbb7a）。
+    limitations:
+    - 没有参考答案：只能比较新旧服务的行为（分出几个人、何时注册好、认没认出已知的人），不能算准确率。
+    - 已知的人的注册音频来自客户端人物记忆（旧服务自动选段，名字由用户或客户端填写），没有核对是否本人；11-18 那场就是注册音频混入别人的反馈。
+    - 反馈录音（meeting 里除 m1112 以外的 4 段、kith_phone、api_feedback）本身就带已知问题（metadata.known_issue），旧结果不要当目标。
+    - 都是真人语音和声纹；反馈录音的参会人、是否含外部客户的数据都没有核实。只在团队内部使用，不对外展示、不进训练。
+    sources:
+    - amphion-119:/home/ubuntu/workspace/speaker-enroll/runs/ (inputs only; list and sha256 in source/v1-20261214/SOURCE.json)
+    - amphion-119:/home/ubuntu/workspace/speaker-enroll/runs/align-fourhz-preview/README.md (2026-12-14)
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: 7b909d5af815077a88cfb2cfc9ed4288719cecc8
+      script: scripts/fourhz_meeting/build.py
+      command: python scripts/fourhz_meeting/build.py --roots roots.json
+      seed: null
+      determinism: exact
+      note: 'Before the script: the inputs were copied from amphion-119 with tar over ssh into source/v1-20261214/speaker-enroll-runs/ and checked against the server with sha256sum (source/v1-20261214/SOURCE.json). Conversion used ffmpeg 7.0.2-static with bitexact flags; another ffmpeg build may resample differently.'

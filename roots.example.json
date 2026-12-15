@@ -248,5 +248,6 @@
   "librimix_test": "/workspace/data/datasets/librimix_test",
   "tse_benchmark": "/workspace/data/datasets/tse_benchmark",
   "emiliaduplex_compact": "/workspace/data/datasets/emiliaduplex_compact",
-  "slurp": "/workspace/data/datasets/slurp"
+  "slurp": "/workspace/data/datasets/slurp",
+  "fourhz_meeting": "/workspace/data/datasets/fourhz_meeting"
 }
