@@ -250,5 +250,7 @@
   "emiliaduplex_compact": "/workspace/data/datasets/emiliaduplex_compact",
   "slurp": "/workspace/data/datasets/slurp",
   "fsd50k": "/workspace/data/datasets/fsd50k",
-  "crema_d": "/workspace/data/datasets/crema_d"
+  "crema_d": "/workspace/data/datasets/crema_d",
+  "voicebench": "/workspace/data/datasets/voicebench",
+  "vcb_bench": "/workspace/data/datasets/vcb_bench"
 }

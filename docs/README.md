@@ -27,6 +27,7 @@
 | [FSD50K 单一主事件片段](datasets/fsd50k-single-event.md) | 声音事件选择题训练素材：筛选规则、逐条许可与署名、200 类中文译名、构题时的层级注意 |
 | [CREMA-D 情绪识别](datasets/crema-d.md) | 英文表演情绪：按演员留出的测试划分、四类映射、众包听感投票、许可义务 |
 | [SmoothConv 情绪与事件标注段](datasets/smoothconv-s2.md) | 中文自然对话的情感、笑声咳嗽叹气等人工标注段；与 FastTurn、DuplexConv 同源录音的排除（仅研究用途） |
+| [S2 内容问答评测集](datasets/s2-spoken-qa.md) | 中文真人常识题（VCB-Bench）、英文真人事实题（SD-QA）、OpenBookQA 合成语音版 |
 | [说话人数据](datasets/speaker-preparation.md) | CN-Celeb、3D-Speaker、HI-MIA、CHiME-6 的训练和评测入口 |
 | [Diarization 评测切片](datasets/diarization-benchmark.md) | 六组冻结的本地说话人分段评测切片的身份映射、格式和来源限制 |
 | [SOT 时间戳](datasets/sot-timestamps.md) | 时间戳来源、版本状态和进度查询 |

@@ -1,6 +1,6 @@
 # 数据总览
 
-当前登记 **380 个数据集**；另有 **33 个下载来源声明**和 **1 个训练混合配方**。登记不代表本机文件已齐备。
+当前登记 **382 个数据集**；另有 **33 个下载来源声明**和 **1 个训练混合配方**。登记不代表本机文件已齐备。
 
 时长取单个版本的最大值，不跨版本相加；≈ 为参考表或估算值，— 为暂无完整时长。各版本的时长、说明、COS 地址和质量证据见[版本明细](data-versions.md)。
 
@@ -101,6 +101,7 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [vctk](data-versions.md#vctk) | en | 语音识别、语音合成 | 82.7 | 多口音英语朗读（VCTK） | `备份桶:audio-data-contract/DATA-TTS-UNIFIED/datasets/vctk/`、`TTS 桶:VCTK/`（原始数据） |
 | [voicearena_meetings](data-versions.md#voicearena_meetings) | en | 语音识别、带说话人标注的语音识别、说话人分段与归属 | 1.1 | 美式英语线上多人会议，分轨（Voice Arena） | 没有 |
 | [voicebank_demand](data-versions.md#voicebank_demand) | en | speech_enhancement | 10.0 | 语音增强标准集（VoiceBank-DEMAND） | `备份桶:audio-data-contract/datasets/voicebank_demand/` |
+| [voicebench](data-versions.md#voicebench) | en | spoken_qa | 10.0 | VoiceBench 语音助手评测（两个子集） | 没有 |
 | [voices](data-versions.md#voices) | en | 语音识别 | 27.9 | 真实房间外放的英文远场评测（VOiCES） | `备份桶:audio-data-contract/datasets/voices/` |
 | [voxpopuli_en](data-versions.md#voxpopuli_en) | en | 语音识别 | 532.5 | VoxPopuli 英语欧洲议会发言 | 部分版本：`备份桶:audio-data-contract/datasets/voxpopuli_en/` |
 | [voxpopuli_unlabelled_en](data-versions.md#voxpopuli_unlabelled_en) | en | 语音识别 | 28,127.5 | 欧洲议会英语会议录音无标注（VoxPopuli） | 没有 |
@@ -217,6 +218,7 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [ts_asr_nearfar](data-versions.md#ts_asr_nearfar) | zh | 目标说话人语音识别 | 115.0 | 目标说话人评测：同一窗口换注册换人（成对） | `备份桶:audio-data-contract/datasets/ts_asr_nearfar/` |
 | [ts_asr_playback](data-versions.md#ts_asr_playback) | zh | 目标说话人语音识别 | 3.4 | 目标说话人评测：外放播放的干扰声 | `备份桶:audio-data-contract/datasets/ts_asr_playback/` |
 | [tsasr_cross_speaker_diag](data-versions.md#tsasr_cross_speaker_diag) | zh | 目标说话人语音识别 | — | 目标说话人识别串人诊断集 | 没有 |
+| [vcb_bench](data-versions.md#vcb_bench) | zh | spoken_qa | 1.5 | VCB-Bench 常识题：中文真人事实问答 | 没有 |
 | [vitw_zh_far_asr](data-versions.md#vitw_zh_far_asr) | zh | 语音识别 | 49.6 | VITW 中文远场转写训练数据 | `备份桶:audio-data-contract/datasets/zh_far_replay/` |
 | [wenetspeech](data-versions.md#wenetspeech) | zh | 语音识别、热词增强语音识别 | 10,025.4 | 中文网络语音万余小时（WenetSpeech）；含清洗版 | 部分版本：快照 20260914、`备份桶:audio-data-contract/datasets/wenetspeech/`、`备份桶:audio-data-contract/datasets/wenetspeech_clean/` |
 | [wenetspeech4tts](data-versions.md#wenetspeech4tts) | zh | 语音识别、语音合成 | ≈7,700.0 | WenetSpeech 筛出的中文 TTS 语音 | 快照 20260914、`备份桶:audio-data-contract/DATA-TTS-UNIFIED/datasets/wenetspeech4tts/`、`TTS 桶:WenetSpeech4TTS/`（原始数据） |

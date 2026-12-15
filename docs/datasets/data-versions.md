@@ -1155,6 +1155,21 @@ URGENT 2024 官方验证集（加噪与干净）
 
 - `voicebank_demand@hf-jacoblincool-16k-20261023`：VoiceBank-DEMAND 语音增强标准集：VCTK 朗读句子加 DEMAND 等噪声，每条有带噪和干净两份等长音频，英文。原始 48 kHz，这份镜像降到 16 kHz。train 28 个说话人 11572 对 9.4 小时，test 2 个说话人 824 对 0.6 小时。只有音频 ID，没有转写；用于增强、去噪评测（PESQ、STOI 等），不用于 ASR
 
+### voicebench
+
+VoiceBench 语音助手评测（两个子集）
+
+语言：en · 任务：spoken_qa
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [voicebench@hf-b02edcef](../../catalog/voicebench.yaml#L1) | — | 未登记 | 没有 |
+| [voicebench@qa-20261216](../../catalog/voicebench.yaml#L70) | 10.0 | 已登记 | 没有 |
+
+- `voicebench@hf-b02edcef`：VoiceBench（Chen et al., TACL 2026）只下载了两个子集：openbookqa（455 道 OpenBookQA 四选一，题干、选项和指令由 Google TTS 读出，合成语音）和 sd-qa（SD-QA，即 TyDi-QA 的问题由 真人用 11 种英语口音朗读，每种口音 553 题，参考答案人工标注）。音频以字节存在 parquet 里
+- `voicebench@qa-20261216`：AmphionLive 下一代 S2 的 G7 内容问答评测（Flow AF-795、AF-894，需求单第 7 项）。openbookqa：455 道四选一，合成语音（Google TTS），target 是选项字母。 sd_qa_<口音>：真人朗读的英文事实问答，11 种口音各 553 题，同一行在各口音里是同一道题（脚本逐行核对过），labels.question_id 相同，可做逐题配对；target 是人工参考答案。 labels.question_text 是题面文字（给“真实转写”和“只给选项”两种对照输入用）。音频原样从 parquet 写出
+- 含派生版本（与源数据可能重叠）
+
 ### voices
 
 真实房间外放的英文远场评测（VOiCES）
@@ -2933,6 +2948,21 @@ TAL 中文语音识别数据
 | [tsasr_cross_speaker_diag@v1-20261116](../../catalog/tsasr_cross_speaker_diag.yaml#L2) | — | 未登记 | 没有 |
 
 - `tsasr_cross_speaker_diag@v1-20261116`：AmphionASR 目标说话人识别"目标人不在场时输出在场别人的话"的诊断包（2026-11-16），交给模型侧复现。取 AISHELL-4 测试集（Hugging Face argmaxinc/aishell-4）13 场会议远场第 0 通道，按 speaker-enroll 服务回放时实际发出的请求切段，并配干净的 5 秒注册音频。12 场留出会议里，不在场请求 8,787 次中有 335 次（3.8%）有输出；202 条 case 的输出和在场另一人的框相同，其中 198 条两人同性别。case 分四类：absent_dup 202、absent_other 166、overlap_dup 65、control 180。来自测试会议，只用于诊断和评测，不进训练。按原路径登记，文件不搬。AISHELL-4 许可 CC BY-SA 4.0
+
+### vcb_bench
+
+VCB-Bench 常识题：中文真人事实问答
+
+语言：zh · 任务：spoken_qa
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [vcb_bench@gk-20261216](../../catalog/vcb_bench.yaml#L65) | 1.5 | 已登记 | 没有 |
+| [vcb_bench@hf-c0a083c3](../../catalog/vcb_bench.yaml#L1) | — | 未登记 | 没有 |
+
+- `vcb_bench@gk-20261216`：AmphionLive 下一代 S2 的 G7 中文真人事实问答（Flow AF-795、AF-894，需求单第 7 项）。1041 道题，真人朗读，target 是参考答案（短答案，判分要做同义和格式归一）； labels.question_text 是题面文字，labels.subject 是学科。记录直接指向发布包里的题目音频
+- `vcb_bench@hf-c0a083c3`：VCB-Bench（腾讯，arXiv 2510.11098）是全部用真人语音录制的中文语音对话评测。这里只下载了常识（general_knowledge）子集：题目音频、题面文字和简短的参考答案， 覆盖数学、地理、政治、化学、生物、法律、物理、历史、医学、经济、体育、文化
+- 含派生版本（与源数据可能重叠）
 
 ### vitw_zh_far_asr
 

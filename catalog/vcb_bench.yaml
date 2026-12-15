@@ -1,0 +1,136 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: vcb_bench
+  version: hf-c0a083c3
+  languages:
+  - zh
+  tasks:
+  - spoken_qa
+  aliases: []
+  artifacts:
+  - name: general-knowledge-jsonl
+    kind: metadata
+    root_alias: vcb_bench
+    relative_path: source/hf-c0a083c3/vcb_bench/general_knowledge/general_knowledge.jsonl
+    expected_bytes: 356054
+    sha256: ca933a6a9af9d2218b425d14e21d5b03acb5879d05ebda12f2700b4b32340d01
+    metadata:
+      record_count: 1041
+  - name: general-knowledge-audio
+    kind: source-directory
+    root_alias: vcb_bench
+    relative_path: source/hf-c0a083c3/vcb_bench/general_knowledge/audio
+    metadata:
+      audio_files: 1041
+      description: 只下载了题目音频（*_question.wav），没下载答案朗读
+  - name: license
+    kind: license
+    root_alias: vcb_bench
+    relative_path: source/hf-c0a083c3/LICENSE-Dataset.txt
+    expected_bytes: 17240
+    sha256: 0422ad1e1933ce29117ff28569aee95fe03830ac54d45b3a60f96231ff135dd0
+  - name: readme
+    kind: metadata
+    root_alias: vcb_bench
+    relative_path: source/hf-c0a083c3/README.md
+    expected_bytes: 9563
+    sha256: 72aeaa9b80610c2602870960e3fac35aad1c6c4992d382afb4f02023adde26b8
+  splits:
+    general_knowledge:
+      artifacts:
+        source_directory:
+        - general-knowledge-audio
+      statistics:
+        records: 1041
+  provenance:
+    summary: VCB-Bench 中文语音对话评测（只取常识题）
+    source: Hugging Face
+    source_id: tencent/VCB-Bench
+    revision: c0a083c335363046032c1e382b05546ad5ef0692
+    url: https://huggingface.co/datasets/tencent/VCB-Bench
+    snapshot_date: '2026-12-16'
+    synthetic: none
+    license: CC BY 4.0（发布包 LICENSE-Dataset.txt，Tencent），允许商用，要署名；论文 arXiv 2510.11098。
+    audio_construction: real_recording
+    text_source: human
+    speaker_source: none
+    listening:
+      status: none
+    allowed_uses:
+    - model_selection
+    - external_evaluation
+    usage: evaluation_only
+    description: VCB-Bench（腾讯，arXiv 2510.11098）是全部用真人语音录制的中文语音对话评测。这里只下载了常识（general_knowledge）子集：题目音频、题面文字和简短的参考答案，
+      覆盖数学、地理、政治、化学、生物、法律、物理、历史、医学、经济、体育、文化。
+    run_dir: /workspace/data/staging/s2-data-20261215
+- schema_version: dataset-catalog/2.0
+  dataset_id: vcb_bench
+  version: gk-20261216
+  languages:
+  - zh
+  tasks:
+  - spoken_qa
+  aliases: []
+  derived_from: vcb_bench@hf-c0a083c3
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: vcb_bench
+    relative_path: versions/gk-20261216/audio_index.jsonl.gz
+    expected_bytes: 13481
+    sha256: a5c99a3482e9066cfe0fd76b45483fef55f24c5008e06131b9353c57c3870af5
+    metadata:
+      record_count: 1041
+  - name: general_knowledge-records
+    kind: audio-records
+    root_alias: vcb_bench
+    relative_path: versions/gk-20261216/records_general_knowledge.jsonl.gz
+    expected_bytes: 82057
+    sha256: b50a4a006473a5b0bedbfd63e8407e040baa4ecade0b9bfe008d91ec55c4e044
+    metadata:
+      record_count: 1041
+  - name: report
+    kind: quality-report
+    root_alias: vcb_bench
+    relative_path: versions/gk-20261216/report.json
+    expected_bytes: 392
+    sha256: 52ff2e42672beaedd9cb946734da6dd668b337811a3063f5cf3bb3e6d06db3cf
+  splits:
+    general_knowledge:
+      artifacts:
+        records:
+        - general_knowledge-records
+        audio_index:
+        - audio-index
+      task: spoken_qa
+      statistics:
+        records: 1041
+        duration_hours: 1.545
+        duration_basis: sum of record audio_slots durations (question audio only)
+  provenance:
+    summary: VCB-Bench 常识题：中文真人事实问答
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-12-16'
+    license: 同 vcb_bench@hf-c0a083c3（CC BY 4.0）。
+    audio_construction: real_recording
+    text_source: human
+    speaker_source: none
+    listening:
+      status: none
+    allowed_uses:
+    - model_selection
+    - external_evaluation
+    usage: evaluation_only
+    description: AmphionLive 下一代 S2 的 G7 中文真人事实问答（Flow AF-795、AF-894，需求单第 7 项）。1041 道题，真人朗读，target 是参考答案（短答案，判分要做同义和格式归一）；
+      labels.question_text 是题面文字，labels.subject 是学科。记录直接指向发布包里的题目音频。
+    sources:
+    - vcb_bench@hf-c0a083c3:general_knowledge
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: a5b05fbdc9a1e416ae72ececee89169e866a6735
+      script: scripts/s2/build_spoken_qa.py
+      command: python scripts/s2/build_spoken_qa.py --mode vcb --source-dir <vcb_bench>/source/hf-c0a083c3 --version gk-20261216 --output-dir <vcb_bench>/versions/gk-20261216
+      seed: null
+      determinism: exact
+      qc: versions/gk-20261216/report.json
+    run_dir: /workspace/data/staging/s2-data-20261215
