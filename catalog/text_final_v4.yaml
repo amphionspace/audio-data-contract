@@ -1111,6 +1111,15 @@
     metadata:
       record_count: 1340
       description: 训练时的 exclude_records 名单（1340 条）：背景人声里有能听出的词的片段，见 provenance.babble_intelligible
+  - name: exclude_records_babble_heard_r7
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/asr_babble_speech_pool/versions/v1-20261024-punc-20261102-final-v4-20261127/exclude-records-babble-heard-r7.txt
+    expected_bytes: 89727
+    sha256: 57e2a149acd209c4815ef4241eb7ec9727ad65400ee53339319e88567064d53d
+    metadata:
+      record_count: 2719
+      description: 训练时的 exclude_records 名单（2719 条，含原名单）：空答案片段里引擎能听出词，见 provenance.babble_heard_r7
   splits:
     en:
       task: asr
@@ -1138,6 +1147,9 @@
         final_v4_changed_records: 1743
       provenance: {}
   provenance:
+    babble_heard_r7: 2026-12-15 交付线任务 43 第七轮（CE 031 远场空答案里能听出 “I am”，CE 050 babble 开头能听清“开发的”）：给空答案片段补跑 whisper-large-v3 作第三个引擎，存下的 Qwen3-ASR 或第二引擎写出 ≥4 个汉字 / ≥3 个英文词（去掉语气词和噪声上的套话），或两个引擎的输出互相对得上（二元组 ≥30%），就列入；babble
+      原台词多，“对得上原台词”和偶然一样多，不用；whisper 单独写出东西不算（它在大量片段上写字，多数对不上）。偶然水平：同样的输出对随机另一条片段的原台词。名单 = 配置里现用的名单（第三轮 exclude-records-babble-intelligible.txt）+ 本轮新增，替换原来那份即可，不删记录。共 2,719 条，本轮新增 1,379：zh 1,258/11,447；en 121/11,602。脚本
+      /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round7-20261215/scripts/r7_empty_heard.py、r7_empty_rules.py。
     babble_intelligible: 2026-12-14 交付线任务 43 第三轮：空目标池局部听得清（ts_nonspeech_pool babble_noise_train-zh:001361，Qwen3-ASR 转出“从市场需求开始，金融领域明确的”，源台词里确有这些词）。按 docs/guides/empty-audio.md 的双引擎规则筛：Qwen3-ASR-1.7B（自动语种）加
       FireRedASR2-AED（中英）或 whisper-large-v3（西、阿），任一引擎的输出（至少 4 个字或 3 个词）有 ≥20% 的字 / 词二元组出现在片段内说话人的台词里，或两个引擎写出相近的同一句，就算有可懂内容，列入 exclude-records-babble-intelligible.txt，不删记录。这里查的是句子前后只有背景人声的部分（≥1 秒），答案只有前景句，背景里能听出的词没转。脚本
       /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round3-20261214/scripts/babble_items.py、babble_score.py。
@@ -1248,6 +1260,15 @@
     metadata:
       record_count: 3993
       description: 训练时的 exclude_records 名单（3993 条，empty_zh/empty_en）：至少一个引擎能听出词的空答案记录，替代 exclude_records_empty_intelligible，见 provenance.empty_heard
+  - name: exclude_records_empty_heard_r7
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/asr_distant_talk_pool/versions/v1-20261102-punc-20261102-final-v4-20261127/exclude-records-empty-heard-r7.txt
+    expected_bytes: 138400
+    sha256: 71ac305ec7f861cac877be813eb81c499f6df743dcfd0d825bdba23213a79094
+    metadata:
+      record_count: 4325
+      description: 训练时的 exclude_records 名单（4325 条，含原名单）：空答案片段里引擎能听出词，见 provenance.empty_heard_r7
   splits:
     empty_en:
       task: asr
@@ -1287,6 +1308,9 @@
         final_v4_changed_records: 292
       provenance: {}
   provenance:
+    empty_heard_r7: 2026-12-15 交付线任务 43 第七轮（CE 031 远场空答案里能听出 “I am”，CE 050 babble 开头能听清“开发的”）：给空答案片段补跑 whisper-large-v3 作第三个引擎，英文片段：某个引擎（Qwen3-ASR、FireRedASR、whisper）的输出 ≥2 个词，且 ≥20% 的二元组出现在片段的原台词里，就列入（偶然 21
+      / 5,609）；中文片段这样对原台词和偶然一样多，不加新的（第四轮“存下的引擎写出 ≥4 个字”已经用过）。偶然水平：同样的输出对随机另一条片段的原台词。名单 = 配置里现用的名单（交付线 excl-r5 那份，即第四轮 exclude-records-empty-heard.txt）+ 本轮新增，替换原来那份即可，不删记录。共 4,325 条，本轮新增 332：zh 0/8,677；en 332/5,609。脚本
+      /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round7-20261215/scripts/r7_empty_heard.py、r7_empty_rules.py。
     empty_heard: 2026-12-14 交付线任务 43 第四轮：远场空答案里，只要有一个引擎能听出词也要去掉（CE 097 zh:023304：答案为空，Qwen3-ASR 转出“…现在多少？多少？”，GPT 也听到“价钱”“多少”）。第一轮名单 exclude-records-empty-intelligible.txt 的规则是引擎输出与原话的二元组重合 ≥0.2。097 的输出与原话只重合
       5%，原话描述的不是这段能听到的话，所以没列入。exclude-records-empty-heard.txt 在第一轮名单上，加上两个存下的引擎（Qwen3-ASR、FireRedASR）任一写出 ≥4 个字或 ≥3 个词（去掉语气词，不算噪声上的套话）的空答案记录，替代第一轮名单。两个引擎都没写出东西的仍保留为空。不删记录。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round4-20261214/scripts/distant_heard.py。
     empty_intelligible: 2026-12-14 交付线任务 43 听审发现 empty_zh（答案为空）里有能转出人话的片段。原因：空类按“模型输出与整段原文的字错率 ≥0.7”判“跟不上”，模型只听出一段较长对话里的几句时，对整段原文的错误率仍很高，于是被标成空。这里反过来看每个模型自己的输出有多少在这段对话的原文里（中文字二元组、英文词二元组，去掉语气词；输出至少 4 个字或 3 个词）：比例
@@ -1603,6 +1627,15 @@
     metadata:
       record_count: 1972
       description: 训练时的 exclude_records 名单（1972 条）：窗口里有两个引擎都听出、却没有任何标注的话，见 provenance.unlabeled_speech_r6
+  - name: exclude_records_spk_mislabel_r7
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ts_real_train/versions/v1-20261017-utts-punc-20261102-final-v4-20261127/exclude-records-spk-mislabel-r7.txt
+    expected_bytes: 10325
+    sha256: 77c589737dbd055d63aa1d00fe06a36d101f5011bf9eda0904aa2f141674466c
+    metadata:
+      record_count: 295
+      description: 训练时的 exclude_records 名单（295 条）：窗口里有一句 AISHELL-4 源标注记错了说话人，见 provenance.spk_mislabel_r7
   splits:
     aishell4:
       task: ts_asr
@@ -1644,6 +1677,9 @@
         final_v4_changed_records: 1301
       provenance: {}
   provenance:
+    spk_mislabel_r7: 2026-12-15 交付线任务 43 第七轮（回放 010：AISHELL-4 源标注把一句话记在了另一个说话人名下，注册人说的话没进答案）：AISHELL-4 训练集每句标注（≥1 秒、别人叠说 ≤20%）取第 0 通道，用 WeSpeaker ECAPA 和本场每个说话人的声纹均值比（均值用该说话人 ≥2 秒、叠说 ≤20% 的句子，不含被判的这句），别人的均值比标注的说话人高
+      ≥0.15 就判为记错人：本场 50,104 句里 583 句（1.2%），分布在 150 场里。窗口里有这样一句（至少一半在窗口内），且记录的目标是标注的说话人或声音像的那个人，就列入（目标的答案多了别人的话、少了自己的话，或目标不在场的记录其实有目标），不删记录。回放 010 那句被判出（像 SPK0845 0.81、像标注的 SPK0847 0.56）。没有人听过，准确率未知。列入（划分 列入/记录）：aishell4
+      295/30,012。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round7-20261215/scripts/r7_a4_voice.py。
     unlabeled_speech_r6: 2026-12-15 交付线任务 43 第六轮（CE 080：AliMeeting 源 TextGrid 有一段整段没标，答案里也就没有）：把窗口放回源录音，去掉所有说话人标注的并集，剩下的空当（两端各收 0.15 秒、≥1 秒，长的切成 30 秒）用 Qwen3-ASR-1.7B 和第二个引擎（中文 FireRedASR2-AED，英文 whisper-large-v3）各转一遍；两个都写出
       ≥6 个汉字或 ≥3 个英文词（去掉语气词）、彼此对得上、又不是相邻标注漏进来的，判为有人说话但没人标注。窗口覆盖这样的空当 ≥1 秒的记录全部列入 exclude-records-unlabeled-speech-r6.txt（识别和 TS 都算：没标的话是谁说的不知道），不删记录。抽读 32 个空当，29 个确实是没标的话。列入（划分 列入/记录）：aishell4 84/30,012；alimeeting
       748/24,750；ramc 1,140/36,648。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round6-20261215/scripts/c1_windows.py、c1_gaps.py、c1_score.py。
@@ -1774,6 +1810,15 @@
     metadata:
       record_count: 936
       description: 训练时的 exclude_records 名单（936 条）：窗口里有两个引擎都听出、却没有任何标注的话，见 provenance.unlabeled_speech_r6
+  - name: exclude_records_spk_mislabel_r7
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ts_real_train/versions/v2-20261018-utts-punc-20261102-final-v4-20261127/exclude-records-spk-mislabel-r7.txt
+    expected_bytes: 12110
+    sha256: a1a0233d21820b5a099655000cff0fb86258612cd47ee8e3a7d9ac69c989e23d
+    metadata:
+      record_count: 346
+      description: 训练时的 exclude_records 名单（346 条）：窗口里有一句 AISHELL-4 源标注记错了说话人，见 provenance.spk_mislabel_r7
   splits:
     aishell4:
       task: ts_asr
@@ -1802,6 +1847,9 @@
         final_v4_changed_records: 2013
       provenance: {}
   provenance:
+    spk_mislabel_r7: 2026-12-15 交付线任务 43 第七轮（回放 010：AISHELL-4 源标注把一句话记在了另一个说话人名下，注册人说的话没进答案）：AISHELL-4 训练集每句标注（≥1 秒、别人叠说 ≤20%）取第 0 通道，用 WeSpeaker ECAPA 和本场每个说话人的声纹均值比（均值用该说话人 ≥2 秒、叠说 ≤20% 的句子，不含被判的这句），别人的均值比标注的说话人高
+      ≥0.15 就判为记错人：本场 50,104 句里 583 句（1.2%），分布在 150 场里。窗口里有这样一句（至少一半在窗口内），且记录的目标是标注的说话人或声音像的那个人，就列入（目标的答案多了别人的话、少了自己的话，或目标不在场的记录其实有目标），不删记录。回放 010 那句被判出（像 SPK0845 0.81、像标注的 SPK0847 0.56）。没有人听过，准确率未知。列入（划分 列入/记录）：aishell4
+      346/29,918。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round7-20261215/scripts/r7_a4_voice.py。
     unlabeled_speech_r6: 2026-12-15 交付线任务 43 第六轮（CE 080：AliMeeting 源 TextGrid 有一段整段没标，答案里也就没有）：把窗口放回源录音，去掉所有说话人标注的并集，剩下的空当（两端各收 0.15 秒、≥1 秒，长的切成 30 秒）用 Qwen3-ASR-1.7B 和第二个引擎（中文 FireRedASR2-AED，英文 whisper-large-v3）各转一遍；两个都写出
       ≥6 个汉字或 ≥3 个英文词（去掉语气词）、彼此对得上、又不是相邻标注漏进来的，判为有人说话但没人标注。窗口覆盖这样的空当 ≥1 秒的记录全部列入 exclude-records-unlabeled-speech-r6.txt（识别和 TS 都算：没标的话是谁说的不知道），不删记录。抽读 32 个空当，29 个确实是没标的话。列入（划分 列入/记录）：aishell4 92/29,918；alimeeting
       844/42,000。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round6-20261215/scripts/c1_windows.py、c1_gaps.py、c1_score.py。
@@ -2804,6 +2852,24 @@
     metadata:
       record_count: 11266
       description: 训练时的 exclude_records 名单（11266 条）：答案只有语气词或一个词的 TS 记录，见 provenance.short_answer_r5b
+  - name: exclude_records_misattr_wide_r7
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/emilia2_dialog/versions/dialog-turn-taking-20261013-enroll-final-v4-20261127/exclude-records-misattr-wide-r7.txt
+    expected_bytes: 20908586
+    sha256: 0526c3d69da974967e7997439790b8c591d5417638283da617d0366deeaa5664
+    metadata:
+      record_count: 274255
+      description: 训练时的 exclude_records 名单（274255 条）：换人处一个人的话写进了另一人的答案（宽门槛），见 provenance.misattr_wide_r7
+  - name: exclude_records_misattr_strict_r7
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/emilia2_dialog/versions/dialog-turn-taking-20261013-enroll-final-v4-20261127/exclude-records-misattr-strict-r7.txt
+    expected_bytes: 10434632
+    sha256: 901e7670caebfddeeea7babd3aa8291919a4a68d7e90dca7ef452a3e57291390
+    metadata:
+      record_count: 136820
+      description: 训练时的 exclude_records 名单（136820 条）：换人处一个人的话写进了另一人的答案（严门槛），见 provenance.misattr_strict_r7
   splits:
     train_2spk:
       group: train
@@ -3021,6 +3087,14 @@
     rounds: 数字写成阿拉伯数字（规则 9，zh-num-v1）86,204 条，value 88,696 处、digits 18,201 处、latin 15,250 处、date 6,295 处、decimal 5,341 处、time 4,771 处、percent 4,724 处
     unchanged: 规则没有改动的文本文件、录音清单、音频和 dev/test 划分，引用起点版本的产物
   provenance:
+    misattr_strict_r7: 2026-12-15 交付线任务 43 第七轮（回放 033、035、041、014：一个人的话写进了另一人的答案）：答案按 Emilia2 对话的 turn 拼成，换人处 Emilia2 的转写常把相邻另一人的几个字也写进来，说话人分离也会把两个相近的声音分错。做法：全部 train_2spk / train_3spk 窗口用 MOSS-Transcribe-Diarize
+      转写分段（ACP），每段（≥1 秒）用 WeSpeaker ECAPA 和窗口里每个人的注册音比，最像的比第二像的高出门槛才算是这个人说的；这段话里连续 N 个词 / 字出现在另一个人的答案里、而那个人自己的分段里没有，再在对上的字附近取 1.5 秒复核一次声纹（仍更像原来那个人，高 ≥0.1），窗口里这两个人的记录都列入。另并入第六轮的名单（MOSS 按文字对人：一句话的字 ≥60% 在另一人答案里、≤20%
+      在自己答案里，声纹更像自己 ≥0.1）。对照：同一段对话里另一个不重叠窗口的答案只有 0.3–4% 对得上；4 条回放抓到 3 条（014 的句子只有 0.76 秒，声纹判不了）。没有人听过，准确率未知。本名单用严门槛（连续 6 个英文词 / 8 个汉字，声纹高 ≥0.25）。列入（划分 列入/记录）：train_2spk 93,770/1,118,820；train_3spk 43,050/436,478。脚本
+      /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round7-20261215/scripts/r7_voicefirst.py、/workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round6-20261215/scripts/c2_misattr.py。
+    misattr_wide_r7: 2026-12-15 交付线任务 43 第七轮（回放 033、035、041、014：一个人的话写进了另一人的答案）：答案按 Emilia2 对话的 turn 拼成，换人处 Emilia2 的转写常把相邻另一人的几个字也写进来，说话人分离也会把两个相近的声音分错。做法：全部 train_2spk / train_3spk 窗口用 MOSS-Transcribe-Diarize
+      转写分段（ACP），每段（≥1 秒）用 WeSpeaker ECAPA 和窗口里每个人的注册音比，最像的比第二像的高出门槛才算是这个人说的；这段话里连续 N 个词 / 字出现在另一个人的答案里、而那个人自己的分段里没有，再在对上的字附近取 1.5 秒复核一次声纹（仍更像原来那个人，高 ≥0.1），窗口里这两个人的记录都列入。另并入第六轮的名单（MOSS 按文字对人：一句话的字 ≥60% 在另一人答案里、≤20%
+      在自己答案里，声纹更像自己 ≥0.1）。对照：同一段对话里另一个不重叠窗口的答案只有 0.3–4% 对得上；4 条回放抓到 3 条（014 的句子只有 0.76 秒，声纹判不了）。没有人听过，准确率未知。本名单用宽门槛（连续 4 个英文词 / 5 个汉字，声纹高 ≥0.15）。列入（划分 列入/记录）：train_2spk 185,876/1,118,820；train_3spk 88,379/436,478。脚本
+      /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round7-20261215/scripts/r7_voicefirst.py、/workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round6-20261215/scripts/c2_misattr.py。
     short_answer_r5b: 2026-12-14 交付线任务 43 第五轮补充（r5b）：TS 记录的答案只有语气词或一个词（回放 031 答案只有“呃”），核实不了，训练价值也低。答案去掉标点和标签后，全是语气词（嗯、呃、啊、uh、um 等），或者除语气词外只剩一个词（中文按 jieba 分词，或不超过两个字；英文、西语、阿语按空格分词；数字串、字母串不算词）的记录列入 exclude-records-short-answer-r5b.txt，不删记录。目标不在场（答案本来就空）的不算。列入（划分
       列入/有答案的记录）：train_2spk 7,581/1,118,820；train_3spk 3,685/436,478。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round5-20261214/scripts/short_answers.py。
     neg_voice_r5b: 2026-12-14 交付线任务 43 第五轮补充（r5b）：emilia2_dialog 的 train_neg 优先从同一段对话里挑窗口外的说话人标签作注册人，而 Emilia2 的机器标注会把同一个人分成两个标签，这时注册人其实在窗口里说话，空答案是错的。每个说话人标签用数据里给它切的注册片段的 WeSpeaker ECAPA 声纹均值作画像；负样本的注册片段和窗口里任一说话人画像的余弦
@@ -3144,6 +3218,15 @@
     metadata:
       record_count: 62
       description: 训练时的 exclude_records 名单（62 条）：窗口里有两个引擎都听出、却没有任何标注的话，见 provenance.unlabeled_speech_r6
+  - name: exclude_records_spk_mislabel_r7
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/aishell4/versions/turn-taking-20261014-utts-punc-20261102-final-v4-20261127/exclude-records-spk-mislabel-r7.txt
+    expected_bytes: 50936
+    sha256: d7f9f5afb47117fb5268cd289978fc3b8e19ed7f4c8f3ff4ddca98ce97733f65
+    metadata:
+      record_count: 850
+      description: 训练时的 exclude_records 名单（850 条）：窗口里有一句 AISHELL-4 源标注记错了说话人，见 provenance.spk_mislabel_r7
   splits:
     train_2spk:
       task: ts_asr
@@ -3198,6 +3281,9 @@
     rounds: 数字写成阿拉伯数字（规则 9，zh-num-v1）2,414 条，value 1,818 处、digits 1,053 处、date 113 处、percent 105 处、latin 103 处、time 71 处、decimal 1 处
     unchanged: 规则没有改动的文本文件、录音清单、音频和 dev/test 划分，引用起点版本的产物
   provenance:
+    spk_mislabel_r7: 2026-12-15 交付线任务 43 第七轮（回放 010：AISHELL-4 源标注把一句话记在了另一个说话人名下，注册人说的话没进答案）：AISHELL-4 训练集每句标注（≥1 秒、别人叠说 ≤20%）取第 0 通道，用 WeSpeaker ECAPA 和本场每个说话人的声纹均值比（均值用该说话人 ≥2 秒、叠说 ≤20% 的句子，不含被判的这句），别人的均值比标注的说话人高
+      ≥0.15 就判为记错人：本场 50,104 句里 583 句（1.2%），分布在 150 场里。窗口里有这样一句（至少一半在窗口内），且记录的目标是标注的说话人或声音像的那个人，就列入（目标的答案多了别人的话、少了自己的话，或目标不在场的记录其实有目标），不删记录。回放 010 那句被判出（像 SPK0845 0.81、像标注的 SPK0847 0.56）。没有人听过，准确率未知。列入（划分 列入/记录）：train_2spk
+      167/10,506；train_3spk 595/21,925；train_neg 88/14,128。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round7-20261215/scripts/r7_a4_voice.py。
     unlabeled_speech_r6: 2026-12-15 交付线任务 43 第六轮（CE 080：AliMeeting 源 TextGrid 有一段整段没标，答案里也就没有）：把窗口放回源录音，去掉所有说话人标注的并集，剩下的空当（两端各收 0.15 秒、≥1 秒，长的切成 30 秒）用 Qwen3-ASR-1.7B 和第二个引擎（中文 FireRedASR2-AED，英文 whisper-large-v3）各转一遍；两个都写出
       ≥6 个汉字或 ≥3 个英文词（去掉语气词）、彼此对得上、又不是相邻标注漏进来的，判为有人说话但没人标注。窗口覆盖这样的空当 ≥1 秒的记录全部列入 exclude-records-unlabeled-speech-r6.txt（识别和 TS 都算：没标的话是谁说的不知道），不删记录。抽读 32 个空当，29 个确实是没标的话。列入（划分 列入/记录）：train_2spk 10/10,506；train_3spk
       34/21,923；train_neg 18/14,128。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round6-20261215/scripts/c1_windows.py、c1_gaps.py、c1_score.py。
@@ -4438,6 +4524,15 @@
     metadata:
       record_count: 49
       description: 训练时的 exclude_records 名单（49 条）：窗口里有两个引擎都听出、却没有任何标注的话，见 provenance.unlabeled_speech_r6
+  - name: exclude_records_spk_mislabel_r7
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/aishell4/versions/allspk-ts-v1-20261104-final-v4-20261127/exclude-records-spk-mislabel-r7.txt
+    expected_bytes: 8700
+    sha256: 7b699200550976ddf84157764fb8f92d9c035ac083030687171844f3b2b880af
+    metadata:
+      record_count: 174
+      description: 训练时的 exclude_records 名单（174 条）：窗口里有一句 AISHELL-4 源标注记错了说话人，见 provenance.spk_mislabel_r7
   splits:
     train:
       group: train
@@ -4471,6 +4566,9 @@
         duration_hours: 40.78
         duration_basis: mixture duration (ref.duration)
   provenance:
+    spk_mislabel_r7: 2026-12-15 交付线任务 43 第七轮（回放 010：AISHELL-4 源标注把一句话记在了另一个说话人名下，注册人说的话没进答案）：AISHELL-4 训练集每句标注（≥1 秒、别人叠说 ≤20%）取第 0 通道，用 WeSpeaker ECAPA 和本场每个说话人的声纹均值比（均值用该说话人 ≥2 秒、叠说 ≤20% 的句子，不含被判的这句），别人的均值比标注的说话人高
+      ≥0.15 就判为记错人：本场 50,104 句里 583 句（1.2%），分布在 150 场里。窗口里有这样一句（至少一半在窗口内），且记录的目标是标注的说话人或声音像的那个人，就列入（目标的答案多了别人的话、少了自己的话，或目标不在场的记录其实有目标），不删记录。回放 010 那句被判出（像 SPK0845 0.81、像标注的 SPK0847 0.56）。没有人听过，准确率未知。列入（划分 列入/记录）：train
+      148/4,267；train_neg 26/3,511。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round7-20261215/scripts/r7_a4_voice.py。
     unlabeled_speech_r6: 2026-12-15 交付线任务 43 第六轮（CE 080：AliMeeting 源 TextGrid 有一段整段没标，答案里也就没有）：把窗口放回源录音，去掉所有说话人标注的并集，剩下的空当（两端各收 0.15 秒、≥1 秒，长的切成 30 秒）用 Qwen3-ASR-1.7B 和第二个引擎（中文 FireRedASR2-AED，英文 whisper-large-v3）各转一遍；两个都写出
       ≥6 个汉字或 ≥3 个英文词（去掉语气词）、彼此对得上、又不是相邻标注漏进来的，判为有人说话但没人标注。窗口覆盖这样的空当 ≥1 秒的记录全部列入 exclude-records-unlabeled-speech-r6.txt（识别和 TS 都算：没标的话是谁说的不知道），不删记录。抽读 32 个空当，29 个确实是没标的话。列入（划分 列入/记录）：train 26/4,267；train_neg
       23/3,511。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round6-20261215/scripts/c1_windows.py、c1_gaps.py、c1_score.py。

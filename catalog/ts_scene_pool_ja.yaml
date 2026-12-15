@@ -93,6 +93,15 @@
       snapshot_version: 13
       rows: 60000
       schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  - name: exclude_records_cv_enroll_mismatch_r7
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ja-near-20261203-punchw-20261203/exclude-records-cv-enroll-mismatch-r7.txt
+    expected_bytes: 34140
+    sha256: a4e95f0a51b1506c27f755d9d223a7c42a8c627fb0e4725dc0ded81da757abd9
+    metadata:
+      record_count: 1138
+      description: 训练时的 exclude_records 名单（1138 条）：Common Voice 目标的注册音和目标句声纹不像（余弦 <0.25），见 provenance.cv_enroll_mismatch_r7
   splits:
     ja:
       artifacts:
@@ -108,6 +117,8 @@
         duration_hours: 59.52
         duration_basis: clip duration (segment span, or the whole file)
   provenance:
+    cv_enroll_mismatch_r7: 2026-12-15 交付线任务 43 第七轮（CE 079：阿语 Common Voice 场景，注册音像童声，目标句是另一个女声读的；一个 CV client_id 下可能不止一个人）：目标说话人来自 Common Voice 的记录，用 WeSpeaker ECAPA 比较注册音和目标句的原始录音（有多句目标时取最低），余弦 <0.25 的列入，不删记录。对照：同样的注册音对随机另一个
+      CV 说话人的句子，同一 client_id 的注册和目标余弦中位数 0.567，陌生人中位数 0.132、15% 的陌生人在 0.25 以上。本版本目标来自 CV 的记录 12,140 条，列入 1,138（9.4%）。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round7-20261215/scripts/r7_cv_enroll.py。
     status: complete
     synthetic: none
     snapshot_date: '2026-12-03'
@@ -211,6 +222,15 @@
       snapshot_version: 13
       rows: 40000
       schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  - name: exclude_records_cv_enroll_mismatch_r7
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ja-alt-twins-20261203-punchw-20261203/exclude-records-cv-enroll-mismatch-r7.txt
+    expected_bytes: 11942
+    sha256: 585f69a56dff575eaedbcc706ade75b8cb743cd86807d4183e883b4bbd12c24c
+    metadata:
+      record_count: 366
+      description: 训练时的 exclude_records 名单（366 条）：Common Voice 目标的注册音和目标句声纹不像（余弦 <0.25），见 provenance.cv_enroll_mismatch_r7
   splits:
     ja:
       artifacts:
@@ -226,6 +246,8 @@
         duration_hours: 35.98
         duration_basis: clip duration (segment span, or the whole file)
   provenance:
+    cv_enroll_mismatch_r7: 2026-12-15 交付线任务 43 第七轮（CE 079：阿语 Common Voice 场景，注册音像童声，目标句是另一个女声读的；一个 CV client_id 下可能不止一个人）：目标说话人来自 Common Voice 的记录，用 WeSpeaker ECAPA 比较注册音和目标句的原始录音（有多句目标时取最低），余弦 <0.25 的列入，不删记录。对照：同样的注册音对随机另一个
+      CV 说话人的句子，同一 client_id 的注册和目标余弦中位数 0.567，陌生人中位数 0.132、15% 的陌生人在 0.25 以上。本版本目标来自 CV 的记录 8,261 条，列入 366（4.4%）。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round7-20261215/scripts/r7_cv_enroll.py。
     status: complete
     synthetic: none
     snapshot_date: '2026-12-03'
@@ -329,6 +351,15 @@
       snapshot_version: 13
       rows: 25000
       schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  - name: exclude_records_cv_enroll_mismatch_r7
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ja-hard-20261203-punchw-20261203/exclude-records-cv-enroll-mismatch-r7.txt
+    expected_bytes: 6941
+    sha256: ca8ff0c20e6c3f1135e791dc0871a6970dc201190f48c42709bbe3c3204a9750
+    metadata:
+      record_count: 171
+      description: 训练时的 exclude_records 名单（171 条）：Common Voice 目标的注册音和目标句声纹不像（余弦 <0.25），见 provenance.cv_enroll_mismatch_r7
   splits:
     ja:
       artifacts:
@@ -344,6 +375,8 @@
         duration_hours: 22.13
         duration_basis: clip duration (segment span, or the whole file)
   provenance:
+    cv_enroll_mismatch_r7: 2026-12-15 交付线任务 43 第七轮（CE 079：阿语 Common Voice 场景，注册音像童声，目标句是另一个女声读的；一个 CV client_id 下可能不止一个人）：目标说话人来自 Common Voice 的记录，用 WeSpeaker ECAPA 比较注册音和目标句的原始录音（有多句目标时取最低），余弦 <0.25 的列入，不删记录。对照：同样的注册音对随机另一个
+      CV 说话人的句子，同一 client_id 的注册和目标余弦中位数 0.567，陌生人中位数 0.132、15% 的陌生人在 0.25 以上。本版本目标来自 CV 的记录 3,425 条，列入 171（5.0%）。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round7-20261215/scripts/r7_cv_enroll.py。
     status: complete
     synthetic: none
     snapshot_date: '2026-12-03'
@@ -447,6 +480,15 @@
       snapshot_version: 13
       rows: 20000
       schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  - name: exclude_records_cv_enroll_mismatch_r7
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ja-handover-20261203-punchw-20261203/exclude-records-cv-enroll-mismatch-r7.txt
+    expected_bytes: 6556
+    sha256: 2c0429ebd109cf3f62c245a170aea15d876c9cbb2489c2f0b9935180ba31a203
+    metadata:
+      record_count: 167
+      description: 训练时的 exclude_records 名单（167 条）：Common Voice 目标的注册音和目标句声纹不像（余弦 <0.25），见 provenance.cv_enroll_mismatch_r7
   splits:
     ja:
       artifacts:
@@ -462,6 +504,8 @@
         duration_hours: 17.22
         duration_basis: clip duration (segment span, or the whole file)
   provenance:
+    cv_enroll_mismatch_r7: 2026-12-15 交付线任务 43 第七轮（CE 079：阿语 Common Voice 场景，注册音像童声，目标句是另一个女声读的；一个 CV client_id 下可能不止一个人）：目标说话人来自 Common Voice 的记录，用 WeSpeaker ECAPA 比较注册音和目标句的原始录音（有多句目标时取最低），余弦 <0.25 的列入，不删记录。对照：同样的注册音对随机另一个
+      CV 说话人的句子，同一 client_id 的注册和目标余弦中位数 0.567，陌生人中位数 0.132、15% 的陌生人在 0.25 以上。本版本目标来自 CV 的记录 4,210 条，列入 167（4.0%）。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round7-20261215/scripts/r7_cv_enroll.py。
     status: complete
     synthetic: none
     snapshot_date: '2026-12-03'
@@ -565,6 +609,15 @@
       snapshot_version: 13
       rows: 30000
       schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  - name: exclude_records_cv_enroll_mismatch_r7
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ja-solo-20261203-punchw-20261203/exclude-records-cv-enroll-mismatch-r7.txt
+    expected_bytes: 10650
+    sha256: 1ac5149d4de7780ad1296b8cb2861ed11dde7a1fc771991f21d414575a6214db
+    metadata:
+      record_count: 355
+      description: 训练时的 exclude_records 名单（355 条）：Common Voice 目标的注册音和目标句声纹不像（余弦 <0.25），见 provenance.cv_enroll_mismatch_r7
   splits:
     ja:
       artifacts:
@@ -580,6 +633,8 @@
         duration_hours: 19.69
         duration_basis: clip duration (segment span, or the whole file)
   provenance:
+    cv_enroll_mismatch_r7: 2026-12-15 交付线任务 43 第七轮（CE 079：阿语 Common Voice 场景，注册音像童声，目标句是另一个女声读的；一个 CV client_id 下可能不止一个人）：目标说话人来自 Common Voice 的记录，用 WeSpeaker ECAPA 比较注册音和目标句的原始录音（有多句目标时取最低），余弦 <0.25 的列入，不删记录。对照：同样的注册音对随机另一个
+      CV 说话人的句子，同一 client_id 的注册和目标余弦中位数 0.567，陌生人中位数 0.132、15% 的陌生人在 0.25 以上。本版本目标来自 CV 的记录 6,330 条，列入 355（5.6%）。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round7-20261215/scripts/r7_cv_enroll.py。
     status: complete
     synthetic: none
     snapshot_date: '2026-12-03'
@@ -614,6 +669,15 @@
     sha256: ceb9f78a582d1d1db88c10d7571733072342931e2d521ffabf152944be6bd46c
     metadata:
       record_count: 37752
+  - name: exclude_records_cv_enroll_mismatch_r7
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ja-1spk-v1-20261203/exclude-records-cv-enroll-mismatch-r7.txt
+    expected_bytes: 8037
+    sha256: 3e6592685b561d80a33c54e3e5adbabc4719ae6949e6676ccc2a3ab112ab873a
+    metadata:
+      record_count: 171
+      description: 训练时的 exclude_records 名单（171 条）：Common Voice 目标的注册音和目标句声纹不像（余弦 <0.25），见 provenance.cv_enroll_mismatch_r7
   splits:
     ja:
       artifacts:
@@ -627,6 +691,8 @@
         duration_hours: 22.6
         duration_basis: duration of the target (mixture slot) files
   provenance:
+    cv_enroll_mismatch_r7: 2026-12-15 交付线任务 43 第七轮（CE 079：阿语 Common Voice 场景，注册音像童声，目标句是另一个女声读的；一个 CV client_id 下可能不止一个人）：目标说话人来自 Common Voice 的记录，用 WeSpeaker ECAPA 比较注册音和目标句的原始录音（有多句目标时取最低），余弦 <0.25 的列入，不删记录。对照：同样的注册音对随机另一个
+      CV 说话人的句子，同一 client_id 的注册和目标余弦中位数 0.567，陌生人中位数 0.132、15% 的陌生人在 0.25 以上。本版本目标来自 CV 的记录 6,668 条，列入 171（2.6%）。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round7-20261215/scripts/r7_cv_enroll.py。
     status: complete
     synthetic: none
     snapshot_date: '2026-12-03'
