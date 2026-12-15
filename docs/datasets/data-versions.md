@@ -1848,6 +1848,18 @@ Emilia 中文野外语音（已清洗）
 - 含派生版本（与源数据可能重叠）
 - 已并入的旧版本：`fleurs_zh@legacy-20260804-final-v3-20261124`（COS：`amphion-audio-backup-1373259071:audio-data-contract/datasets/fleurs_zh/`）
 
+### fourhz_meeting
+
+4Hz 会议服务真实录音回归，无参考答案
+
+语言：zh · 任务：带说话人标注的语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [fourhz_meeting@v1-20261214](../../catalog/fourhz_meeting.yaml#L1) | 10.4 | 已登记 | 没有 |
+
+- `fourhz_meeting@v1-20261214`：39 段真实录音，共 10.45 小时。旧多人会议服务 speaker-enroll（12-08 停止，不再恢复）的回归输入，整理给 fourhz-solution 对齐用（Flow AF-766 及子任务 AF-833/835/837/839/841/843）。每条是一整段录音（mixture），加上客户端在推音频前发送的已知的人（enrollment，按发送顺序，labels.known_speakers 里是编号、名字和各人热词），以及旧回放实际发送的会议热词（hotwords；旧回放怎么发的见 metadata.old_replay，m1112 输入里有但没发送的会议热词在 metadata.unsent_hotwords）。没有参考答案，没有做过系统听审；旧服务的结果不是标准答案，只按路径记在 metadata.old_results（在 amphion-119，不随本数据集复制）。12-02 两场的 16 人名单里有 3 人注册音频只有 2.0–2.4 秒，且同一人有两份档案（4a2927e8、9c4bbb7a）
+
 ### hi_mia
 
 固定中文唤醒词的远场声纹验证（HI-MIA）
