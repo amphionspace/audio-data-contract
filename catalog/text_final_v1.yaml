@@ -3922,6 +3922,15 @@
     metadata:
       record_count: 1486
       description: 训练时的 exclude_records 名单（1486 条）：背景人声里有能听出的词的片段，见 provenance.babble_intelligible
+  - name: exclude_records_babble_heard_r7
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ts_nonspeech_pool/versions/babble-20261024-final-v1-20261120/exclude-records-babble-heard-r7.txt
+    expected_bytes: 156040
+    sha256: 6d11db7d52e25ce7ea11b8846403f9714950513e63f2caccfecbccc85a25374c
+    metadata:
+      record_count: 3320
+      description: 训练时的 exclude_records 名单（3320 条，含原名单）：空答案片段里引擎能听出词，见 provenance.babble_heard_r7
   splits:
     all:
       artifacts:
@@ -3937,6 +3946,9 @@
         duration_hours: 38.7
         duration_basis: clip duration (segment span, or the whole file)
   provenance:
+    babble_heard_r7: 2026-12-15 交付线任务 43 第七轮（CE 031 远场空答案里能听出 “I am”，CE 050 babble 开头能听清“开发的”）：给空答案片段补跑 whisper-large-v3 作第三个引擎，存下的 Qwen3-ASR 或第二引擎写出 ≥4 个汉字 / ≥3 个英文词（去掉语气词和噪声上的套话），或两个引擎的输出互相对得上（二元组 ≥30%），就列入；babble
+      原台词多，“对得上原台词”和偶然一样多，不用；whisper 单独写出东西不算（它在大量片段上写字，多数对不上）。偶然水平：同样的输出对随机另一条片段的原台词。名单 = 配置里现用的名单（第三轮 exclude-records-babble-intelligible.txt）+ 本轮新增，替换原来那份即可，不删记录。共 3,320 条，本轮新增 1,834：zh 1,646/12,000；en 188/12,000。脚本
+      /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round7-20261215/scripts/r7_empty_heard.py、r7_empty_rules.py。
     babble_intelligible: 2026-12-14 交付线任务 43 第三轮：空目标池局部听得清（ts_nonspeech_pool babble_noise_train-zh:001361，Qwen3-ASR 转出“从市场需求开始，金融领域明确的”，源台词里确有这些词）。按 docs/guides/empty-audio.md 的双引擎规则筛：Qwen3-ASR-1.7B（自动语种）加
       FireRedASR2-AED（中英）或 whisper-large-v3（西、阿），任一引擎的输出（至少 4 个字或 3 个词）有 ≥20% 的字 / 词二元组出现在片段内说话人的台词里，或两个引擎写出相近的同一句，就算有可懂内容，列入 exclude-records-babble-intelligible.txt，不删记录。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round3-20261214/scripts/babble_items.py、babble_score.py。
     build:
@@ -6625,6 +6637,15 @@
       snapshot_version: 13
       rows: 60000
       schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  - name: exclude_records_cv_enroll_mismatch_r7
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/cvaccent-near-20261101-punchw2-20261102-final-v1-20261120/exclude-records-cv-enroll-mismatch-r7.txt
+    expected_bytes: 19500
+    sha256: 08f7c4e6490c8be38d80c6da5f1c045b7571f1b27c20fdb7752b289765ec7600
+    metadata:
+      record_count: 650
+      description: 训练时的 exclude_records 名单（650 条）：Common Voice 目标的注册音和目标句声纹不像（余弦 <0.25），见 provenance.cv_enroll_mismatch_r7
   splits:
     en:
       artifacts:
@@ -6640,6 +6661,8 @@
         duration_hours: 91.21
         duration_basis: clip duration (segment span, or the whole file)
   provenance:
+    cv_enroll_mismatch_r7: 2026-12-15 交付线任务 43 第七轮（CE 079：阿语 Common Voice 场景，注册音像童声，目标句是另一个女声读的；一个 CV client_id 下可能不止一个人）：目标说话人来自 Common Voice 的记录，用 WeSpeaker ECAPA 比较注册音和目标句的原始录音（有多句目标时取最低），余弦 <0.25 的列入，不删记录。对照：同样的注册音对随机另一个
+      CV 说话人的句子，同一 client_id 的注册和目标余弦中位数 0.654，陌生人中位数 0.087、7% 的陌生人在 0.25 以上。本版本目标来自 CV 的记录 41,937 条，列入 650（1.5%）。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round7-20261215/scripts/r7_cv_enroll.py。
     build:
       repo: https://github.com/amphionspace/audio-data-contract
       commit: db5fc506ff19c563effdc00413c9f197208da206
@@ -6721,6 +6744,15 @@
     metadata:
       record_count: 157
       description: 训练时的 exclude_records 名单（157 条）：答案只有语气词或一个词的 TS 记录，见 provenance.short_answer_r5b
+  - name: exclude_records_cv_enroll_mismatch_r7
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/cvaccent-alt-twins-20261101-punchw2-20261102-final-v1-20261120/exclude-records-cv-enroll-mismatch-r7.txt
+    expected_bytes: 10410
+    sha256: fe0cb562ab9ca566999168267e65c436f3f95c9bc85ee9801cea84dc554fcc98
+    metadata:
+      record_count: 322
+      description: 训练时的 exclude_records 名单（322 条）：Common Voice 目标的注册音和目标句声纹不像（余弦 <0.25），见 provenance.cv_enroll_mismatch_r7
   splits:
     en:
       artifacts:
@@ -6736,6 +6768,8 @@
         duration_hours: 60.74
         duration_basis: clip duration (segment span, or the whole file)
   provenance:
+    cv_enroll_mismatch_r7: 2026-12-15 交付线任务 43 第七轮（CE 079：阿语 Common Voice 场景，注册音像童声，目标句是另一个女声读的；一个 CV client_id 下可能不止一个人）：目标说话人来自 Common Voice 的记录，用 WeSpeaker ECAPA 比较注册音和目标句的原始录音（有多句目标时取最低），余弦 <0.25 的列入，不删记录。对照：同样的注册音对随机另一个
+      CV 说话人的句子，同一 client_id 的注册和目标余弦中位数 0.654，陌生人中位数 0.087、7% 的陌生人在 0.25 以上。本版本目标来自 CV 的记录 27,945 条，列入 322（1.2%）。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round7-20261215/scripts/r7_cv_enroll.py。
     short_answer_r5b: 2026-12-14 交付线任务 43 第五轮补充（r5b）：TS 记录的答案只有语气词或一个词（回放 031 答案只有“呃”），核实不了，训练价值也低。答案去掉标点和标签后，全是语气词（嗯、呃、啊、uh、um 等），或者除语气词外只剩一个词（中文按 jieba 分词，或不超过两个字；英文、西语、阿语按空格分词；数字串、字母串不算词）的记录列入 exclude-records-short-answer-r5b.txt，不删记录。目标不在场（答案本来就空）的不算。列入（划分
       列入/有答案的记录）：en 157/27,945。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round5-20261214/scripts/short_answers.py。
     build:
@@ -6819,6 +6853,15 @@
     metadata:
       record_count: 58
       description: 训练时的 exclude_records 名单（58 条）：答案只有语气词或一个词的 TS 记录，见 provenance.short_answer_r5b
+  - name: exclude_records_cv_enroll_mismatch_r7
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/cvaccent-hard-20261101-punchw2-20261102-final-v1-20261120/exclude-records-cv-enroll-mismatch-r7.txt
+    expected_bytes: 5503
+    sha256: d7f6bf35234aec9bc12fdc38cc82e2a90a9bc7d49b6808ce22addef1636e9075
+    metadata:
+      record_count: 137
+      description: 训练时的 exclude_records 名单（137 条）：Common Voice 目标的注册音和目标句声纹不像（余弦 <0.25），见 provenance.cv_enroll_mismatch_r7
   splits:
     en:
       artifacts:
@@ -6834,6 +6877,8 @@
         duration_hours: 37.92
         duration_basis: clip duration (segment span, or the whole file)
   provenance:
+    cv_enroll_mismatch_r7: 2026-12-15 交付线任务 43 第七轮（CE 079：阿语 Common Voice 场景，注册音像童声，目标句是另一个女声读的；一个 CV client_id 下可能不止一个人）：目标说话人来自 Common Voice 的记录，用 WeSpeaker ECAPA 比较注册音和目标句的原始录音（有多句目标时取最低），余弦 <0.25 的列入，不删记录。对照：同样的注册音对随机另一个
+      CV 说话人的句子，同一 client_id 的注册和目标余弦中位数 0.654，陌生人中位数 0.087、7% 的陌生人在 0.25 以上。本版本目标来自 CV 的记录 11,246 条，列入 137（1.2%）。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round7-20261215/scripts/r7_cv_enroll.py。
     short_answer_r5b: 2026-12-14 交付线任务 43 第五轮补充（r5b）：TS 记录的答案只有语气词或一个词（回放 031 答案只有“呃”），核实不了，训练价值也低。答案去掉标点和标签后，全是语气词（嗯、呃、啊、uh、um 等），或者除语气词外只剩一个词（中文按 jieba 分词，或不超过两个字；英文、西语、阿语按空格分词；数字串、字母串不算词）的记录列入 exclude-records-short-answer-r5b.txt，不删记录。目标不在场（答案本来就空）的不算。列入（划分
       列入/有答案的记录）：en 58/11,246。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round5-20261214/scripts/short_answers.py。
     build:
@@ -6917,6 +6962,15 @@
     metadata:
       record_count: 39
       description: 训练时的 exclude_records 名单（39 条）：答案只有语气词或一个词的 TS 记录，见 provenance.short_answer_r5b
+  - name: exclude_records_cv_enroll_mismatch_r7
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/cvaccent-handover-20261101-punchw2-20261102-final-v1-20261120/exclude-records-cv-enroll-mismatch-r7.txt
+    expected_bytes: 5512
+    sha256: 7919c4c60ca822720aa66ae8fc97e9ef8b7e7bbf953c4456a2aa5d68f91d0201
+    metadata:
+      record_count: 140
+      description: 训练时的 exclude_records 名单（140 条）：Common Voice 目标的注册音和目标句声纹不像（余弦 <0.25），见 provenance.cv_enroll_mismatch_r7
   splits:
     en:
       artifacts:
@@ -6932,6 +6986,8 @@
         duration_hours: 30.71
         duration_basis: clip duration (segment span, or the whole file)
   provenance:
+    cv_enroll_mismatch_r7: 2026-12-15 交付线任务 43 第七轮（CE 079：阿语 Common Voice 场景，注册音像童声，目标句是另一个女声读的；一个 CV client_id 下可能不止一个人）：目标说话人来自 Common Voice 的记录，用 WeSpeaker ECAPA 比较注册音和目标句的原始录音（有多句目标时取最低），余弦 <0.25 的列入，不删记录。对照：同样的注册音对随机另一个
+      CV 说话人的句子，同一 client_id 的注册和目标余弦中位数 0.654，陌生人中位数 0.087、7% 的陌生人在 0.25 以上。本版本目标来自 CV 的记录 14,043 条，列入 140（1.0%）。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round7-20261215/scripts/r7_cv_enroll.py。
     short_answer_r5b: 2026-12-14 交付线任务 43 第五轮补充（r5b）：TS 记录的答案只有语气词或一个词（回放 031 答案只有“呃”），核实不了，训练价值也低。答案去掉标点和标签后，全是语气词（嗯、呃、啊、uh、um 等），或者除语气词外只剩一个词（中文按 jieba 分词，或不超过两个字；英文、西语、阿语按空格分词；数字串、字母串不算词）的记录列入 exclude-records-short-answer-r5b.txt，不删记录。目标不在场（答案本来就空）的不算。列入（划分
       列入/有答案的记录）：en 39/14,043。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round5-20261214/scripts/short_answers.py。
     build:
@@ -7015,6 +7071,15 @@
     metadata:
       record_count: 483
       description: 训练时的 exclude_records 名单（483 条）：答案只有语气词或一个词的 TS 记录，见 provenance.short_answer_r5b
+  - name: exclude_records_cv_enroll_mismatch_r7
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/cvaccent-solo-20261101-punchw2-20261102-final-v1-20261120/exclude-records-cv-enroll-mismatch-r7.txt
+    expected_bytes: 15180
+    sha256: 803800d866837af42bc4c44385780dbca2632c8a14da22e50b9e7aebaf2f2085
+    metadata:
+      record_count: 506
+      description: 训练时的 exclude_records 名单（506 条）：Common Voice 目标的注册音和目标句声纹不像（余弦 <0.25），见 provenance.cv_enroll_mismatch_r7
   splits:
     en:
       artifacts:
@@ -7030,6 +7095,8 @@
         duration_hours: 44.68
         duration_basis: clip duration (segment span, or the whole file)
   provenance:
+    cv_enroll_mismatch_r7: 2026-12-15 交付线任务 43 第七轮（CE 079：阿语 Common Voice 场景，注册音像童声，目标句是另一个女声读的；一个 CV client_id 下可能不止一个人）：目标说话人来自 Common Voice 的记录，用 WeSpeaker ECAPA 比较注册音和目标句的原始录音（有多句目标时取最低），余弦 <0.25 的列入，不删记录。对照：同样的注册音对随机另一个
+      CV 说话人的句子，同一 client_id 的注册和目标余弦中位数 0.654，陌生人中位数 0.087、7% 的陌生人在 0.25 以上。本版本目标来自 CV 的记录 20,924 条，列入 506（2.4%）。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round7-20261215/scripts/r7_cv_enroll.py。
     short_answer_r5b: 2026-12-14 交付线任务 43 第五轮补充（r5b）：TS 记录的答案只有语气词或一个词（回放 031 答案只有“呃”），核实不了，训练价值也低。答案去掉标点和标签后，全是语气词（嗯、呃、啊、uh、um 等），或者除语气词外只剩一个词（中文按 jieba 分词，或不超过两个字；英文、西语、阿语按空格分词；数字串、字母串不算词）的记录列入 exclude-records-short-answer-r5b.txt，不删记录。目标不在场（答案本来就空）的不算。列入（划分
       列入/有答案的记录）：en 483/20,924。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round5-20261214/scripts/short_answers.py。
     build:
