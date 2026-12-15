@@ -604,9 +604,6 @@ hotword_bench@ko-v1-20261203
 hotword_bench@ru-v1-20261203
 hotword_bench@ru-v2-20261211
 hotword_bench@th-v1-20261203
-hotword_bench@v1-20261018
-hotword_bench@v2-20261019
-hotword_bench@v3-20261020
 hungyi_lee_lectures@hf-4f17d601b7fd
 hw_grpo_candidates@v1-20261101
 hw_sft@hw-20261014
