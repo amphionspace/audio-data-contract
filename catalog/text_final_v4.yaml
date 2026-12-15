@@ -260,6 +260,15 @@
     metadata:
       record_count: 0
       description: 训练时的 exclude_records 名单（0 条）：注册片段里别人说话 ≥0.5 秒的 TS 记录，见 provenance.enroll_others_0p5_r5c
+  - name: exclude_records_unlabeled_speech_r6
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/alimeeting_sdm/versions/turn-taking-20261014-utts-punc-20261102-final-v4-20261127/exclude-records-unlabeled-speech-r6.txt
+    expected_bytes: 34967
+    sha256: 50a208d0470166e5448cad7cbbae541b595110bf17008f502ba53649e4e51a8a
+    metadata:
+      record_count: 700
+      description: 训练时的 exclude_records 名单（700 条）：窗口里有两个引擎都听出、却没有任何标注的话，见 provenance.unlabeled_speech_r6
   splits:
     train_2spk:
       task: ts_asr
@@ -300,6 +309,9 @@
         records: 26581
       provenance: {}
   provenance:
+    unlabeled_speech_r6: 2026-12-15 交付线任务 43 第六轮（CE 080：AliMeeting 源 TextGrid 有一段整段没标，答案里也就没有）：把窗口放回源录音，去掉所有说话人标注的并集，剩下的空当（两端各收 0.15 秒、≥1 秒，长的切成 30 秒）用 Qwen3-ASR-1.7B 和第二个引擎（中文 FireRedASR2-AED，英文 whisper-large-v3）各转一遍；两个都写出
+      ≥6 个汉字或 ≥3 个英文词（去掉语气词）、彼此对得上、又不是相邻标注漏进来的，判为有人说话但没人标注。窗口覆盖这样的空当 ≥1 秒的记录全部列入 exclude-records-unlabeled-speech-r6.txt（识别和 TS 都算：没标的话是谁说的不知道），不删记录。抽读 32 个空当，29 个确实是没标的话。列入（划分 列入/记录）：train_2spk 352/10,020；train_3spk
+      123/47,348；train_neg 225/26,581。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round6-20261215/scripts/c1_windows.py、c1_gaps.py、c1_score.py。
     enroll_others_0p5_r5c: 2026-12-14 交付线任务 43 r5c：用户定注册片段里别人说话按 ≥0.5 秒去掉（r5b 的 0.2 秒名单只备查）。判据和 r5b 相同（完整人工标注，注册片段里除注册人以外的人说话按并集计时，重叠只算一次），门槛改成 ≥0.5 秒，列入 exclude-records-enroll-others-0p5-r5c.txt，不删记录；0 条的版本也放一份空名单，方便训练配置统一引用。列入（划分
       列入/查过）：train_2spk 0/10,020；train_3spk 0/47,348；train_neg 0/26,581。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round5-20261214/scripts/enroll_others.py、r5c_lists.py。
     short_answer_r5b: 2026-12-14 交付线任务 43 第五轮补充（r5b）：TS 记录的答案只有语气词或一个词（回放 031 答案只有“呃”），核实不了，训练价值也低。答案去掉标点和标签后，全是语气词（嗯、呃、啊、uh、um 等），或者除语气词外只剩一个词（中文按 jieba 分词，或不超过两个字；英文、西语、阿语按空格分词；数字串、字母串不算词）的记录列入 exclude-records-short-answer-r5b.txt，不删记录。目标不在场（答案本来就空）的不算。列入（划分
@@ -740,6 +752,15 @@
       snapshot_version: 13
       rows: 2527
       schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  - name: exclude_records_unlabeled_speech_r6
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/alimeeting_sdm/versions/allspk-asr-v1-20261103-final-v4-20261127/exclude-records-unlabeled-speech-r6.txt
+    expected_bytes: 10023
+    sha256: 9d3ad29890ed59bd353ac27e092078ce81fa62c2766c1b117d8cc1ef506afac2
+    metadata:
+      record_count: 257
+      description: 训练时的 exclude_records 名单（257 条）：窗口里有两个引擎都听出、却没有任何标注的话，见 provenance.unlabeled_speech_r6
   splits:
     train:
       group: train
@@ -757,6 +778,8 @@
         duration_basis: window duration (ref.duration)
         final_v4_changed_records: 659
   provenance:
+    unlabeled_speech_r6: 2026-12-15 交付线任务 43 第六轮（CE 080：AliMeeting 源 TextGrid 有一段整段没标，答案里也就没有）：把窗口放回源录音，去掉所有说话人标注的并集，剩下的空当（两端各收 0.15 秒、≥1 秒，长的切成 30 秒）用 Qwen3-ASR-1.7B 和第二个引擎（中文 FireRedASR2-AED，英文 whisper-large-v3）各转一遍；两个都写出
+      ≥6 个汉字或 ≥3 个英文词（去掉语气词）、彼此对得上、又不是相邻标注漏进来的，判为有人说话但没人标注。窗口覆盖这样的空当 ≥1 秒的记录全部列入 exclude-records-unlabeled-speech-r6.txt（识别和 TS 都算：没标的话是谁说的不知道），不删记录。抽读 32 个空当，29 个确实是没标的话。列入（划分 列入/记录）：train 257/2,527。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round6-20261215/scripts/c1_windows.py、c1_gaps.py、c1_score.py。
     build:
       repo: https://github.com/amphionspace/audio-data-contract
       commit: 4d0dc1e4b497be8a3a54ff23c4ca9ad47749ec0b
@@ -867,6 +890,15 @@
     metadata:
       record_count: 0
       description: 训练时的 exclude_records 名单（0 条）：注册片段里别人说话 ≥0.5 秒的 TS 记录，见 provenance.enroll_others_0p5_r5c
+  - name: exclude_records_unlabeled_speech_r6
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/alimeeting_sdm/versions/allspk-ts-v1-20261104-final-v4-20261127/exclude-records-unlabeled-speech-r6.txt
+    expected_bytes: 13248
+    sha256: bd85685d4641b1a7967a77cc2c5849c1cf7c66689aa9544007622c3459541b7b
+    metadata:
+      record_count: 288
+      description: 训练时的 exclude_records 名单（288 条）：窗口里有两个引擎都听出、却没有任何标注的话，见 provenance.unlabeled_speech_r6
   splits:
     train:
       group: train
@@ -898,6 +930,9 @@
         duration_hours: 2.86
         duration_basis: mixture duration (ref.duration)
   provenance:
+    unlabeled_speech_r6: 2026-12-15 交付线任务 43 第六轮（CE 080：AliMeeting 源 TextGrid 有一段整段没标，答案里也就没有）：把窗口放回源录音，去掉所有说话人标注的并集，剩下的空当（两端各收 0.15 秒、≥1 秒，长的切成 30 秒）用 Qwen3-ASR-1.7B 和第二个引擎（中文 FireRedASR2-AED，英文 whisper-large-v3）各转一遍；两个都写出
+      ≥6 个汉字或 ≥3 个英文词（去掉语气词）、彼此对得上、又不是相邻标注漏进来的，判为有人说话但没人标注。窗口覆盖这样的空当 ≥1 秒的记录全部列入 exclude-records-unlabeled-speech-r6.txt（识别和 TS 都算：没标的话是谁说的不知道），不删记录。抽读 32 个空当，29 个确实是没标的话。列入（划分 列入/记录）：train 257/2,521；train_neg
+      31/421。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round6-20261215/scripts/c1_windows.py、c1_gaps.py、c1_score.py。
     enroll_others_0p5_r5c: 2026-12-14 交付线任务 43 r5c：用户定注册片段里别人说话按 ≥0.5 秒去掉（r5b 的 0.2 秒名单只备查）。判据和 r5b 相同（完整人工标注，注册片段里除注册人以外的人说话按并集计时，重叠只算一次），门槛改成 ≥0.5 秒，列入 exclude-records-enroll-others-0p5-r5c.txt，不删记录；0 条的版本也放一份空名单，方便训练配置统一引用。列入（划分
       列入/查过）：train 0/2,521；train_neg 0/421。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round5-20261214/scripts/enroll_others.py、r5c_lists.py。
     short_answer_r5b: 2026-12-14 交付线任务 43 第五轮补充（r5b）：TS 记录的答案只有语气词或一个词（回放 031 答案只有“呃”），核实不了，训练价值也低。答案去掉标点和标签后，全是语气词（嗯、呃、啊、uh、um 等），或者除语气词外只剩一个词（中文按 jieba 分词，或不超过两个字；英文、西语、阿语按空格分词；数字串、字母串不算词）的记录列入 exclude-records-short-answer-r5b.txt，不删记录。目标不在场（答案本来就空）的不算。列入（划分
@@ -1559,6 +1594,15 @@
     metadata:
       record_count: 12441
       description: 训练时的 exclude_records 名单（12441 条）：注册片段里别人说话 ≥0.5 秒的 TS 记录，见 provenance.enroll_others_0p5_r5c
+  - name: exclude_records_unlabeled_speech_r6
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ts_real_train/versions/v1-20261017-utts-punc-20261102-final-v4-20261127/exclude-records-unlabeled-speech-r6.txt
+    expected_bytes: 65956
+    sha256: 13046f9d4fb3ce3b4b0b0a3d0e36bf7db7c13c7699fc9736bf3d470fc9aaff8d
+    metadata:
+      record_count: 1972
+      description: 训练时的 exclude_records 名单（1972 条）：窗口里有两个引擎都听出、却没有任何标注的话，见 provenance.unlabeled_speech_r6
   splits:
     aishell4:
       task: ts_asr
@@ -1600,6 +1644,9 @@
         final_v4_changed_records: 1301
       provenance: {}
   provenance:
+    unlabeled_speech_r6: 2026-12-15 交付线任务 43 第六轮（CE 080：AliMeeting 源 TextGrid 有一段整段没标，答案里也就没有）：把窗口放回源录音，去掉所有说话人标注的并集，剩下的空当（两端各收 0.15 秒、≥1 秒，长的切成 30 秒）用 Qwen3-ASR-1.7B 和第二个引擎（中文 FireRedASR2-AED，英文 whisper-large-v3）各转一遍；两个都写出
+      ≥6 个汉字或 ≥3 个英文词（去掉语气词）、彼此对得上、又不是相邻标注漏进来的，判为有人说话但没人标注。窗口覆盖这样的空当 ≥1 秒的记录全部列入 exclude-records-unlabeled-speech-r6.txt（识别和 TS 都算：没标的话是谁说的不知道），不删记录。抽读 32 个空当，29 个确实是没标的话。列入（划分 列入/记录）：aishell4 84/30,012；alimeeting
+      748/24,750；ramc 1,140/36,648。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round6-20261215/scripts/c1_windows.py、c1_gaps.py、c1_score.py。
     enroll_others_0p5_r5c: 2026-12-14 交付线任务 43 r5c：用户定注册片段里别人说话按 ≥0.5 秒去掉（r5b 的 0.2 秒名单只备查）。判据和 r5b 相同（完整人工标注，注册片段里除注册人以外的人说话按并集计时，重叠只算一次），门槛改成 ≥0.5 秒，列入 exclude-records-enroll-others-0p5-r5c.txt，不删记录；0 条的版本也放一份空名单，方便训练配置统一引用。列入（划分
       列入/查过）：alimeeting 6,984/24,750；aishell4 5,457/30,012；ramc 0/36,648。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round5-20261214/scripts/enroll_others.py、r5c_lists.py。
     short_answer_r5b: 2026-12-14 交付线任务 43 第五轮补充（r5b）：TS 记录的答案只有语气词或一个词（回放 031 答案只有“呃”），核实不了，训练价值也低。答案去掉标点和标签后，全是语气词（嗯、呃、啊、uh、um 等），或者除语气词外只剩一个词（中文按 jieba 分词，或不超过两个字；英文、西语、阿语按空格分词；数字串、字母串不算词）的记录列入 exclude-records-short-answer-r5b.txt，不删记录。目标不在场（答案本来就空）的不算。列入（划分
@@ -1718,6 +1765,15 @@
     metadata:
       record_count: 20013
       description: 训练时的 exclude_records 名单（20013 条）：注册片段里别人说话 ≥0.5 秒的 TS 记录，见 provenance.enroll_others_0p5_r5c
+  - name: exclude_records_unlabeled_speech_r6
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ts_real_train/versions/v2-20261018-utts-punc-20261102-final-v4-20261127/exclude-records-unlabeled-speech-r6.txt
+    expected_bytes: 34448
+    sha256: 5d04506174d0e3075350ce086800c6fceb2840401da6903f77af5449c4842f5c
+    metadata:
+      record_count: 936
+      description: 训练时的 exclude_records 名单（936 条）：窗口里有两个引擎都听出、却没有任何标注的话，见 provenance.unlabeled_speech_r6
   splits:
     aishell4:
       task: ts_asr
@@ -1746,6 +1802,9 @@
         final_v4_changed_records: 2013
       provenance: {}
   provenance:
+    unlabeled_speech_r6: 2026-12-15 交付线任务 43 第六轮（CE 080：AliMeeting 源 TextGrid 有一段整段没标，答案里也就没有）：把窗口放回源录音，去掉所有说话人标注的并集，剩下的空当（两端各收 0.15 秒、≥1 秒，长的切成 30 秒）用 Qwen3-ASR-1.7B 和第二个引擎（中文 FireRedASR2-AED，英文 whisper-large-v3）各转一遍；两个都写出
+      ≥6 个汉字或 ≥3 个英文词（去掉语气词）、彼此对得上、又不是相邻标注漏进来的，判为有人说话但没人标注。窗口覆盖这样的空当 ≥1 秒的记录全部列入 exclude-records-unlabeled-speech-r6.txt（识别和 TS 都算：没标的话是谁说的不知道），不删记录。抽读 32 个空当，29 个确实是没标的话。列入（划分 列入/记录）：aishell4 92/29,918；alimeeting
+      844/42,000。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round6-20261215/scripts/c1_windows.py、c1_gaps.py、c1_score.py。
     enroll_others_0p5_r5c: 2026-12-14 交付线任务 43 r5c：用户定注册片段里别人说话按 ≥0.5 秒去掉（r5b 的 0.2 秒名单只备查）。判据和 r5b 相同（完整人工标注，注册片段里除注册人以外的人说话按并集计时，重叠只算一次），门槛改成 ≥0.5 秒，列入 exclude-records-enroll-others-0p5-r5c.txt，不删记录；0 条的版本也放一份空名单，方便训练配置统一引用。列入（划分
       列入/查过）：alimeeting 14,238/42,000；aishell4 5,775/29,918。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round5-20261214/scripts/enroll_others.py、r5c_lists.py。
     short_answer_r5b: 2026-12-14 交付线任务 43 第五轮补充（r5b）：TS 记录的答案只有语气词或一个词（回放 031 答案只有“呃”），核实不了，训练价值也低。答案去掉标点和标签后，全是语气词（嗯、呃、啊、uh、um 等），或者除语气词外只剩一个词（中文按 jieba 分词，或不超过两个字；英文、西语、阿语按空格分词；数字串、字母串不算词）的记录列入 exclude-records-short-answer-r5b.txt，不删记录。目标不在场（答案本来就空）的不算。列入（划分
@@ -1879,6 +1938,15 @@
     metadata:
       record_count: 13831
       description: 训练时的 exclude_records 名单（13831 条）：注册片段里别人说话 ≥0.5 秒的 TS 记录，见 provenance.enroll_others_0p5_r5c
+  - name: exclude_records_unlabeled_speech_r6
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ts_real_train/versions/v3-20261020-utts-punc-20261102-final-v4-20261127/exclude-records-unlabeled-speech-r6.txt
+    expected_bytes: 67768
+    sha256: cea45eed90123bb6f7e89966101d4c7d6ea87ec61ec4b1813c9ff953ece7294e
+    metadata:
+      record_count: 1576
+      description: 训练时的 exclude_records 名单（1576 条）：窗口里有两个引擎都听出、却没有任何标注的话，见 provenance.unlabeled_speech_r6
   splits:
     alimeeting_en_mf:
       task: ts_asr
@@ -1920,6 +1988,9 @@
         final_v4_changed_records: 2245
       provenance: {}
   provenance:
+    unlabeled_speech_r6: 2026-12-15 交付线任务 43 第六轮（CE 080：AliMeeting 源 TextGrid 有一段整段没标，答案里也就没有）：把窗口放回源录音，去掉所有说话人标注的并集，剩下的空当（两端各收 0.15 秒、≥1 秒，长的切成 30 秒）用 Qwen3-ASR-1.7B 和第二个引擎（中文 FireRedASR2-AED，英文 whisper-large-v3）各转一遍；两个都写出
+      ≥6 个汉字或 ≥3 个英文词（去掉语气词）、彼此对得上、又不是相邻标注漏进来的，判为有人说话但没人标注。窗口覆盖这样的空当 ≥1 秒的记录全部列入 exclude-records-unlabeled-speech-r6.txt（识别和 TS 都算：没标的话是谁说的不知道），不删记录。抽读 32 个空当，29 个确实是没标的话。列入（划分 列入/记录）：alimeeting_en_mf 768/24,840；alimeeting_en_mn
+      808/24,762。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round6-20261215/scripts/c1_windows.py、c1_gaps.py、c1_score.py。
     enroll_others_0p5_r5c: 2026-12-14 交付线任务 43 r5c：用户定注册片段里别人说话按 ≥0.5 秒去掉（r5b 的 0.2 秒名单只备查）。判据和 r5b 相同（完整人工标注，注册片段里除注册人以外的人说话按并集计时，重叠只算一次），门槛改成 ≥0.5 秒，列入 exclude-records-enroll-others-0p5-r5c.txt，不删记录；0 条的版本也放一份空名单，方便训练配置统一引用。列入（划分
       列入/查过）：alimeeting_en_mn 6,957/24,762；alimeeting_en_mf 6,874/24,840。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round5-20261214/scripts/enroll_others.py、r5c_lists.py。
     short_answer_r5b: 2026-12-14 交付线任务 43 第五轮补充（r5b）：TS 记录的答案只有语气词或一个词（回放 031 答案只有“呃”），核实不了，训练价值也低。答案去掉标点和标签后，全是语气词（嗯、呃、啊、uh、um 等），或者除语气词外只剩一个词（中文按 jieba 分词，或不超过两个字；英文、西语、阿语按空格分词；数字串、字母串不算词）的记录列入 exclude-records-short-answer-r5b.txt，不删记录。目标不在场（答案本来就空）的不算。列入（划分
@@ -3064,6 +3135,15 @@
     metadata:
       record_count: 3574
       description: 训练时的 exclude_records 名单（3574 条）：答案只有语气词或一个词的 TS 记录，见 provenance.short_answer_r5b
+  - name: exclude_records_unlabeled_speech_r6
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/aishell4/versions/turn-taking-20261014-utts-punc-20261102-final-v4-20261127/exclude-records-unlabeled-speech-r6.txt
+    expected_bytes: 4043
+    sha256: 818b55a6d4c5215095a17e676a7a8c532e4a1f6c1a7a884783d454e35f3b4370
+    metadata:
+      record_count: 62
+      description: 训练时的 exclude_records 名单（62 条）：窗口里有两个引擎都听出、却没有任何标注的话，见 provenance.unlabeled_speech_r6
   splits:
     train_2spk:
       task: ts_asr
@@ -3118,6 +3198,9 @@
     rounds: 数字写成阿拉伯数字（规则 9，zh-num-v1）2,414 条，value 1,818 处、digits 1,053 处、date 113 处、percent 105 处、latin 103 处、time 71 处、decimal 1 处
     unchanged: 规则没有改动的文本文件、录音清单、音频和 dev/test 划分，引用起点版本的产物
   provenance:
+    unlabeled_speech_r6: 2026-12-15 交付线任务 43 第六轮（CE 080：AliMeeting 源 TextGrid 有一段整段没标，答案里也就没有）：把窗口放回源录音，去掉所有说话人标注的并集，剩下的空当（两端各收 0.15 秒、≥1 秒，长的切成 30 秒）用 Qwen3-ASR-1.7B 和第二个引擎（中文 FireRedASR2-AED，英文 whisper-large-v3）各转一遍；两个都写出
+      ≥6 个汉字或 ≥3 个英文词（去掉语气词）、彼此对得上、又不是相邻标注漏进来的，判为有人说话但没人标注。窗口覆盖这样的空当 ≥1 秒的记录全部列入 exclude-records-unlabeled-speech-r6.txt（识别和 TS 都算：没标的话是谁说的不知道），不删记录。抽读 32 个空当，29 个确实是没标的话。列入（划分 列入/记录）：train_2spk 10/10,506；train_3spk
+      34/21,923；train_neg 18/14,128。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round6-20261215/scripts/c1_windows.py、c1_gaps.py、c1_score.py。
     short_answer_r5b: 2026-12-14 交付线任务 43 第五轮补充（r5b）：TS 记录的答案只有语气词或一个词（回放 031 答案只有“呃”），核实不了，训练价值也低。答案去掉标点和标签后，全是语气词（嗯、呃、啊、uh、um 等），或者除语气词外只剩一个词（中文按 jieba 分词，或不超过两个字；英文、西语、阿语按空格分词；数字串、字母串不算词）的记录列入 exclude-records-short-answer-r5b.txt，不删记录。目标不在场（答案本来就空）的不算。列入（划分
       列入/有答案的记录）：train_3spk 2,491/21,923；train_2spk 1,083/10,506。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round5-20261214/scripts/short_answers.py。
     window_edge: 2026-12-14 交付线任务 43 第四轮：真实多人窗口的起点或终点切在一句话中间，音频和答案对不上（回放 090：注册人“…大家都有时间的话，就是”有 2.41 秒在窗口里，答案里没有）。按 AISHELL-4 lhotse 标注（train_L 在 legacy-20260804，train_M/S 在 icefall-20260908）查：相关说话人的句子跨过窗口边界时，没进答案的句子在窗口内的部分
@@ -3216,6 +3299,15 @@
     metadata:
       record_count: 381
       description: 训练时的 exclude_records 名单（381 条）：答案只有语气词或一个词的 TS 记录，见 provenance.short_answer_r5b
+  - name: exclude_records_unlabeled_speech_r6
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/magicdata_ramc/versions/turn-taking-20261014-utts-punc-20261102-final-v4-20261127/exclude-records-unlabeled-speech-r6.txt
+    expected_bytes: 188818
+    sha256: a94ba37cdaaa5548f382154249b3d5b984fec33c2171c6728acf040580f18e4c
+    metadata:
+      record_count: 2047
+      description: 训练时的 exclude_records 名单（2047 条）：窗口里有两个引擎都听出、却没有任何标注的话，见 provenance.unlabeled_speech_r6
   splits:
     train_2spk:
       task: ts_asr
@@ -3254,6 +3346,9 @@
     rounds: 数字写成阿拉伯数字（规则 9，zh-num-v1）2,377 条，value 2,345 处、digits 695 处、date 586 处、latin 351 处、time 205 处、percent 75 处、decimal 35 处
     unchanged: 规则没有改动的文本文件、录音清单、音频和 dev/test 划分，引用起点版本的产物
   provenance:
+    unlabeled_speech_r6: 2026-12-15 交付线任务 43 第六轮（CE 080：AliMeeting 源 TextGrid 有一段整段没标，答案里也就没有）：把窗口放回源录音，去掉所有说话人标注的并集，剩下的空当（两端各收 0.15 秒、≥1 秒，长的切成 30 秒）用 Qwen3-ASR-1.7B 和第二个引擎（中文 FireRedASR2-AED，英文 whisper-large-v3）各转一遍；两个都写出
+      ≥6 个汉字或 ≥3 个英文词（去掉语气词）、彼此对得上、又不是相邻标注漏进来的，判为有人说话但没人标注。窗口覆盖这样的空当 ≥1 秒的记录全部列入 exclude-records-unlabeled-speech-r6.txt（识别和 TS 都算：没标的话是谁说的不知道），不删记录。抽读 32 个空当，29 个确实是没标的话。列入（划分 列入/记录）：train_2spk 1,353/29,504；train_neg
+      694/15,372。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round6-20261215/scripts/c1_windows.py、c1_gaps.py、c1_score.py。
     short_answer_r5b: 2026-12-14 交付线任务 43 第五轮补充（r5b）：TS 记录的答案只有语气词或一个词（回放 031 答案只有“呃”），核实不了，训练价值也低。答案去掉标点和标签后，全是语气词（嗯、呃、啊、uh、um 等），或者除语气词外只剩一个词（中文按 jieba 分词，或不超过两个字；英文、西语、阿语按空格分词；数字串、字母串不算词）的记录列入 exclude-records-short-answer-r5b.txt，不删记录。目标不在场（答案本来就空）的不算。列入（划分
       列入/有答案的记录）：train_2spk 381/29,504。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round5-20261214/scripts/short_answers.py。
     ramc_dropped_segment: 2026-12-14 交付线任务 43 第四轮：RAMC 训练标注（magicdata_ramc@legacy-20260804）删掉了 8% 的源段（段号跳号，共 14,439 段），其中多数有人说话，窗口答案就少了这些话（回放 030 的“跟、跟以前一样啊”，CE 115 的“做完”）。用 10 月 MOSS-Transcribe-Diarize 的整段转写（gap-labels-v1-20261009）判断：被删段留下的空当里
@@ -3915,6 +4010,15 @@
     metadata:
       record_count: 3123
       description: 训练时的 exclude_records 名单（3123 条）：含 RAMC 源标注删掉、MOSS 听到有人说话的段的窗口，见 provenance.ramc_dropped_segment
+  - name: exclude_records_unlabeled_speech_r6
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/magicdata_ramc/versions/allspk-asr-v1-20261103-final-v4-20261127/exclude-records-unlabeled-speech-r6.txt
+    expected_bytes: 46825
+    sha256: 436e13cffacef3bcccd5f080e671a6acdeb4e5a4e86ac2818fd2c39932cae827
+    metadata:
+      record_count: 686
+      description: 训练时的 exclude_records 名单（686 条）：窗口里有两个引擎都听出、却没有任何标注的话，见 provenance.unlabeled_speech_r6
   splits:
     train:
       group: train
@@ -3934,6 +4038,8 @@
         final_v2_changed_records: 73
         final_v4_changed_records: 1887
   provenance:
+    unlabeled_speech_r6: 2026-12-15 交付线任务 43 第六轮（CE 080：AliMeeting 源 TextGrid 有一段整段没标，答案里也就没有）：把窗口放回源录音，去掉所有说话人标注的并集，剩下的空当（两端各收 0.15 秒、≥1 秒，长的切成 30 秒）用 Qwen3-ASR-1.7B 和第二个引擎（中文 FireRedASR2-AED，英文 whisper-large-v3）各转一遍；两个都写出
+      ≥6 个汉字或 ≥3 个英文词（去掉语气词）、彼此对得上、又不是相邻标注漏进来的，判为有人说话但没人标注。窗口覆盖这样的空当 ≥1 秒的记录全部列入 exclude-records-unlabeled-speech-r6.txt（识别和 TS 都算：没标的话是谁说的不知道），不删记录。抽读 32 个空当，29 个确实是没标的话。列入（划分 列入/记录）：train 686/9,902。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round6-20261215/scripts/c1_windows.py、c1_gaps.py、c1_score.py。
     ramc_dropped_segment: 2026-12-14 交付线任务 43 第四轮：RAMC 训练标注（magicdata_ramc@legacy-20260804）删掉了 8% 的源段（段号跳号，共 14,439 段），其中多数有人说话，窗口答案就少了这些话（回放 030 的“跟、跟以前一样啊”，CE 115 的“做完”）。用 10 月 MOSS-Transcribe-Diarize 的整段转写（gap-labels-v1-20261009）判断：被删段留下的空当里
       MOSS 有一段话（重合 ≥0.2 秒，并且 ≥0.5 秒或占这段话的一半以上），就把窗口列入 exclude-records-ramc-dropped-segment.txt，不删记录。TS 窗口只看 MOSS 说话人对到注册人的段。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round4-20261214/scripts/window_edges.py、edge_lists.py。
     transcript_disagree: 2026-12-14 交付线任务 43 第三轮：源文本错字被继承（AISHELL-2 IC0931W0267 原标“用户”、音频是“手机”；RAMC 原标“我还以为”、音频是“最后还是”）。用 10 月双引擎清洗已有的 Qwen3-ASR-1.7B 和 MOSS-Transcribe-Diarize 转写，两个引擎在同一处把原标换成同样的、读音不同的字（按无声调拼音比，她他它、的地得、作做这类同音不算，语气词和您/你不算，只多写或少写的词不算）的句子列入
@@ -4016,6 +4122,15 @@
       snapshot_version: 13
       rows: 4267
       schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  - name: exclude_records_unlabeled_speech_r6
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/aishell4/versions/allspk-asr-v1-20261103-final-v4-20261127/exclude-records-unlabeled-speech-r6.txt
+    expected_bytes: 1118
+    sha256: 191a2f1dd08fe58a6238cb8dee77711dec3d7edab42b37fff11d3de75dd29ddb
+    metadata:
+      record_count: 26
+      description: 训练时的 exclude_records 名单（26 条）：窗口里有两个引擎都听出、却没有任何标注的话，见 provenance.unlabeled_speech_r6
   splits:
     train:
       group: train
@@ -4035,6 +4150,8 @@
         final_v2_changed_records: 156
         final_v4_changed_records: 783
   provenance:
+    unlabeled_speech_r6: 2026-12-15 交付线任务 43 第六轮（CE 080：AliMeeting 源 TextGrid 有一段整段没标，答案里也就没有）：把窗口放回源录音，去掉所有说话人标注的并集，剩下的空当（两端各收 0.15 秒、≥1 秒，长的切成 30 秒）用 Qwen3-ASR-1.7B 和第二个引擎（中文 FireRedASR2-AED，英文 whisper-large-v3）各转一遍；两个都写出
+      ≥6 个汉字或 ≥3 个英文词（去掉语气词）、彼此对得上、又不是相邻标注漏进来的，判为有人说话但没人标注。窗口覆盖这样的空当 ≥1 秒的记录全部列入 exclude-records-unlabeled-speech-r6.txt（识别和 TS 都算：没标的话是谁说的不知道），不删记录。抽读 32 个空当，29 个确实是没标的话。列入（划分 列入/记录）：train 26/4,267。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round6-20261215/scripts/c1_windows.py、c1_gaps.py、c1_score.py。
     build:
       repo: https://github.com/amphionspace/audio-data-contract
       commit: 76cd46a4983659ec2c5fb86a483c0220efbeaa63
@@ -4145,6 +4262,15 @@
     metadata:
       record_count: 281
       description: 训练时的 exclude_records 名单（281 条）：答案只有语气词或一个词的 TS 记录，见 provenance.short_answer_r5b
+  - name: exclude_records_unlabeled_speech_r6
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/magicdata_ramc/versions/allspk-ts-v1-20261104-final-v4-20261127/exclude-records-unlabeled-speech-r6.txt
+    expected_bytes: 53662
+    sha256: 03ef8f7ee9bf1f81fc7dadc97166e3ab572ba264d266460bc6a7e9955c0a3446
+    metadata:
+      record_count: 713
+      description: 训练时的 exclude_records 名单（713 条）：窗口里有两个引擎都听出、却没有任何标注的话，见 provenance.unlabeled_speech_r6
   splits:
     train:
       group: train
@@ -4179,6 +4305,9 @@
         duration_basis: mixture duration (ref.duration)
         zhen_fix_changed_records: 0
   provenance:
+    unlabeled_speech_r6: 2026-12-15 交付线任务 43 第六轮（CE 080：AliMeeting 源 TextGrid 有一段整段没标，答案里也就没有）：把窗口放回源录音，去掉所有说话人标注的并集，剩下的空当（两端各收 0.15 秒、≥1 秒，长的切成 30 秒）用 Qwen3-ASR-1.7B 和第二个引擎（中文 FireRedASR2-AED，英文 whisper-large-v3）各转一遍；两个都写出
+      ≥6 个汉字或 ≥3 个英文词（去掉语气词）、彼此对得上、又不是相邻标注漏进来的，判为有人说话但没人标注。窗口覆盖这样的空当 ≥1 秒的记录全部列入 exclude-records-unlabeled-speech-r6.txt（识别和 TS 都算：没标的话是谁说的不知道），不删记录。抽读 32 个空当，29 个确实是没标的话。列入（划分 列入/记录）：train 686/9,902；train_neg
+      27/1,767。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round6-20261215/scripts/c1_windows.py、c1_gaps.py、c1_score.py。
     short_answer_r5b: 2026-12-14 交付线任务 43 第五轮补充（r5b）：TS 记录的答案只有语气词或一个词（回放 031 答案只有“呃”），核实不了，训练价值也低。答案去掉标点和标签后，全是语气词（嗯、呃、啊、uh、um 等），或者除语气词外只剩一个词（中文按 jieba 分词，或不超过两个字；英文、西语、阿语按空格分词；数字串、字母串不算词）的记录列入 exclude-records-short-answer-r5b.txt，不删记录。目标不在场（答案本来就空）的不算。列入（划分
       列入/有答案的记录）：train 281/9,902。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round5-20261214/scripts/short_answers.py。
     ramc_dropped_segment: 2026-12-14 交付线任务 43 第四轮：RAMC 训练标注（magicdata_ramc@legacy-20260804）删掉了 8% 的源段（段号跳号，共 14,439 段），其中多数有人说话，窗口答案就少了这些话（回放 030 的“跟、跟以前一样啊”，CE 115 的“做完”）。用 10 月 MOSS-Transcribe-Diarize 的整段转写（gap-labels-v1-20261009）判断：被删段留下的空当里
@@ -4300,6 +4429,15 @@
     metadata:
       record_count: 38
       description: 训练时的 exclude_records 名单（38 条）：注册片段里别人说话 ≥0.5 秒的 TS 记录，见 provenance.enroll_others_0p5_r5c
+  - name: exclude_records_unlabeled_speech_r6
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/aishell4/versions/allspk-ts-v1-20261104-final-v4-20261127/exclude-records-unlabeled-speech-r6.txt
+    expected_bytes: 2450
+    sha256: 010573d92639295b5b413fef560d7a4118d2c22581622f09815186f4ea001cdd
+    metadata:
+      record_count: 49
+      description: 训练时的 exclude_records 名单（49 条）：窗口里有两个引擎都听出、却没有任何标注的话，见 provenance.unlabeled_speech_r6
   splits:
     train:
       group: train
@@ -4333,6 +4471,9 @@
         duration_hours: 40.78
         duration_basis: mixture duration (ref.duration)
   provenance:
+    unlabeled_speech_r6: 2026-12-15 交付线任务 43 第六轮（CE 080：AliMeeting 源 TextGrid 有一段整段没标，答案里也就没有）：把窗口放回源录音，去掉所有说话人标注的并集，剩下的空当（两端各收 0.15 秒、≥1 秒，长的切成 30 秒）用 Qwen3-ASR-1.7B 和第二个引擎（中文 FireRedASR2-AED，英文 whisper-large-v3）各转一遍；两个都写出
+      ≥6 个汉字或 ≥3 个英文词（去掉语气词）、彼此对得上、又不是相邻标注漏进来的，判为有人说话但没人标注。窗口覆盖这样的空当 ≥1 秒的记录全部列入 exclude-records-unlabeled-speech-r6.txt（识别和 TS 都算：没标的话是谁说的不知道），不删记录。抽读 32 个空当，29 个确实是没标的话。列入（划分 列入/记录）：train 26/4,267；train_neg
+      23/3,511。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round6-20261215/scripts/c1_windows.py、c1_gaps.py、c1_score.py。
     enroll_others_0p5_r5c: 2026-12-14 交付线任务 43 r5c：用户定注册片段里别人说话按 ≥0.5 秒去掉（r5b 的 0.2 秒名单只备查）。判据和 r5b 相同（完整人工标注，注册片段里除注册人以外的人说话按并集计时，重叠只算一次），门槛改成 ≥0.5 秒，列入 exclude-records-enroll-others-0p5-r5c.txt，不删记录；0 条的版本也放一份空名单，方便训练配置统一引用。列入（划分
       列入/查过）：train 24/4,267；train_neg 14/3,511。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round5-20261214/scripts/enroll_others.py、r5c_lists.py。
     short_answer_r5b: 2026-12-14 交付线任务 43 第五轮补充（r5b）：TS 记录的答案只有语气词或一个词（回放 031 答案只有“呃”），核实不了，训练价值也低。答案去掉标点和标签后，全是语气词（嗯、呃、啊、uh、um 等），或者除语气词外只剩一个词（中文按 jieba 分词，或不超过两个字；英文、西语、阿语按空格分词；数字串、字母串不算词）的记录列入 exclude-records-short-answer-r5b.txt，不删记录。目标不在场（答案本来就空）的不算。列入（划分
