@@ -124,3 +124,11 @@
     sources:
     - amphion-119:/home/ubuntu/workspace/speaker-enroll/runs/ (inputs only; list and sha256 in source/v1-20261214/SOURCE.json)
     - amphion-119:/home/ubuntu/workspace/speaker-enroll/runs/align-fourhz-preview/README.md (2026-12-14)
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: 7b909d5af815077a88cfb2cfc9ed4288719cecc8
+      script: scripts/fourhz_meeting/build.py
+      command: python scripts/fourhz_meeting/build.py --roots roots.json
+      seed: null
+      determinism: exact
+      note: 'Before the script: the inputs were copied from amphion-119 with tar over ssh into source/v1-20261214/speaker-enroll-runs/ and checked against the server with sha256sum (source/v1-20261214/SOURCE.json). Conversion used ffmpeg 7.0.2-static with bitexact flags; another ffmpeg build may resample differently.'
