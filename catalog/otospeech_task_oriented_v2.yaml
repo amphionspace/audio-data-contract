@@ -1,0 +1,63 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: otospeech_task_oriented_v2
+  version: hf-352cd782f344
+  languages:
+    - en
+  tasks:
+    - full_duplex_dialogue
+  aliases:
+    - otoSpeech-full-duplex-task-oriented-v2
+  artifacts:
+    - name: source
+      kind: hf-dataset-snapshot
+      root_alias: otospeech_task_oriented_v2
+      relative_path: source/hf-352cd782f344
+      metadata:
+        file_count: 193
+        expected_bytes: 3428682098
+    - name: download_state
+      kind: dataset-state
+      root_alias: otospeech_task_oriented_v2
+      relative_path: versions/hf-352cd782f344/download_state/state.json
+      sha256: a49b39f474edc9d9f21ad25c91c662f741ac6427c0d4a610e8931f632028c1b2
+      expected_bytes: 1036
+  splits:
+    train:
+      artifacts:
+        source:
+          - source
+      statistics:
+        count: 47
+        duration_hours: 17.3761
+        duration_basis: FLAC header duration of all 47 session recordings in the 11 data tars (equal to export-manifest.json exact_duration_hours 17.376131); each recording is one two-speaker session, one speaker per channel
+        speakers: 29
+        sample_formats:
+          2ch/48000Hz/PCM_16: 47
+  provenance:
+    # 来源声明：两位真人在线合作完成任务时的全双工对话，每人一个声道；没有转写；说话人编号和声道对应来自发布方的 json；没有人听审过。
+    audio_construction: real_conversation
+    text_source: none
+    speaker_source: corpus_labels
+    listening: {status: none}
+    allowed_uses: [train, model_selection]
+    summary: 英语真人双人任务型全双工对话（v2）
+    source: Hugging Face
+    source_id: otoearth/otoSpeech-full-duplex-task-oriented-v2
+    revision: 352cd782f344d3ddc05e248cd6f71e07bca1715e
+    url: https://huggingface.co/datasets/otoearth/otoSpeech-full-duplex-task-oriented-v2
+    download_mirror: https://hf-mirror.com
+    license:
+      - cc-by-4.0
+    description: >-
+      oto 发布的英语双人任务型全双工对话第二批：在 otoSpeech-full-duplex-task-oriented-20h 之后采集，那 58 段不重复。11 类任务（看图聊天 13 段、找不同 10、
+      NASA 求生排序 8、文字游戏 5、和 AI 一起聊 3、七巧板指挥 3、招聘决策 2、画像描述 2、口述填表 2、协同浏览 2、AI 任务 1），每段一个 48 kHz 双声道 FLAC，
+      一人一个声道。共 47 段、17.38 小时、29 个说话人编号，8,301 个和录音时间线对齐的交互事件、10 个参与者产出物。没有转写。
+      注意：发布方的导出清单 export-manifest.json 标 release_eligible: false，未完成项写的是“音频、事件和产出物的人工隐私审核”和“任务素材再分发许可审核”，
+      但仓库按 CC BY 4.0 公开发布；用于训练没有问题，对外再分发前先确认这两项。自动做过 PII 静音处理，参与者编号是 HMAC 假名。
+      这是 gated 数据集，用 Boxp 账号在 Hugging Face 点同意后下载（创始人 12-15 决定）。CC BY 4.0（可商用）；卡片要求不得识别说话人、不得还原被静音的内容。
+    download_scope: Complete repository at the pinned revision (11 data tars, artifact tar, resources/, schemas/, export-manifest.json, README, .gitattributes)
+    expected_download_files: 193
+    expected_download_bytes: 3428682098
+    integrity: verified
+    integrity_method: pinned upstream LFS sha256 per file (git blob sha1 for the small non-LFS files); journal in versions/hf-352cd782f344/download_state/
+    local_scan_date: '2026-12-15'

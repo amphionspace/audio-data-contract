@@ -891,6 +891,54 @@ NPTEL2020 印度英语讲课的双引擎核对标签
 - `open_yap@train-label-v1-20261201`：Open Yap 1K 公开样本（16 段、8.92 h，每人一条音轨）。说话人按音轨定；上游 Deepgram Nova-3 词级转写按 0.6 秒间隔拼成语句，在两轨都没人说话的停顿处切 30–120 秒窗口，每条音轨只取本人发言片段拼起来用 Qwen3-ASR-1.7B 转写比对，窗口内总编辑数 / 参照词数 ≤30% 保留：300 窗全部通过（中位 5%，p99 15%）。文本按规则 2 标点集合确定性规整。整窗用长静音时 Qwen 会编句子，所以核对用裁剪拼接的音频。样本附带请求：不要识别说话人、不要克隆具体某人的声音
 - 含派生版本（与源数据可能重叠）
 
+### otospeech_full_duplex_280h
+
+英语真人双人全双工对话（otoSpeech 280h）
+
+语言：en · 任务：full_duplex_dialogue
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [otospeech_full_duplex_280h@hf-2414bdaaa9c9](../../catalog/otospeech_full_duplex_280h.yaml#L1) | 289.0 | 已登记 | 没有 |
+
+- `otospeech_full_duplex_280h@hf-2414bdaaa9c9`：oto 发布的英语双人全双工对话：两位真人参与者按话题提示（random-chat 927 段）或产品点评（product-review 198 段）在线交谈， 每段一个 48 kHz 双声道 FLAC，一人一个声道，保留重叠、打断、笑声，录音设备和房间各不相同。共 1,125 段、289.01 小时（卡片写约 280 小时）， 425 个说话人编号。每段一个 json：时长、话题和提示、静音处理过的区间（redacted_segments，共约 0.52 小时，因隐私被静音，训练时宜跳过）、 说话人资料（年龄、性别、母语、居住国等，自愿填写可能缺）、会后问卷和人工 / 内部评级。没有转写，原始未处理版本。 这是 gated 数据集，用 Boxp 账号在 Hugging Face 点同意后下载（创始人 12-15 决定）。CC BY 4.0（可商用）；卡片要求不得识别或去匿名化说话人、 不得还原被静音的内容。发布方另有处理过的 141 小时版本和 1,125 小时商用版，这里没有收
+
+### otospeech_task_oriented_20h
+
+英语真人双人任务型全双工对话（20h）
+
+语言：en · 任务：full_duplex_dialogue
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [otospeech_task_oriented_20h@hf-1a575fae19e8](../../catalog/otospeech_task_oriented_20h.yaml#L1) | 20.0 | 已登记 | 没有 |
+
+- `otospeech_task_oriented_20h@hf-1a575fae19e8`：oto 发布的英语双人任务型全双工对话：两位真人在线合作完成 7 类任务（看图聊天 photo-talk 35 段、找不同 18、NASA 求生排序 11、画像描述 9、招聘决策 8、 七巧板指挥 5、口述填表 2），每段一个 48 kHz 双声道 FLAC，一人一个声道。共 58 段、20.01 小时、27 个说话人编号。每段 json 带和录音时间线对齐的 交互事件（点击、翻页、提交等，带时间戳）、任务状态、参与者产出物（artifacts/）、说话人资料和会后问卷；任务素材在 resources/， 其中 Photo Talk 用的 YFCC/Flickr 图片没有随包分发，只给了链接和署名。没有转写。会话类型都是 task-session，和 otoSpeech 280h 的 random-chat / product-review 会话不重复。发布方导出清单标 release_eligible: true，自动做过 PII 静音处理，参与者编号是 HMAC 假名。 这是 gated 数据集，用 Boxp 账号在 Hugging Face 点同意后下载（创始人 12-15 决定）。CC BY 4.0（可商用）；卡片要求不得识别说话人、不得还原被静音的内容， 任务素材按 resources 里记录的各自许可署名
+
+### otospeech_task_oriented_v2
+
+英语真人双人任务型全双工对话（v2）
+
+语言：en · 任务：full_duplex_dialogue
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [otospeech_task_oriented_v2@hf-352cd782f344](../../catalog/otospeech_task_oriented_v2.yaml#L1) | 17.4 | 已登记 | 没有 |
+
+- `otospeech_task_oriented_v2@hf-352cd782f344`：oto 发布的英语双人任务型全双工对话第二批：在 otoSpeech-full-duplex-task-oriented-20h 之后采集，那 58 段不重复。11 类任务（看图聊天 13 段、找不同 10、 NASA 求生排序 8、文字游戏 5、和 AI 一起聊 3、七巧板指挥 3、招聘决策 2、画像描述 2、口述填表 2、协同浏览 2、AI 任务 1），每段一个 48 kHz 双声道 FLAC， 一人一个声道。共 47 段、17.38 小时、29 个说话人编号，8,301 个和录音时间线对齐的交互事件、10 个参与者产出物。没有转写。 注意：发布方的导出清单 export-manifest.json 标 release_eligible: false，未完成项写的是“音频、事件和产出物的人工隐私审核”和“任务素材再分发许可审核”， 但仓库按 CC BY 4.0 公开发布；用于训练没有问题，对外再分发前先确认这两项。自动做过 PII 静音处理，参与者编号是 HMAC 假名。 这是 gated 数据集，用 Boxp 账号在 Hugging Face 点同意后下载（创始人 12-15 决定）。CC BY 4.0（可商用）；卡片要求不得识别说话人、不得还原被静音的内容
+
+### otospeech_video_full_duplex_21h
+
+英语真人双人全双工对话带视频（oto）
+
+语言：en · 任务：full_duplex_dialogue
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [otospeech_video_full_duplex_21h@hf-63ba6ad7cabf](../../catalog/otospeech_video_full_duplex_21h.yaml#L1) | 20.7 | 已登记 | 没有 |
+
+- `otospeech_video_full_duplex_21h@hf-63ba6ad7cabf`：oto 发布的英语双人全双工对话带视频版：两位真人在线自由交谈（random-chat），每人一路摄像头和一个音频声道。共 81 段、20.65 小时、27 个说话人编号， 每段一个 48 kHz 双声道 FLAC、两路单人 MP4 视频、两份单人逐词带时间戳的转写（发布方给的自动识别结果，带置信分，卡片说明可能有识别和对齐错误、没有人工校对）， 以及说话人资料、话题和问卷。会话编号和 otospeech_full_duplex_280h 没有重合。这是 gated 数据集，用 Boxp 账号点同意后下载（创始人 12-15 决定）。 许可不是 CC：见 license_terms，商用训练允许，但有不得再分发、不得克隆声音、对外模型条款须带限制、收到移除通知 30 天内删除等义务
+
 ### perit_duplex_support
 
 英语客服角色扮演对话双声道（Perit）
@@ -1155,6 +1203,21 @@ URGENT 2024 官方验证集（加噪与干净）
 
 - `voicebank_demand@hf-jacoblincool-16k-20261023`：VoiceBank-DEMAND 语音增强标准集：VCTK 朗读句子加 DEMAND 等噪声，每条有带噪和干净两份等长音频，英文。原始 48 kHz，这份镜像降到 16 kHz。train 28 个说话人 11572 对 9.4 小时，test 2 个说话人 824 对 0.6 小时。只有音频 ID，没有转写；用于增强、去噪评测（PESQ、STOI 等），不用于 ASR
 
+### voicebench
+
+VoiceBench 语音助手评测（两个子集）
+
+语言：en · 任务：spoken_qa
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [voicebench@hf-b02edcef](../../catalog/voicebench.yaml#L1) | — | 未登记 | 没有 |
+| [voicebench@qa-20261216](../../catalog/voicebench.yaml#L70) | 10.0 | 已登记 | 没有 |
+
+- `voicebench@hf-b02edcef`：VoiceBench（Chen et al., TACL 2026）只下载了两个子集：openbookqa（455 道 OpenBookQA 四选一，题干、选项和指令由 Google TTS 读出，合成语音）和 sd-qa（SD-QA，即 TyDi-QA 的问题由 真人用 11 种英语口音朗读，每种口音 553 题，参考答案人工标注）。音频以字节存在 parquet 里
+- `voicebench@qa-20261216`：AmphionLive 下一代 S2 的 G7 内容问答评测（Flow AF-795、AF-894，需求单第 7 项）。openbookqa：455 道四选一，合成语音（Google TTS），target 是选项字母。 sd_qa_<口音>：真人朗读的英文事实问答，11 种口音各 553 题，同一行在各口音里是同一道题（脚本逐行核对过），labels.question_id 相同，可做逐题配对；target 是人工参考答案。 labels.question_text 是题面文字（给“真实转写”和“只给选项”两种对照输入用）。音频原样从 parquet 写出
+- 含派生版本（与源数据可能重叠）
+
 ### voices
 
 真实房间外放的英文远场评测（VOiCES）
@@ -1273,7 +1336,7 @@ VoxPopuli 英语欧洲议会发言
 | [aishell@eval-20260804](../../catalog/open_audio_eval.yaml#L1) | 10.0 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/aishell/` |
 | [aishell@icefall-20260908](../../catalog/icefall_runtime.yaml#L1012) | 179.0 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/aishell/` |
 | [aishell@legacy-20260804](../../catalog/icefall_base.yaml#L708) | 179.0 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/aishell/` |
-| [aishell@legacy-20260804-final-v4-20261127](../../catalog/text_final_v4.yaml#L5769) | 179.0 | 已登记 | 没有 |
+| [aishell@legacy-20260804-final-v4-20261127](../../catalog/text_final_v4.yaml#L5783) | 179.0 | 已登记 | 没有 |
 | [aishell@punc-gold-v1-20261029](../../catalog/punc_teacher_v1.yaml#L730) | 0.0 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/aishell/` |
 | [aishell@punc-teacher-v1-20261029](../../catalog/punc_teacher_v1.yaml#L381) | 3.7 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/aishell/` |
 | [aishell@punc-written-v1-20261029](../../catalog/zh_punc_written_v1.yaml#L2) | 150.9 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/aishell/` |
@@ -1281,7 +1344,7 @@ VoxPopuli 英语欧洲议会发言
 | [aishell_hotwords@eval-20260804](../../catalog/open_audio_eval.yaml#L414) | 10.0 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/aishell_hotwords/` |
 | [aishell_hotwords@hotwords-v1-20260805](../../catalog/local_lhotse_derived.yaml#L652) | 160.9 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/aishell_hotwords/` |
 | [aishell@legacy-20260804](../../catalog/icefall_base.yaml#L708) | 155.0 | [参考表](https://ccnuebbmik1f.feishu.cn/wiki/CEXFwEjPoi2bIukVjk9c5FdOn12?sheet=3d4d23) | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/aishell/` |
-| [aishell@legacy-20260804-final-v4-20261127](../../catalog/text_final_v4.yaml#L5769) | 155.0 | [参考表](https://ccnuebbmik1f.feishu.cn/wiki/CEXFwEjPoi2bIukVjk9c5FdOn12?sheet=3d4d23) | 没有 |
+| [aishell@legacy-20260804-final-v4-20261127](../../catalog/text_final_v4.yaml#L5783) | 155.0 | [参考表](https://ccnuebbmik1f.feishu.cn/wiki/CEXFwEjPoi2bIukVjk9c5FdOn12?sheet=3d4d23) | 没有 |
 
 - `aishell@legacy-20260804-final-v4-20261127`：aishell@legacy-20260804 的训练文本终版 v4：在 aishell@legacy-20260804-final-v2-20261123 上补做数字写成阿拉伯数字（规则 9，zh-num-v1）18,098 条，value 10,892 处、date 4,491 处、digits 3,380 处、percent 2,543 处、decimal 1,079 处、time 430 处，按 audio-data-contract docs/reference/training-text.md（v4）。同一行里的场景文本跟着 target 改，热词表的词各自转换（原样出现在 target 里的不动）；其余字段、录音清单和音频照旧，引用起点版本的产物
 - `aishell@punc-gold-v1-20261029`：aishell@icefall-20260908 的 train 监督片段里的 普通话标点试点的 10 句手写参照标点（规范 v1，逗号从紧）：custom.punctuation_gold.text 是参照，custom.punctuation_hint 记试点用的 Qwen3-ASR 与 FireRedPunc 带标点转写。只含这些句子，text 与父版本相同，不是标点后的文本；录音沿用父版本，不复制音频。中间产物，供复现和比较学生，不直接用于训练。脚本 scripts/punctuation/register_punc_intermediates.py
@@ -1306,7 +1369,7 @@ VoxPopuli 英语欧洲议会发言
 | [aishell2@punc-gold-v1-20261029](../../catalog/punc_teacher_v1.yaml#L675) | 0.0 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/aishell2/` |
 | [aishell2@punc-teacher-v1-20261029](../../catalog/punc_teacher_v1.yaml#L323) | 8.0 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/aishell2/` |
 | [aishell2@punc-written-v1-20261029](../../catalog/zh_punc_written_v1.yaml#L66) | 1,000.8 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/aishell2/` |
-| [aishell2@train-punc-v1-20261102-final-v4-20261127](../../catalog/text_final_v4.yaml#L3719) | — | 未登记 | 没有 |
+| [aishell2@train-punc-v1-20261102-final-v4-20261127](../../catalog/text_final_v4.yaml#L3733) | — | 未登记 | 没有 |
 | [aishell2_clean@clean-v1-20260805](../../catalog/local_lhotse_derived.yaml#L723) | 4.0 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/aishell2_clean/` |
 | [aishell2_hotwords@eval-20260804](../../catalog/open_audio_eval.yaml#L446) | 4.0 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/aishell2_hotwords/` |
 | [aishell2_hotwords@hotwords-v1-20260805](../../catalog/local_lhotse_derived.yaml#L769) | 4.0 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/aishell2_hotwords/` |
@@ -1334,13 +1397,13 @@ VoxPopuli 英语欧洲议会发言
 | [aishell3@eval-20260804](../../catalog/open_audio_eval.yaml#L63) | 22.4 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/aishell3/` |
 | [aishell3@icefall-20260908](../../catalog/icefall_runtime.yaml#L1147) | 85.6 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/aishell3/` |
 | [aishell3@legacy-20260804](../../catalog/icefall_base.yaml#L837) | 85.6 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/aishell3/` |
-| [aishell3@legacy-20260804-final-v4-20261127](../../catalog/text_final_v4.yaml#L6006) | 85.6 | 已登记 | 没有 |
+| [aishell3@legacy-20260804-final-v4-20261127](../../catalog/text_final_v4.yaml#L6020) | 85.6 | 已登记 | 没有 |
 | [aishell3@punc-written-v1-20261123](../../catalog/zh_punc_written_v1_aishell3.yaml#L2) | 63.2 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/aishell3/` |
 | [aishell3@tts-unified-v0.1](../../catalog/tts_unified.yaml#L1) | 85.6 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/aishell3/`、`amphion-tts-data-1373259071:AISHELL-3/`（原始数据） |
 | [aishell3_hotwords@eval-20260804](../../catalog/open_audio_eval.yaml#L478) | 22.4 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/aishell3_hotwords/` |
 | [aishell3_hotwords@hotwords-v1-20260805](../../catalog/local_lhotse_derived.yaml#L815) | 85.6 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/aishell3_hotwords/` |
 | [aishell3@legacy-20260804](../../catalog/icefall_base.yaml#L837) | 65.0 | [参考表](https://ccnuebbmik1f.feishu.cn/wiki/CEXFwEjPoi2bIukVjk9c5FdOn12?sheet=3d4d23) | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/aishell3/` |
-| [aishell3@legacy-20260804-final-v4-20261127](../../catalog/text_final_v4.yaml#L6006) | 65.0 | [参考表](https://ccnuebbmik1f.feishu.cn/wiki/CEXFwEjPoi2bIukVjk9c5FdOn12?sheet=3d4d23) | 没有 |
+| [aishell3@legacy-20260804-final-v4-20261127](../../catalog/text_final_v4.yaml#L6020) | 65.0 | [参考表](https://ccnuebbmik1f.feishu.cn/wiki/CEXFwEjPoi2bIukVjk9c5FdOn12?sheet=3d4d23) | 没有 |
 
 - `aishell3@alignment-v1-20261008`：aishell3@icefall-20260908 train 全部 63262 句的词级强制对齐（2026-10-08，Qwen3-ForcedAligner-0.6B，amphiondata main 6daabaf）。custom.alignment 含 status（aligned 57990 句 / needs_review 5272 句，后者有零时长或越界的词）、items（每个字或词的文本和起止秒，从该句开头算起）、issues、time_reference、unit、audio_duration。文本是对齐时所用的原标注文本；录音沿用 aishell3@clean-dual-qwen-moss-v1-20261008 的 train 录音，不复制音频。脚本 scripts/label_registration/register_alignments.py
 - `aishell3@clean-dual-qwen-moss-v1-20261008`：aishell3@icefall-20260908 的 train 监督片段，经 Qwen3-ASR-1.7B 与 MOSS-Transcribe-Diarize 双引擎一致性清洗；逐条写入 custom.clean（pass、reason、action、engine_status），不删除记录，读取时按 require_clean_pass 过滤。音频沿用源版本，不复制。规则 consensus-v6 / wenetspeech-faithful-v5：pass 63219、reject 43。少于 2 个字的 too_short 共 1982 条按规则不经引擎直接 pass。用于合成时建议在 pass 之外再要求：两引擎均有效、MOSS 只输出 1 个说话人、action 不是 review_consensus；too_short 另要求两引擎规范化后与原文完全一致。按此筛选保留 57965 条、57.77 小时（too_short 通过 1898/1982）
@@ -1358,11 +1421,11 @@ VoxPopuli 英语欧洲议会发言
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
-| [aishell4@allspk-asr-v1-20261103-final-v4-20261127](../../catalog/text_final_v4.yaml#L4171) | — | 未登记 | 没有 |
-| [aishell4@allspk-ts-v1-20261104-final-v4-20261127](../../catalog/text_final_v4.yaml#L4442) | — | 未登记 | 没有 |
+| [aishell4@allspk-asr-v1-20261103-final-v4-20261127](../../catalog/text_final_v4.yaml#L4185) | — | 未登记 | 没有 |
+| [aishell4@allspk-ts-v1-20261104-final-v4-20261127](../../catalog/text_final_v4.yaml#L4456) | — | 未登记 | 没有 |
 | [aishell4@asr-20261014](../../catalog/amphionasr_v4.yaml#L262) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/aishell4/` |
 | [aishell4@asr-20261014-ctxclean-20261110](../../catalog/context_correction_clean_zh.yaml#L860) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/aishell4/` |
-| [aishell4@asr-20261014-punc-20261102-final-v4-20261127](../../catalog/text_final_v4.yaml#L3800) | — | 未登记 | 没有 |
+| [aishell4@asr-20261014-punc-20261102-final-v4-20261127](../../catalog/text_final_v4.yaml#L3814) | — | 未登记 | 没有 |
 | [aishell4@diarization-benchmark-v1-20261021](../../catalog/diarization_benchmark.yaml#L1) | 12.7 | 已登记 | 没有 |
 | [aishell4@icefall-20260908](../../catalog/icefall_runtime.yaml#L1206) | 119.5 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/aishell4/` |
 | [aishell4@legacy-20260804](../../catalog/icefall_base.yaml#L892) | 28.4 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/aishell4/` |
@@ -1372,7 +1435,7 @@ VoxPopuli 英语欧洲议会发言
 | [aishell4@turn-taking-20261014](../../catalog/amphionasr_v4.yaml#L1) | 322.3 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/aishell4/` |
 | [aishell4@turn-taking-20261014-ctxclean-20261110](../../catalog/context_correction_clean_zh.yaml#L1189) | 322.3 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/aishell4/` |
 | [aishell4@turn-taking-20261014-utts](../../catalog/ts_window_utts.yaml#L115) | 66.9 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/aishell4/` |
-| [aishell4@turn-taking-20261014-utts-punc-20261102-final-v4-20261127](../../catalog/text_final_v4.yaml#L3123) | 301.2 | 已登记 | 没有 |
+| [aishell4@turn-taking-20261014-utts-punc-20261102-final-v4-20261127](../../catalog/text_final_v4.yaml#L3137) | 301.2 | 已登记 | 没有 |
 
 - `aishell4@allspk-asr-v1-20261103-final-v4-20261127`：aishell4@allspk-asr-v1-20261103 的训练文本终版 v4：在 aishell4@allspk-asr-v1-20261103-final-v2-20261123 上补做数字写成阿拉伯数字（规则 9，zh-num-v1）783 条，digits 966 处、value 962 处、percent 80 处、latin 59 处、date 50 处、time 30 处、decimal 1 处，按 audio-data-contract docs/reference/training-text.md（v4）。同一行里的场景文本跟着 target 改，热词表的词各自转换（原样出现在 target 里的不动）；其余字段、录音清单和音频照旧，引用起点版本的产物
 - `aishell4@allspk-ts-v1-20261104-final-v4-20261127`：aishell4@allspk-ts-v1-20261104 的训练文本终版 v4：在 aishell4@allspk-ts-v1-20261104-final-v2-20261123 上补做数字写成阿拉伯数字（规则 9，zh-num-v1）431 条，value 299 处、digits 221 处、percent 34 处、latin 27 处、date 21 处、time 11 处，按 audio-data-contract docs/reference/training-text.md（v4）。同一行里的场景文本跟着 target 改，热词表的词各自转换（原样出现在 target 里的不动）；其余字段、录音清单和音频照旧，引用起点版本的产物
@@ -1692,10 +1755,10 @@ Common Voice 中文众包朗读；含清洗、热词、加噪版
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
-| [context_correction_synth_zh@asr-dialog-v1-20261122-final-v4-20261127](../../catalog/text_final_v4.yaml#L6935) | 33.1 | 已登记 | 没有 |
-| [context_correction_synth_zh@implicit-v1-20261117-final-v4-20261127](../../catalog/text_final_v4.yaml#L6381) | 12.3 | 已登记 | 没有 |
-| [context_correction_synth_zh@train-v1-20261114-final-v4-20261127](../../catalog/text_final_v4.yaml#L6213) | 29.8 | 已登记 | 没有 |
-| [context_correction_synth_zh@ts-twins-v1-20261121-final-v4-20261127](../../catalog/text_final_v4.yaml#L6539) | 22.3 | 已登记 | 没有 |
+| [context_correction_synth_zh@asr-dialog-v1-20261122-final-v4-20261127](../../catalog/text_final_v4.yaml#L6949) | 33.1 | 已登记 | 没有 |
+| [context_correction_synth_zh@implicit-v1-20261117-final-v4-20261127](../../catalog/text_final_v4.yaml#L6395) | 12.3 | 已登记 | 没有 |
+| [context_correction_synth_zh@train-v1-20261114-final-v4-20261127](../../catalog/text_final_v4.yaml#L6227) | 29.8 | 已登记 | 没有 |
+| [context_correction_synth_zh@ts-twins-v1-20261121-final-v4-20261127](../../catalog/text_final_v4.yaml#L6553) | 22.3 | 已登记 | 没有 |
 
 - `context_correction_synth_zh@asr-dialog-v1-20261122-final-v4-20261127`：context_correction_synth_zh@asr-dialog-v1-20261122 的训练文本终版 v4：在 context_correction_synth_zh@asr-dialog-v1-20261122 上补做数字写成阿拉伯数字（规则 9，zh-num-v1）905 条，time 544 处、value 404 处、digits 283 处、date 4 处；target 含竖线的 159 条移到 quarantine 划分（受保护词展开时没去掉备选，TTS 两种写法都念了；纠偏线 2026-11-27 确认；记录内容不变），按 audio-data-contract docs/reference/training-text.md（v4）。同一行里的场景文本和热词列表一起改；其余字段、录音清单和音频照旧，引用起点版本的产物
 - `context_correction_synth_zh@implicit-v1-20261117-final-v4-20261127`：context_correction_synth_zh@implicit-v1-20261117 的训练文本终版 v4：在 context_correction_synth_zh@implicit-v1-20261117 上补做数字写成阿拉伯数字（规则 9，zh-num-v1）180 条，value 150 处、time 26 处、date 10 处、decimal 6 处、digits 2 处，按 audio-data-contract docs/reference/training-text.md（v4）。同一行里的场景文本、热词列表和上下文纠偏标签一起改；其余字段、录音清单和音频照旧，引用起点版本的产物
@@ -1855,7 +1918,7 @@ Emilia 中文野外语音（已清洗）
 | [fleurs_zh@hf-70bb2e84b976](../../catalog/multilingual_asr_sources.yaml#L1) | 3.1 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/fleurs_zh/` |
 | [fleurs_zh@icefall-20260908](../../catalog/icefall_runtime.yaml#L1907) | 14.1 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/fleurs_zh/` |
 | [fleurs_zh@legacy](../../catalog/legacy_multilingual.yaml#L2344) | 14.1 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/fleurs_zh/` |
-| [fleurs_zh@legacy-20260804-final-v4-20261127](../../catalog/text_final_v4.yaml#L6101) | 14.1 | 已登记 | 没有 |
+| [fleurs_zh@legacy-20260804-final-v4-20261127](../../catalog/text_final_v4.yaml#L6115) | 14.1 | 已登记 | 没有 |
 
 - `fleurs_zh@hf-70bb2e84b976`：Google FLEURS 的 cmn_hans_cn 子集（音频归档和 TSV 转写），只下载了 test，与 fleurs_pt 同一修订
 - `fleurs_zh@legacy-20260804-final-v4-20261127`：fleurs_zh@legacy-20260804 的训练文本终版 v4：在 fleurs_zh@legacy-20260804-final-v3-20261124 上补做数字写成阿拉伯数字（规则 9，zh-num-v1）80 条，value 70 处、date 14 处、percent 8 处，按 audio-data-contract docs/reference/training-text.md（v4）。同一行里的场景文本和热词列表一起改；其余字段、录音清单和音频照旧，引用起点版本的产物
@@ -1963,11 +2026,11 @@ GRPO 热词挖掘候选（未背过的中文热词提示，含近音易混词）
 | [magicdata@hotwords-v1-20261102](../../catalog/hotwords_v1_20261102.yaml#L128) | 466.6 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/magicdata/` |
 | [magicdata@icefall-20260908](../../catalog/icefall_runtime.yaml#L1361) | 754.7 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/magicdata/` |
 | [magicdata@legacy-20260804](../../catalog/icefall_base.yaml#L1019) | 754.7 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/magicdata/` |
-| [magicdata@legacy-20260804-final-v4-20261127](../../catalog/text_final_v4.yaml#L5888) | 754.7 | 已登记 | 没有 |
+| [magicdata@legacy-20260804-final-v4-20261127](../../catalog/text_final_v4.yaml#L5902) | 754.7 | 已登记 | 没有 |
 | [magicdata@punc-written-v1-20261102](../../catalog/zh_punc_written_v1_gaps.yaml#L2) | 711.9 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/magicdata/` |
 | [magicdata_hotwords@hotwords-v1-20260805](../../catalog/local_lhotse_derived.yaml#L176) | 711.9 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/magicdata_hotwords/` |
 | [magicdata@legacy-20260804](../../catalog/icefall_base.yaml#L1019) | 747.0 | [参考表](https://ccnuebbmik1f.feishu.cn/wiki/CEXFwEjPoi2bIukVjk9c5FdOn12?sheet=3d4d23) | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/magicdata/` |
-| [magicdata@legacy-20260804-final-v4-20261127](../../catalog/text_final_v4.yaml#L5888) | 747.0 | [参考表](https://ccnuebbmik1f.feishu.cn/wiki/CEXFwEjPoi2bIukVjk9c5FdOn12?sheet=3d4d23) | 没有 |
+| [magicdata@legacy-20260804-final-v4-20261127](../../catalog/text_final_v4.yaml#L5902) | 747.0 | [参考表](https://ccnuebbmik1f.feishu.cn/wiki/CEXFwEjPoi2bIukVjk9c5FdOn12?sheet=3d4d23) | 没有 |
 
 - `magicdata@alignment-v1-20261008`：magicdata@icefall-20260908 train 全部 573478 句的词级强制对齐（2026-10-08，Qwen3-ForcedAligner-0.6B，amphiondata main 6daabaf）。custom.alignment 含 status（aligned 402005 句 / needs_review 171473 句，后者有零时长或越界的词）、items（每个字或词的文本和起止秒，从该句开头算起）、issues、time_reference、unit、audio_duration。文本是对齐时所用的原标注文本；录音沿用 magicdata@clean-dual-qwen-moss-v1-20261008 的 train 录音，不复制音频。脚本 scripts/label_registration/register_alignments.py
 - `magicdata@clean-dual-qwen-moss-v1-20261008`：magicdata@icefall-20260908 的 train 监督片段，经 Qwen3-ASR-1.7B 与 MOSS-Transcribe-Diarize 双引擎一致性清洗；逐条写入 custom.clean（pass、reason、action、engine_status），不删除记录，读取时按 require_clean_pass 过滤。音频沿用源版本，不复制。规则 consensus-v6 / wenetspeech-faithful-v5：pass 572637、reject 841。少于 2 个字的 too_short 共 241 条按规则不经引擎直接 pass。用于合成时建议在 pass 之外再要求：两引擎均有效、MOSS 只输出 1 个说话人、action 不是 review_consensus；too_short 另要求两引擎规范化后与原文完全一致。按此筛选保留 525329 条、644.54 小时（too_short 通过 136/241）
@@ -2058,8 +2121,8 @@ GRPO 热词挖掘候选（未背过的中文热词提示，含近音易混词）
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [magicdata_ramc@alignment-v1-20261008](../../catalog/zh_source_alignment.yaml#L197) | 125.5 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/magicdata_ramc/` |
-| [magicdata_ramc@allspk-asr-v1-20261103-final-v4-20261127](../../catalog/text_final_v4.yaml#L4041) | — | 未登记 | 没有 |
-| [magicdata_ramc@allspk-ts-v1-20261104-final-v4-20261127](../../catalog/text_final_v4.yaml#L4275) | — | 未登记 | 没有 |
+| [magicdata_ramc@allspk-asr-v1-20261103-final-v4-20261127](../../catalog/text_final_v4.yaml#L4055) | — | 未登记 | 没有 |
+| [magicdata_ramc@allspk-ts-v1-20261104-final-v4-20261127](../../catalog/text_final_v4.yaml#L4289) | — | 未登记 | 没有 |
 | [magicdata_ramc@asr-20261014](../../catalog/amphionasr_v4.yaml#L3159) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/magicdata_ramc/` |
 | [magicdata_ramc@asr-20261014-ctxclean-20261110](../../catalog/context_correction_clean_zh.yaml#L747) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/magicdata_ramc/` |
 | [magicdata_ramc@clean-dual-pass-20261027](../../catalog/magicdata_ramc_clean_pass.yaml#L1) | 125.0 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/magicdata_ramc/` |
@@ -2074,11 +2137,11 @@ GRPO 热词挖掘候选（未背过的中文热词提示，含近音易混词）
 | [magicdata_ramc@punc-written-v1-20261029](../../catalog/zh_punc_written_v1.yaml#L213) | 125.5 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/magicdata_ramc/` |
 | [magicdata_ramc@speaker-identity-v1-20261028](../../catalog/ramc_speaker_identity.yaml#L2) | 125.0 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/magicdata_ramc/` |
 | [magicdata_ramc@teacher-calibration-v1-20261009](../../catalog/diarization_raw_teacher-calibration.yaml#L2) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/magicdata_ramc/` |
-| [magicdata_ramc@train-punc-v1-20261102-final-v4-20261127](../../catalog/text_final_v4.yaml#L3955) | 125.5 | 已登记 | 没有 |
+| [magicdata_ramc@train-punc-v1-20261102-final-v4-20261127](../../catalog/text_final_v4.yaml#L3969) | 125.5 | 已登记 | 没有 |
 | [magicdata_ramc@turn-taking-20261014](../../catalog/amphionasr_v4.yaml#L2886) | 403.5 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/magicdata_ramc/` |
 | [magicdata_ramc@turn-taking-20261014-ctxclean-20261110](../../catalog/context_correction_clean_zh.yaml#L950) | 403.5 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/magicdata_ramc/` |
 | [magicdata_ramc@turn-taking-20261014-utts](../../catalog/ts_window_utts.yaml#L341) | 41.5 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/magicdata_ramc/` |
-| [magicdata_ramc@turn-taking-20261014-utts-punc-20261102-final-v4-20261127](../../catalog/text_final_v4.yaml#L3306) | 337.1 | 已登记 | 没有 |
+| [magicdata_ramc@turn-taking-20261014-utts-punc-20261102-final-v4-20261127](../../catalog/text_final_v4.yaml#L3320) | 337.1 | 已登记 | 没有 |
 
 - `magicdata_ramc@alignment-v1-20261008`：magicdata_ramc@icefall-20260908 train 全部 168464 句的词级强制对齐（2026-10-08，Qwen3-ForcedAligner-0.6B，amphiondata main 6daabaf）。custom.alignment 含 status（aligned 109797 句 / needs_review 58667 句，后者有零时长或越界的词）、items（每个字或词的文本和起止秒，从该句开头算起）、issues、time_reference、unit、audio_duration。文本是对齐时所用的原标注文本；录音沿用 magicdata_ramc@clean-dual-qwen-moss-v1-20261008 的 train 录音，不复制音频。脚本 scripts/label_registration/register_alignments.py
 - `magicdata_ramc@allspk-asr-v1-20261103-final-v4-20261127`：magicdata_ramc@allspk-asr-v1-20261103 的训练文本终版 v4：在 magicdata_ramc@allspk-asr-v1-20261103-final-v2-20261123 上补做数字写成阿拉伯数字（规则 9，zh-num-v1）1,887 条，value 2,432 处、digits 739 处、date 647 处、latin 409 处、time 217 处、percent 73 处、decimal 45 处，按 audio-data-contract docs/reference/training-text.md（v4）。同一行里的场景文本跟着 target 改，热词表的词各自转换（原样出现在 target 里的不动）；其余字段、录音清单和音频照旧，引用起点版本的产物
@@ -2530,7 +2593,7 @@ MagicData-RAMC 对话切窗的按人转写数据
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [police_asr_unified@icefall-20260908](../../catalog/police_asr_unified.yaml#L278) | 805.6 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/police_asr_unified/` |
-| [police_asr_unified@train-punc-v1-20261102-final-v4-20261127](../../catalog/text_final_v4.yaml#L3644) | — | 未登记 | 没有 |
+| [police_asr_unified@train-punc-v1-20261102-final-v4-20261127](../../catalog/text_final_v4.yaml#L3658) | — | 未登记 | 没有 |
 | [police_asr_unified@v1-20261009](../../catalog/police_asr_unified.yaml#L1) | 805.6 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/police_asr_unified/` |
 
 - `police_asr_unified@icefall-20260908`：Icefall consumption view of the V1-V6 merged release; the train/dev/test manifests, splits and text are those of v1-20261009.
@@ -2628,7 +2691,7 @@ MagicData-RAMC 对话切窗的按人转写数据
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
-| [police_text_gaps_train@v2-20261123-final-v4-20261127](../../catalog/text_final_v4.yaml#L6657) | 29.6 | 已登记 | 没有 |
+| [police_text_gaps_train@v2-20261123-final-v4-20261127](../../catalog/text_final_v4.yaml#L6671) | 29.6 | 已登记 | 没有 |
 
 - `police_text_gaps_train@v2-20261123-final-v4-20261127`：police_text_gaps_train@v2-20261123 的训练文本终版 v4：在 police_text_gaps_train@v2-20261123 上补做数字写成阿拉伯数字（规则 9，zh-num-v1）3,624 条，value 3,811 处、digits 500 处、time 51 处，按 audio-data-contract docs/reference/training-text.md（v4）。同一行里的场景文本和热词列表一起改；其余字段、录音清单和音频照旧，引用起点版本的产物
 - 含派生版本（与源数据可能重叠）
@@ -2642,7 +2705,7 @@ V6 留在测试集的 5 条指令的训练语音
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
-| [police_v6_test_instr_train@v1-20261123-final-v4-20261127](../../catalog/text_final_v4.yaml#L6814) | 18.1 | 已登记 | 没有 |
+| [police_v6_test_instr_train@v1-20261123-final-v4-20261127](../../catalog/text_final_v4.yaml#L6828) | 18.1 | 已登记 | 没有 |
 
 - `police_v6_test_instr_train@v1-20261123-final-v4-20261127`：police_v6_test_instr_train@v1-20261123 的训练文本终版 v4：在 police_v6_test_instr_train@v1-20261123 上补做数字写成阿拉伯数字（规则 9，zh-num-v1）2,017 条，value 2,017 处，按 audio-data-contract docs/reference/training-text.md（v4）。同一行里的场景文本和热词列表一起改；其余字段、录音清单和音频照旧，引用起点版本的产物
 - 含派生版本（与源数据可能重叠）
@@ -2734,13 +2797,18 @@ RealMAN 远场中文转写训练数据
 
 中文多人自然对话，多声道人工精标（SmoothConv）
 
-语言：zh · 任务：语音识别、带说话人标注的语音识别、说话人分段与归属
+语言：zh · 任务：语音识别、语音情感识别、带说话人标注的语音识别、说话人分段与归属
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [smoothconv@hf-cd74b4fca285](../../catalog/smoothconv.yaml#L1) | 100.5 | 已登记 | 没有 |
+| [smoothconv@s2-labels-20261216](../../catalog/smoothconv.yaml#L105) | 41.9 | 已登记 | 没有 |
+| [smoothconv@s2-nv-pairs-20261216](../../catalog/smoothconv.yaml#L240) | 9.5 | 已登记 | 没有 |
 
 - `smoothconv@hf-cd74b4fca285`：西工大 ASLP 与 QualiaLabs 2026-06 开源的中文全双工多人自然对话，2,503 段、100.5 小时（每段 60–635 秒），辅导课和闲聊两类场景。 每段一个 48 kHz 多声道 WAV（2–4 声道，每位说话人一个声道）和一个同名 JSON：instances 里每条带声道号、起止时间（毫秒级）、 说话人编号、轮次状态（complete、incomplete、backchannel、wait）、性别、年龄段、情感、笑声咳嗽等事件，以及人工转写； 有约两成条目缺轮次标签。共 130,077 个标注段、125.7 小时（重叠部分按每人分别计时）。可用于说话人日志、带说话人转写、 轮次判断和全双工对话建模。同源的 2,000 小时 LLM 辅助标注版见 duplexconv，ASLP-lab/FastTurn-Testset 也取自本数据， 用本数据做评测时要排除这两者中的重叠录音。CC BY-NC 4.0，仅限学术研究
+- `smoothconv@s2-labels-20261216`：AmphionLive 下一代 S2 需求单第 5 项（Flow AF-795、AF-894）：把 SmoothConv 的人工标注整理成“片段 + 情绪 / 事件标签 + 说话人”。每条记录是一个标注段：说话人所在声道（ref.channel，从 0 数） 在该段起止时间内的音频；labels 带情感（原样，emotion4 映射中性、高兴、生气、悲伤，其余为 null）、事件（笑、清嗓、叹气、咳嗽、喊、打哈欠、哭、耳语、喷嚏、打嗝、尖叫）、说话人（会话号:说话人， 只在本会话内有意义）、性别、年龄段、轮次，metadata 带人工转写。只收有说话人标签、0.3–30 秒、有已知情感或至少一个上述事件的段。 排除录音（按会话，同一录音的所有切段一起去掉）：FastTurn-Testset 的 key 就是 SmoothConv 标注段 id，命中 260 个会话；DuplexConv 文件名里没有会话号，按转写比对，同一 DuplexConv 文件里 出现 ≥2 句本段的长句（规范化后 ≥8 字），或有一句 ≥15 字的句子只出现在一个 DuplexConv 文件里，算同一录音，命中 27 个会话；合计 283 个会话、685 段（全部 2,503 段）。 FastTurn 里另有 6,452 条不在 SmoothConv（长句也对不上），与本版本无关。 留出按会话（种子哈希顺序取到 10% 记录）：train 63035 条 / 37.637 h / 1043 个会话，holdout 7008 条 / 4.269 h / 122 个会话。 训练里情感：中性 46423、高兴 6322、生气 993、悲伤 684；事件：笑 5340、清嗓 1154、叹气 979、咳嗽 572。 留出没有声明全局 provenance.holdout，只供 S2 选模和报告。仅研究用途：CC BY-NC 4.0 不得商用，用它训练的权重也只作研究
+- `smoothconv@s2-nv-pairs-20261216`：AmphionLive 下一代 S2 需求单第 6 项（Flow AF-795、AF-894）：人工核实的笑声、咳嗽、叹气正例，每条配一个同源、同说话条件的负例，给 G5 和副语言训练用。仅研究用途（CC BY-NC 4.0）。 取自 smoothconv@s2-labels-20261216（人工标注，已排除与 FastTurn、DuplexConv 同源的会话）：正例是 labels.events 含笑、咳嗽或叹气的段；负例是同一会话、同一说话人（同一声道）里没有任何事件、 时长最接近的段，每个负例只用一次，按时长从长到短配。找不到负例的正例不收（数目见 report.json）。划分沿用上游（按会话留出）。labels.nv 是三个标记，labels.nv_in_speech 表示正例里同时有说话（边说边笑）， labels.pair_id 把正负例连起来，labels.role 标正 / 负。 train 6507 对（笑 5086、咳嗽 541、叹气 933，边说边笑等 4119），holdout 628 对（笑 498、咳嗽 41、叹气 91）；正负例平均时长差 0.569 / 0.846 秒
+- 含派生版本（与源数据可能重叠）
 
 ### speechio
 
@@ -2831,7 +2899,7 @@ TAL 中文语音识别数据
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [threed_speaker_zh_far_asr@punc-written-v1-20261102](../../catalog/zh_punc_written_v1_gaps.yaml#L194) | 71.2 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/threed_speaker_zh_far_asr/` |
-| [threed_speaker_zh_far_asr@train-punc-v1-20261102-final-v4-20261127](../../catalog/text_final_v4.yaml#L3885) | — | 未登记 | 没有 |
+| [threed_speaker_zh_far_asr@train-punc-v1-20261102-final-v4-20261127](../../catalog/text_final_v4.yaml#L3899) | — | 未登记 | 没有 |
 | [threed_speaker_zh_far_asr@zh-far-replay-clean-v1-20261010](../../catalog/zh_farfield.yaml#L501) | 71.2 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/threed_speaker_zh_far_asr/` |
 | [threed_speaker_zh_far_asr@zh-far-replay-v1-20261009](../../catalog/zh_farfield.yaml#L463) | 75.5 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/zh_far_replay/` |
 
@@ -2930,6 +2998,21 @@ TAL 中文语音识别数据
 | [tsasr_cross_speaker_diag@v1-20261116](../../catalog/tsasr_cross_speaker_diag.yaml#L2) | — | 未登记 | 没有 |
 
 - `tsasr_cross_speaker_diag@v1-20261116`：AmphionASR 目标说话人识别"目标人不在场时输出在场别人的话"的诊断包（2026-11-16），交给模型侧复现。取 AISHELL-4 测试集（Hugging Face argmaxinc/aishell-4）13 场会议远场第 0 通道，按 speaker-enroll 服务回放时实际发出的请求切段，并配干净的 5 秒注册音频。12 场留出会议里，不在场请求 8,787 次中有 335 次（3.8%）有输出；202 条 case 的输出和在场另一人的框相同，其中 198 条两人同性别。case 分四类：absent_dup 202、absent_other 166、overlap_dup 65、control 180。来自测试会议，只用于诊断和评测，不进训练。按原路径登记，文件不搬。AISHELL-4 许可 CC BY-SA 4.0
+
+### vcb_bench
+
+VCB-Bench 常识题：中文真人事实问答
+
+语言：zh · 任务：spoken_qa
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [vcb_bench@gk-20261216](../../catalog/vcb_bench.yaml#L65) | 1.5 | 已登记 | 没有 |
+| [vcb_bench@hf-c0a083c3](../../catalog/vcb_bench.yaml#L1) | — | 未登记 | 没有 |
+
+- `vcb_bench@gk-20261216`：AmphionLive 下一代 S2 的 G7 中文真人事实问答（Flow AF-795、AF-894，需求单第 7 项）。1041 道题，真人朗读，target 是参考答案（短答案，判分要做同义和格式归一）； labels.question_text 是题面文字，labels.subject 是学科。记录直接指向发布包里的题目音频
+- `vcb_bench@hf-c0a083c3`：VCB-Bench（腾讯，arXiv 2510.11098）是全部用真人语音录制的中文语音对话评测。这里只下载了常识（general_knowledge）子集：题目音频、题面文字和简短的参考答案， 覆盖数学、地理、政治、化学、生物、法律、物理、历史、医学、经济、体育、文化
+- 含派生版本（与源数据可能重叠）
 
 ### vitw_zh_far_asr
 
@@ -3525,7 +3608,7 @@ A 线英文合成对话（Emilia2 短句拼接）
 |---|---:|---|---|
 | [dialog_synth_en@v1-20261129](../../catalog/aline_turn_taking_v1.yaml#L112) | — | 未登记 | 没有 |
 | [emilia2_short@short-20261014](../../catalog/amphionasr_v4.yaml#L2458) | 5,102.9 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/emilia2_short/` |
-| [emilia2_short@short-lance-20261023-final-v4-20261127](../../catalog/text_final_v4.yaml#L3541) | 5,096.7 | 已登记 | 没有 |
+| [emilia2_short@short-lance-20261023-final-v4-20261127](../../catalog/text_final_v4.yaml#L3555) | 5,096.7 | 已登记 | 没有 |
 
 - `dialog_synth_en@v1-20261129`：用 emilia2_short final-v4 train_en 的真实单人短句拼成的英文多人对话，每段 2 或 3 个说话人（3 人概率 0.3），只配不同录音的说话人。S1 先说整句直到开场时长 U(3,25) s，之后每轮 1–2 句、同一人不连说，直到 U(30,60) s；每人音量 U(-6,0) dB，句间 U(0.15,0.8) s，底噪 -45 dB。每个说话人的句子不放回抽取。目标是各句 final-v4 文本按时间顺序用空格连接（不改写）。由 open-audio-llm-45 渲染，数据侧登记
 - `emilia2_short@short-20261014`：Emilia2 已抽出的 m4a-128k short。每条短音频是一条普通转写，只保留语言标签为纯中文或纯英文、时长 0.5～30 秒的片段。不使用 m4a-64k 和 asmr
@@ -3653,7 +3736,7 @@ A 线英文合成对话（Emilia2 短句拼接）
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [hard_hw_sft@hard-20261014](../../catalog/amphionasr_v4.yaml#L2601) | 109.4 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/hard_hw_sft/` |
-| [hard_hw_sft@hard-20261014-final-v4-20261127](../../catalog/text_final_v4.yaml#L4728) | 109.4 | 已登记 | 没有 |
+| [hard_hw_sft@hard-20261014-final-v4-20261127](../../catalog/text_final_v4.yaml#L4742) | 109.4 | 已登记 | 没有 |
 
 - `hard_hw_sft@hard-20261014`：热词难例 ShareGPT。每条系统提示都带 Hotwords。音频指向已注册源文件
 - `hard_hw_sft@hard-20261014-final-v4-20261127`：hard_hw_sft@hard-20261014 的训练文本终版 v4：在 hard_hw_sft@hard-20261014-final-v2-20261123 上补做数字写成阿拉伯数字（规则 9，zh-num-v1）1,608 条，value 574 处、date 260 处、digits 128 处、time 38 处、decimal 26 处、percent 24 处；其中 764 条只改了热词（热词表里不在 target 中的词各自按规则 9 转换），按 audio-data-contract docs/reference/training-text.md（v4）。同一行里的场景文本跟着 target 改，热词表的词各自转换（原样出现在 target 里的不动）；其余字段、录音清单和音频照旧，引用起点版本的产物
@@ -3668,17 +3751,17 @@ A 线英文合成对话（Emilia2 短句拼接）
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
-| [hotword_bench@ar-v1-20261127](../../catalog/hotword_bench.yaml#L1570) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/hotword_bench/` |
-| [hotword_bench@es-v1-20261111](../../catalog/hotword_bench.yaml#L1284) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/hotword_bench/` |
-| [hotword_bench@id-v2-20261211](../../catalog/hotword_bench.yaml#L2656) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/hotword_bench/` |
-| [hotword_bench@ja-v2-20261211](../../catalog/hotword_bench.yaml#L2390) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/hotword_bench/` |
-| [hotword_bench@ko-v1-20261203](../../catalog/hotword_bench.yaml#L1967) | — | 未登记 | 没有 |
-| [hotword_bench@pt-v1-20261117](../../catalog/hotword_bench.yaml#L1428) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/hotword_bench/` |
-| [hotword_bench@ru-v2-20261211](../../catalog/hotword_bench.yaml#L2523) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/hotword_bench/` |
-| [hotword_bench@th-v1-20261203](../../catalog/hotword_bench.yaml#L2260) | — | 未登记 | 没有 |
+| [hotword_bench@ar-v1-20261127](../../catalog/hotword_bench.yaml#L1639) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/hotword_bench/` |
+| [hotword_bench@es-v1-20261111](../../catalog/hotword_bench.yaml#L1353) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/hotword_bench/` |
+| [hotword_bench@id-v2-20261211](../../catalog/hotword_bench.yaml#L2725) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/hotword_bench/` |
+| [hotword_bench@ja-v2-20261211](../../catalog/hotword_bench.yaml#L2459) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/hotword_bench/` |
+| [hotword_bench@ko-v1-20261203](../../catalog/hotword_bench.yaml#L2036) | — | 未登记 | 没有 |
+| [hotword_bench@pt-v1-20261117](../../catalog/hotword_bench.yaml#L1497) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/hotword_bench/` |
+| [hotword_bench@ru-v2-20261211](../../catalog/hotword_bench.yaml#L2592) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/hotword_bench/` |
+| [hotword_bench@th-v1-20261203](../../catalog/hotword_bench.yaml#L2329) | — | 未登记 | 没有 |
 | [hotword_bench@v1-20261018](../../catalog/hotword_bench.yaml#L1) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/hotword_bench/` |
-| [hotword_bench@v2-20261019](../../catalog/hotword_bench.yaml#L386) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/hotword_bench/` |
-| [hotword_bench@v3-20261020](../../catalog/hotword_bench.yaml#L774) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/hotword_bench/` |
+| [hotword_bench@v2-20261019](../../catalog/hotword_bench.yaml#L409) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/hotword_bench/` |
+| [hotword_bench@v3-20261020](../../catalog/hotword_bench.yaml#L820) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/hotword_bench/` |
 
 - `hotword_bench@ar-v1-20261127`：阿拉伯语热词评测集，与西语 es-v1-20261111、葡语 pt-v1-20261117 同一做法（对应中英 v3-20261020 的 cv_zh / cv_en），只用于评测，不进训练。三个阿拉伯语测试集（Common Voice 24.0 ar、FLEURS ar_eg、MGB-2 广播）里含热词的句子，热词由 Qwen3.8-27B 抽取 + 复核 （label_hotwords.py，与西语、葡语同设置；原始标注 ts_asr_hotwords/versions/ar-v1-20261127/hotword-labels.jsonl）。每条记录存好固定的热词列表（metadata.bias_lists，已打乱顺序），评测器另跑不给列表的 none 条件：gold；k50 = 正确词 + 每个正确词最多 3 个近音词 + 同 split 正确词池随机词，补到 50 个；k50_no_gold 为同一批干扰词去掉正确词再补满。近音词是在 20,185 个阿拉伯语热词（测试集正确词 + MGB-2 train 与 CV 24.0 ar train 转写的热词标注）里按阿拉伯语读音键（强调音与普通音、ث/س、ذ/ز、ح/ه、ق/ك、غ/خ、ع/ا 等归为一类）的编辑距离检索出的真实词（检索只用 CPU）；只差元音符号或 hamza 写法的词算同一个词，不当近音词。原始候选见 source/ar-v1-20261127/mined/confusables.jsonl。生成脚本 scripts/hotword_bench/build_ar.py，配方 recipe-ar-v1.yaml
 - `hotword_bench@es-v1-20261111`：西语热词评测集，对应中英 v3-20261020 的 cv_zh / cv_en，只用于评测，不进训练。三个西语测试集（Common Voice es、FLEURS es、MLS es）里含热词的句子，热词沿用已有标注（ts_asr_hotwords@es-v1-20261111 hotword-labels.jsonl，Qwen3.8-27B 抽取 + 复核）。每条记录存好固定的热词列表（metadata.bias_lists，已打乱顺序），评测器另跑不给列表的 none 条件：gold；k50 = 正确词 + 每个正确词最多 3 个近音词 + 同 split 正确词池随机词，补到 50 个；k50_no_gold 为同一批干扰词去掉正确词再补满。近音词是在 119,323 个西语热词（测试集正确词 + 西语训练集热词标注）里按西语读音键的编辑距离检索出的真实词（只用 CPU，不经 LLM），原始候选见 source/es-v1-20261111/mined/confusables.jsonl。生成脚本 scripts/hotword_bench/build_es.py，配方 recipe-es-v1.yaml
@@ -3713,7 +3796,7 @@ A 线英文合成对话（Emilia2 短句拼接）
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
-| [hw_sft@hw-20261014-final-v4-20261127](../../catalog/text_final_v4.yaml#L4617) | 2,636.5 | 已登记 | 没有 |
+| [hw_sft@hw-20261014-final-v4-20261127](../../catalog/text_final_v4.yaml#L4631) | 2,636.5 | 已登记 | 没有 |
 
 - `hw_sft@hw-20261014-final-v4-20261127`：hw_sft@hw-20261014 的训练文本终版 v4：在 hw_sft@hw-20261014-final-v2-20261123 上补做数字写成阿拉伯数字（规则 9，zh-num-v1）201,575 条，value 46,107 处、date 11,989 处、time 10,219 处、digits 10,101 处、percent 5,740 处、decimal 4,109 处、latin 6 处；其中 128,408 条只改了热词（热词表里不在 target 中的词各自按规则 9 转换），按 audio-data-contract docs/reference/training-text.md（v4）。同一行里的场景文本跟着 target 改，热词表的词各自转换（原样出现在 target 里的不动）；其余字段、录音清单和音频照旧，引用起点版本的产物
 - 含派生版本（与源数据可能重叠）
@@ -4045,6 +4128,18 @@ Open ASR 榜公开测试集的 HF 快照
 - `talcs@clean-dual-qwen-moss-v1-20261009`：talcs@icefall-20260908 的 train 监督片段，经 Qwen3-ASR-1.7B 与 MOSS-Transcribe-Diarize 双引擎一致性清洗（与 2026-10-08 的 primewords、aishell3、aidatatang、magicdata、magicdata_ramc 同一流程）；逐条写入 custom.clean（pass、reason、action、engine_status、两引擎各自和互相的 CER、MOSS 说话人段），不删除记录，读取时按 require_clean_pass 过滤。音频沿用源版本，不复制。规则 consensus-v6 / wenetspeech-faithful-v5：350000 条中 pass 347533、reject 2467。少于 2 个字的 too_short 共 541 条按规则不经引擎直接 pass。restore_disfluency 改写了 2039 条的 text（原文留在 custom.original_text）；无标点清单另把 8281 条的标点和撇号去掉。引擎原始结果和复核清单在 evidence/。脚本 scripts/zh_source_clean/register_clean_dual.py
 - `talcs@punc-written-v1-20261029`：talcs@icefall-20260908 训练集原标注加书面化标点（GB/T 15834，逗号从紧）：微调后的 Qwen3-4B（Qwen3.8-27B 的 9.6 万条输出蒸馏）以 Qwen3-ASR-1.7B 听音频得到的带标点转写作语气提示，只往原标注里插标点。模型改动了原文的条目，把模型输出的标点按字对齐搬回原标注；每条以 。？！ 结尾；原标注的字、空格（首尾除外）和大小写不变。没有汉字的条目（英文句子、拼读字母）和标注为空的条目原样保留。文件与源 supervisions 条数、顺序相同，只换 text。试点 200 条人工参照上：WenetSpeech markF1 92.4、其他来源 88.9（老师 93.2 / 88.2，原 FireRedPunc 79.8）
 - 含派生版本（与源数据可能重叠）
+
+### task43_train_exclusions
+
+—
+
+语言：ar、en、und、zh · 任务：语音识别、noise、目标说话人语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [task43_train_exclusions@round8-20261216](../../catalog/task43_train_exclusions.yaml#L1) | — | 未登记 | 没有 |
+
+- `task43_train_exclusions@round8-20261216`：核对整窗转写、声纹、方言来源和声音类别。仅为候选名单占位，核对后将名单登记到各自的源版本。原记录和正在训练的配置保持不变
 
 ### ts_asr_benchmark
 
@@ -4702,7 +4797,7 @@ Open ASR 榜公开测试集的 HF 快照
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [ts_scene_pool@alt-twins-20261024](../../catalog/ts_scene_pool.yaml#L1307) | 316.4 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_scene_pool/` |
-| [ts_scene_pool@alt-twins-20261024-punchw-20261102-final-v4-20261127](../../catalog/text_final_v4.yaml#L4946) | 316.4 | 已登记 | 没有 |
+| [ts_scene_pool@alt-twins-20261024-punchw-20261102-final-v4-20261127](../../catalog/text_final_v4.yaml#L4960) | 316.4 | 已登记 | 没有 |
 | [ts_scene_pool@alt-twins-20261024-punchw2-20261102-final-v1-20261120](../../catalog/text_final_v1.yaml#L5506) | 148.3 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_scene_pool/` |
 | [ts_scene_pool@ar-1spk-v1-20261129](../../catalog/ts_scene_pool_ar.yaml#L984) | 45.1 | 已登记 | 没有 |
 | [ts_scene_pool@ar-alt-twins-20261129](../../catalog/ts_scene_pool_ar.yaml#L204) | 35.3 | 已登记 | 没有 |
@@ -4759,7 +4854,7 @@ Open ASR 榜公开测试集的 HF 快照
 | [ts_scene_pool@es-solo-20261109-punchw-20261109-final-v1-20261120](../../catalog/text_final_v1_es.yaml#L1118) | 25.8 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_scene_pool/` |
 | [ts_scene_pool@es-v1-20261108](../../catalog/es_train_v1.yaml#L170) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_scene_pool/` |
 | [ts_scene_pool@handover-20261021](../../catalog/ts_scene_pool.yaml#L554) | 62.9 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_scene_pool/` |
-| [ts_scene_pool@handover-20261021-punchw-20261102-final-v4-20261127](../../catalog/text_final_v4.yaml#L5231) | 62.9 | 已登记 | 没有 |
+| [ts_scene_pool@handover-20261021-punchw-20261102-final-v4-20261127](../../catalog/text_final_v4.yaml#L5245) | 62.9 | 已登记 | 没有 |
 | [ts_scene_pool@handover-20261021-punchw2-20261102-final-v1-20261120](../../catalog/text_final_v1.yaml#L5909) | 18.0 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_scene_pool/` |
 | [ts_scene_pool@hard-20261016](../../catalog/ts_scene_pool.yaml#L86) | 81.7 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_scene_pool/` |
 | [ts_scene_pool@hard-20261016-punchw-20261102-final-v4-20261127](../../catalog/text_final_v4.yaml#L2464) | 81.7 | 已登记 | 没有 |
@@ -4801,16 +4896,16 @@ Open ASR 榜公开测试集的 HF 快照
 | [ts_scene_pool@magicdata-20261023](../../catalog/ts_scene_pool.yaml#L712) | 96.2 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_scene_pool/` |
 | [ts_scene_pool@magicdata-alt-20261023](../../catalog/ts_scene_pool.yaml#L1039) | 71.0 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_scene_pool/` |
 | [ts_scene_pool@magicdata-alt-twins-20261024](../../catalog/ts_scene_pool.yaml#L1481) | 71.5 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_scene_pool/` |
-| [ts_scene_pool@magicdata-alt-twins-20261024-punchw-20261102-final-v4-20261127](../../catalog/text_final_v4.yaml#L5465) | 71.5 | 已登记 | 没有 |
+| [ts_scene_pool@magicdata-alt-twins-20261024-punchw-20261102-final-v4-20261127](../../catalog/text_final_v4.yaml#L5479) | 71.5 | 已登记 | 没有 |
 | [ts_scene_pool@magicdata-handover-20261023](../../catalog/ts_scene_pool.yaml#L1096) | 48.6 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_scene_pool/` |
-| [ts_scene_pool@magicdata-handover-20261023-punchw-20261102-final-v4-20261127](../../catalog/text_final_v4.yaml#L5668) | 48.6 | 已登记 | 没有 |
+| [ts_scene_pool@magicdata-handover-20261023-punchw-20261102-final-v4-20261127](../../catalog/text_final_v4.yaml#L5682) | 48.6 | 已登记 | 没有 |
 | [ts_scene_pool@magicdata-hard-20261023](../../catalog/ts_scene_pool.yaml#L1237) | 47.8 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_scene_pool/` |
-| [ts_scene_pool@magicdata-hard-20261023-punchw-20261102-final-v4-20261127](../../catalog/text_final_v4.yaml#L5567) | 47.8 | 已登记 | 没有 |
+| [ts_scene_pool@magicdata-hard-20261023-punchw-20261102-final-v4-20261127](../../catalog/text_final_v4.yaml#L5581) | 47.8 | 已登记 | 没有 |
 | [ts_scene_pool@magicdata-hard-twins-20261026](../../catalog/ts_scene_pool.yaml#L1609) | 47.9 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_scene_pool/` |
 | [ts_scene_pool@magicdata-near-20261023](../../catalog/ts_scene_pool.yaml#L841) | 96.0 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_scene_pool/` |
-| [ts_scene_pool@magicdata-near-20261023-punchw-20261102-final-v4-20261127](../../catalog/text_final_v4.yaml#L5374) | 96.0 | 已登记 | 没有 |
+| [ts_scene_pool@magicdata-near-20261023-punchw-20261102-final-v4-20261127](../../catalog/text_final_v4.yaml#L5388) | 96.0 | 已登记 | 没有 |
 | [ts_scene_pool@multi-20261017](../../catalog/ts_scene_pool.yaml#L184) | 193.4 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_scene_pool/` |
-| [ts_scene_pool@multi-20261017-punchw-20261102-final-v4-20261127](../../catalog/text_final_v4.yaml#L4814) | 193.4 | 已登记 | 没有 |
+| [ts_scene_pool@multi-20261017-punchw-20261102-final-v4-20261127](../../catalog/text_final_v4.yaml#L4828) | 193.4 | 已登记 | 没有 |
 | [ts_scene_pool@multi-20261017-punchw2-20261102-final-v1-20261120](../../catalog/text_final_v1.yaml#L4635) | 59.2 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_scene_pool/` |
 | [ts_scene_pool@multi-20261018](../../catalog/ts_scene_pool.yaml#L283) | 386.2 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_scene_pool/` |
 | [ts_scene_pool@pt-1spk-v1-20261117](../../catalog/ts_scene_pool_pt.yaml#L582) | 48.1 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_scene_pool/` |
@@ -4853,7 +4948,7 @@ Open ASR 榜公开测试集的 HF 快照
 | [ts_scene_pool@ru-solo-20261203-punchw-20261203](../../catalog/ts_scene_pool_ru.yaml#L576) | 20.1 | 已登记 | 没有 |
 | [ts_scene_pool@solo-20261019](../../catalog/ts_scene_pool.yaml#L369) | 97.2 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_scene_pool/` |
 | [ts_scene_pool@solo-20261020](../../catalog/ts_scene_pool.yaml#L455) | 97.2 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_scene_pool/` |
-| [ts_scene_pool@solo-20261020-punchw-20261102-final-v4-20261127](../../catalog/text_final_v4.yaml#L5089) | 97.2 | 已登记 | 没有 |
+| [ts_scene_pool@solo-20261020-punchw-20261102-final-v4-20261127](../../catalog/text_final_v4.yaml#L5103) | 97.2 | 已登记 | 没有 |
 | [ts_scene_pool@solo-20261020-punchw2-20261102-final-v1-20261120](../../catalog/text_final_v1.yaml#L5707) | 29.9 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_scene_pool/` |
 | [ts_scene_pool@th-1spk-v1-20261203](../../catalog/ts_scene_pool_th.yaml#L737) | 33.1 | 已登记 | 没有 |
 | [ts_scene_pool@th-alt-twins-20261203](../../catalog/ts_scene_pool_th.yaml#L149) | 35.6 | 已登记 | 没有 |
