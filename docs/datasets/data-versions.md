@@ -3567,6 +3567,18 @@ WenetSpeech L 中的 YouTube 部分
 
 - `basque_parliament@hf-46208b3001c5`：巴斯克大学 GTTS 组整理的巴斯克议会全会录音（Basque Parliament Speech Corpus 1.0，论文 doi:10.3390/app14051951）：2013–2022 年 全会发言切成 3–10 秒的段，共 759,192 段、约 1,462 小时，MP3。以西班牙语为主（train 1,018.6 h），巴斯克语 409.5 h， 两种语言夹着说的约 17 h；每段带语种标签（es / eu / bi）、说话人编号和 PRR（转写和音频的音素匹配率，作者用来筛可靠段）。 train 来自 2013–2021 年 725 场会议、189 位说话人，转写由议会会议记录对齐而来；train_clean 是其中 PRR ≥ 95 的子集（661,871 段、1,315.5 h， 只是 train.tsv 的子集，音频不另存）；dev、test 取自 2022 年 2 月，转写经人工核对。tar 里另有 445 段 MP3（train 441、dev 1、test 3）在 TSV 里没有记录，按 TSV 使用即可。 AmphionASR 只用西语：按 language 列取 es（必要时加 bi），巴斯克语不在支持语种里，和西语打在同一批 tar 里无法单独删除。CC0
 
+### codecfake_ucas
+
+CodecFake 中英文编解码器重合成训练集
+
+语言：en、zh · 任务：deepfake_detection
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [codecfake_ucas@zenodo-13838106](../../catalog/codecfake_ucas.yaml#L1) | 706.5 | 已登记 | 没有 |
+
+- `codecfake_ucas@zenodo-13838106`：CodecFake（UCAS）训练集，train_aishell3 为中文 AISHELL-3，train_vctk 为英文 VCTK。标签只取 label.zip 中的 label/train.txt。官方清单含 105,821 条原录音，每条对应 6 种编解码器的重合成结果，共 740,747 条。real 记为 bonafide，fake 记为 spoof。labels.generator 保留 F01–F06 编号或 bonafide，metadata.original_file 为对应的真人录音文件名。未下载开发集和测试集音频。与 speech_deepfake_bench 没有音频 SHA256 重合，但全部训练记录都与其 codecfake 划分同源。若要对该划分做源语句隔离的盲测，训练时必须排除本版本的两个划分。 AF-642 第四批：开发机直接从官方源下载（不经 COS 暂存目录），每个文件和发布方公布的校验值核对。许可原样为非商用（CC BY-NC-ND 4.0）；创始人 12-15 决定可入库并用于训练。 评测隔离：按语料原始语句编号（LibriTTS、VCTK、AISHELL-1/3、LJSpeech）和 speech_deepfake_bench 比对，源语句被评测集用到的记录登记为 bench-overlap-<划分> 名单（codecfake 740,747；dfadd 4,235；xmad-bench 5,509），记录仍留在 train，要报某个评测集的盲测成绩时用对应名单作 exclude_records
+
 ### cs_dialogue_meeting_sot
 
 CS-Dialogue 中英对话切窗的按人转写数据

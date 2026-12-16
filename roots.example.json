@@ -264,6 +264,7 @@
   "librisevoc": "/workspace/data/datasets/librisevoc",
   "wavefake": "/workspace/data/datasets/wavefake",
   "dfadd": "/workspace/data/datasets/dfadd",
+  "codecfake_ucas": "/workspace/data/datasets/codecfake_ucas",
   "asvspoof5": "/workspace/data/datasets/asvspoof5",
   "asvspoof2015": "/workspace/data/datasets/asvspoof2015",
   "add2023_track1_2": "/workspace/data/datasets/add2023_track1_2",

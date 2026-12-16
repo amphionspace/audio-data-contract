@@ -16,8 +16,11 @@ AF-642 入库的伪造语音检测训练数据：前三批由马浚杰从官方�
 | `add2023_track1_2@zenodo-12151404` | zh | 27,084 | 3,012 / 24,072 | 23.7 | CC BY-NC-ND 4.0（非商用） | 可（创始人 12-15 决定） |
 | `add2023_track3@zenodo-12179632` | zh | 22,397 | 3,200 / 19,197 | 34.9 | CC BY-NC-ND 4.0（非商用） | 可（创始人 12-15 决定）；7 类算法标签，类 6 是真人 |
 | `replaydf@hf-7e9b41244104` | en、de、fr、es、it、pl | 52,800 | 26,400 / 26,400 | 133.8 | CC BY-NC 4.0（非商用） | 可（创始人 12-15 决定） |
+| `codecfake_ucas@zenodo-13838106` | zh、en | 740,747 | 105,821 / 634,926 | 706.5 | CC BY-NC-ND 4.0（非商用、不得演绎） | 可。对 `codecfake` 做源语句隔离的盲测时排除整版 |
 
-CodecFake（UCAS）训练集下载完后另行登记。
+[CodecFake（UCAS）](../../catalog/codecfake_ucas.yaml) 只收 `label/train.txt` 列出的训练录音。`train_aishell3` 有 492,716 条中文，`train_vctk` 有 248,031 条英文。每条真人录音对应 F01–F06 六种重合成版本，`metadata.original_file` 指向原始文件名。未下载开发集和测试集音频。
+
+CodecFake 的中文真人录音为 44.1 kHz，英文真人录音为 48 kHz，重合成录音均为 16 或 24 kHz。模型可能只靠采样率或带宽差异判断真伪。比较鉴伪效果时要考虑这一风险。
 
 ## 和评测集的隔离
 
@@ -30,12 +33,13 @@ CodecFake（UCAS）训练集下载完后另行登记。
   | dfadd | 196,439 | — | — | — | — |
   | librisevoc | — | 92,407 | 18,487 | — | — |
   | add2023_track3 | 12,800 | — | — | — | 178 |
+  | codecfake_ucas | 740,747 | — | — | 4,235 | 5,509 |
 
-  评测集的 codecfake 划分用了几乎整个 VCTK 和大部分 AISHELL-3 作真人和重合成源，任何含这两个语料的训练集都会碰到，所以不建议整体排除；报 codecfake 成绩时注明“训练见过源语句”。SpoofRadar 的 librisevoc-test、dfadd 两项名单小，要报盲测成绩时用对应名单作 `exclude_records`。
+  做源语句隔离的盲测时，训练端须对每份训练数据应用对应划分的 `exclude_records` 名单。`codecfake_ucas` 与评测集的音频 SHA256 没有重合，但全部 105,821 条原录音都出现在 `codecfake` 的来源中。对该划分做盲测时，直接从训练配方中去掉 `codecfake_ucas` 的两个划分，其他训练数据仍须按表排除。若使用了同源记录，报告结果时须注明“训练见过源语句”。
 - ASVspoof 2019 LA 的真人也来自 VCTK，但文件名是匿名编号，没法按语句比对，和 codecfake 的重合情况未知。
 
 ## 许可要点
 
-- 非商用：ADD 2023 两个赛道、ReplayDF（以及将登记的 CodecFake）。创始人 12-15 决定可以入库并用于训练；用它们训出的权重能不能商用，许可没有明说，商用前另行确认。
+- ADD 2023 两个赛道、ReplayDF 和 CodecFake 均有非商用条款。创始人 12-15 决定可以入库并用于训练。用它们训出的权重能不能商用，许可没有明说，商用前另行确认。
 - SpeechFake：用 ChatTTS、EdgeTTS、Seed-VC（GPL-3.0）和 FireRedTTS（MPL-2.0）生成的部分，再分发数据时要遵守这些工具的许可。
 - FakeOrReal 的许可发布方未写明。创始人 12-16 决定可用于训练。

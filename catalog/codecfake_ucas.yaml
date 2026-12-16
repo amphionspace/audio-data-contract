@@ -1,0 +1,160 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: codecfake_ucas
+  version: zenodo-13838106
+  languages:
+  - zh
+  - en
+  tasks:
+  - deepfake_detection
+  aliases: []
+  artifacts:
+  - name: source
+    kind: source-directory
+    root_alias: codecfake_ucas
+    relative_path: source/zenodo-13838106
+    metadata:
+      file_count: 740765
+      expected_bytes: 212423931825
+      tree_sha256: 97c4f12f9882e6eb646bf982cb1fedf37f7854eea4b269d77b7201222c104b93
+  - name: audio-index
+    kind: audio-index
+    root_alias: codecfake_ucas
+    relative_path: versions/zenodo-13838106/audio-index.jsonl.gz
+    sha256: 838e3878e22511848a720f774dd104d9698fc55df905f2c883bd942965a852c4
+    metadata:
+      record_count: 740747
+  - name: bench-overlap-codecfake
+    kind: record-id-list
+    root_alias: codecfake_ucas
+    relative_path: versions/zenodo-13838106/bench-overlap/codecfake.txt
+    sha256: 2a733a2ce98c334e0bb45c3b34c68ae730b40cf1e252b9fb0e11025c835af81a
+    expected_bytes: 29203250
+    metadata:
+      record_count: 740747
+      description: 源语句（同一语料的同一句录音，编码可不同）被 speech_deepfake_bench 的 codecfake 划分用到的记录 ID（740,747 条），可作 exclude_records
+  - name: bench-overlap-dfadd
+    kind: record-id-list
+    root_alias: codecfake_ucas
+    relative_path: versions/zenodo-13838106/bench-overlap/dfadd.txt
+    sha256: f698912fde003d4dfefb19d8b7cb25c423b6a05637805990e4808afb28419ab0
+    expected_bytes: 158510
+    metadata:
+      record_count: 4235
+      description: 源语句（同一语料的同一句录音，编码可不同）被 speech_deepfake_bench 的 dfadd 划分用到的记录 ID（4,235 条），可作 exclude_records
+  - name: bench-overlap-xmad-bench
+    kind: record-id-list
+    root_alias: codecfake_ucas
+    relative_path: versions/zenodo-13838106/bench-overlap/xmad-bench.txt
+    sha256: c57a1d516e6d80ab56a48cf4b5a8795915b288c21d0f60acd0f3eddb519656e1
+    expected_bytes: 222721
+    metadata:
+      record_count: 5509
+      description: 源语句（同一语料的同一句录音，编码可不同）被 speech_deepfake_bench 的 xmad-bench 划分用到的记录 ID（5,509 条），可作 exclude_records
+  - name: train_aishell3-records
+    kind: audio-records
+    root_alias: codecfake_ucas
+    relative_path: versions/zenodo-13838106/records/train_aishell3.jsonl.gz
+    sha256: 490b053f7707292886d9b36fae47fdc4829f4a01d796ccec07b340435e177842
+    metadata:
+      record_count: 492716
+  - name: train_vctk-records
+    kind: audio-records
+    root_alias: codecfake_ucas
+    relative_path: versions/zenodo-13838106/records/train_vctk.jsonl.gz
+    sha256: 71457ef9112568d2f417bbfcfbe01283f510098ea52245baa77beedfe53ecee6
+    metadata:
+      record_count: 248031
+  splits:
+    train_aishell3:
+      artifacts:
+        records:
+        - train_aishell3-records
+        audio_index:
+        - audio-index
+        source:
+        - source
+      task: deepfake_detection
+      statistics:
+        records: 492716
+        bonafide: 70388
+        spoof: 422328
+        duration_hours: 465.8301
+        duration_basis: audio header duration (soundfile) of every file in the split
+        sample_formats:
+          1ch/16000Hz: 211164
+          1ch/24000Hz: 211164
+          1ch/44100Hz: 70388
+        speakers: 218
+        by_attack:
+          F01: 70388
+          F02: 70388
+          F03: 70388
+          F04: 70388
+          F05: 70388
+          F06: 70388
+          bonafide: 70388
+      provenance:
+        source_keys:
+        - namespace: aishell3
+          fields:
+          - metadata.original_file
+          pattern: SSB\d{8}
+    train_vctk:
+      artifacts:
+        records:
+        - train_vctk-records
+        audio_index:
+        - audio-index
+        source:
+        - source
+      task: deepfake_detection
+      statistics:
+        records: 248031
+        bonafide: 35433
+        spoof: 212598
+        duration_hours: 240.692
+        duration_basis: audio header duration (soundfile) of every file in the split
+        sample_formats:
+          1ch/16000Hz: 106299
+          1ch/24000Hz: 106299
+          1ch/48000Hz: 35433
+        speakers: 109
+        by_attack:
+          F01: 35433
+          F02: 35433
+          F03: 35433
+          F04: 35433
+          F05: 35433
+          F06: 35433
+          bonafide: 35433
+      provenance:
+        source_keys:
+        - namespace: vctk
+          fields:
+          - metadata.original_file
+          pattern: p\d{3}_\d{3}
+  provenance:
+    audio_construction:
+    - real_recording
+    - tts
+    text_source: none
+    speaker_source: corpus_labels
+    listening:
+      status: none
+    allowed_uses:
+    - train
+    - model_selection
+    summary: CodecFake 中英文编解码器重合成训练集
+    source: Zenodo
+    source_id: zenodo:13838106
+    revision: 13838106,13841652,13853860
+    url: https://zenodo.org/records/13838106
+    description: CodecFake（UCAS）训练集，train_aishell3 为中文 AISHELL-3，train_vctk 为英文 VCTK。标签只取 label.zip 中的 label/train.txt。官方清单含 105,821 条原录音，每条对应 6 种编解码器的重合成结果，共 740,747 条。real 记为 bonafide，fake 记为 spoof。labels.generator 保留 F01–F06 编号或 bonafide，metadata.original_file 为对应的真人录音文件名。未下载开发集和测试集音频。与 speech_deepfake_bench 没有音频 SHA256 重合，但全部训练记录都与其 codecfake 划分同源。若要对该划分做源语句隔离的盲测，训练时必须排除本版本的两个划分。 AF-642 第四批：开发机直接从官方源下载（不经 COS 暂存目录），每个文件和发布方公布的校验值核对。许可原样为非商用（CC BY-NC-ND 4.0）；创始人 12-15 决定可入库并用于训练。 评测隔离：按语料原始语句编号（LibriTTS、VCTK、AISHELL-1/3、LJSpeech）和 speech_deepfake_bench 比对，源语句被评测集用到的记录登记为 bench-overlap-<划分> 名单（codecfake 740,747；dfadd 4,235；xmad-bench 5,509），记录仍留在 train，要报某个评测集的盲测成绩时用对应名单作 exclude_records。
+    license:
+    - cc-by-nc-nd-4.0
+    license_terms: CC BY-NC-ND 4.0（非商用、不得演绎）；创始人 12-15 决定可入库并用于训练
+    download_scope: Zenodo 13838106、13841652、13853860 的 label.zip、train_split.z01 至 .z16 和 train_split.zip，解开内层 train.zip 的 train/ 目录
+    integrity: verified
+    integrity_method: 18 个下载文件的 MD5 与 Zenodo 记录一致，解压后逐文件计算 SHA256，逐条核对 train.txt 标签和音频头。
+    intake_task: AF-642
+    local_scan_date: '2026-12-17'
