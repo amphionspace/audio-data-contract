@@ -1,0 +1,30 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: task43_train_exclusions
+  version: round8-20261216
+  languages: [zh, en, ar, und]
+  tasks: [asr, ts_asr, noise]
+  aliases: []
+  artifacts:
+    - name: preparation_state
+      kind: dataset-state
+      root_alias: aidc_data
+      relative_path: datasets/task43_train_exclusions/versions/round8-20261216/state.json
+  splits:
+    train:
+      artifacts:
+        preparation_state: [preparation_state]
+      provenance:
+        preparation_status: building
+  provenance:
+    preparation_status: building
+    ready_for_training: false
+    owner: mingdong/data-train-clean
+    source: 任务 43 第八批听审，冻结 d16d36f2，emilia2_dialog、magicdata_ramc、mgb2、masc、police_asr_unified、musan 和 ts_scene_pool。
+    description: 核对整窗转写、声纹、方言来源和声音类别。仅为候选名单占位，核对后将名单登记到各自的源版本。原记录和正在训练的配置保持不变。
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round8-20261216
+    text_source: none
+    audio_construction: unknown
+    allowed_uses: [internal_diagnosis]
+    speaker_source: none
+    listening:
+      status: none
