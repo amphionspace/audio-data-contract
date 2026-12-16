@@ -152,7 +152,7 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [duplexconv](data-versions.md#duplexconv) | zh | 语音识别、带说话人标注的语音识别、说话人分段与归属 | 2,000.2 | 中文多人自然对话，LLM 辅助标注（DuplexConv） | 没有 |
 | [emilia2_zh_dialogue_diarize](data-versions.md#emilia2_zh_dialogue_diarize) | zh | 语音识别、diarization、带说话人标注的语音识别 | 3,167.4 | Emilia2 中文对话的说话人日志伪标签 | 部分版本：`备份桶:audio-data-contract/datasets/emilia2_zh_dialogue_diarize/` |
 | [emilia2_zh_overlap_farsim](data-versions.md#emilia2_zh_overlap_farsim) | zh | 带说话人标注的语音识别 | — | Emilia2 中文对话重排的重叠远场多人数据 | `备份桶:audio-data-contract/datasets/emilia2_zh_overlap_farsim/` |
-| [emilia_nv](data-versions.md#emilia_nv) | zh | 语音合成 | 573.4 | 普通话副语言语音（Emilia-NV） | `备份桶:audio-data-contract/DATA-TTS-UNIFIED/datasets/emilia_nv/` |
+| [emilia_nv](data-versions.md#emilia_nv) | zh | 语音识别、语音合成 | 573.4 | 普通话副语言语音（Emilia-NV） | 部分版本：`备份桶:audio-data-contract/DATA-TTS-UNIFIED/datasets/emilia_nv/` |
 | [emilia_zh](data-versions.md#emilia_zh) | zh | 语音识别 | 40,848.4 | Emilia 中文野外语音（已清洗） | 快照 20260914、`备份桶:audio-data-contract/datasets/emilia_zh/` |
 | [emotion1200_zh](data-versions.md#emotion1200_zh) | zh | 说话人情感分类、情感与说话风格描述、语音情感识别 | 4.9 | 中文情感识别与描述评测（Emotion1200） | 快照 20260914、`备份桶:audio-data-contract/datasets/` 下 3 个目录 |
 | [fleurs_zh](data-versions.md#fleurs_zh) | zh | 语音识别 | 14.1 | 多语朗读中文部分（FLEURS） | 部分版本：快照 20260914、`备份桶:audio-data-contract/datasets/fleurs_zh/` |
@@ -216,7 +216,7 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [realman_zh_far_asr](data-versions.md#realman_zh_far_asr) | zh | 语音识别 | 64.0 | RealMAN 远场中文转写训练数据 | `备份桶:audio-data-contract/datasets/zh_far_replay/` |
 | [seniortalk](data-versions.md#seniortalk) | zh | 语音识别、带说话人标注的语音识别、说话人分段与归属 | 55.5 | 75–85 岁老人普通话对话（SeniorTalk） | 没有 |
 | [shalcas22a](data-versions.md#shalcas22a) | zh | 语音识别、声纹验证 | 20.0 | 普通话高保真朗读口令短词长句（SHALCAS22A） | 没有 |
-| [smiip_nv](data-versions.md#smiip_nv) | zh | 语音合成 | 33.1 | 普通话表演副语言与情绪（SMIIP-NV） | `备份桶:audio-data-contract/DATA-TTS-UNIFIED/datasets/smiip_nv/` |
+| [smiip_nv](data-versions.md#smiip_nv) | zh | 语音识别、语音合成 | 33.1 | 普通话表演副语言与情绪（SMIIP-NV） | 部分版本：`备份桶:audio-data-contract/DATA-TTS-UNIFIED/datasets/smiip_nv/` |
 | [smoothconv](data-versions.md#smoothconv) | zh | 语音识别、语音情感识别、带说话人标注的语音识别、说话人分段与归属 | 100.5 | 中文多人自然对话，多声道人工精标（SmoothConv） | 没有 |
 | [speechio](data-versions.md#speechio) | zh | 语音识别 | 63.8 | SpeechIO 中文 ASR 排行榜评测集 | 快照 20260914、`备份桶:audio-data-contract/datasets/speechio/` |
 | [tal100_zh](data-versions.md#tal100_zh) | zh | 语音识别 | 5.5 | TAL 中文语音识别数据 | 快照 20260914、`备份桶:audio-data-contract/datasets/tal100_zh/` |

@@ -269,5 +269,7 @@
   "add2023_track1_2": "/workspace/data/datasets/add2023_track1_2",
   "replaydf": "/workspace/data/datasets/replaydf",
   "add2023_track3": "/workspace/data/datasets/add2023_track3",
-  "speechfake": "/workspace/data/datasets/speechfake"
+  "speechfake": "/workspace/data/datasets/speechfake",
+  "emilia_nv": "/workspace/data/datasets/emilia_nv",
+  "smiip_nv": "/workspace/data/datasets/smiip_nv"
 }

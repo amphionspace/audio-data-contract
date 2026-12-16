@@ -1967,12 +1967,14 @@ Emilia2 中文对话重排的重叠远场多人数据
 
 普通话副语言语音（Emilia-NV）
 
-语言：zh · 任务：语音合成
+语言：zh · 任务：语音识别、语音合成
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
+| [emilia_nv@hf-cdd8b7a3](../../catalog/emilia_nv.yaml#L1) | 573.4 | 已登记 | 没有 |
 | [emilia_nv@tts-unified-v0.1](../../catalog/tts_unified.yaml#L406) | 573.4 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/emilia_nv/` |
 
+- `emilia_nv@hf-cdd8b7a3`：模型自动生成转写和 18 类行内标签，无说话人标注。18 个 WebDataset tar，成员扩展名为 .wav，编码混有 MP3 和 PCM。固定种子从一个分片抽听 15 条，笑声和叹气各 5 条吻合，标咳嗽的 5 条仅 1 条明确听到咳嗽。仅作补充来源，不计入人工核实正例
 - `emilia_nv@tts-unified-v0.1`：18 个 WebDataset tar 的大小和 SHA-256 与 HF 一致。上游 NVSpeech 的 174,179 条均为 train，没有说话人标签。副语言感知 ASR 自动生成转写及 18 类行内标签，含笑、咳嗽、叹气，未计入人工核实正例。音频已归档，恢复后使用前需抽听
 
 ### emilia_zh
@@ -2888,12 +2890,14 @@ RealMAN 远场中文转写训练数据
 
 普通话表演副语言与情绪（SMIIP-NV）
 
-语言：zh · 任务：语音合成
+语言：zh · 任务：语音识别、语音合成
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
+| [smiip_nv@hf-081cf86a](../../catalog/smiip_nv.yaml#L1) | 33.1 | 已登记 | 没有 |
 | [smiip_nv@tts-unified-v0.1](../../catalog/tts_unified.yaml#L1263) | 33.1 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/smiip_nv/` |
 
+- `smiip_nv@hf-081cf86a`：37 位说话人表演五类情绪，笑、哭、咳嗽等事件的位置和时间戳由人工标注。只取主包音频，按划分包录音编号划分。spk_test 保留给选模，与训练录音编号和音频 SHA-256 无交集，说话人有交集。训练从 spk_train 索引排除 spk-train-exclude 中 49 条与留出同句和 2 条缺标录音，余 14,719 条
 - `smiip_nv@tts-unified-v0.1`：SMIIP_NV.zip 及划分包 SHA-256 与 HF 一致。37 位说话人、5 类情绪，笑、哭、咳嗽的位置和时间戳由人工标注（Wu 等，ACM MM 2025，原论文第 3 页）。17,377 条归档为 train，其中 3 条无标注。SMIIP_NV_SPK_finetune.zip 复用同批音频，仅提供划分。训练必须按 selection 排除 spk_test 的 2,607 条，不能直接使用全量 train。音频已归档
 
 ### smoothconv
