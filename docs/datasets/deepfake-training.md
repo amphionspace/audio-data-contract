@@ -11,7 +11,7 @@ AF-642 入库的伪造语音检测训练数据：前三批由马浚杰从官方�
 | `asvspoof5@zenodo-14498691` | en | 182,357 | 18,797 / 163,560 | 604.0 | ODC-By 1.0 | 可 |
 | `dfadd@hf-dfc1eeab3cb0` | en | 200,465 | 42,965 / 157,500 | 213.3 | MIT（真人 VCTK，CC BY 4.0） | 可 |
 | `librisevoc@zenodo-15127251` | en | 92,407 | 13,201 / 79,206 | 242.9 | CC BY-SA 4.0 | train 73,920 条可；`spoofradar_test` 18,487 条不可 |
-| `fakeorreal_norm@yorku-20250429` | en | 53,868 | 26,941 / 26,927 | 47.6 | 发布方未声明 | 暂不可（许可待确认） |
+| `fakeorreal_norm@yorku-20250429` | en | 53,868 | 26,941 / 26,927 | 47.6 | 发布方未写明 | 可 |
 | `speechfake@modelscope-master-20261215` | en、zh 等 18 种 | 869,790 | 240,636 / 629,154 | 1,098.0 | CC BY 4.0，部分生成工具为 GPL-3.0 / MPL-2.0 | 可 |
 | `add2023_track1_2@zenodo-12151404` | zh | 27,084 | 3,012 / 24,072 | 23.7 | CC BY-NC-ND 4.0（非商用） | 可（创始人 12-15 决定） |
 | `add2023_track3@zenodo-12179632` | zh | 22,397 | 3,200 / 19,197 | 34.9 | CC BY-NC-ND 4.0（非商用） | 可（创始人 12-15 决定）；7 类算法标签，类 6 是真人 |
@@ -38,4 +38,4 @@ CodecFake（UCAS）训练集下载完后另行登记。
 
 - 非商用：ADD 2023 两个赛道、ReplayDF（以及将登记的 CodecFake）。创始人 12-15 决定可以入库并用于训练；用它们训出的权重能不能商用，许可没有明说，商用前另行确认。
 - SpeechFake：用 ChatTTS、EdgeTTS、Seed-VC（GPL-3.0）和 FireRedTTS（MPL-2.0）生成的部分，再分发数据时要遵守这些工具的许可。
-- FakeOrReal：发布方没有写许可，确认前不进训练。
+- FakeOrReal 的许可发布方未写明。创始人 12-16 决定可用于训练。

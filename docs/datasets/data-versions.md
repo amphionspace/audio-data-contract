@@ -459,7 +459,7 @@ FoR for-norm 伪造检测训练集
 |---|---:|---|---|
 | [fakeorreal_norm@yorku-20250429](../../catalog/fakeorreal_norm.yaml#L1) | 47.6 | 已登记 | 没有 |
 
-- `fakeorreal_norm@yorku-20250429`：Fake-or-Real（FoR，York University）for-norm 版的 training 部分：英文，真人语音（多个公开朗读与演讲来源）和早期商用 / 开源 TTS（Google、Amazon、Baidu、Deep Voice 3 等）合成语音，按性别、音量、采样率做过归一化。53,868 条 16 kHz 单声道 wav、47.59 小时，真人 26,941、伪造 26,927（按目录 real / fake 定标签）。只收 training，validation 和 testing 没有下载；testing 已在 speech_deepfake_bench（for-norm、for-norm-dfarena 划分）里做评测，两边音频哈希没有重合。没有说话人和生成系统标注。原始归档 for-norm.tar.gz 的 SHA256（bcff3203…）由上传方记录。 经 COS 暂存目录 incoming/majunjie/20261210-deepfake/ 入库（AF-642，马浚杰从官方源下载上传，每个文件上传后读回比对 SHA256；开发机拉取后逐个文件对照上传清单 partial-batch-*.json 的 SHA256 和字节数核对）。 许可：发布方没有声明，使用条件待确认；确认前只作内部定位（allowed_uses: internal_diagnosis），不进训练（12-15 夜间按保守做法定，待创始人复核）
+- `fakeorreal_norm@yorku-20250429`：Fake-or-Real（FoR，York University）for-norm 版的 training 部分：英文，真人语音（多个公开朗读与演讲来源）和早期商用 / 开源 TTS（Google、Amazon、Baidu、Deep Voice 3 等）合成语音，按性别、音量、采样率做过归一化。53,868 条 16 kHz 单声道 wav、47.59 小时，真人 26,941、伪造 26,927（按目录 real / fake 定标签）。只收 training，validation 和 testing 没有下载；testing 已在 speech_deepfake_bench（for-norm、for-norm-dfarena 划分）里做评测，两边音频哈希没有重合。没有说话人和生成系统标注。原始归档 for-norm.tar.gz 的 SHA256（bcff3203…）由上传方记录。 经 COS 暂存目录 incoming/majunjie/20261210-deepfake/ 入库（AF-642，马浚杰从官方源下载上传，每个文件上传后读回比对 SHA256；开发机拉取后逐个文件对照上传清单 partial-batch-*.json 的 SHA256 和字节数核对）。 发布方未写明许可。创始人 12-16 决定可用于训练
 
 ### fleurs_en
 
