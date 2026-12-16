@@ -29,6 +29,13 @@ jobs:
           cache: pip
           cache-dependency-path: pyproject.toml
       - run: python -m pip install -e ".[dev,duration,backup,lance,preparation]"
+      - name: Reject new provenance exemptions
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          git fetch --no-tags --depth=1 origin "$BASE_SHA"
+          git show "$BASE_SHA:catalog/provenance-undeclared.txt" > "$RUNNER_TEMP/provenance-undeclared.txt"
+          python scripts/check_provenance_exemptions.py "$RUNNER_TEMP" catalog
       - run: audio-data-contract generate-overview --check
       - run: ruff check .
       - run: pytest -q
