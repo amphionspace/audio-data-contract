@@ -2870,6 +2870,15 @@
     metadata:
       record_count: 136820
       description: 训练时的 exclude_records 名单（136820 条）：换人处一个人的话写进了另一人的答案（严门槛），见 provenance.misattr_strict_r7
+  - name: exclude_records_unlabeled_speech_r6
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/emilia2_dialog/versions/dialog-turn-taking-20261013-enroll-final-v4-20261127/exclude-records-unlabeled-speech-r6.txt
+    expected_bytes: 826192
+    sha256: 80b6f19927228a09c80a264793bd9f37a041cbe37f84d5879634e8bdc1d0c95e
+    metadata:
+      record_count: 10558
+      description: 训练时的 exclude_records 名单（10558 条）：窗口里有两个引擎都听出、对话全文里却没有的话，见 provenance.unlabeled_speech_r6
   splits:
     train_2spk:
       group: train
@@ -3087,6 +3096,11 @@
     rounds: 数字写成阿拉伯数字（规则 9，zh-num-v1）86,204 条，value 88,696 处、digits 18,201 处、latin 15,250 处、date 6,295 处、decimal 5,341 处、time 4,771 处、percent 4,724 处
     unchanged: 规则没有改动的文本文件、录音清单、音频和 dev/test 划分，引用起点版本的产物
   provenance:
+    unlabeled_speech_r6: 2026-12-15/16 交付线任务 43 第六轮第 2 类（回放 087：答案里少了一句话）的全量整窗比对：把每段对话的音频切成 30 秒一段（142.7 万段），用 Qwen3-ASR-1.7B 转写，和对话 JSON 的全文比（去掉说话人标记和语气词，英文缩写展开、网址里念的 dot / slash / dash 不算）；连续 ≥8 个汉字 / ≥5
+      个英文词的相邻字词组合在全文里一个都没有，记为一处候选。再按两头对得上的字把这处在对话全文里对齐：对话在同一位置的字母 / 汉字不到 Qwen 的一半才算“漏写”，差不多长的是同一段话写法不同，不算（在 30 秒段边上只有一头能对齐的，和那一头接着的对话原文比，相似度 <0.5 才算）。最后用 whisper-large-v3 再转一遍，这处 ≥50% 的相邻字词组合 whisper 也写出了才确认，时间取
+      whisper 写出这些字的分段。窗口和确认的话重叠 ≥0.5 秒的记录全部列入（两个人都没写下这句话，谁说的不知道，识别和 TS 都算），不删记录。抽查（看文字，没有人听）：中文 10 处约 9 处确是漏写；英文 20 处约一半是漏写，其余多是两个引擎一致而对话写成了别的词（对话原文多半也错），少数是重复词、拼写差异。比 5 个英文词 / 8 个汉字短的漏写查不出；记在别人名下的话见 misattr
+      名单。列入（划分 列入/记录）：eval_2spk 76/22,323；eval_3spk 72/9,368；eval_neg 84/18,069；test_2spk 101/22,991；test_3spk 67/8,015；test_neg 94/17,837；train_2spk 3,538/1,118,820；train_3spk 2,823/436,478；train_neg 3,703/879,939。脚本
+      /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round6-20261215/scripts/c2_items.py、c2_full_score.py。
     misattr_strict_r7: 2026-12-15 交付线任务 43 第七轮（回放 033、035、041、014：一个人的话写进了另一人的答案）：答案按 Emilia2 对话的 turn 拼成，换人处 Emilia2 的转写常把相邻另一人的几个字也写进来，说话人分离也会把两个相近的声音分错。做法：全部 train_2spk / train_3spk 窗口用 MOSS-Transcribe-Diarize
       转写分段（ACP），每段（≥1 秒）用 WeSpeaker ECAPA 和窗口里每个人的注册音比，最像的比第二像的高出门槛才算是这个人说的；这段话里连续 N 个词 / 字出现在另一个人的答案里、而那个人自己的分段里没有，再在对上的字附近取 1.5 秒复核一次声纹（仍更像原来那个人，高 ≥0.1），窗口里这两个人的记录都列入。另并入第六轮的名单（MOSS 按文字对人：一句话的字 ≥60% 在另一人答案里、≤20%
       在自己答案里，声纹更像自己 ≥0.1）。对照：同一段对话里另一个不重叠窗口的答案只有 0.3–4% 对得上；4 条回放抓到 3 条（014 的句子只有 0.76 秒，声纹判不了）。没有人听过，准确率未知。本名单用严门槛（连续 6 个英文词 / 8 个汉字，声纹高 ≥0.25）。列入（划分 列入/记录）：train_2spk 93,770/1,118,820；train_3spk 43,050/436,478。脚本

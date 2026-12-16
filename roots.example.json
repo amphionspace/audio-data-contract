@@ -256,6 +256,7 @@
   "otospeech_task_oriented_v2": "/workspace/data/datasets/otospeech_task_oriented_v2",
   "voicebench": "/workspace/data/datasets/voicebench",
   "vcb_bench": "/workspace/data/datasets/vcb_bench",
+  "otospeech_video_full_duplex_21h": "/workspace/data/datasets/otospeech_video_full_duplex_21h",
   "ljspeech": "/workspace/data/datasets/ljspeech",
   "asvspoof2019_la": "/workspace/data/datasets/asvspoof2019_la",
   "fakeorreal_norm": "/workspace/data/datasets/fakeorreal_norm",
