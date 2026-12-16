@@ -474,7 +474,6 @@ emilia@tts-unified-v0.1
 emilia_en@legacy
 emilia_ja@legacy
 emilia_ko@legacy
-emilia_nv@tts-unified-v0.1
 emilia_yodas@ja-train-v1-20261203
 emilia_yodas@ko-train-v1-20261203
 emilia_yodas@tts-unified-v0.1
@@ -957,7 +956,6 @@ singaporean@legacy-20260804
 slr162_noisy_conversation@openslr-162
 slr162_noisy_conversation@train-label-v1-20261201
 slr37_bn@legacy
-smiip_nv@tts-unified-v0.1
 smiip_tv@openslr-156
 sot_many_speaker_word_zh_en@pilot-v1-20261008
 sot_many_speaker_word_zh_en@word-v1-20261008

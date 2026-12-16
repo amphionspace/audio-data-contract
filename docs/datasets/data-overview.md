@@ -147,12 +147,12 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [context_correction_clean_zh](data-versions.md#context_correction_clean_zh) | zh | 语音识别、目标说话人语音识别 | — | 上下文纠偏 GRPO 奖励用的目标位置（第二轮配方） | `备份桶:audio-data-contract/datasets/context_correction_clean_zh/` |
 | [context_correction_synth_zh](data-versions.md#context_correction_synth_zh) | zh | 语音识别、目标说话人语音识别 | 33.1 | 合成说字数据的 TTS 声音做的普通识别对话（所有人的话） | 部分版本：`备份桶:audio-data-contract/datasets/context_correction_synth_zh/` |
 | [context_correction_zh](data-versions.md#context_correction_zh) | zh | 语音识别、目标说话人语音识别 | 40.5 | 中文上下文纠偏评测集，同音词按语境写 | `备份桶:audio-data-contract/datasets/context_correction_zh/` |
-| [csemotions](data-versions.md#csemotions) | zh | 语音合成 | 10.2 | 中文情感语音（CSEMOTIONS），TTS 用 | `备份桶:audio-data-contract/DATA-TTS-UNIFIED/datasets/csemotions/`、`TTS 桶:CSEMOTIONS/`（原始数据） |
+| [csemotions](data-versions.md#csemotions) | zh | 语音情感识别、语音合成 | 10.2 | 中文表演情绪语音（CSEMOTIONS） | 部分版本：`备份桶:audio-data-contract/DATA-TTS-UNIFIED/datasets/csemotions/`、`TTS 桶:CSEMOTIONS/`（原始数据） |
 | [dingqiao_meeting](data-versions.md#dingqiao_meeting) | zh | 说话人分段与归属 | 0.3 | — | 快照 20260918 |
 | [duplexconv](data-versions.md#duplexconv) | zh | 语音识别、带说话人标注的语音识别、说话人分段与归属 | 2,000.2 | 中文多人自然对话，LLM 辅助标注（DuplexConv） | 没有 |
 | [emilia2_zh_dialogue_diarize](data-versions.md#emilia2_zh_dialogue_diarize) | zh | 语音识别、diarization、带说话人标注的语音识别 | 3,167.4 | Emilia2 中文对话的说话人日志伪标签 | 部分版本：`备份桶:audio-data-contract/datasets/emilia2_zh_dialogue_diarize/` |
 | [emilia2_zh_overlap_farsim](data-versions.md#emilia2_zh_overlap_farsim) | zh | 带说话人标注的语音识别 | — | Emilia2 中文对话重排的重叠远场多人数据 | `备份桶:audio-data-contract/datasets/emilia2_zh_overlap_farsim/` |
-| [emilia_nv](data-versions.md#emilia_nv) | zh | 语音合成 | 573.4 | — | `备份桶:audio-data-contract/DATA-TTS-UNIFIED/datasets/emilia_nv/` |
+| [emilia_nv](data-versions.md#emilia_nv) | zh | 语音合成 | 573.4 | 普通话副语言语音（Emilia-NV） | `备份桶:audio-data-contract/DATA-TTS-UNIFIED/datasets/emilia_nv/` |
 | [emilia_zh](data-versions.md#emilia_zh) | zh | 语音识别 | 40,848.4 | Emilia 中文野外语音（已清洗） | 快照 20260914、`备份桶:audio-data-contract/datasets/emilia_zh/` |
 | [emotion1200_zh](data-versions.md#emotion1200_zh) | zh | 说话人情感分类、情感与说话风格描述、语音情感识别 | 4.9 | 中文情感识别与描述评测（Emotion1200） | 快照 20260914、`备份桶:audio-data-contract/datasets/` 下 3 个目录 |
 | [fleurs_zh](data-versions.md#fleurs_zh) | zh | 语音识别 | 14.1 | 多语朗读中文部分（FLEURS） | 部分版本：快照 20260914、`备份桶:audio-data-contract/datasets/fleurs_zh/` |
@@ -216,7 +216,7 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [realman_zh_far_asr](data-versions.md#realman_zh_far_asr) | zh | 语音识别 | 64.0 | RealMAN 远场中文转写训练数据 | `备份桶:audio-data-contract/datasets/zh_far_replay/` |
 | [seniortalk](data-versions.md#seniortalk) | zh | 语音识别、带说话人标注的语音识别、说话人分段与归属 | 55.5 | 75–85 岁老人普通话对话（SeniorTalk） | 没有 |
 | [shalcas22a](data-versions.md#shalcas22a) | zh | 语音识别、声纹验证 | 20.0 | 普通话高保真朗读口令短词长句（SHALCAS22A） | 没有 |
-| [smiip_nv](data-versions.md#smiip_nv) | zh | 语音合成 | 33.1 | — | `备份桶:audio-data-contract/DATA-TTS-UNIFIED/datasets/smiip_nv/` |
+| [smiip_nv](data-versions.md#smiip_nv) | zh | 语音合成 | 33.1 | 普通话表演副语言与情绪（SMIIP-NV） | `备份桶:audio-data-contract/DATA-TTS-UNIFIED/datasets/smiip_nv/` |
 | [smoothconv](data-versions.md#smoothconv) | zh | 语音识别、语音情感识别、带说话人标注的语音识别、说话人分段与归属 | 100.5 | 中文多人自然对话，多声道人工精标（SmoothConv） | 没有 |
 | [speechio](data-versions.md#speechio) | zh | 语音识别 | 63.8 | SpeechIO 中文 ASR 排行榜评测集 | 快照 20260914、`备份桶:audio-data-contract/datasets/speechio/` |
 | [tal100_zh](data-versions.md#tal100_zh) | zh | 语音识别 | 5.5 | TAL 中文语音识别数据 | 快照 20260914、`备份桶:audio-data-contract/datasets/tal100_zh/` |
@@ -316,7 +316,7 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [ts_asr_singing](data-versions.md#ts_asr_singing) | ar、en、es、id、ja、ko、pt、ru、th、zh | 目标说话人语音识别 | 0.3 | 目标说话人评测：歌声干扰 | `备份桶:audio-data-contract/datasets/ts_asr_singing/` |
 | [ts_hw_test](data-versions.md#ts_hw_test) | en、zh | 目标说话人语音识别 | 7.7 | 目标说话人加热词评测（LibriSpeech 风格） | 快照 20260914 |
 | [ts_interference_pool](data-versions.md#ts_interference_pool) | ar、en、es、id、ja、ko、pt、ru、th、zh | ts_asr_interference | 656.6 | 在线混合用的干扰人语音素材池 | 部分版本：`备份桶:audio-data-contract/datasets/ts_interference_pool/` |
-| [ts_nonspeech_pool](data-versions.md#ts_nonspeech_pool) | ar、en、es、id、ja、ko、pt、ru、th、zh | 语音识别 | 69.2 | 非人声与背景人声的空输出训练片段 | 部分版本：`备份桶:audio-data-contract/datasets/ts_nonspeech_pool/` |
+| [ts_nonspeech_pool](data-versions.md#ts_nonspeech_pool) | ar、en、es、id、ja、ko、pt、ru、th、zh | 语音识别 | 82.5 | 非人声与背景人声的空输出训练片段 | 部分版本：`备份桶:audio-data-contract/datasets/ts_nonspeech_pool/` |
 | [ts_real_train](data-versions.md#ts_real_train) | en、zh | 目标说话人语音识别 | 123.6 | 真实会议切出的目标说话人训练窗口 | 部分版本：`备份桶:audio-data-contract/datasets/ts_real_train/` |
 | [ts_scene_pool](data-versions.md#ts_scene_pool) | ar、en、es、id、ja、ko、pt、ru、th、zh | 目标说话人语音识别 | 513.8 | 目标说话人难例场景素材（相近声音、交接） | 部分版本：`备份桶:audio-data-contract/datasets/ts_scene_pool/` |
 | [tse_benchmark](data-versions.md#tse_benchmark) | en、zh | 目标说话人提取 | 6.0 | TSE 评测集：5 类声学环境，合成部分带干净目标 | `备份桶:audio-data-contract/datasets/tse_benchmark/` |

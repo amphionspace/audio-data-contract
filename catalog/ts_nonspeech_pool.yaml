@@ -985,3 +985,325 @@
       determinism: exact
       qc: datasets/ts_nonspeech_pool/versions/s2-split-20261215/report.json
     run_dir: /workspace/data/staging/s2-data-20261215
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_nonspeech_pool
+  version: s2-split-20261216
+  languages:
+  - zh
+  - en
+  tasks:
+  - asr
+  aliases: []
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_nonspeech_pool/versions/s2-split-20261216/audio_index.jsonl.gz
+    expected_bytes: 106818
+    sha256: 64a967816a0b488df452f982e179a7197012514cc6ff2a6e5435712644e22bde
+    metadata:
+      record_count: 9834
+  - name: babble_en_train-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_nonspeech_pool/versions/s2-split-20261216/records_babble_en_train.jsonl.gz
+    expected_bytes: 202307
+    sha256: 4e517b088fcdc49d0d59fe3493192da1a333d67ef5041a941db8dc97d6b4470b
+    metadata:
+      record_count: 10378
+  - name: babble_en_holdout-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_nonspeech_pool/versions/s2-split-20261216/records_babble_en_holdout.jsonl.gz
+    expected_bytes: 12243
+    sha256: 3779a6ee59c299657e4f279d5b27416a935e75d2b4352a873f35139aac41dfc5
+    metadata:
+      record_count: 596
+  - name: babble_zh_train-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_nonspeech_pool/versions/s2-split-20261216/records_babble_zh_train.jsonl.gz
+    expected_bytes: 160522
+    sha256: a64d116c9319fa023c2e7a271ed2a605120d71789d35c78e13333989a4a7faf8
+    metadata:
+      record_count: 8229
+  - name: babble_zh_holdout-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_nonspeech_pool/versions/s2-split-20261216/records_babble_zh_holdout.jsonl.gz
+    expected_bytes: 11589
+    sha256: c94dd1ff15f9f93e276d0a501f611f85ea686e2a8fdba2ad350c50a77f202701
+    metadata:
+      record_count: 560
+  - name: events_train-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_nonspeech_pool/versions/s2-split-20261216/records_events_train.jsonl.gz
+    expected_bytes: 37107
+    sha256: 7e0c8d35de39bfa3d7bd20f8f20d482df0276ddee728109c9b9ab8fc018e5abf
+    metadata:
+      record_count: 2331
+  - name: events_holdout-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_nonspeech_pool/versions/s2-split-20261216/records_events_holdout.jsonl.gz
+    expected_bytes: 5024
+    sha256: 19e705e2155edce7486ac6bcca7f9bbcae83082a954a342b6477cd9fa552e39d
+    metadata:
+      record_count: 259
+  - name: musan_music_train-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_nonspeech_pool/versions/s2-split-20261216/records_musan_music_train.jsonl.gz
+    expected_bytes: 270074
+    sha256: 0fc4c9a1c503b8c4d20ef0cd8b39a95cdc4b30b9e8656839ba122911801dec7d
+    metadata:
+      record_count: 13786
+  - name: musan_music_holdout-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_nonspeech_pool/versions/s2-split-20261216/records_musan_music_holdout.jsonl.gz
+    expected_bytes: 10288
+    sha256: 9897b3e075340751c03c2c330a8128e91fa1c88f4c5a9975bd74cdef6390c07d
+    metadata:
+      record_count: 516
+  - name: musan_noise_train-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_nonspeech_pool/versions/s2-split-20261216/records_musan_noise_train.jsonl.gz
+    expected_bytes: 386943
+    sha256: 371223845202ef54c908fa5f448625e2c1a4f65ddc4aa6558c94b02078b241ba
+    metadata:
+      record_count: 21541
+  - name: musan_noise_holdout-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_nonspeech_pool/versions/s2-split-20261216/records_musan_noise_holdout.jsonl.gz
+    expected_bytes: 10218
+    sha256: 970d1aea5418d4e3efc927890a95d6d78d2b0961cfc9f6ecd3f29c6f6a6014fb
+    metadata:
+      record_count: 552
+  - name: exclude-fsd50k-single-event-train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ts_nonspeech_pool/versions/s2-split-20261216/exclude-fsd50k-single-event-train.txt
+    expected_bytes: 13343
+    sha256: ec7f613ce302818e81f5bbca69656003415a158bf34c698474c7c6b3f543b426
+    metadata:
+      record_count: 749
+      description: fsd50k@single-event-train-20261215 里上传者属于 events_holdout 的记录，S2 事件题训练用 exclude_records 排除
+  - name: report
+    kind: quality-report
+    root_alias: aidc_data
+    relative_path: datasets/ts_nonspeech_pool/versions/s2-split-20261216/report.json
+    expected_bytes: 37027
+    sha256: f75bfa87c780ea23fe72dc18728fb77a0d53123331584c842db346710a80d6c3
+  splits:
+    babble_en_train:
+      artifacts:
+        records:
+        - babble_en_train-records
+        audio_index:
+        - audio-index
+      task: asr
+      statistics:
+        records: 10378
+        duration_hours: 16.308
+        duration_basis: sum of record audio_slots durations
+      provenance:
+        audio_construction: simulated_mix
+        allowed_uses:
+        - train
+        source_keys:
+        - namespace: babble_noise_train
+          fields:
+          - metadata.source_group
+    babble_en_holdout:
+      artifacts:
+        records:
+        - babble_en_holdout-records
+        audio_index:
+        - audio-index
+      task: asr
+      statistics:
+        records: 596
+        duration_hours: 0.943
+        duration_basis: sum of record audio_slots durations
+      provenance:
+        audio_construction: simulated_mix
+        allowed_uses:
+        - model_selection
+    babble_zh_train:
+      artifacts:
+        records:
+        - babble_zh_train-records
+        audio_index:
+        - audio-index
+      task: asr
+      statistics:
+        records: 8229
+        duration_hours: 12.504
+        duration_basis: sum of record audio_slots durations
+      provenance:
+        audio_construction: simulated_mix
+        allowed_uses:
+        - train
+        source_keys:
+        - namespace: babble_noise_train
+          fields:
+          - metadata.source_group
+    babble_zh_holdout:
+      artifacts:
+        records:
+        - babble_zh_holdout-records
+        audio_index:
+        - audio-index
+      task: asr
+      statistics:
+        records: 560
+        duration_hours: 0.83
+        duration_basis: sum of record audio_slots durations
+      provenance:
+        audio_construction: simulated_mix
+        allowed_uses:
+        - model_selection
+    events_train:
+      artifacts:
+        records:
+        - events_train-records
+        audio_index:
+        - audio-index
+      task: asr
+      statistics:
+        records: 2331
+        duration_hours: 3.224
+        duration_basis: sum of record audio_slots durations
+      provenance:
+        audio_construction: real_recording
+        allowed_uses:
+        - train
+        source_keys:
+        - namespace: freesound
+          fields:
+          - metadata.source_group
+          pattern: (?<=FSD50K\.dev_audio/)\d+(?=\.wav)
+    events_holdout:
+      artifacts:
+        records:
+        - events_holdout-records
+        audio_index:
+        - audio-index
+      task: asr
+      statistics:
+        records: 259
+        duration_hours: 0.488
+        duration_basis: sum of record audio_slots durations
+      provenance:
+        audio_construction: real_recording
+        allowed_uses:
+        - model_selection
+    musan_music_train:
+      artifacts:
+        records:
+        - musan_music_train-records
+        audio_index:
+        - audio-index
+      task: asr
+      statistics:
+        records: 13786
+        duration_hours: 21.944
+        duration_basis: sum of record audio_slots durations
+      provenance:
+        audio_construction: real_recording
+        allowed_uses:
+        - train
+        source_keys:
+        - namespace: musan
+          fields:
+          - metadata.source_group
+          pattern: (?:music|noise)-[a-z0-9-]+-\d{4}
+    musan_music_holdout:
+      artifacts:
+        records:
+        - musan_music_holdout-records
+        audio_index:
+        - audio-index
+      task: asr
+      statistics:
+        records: 516
+        duration_hours: 0.796
+        duration_basis: sum of record audio_slots durations
+      provenance:
+        audio_construction: real_recording
+        allowed_uses:
+        - model_selection
+    musan_noise_train:
+      artifacts:
+        records:
+        - musan_noise_train-records
+        audio_index:
+        - audio-index
+      task: asr
+      statistics:
+        records: 21541
+        duration_hours: 24.886
+        duration_basis: sum of record audio_slots durations
+      provenance:
+        audio_construction: real_recording
+        allowed_uses:
+        - train
+        source_keys:
+        - namespace: musan
+          fields:
+          - metadata.source_group
+          pattern: (?:music|noise)-[a-z0-9-]+-\d{4}
+    musan_noise_holdout:
+      artifacts:
+        records:
+        - musan_noise_holdout-records
+        audio_index:
+        - audio-index
+      task: asr
+      statistics:
+        records: 552
+        duration_hours: 0.59
+        duration_basis: sum of record audio_slots durations
+      provenance:
+        audio_construction: real_recording
+        allowed_uses:
+        - model_selection
+  provenance:
+    summary: S2 无语音含中文背景人声
+    status: complete
+    snapshot_date: '2026-12-16'
+    audio_construction:
+    - real_recording
+    - simulated_mix
+    text_source: none
+    speaker_source: none
+    listening:
+      status: none
+    allowed_uses:
+    - train
+    - model_selection
+    license: MUSAN CC BY 4.0，FSD50K CC0 1.0 / CC BY 3.0，英文背景人声 LibriSpeech CC BY 4.0，房间响应 SLR28 Apache 2.0。中文背景人声来自 AISHELL-2
+      和 KeSpeech 训练录音。KeSpeech 许可第 2 条（github.com/KeSpeech/KeSpeech 的 dataset_license.md）写明 “you have no rights to make Adaptations
+      on this datasets”。
+    description: AmphionLive S2 空转写训练和 G2 留出集（AF-894）。沿用上一版的清理名单、种子和按来源组留出的规则，新增中文背景人声。3,000 段渲染均含 KeSpeech。排除听出词的 2,854 个中文片段，按渲染分组，训练
+      8,229 条、留出 560 条。英文背景人声、MUSAN 噪声及纯器乐、FSD50K 事件划分不变。S2 事件题训练仍须用 exclude-fsd50k-single-event-train 排除留出上传者的 749 条记录。
+    sources:
+    - ts_nonspeech_pool@v1-20261016:all
+    - ts_nonspeech_pool@babble-20261024:all
+    - ts_nonspeech_pool@events-fsd50k-20261205:all
+    - fsd50k@zenodo-4060432-20261013:dev
+    - fsd50k@single-event-train-20261215:train
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: 4badfd5974fb1d002574dca79035e55005d615fe
+      script: scripts/s2/build_nonspeech_split.py
+      command: python -I scripts/s2/build_nonspeech_split.py --mode nonspeech --data-root <aidc_data> --version s2-split-20261216
+        --output-dir <aidc_data>/datasets/ts_nonspeech_pool/versions/s2-split-20261216
+      seed: 20261215
+      determinism: exact
+      qc: datasets/ts_nonspeech_pool/versions/s2-split-20261216/report.json
+    run_dir: /workspace/data/staging/s2-data-20261215
