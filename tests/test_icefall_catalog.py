@@ -1,13 +1,19 @@
 import json
 from pathlib import Path
 
+import pytest
+
 from audio_data_contract import load_catalog
 
 CATALOG_DIR = Path(__file__).parents[1] / "catalog"
 
 
-def test_icefall_snapshot_has_38_portable_base_datasets():
-    catalog = load_catalog(CATALOG_DIR)
+@pytest.fixture(scope="module")
+def catalog():
+    return load_catalog(CATALOG_DIR)
+
+
+def test_icefall_snapshot_has_38_portable_base_datasets(catalog):
     specs = [
         spec for spec in catalog
         if spec.version == "legacy-20260804"
@@ -19,8 +25,7 @@ def test_icefall_snapshot_has_38_portable_base_datasets():
     assert all(not artifact.relative_path.startswith("/") for spec in specs for artifact in spec.artifacts)
 
 
-def test_traffic_language_matches_base_dataset():
-    catalog = load_catalog(CATALOG_DIR)
+def test_traffic_language_matches_base_dataset(catalog):
     base_languages = {
         spec.dataset_id: spec.languages
         for spec in catalog
@@ -32,8 +37,7 @@ def test_traffic_language_matches_base_dataset():
         assert spec.languages == base_languages[spec.derived_from]
 
 
-def test_open_audio_eval_view_is_complete_and_portable():
-    catalog = load_catalog(CATALOG_DIR)
+def test_open_audio_eval_view_is_complete_and_portable(catalog):
     specs = [spec for spec in catalog if spec.version == "eval-20260804"]
     assert len(specs) == 105
     assert {"ts_hw_test", "libri2mix", "libri3mix"}.isdisjoint(
@@ -50,8 +54,7 @@ def test_open_audio_eval_view_is_complete_and_portable():
     )
 
 
-def test_local_lhotse_scan_publishes_only_verified_artifacts():
-    catalog = load_catalog(CATALOG_DIR)
+def test_local_lhotse_scan_publishes_only_verified_artifacts(catalog):
     specs = [
         spec
         for spec in catalog
@@ -83,8 +86,7 @@ def test_local_lhotse_scan_publishes_only_verified_artifacts():
     )
 
 
-def test_synthetic_v5_lineage_separates_dataset_id_and_version():
-    catalog = load_catalog(CATALOG_DIR)
+def test_synthetic_v5_lineage_separates_dataset_id_and_version(catalog):
     selected = catalog.get(
         "police_synthetic_zh_accent", "v5-20260830-qwen75-cosy25"
     )
