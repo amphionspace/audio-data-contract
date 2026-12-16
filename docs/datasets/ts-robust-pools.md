@@ -42,15 +42,16 @@
 
 不含 WHAM：它录自咖啡馆和酒吧，里面有听得出内容的人声，不能当作「没有人声」。
 
-### S2 划分（s2-split-20261215）
+### S2 划分（s2-split-20261216 无语音、s2-split-20261215 远讲）
 
-`ts_nonspeech_pool@s2-split-20261215` 和 `asr_distant_talk_pool@s2-split-20261215` 给 AmphionLive 下一代 S2 用（Flow AF-795 / AF-894）：每个声源一个训练划分、一个留出划分，留出供 G2 按声源分层判误输出和误拒识。记录照抄已登记版本，先去掉交付线清理名单里的记录，所以 S2 配方不需要另配排除名单。
+`ts_nonspeech_pool@s2-split-20261216` 和 `asr_distant_talk_pool@s2-split-20261215` 给 AmphionLive 下一代 S2 用（Flow AF-795 / AF-894）。每个声源一个训练划分、一个留出划分，留出供 G2 按声源分层判误输出和误拒识。无语音新版在 `s2-split-20261215` 基础上加回中文背景人声，其他声源划分不变。配方只选一个版本，已排除清理名单中的记录。
 
 | 声源 | 训练 | 留出 | 清理 |
 |---|---|---|---|
 | MUSAN 噪声 `musan_noise_*` | 21,541 条 / 24.9 h | 552 条 / 92 个文件 | 去掉两个引擎听出字的 13 段及其 2 个文件 |
 | MUSAN 纯器乐 `musan_music_*` | 13,786 条 / 21.9 h | 516 条 / 43 个文件 | 只用没被任何名单标过的文件：去掉含可懂唱词片段的 232 个文件、整文件判为有成句人声的 182 个文件 |
 | 英文背景人声 `babble_en_*` | 10,378 条 / 16.3 h | 596 条 / 300 段渲染 | 去掉引擎听出词的 466 段 |
+| 中文背景人声 `babble_zh_*` | 8,229 条 / 12.5 h | 560 条 / 295 段渲染 | 去掉引擎听出词的 2,854 段 |
 | 人声事件 `events_*` | 2,331 条 / 3.2 h | 259 条 / 72 个上传者 | 已过双引擎检查 |
 | 听得清的远处说话 `text_zh_*` / `text_en_*`（目标是原转写） | 3,993 条 / 11.3 h、447 条 / 1.2 h | 456 条 / 32 个场次、107 条 / 2 个会议 | 两个引擎都接近原转写 |
 
@@ -58,8 +59,8 @@
 - 事件留出组的上传者在 `fsd50k@single-event-train-20261215` 里还有 749 条，名单是 `exclude-fsd50k-single-event-train.txt`，S2 事件题训练用 `exclude_records` 排除。
 - 没有声明全局 `provenance.holdout`：这些留出只供 S2 选模，声明后会让以后所有声明同一来源键的训练自动丢掉这些组。
 - 不含数字静音和底噪，训练时生成。
-- 中文背景人声暂不收：3,000 段渲染全部混有 KeSpeech 的说话声，KeSpeech 许可（github.com/KeSpeech/KeSpeech 的 dataset_license.md）不许演绎，待确认。确认可用后，去掉脚本里的 `LICENSE_HOLD` 重跑即可。
-- 许可：无语音各源都允许商用（MUSAN CC BY 4.0、FSD50K CC0 / CC BY 3.0、LibriSpeech CC BY 4.0、SLR28 Apache 2.0）；远讲中文来自 MagicData-RAMC（CC BY-NC-ND 4.0），**仅研究用途**，渲染结果只能内部使用。
+- 中文背景人声来自 `babble_noise_train@v2-20261024` 的 AISHELL-2 和 KeSpeech 训练录音。3,000 段渲染均混有 KeSpeech，其 [许可第 2 条](https://github.com/KeSpeech/KeSpeech/blob/main/dataset_license.md) 写明 “you have no rights to make Adaptations on this datasets”。
+- 其他无语音源包括 MUSAN CC BY 4.0、FSD50K CC0 / CC BY 3.0、LibriSpeech CC BY 4.0、SLR28 Apache 2.0。远讲中文来自 MagicData-RAMC（CC BY-NC-ND 4.0），**仅研究用途**，渲染结果只能内部使用。
 
 ## ts_scene_pool
 
