@@ -1,0 +1,82 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: fakeorreal_norm
+  version: yorku-20250429
+  languages:
+  - en
+  tasks:
+  - deepfake_detection
+  aliases: []
+  artifacts:
+  - name: source
+    kind: source-directory
+    root_alias: fakeorreal_norm
+    relative_path: source/yorku-20250429
+    metadata:
+      file_count: 53882
+      expected_bytes: 5544395851
+      tree_sha256: 0078866f7d92e22608fd2db435d439015663095f087d6bab84d551570407f16c
+  - name: audio-index
+    kind: audio-index
+    root_alias: fakeorreal_norm
+    relative_path: versions/yorku-20250429/audio-index.jsonl.gz
+    sha256: de040d22e8836a420fd158c4ae77fdf1fce07edd2baa995cc6ac28278814b766
+    metadata:
+      record_count: 53868
+  - name: train-records
+    kind: audio-records
+    root_alias: fakeorreal_norm
+    relative_path: versions/yorku-20250429/records/train.jsonl.gz
+    sha256: 5816665af4b2826e923fe9df6b6d3fc1439088d3696cacf08362ff66151b323b
+    metadata:
+      record_count: 53868
+  splits:
+    train:
+      artifacts:
+        records:
+        - train-records
+        audio_index:
+        - audio-index
+        source:
+        - source
+      task: deepfake_detection
+      statistics:
+        records: 53868
+        bonafide: 26941
+        spoof: 26927
+        duration_hours: 47.5888
+        duration_basis: audio header duration (soundfile) of every file in the split
+        sample_formats:
+          1ch/16000Hz: 53868
+        by_attack:
+          spoof: 26927
+          bonafide: 26941
+  provenance:
+    audio_construction:
+    - real_recording
+    - tts
+    text_source: none
+    speaker_source: none
+    listening:
+      status: none
+    allowed_uses:
+    - train
+    summary: FoR for-norm 伪造检测训练集
+    source: York University BIL
+    source_id: yorku-bil:for-norm
+    revision: share 2025-04-29
+    url: https://bil.eecs.yorku.ca/datasets/
+    paper: https://doi.org/10.1109/SPED.2019.8906599
+    release_date: '2019'
+    description: Fake-or-Real（FoR，York University）for-norm 版的 training 部分：英文，真人语音（多个公开朗读与演讲来源）和早期商用 / 开源 TTS（Google、Amazon、Baidu、Deep Voice 3 等）合成语音，按性别、音量、采样率做过归一化。53,868 条 16 kHz 单声道 wav、47.59 小时，真人 26,941、伪造 26,927（按目录 real / fake 定标签）。只收 training，validation 和 testing 没有下载；testing 已在 speech_deepfake_bench（for-norm、for-norm-dfarena 划分）里做评测，两边音频哈希没有重合。没有说话人和生成系统标注。原始归档 for-norm.tar.gz 的 SHA256（bcff3203…）由上传方记录。 经 COS 暂存目录 incoming/majunjie/20261210-deepfake/ 入库（AF-642，马浚杰从官方源下载上传，每个文件上传后读回比对 SHA256；开发机拉取后逐个文件对照上传清单 partial-batch-*.json 的 SHA256 和字节数核对）。 发布方未写明许可。创始人 12-16 决定可用于训练。
+    license:
+    - unspecified
+    license_terms: 发布方未写明
+    download_scope: for-norm.tar.gz 中的 for-norm/training/{real,fake}
+    integrity: verified
+    integrity_method: 每个文件对照上传清单 partial-batch-*.json 的 SHA256 和字节数（上传方从官方归档读出后计算）；source 目录树哈希按 路径\0字节数\0SHA256 排序累加
+    source_keys:
+    - namespace: fakeorreal_norm
+      fields:
+      - id
+    intake_task: AF-642
+    local_scan_date: '2026-12-15'

@@ -1,0 +1,90 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: add2023_track1_2
+  version: zenodo-12151404
+  languages:
+  - zh
+  tasks:
+  - deepfake_detection
+  aliases: []
+  artifacts:
+  - name: source
+    kind: source-directory
+    root_alias: add2023_track1_2
+    relative_path: source/zenodo-12151404
+    metadata:
+      file_count: 108339
+      expected_bytes: 5505638384
+      tree_sha256: b6ef98d9b96d04774a9fe369c175cda89abb6b91cebdf6bc1f1ec48ab70472ef
+  - name: audio-index
+    kind: audio-index
+    root_alias: add2023_track1_2
+    relative_path: versions/zenodo-12151404/audio-index.jsonl.gz
+    sha256: d69ce555d6df42fdf170ae5be58163964bf448d3b8a6f9d21b6ec17ae0c20d8d
+    metadata:
+      record_count: 27084
+  - name: download_state
+    kind: dataset-state
+    root_alias: add2023_track1_2
+    relative_path: versions/zenodo-12151404/download_state/state.json
+    sha256: adaa98ee9b619ef6360da8e34c8af2c9c56235dbdd4a1975fa5f4e2996886e7f
+    expected_bytes: 993
+  - name: train-records
+    kind: audio-records
+    root_alias: add2023_track1_2
+    relative_path: versions/zenodo-12151404/records/train.jsonl.gz
+    sha256: eedda2a67ba731be4ff3de1069859132c06546b5da1a0d180406f795617c34f5
+    metadata:
+      record_count: 27084
+  splits:
+    train:
+      artifacts:
+        records:
+        - train-records
+        audio_index:
+        - audio-index
+        source:
+        - source
+      task: deepfake_detection
+      statistics:
+        records: 27084
+        bonafide: 3012
+        spoof: 24072
+        duration_hours: 23.7099
+        duration_basis: audio header duration (soundfile) of every file in the split
+        sample_formats:
+          1ch/16000Hz: 27084
+        by_attack:
+          spoof: 24072
+          bonafide: 3012
+  provenance:
+    audio_construction:
+    - real_recording
+    - tts
+    text_source: none
+    speaker_source: none
+    listening:
+      status: none
+    allowed_uses:
+    - train
+    - model_selection
+    summary: ADD 2023 赛道 1.2 训练集（伪造检测）
+    source: Zenodo
+    source_id: zenodo:12151404
+    revision: '12151404'
+    url: https://zenodo.org/records/12151404
+    paper: https://arxiv.org/abs/2305.13774
+    release_date: 2024-06
+    description: ADD 2023（第二届音频深度伪造检测挑战）赛道 1.2（伪造音频检测）的训练集：中文，真人语音和多种 TTS / 语音转换生成的伪造语音。27,084 条 wav，真人 3,012、伪造 24,072，标签取官方 label.txt（genuine / fake）。包里另有官方提供的 GD_gram 特征（.mat，81,252 个），原样保留在 source 目录，不生成记录。只收训练集，开发集没有下载；本地鉴伪评测集的 add2023-r1 / r2 是这个赛道的两轮评测集，两边音频哈希没有重合。没有说话人标注。 AF-642 第四批：开发机直接从官方源下载（不经 COS 暂存目录），每个文件和发布方公布的校验值核对。许可原样为非商用（CC BY-NC-ND 4.0）；创始人 12-15 决定可入库并用于训练。
+    license:
+    - cc-by-nc-nd-4.0
+    license_terms: CC BY-NC-ND 4.0（非商用、不得演绎）；创始人 12-15 决定可入库并用于训练
+    download_scope: Zenodo 12151404 的 track1_2-train.tar.gz（开发集 track1_2-dev 没有下载），在 source 目录原样解压
+    integrity: verified
+    integrity_method: track1_2-train.tar.gz 的 MD5 与 Zenodo 记录 API 一致；解压后的文件逐个记 SHA256，source 目录树哈希按 路径\0字节数\0SHA256 排序累加
+    source_keys:
+    - namespace: add2023_t1_2
+      fields:
+      - id
+      pattern: ADD2023_T1\.2_T_\d{8}
+    intake_task: AF-642
+    local_scan_date: '2026-12-15'

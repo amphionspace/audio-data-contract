@@ -1,0 +1,98 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: replaydf
+  version: hf-7e9b41244104
+  languages:
+  - en
+  - de
+  - fr
+  - es
+  - it
+  - pl
+  tasks:
+  - deepfake_detection
+  aliases: []
+  artifacts:
+  - name: source
+    kind: source-directory
+    root_alias: replaydf
+    relative_path: source/hf-7e9b41244104
+    metadata:
+      file_count: 55179
+      expected_bytes: 23930203750
+      tree_sha256: ddda04b18ce14d4db056624e5d29664a92e4dbd4d8012926b745de3fe88d94a0
+  - name: audio-index
+    kind: audio-index
+    root_alias: replaydf
+    relative_path: versions/hf-7e9b41244104/audio-index.jsonl.gz
+    sha256: 7265fb460c282b6b909c5971e10ee822d2dc819aa35495aefa3454f3e91c6b8c
+    metadata:
+      record_count: 52800
+  - name: download_state
+    kind: dataset-state
+    root_alias: replaydf
+    relative_path: versions/hf-7e9b41244104/download_state/state.json
+    sha256: b64060717d7e06fd6935aed2669b3518652f18206cdc11e24fae3bbe3e007148
+    expected_bytes: 961
+  - name: train-records
+    kind: audio-records
+    root_alias: replaydf
+    relative_path: versions/hf-7e9b41244104/records/train.jsonl.gz
+    sha256: 607f56a274e9be98d09cd42c3770a1387a302f43a1891ea103a2f76ea1d7204f
+    metadata:
+      record_count: 52800
+  splits:
+    train:
+      artifacts:
+        records:
+        - train-records
+        audio_index:
+        - audio-index
+        source:
+        - source
+      task: deepfake_detection
+      statistics:
+        records: 52800
+        bonafide: 26400
+        spoof: 26400
+        duration_hours: 133.7745
+        duration_basis: audio header duration (soundfile) of every file in the split
+        sample_formats:
+          1ch/22050Hz: 46560
+          2ch/22050Hz: 6240
+        by_attack:
+          bonafide: 26400
+          bark: 6600
+          vits: 6600
+          xtts_v1.1: 6600
+          xtts_v2: 6600
+  provenance:
+    audio_construction:
+    - real_recording
+    - tts
+    text_source: none
+    speaker_source: none
+    listening:
+      status: none
+    allowed_uses:
+    - train
+    - model_selection
+    summary: ReplayDF 扬声器重放录音（伪造检测）
+    source: Hugging Face
+    source_id: hf:mueller91/ReplayDF
+    revision: 7e9b4124410455ec7837d69ded6fc8e8eda95292
+    url: https://huggingface.co/datasets/mueller91/ReplayDF
+    paper: https://arxiv.org/abs/2505.14862
+    release_date: 2025-05
+    description: ReplayDF（Müller et al., Interspeech 2025）：把真人语音（M-AILABS 有声书）和 MLAAD v5 的 TTS 伪造语音用不同的扬声器播放、再用不同的麦克风录回来，研究重放攻击对伪造检测的影响。发布方说明为 109 种扬声器-麦克风组合、4 种 TTS 模型，目录里是 110 个录制编号（labels.setup，labels.mic、labels.loudspeaker 为设备），6 种语言（en、de、fr、es、it、pl），全部是重新录制的音频，没有原始未重放的文件。标签取各组合目录下的 meta.csv（bona-fide / spoof，labels.generator 为 TTS 架构或 bonafide，metadata.original_file 为被重放的原始文件）。共 52,800 条、133.77 小时（22.05 kHz，其中 6,240 条是双声道），真人 26,400、伪造 26,400（bark、vits、xtts_v1.1、xtts_v2 各 6,600），每种语言 8,800 条。上游有一处元数据错误：录制编号 0129dbe27753 目录里的 meta.csv 是 09252b6aeda2 的副本（uid 和设备列写的是后者，音频哈希两边不同），所以标签按目录内的相对路径对应 meta.csv，设备改取 aux/<编号>/info.txt（第一行扬声器、第二行麦克风）。发布方没有划分，全部放在 train。另含每个组合的录制说明、扫频与房间冲激响应（aux/，不生成记录）和 MOS 打分（mos/），原样保留在 source 目录。本地鉴伪评测集里没有 ReplayDF，两边音频哈希没有重合。 AF-642 第四批：开发机经 hf-mirror 直接从 Hugging Face 下载（不经 COS 暂存目录），每个文件和固定提交的 LFS SHA256 / git blob SHA1 核对。许可原样为非商用（CC BY-NC 4.0）；创始人 12-15 决定可入库并用于训练。
+    license:
+    - cc-by-nc-4.0
+    license_terms: 数据卡元数据为 CC BY-NC 4.0，正文写 Attribution-NonCommercial-ShareAlike 4.0 但链接指向 by-nc/4.0；只限非商用研究；创始人 12-15 决定可入库并用于训练
+    download_scope: Hugging Face mueller91/ReplayDF 提交 7e9b4124 的全部文件（wav、aux、mos、README 和图片）
+    integrity: verified
+    integrity_method: 每个文件对照 Hugging Face 固定提交 7e9b4124 的 LFS SHA256（小文件为 git blob SHA1），下载日志在 versions/hf-7e9b41244104/download_state/；source 目录树哈希按 路径\0字节数\0SHA256 排序累加
+    source_keys:
+    - namespace: replaydf
+      fields:
+      - id
+    intake_task: AF-642
+    local_scan_date: '2026-12-15'

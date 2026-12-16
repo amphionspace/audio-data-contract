@@ -257,5 +257,17 @@
   "voicebench": "/workspace/data/datasets/voicebench",
   "vcb_bench": "/workspace/data/datasets/vcb_bench",
   "otospeech_video_full_duplex_21h": "/workspace/data/datasets/otospeech_video_full_duplex_21h",
-  "csemotions": "/workspace/data/datasets/csemotions"
+  "csemotions": "/workspace/data/datasets/csemotions",
+  "ljspeech": "/workspace/data/datasets/ljspeech",
+  "asvspoof2019_la": "/workspace/data/datasets/asvspoof2019_la",
+  "fakeorreal_norm": "/workspace/data/datasets/fakeorreal_norm",
+  "librisevoc": "/workspace/data/datasets/librisevoc",
+  "wavefake": "/workspace/data/datasets/wavefake",
+  "dfadd": "/workspace/data/datasets/dfadd",
+  "asvspoof5": "/workspace/data/datasets/asvspoof5",
+  "asvspoof2015": "/workspace/data/datasets/asvspoof2015",
+  "add2023_track1_2": "/workspace/data/datasets/add2023_track1_2",
+  "replaydf": "/workspace/data/datasets/replaydf",
+  "add2023_track3": "/workspace/data/datasets/add2023_track3",
+  "speechfake": "/workspace/data/datasets/speechfake"
 }

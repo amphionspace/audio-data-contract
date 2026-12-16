@@ -77,6 +77,42 @@ AMI 英文会议的近讲耳麦版
 
 - `apptek_callcenter@hf-b98967d9946f`：AppTek 2026 年发布的英文呼叫中心长对话评测集，873 通电话、合并后 151.1 小时（发布方统计语音 128.6 小时），每通 5–15 分钟， 14 个口音组（澳、加、中、英格兰、苏格兰、威尔士、爱尔兰、印度、墨西哥、新加坡、美国非裔、美国通用、美国南方、南非）， 16 个服务领域，坐席和客户两人对话，在受控条件下录制。两种配置：test 把每通电话拆成两条单声道音轨，各有一整段逐字参考文本 （保留 (um) 等语气词和 ~ 标出的断词），发布方建议用 Silero VAD 切段后按 Whisper 规范化算 WER，附 score.py； diarization 把双方合成一个文件，给出带说话人、角色、性别的时间戳分段（94,679 段），可评测说话人日志和带说话人的转写。 两种配置是同一批电话，test 登记为 diarization 的子划分，不重复计时。仓库中部分 metadata.jsonl 因镜像返回不实的 gzip 压缩头， 改用 curl 下载并按上游 git 哈希校验。CC BY-SA 4.0
 
+### asvspoof2015
+
+ASVspoof 2015 欺骗检测语料（伪造检测）
+
+语言：en · 任务：deepfake_detection
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [asvspoof2015@datashare-10283-853](../../catalog/asvspoof2015.yaml#L1) | 232.9 | 已登记 | 没有 |
+
+- `asvspoof2015@datashare-10283-853`：ASVspoof 2015（第一届自动说话人验证欺骗与对抗挑战）：英文朗读真人录音和 10 种语音合成 / 语音转换攻击（S1–S10）。按官方 CM 协议分三个划分：train 16,375 条（真人 3,750，S1–S5 伪造 12,625，25 位说话人）、dev 53,372 条（真人 3,497，S1–S5 伪造 49,875）、eval 193,404 条（真人 9,404，S1–S10 伪造 184,000，S6–S10 是 train 里没有的攻击），全部 16 kHz 单声道 wav、共 232.93 小时；labels.attack 为 S1–S10 或 bonafide。另有 28,780 个只用于说话人验证注册的文件不在 CM 协议里，没有生成记录，留在 source 目录。三个划分都不在本地鉴伪评测集里，两边音频哈希没有重合。官方协议 protocol.tar.gz、readme 和文件说明存在 record/。许可按上传方记录为 CC BY 4.0（DataShare 记录 10283/853），使用时署名。 经 COS 暂存目录 incoming/majunjie/20261210-deepfake/ 入库（AF-642，马浚杰从官方源下载上传，每个文件上传后读回比对 SHA256；开发机拉取后逐个文件对照上传清单 partial-batch-*.json 的 SHA256 和字节数核对）
+
+### asvspoof2019_la
+
+ASVspoof 2019 逻辑访问训练集（伪造检测）
+
+语言：en · 任务：deepfake_detection
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [asvspoof2019_la@datashare-10283-3336](../../catalog/asvspoof2019_la.yaml#L1) | 24.2 | 已登记 | 没有 |
+
+- `asvspoof2019_la@datashare-10283-3336`：ASVspoof 2019 逻辑访问（LA）赛道的训练集：VCTK 说话人的英文朗读，真人 2,580 条，伪造 22,800 条（A01–A06 六种 TTS / 语音转换系统各 3,800 条），共 25,380 条 16 kHz flac、24.15 小时、20 位说话人。标签取官方协议 ASVspoof2019.LA.cm.train.trn.txt（labels.attack 为 A01–A06 或 bonafide）。只收 train，dev 和 eval 没有下载；eval 已在 speech_deepfake_bench（asvspoof2019-la 划分）里做评测，两边音频哈希没有重合。官方 dev / eval 协议文件随包保留在 LA/ASVspoof2019_LA_cm_protocols/。ODC-By 1.0，使用时署名。 经 COS 暂存目录 incoming/majunjie/20261210-deepfake/ 入库（AF-642，马浚杰从官方源下载上传，每个文件上传后读回比对 SHA256；开发机拉取后逐个文件对照上传清单 partial-batch-*.json 的 SHA256 和字节数核对）
+
+### asvspoof5
+
+ASVspoof 5 训练集（伪造检测）
+
+语言：en · 任务：deepfake_detection
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [asvspoof5@zenodo-14498691](../../catalog/asvspoof5.yaml#L1) | 604.0 | 已登记 | 没有 |
+
+- `asvspoof5@zenodo-14498691`：ASVspoof 5（2024）的训练集 flac_T：Multilingual LibriSpeech 英文部分的众包朗读录音，以及 8 种 TTS / 语音转换攻击（A01–A08）生成的伪造语音。182,357 条 16 kHz flac、603.96 小时、400 位说话人，真人 18,797、伪造 163,560（每种攻击 20,445）。标签取官方协议 ASVspoof5.train.tsv（labels.attack 为 A01–A08 或 bonafide，labels.gender 为说话人性别）。只收 train，dev（flac_D）和 eval（flac_E）没有下载；eval 已在 speech_deepfake_bench（asvspoof5-eval 划分）里做评测，两边音频哈希没有重合。协议包 ASVspoof5_protocols.tar.gz、官方 README 和 LICENSE 存在 record/。ODC-By 1.0，使用时署名。 经 COS 暂存目录 incoming/majunjie/20261210-deepfake/ 入库（AF-642，马浚杰从官方源下载上传，每个文件上传后读回比对 SHA256；开发机拉取后逐个文件对照上传清单 partial-batch-*.json 的 SHA256 和字节数核对）
+
 ### audioset_esc_test
 
 AudioSet 背景声场景描述评测集
@@ -232,6 +268,18 @@ CS-Dialogue 对话中的纯英文语句
 - `datahive_en_conversations@hf-4406150157ea`：DataHive 用自家 Hive Calls 手机 App 收集的北美英语自然通话：参与者给自己认识的亲友打电话，不给脚本也不指定话题，2026-10-28 至 11-28 录制。公开样本 36 场、5 小时 1 分 31 秒、63 位说话人（18–30 岁 17 人、31–45 岁 28 人、46 岁以上 18 人），单场 3–25 分钟；每个文件是整通电话，主叫在左声道、被叫在右声道，两路按同一时间轴对齐，Ogg Opus 约 128 kbps，除个人信息打码音外没有降噪或响度处理，适合全双工对话、话轮和重叠研究。每场附 JSONL 元数据：话题、年龄段、话轮速率、停顿、重叠比例、带时间戳的机器转写（不是人工转写）和打码位置。完整 100 小时（356 场、399 人）需发邮件申请，不在本登记范围内。样本 CC BY 4.0
 - `datahive_en_conversations@train-label-v1-20261201`：DataHive 英文熟人通话公开样本（36 通、5.03 h，主叫左声道、被叫右声道）。说话人按声道定；在两声道都没人说话的停顿（≥0.3 秒）处切 30–120 秒窗口，每个声道只取本人发言片段（上游时间前后各留 0.2 秒）拼起来用 Qwen3-ASR-1.7B 转写，与上游机器转写按 whisper 规整器统一写法后比，窗口内总编辑数 / 参照词数 ≤30% 的整窗保留。被拒 6 窗多为上游漏句或写错（抽看 6 条约 4 条）。上游把短附和语认成俄语、印地语、日语、中文等写法的 20 窗整窗去掉。文本按训练文本规范规则 2 的标点集合做确定性规整，词不改。停顿太少切不出窗口的约 1.6 h 没有用上。音频为两声道相加的单声道混音
 - 含派生版本（与源数据可能重叠）
+
+### dfadd
+
+DFADD 扩散与流匹配 TTS 伪造训练集
+
+语言：en · 任务：deepfake_detection
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [dfadd@hf-dfc1eeab3cb0](../../catalog/dfadd.yaml#L1) | 213.3 | 已登记 | 没有 |
+
+- `dfadd@hf-dfc1eeab3cb0`：DFADD（Du et al., IEEE SLT 2024）：用 5 种扩散 / 流匹配 TTS（GradTTS、MatchaTTS、NaturalSpeech 2、P-Flow、StyleTTS 2）合成 VCTK 说话人语句的伪造语音，真人侧是 VCTK 原始录音。这里只收作者划分的 train：真人 42,965 条（home/isjwdu/Work/Dataset/DFADD/DATASET_VCTK_BONAFIDE/train，wav），伪造 157,500 条（每个系统约 31,500 条 flac），共 200,465 条 16 kHz、213.33 小时、106 位说话人；标签按目录定，labels.generator 为系统名或 bonafide。valid / test 没有下载，各系统的 train/valid/test 列表随包保留；test 已在 speech_deepfake_bench（dfadd 划分）里做评测，两边音频哈希没有重合。Hugging Face 仓库 main 最后修改于 2025-04-07，上传方 12-11 下载的 main 即 dfc1eeab3cb0。数据卡许可 MIT，真人录音来自 VCTK（CC BY 4.0）。来源键 vctk:pXXX_YYY 或 vctk:s5_YYY 与真人录音编号对应。 经 COS 暂存目录 incoming/majunjie/20261210-deepfake/ 入库（AF-642，马浚杰从官方源下载上传，每个文件上传后读回比对 SHA256；开发机拉取后逐个文件对照上传清单 partial-batch-*.json 的 SHA256 和字节数核对）。 评测隔离：按语料原始语句编号（LibriTTS、VCTK、AISHELL-1/3、LJSpeech）和 speech_deepfake_bench 比对，源语句被评测集用到的记录登记为 bench-overlap-<划分> 名单（codecfake 196,439），记录仍留在 train，要报某个评测集的盲测成绩时用对应名单作 exclude_records
 
 ### dipco
 
@@ -400,6 +448,18 @@ Emilia 英语野外语音（已清洗）
 - `eurospeech@hf-7a55bbcee393`：ETH Zurich 发布（NeurIPS 2025 数据集），22 个欧洲国家议会的发言录音，VAD 切成 3–20 秒，再用 ASR 把官方会议记录对齐到 语音段。本地只下了英国议会（uk 配置，英语）：train 888,252 段 3,711.5 h（1,130 场会议）、validation 9,181 段 38.1 h （15 场）、test 9,268 段 38.7 h（12 场），共 3,788.3 h，16 kHz 单声道 WAV。按整场会议划分，三份之间没有共用的源录音。 HF 版实际滤到 CER ≤ 0.30（数据卡写的是 CER < 20%）。文本是 Hansard 编辑过的官方记录，不是逐字转写：human_transcript 与 ASR 结果（asr_transcript）的 CER 中位数约 0.15、WER 中位数约 0.29，训练前建议按 cer 字段再筛或重新清洗。没有说话人 标签。音频按英国议会 PRU 下载与分享条款使用（不是开放许可，使用前核对），文本为 Open Government Licence v3。 其余 21 国没有下载：葡萄牙语由另一条工作线处理，其他语种不在本项目范围内
 - `eurospeech@train-label-v1-20261202`：EuroSpeech uk train（英国议会，888,252 段 / 3,711.5 h）逐段重新定文本，规则同 worldspeech@train-label-v1-20261202：官方 Hansard（编辑稿）与 Qwen3-ASR-1.7B 转写按 whisper 规整器统一写法后 WER ≤10% 用 Hansard（metadata.text_source official）；否则 Qwen 与数据集自带 ASR 转写 ≤10% 改用 Qwen 文本（qwen3-asr，metadata.official_text 留原文）；都不过的丢。试跑 1,500 段：Hansard vs Qwen 中位 22.1%，Qwen vs 自带 ASR 中位 2.4%；抽看改用 Qwen 的 20 条都更贴近实际说的话（Hansard 删改口语、偶有词粘连），丢弃多是 Hansard 只覆盖音频的一部分或 Qwen 听错。保留 754,898 段 / 3,159.7 h（Hansard 678.8 h，Qwen 2,480.9 h）；丢 551.8 h（文本对不上 550.8 h、Qwen 循环 0.9 h、含非拉丁字母 0.07 h）。按段长各档保留 80–86%，按数据集 CER 各档保留 82–88%，没有偏向某类段。文本按规则 2 标点集合确定性规整，词不改（去掉 Hansard 里的 HH:MM:SS 时间戳）。音频是版本目录 audio/uk/ 下 16 kHz 单声道 FLAC（由原 WAV 无损转存）。validation、test 按场次划分、与 train 没有共用录音，没有动，留作评测候选。音频按英国议会 PRU 条款、文本 OGL v3，用户 2026-12-01 确认所有授权都可用于训练
 - 含派生版本（与源数据可能重叠）
+
+### fakeorreal_norm
+
+FoR for-norm 伪造检测训练集
+
+语言：en · 任务：deepfake_detection
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [fakeorreal_norm@yorku-20250429](../../catalog/fakeorreal_norm.yaml#L1) | 47.6 | 已登记 | 没有 |
+
+- `fakeorreal_norm@yorku-20250429`：Fake-or-Real（FoR，York University）for-norm 版的 training 部分：英文，真人语音（多个公开朗读与演讲来源）和早期商用 / 开源 TTS（Google、Amazon、Baidu、Deep Voice 3 等）合成语音，按性别、音量、采样率做过归一化。53,868 条 16 kHz 单声道 wav、47.59 小时，真人 26,941、伪造 26,927（按目录 real / fake 定标签）。只收 training，validation 和 testing 没有下载；testing 已在 speech_deepfake_bench（for-norm、for-norm-dfarena 划分）里做评测，两边音频哈希没有重合。没有说话人和生成系统标注。原始归档 for-norm.tar.gz 的 SHA256（bcff3203…）由上传方记录。 经 COS 暂存目录 incoming/majunjie/20261210-deepfake/ 入库（AF-642，马浚杰从官方源下载上传，每个文件上传后读回比对 SHA256；开发机拉取后逐个文件对照上传清单 partial-batch-*.json 的 SHA256 和字节数核对）。 发布方未写明许可。创始人 12-16 决定可用于训练
 
 ### fleurs_en
 
@@ -626,6 +686,18 @@ LibriMix 官方测试 + SpeakerBeam 注册
 
 - `librimix_test@speakerbeam-v1-20261209`：LibriMix（Cosentino 等 2020）test 的 2 人、3 人混音各 3,000 段，按官方 metadata 与 create_librimix_from_metadata.py 的 16 kHz、max、mix_clean 配方从 LibriSpeech test-clean 生成（float32 读取、乘增益、末尾补零、相加，16 位 WAV），全部与本机已有的 LibriMix 官方生成（librimix 源目录 LibriMix_960-e58e26ef/Libri{2,3}Mix/wav16k/max/test/mix_clean）逐样本相同。每段混音里每个说话人轮流当目标；注册音频按 BUT SpeakerBeam 的 map_mixture2enrollment（TSE 通用列表，TCP、SQ-Whisper 等 TS-ASR 论文沿用）取同一测试集另一段混音里此人的源信号（同一配方的 16 kHz max 源，增益相同、末尾补零到那段混音的长度）。参考文本为 LibriSpeech 原文（大写、无标点），取自 OpenSLR 官方 test-clean 包的 *.trans.txt；本机 LibriSpeech test-clean 的 2,620 个 flac 与该官方包逐字节相同。只用于评测，不进训练
 
+### librisevoc
+
+LibriSeVoc 声码器重合成（伪造检测）
+
+语言：en · 任务：deepfake_detection
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [librisevoc@zenodo-15127251](../../catalog/librisevoc.yaml#L1) | 242.9 | 已登记 | 没有 |
+
+- `librisevoc@zenodo-15127251`：LibriSeVoc（Sun et al., CVPR 2023 workshop）：LibriTTS 的真人语句（gt）及其用 6 种神经声码器（DiffWave、MelGAN、Parallel WaveGAN、WaveGrad、WaveNet、WaveRNN）逐句重合成的版本，每种 13,201 条，共 92,407 条 24 kHz 单声道 wav、242.91 小时；labels.generator 为声码器名或 bonafide，说话人取文件名里的 LibriTTS 读者编号。这 92,407 个文件和 speech_deepfake_bench 里的 LibriSeVoc 音频逐字节相同：spoofradar 的 librisevoc-test 用其中 18,487 条，df-arena 的 librisevoc-all 用全部。这里把 spoofradar 用的 18,487 条单列为 spoofradar_test（只作内部定位，不进训练），其余 73,920 条为 train；用 train 训练后，df-arena 的 librisevoc-all 成绩不再是盲测，要另报或排除。 经 COS 暂存目录 incoming/majunjie/20261210-deepfake/ 入库（AF-642，马浚杰从官方源下载上传，每个文件上传后读回比对 SHA256；开发机拉取后逐个文件对照上传清单 partial-batch-*.json 的 SHA256 和字节数核对）。 评测隔离：按语料原始语句编号（LibriTTS、VCTK、AISHELL-1/3、LJSpeech）和 speech_deepfake_bench 比对，源语句被评测集用到的记录登记为 bench-overlap-<划分> 名单（librisevoc-all 92,407；librisevoc-test 18,487），记录仍留在 train，要报某个评测集的盲测成绩时用对应名单作 exclude_records
+
 ### librispeech
 
 英文有声书朗读（LibriSpeech）；含热词和加噪版
@@ -690,14 +762,16 @@ LibriSpeechMix 官方 TS 测试
 
 ### ljspeech
 
-单人英文朗读（LJSpeech）
+LJSpeech 1.1 英语单人朗读（伪造检测真人侧）
 
-语言：en · 任务：语音识别、语音合成
+语言：en · 任务：语音识别、deepfake_detection、语音合成
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
+| [ljspeech@1.1](../../catalog/ljspeech.yaml#L1) | 23.9 | 已登记 | 没有 |
 | [ljspeech@tts-unified-v0.1](../../catalog/tts_unified.yaml#L1045) | 23.9 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/ljspeech/`、`amphion-tts-data-1373259071:LJSpeech/`（原始数据） |
 
+- `ljspeech@1.1`：LJ Speech 1.1：一位女性朗读 7 本非虚构书籍的英文片段，13,100 条 22.05 kHz 单声道 wav、23.92 小时，带人工转写 metadata.csv。记录里不带文本（人工转写在 source 目录的 metadata.csv）。这里登记为伪造语音检测的真人（bonafide）样本，和 wavefake@zenodo-5642694 里 7 个 ljspeech_* 声码器重合成目录成对使用（WaveFake 配方的真人侧）；发布方没有官方划分，全部放在 train。记录 target 全为 bonafide，labels.speaker 为 LJ。来源键 ljspeech:LJxxx-xxxx 与 WaveFake 的 LJSpeech 重合成共用，按录音编号排除时会同时排除两边。原始归档 LJSpeech-1.1.tar.bz2 的 SHA256（be1a3045…）由上传方核对过。公有领域。 经 COS 暂存目录 incoming/majunjie/20261210-deepfake/ 入库（AF-642，马浚杰从官方源下载上传，每个文件上传后读回比对 SHA256；开发机拉取后逐个文件对照上传清单 partial-batch-*.json 的 SHA256 和字节数核对）
 - `ljspeech@tts-unified-v0.1`：音频编码字节存放在 Lance 表内；原始划分在 metadata_json.original_split，统一输出全部为 train。ASR 用 tts_lance.iter_asr_samples（tts-asr-rules/v1）读取，会排除原始 dev/test 等
 
 ### magicdata_multistream_en
@@ -1305,6 +1379,30 @@ VoxPopuli 英语欧洲议会发言
 | [aishell5@far-mic-v1-20261010](../../catalog/zh_dialogue.yaml#L350) | 445.4 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/aishell5/` |
 
 - 含派生版本（与源数据可能重叠）
+
+### add2023_track1_2
+
+ADD 2023 赛道 1.2 训练集（伪造检测）
+
+语言：zh · 任务：deepfake_detection
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [add2023_track1_2@zenodo-12151404](../../catalog/add2023_track1_2.yaml#L1) | 23.7 | 已登记 | 没有 |
+
+- `add2023_track1_2@zenodo-12151404`：ADD 2023（第二届音频深度伪造检测挑战）赛道 1.2（伪造音频检测）的训练集：中文，真人语音和多种 TTS / 语音转换生成的伪造语音。27,084 条 wav，真人 3,012、伪造 24,072，标签取官方 label.txt（genuine / fake）。包里另有官方提供的 GD_gram 特征（.mat，81,252 个），原样保留在 source 目录，不生成记录。只收训练集，开发集没有下载；本地鉴伪评测集的 add2023-r1 / r2 是这个赛道的两轮评测集，两边音频哈希没有重合。没有说话人标注。 AF-642 第四批：开发机直接从官方源下载（不经 COS 暂存目录），每个文件和发布方公布的校验值核对。许可原样为非商用（CC BY-NC-ND 4.0）；创始人 12-15 决定可入库并用于训练
+
+### add2023_track3
+
+ADD 2023 赛道 3 训练集（伪造算法识别）
+
+语言：zh · 任务：deepfake_detection
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [add2023_track3@zenodo-12179632](../../catalog/add2023_track3.yaml#L1) | 34.9 | 已登记 | 没有 |
+
+- `add2023_track3@zenodo-12179632`：ADD 2023 赛道 3（伪造算法识别）的训练集：中文，7 类各 3,200 条（1 类真人、6 类伪造算法），标签取官方 label.txt（0–6），labels.algorithm_class 为原始类号。官方没写哪一类是真人：类 6 的原始文件名是 AISHELL-3 的语句编号（log_train.txt），抽一条和 AISHELL-3 原录音比对相关系数 0.9997，判为真人；类 0 来自商用 TTS 音色 xiaoyun，是伪造。登记 22,397 条、34.92 小时（16 kHz 15,997 条、24 kHz 6,400 条），真人 3,200、伪造 19,197；类 2 有 3 个上游文件只有 163–174 字节、没有音频，没生成记录。metadata.original_file 为 log_train.txt 里的原始路径（目录 A–G 对应类 0–6）。只收训练集，开发集没有下载；本地鉴伪评测集里没有这个赛道，两边音频哈希没有重合。 AF-642 第四批：开发机直接从官方源下载（不经 COS 暂存目录），每个文件和发布方公布的校验值核对。许可原样为非商用（CC BY-NC-ND 4.0）；创始人 12-15 决定可入库并用于训练。 评测隔离：按语料原始语句编号（LibriTTS、VCTK、AISHELL-1/3、LJSpeech）和 speech_deepfake_bench 比对，源语句被评测集用到的记录登记为 bench-overlap-<划分> 名单（codecfake 12,800；xmad-bench 178），记录仍留在 train，要报某个评测集的盲测成绩时用对应名单作 exclude_records
 
 ### aidatatang
 
@@ -4038,6 +4136,18 @@ Open ASR 榜公开测试集的 HF 快照
 
 - `real_t@hf-39ca3b88ffd4`：REAL-TSE 挑战赛（IEEE SLT 2026 卫星挑战赛）的目标说话人提取评测包：给定真实多人对话的混合片段和目标说话人的注册语音， 恢复目标说话人的语音；没有干净参考，用目标说话人的转写算识别错误率评估。每个试次是一对混合片段和注册片段，多个试次可共用 同一段混合音频；混合片段平均 17–18 秒，约一半时间有两人以上同时说话。dev 与 Interspeech 2025 论文的 PRIMARY 划分试次相同， eval1 取自同一批公开语料但会话不重叠，eval2 是新录制的中英文会议。全部为 16 kHz 单声道 16 bit WAV，每个试次附目标说话人 转写（eval 的转写已按 Whisper large-v2 分词器重新规范化）和重叠时段 JSON。本发布 v1.0.1 只新增了挑战赛剔除样本表，音频和 元数据与 v1.0.0（2026-08-23）相同。CC BY-SA 4.0；dev 和 eval1 派生自 AISHELL-4、AliMeeting、CHiME-6（CC BY-SA 4.0）、 AMI（CC BY 4.0）、DiPCo（CDLA-Permissive-1.0），使用时需同时引用来源语料
 
+### replaydf
+
+ReplayDF 扬声器重放录音（伪造检测）
+
+语言：de、en、es、fr、it、pl · 任务：deepfake_detection
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [replaydf@hf-7e9b41244104](../../catalog/replaydf.yaml#L1) | 133.8 | 已登记 | 没有 |
+
+- `replaydf@hf-7e9b41244104`：ReplayDF（Müller et al., Interspeech 2025）：把真人语音（M-AILABS 有声书）和 MLAAD v5 的 TTS 伪造语音用不同的扬声器播放、再用不同的麦克风录回来，研究重放攻击对伪造检测的影响。发布方说明为 109 种扬声器-麦克风组合、4 种 TTS 模型，目录里是 110 个录制编号（labels.setup，labels.mic、labels.loudspeaker 为设备），6 种语言（en、de、fr、es、it、pl），全部是重新录制的音频，没有原始未重放的文件。标签取各组合目录下的 meta.csv（bona-fide / spoof，labels.generator 为 TTS 架构或 bonafide，metadata.original_file 为被重放的原始文件）。共 52,800 条、133.77 小时（22.05 kHz，其中 6,240 条是双声道），真人 26,400、伪造 26,400（bark、vits、xtts_v1.1、xtts_v2 各 6,600），每种语言 8,800 条。上游有一处元数据错误：录制编号 0129dbe27753 目录里的 meta.csv 是 09252b6aeda2 的副本（uid 和设备列写的是后者，音频哈希两边不同），所以标签按目录内的相对路径对应 meta.csv，设备改取 aux/<编号>/info.txt（第一行扬声器、第二行麦克风）。发布方没有划分，全部放在 train。另含每个组合的录制说明、扫频与房间冲激响应（aux/，不生成记录）和 MOS 打分（mos/），原样保留在 source 目录。本地鉴伪评测集里没有 ReplayDF，两边音频哈希没有重合。 AF-642 第四批：开发机经 hf-mirror 直接从 Hugging Face 下载（不经 COS 暂存目录），每个文件和固定提交的 LFS SHA256 / git blob SHA1 核对。许可原样为非商用（CC BY-NC 4.0）；创始人 12-15 决定可入库并用于训练
+
 ### retention_replay
 
 原版 Qwen3-ASR 标注的多语种保持数据
@@ -4090,6 +4200,18 @@ Open ASR 榜公开测试集的 HF 快照
 | [speech_deepfake_bench@v1-20261103](../../catalog/speech_deepfake_bench.yaml#L1) | 3,463.7 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/speech_deepfake_bench/` |
 
 - `speech_deepfake_bench@v1-20261103`：SpoofRadar v1.0 与 Speech-DF-Arena 两个伪造语音检测排行榜使用的 16 个公开评测集，只用于评测，不进训练。每条记录的 target 为 bonafide（真人）或 spoof（伪造），metadata.protocols 保留两个榜单 protocol 中的原始样本 ID，可直接生成提交用的打分文件。官方 protocol 原样保存在 source/protocols/。各数据集许可证不同（ADD、Codecfake 为 CC BY-NC-ND 4.0，XMAD-Bench 为 CC BY-NC-SA 4.0），仅限内部研究评测，不得再分发
+
+### speechfake
+
+SpeechFake 双语伪造训练集（BD 部分）
+
+语言：en、es、et、fa、fi、fr、gl、he、hi、hu、id、is、it、ja、ka、ko、lv、zh · 任务：deepfake_detection
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [speechfake@modelscope-master-20261215](../../catalog/speechfake.yaml#L1) | 1,098.0 | 已登记 | 没有 |
+
+- `speechfake@modelscope-master-20261215`：SpeechFake（Ant Group 2025）：大规模伪造语音检测数据。这里只收官方 baseline 实验的训练清单 metadata/experiments/baseline/train_all.csv 用到的双语（BD）部分和真人部分，再加上传方训练配方额外用的 Real/CommonVoice：共 869,790 条 16 kHz 单声道 wav（1 条 32 kHz）、1,097.95 小时，真人 240,636、伪造 629,154。伪造按生成方式分 TTS 276,422、语音转换 VC 192,210、神经声码器重合成 NV 160,522，来自 30 个模型（CosyVoice、OpenVoice、HiFiGAN、Tortoise、MeloTTS、ChatTTS、Seed-VC、FireRedTTS 等），labels.generator 为 TTS / VC / NV 或 bonafide，labels.model 为模型名，labels.speaker 为清单里的说话人编号（873 个）。语言以英文（475,622）和中文（326,596）为主，Common Voice 真人另有 16 种语言各约 5,000 条（不在 train_all.csv 里，labels.note 注明）。baseline 的 dev / test 和多语（MD）部分没有下载，完整元数据（metadata.zip）、README、LICENSE 存在 record/。 经 COS 暂存目录 incoming/majunjie/20261210-deepfake/ 入库（AF-642，马浚杰从官方源下载上传，每个文件上传后读回比对 SHA256；开发机拉取后逐个文件对照上传清单 partial-batch-*.json 的 SHA256 和字节数核对）。 评测隔离：按语料原始语句编号（LibriTTS、VCTK、AISHELL-1/3、LJSpeech）和 speech_deepfake_bench 比对，源语句被评测集用到的记录登记为 bench-overlap-<划分> 名单（codecfake 333,576；dfadd 9,297；librisevoc-all 134,625；librisevoc-test 23,187；xmad-bench 3,818），记录仍留在 train，要报某个评测集的盲测成绩时用对应名单作 exclude_records
 
 ### starrail_voice
 
@@ -5269,6 +5391,18 @@ TSE 评测集：5 类声学环境，合成部分带干净目标
 - `vitw_far_field@punc-written-v1-20261029`：vitw_far_field@icefall-20260908 训练集原标注加书面化标点（GB/T 15834，逗号从紧）：微调后的 Qwen3-4B（Qwen3.8-27B 的 9.6 万条输出蒸馏）以 Qwen3-ASR-1.7B 听音频得到的带标点转写作语气提示，只往原标注里插标点。模型改动了原文的条目，把模型输出的标点按字对齐搬回原标注；每条以 。？！ 结尾；原标注的字、空格（首尾除外）和大小写不变。没有汉字的条目（英文句子、拼读字母）和标注为空的条目原样保留。文件与源 supervisions 条数、顺序相同，只换 text。试点 200 条人工参照上：WenetSpeech markF1 92.4、其他来源 88.9（老师 93.2 / 88.2，原 FireRedPunc 79.8）。约一半条目是英文句子，原样保留（含原有英文标点）；中文条目原有的标点按新规范重加
 - 含派生版本（与源数据可能重叠）
 - 已并入的旧版本：`vitw@2m-20261013-final-v1-20261120`（COS：`amphion-audio-backup-1373259071:audio-data-contract/datasets/vitw/`）
+
+### wavefake
+
+WaveFake 1.2.0 声码器伪造语音
+
+语言：en、ja · 任务：deepfake_detection
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [wavefake@zenodo-5642694](../../catalog/wavefake.yaml#L1) | 181.1 | 已登记 | 没有 |
+
+- `wavefake@zenodo-5642694`：WaveFake 1.2.0（Frank & Schönherr, NeurIPS 2021 Datasets）：用多种声码器把 LJSpeech（英文）和 JSUT（日文）的录音重合成或由 TTS 生成的伪造语音。这里收训练配方用到的 9 个目录：ljspeech_ 前缀 7 个（MelGAN、MelGAN-large、Multi-band MelGAN、Full-band MelGAN、HiFi-GAN、Parallel WaveGAN、WaveGlow，各 13,100 条，22.05 kHz）和 jsut_ 前缀 2 个（Multi-band MelGAN、Parallel WaveGAN，各 5,000 条，24 kHz），共 101,700 条、181.10 小时，全部 target 为 spoof，labels.generator 为目录名。真人侧是 ljspeech@1.1（同样的 LJ 录音编号，来源键共用 ljspeech 命名空间）；JSUT 真人录音没有收。WaveFake 里的 common_voices_prompts_from_conformer_fastspeech2_pwg_ljspeech（TTS）目录没有收。 经 COS 暂存目录 incoming/majunjie/20261210-deepfake/ 入库（AF-642，马浚杰从官方源下载上传，每个文件上传后读回比对 SHA256；开发机拉取后逐个文件对照上传清单 partial-batch-*.json 的 SHA256 和字节数核对）
 
 ### waxal-asr
 

@@ -1,0 +1,98 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: dfadd
+  version: hf-dfc1eeab3cb0
+  languages:
+  - en
+  tasks:
+  - deepfake_detection
+  aliases: []
+  artifacts:
+  - name: source
+    kind: source-directory
+    root_alias: dfadd
+    relative_path: source/hf-dfc1eeab3cb0
+    metadata:
+      file_count: 200521
+      expected_bytes: 15931399622
+      tree_sha256: 5282e11f0d67010bd730a4dad42656890088d6ebbf98b0c2258df7b4da0e06f3
+  - name: audio-index
+    kind: audio-index
+    root_alias: dfadd
+    relative_path: versions/hf-dfc1eeab3cb0/audio-index.jsonl.gz
+    sha256: 7d928009e9f167c5ef1f0a69212db69d357bd07dc253ed83d4254ee3a049d815
+    metadata:
+      record_count: 200465
+  - name: bench-overlap-codecfake
+    kind: record-id-list
+    root_alias: dfadd
+    relative_path: versions/hf-dfc1eeab3cb0/bench-overlap/codecfake.txt
+    sha256: d1f1cd0b40fc3cb94ff9fda0aa755ea569e827da476c417f434272f688df0c6f
+    expected_bytes: 11563945
+    metadata:
+      record_count: 196439
+      description: 源语句（同一语料的同一句录音，编码可不同）被 speech_deepfake_bench 的 codecfake 划分用到的记录 ID（196,439 条），可作 exclude_records
+  - name: train-records
+    kind: audio-records
+    root_alias: dfadd
+    relative_path: versions/hf-dfc1eeab3cb0/records/train.jsonl.gz
+    sha256: 66536c15900993e8972dd96c1ba715011e704c7f823b23b9f130bf9a53f427bf
+    metadata:
+      record_count: 200465
+  splits:
+    train:
+      artifacts:
+        records:
+        - train-records
+        audio_index:
+        - audio-index
+        source:
+        - source
+      task: deepfake_detection
+      statistics:
+        records: 200465
+        bonafide: 42965
+        spoof: 157500
+        duration_hours: 213.3271
+        duration_basis: audio header duration (soundfile) of every file in the split
+        sample_formats:
+          1ch/16000Hz: 200465
+        speakers: 106
+        by_attack:
+          GradTTS: 31500
+          MatchaTTS: 31200
+          NaturalSpeech2: 31500
+          PflowTTS: 31800
+          StyleTTS2: 31500
+          bonafide: 42965
+  provenance:
+    audio_construction:
+    - real_recording
+    - tts
+    text_source: none
+    speaker_source: corpus_labels
+    listening:
+      status: none
+    allowed_uses:
+    - train
+    - model_selection
+    summary: DFADD 扩散与流匹配 TTS 伪造训练集
+    source: Hugging Face
+    source_id: hf:isjwdu/DFADD
+    revision: dfc1eeab3cb0068db8e87a2b89a1ebd103665b1f
+    url: https://huggingface.co/datasets/isjwdu/DFADD
+    paper: https://arxiv.org/abs/2409.08731
+    release_date: 2024-09
+    description: DFADD（Du et al., IEEE SLT 2024）：用 5 种扩散 / 流匹配 TTS（GradTTS、MatchaTTS、NaturalSpeech 2、P-Flow、StyleTTS 2）合成 VCTK 说话人语句的伪造语音，真人侧是 VCTK 原始录音。这里只收作者划分的 train：真人 42,965 条（home/isjwdu/Work/Dataset/DFADD/DATASET_VCTK_BONAFIDE/train，wav），伪造 157,500 条（每个系统约 31,500 条 flac），共 200,465 条 16 kHz、213.33 小时、106 位说话人；标签按目录定，labels.generator 为系统名或 bonafide。valid / test 没有下载，各系统的 train/valid/test 列表随包保留；test 已在 speech_deepfake_bench（dfadd 划分）里做评测，两边音频哈希没有重合。Hugging Face 仓库 main 最后修改于 2025-04-07，上传方 12-11 下载的 main 即 dfc1eeab3cb0。数据卡许可 MIT，真人录音来自 VCTK（CC BY 4.0）。来源键 vctk:pXXX_YYY 或 vctk:s5_YYY 与真人录音编号对应。 经 COS 暂存目录 incoming/majunjie/20261210-deepfake/ 入库（AF-642，马浚杰从官方源下载上传，每个文件上传后读回比对 SHA256；开发机拉取后逐个文件对照上传清单 partial-batch-*.json 的 SHA256 和字节数核对）。 评测隔离：按语料原始语句编号（LibriTTS、VCTK、AISHELL-1/3、LJSpeech）和 speech_deepfake_bench 比对，源语句被评测集用到的记录登记为 bench-overlap-<划分> 名单（codecfake 196,439），记录仍留在 train，要报某个评测集的盲测成绩时用对应名单作 exclude_records。
+    license:
+    - mit
+    - cc-by-4.0
+    download_scope: Hugging Face isjwdu/DFADD 的 6 个 zip 中的 train 部分和各系统 train/valid/test 列表（parquet 副本和 pflowtts checkpoint 没有下载）
+    integrity: verified
+    integrity_method: 每个文件对照上传清单 partial-batch-*.json 的 SHA256 和字节数（上传方从官方归档读出后计算）；source 目录树哈希按 路径\0字节数\0SHA256 排序累加
+    source_keys:
+    - namespace: vctk
+      fields:
+      - id
+      pattern: (?:p\d{3}|s5)_\d{3}
+    intake_task: AF-642
+    local_scan_date: '2026-12-15'

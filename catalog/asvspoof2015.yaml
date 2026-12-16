@@ -1,0 +1,156 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: asvspoof2015
+  version: datashare-10283-853
+  languages:
+  - en
+  tasks:
+  - deepfake_detection
+  aliases: []
+  artifacts:
+  - name: source
+    kind: source-directory
+    root_alias: asvspoof2015
+    relative_path: source/datashare-10283-853
+    metadata:
+      file_count: 291996
+      expected_bytes: 30371180436
+      tree_sha256: 7c4f93c51d50ee0a3a69ddaaa9b1d17ef15fae1f71c3accfade3de7cad432501
+  - name: audio-index
+    kind: audio-index
+    root_alias: asvspoof2015
+    relative_path: versions/datashare-10283-853/audio-index.jsonl.gz
+    sha256: b96528bb568e123412345d8db62a75b093b4605b5c36829947ab469442ed57a0
+    metadata:
+      record_count: 263151
+  - name: dev-records
+    kind: audio-records
+    root_alias: asvspoof2015
+    relative_path: versions/datashare-10283-853/records/dev.jsonl.gz
+    sha256: 42f27aaacceb26ae7690c301913b4035d06dfc4d1a9c2c82e8bd2832d8631017
+    metadata:
+      record_count: 53372
+  - name: eval-records
+    kind: audio-records
+    root_alias: asvspoof2015
+    relative_path: versions/datashare-10283-853/records/eval.jsonl.gz
+    sha256: 81a4d4d57415d87b07002f9fd10f7d2a947343c7252888c0737d7f93c6754129
+    metadata:
+      record_count: 193404
+  - name: train-records
+    kind: audio-records
+    root_alias: asvspoof2015
+    relative_path: versions/datashare-10283-853/records/train.jsonl.gz
+    sha256: 25701c86174754c99905391409aef9717b8373168e750f8fc3b1c58cd4ff2ab2
+    metadata:
+      record_count: 16375
+  splits:
+    dev:
+      artifacts:
+        records:
+        - dev-records
+        audio_index:
+        - audio-index
+        source:
+        - source
+      task: deepfake_detection
+      statistics:
+        records: 53372
+        bonafide: 3497
+        spoof: 49875
+        duration_hours: 47.5247
+        duration_basis: audio header duration (soundfile) of every file in the split
+        sample_formats:
+          1ch/16000Hz: 53372
+        speakers: 35
+        by_attack:
+          bonafide: 3497
+          S1: 9975
+          S2: 9975
+          S3: 9975
+          S4: 9975
+          S5: 9975
+    eval:
+      artifacts:
+        records:
+        - eval-records
+        audio_index:
+        - audio-index
+        source:
+        - source
+      task: deepfake_detection
+      statistics:
+        records: 193404
+        bonafide: 9404
+        spoof: 184000
+        duration_hours: 169.8056
+        duration_basis: audio header duration (soundfile) of every file in the split
+        sample_formats:
+          1ch/16000Hz: 193404
+        speakers: 46
+        by_attack:
+          S9: 18400
+          S7: 18400
+          S4: 18400
+          bonafide: 9404
+          S2: 18400
+          S6: 18400
+          S10: 18400
+          S5: 18400
+          S3: 18400
+          S1: 18400
+          S8: 18400
+    train:
+      artifacts:
+        records:
+        - train-records
+        audio_index:
+        - audio-index
+        source:
+        - source
+      task: deepfake_detection
+      statistics:
+        records: 16375
+        bonafide: 3750
+        spoof: 12625
+        duration_hours: 15.5991
+        duration_basis: audio header duration (soundfile) of every file in the split
+        sample_formats:
+          1ch/16000Hz: 16375
+        speakers: 25
+        by_attack:
+          bonafide: 3750
+          S5: 2525
+          S2: 2525
+          S1: 2525
+          S3: 2525
+          S4: 2525
+  provenance:
+    audio_construction:
+    - real_recording
+    - tts
+    text_source: none
+    speaker_source: corpus_labels
+    listening:
+      status: none
+    allowed_uses:
+    - train
+    - model_selection
+    summary: ASVspoof 2015 欺骗检测语料（伪造检测）
+    source: Edinburgh DataShare
+    source_id: datashare:10283/853
+    revision: 10283/853
+    url: https://doi.org/10.7488/ds/298
+    release_date: '2015'
+    description: ASVspoof 2015（第一届自动说话人验证欺骗与对抗挑战）：英文朗读真人录音和 10 种语音合成 / 语音转换攻击（S1–S10）。按官方 CM 协议分三个划分：train 16,375 条（真人 3,750，S1–S5 伪造 12,625，25 位说话人）、dev 53,372 条（真人 3,497，S1–S5 伪造 49,875）、eval 193,404 条（真人 9,404，S1–S10 伪造 184,000，S6–S10 是 train 里没有的攻击），全部 16 kHz 单声道 wav、共 232.93 小时；labels.attack 为 S1–S10 或 bonafide。另有 28,780 个只用于说话人验证注册的文件不在 CM 协议里，没有生成记录，留在 source 目录。三个划分都不在本地鉴伪评测集里，两边音频哈希没有重合。官方协议 protocol.tar.gz、readme 和文件说明存在 record/。许可按上传方记录为 CC BY 4.0（DataShare 记录 10283/853），使用时署名。 经 COS 暂存目录 incoming/majunjie/20261210-deepfake/ 入库（AF-642，马浚杰从官方源下载上传，每个文件上传后读回比对 SHA256；开发机拉取后逐个文件对照上传清单 partial-batch-*.json 的 SHA256 和字节数核对）。
+    license:
+    - cc-by-4.0
+    download_scope: DataShare 10283/853 的 wav_data.aa–ac.tar.gz 全部 291,931 个 wav，以及 protocol.tar.gz、readme、文件说明
+    integrity: verified
+    integrity_method: 每个文件对照上传清单 partial-batch-*.json 的 SHA256 和字节数（上传方从官方归档读出后计算）；source 目录树哈希按 路径\0字节数\0SHA256 排序累加
+    source_keys:
+    - namespace: asvspoof2015
+      fields:
+      - id
+      pattern: '[A-Z]\d*_?\d{7,8}'
+    intake_task: AF-642
+    local_scan_date: '2026-12-15'

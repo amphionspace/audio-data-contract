@@ -1,0 +1,89 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: asvspoof2019_la
+  version: datashare-10283-3336
+  languages:
+  - en
+  tasks:
+  - deepfake_detection
+  aliases: []
+  artifacts:
+  - name: source
+    kind: source-directory
+    root_alias: asvspoof2019_la
+    relative_path: source/datashare-10283-3336
+    metadata:
+      file_count: 25393
+      expected_bytes: 1612841048
+      tree_sha256: e6b96811bcb607d25a99cdf55b42605cc93d4283fb92461fa345928d9f636284
+  - name: audio-index
+    kind: audio-index
+    root_alias: asvspoof2019_la
+    relative_path: versions/datashare-10283-3336/audio-index.jsonl.gz
+    sha256: 4b02de8f993675d62390123b8192aeac6c96d629d180452741a2485390d6ce4c
+    metadata:
+      record_count: 25380
+  - name: train-records
+    kind: audio-records
+    root_alias: asvspoof2019_la
+    relative_path: versions/datashare-10283-3336/records/train.jsonl.gz
+    sha256: ef260214e882a39738b2d16d57bdda80307e5d8e4c2df95cc8b0c971ec74a4c0
+    metadata:
+      record_count: 25380
+  splits:
+    train:
+      artifacts:
+        records:
+        - train-records
+        audio_index:
+        - audio-index
+        source:
+        - source
+      task: deepfake_detection
+      statistics:
+        records: 25380
+        bonafide: 2580
+        spoof: 22800
+        duration_hours: 24.1521
+        duration_basis: audio header duration (soundfile) of every file in the split
+        sample_formats:
+          1ch/16000Hz: 25380
+        speakers: 20
+        by_attack:
+          A04: 3800
+          bonafide: 2580
+          A01: 3800
+          A03: 3800
+          A05: 3800
+          A02: 3800
+          A06: 3800
+  provenance:
+    audio_construction:
+    - real_recording
+    - tts
+    text_source: none
+    speaker_source: corpus_labels
+    listening:
+      status: none
+    allowed_uses:
+    - train
+    - model_selection
+    summary: ASVspoof 2019 逻辑访问训练集（伪造检测）
+    source: Edinburgh DataShare
+    source_id: datashare:10283/3336
+    revision: 10283/3336
+    url: https://datashare.ed.ac.uk/handle/10283/3336
+    paper: https://arxiv.org/abs/1911.01601
+    release_date: '2019'
+    description: ASVspoof 2019 逻辑访问（LA）赛道的训练集：VCTK 说话人的英文朗读，真人 2,580 条，伪造 22,800 条（A01–A06 六种 TTS / 语音转换系统各 3,800 条），共 25,380 条 16 kHz flac、24.15 小时、20 位说话人。标签取官方协议 ASVspoof2019.LA.cm.train.trn.txt（labels.attack 为 A01–A06 或 bonafide）。只收 train，dev 和 eval 没有下载；eval 已在 speech_deepfake_bench（asvspoof2019-la 划分）里做评测，两边音频哈希没有重合。官方 dev / eval 协议文件随包保留在 LA/ASVspoof2019_LA_cm_protocols/。ODC-By 1.0，使用时署名。 经 COS 暂存目录 incoming/majunjie/20261210-deepfake/ 入库（AF-642，马浚杰从官方源下载上传，每个文件上传后读回比对 SHA256；开发机拉取后逐个文件对照上传清单 partial-batch-*.json 的 SHA256 和字节数核对）。
+    license:
+    - odc-by-1.0
+    download_scope: LA.zip 中的 ASVspoof2019_LA_train/flac 与 ASVspoof2019_LA_cm_protocols，另存官方 README 和 LICENSE（record/）
+    integrity: verified
+    integrity_method: 每个文件对照上传清单 partial-batch-*.json 的 SHA256 和字节数（上传方从官方归档读出后计算）；source 目录树哈希按 路径\0字节数\0SHA256 排序累加
+    source_keys:
+    - namespace: asvspoof2019_la
+      fields:
+      - id
+      pattern: LA_T_\d+
+    intake_task: AF-642
+    local_scan_date: '2026-12-15'

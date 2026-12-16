@@ -1,0 +1,91 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: asvspoof5
+  version: zenodo-14498691
+  languages:
+  - en
+  tasks:
+  - deepfake_detection
+  aliases: []
+  artifacts:
+  - name: source
+    kind: source-directory
+    root_alias: asvspoof5
+    relative_path: source/zenodo-14498691
+    metadata:
+      file_count: 182399
+      expected_bytes: 37552486662
+      tree_sha256: df4e771d6a86d5eeac1306b2efd579dbd5b2f99cdf475d38651acdd5ca465161
+  - name: audio-index
+    kind: audio-index
+    root_alias: asvspoof5
+    relative_path: versions/zenodo-14498691/audio-index.jsonl.gz
+    sha256: b881d8ddc7b839fbfdc1b5d9940daa0940018ec0f022f5c9962e37711704ac29
+    metadata:
+      record_count: 182357
+  - name: train-records
+    kind: audio-records
+    root_alias: asvspoof5
+    relative_path: versions/zenodo-14498691/records/train.jsonl.gz
+    sha256: 982dd891d6fd20696ce3442d78e1b56b90a1e4f566040c485f6dd823a320e20e
+    metadata:
+      record_count: 182357
+  splits:
+    train:
+      artifacts:
+        records:
+        - train-records
+        audio_index:
+        - audio-index
+        source:
+        - source
+      task: deepfake_detection
+      statistics:
+        records: 182357
+        bonafide: 18797
+        spoof: 163560
+        duration_hours: 603.9603
+        duration_basis: audio header duration (soundfile) of every file in the split
+        sample_formats:
+          1ch/16000Hz: 182357
+        speakers: 400
+        by_attack:
+          A05: 20445
+          A07: 20445
+          A04: 20445
+          A08: 20445
+          A02: 20445
+          A03: 20445
+          A06: 20445
+          bonafide: 18797
+          A01: 20445
+  provenance:
+    audio_construction:
+    - real_recording
+    - tts
+    text_source: none
+    speaker_source: corpus_labels
+    listening:
+      status: none
+    allowed_uses:
+    - train
+    - model_selection
+    summary: ASVspoof 5 训练集（伪造检测）
+    source: Zenodo
+    source_id: zenodo:14498691
+    revision: '14498691'
+    url: https://zenodo.org/records/14498691
+    paper: https://arxiv.org/abs/2502.08857
+    release_date: 2024-12
+    description: ASVspoof 5（2024）的训练集 flac_T：Multilingual LibriSpeech 英文部分的众包朗读录音，以及 8 种 TTS / 语音转换攻击（A01–A08）生成的伪造语音。182,357 条 16 kHz flac、603.96 小时、400 位说话人，真人 18,797、伪造 163,560（每种攻击 20,445）。标签取官方协议 ASVspoof5.train.tsv（labels.attack 为 A01–A08 或 bonafide，labels.gender 为说话人性别）。只收 train，dev（flac_D）和 eval（flac_E）没有下载；eval 已在 speech_deepfake_bench（asvspoof5-eval 划分）里做评测，两边音频哈希没有重合。协议包 ASVspoof5_protocols.tar.gz、官方 README 和 LICENSE 存在 record/。ODC-By 1.0，使用时署名。 经 COS 暂存目录 incoming/majunjie/20261210-deepfake/ 入库（AF-642，马浚杰从官方源下载上传，每个文件上传后读回比对 SHA256；开发机拉取后逐个文件对照上传清单 partial-batch-*.json 的 SHA256 和字节数核对）。
+    license:
+    - odc-by-1.0
+    download_scope: Zenodo 14498691 的 flac_T_aa–ae.tar（训练集，逐卷 MD5 与 Zenodo 核对）和 ASVspoof5_protocols.tar.gz、README、LICENSE
+    integrity: verified
+    integrity_method: 每个文件对照上传清单 partial-batch-*.json 的 SHA256 和字节数（上传方从官方归档读出后计算）；source 目录树哈希按 路径\0字节数\0SHA256 排序累加
+    source_keys:
+    - namespace: asvspoof5
+      fields:
+      - id
+      pattern: T_\d{10}
+    intake_task: AF-642
+    local_scan_date: '2026-12-15'
