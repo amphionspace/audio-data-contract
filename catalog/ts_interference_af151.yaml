@@ -1,0 +1,28 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_interference_pool
+  version: isolation-20261216
+  languages: [zh, en, es, ar]
+  tasks: [ts_asr_interference]
+  artifacts:
+    - name: preparation_state
+      kind: dataset-state
+      root_alias: aidc_data
+      relative_path: datasets/ts_interference_pool/versions/isolation-20261216/state.json
+  splits:
+    train:
+      artifacts:
+        preparation_state: [preparation_state]
+      provenance:
+        preparation_status: building
+  provenance:
+    preparation_status: building
+    ready_for_training: false
+    owner: mingdong/data-train-clean
+    source: 'AF-151 AF-943 #125 任务 43 d16d36f2 的中英阿干扰池、AISHELLMix pack3 与 LibriMix 960 单人池。西语沿用 #484 已修正的 es-v2.1-20261215。'
+    description: 按实际首槽、原始音频和两份历史训练隔离名单，去掉命中记录以及更换记录 ID 后复用的目标录音。保留相近声纹选取的键和权重。
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round8-20261216/freeze125
+    audio_construction: unknown
+    text_source: none
+    speaker_source: none
+    allowed_uses: [internal_diagnosis]
+    listening: {status: none}
