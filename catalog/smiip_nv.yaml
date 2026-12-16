@@ -1,0 +1,129 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: smiip_nv
+  version: hf-081cf86a
+  languages:
+  - zh
+  tasks:
+  - asr
+  - tts
+  aliases: []
+  artifacts:
+  - name: smiip-nv
+    kind: source-archive
+    root_alias: smiip_nv
+    relative_path: source/hf-081cf86a/SMIIP_NV.zip
+    expected_bytes: 6849153679
+    sha256: 3a052c2e9161933226ccb76e8c25442ce4ef1c0c8abc54f008d5144fa3e75b37
+  - name: smiip-nv-spk-finetune
+    kind: source-archive
+    root_alias: smiip_nv
+    relative_path: source/hf-081cf86a/SMIIP_NV_SPK_finetune.zip
+    expected_bytes: 6991720064
+    sha256: 62f43ea7985720524009e8d953c5bfea89ce9ec88adfeee879a9ae13167a52cc
+  - name: readme
+    kind: metadata
+    root_alias: smiip_nv
+    relative_path: source/hf-081cf86a/README.md
+    expected_bytes: 4015
+    sha256: ccab42f00bbc908a14780eb4a507dc63a4b77394c01d1bc6ab25a3c4bfe7dc18
+  - name: upstream-sha256
+    kind: file-inventory
+    root_alias: smiip_nv
+    relative_path: source/hf-081cf86a/SHA256SUMS.upstream
+    expected_bytes: 171
+    sha256: 8324d1bdfbe9d4a0fcf722b4fdf4b5e938cbdc60cbfda2a26f38a692a927c159
+  - name: report
+    kind: quality-report
+    root_alias: smiip_nv
+    relative_path: source/hf-081cf86a/index/report.json
+    expected_bytes: 476
+    sha256: e9c1243049399a92f02657e527d3c1da82e75fda11167d0d97c172242a66d135
+  - name: spk-test-index
+    kind: file-inventory
+    root_alias: smiip_nv
+    relative_path: source/hf-081cf86a/index/spk_test.jsonl.gz
+    expected_bytes: 293604
+    sha256: 02456e966587135795afd951ca82025f09e5ad0a93fbd1fbaba04e1edc4b7d93
+  - name: spk-train-index
+    kind: file-inventory
+    root_alias: smiip_nv
+    relative_path: source/hf-081cf86a/index/spk_train.jsonl.gz
+    expected_bytes: 1577080
+    sha256: f81a85dc5b544787b483a2a89312ddd9877ea08da8c48e774827e43637cda801
+  - name: spk-train-exclude
+    kind: record-id-list
+    root_alias: smiip_nv
+    relative_path: source/hf-081cf86a/index/spk_train_exclude.txt
+    expected_bytes: 714
+    sha256: a951b471cbd87639e5112125a411703cfed67fc99ffe6ac41d6496794b2f37c8
+  - name: spk-test-ids
+    kind: source-keys
+    root_alias: smiip_nv
+    relative_path: source/hf-081cf86a/index/spk_test.txt
+    expected_bytes: 36498
+    sha256: 31eb0bfddeb8713af603d681745201a5d6b88927e3fbe255b0848edeea74e242
+  splits:
+    spk_test:
+      artifacts:
+        source_archive:
+        - smiip-nv
+        file_inventory:
+        - spk-test-index
+      statistics:
+        num_clips: 2607
+        duration_hours: 4.954
+        duration_basis: sum of frames / sample_rate
+        speakers: 37
+      provenance:
+        allowed_uses:
+        - model_selection
+    spk_train:
+      artifacts:
+        source_archive:
+        - smiip-nv
+        file_inventory:
+        - spk-train-index
+      statistics:
+        num_clips: 14770
+        duration_hours: 28.142
+        duration_basis: sum of frames / sample_rate
+        speakers: 37
+      provenance:
+        allowed_uses:
+        - train
+        source_keys:
+        - namespace: smiip_nv
+          fields:
+          - id
+  provenance:
+    summary: 普通话表演副语言与情绪（SMIIP-NV）
+    url: https://huggingface.co/datasets/xunyi/SMIIP-NV
+    revision: 081cf86ac83fbc26253f1350dff6393d88c49a8e
+    license: CC BY-NC-SA 4.0（上游数据卡 License & Citation）
+    audio_construction: real_recording
+    text_source: human
+    speaker_source: corpus_labels
+    source: Hugging Face
+    snapshot_date: '2026-12-16'
+    integrity: lfs_pointer_sha256_verified
+    allowed_uses:
+    - train
+    - model_selection
+    run_dir: /workspace/data/staging/s2-data-20261215
+    holdout:
+    - namespace: smiip_nv
+      artifact: spk-test-ids
+    listening:
+      status: none
+    description: 37 位说话人表演五类情绪，笑、哭、咳嗽等事件的位置和时间戳由人工标注。只取主包音频，按划分包录音编号划分。spk_test 保留给选模，与训练录音编号和音频 SHA-256 无交集，说话人有交集。训练从
+      spk_train 索引排除 spk-train-exclude 中 49 条与留出同句和 2 条缺标录音，余 14,719 条。
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: e3de7f2dc7938440ede4dfea06b8768165a664f2
+      script: scripts/s2/index_nv_sources.py
+      command: python -I scripts/s2/index_nv_sources.py smiip_nv /workspace/data/datasets/smiip_nv/source/hf-081cf86a
+        /workspace/data/datasets/smiip_nv/source/hf-081cf86a/index
+      seed: null
+      determinism: exact
+      qc: source/hf-081cf86a/index/report.json
+      note: 原始压缩包不变，构造逐录音索引与统计。

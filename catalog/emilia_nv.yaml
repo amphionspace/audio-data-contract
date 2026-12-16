@@ -1,0 +1,209 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: emilia_nv
+  version: hf-cdd8b7a3
+  languages:
+  - zh
+  tasks:
+  - asr
+  - tts
+  aliases: []
+  artifacts:
+  - name: webdataset-000000
+    kind: source-archive
+    root_alias: emilia_nv
+    relative_path: source/hf-cdd8b7a3/webdataset-000000.tar
+    expected_bytes: 1352509440
+    sha256: f351916f3a7f69c662a9f17d7284ed04da0660cf3796c9df3dbb29d522fcc955
+  - name: webdataset-000001
+    kind: source-archive
+    root_alias: emilia_nv
+    relative_path: source/hf-cdd8b7a3/webdataset-000001.tar
+    expected_bytes: 1365903360
+    sha256: 6fa61fc02c45ab22d3a6e3571dd605b7d071b0854d882f0a9f0353e00c7af541
+  - name: webdataset-000002
+    kind: source-archive
+    root_alias: emilia_nv
+    relative_path: source/hf-cdd8b7a3/webdataset-000002.tar
+    expected_bytes: 1356062720
+    sha256: 55e911d7a63df57699f3bb122fa78a12c6c1708f04c7e43807d413f104a6f822
+  - name: webdataset-000003
+    kind: source-archive
+    root_alias: emilia_nv
+    relative_path: source/hf-cdd8b7a3/webdataset-000003.tar
+    expected_bytes: 1372446720
+    sha256: f645009e87fd98e0dd2215054e9088d0a8cc768cbe7686619ae3592b9eef563c
+  - name: webdataset-000004
+    kind: source-archive
+    root_alias: emilia_nv
+    relative_path: source/hf-cdd8b7a3/webdataset-000004.tar
+    expected_bytes: 1353123840
+    sha256: 282a5caafcf1a1c3761da3a11a8cba67ad28fa6a2f7cb75d15a75371a883fd97
+  - name: webdataset-000005
+    kind: source-archive
+    root_alias: emilia_nv
+    relative_path: source/hf-cdd8b7a3/webdataset-000005.tar
+    expected_bytes: 1369559040
+    sha256: 767b4f4cfab8c074bd5654b6623ff3cc0f1268041472ed0fb1231a7f354f7648
+  - name: webdataset-000006
+    kind: source-archive
+    root_alias: emilia_nv
+    relative_path: source/hf-cdd8b7a3/webdataset-000006.tar
+    expected_bytes: 1329991680
+    sha256: d22be6f774a463e379bbddaa72d5e23ca28d65c828384cac79755765cefa27a9
+  - name: webdataset-000007
+    kind: source-archive
+    root_alias: emilia_nv
+    relative_path: source/hf-cdd8b7a3/webdataset-000007.tar
+    expected_bytes: 1390673920
+    sha256: 327bbd4b21f5a8dbcfc4a8338d4b664460835793e267f03f270350131f03d433
+  - name: webdataset-000008
+    kind: source-archive
+    root_alias: emilia_nv
+    relative_path: source/hf-cdd8b7a3/webdataset-000008.tar
+    expected_bytes: 1352222720
+    sha256: d7281f7ab1f9ef2ca7749a50232216400028ab0d66ff076b45ebb9f3bfd3e2e1
+  - name: webdataset-000009
+    kind: source-archive
+    root_alias: emilia_nv
+    relative_path: source/hf-cdd8b7a3/webdataset-000009.tar
+    expected_bytes: 1344081920
+    sha256: bd35682731576c160ce930d4fc5a71aec03de12a7fa4e4dd4ae52556b41b93d6
+  - name: webdataset-000010
+    kind: source-archive
+    root_alias: emilia_nv
+    relative_path: source/hf-cdd8b7a3/webdataset-000010.tar
+    expected_bytes: 1353861120
+    sha256: 517a7ed9e8077afb11211e158483e90f1824876b07cd3e9435c1dc6dd71083b8
+  - name: webdataset-000011
+    kind: source-archive
+    root_alias: emilia_nv
+    relative_path: source/hf-cdd8b7a3/webdataset-000011.tar
+    expected_bytes: 1359595520
+    sha256: 522dc14b05b26f995c3df2b8431534912b59ae935945006bc743dcb69a2e9e37
+  - name: webdataset-000012
+    kind: source-archive
+    root_alias: emilia_nv
+    relative_path: source/hf-cdd8b7a3/webdataset-000012.tar
+    expected_bytes: 1345679360
+    sha256: f85acd54ce02446d5a47f1b6c1b2a486cc45c187d3fa82621292cc2a97122a08
+  - name: webdataset-000013
+    kind: source-archive
+    root_alias: emilia_nv
+    relative_path: source/hf-cdd8b7a3/webdataset-000013.tar
+    expected_bytes: 1392906240
+    sha256: ceeded6fc3d2ef27e64138923cee351d0d590a02d412ee38d3aead87b49686fc
+  - name: webdataset-000014
+    kind: source-archive
+    root_alias: emilia_nv
+    relative_path: source/hf-cdd8b7a3/webdataset-000014.tar
+    expected_bytes: 1352642560
+    sha256: 2885f9cadcf626a37d18422e6a73a7b9574bc268ef74c1bc84e5276a6bd1e0b5
+  - name: webdataset-000015
+    kind: source-archive
+    root_alias: emilia_nv
+    relative_path: source/hf-cdd8b7a3/webdataset-000015.tar
+    expected_bytes: 1332766720
+    sha256: b69ef3105dbdca911398fc7b44b71e7d31cfba35621d631de67ab0b656d7ba3a
+  - name: webdataset-000016
+    kind: source-archive
+    root_alias: emilia_nv
+    relative_path: source/hf-cdd8b7a3/webdataset-000016.tar
+    expected_bytes: 1343344640
+    sha256: bd1cd0fd1b5b17e9a8be3d60eeb0b989871a6dd78f19011a75c7b54e6646cc89
+  - name: webdataset-000017
+    kind: source-archive
+    root_alias: emilia_nv
+    relative_path: source/hf-cdd8b7a3/webdataset-000017.tar
+    expected_bytes: 584386560
+    sha256: c2c5692f913f7ce11f27de252b58cd8aecd1d84843e80224286c7de2b826c290
+  - name: readme
+    kind: metadata
+    root_alias: emilia_nv
+    relative_path: source/hf-cdd8b7a3/README.md
+    expected_bytes: 2377
+    sha256: f0c1df2da34bb433d01c94f54fdcd4566fc1e87a2d85d9860438cbdf6c879af4
+  - name: upstream-sha256
+    kind: file-inventory
+    root_alias: emilia_nv
+    relative_path: source/hf-cdd8b7a3/SHA256SUMS.upstream
+    expected_bytes: 1584
+    sha256: bf5539dee5a2b2710a331e72df9d1f3277cb19d33137b74cf86d01953ac71576
+  - name: report
+    kind: quality-report
+    root_alias: emilia_nv
+    relative_path: source/hf-cdd8b7a3/index/report.json
+    expected_bytes: 726
+    sha256: 288f19a6923c6eeb01e829817bb96cb335498158eb78dec263bf53ccd51af149
+  - name: train-index
+    kind: file-inventory
+    root_alias: emilia_nv
+    relative_path: source/hf-cdd8b7a3/index/train.jsonl.gz
+    expected_bytes: 27799670
+    sha256: 6ffcaef8297467e1b54f8ba2971fb703a95118a4d7e8e22bfc3e410ec71c13a4
+  splits:
+    train:
+      artifacts:
+        source_archive:
+        - webdataset-000000
+        - webdataset-000001
+        - webdataset-000002
+        - webdataset-000003
+        - webdataset-000004
+        - webdataset-000005
+        - webdataset-000006
+        - webdataset-000007
+        - webdataset-000008
+        - webdataset-000009
+        - webdataset-000010
+        - webdataset-000011
+        - webdataset-000012
+        - webdataset-000013
+        - webdataset-000014
+        - webdataset-000015
+        - webdataset-000016
+        - webdataset-000017
+        file_inventory:
+        - train-index
+      statistics:
+        num_clips: 174179
+        duration_hours: 573.425
+        duration_basis: sum of frames / sample_rate
+      provenance:
+        allowed_uses:
+        - train
+        source_keys:
+        - namespace: emilia_nv
+          fields:
+          - id
+  provenance:
+    summary: 普通话副语言语音（Emilia-NV）
+    url: https://huggingface.co/datasets/Amphion/Emilia-NV
+    revision: cdd8b7a3f6ba142d6eea95a8e5ffe5b63034eb6e
+    license: CC BY-NC-SA 4.0。数据卡注明 “available for research use”。
+    audio_construction: real_recording
+    text_source: machine
+    speaker_source: none
+    source: Hugging Face
+    snapshot_date: '2026-12-16'
+    integrity: lfs_pointer_sha256_verified
+    allowed_uses:
+    - train
+    run_dir: /workspace/data/staging/s2-data-20261215
+    listening:
+      status: sampled
+      coverage: 8.61183035842438e-05
+      records:
+      - docs/datasets/emilia_nv.md
+      note: 独立模型原生音频盲听，非人工复核。
+    description: 模型自动生成转写和 18 类行内标签，无说话人标注。18 个 WebDataset tar，成员扩展名为 .wav，编码混有 MP3 和 PCM。固定种子从一个分片抽听 15 条，笑声和叹气各 5 条吻合，标咳嗽的
+      5 条仅 1 条明确听到咳嗽。仅作补充来源，不计入人工核实正例。
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: e3de7f2dc7938440ede4dfea06b8768165a664f2
+      script: scripts/s2/index_nv_sources.py
+      command: python -I scripts/s2/index_nv_sources.py emilia_nv /workspace/data/datasets/emilia_nv/source/hf-cdd8b7a3
+        /workspace/data/datasets/emilia_nv/source/hf-cdd8b7a3/index
+      seed: null
+      determinism: exact
+      qc: source/hf-cdd8b7a3/index/report.json
+      note: 原始压缩包不变，构造逐录音索引与统计。
