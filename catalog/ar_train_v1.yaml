@@ -249,6 +249,15 @@
         5 个词），测试句取 ar-eval-v1-20261127 的 CV 24.0 dev/test、MGB-2 dev/test、FLEURS test，CV 17.0 test，Casablanca，以及 ar-v1-20261127
         各阿拉伯语基准的目标句。版本本身已按 build_manifests.norm 去掉评测句，这里是只差空格（如 و الله / والله）的残余。ID 写法 <dataset>@<version>:train:<supervision
         id>。见 run_dir scripts/eval_isolation.py 与 eval-isolation/report.json'
+  - name: exclude_records_cut_tail_r8
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/mgb2/versions/ar-train-v1-20261128/exclude-records-cut-tail-r8.txt
+    expected_bytes: 450456
+    sha256: efc0e04f0d67c8f6722d2280706de8d8a45dd09426c71d0c66f17beeceb901cc
+    metadata:
+      record_count: 4624
+      description: 任务 43 第八批候选（4624 条），见 provenance.cut_tail_r8。
   splits:
     train:
       artifacts:
@@ -291,6 +300,7 @@
       the text as a whole word after the same mark removal; custom.hotwords; rows whose source text was labelled for the ar-benchmarks
       vocabulary reuse that label
   provenance:
+    cut_tail_r8: 2026-12-16 任务 43 第八批。两份短片转写都未写出的末尾至少两词，在切点之后最多 3 秒中重现。另含听审确认的 CE 000。召回受原始对齐及转写影响。 只作候选，未改原记录或冻结配置。抽查与局限见 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round8-20261216/README.md。
     preparation_status: prepared
     owner: mingdong
     description: MGB-2 train（半岛电视台节目，轻监督对齐的分段）训练版本；≥30 秒的分段不进。去掉阿拉伯语评测集（ar-eval-v1-20261127）的 Common Voice 24.0 / 17.0 dev+test
@@ -2229,6 +2239,24 @@
     metadata:
       record_count: 20147
       description: 训练时的 exclude_records 名单（20147 条）：只有一个引擎在答案首尾多听出实词（字幕切在话中间）的行，见 provenance.edge_one_engine
+  - name: exclude_records_singing_r8
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/masc/versions/ar-train-verbatim-20261214/exclude-records-singing-r8.txt
+    expected_bytes: 227920
+    sha256: 0681641ac55a03805255d6e27f730e5b49159f614e72fa371e81aef74bba802b
+    metadata:
+      record_count: 4070
+      description: 任务 43 第八批候选（4070 条），见 provenance.singing_r8。
+  - name: exclude_records_music_vocal_r8
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/masc/versions/ar-train-verbatim-20261214/exclude-records-music-vocal-r8.txt
+    expected_bytes: 432096
+    sha256: db3a5aba9d18b42fe3e09298a1b2f903188ef695a86f4961b885e40c2b2cd2ad
+    metadata:
+      record_count: 7716
+      description: 任务 43 第八批候选（7716 条），见 provenance.music_vocal_r8。
   splits:
     train:
       artifacts:
@@ -2287,6 +2315,8 @@
       engine_outputs: the consensus-v9 clean's forced-ar outputs on the unaugmented audio
       run_dir: /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round3-20261214
   provenance:
+    music_vocal_r8: 2026-12-16 任务 43 第八批。另一组强配乐候选，音乐分至少 0.60、唱歌分至少 0.02、讲话分低于 0.05，同视频两类合计至少 3 段。含 CE 092，配乐口播也可能命中。 只作候选，未改原记录或冻结配置。抽查与局限见 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round8-20261216/README.md。
+    singing_r8: 2026-12-16 任务 43 第八批。YAMNet 唱歌或吟诵分至少 0.15，讲话分低于 0.25。同视频两类合计至少 3 段。与 music_vocal_r8 不重叠。 只作候选，未改原记录或冻结配置。抽查与局限见 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round8-20261216/README.md。
     edge_one_engine: 2026-12-14 交付线任务 43 第五轮：字幕切在话中间，答案少了句尾或句首的词，但只有一个引擎听出来（CE 082 masc_00140_001596：答案到“قوي”为止，音频还说了“يحتل منطـ…”，Qwen3-ASR 多写出“يحتلم”，whisper 没写），第三轮“两个引擎都听出才丢”的规则漏了这类。规则改为：任一引擎在答案首词之前或末词之后多写出实词就列入
       exclude-records-edge-one-engine.txt，不删记录。实词指不是语气词、连词或虚词，不是噪声上的套话，且至少 2 个字母。列入 20,147 / 448,876 条（4.5%，26.08 h）。准确率：yodas 里只有 Qwen 多写的词，在同一视频相邻字幕里能找到的比例（句首 26%、句尾 45%）与第三轮两个引擎都听出的切口（约 25%、48%）相当，偶然水平约
       2–5%；只有 whisper 多写的较低（句首 20%、句尾 29%）。MASC 只保留部分字幕行，相邻字幕对不上，改为抽读 32 条，约 25 条是真切口。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round5-20261214/scripts/edge_one.py、edge_neighbor.py、edge_one_lists.py。

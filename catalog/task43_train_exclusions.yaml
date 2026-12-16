@@ -5,22 +5,27 @@
   tasks: [asr, ts_asr, noise]
   aliases: []
   artifacts:
-    - name: preparation_state
-      kind: dataset-state
+    - name: exclusion_index
+      kind: jsonl-metadata
       root_alias: aidc_data
-      relative_path: datasets/task43_train_exclusions/versions/round8-20261216/state.json
+      relative_path: datasets/task43_train_exclusions/versions/round8-20261216/lists.jsonl
+      expected_bytes: 6105
+      sha256: e5f9b2290634b0f787d14974947d25c95ac9ef3658a0cc1cd27c767f5a951a2f
+      metadata:
+        record_count: 10
+        description: 七个训练源版本的十份候选名单索引。每行列出源版本、名单位置、数量、校验值和筛查依据。
   splits:
     train:
       artifacts:
-        preparation_state: [preparation_state]
+        exclusion_index: [exclusion_index]
       provenance:
-        preparation_status: building
+        preparation_status: prepared
   provenance:
-    preparation_status: building
+    preparation_status: prepared
     ready_for_training: false
     owner: mingdong/data-train-clean
     source: 任务 43 第八批听审，冻结 d16d36f2，emilia2_dialog、magicdata_ramc、mgb2、masc、police_asr_unified、musan 和 ts_scene_pool。
-    description: 核对整窗转写、声纹、方言来源和声音类别。仅为候选名单占位，核对后将名单登记到各自的源版本。原记录和正在训练的配置保持不变。
+    description: 核对整窗转写、声纹、方言来源和声音类别。候选名单已登记到各自的源版本。RAMC 应答及粤语名单各有包含关系，场景池两例仅作诊断。原记录和正在训练的配置保持不变。
     run_dir: /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round8-20261216
     text_source: none
     audio_construction: unknown
