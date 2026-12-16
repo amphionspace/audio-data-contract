@@ -2879,6 +2879,15 @@
     metadata:
       record_count: 10558
       description: 训练时的 exclude_records 名单（10558 条）：窗口里有两个引擎都听出、对话全文里却没有的话，见 provenance.unlabeled_speech_r6
+  - name: exclude_records_misattr_audit_r8
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/emilia2_dialog/versions/dialog-turn-taking-20261013-enroll-final-v4-20261127/exclude-records-misattr-audit-r8.txt
+    expected_bytes: 76
+    sha256: 3f565d1df98502ab872c69eb030e8d287da051509f2368e4c70f1713f2678b1c
+    metadata:
+      record_count: 1
+      description: 任务 43 第八批候选（1 条），见 provenance.misattr_audit_r8。
   splits:
     train_2spk:
       group: train
@@ -3096,6 +3105,7 @@
     rounds: 数字写成阿拉伯数字（规则 9，zh-num-v1）86,204 条，value 88,696 处、digits 18,201 处、latin 15,250 处、date 6,295 处、decimal 5,341 处、time 4,771 处、percent 4,724 处
     unchanged: 规则没有改动的文本文件、录音清单、音频和 dev/test 划分，引用起点版本的产物
   provenance:
+    misattr_audit_r8: 2026-12-16 任务 43 第八批。回放 007 经听审及整窗声纹核对，另两位已在第七批名单，仅补漏列的 S3。同窗扩列的额外样本存在大量误标风险。 只作候选，未改原记录或冻结配置。抽查与局限见 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round8-20261216/README.md。
     unlabeled_speech_r6: 2026-12-15/16 交付线任务 43 第六轮第 2 类（回放 087：答案里少了一句话）的全量整窗比对：把每段对话的音频切成 30 秒一段（142.7 万段），用 Qwen3-ASR-1.7B 转写，和对话 JSON 的全文比（去掉说话人标记和语气词，英文缩写展开、网址里念的 dot / slash / dash 不算）；连续 ≥8 个汉字 / ≥5
       个英文词的相邻字词组合在全文里一个都没有，记为一处候选。再按两头对得上的字把这处在对话全文里对齐：对话在同一位置的字母 / 汉字不到 Qwen 的一半才算“漏写”，差不多长的是同一段话写法不同，不算（在 30 秒段边上只有一头能对齐的，和那一头接着的对话原文比，相似度 <0.5 才算）。最后用 whisper-large-v3 再转一遍，这处 ≥50% 的相邻字词组合 whisper 也写出了才确认，时间取
       whisper 写出这些字的分段。窗口和确认的话重叠 ≥0.5 秒的记录全部列入（两个人都没写下这句话，谁说的不知道，识别和 TS 都算），不删记录。抽查（看文字，没有人听）：中文 10 处约 9 处确是漏写；英文 20 处约一半是漏写，其余多是两个引擎一致而对话写成了别的词（对话原文多半也错），少数是重复词、拼写差异。比 5 个英文词 / 8 个汉字短的漏写查不出；记在别人名下的话见 misattr
@@ -3697,6 +3707,24 @@
       snapshot_version: 13
       rows: 365341
       schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  - name: exclude_records_cantonese_accent_r8
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/police_asr_unified/versions/train-punc-v1-20261102-final-v4-20261127/exclude-records-cantonese-accent-r8.txt
+    expected_bytes: 2471886
+    sha256: fdeea5b802c0b4d1422ba941477d88baa600b4f1baaf84de72b13769b66226ae
+    metadata:
+      record_count: 27774
+      description: 任务 43 第八批候选（27774 条），见 provenance.cantonese_accent_r8。
+  - name: exclude_records_cantonese_voice_r8
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/police_asr_unified/versions/train-punc-v1-20261102-final-v4-20261127/exclude-records-cantonese-voice-r8.txt
+    expected_bytes: 2266919
+    sha256: 2195e3dcb839d4922d7faf12d4292cb9bd27d9d3650c71a6619f7bd881185161
+    metadata:
+      record_count: 25471
+      description: 任务 43 第八批候选（25471 条），见 provenance.cantonese_voice_r8。
   splits:
     train:
       artifacts:
@@ -3714,6 +3742,8 @@
         final_v4_changed_records: 67527
       provenance: {}
   provenance:
+    cantonese_voice_r8: 2026-12-16 任务 43 第八批。粤语口音元数据与 SenseVoiceSmall 自动语言标签 yue 一致，含回放 072。通用书面语也会命中。 只作候选，未改原记录或冻结配置。抽查与局限见 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round8-20261216/README.md。
+    cantonese_accent_r8: 2026-12-16 任务 43 第八批。合成元数据 accent 为粤语，文字按普通话或通用书面语写。含发音不确定的短句，包含 cantonese_voice_r8。 只作候选，未改原记录或冻结配置。抽查与局限见 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round8-20261216/README.md。
     owner: mingdong
     description: police_asr_unified@train-punc-v1-20261102 的训练文本终版 v4：在 police_asr_unified@train-punc-v1-20261102-final-v2-20261123 上补做数字写成阿拉伯数字（规则 9，zh-num-v1）67,527 条，value 34,519 处、latin 20,842 处、digits 18,038 处、time 2,395 处、date 252 处、percent 191 处、decimal 21 处，按 audio-data-contract docs/reference/training-text.md（v4）。同一行里的场景文本跟着 target 改，热词表的词各自转换（原样出现在 target 里的不动）；其余字段、录音清单和音频照旧，引用起点版本的产物。
     source: police_asr_unified@train-punc-v1-20261102-final-v2-20261123
@@ -4014,6 +4044,24 @@
     metadata:
       record_count: 17357
       description: 训练时的 exclude_records 名单（17357 条）：两个引擎在同一处与原标不同的句子（或含这类句子的窗口），见 provenance.transcript_disagree
+  - name: exclude_records_missing_reply_r8
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/magicdata_ramc/versions/train-punc-v1-20261102-final-v4-20261127/exclude-records-missing-reply-r8.txt
+    expected_bytes: 194515
+    sha256: 2284c34ae4c15a9caac8b45c8160d1e84d2ffbfc04373e673286c72ee0f8aca4
+    metadata:
+      record_count: 1764
+      description: 任务 43 第八批候选（1764 条），见 provenance.missing_reply_r8。
+  - name: exclude_records_repeated_reply_r8
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/magicdata_ramc/versions/train-punc-v1-20261102-final-v4-20261127/exclude-records-repeated-reply-r8.txt
+    expected_bytes: 7722
+    sha256: c808444aa7eb05349f2f18426705c8943138ec63b5d960f7eb1461727afc72b5
+    metadata:
+      record_count: 70
+      description: 任务 43 第八批候选（70 条），见 provenance.repeated_reply_r8。
   splits:
     train:
       artifacts:
@@ -4039,6 +4087,8 @@
     rounds: 数字写成阿拉伯数字（规则 9，zh-num-v1）3,985 条，value 2,932 处、digits 898 处、date 724 处、latin 521 处、time 254 处、percent 92 处、decimal 51 处
     unchanged: 规则没有改动的文本文件、录音清单、音频和 dev/test 划分，引用起点版本的产物
   provenance:
+    repeated_reply_r8: 2026-12-16 任务 43 第八批。同一记录至少两段另一人的短应答未写，来自 missing_reply_r8，含回放 079。 只作候选，未改原记录或冻结配置。抽查与局限见 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round8-20261216/README.md。
+    missing_reply_r8: 2026-12-16 任务 43 第八批。句级 MOSS 分段在另一人名下单列短应答，原文未写该词。扣除已有错字名单，含 repeated_reply_r8 全部记录。短应答的分人有误判风险。 只作候选，未改原记录或冻结配置。抽查与局限见 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round8-20261216/README.md。
     transcript_disagree: 2026-12-14 交付线任务 43 第三轮：源文本错字被继承（AISHELL-2 IC0931W0267 原标“用户”、音频是“手机”；RAMC 原标“我还以为”、音频是“最后还是”）。用 10 月双引擎清洗已有的 Qwen3-ASR-1.7B 和 MOSS-Transcribe-Diarize 转写，两个引擎在同一处把原标换成同样的、读音不同的字（按无声调拼音比，她他它、的地得、作做这类同音不算，语气词和您/你不算，只多写或少写的词不算）的句子列入
       exclude-records-transcript-disagree.txt，不删记录。按文字抽读约一半是原标错，另一半是引擎把人名、地名、少见词听成常见词，名单会多去掉一些正确的句子。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round3-20261214/scripts/zh_source_disagree.py、zh_exclude.py。
     summary: 中文手机通话自然对话（MagicData-RAMC）
@@ -4119,6 +4169,15 @@
     metadata:
       record_count: 686
       description: 训练时的 exclude_records 名单（686 条）：窗口里有两个引擎都听出、却没有任何标注的话，见 provenance.unlabeled_speech_r6
+  - name: exclude_records_overlap_reply_r8
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/magicdata_ramc/versions/allspk-asr-v1-20261103-final-v4-20261127/exclude-records-overlap-reply-r8.txt
+    expected_bytes: 1636
+    sha256: 19d2e40fe7c32c3c22c3a56ba13156bd2f86970f98ea1418ca72bf0c4e2affbb
+    metadata:
+      record_count: 24
+      description: 任务 43 第八批候选（24 条），见 provenance.overlap_reply_r8。
   splits:
     train:
       group: train
@@ -4138,6 +4197,7 @@
         final_v2_changed_records: 73
         final_v4_changed_records: 1887
   provenance:
+    overlap_reply_r8: 2026-12-16 任务 43 第八批。整录 MOSS 两说话人重叠至少 0.2 秒且有相同连续四字，答案只写一次。扣除已用名单，含 CE 099。重复分段也可能命中。 只作候选，未改原记录或冻结配置。抽查与局限见 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round8-20261216/README.md。
     unlabeled_speech_r6: 2026-12-15 交付线任务 43 第六轮（CE 080：AliMeeting 源 TextGrid 有一段整段没标，答案里也就没有）：把窗口放回源录音，去掉所有说话人标注的并集，剩下的空当（两端各收 0.15 秒、≥1 秒，长的切成 30 秒）用 Qwen3-ASR-1.7B 和第二个引擎（中文 FireRedASR2-AED，英文 whisper-large-v3）各转一遍；两个都写出
       ≥6 个汉字或 ≥3 个英文词（去掉语气词）、彼此对得上、又不是相邻标注漏进来的，判为有人说话但没人标注。窗口覆盖这样的空当 ≥1 秒的记录全部列入 exclude-records-unlabeled-speech-r6.txt（识别和 TS 都算：没标的话是谁说的不知道），不删记录。抽读 32 个空当，29 个确实是没标的话。列入（划分 列入/记录）：train 686/9,902。脚本 /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round6-20261215/scripts/c1_windows.py、c1_gaps.py、c1_score.py。
     ramc_dropped_segment: 2026-12-14 交付线任务 43 第四轮：RAMC 训练标注（magicdata_ramc@legacy-20260804）删掉了 8% 的源段（段号跳号，共 14,439 段），其中多数有人说话，窗口答案就少了这些话（回放 030 的“跟、跟以前一样啊”，CE 115 的“做完”）。用 10 月 MOSS-Transcribe-Diarize 的整段转写（gap-labels-v1-20261009）判断：被删段留下的空当里
