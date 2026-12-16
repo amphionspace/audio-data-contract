@@ -1,6 +1,8 @@
 """Source declarations (catalog/README.md 来源声明): required fields, rejected claims, the read interface."""
 
 import json
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -218,6 +220,29 @@ def _write_catalog(tmp_path, *rows, undeclared=()):
     (catalog / "demo.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
     (catalog / "provenance-undeclared.txt").write_text("# header\n" + "".join(f"{k}\n" for k in undeclared))
     return catalog
+
+
+@pytest.mark.parametrize(
+    ("candidate", "added"),
+    [
+        (["demo@v1", "demo@v2", "demo@v3"], "demo@v3"),
+        (["demo@v1", "demo@v3"], "demo@v3"),
+        (["demo@v2"], None),
+        (["demo@v2 # legacy", "# comment", "demo@v1"], None),
+    ],
+)
+def test_provenance_exemptions_only_shrink(tmp_path, candidate, added):
+    (tmp_path / "provenance-undeclared.txt").write_text("demo@v1\ndemo@v2\n")
+    current = _write_catalog(tmp_path, undeclared=candidate)
+    script = CATALOG.parent / "scripts" / "check_provenance_exemptions.py"
+    result = subprocess.run(
+        [sys.executable, script, tmp_path, current], capture_output=True, text=True, check=False
+    )
+    if added:
+        assert result.returncode == 1
+        assert result.stderr.splitlines()[1:] == [added]
+    else:
+        assert result.returncode == 0, result.stderr
 
 
 def test_validate_catalog_command_rejects_and_reads_the_undeclared_list(tmp_path, capsys):
