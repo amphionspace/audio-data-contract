@@ -1,28 +1,281 @@
 - schema_version: dataset-catalog/2.0
   dataset_id: ts_interference_pool
   version: isolation-20261216
-  languages: [zh, en, es, ar]
-  tasks: [ts_asr_interference]
+  languages:
+  - zh
+  - en
+  - es
+  - ar
+  tasks:
+  - ts_asr_interference
   artifacts:
-    - name: preparation_state
-      kind: dataset-state
-      root_alias: aidc_data
-      relative_path: datasets/ts_interference_pool/versions/isolation-20261216/state.json
+  - name: zh-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_interference_pool/versions/isolation-20261216/records_zh.jsonl.gz
+    sha256: 6510de5cec29448a785e50e15addbd1389d4803c7d3079a77ca564d523f8092d
+    expected_bytes: 20306484
+    metadata:
+      record_count: 319732
+  - name: zh-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_interference_pool/versions/isolation-20261216/audio_index_zh.jsonl.gz
+    sha256: b28d50eea8f5c75bc36d9cf8824b2aee36e680d70dfef23420b2a5a679d8d7c7
+    expected_bytes: 3178953
+    metadata:
+      record_count: 134792
+  - name: zh-excluded
+    kind: jsonl-metadata
+    root_alias: aidc_data
+    relative_path: datasets/ts_interference_pool/versions/isolation-20261216/excluded_zh.jsonl
+    sha256: 62587296a777e186ce441eaed0f492a85a4670650bcd6c0a1129cbe9047a788c
+    expected_bytes: 29195
+    metadata:
+      record_count: 267
+  - name: en-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_interference_pool/versions/isolation-20261216/records_en.jsonl.gz
+    sha256: ab3c98b329ade0d8866cf6840fdfdaecca1660b0f8c67920a959da2064bddfc8
+    expected_bytes: 14748104
+    metadata:
+      record_count: 199889
+  - name: en-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_interference_pool/versions/isolation-20261216/audio_index_en.jsonl.gz
+    sha256: 5e2aa416be59b8f3a1079095063ef579339eb0edafd54540f3a8251d102aaca9
+    expected_bytes: 1256184
+    metadata:
+      record_count: 77542
+  - name: en-excluded
+    kind: jsonl-metadata
+    root_alias: aidc_data
+    relative_path: datasets/ts_interference_pool/versions/isolation-20261216/excluded_en.jsonl
+    sha256: 692ff5b92c3b2b965832cadcd8b632e9f9f58032682094484cf96495d952e6c3
+    expected_bytes: 16128
+    metadata:
+      record_count: 111
+  - name: es-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_interference_pool/versions/isolation-20261216/records_es.jsonl.gz
+    sha256: 4bd9c8b22697e0e66a2524599bc5b46d72e56d091c9ceb896661e6db354d3846
+    expected_bytes: 4115594
+    metadata:
+      record_count: 141967
+  - name: es-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_interference_pool/versions/isolation-20261216/audio_index_es.jsonl.gz
+    sha256: 2325134e015e2a8f112de605fe96d8a3501c02759d963536299e12a39205b7a1
+    expected_bytes: 3250156
+    metadata:
+      record_count: 141967
+  - name: es-excluded
+    kind: jsonl-metadata
+    root_alias: aidc_data
+    relative_path: datasets/ts_interference_pool/versions/isolation-20261216/excluded_es.jsonl
+    sha256: bb0129ac8b04df561f36bdb31237f5d95a4b00777eedf367c5c0713885c2ff27
+    expected_bytes: 2603
+    metadata:
+      record_count: 19
+  - name: ar-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_interference_pool/versions/isolation-20261216/records_ar.jsonl.gz
+    sha256: 4df2847c30222a5af91f06193834030e685322b86c5f4eedc3e3ad9561ada7a4
+    expected_bytes: 2023695
+    metadata:
+      record_count: 38499
+  - name: ar-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_interference_pool/versions/isolation-20261216/audio_index_ar.jsonl.gz
+    sha256: 8425730ea5cffaf0958d7f7aa338aeb2a5d91c1d4a2f84b0b59c1d1642f2d339
+    expected_bytes: 946469
+    metadata:
+      record_count: 32674
+  - name: ar-excluded
+    kind: jsonl-metadata
+    root_alias: aidc_data
+    relative_path: datasets/ts_interference_pool/versions/isolation-20261216/excluded_ar.jsonl
+    sha256: ddb8001fd90031b00f4581481730be9869c0da0c7f9482027f88280c44692141
+    expected_bytes: 152
+    metadata:
+      record_count: 1
+  - name: aishellmix-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_interference_pool/versions/isolation-20261216/records_aishellmix.jsonl.gz
+    sha256: ebc92fd01137be1f0febce4446c46a63ee947316bedc84ce7033feab6495b62a
+    expected_bytes: 14424427
+    metadata:
+      record_count: 326042
+  - name: aishellmix-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_interference_pool/versions/isolation-20261216/audio_index_aishellmix.jsonl.gz
+    sha256: 9a4a7158e845f1ba5c4f7ec58a773ee303d7675cd8e4652ae71a2bf1bbdd1f21
+    expected_bytes: 12385219
+    metadata:
+      record_count: 206776
+  - name: aishellmix-excluded
+    kind: jsonl-metadata
+    root_alias: aidc_data
+    relative_path: datasets/ts_interference_pool/versions/isolation-20261216/excluded_aishellmix.jsonl
+    sha256: f761e0739f183dcb3daa25a2e03de06624fe29abaa7d37ff3e3e55bb1717d938
+    expected_bytes: 18734
+    metadata:
+      record_count: 134
+  - name: librimix-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_interference_pool/versions/isolation-20261216/records_librimix.jsonl.gz
+    sha256: de74942d35282e2f9d1d8660f320c20d9301b6ea5e8da4a73fa2e768dad95def
+    expected_bytes: 11888812
+    metadata:
+      record_count: 273262
+  - name: librimix-audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_interference_pool/versions/isolation-20261216/audio_index_librimix.jsonl.gz
+    sha256: 590b915003ff79c9a2569e8cdf153ebeab31ca874706f9a509b254c193b48650
+    expected_bytes: 11222005
+    metadata:
+      record_count: 174856
+  - name: librimix-excluded
+    kind: jsonl-metadata
+    root_alias: aidc_data
+    relative_path: datasets/ts_interference_pool/versions/isolation-20261216/excluded_librimix.jsonl
+    sha256: 001f18d096ba592a306fcd9827603782ad81a8f9d64b9693fbd06c1bd9f7b64a
+    expected_bytes: 42335
+    metadata:
+      record_count: 279
+  - name: inputs
+    kind: json-metadata
+    root_alias: aidc_data
+    relative_path: datasets/ts_interference_pool/versions/isolation-20261216/inputs.json
+    sha256: 55a73139f7a314ac8141fa5bf202f28fe59fec5fdb429bb159e59fae6666ce49
+    expected_bytes: 16716
+  - name: report
+    kind: json-metadata
+    root_alias: aidc_data
+    relative_path: datasets/ts_interference_pool/versions/isolation-20261216/report.json
+    sha256: 182b692f1964fbe18bb6da0bec51007a9fa43c7f2dfdd7dac00b3eea34e1867a
+    expected_bytes: 1818
   splits:
-    train:
+    zh:
       artifacts:
-        preparation_state: [preparation_state]
-      provenance:
-        preparation_status: building
+        records:
+        - zh-records
+        audio_index:
+        - zh-audio-index
+        excluded:
+        - zh-excluded
+      task: ts_asr_interference
+      statistics:
+        records: 319732
+        duration_hours: 388.20097
+        duration_basis: First audio slot only, with offsets and repeated draws.
+    en:
+      artifacts:
+        records:
+        - en-records
+        audio_index:
+        - en-audio-index
+        excluded:
+        - en-excluded
+      task: ts_asr_interference
+      statistics:
+        records: 199889
+        duration_hours: 267.820475
+        duration_basis: First audio slot only, with offsets and repeated draws.
+    es:
+      artifacts:
+        records:
+        - es-records
+        audio_index:
+        - es-audio-index
+        excluded:
+        - es-excluded
+      task: ts_asr_interference
+      statistics:
+        records: 141967
+        duration_hours: 225.127635
+        duration_basis: First audio slot only, with offsets and repeated draws.
+    ar:
+      artifacts:
+        records:
+        - ar-records
+        audio_index:
+        - ar-audio-index
+        excluded:
+        - ar-excluded
+      task: ts_asr_interference
+      statistics:
+        records: 38499
+        duration_hours: 46.819196
+        duration_basis: First audio slot only, with offsets and repeated draws.
+    aishellmix:
+      artifacts:
+        records:
+        - aishellmix-records
+        audio_index:
+        - aishellmix-audio-index
+        excluded:
+        - aishellmix-excluded
+      task: ts_asr_interference
+      statistics:
+        records: 326042
+        duration_hours: 1011.394278
+        duration_basis: First audio slot only, with offsets and repeated draws.
+    librimix:
+      artifacts:
+        records:
+        - librimix-records
+        audio_index:
+        - librimix-audio-index
+        excluded:
+        - librimix-excluded
+      task: ts_asr_interference
+      statistics:
+        records: 273262
+        duration_hours: 936.875493
+        duration_basis: First audio slot only, with offsets and repeated draws.
   provenance:
-    preparation_status: building
-    ready_for_training: false
+    status: complete
     owner: mingdong/data-train-clean
-    source: 'AF-151 AF-943 #125 任务 43 d16d36f2 的中英阿干扰池、AISHELLMix pack3 与 LibriMix 960 单人池。西语沿用 #484 已修正的 es-v2.1-20261215。'
-    description: 按实际首槽、原始音频和两份历史训练隔离名单，去掉命中记录以及更换记录 ID 后复用的目标录音。保留相近声纹选取的键和权重。
-    run_dir: /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/round8-20261216/freeze125
+    snapshot_date: '2026-12-16'
     audio_construction: unknown
     text_source: none
     speaker_source: none
-    allowed_uses: [internal_diagnosis]
-    listening: {status: none}
+    listening:
+      status: none
+    allowed_uses:
+    - train
+    sources:
+    - ts_interference_pool@v3-20261018:zh
+    - ts_interference_pool@v3-20261018:en
+    - ts_interference_pool@es-v2.1-20261215:es
+    - ts_interference_pool@ar-v1-20261129:ar
+    - aishellmix@pack3-current-audio-record-20260910:train_1spk
+    - librimix@960-current-audio-record-20260910:train_1spk
+    - ts_interference_pool@v2-20261016
+    - emilia2@tts-unified-v0.1:train
+    description: 任务 43 干扰声专用。沿用西语修正版，按实际读取的首槽剔除命中的记录、同源语音及复用注册音或目标音的记录。六组共剔除 811 条，保留 1,299,391 条。无文字或监督目标。只供在线混音，不作训练主样本。
+    license: 各原始语料许可分别适用，未核实统一许可。原始语料及版本见 sources。
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: 26739ecfe3103345a9ae554cac83e093dac7c788
+      script: scripts/ts_robust/build_isolated_interference.py
+      command: python3 scripts/ts_robust/build_isolated_interference.py --root "$AIDC_DATA" --plan "$AIDC_DATA/datasets/ts_interference_pool/versions/isolation-20261216/inputs.json"
+        --output "$AIDC_DATA/datasets/ts_interference_pool/versions/isolation-20261216"
+      seed: null
+      determinism: exact
+      params_file:
+        path: datasets/ts_interference_pool/versions/isolation-20261216/inputs.json
+        sha256: 55a73139f7a314ac8141fa5bf202f28fe59fec5fdb429bb159e59fae6666ce49
+      qc: datasets/ts_interference_pool/versions/isolation-20261216/report.json
+      note: AIDC_DATA 对应 roots.json 的 aidc_data。中英 Emilia2 短句经 v2-20261016 音频索引还原原句 ID，保留 v3 的 Lance 引用。
