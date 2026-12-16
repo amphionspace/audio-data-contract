@@ -16,8 +16,13 @@ write_inventory = runpy.run_path(
 )["write_inventory"]
 
 
-def test_alimeeting_far_raw_catalog_is_portable_and_complete():
-    spec = load_catalog(CATALOG_DIR).get("alimeeting", VERSION)
+@pytest.fixture(scope="module")
+def catalog():
+    return load_catalog(CATALOG_DIR)
+
+
+def test_alimeeting_far_raw_catalog_is_portable_and_complete(catalog):
+    spec = catalog.get("alimeeting", VERSION)
 
     assert set(spec.splits) == {"train", "dev", "test"}
     assert spec.provenance["subset"] == "far-field only"
@@ -57,8 +62,7 @@ def test_alimeeting_far_raw_catalog_is_portable_and_complete():
     }
 
 
-def test_alimeeting_far_raw_artifacts_resolve_from_aliases():
-    catalog = load_catalog(CATALOG_DIR)
+def test_alimeeting_far_raw_artifacts_resolve_from_aliases(catalog):
     roots = {
         "alimeeting_far_raw": Path("/data/alimeeting/original/far"),
         "audio_data_contract": REPO_ROOT,
@@ -73,8 +77,8 @@ def test_alimeeting_far_raw_artifacts_resolve_from_aliases():
     )
 
 
-def test_alimeeting_split_hours_match_the_verified_inventory():
-    spec = load_catalog(CATALOG_DIR).get("alimeeting", VERSION)
+def test_alimeeting_split_hours_match_the_verified_inventory(catalog):
+    spec = catalog.get("alimeeting", VERSION)
     inventory = (
         CATALOG_DIR / "inventory/alimeeting_far_openslr-119-local-20260903.jsonl.gz"
     )

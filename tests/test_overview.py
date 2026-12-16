@@ -17,6 +17,21 @@ from audio_data_contract.overview import (
 ROOT = Path(__file__).parents[1]
 
 
+@pytest.fixture(scope="module")
+def catalog():
+    return load_catalog(ROOT / "catalog")
+
+
+@pytest.fixture(scope="module")
+def overview():
+    return render_data_overview(ROOT / "catalog", ROOT / "views")
+
+
+@pytest.fixture(scope="module")
+def versions():
+    return render_data_versions(ROOT / "catalog", ROOT / "views")
+
+
 def _section(page, family):
     """One family's section of the versions page."""
     return page.split(f"\n### {family}\n", 1)[1].split("\n### ", 1)[0]
@@ -28,12 +43,10 @@ def _with_statistics(spec, **statistics):
     return replace(spec, splits={"train": train})
 
 
-def test_tracked_overview_matches_registered_data(capsys):
-    overview = ROOT / "docs/datasets/data-overview.md"
+def test_tracked_overview_matches_registered_data(capsys, overview):
+    overview_path = ROOT / "docs/datasets/data-overview.md"
 
-    assert overview.read_text(encoding="utf-8") == render_data_overview(
-        ROOT / "catalog", ROOT / "views"
-    )
+    assert overview_path.read_text(encoding="utf-8") == overview
     assert (
         main(
             [
@@ -43,7 +56,7 @@ def test_tracked_overview_matches_registered_data(capsys):
                 "--views",
                 str(ROOT / "views"),
                 "--output",
-                str(overview),
+                str(overview_path),
                 "--check",
             ]
         )
@@ -52,9 +65,8 @@ def test_tracked_overview_matches_registered_data(capsys):
     assert '"status": "current"' in capsys.readouterr().out
 
 
-def test_overview_lists_datasets_instead_of_consumer_versions():
-    rendered = render_data_overview(ROOT / "catalog", ROOT / "views")
-    inventory = rendered.split("## 下载来源声明")[0]
+def test_overview_lists_datasets_instead_of_consumer_versions(overview, versions):
+    inventory = overview.split("## 下载来源声明")[0]
 
     assert "| 数据集 | 语言 | 任务 | 时长（小时） | 简介 | COS |" in inventory
     assert "<br>" not in inventory
@@ -72,22 +84,19 @@ def test_overview_lists_datasets_instead_of_consumer_versions():
     assert "| — |" in next(
         line for line in inventory.splitlines() if "| [multi-talker-sd](" in line
     )
-    assert "按版本相加的可汇总时长" not in rendered
-    assert "## 下载来源声明" in rendered
-    assert "## 训练混合配方" in rendered
-    versions = render_data_versions(ROOT / "catalog", ROOT / "views")
+    assert "按版本相加的可汇总时长" not in overview
+    assert "## 下载来源声明" in overview
+    assert "## 训练混合配方" in overview
     assert "文件校验通过，不等于内容正确" in versions
     assert "有已知标注问题" in versions
     assert "不能代表整集准确率" in versions
 
 
-def test_family_duration_preserves_scope_and_does_not_add_versions():
-    rendered = render_data_overview(ROOT / "catalog", ROOT / "views")
-    row = next(line for line in rendered.splitlines() if "| [notsofar](" in line)
+def test_family_duration_preserves_scope_and_does_not_add_versions(overview, versions):
+    row = next(line for line in overview.splitlines() if "| [notsofar](" in line)
     assert "| ≈200.0 |" in row
     assert "176.9" not in row
     assert "376.9" not in row
-    versions = render_data_versions(ROOT / "catalog", ROOT / "views")
     notsofar = _section(versions, "notsofar")
     assert "| 200.0 | 估算 |" in notsofar
     assert "| 176.9 | 已登记：" in notsofar
@@ -96,8 +105,7 @@ def test_family_duration_preserves_scope_and_does_not_add_versions():
     assert "| 1,854.0 | [参考表](" in cv
 
 
-def test_cv_cleaning_evidence_distinguishes_report_from_published_manifest():
-    catalog = load_catalog(ROOT / "catalog")
+def test_cv_cleaning_evidence_distinguishes_report_from_published_manifest(catalog, versions):
     spec = catalog.get("commonvoice_en_clean", "clean-v1-20260805")
     assert spec.recipe_parameters["engines"] == ["Qwen3-ASR-1.7B", "whisper-large-v3"]
     assert spec.splits["train"].statistics["reject"] == 1127
@@ -105,9 +113,7 @@ def test_cv_cleaning_evidence_distinguishes_report_from_published_manifest():
     evidence = spec.provenance["cleaning_verification"]
     assert evidence["test_report"]["reject"] == 108
     assert evidence["manifest_findings"]["test_filter_applied"] is False
-    rendered = render_data_versions(ROOT / "catalog", ROOT / "views").split(
-        "## 已记录的质量证据"
-    )[1]
+    rendered = versions.split("## 已记录的质量证据")[1]
     row = next(
         line for line in rendered.splitlines() if "| [commonvoice_en_clean@" in line
     )
@@ -116,8 +122,7 @@ def test_cv_cleaning_evidence_distinguishes_report_from_published_manifest():
     assert "人工抽检 0 条" not in row
 
 
-def test_grouped_split_durations_are_not_counted_twice():
-    catalog = load_catalog(ROOT / "catalog")
+def test_grouped_split_durations_are_not_counted_twice(catalog):
     spec = catalog.get("police_synthetic_zh_accent", "v2-20260818")
 
     duration = _duration(spec)
@@ -126,9 +131,7 @@ def test_grouped_split_durations_are_not_counted_twice():
     assert duration.hours == pytest.approx(46.411 + 6.220856)
 
 
-def test_nominal_and_pre_filter_hours_are_clearly_separated():
-    catalog = load_catalog(ROOT / "catalog")
-
+def test_nominal_and_pre_filter_hours_are_clearly_separated(catalog):
     nominal = _duration(catalog.get("notsofar", "hf-ba8fd0f034ce-sim-v1.5-200h"))
     spec = catalog.get("wenetspeech", "clean-weak-v1-20260904")
     filtered = _duration(_with_statistics(
@@ -144,8 +147,7 @@ def test_nominal_and_pre_filter_hours_are_clearly_separated():
     assert _duration(spec).hours < filtered.hours
 
 
-def test_reported_split_hours_take_priority_over_nominal_hours():
-    catalog = load_catalog(ROOT / "catalog")
+def test_reported_split_hours_take_priority_over_nominal_hours(catalog):
     spec = catalog.get("notsofar", "hf-ba8fd0f034ce-sim-v1.5-200h")
     spec_with_reported_hours = _with_statistics(spec, duration_hours=198.5)
 
@@ -168,10 +170,10 @@ def test_overview_check_rejects_stale_content(tmp_path):
         )
 
 
-def test_chart_data_deduplicates_families_and_excludes_plans():
+def test_chart_data_deduplicates_families_and_excludes_plans(catalog):
     from audio_data_contract.overview import _chart_data
 
-    base = load_catalog(ROOT / "catalog").get("librispeech", "legacy-20260804")
+    base = catalog.get("librispeech", "legacy-20260804")
     measured = replace(
         _with_statistics(base, duration_hours=50),
         dataset_id="measured",
@@ -226,9 +228,8 @@ def test_overview_check_rejects_stale_or_missing_chart(tmp_path, missing):
         update_data_overview(output, check=True, **kwargs)
 
 
-def test_superseded_versions_are_not_listed():
-    rendered = render_data_overview(ROOT / "catalog", ROOT / "views")
-    inventory = rendered.split("## 下载来源声明")[0]
+def test_superseded_versions_are_not_listed(overview, versions):
+    inventory = overview.split("## 下载来源声明")[0]
 
     # police_terms_single(_train), police_text_gaps_train, police_v6_test_instr_train,
     # police_number_reading_train, police_scene_bench and police_robust_monitor's eval
@@ -248,7 +249,6 @@ def test_superseded_versions_are_not_listed():
     ]
     assert len(police_rows) == 1
     assert police_rows[0].startswith("| [police_asr_unified](")
-    versions = render_data_versions(ROOT / "catalog", ROOT / "views")
     section = _section(versions, "police_asr_unified")
     version_rows = [line for line in section.splitlines() if line.startswith("| [")]
     # The merged release's own Icefall view is listed; the old batches' views are not.
@@ -260,18 +260,16 @@ def test_superseded_versions_are_not_listed():
     assert "- 已并入的旧版本：" in section
 
 
-def test_summaries_stay_one_short_line():
-    for spec in load_catalog(ROOT / "catalog"):
+def test_summaries_stay_one_short_line(catalog):
+    for spec in catalog:
         summary = spec.provenance.get("summary")
         if summary is not None:
             assert isinstance(summary, str) and len(summary) <= 30, spec.key
 
 
-def test_cos_column_reads_backups_and_declared_copies():
-    rendered = render_data_overview(ROOT / "catalog", ROOT / "views")
-
+def test_cos_column_reads_backups_and_declared_copies(overview, versions):
     def row(family):
-        return next(line for line in rendered.splitlines() if line.startswith(f"| [{family}]("))
+        return next(line for line in overview.splitlines() if line.startswith(f"| [{family}]("))
 
     assert row("3dspeaker").endswith(
         "| 快照 20260914、`备份桶:audio-data-contract/datasets/3dspeaker/` |"
@@ -279,17 +277,16 @@ def test_cos_column_reads_backups_and_declared_copies():
     assert "`TTS 桶:HiFiTTS/`（原始数据）" in row("hifitts")
     # A new version stays "部分版本" until the COS mirror backs it up.
     assert row("fsd50k").endswith("`备份桶:audio-data-contract/datasets/noise_open/` |")
-    versions = render_data_versions(ROOT / "catalog", ROOT / "views")
     assert (
         "`amphion-audio-backup-1373259071:audio-data-contract/datasets/wenetspeech/`"
         in _section(versions, "wenetspeech")
     )
 
 
-def test_cos_cell_marks_missing_and_partial_coverage():
+def test_cos_cell_marks_missing_and_partial_coverage(catalog):
     from audio_data_contract.overview import _cos_cell
 
-    base = load_catalog(ROOT / "catalog").get("librispeech", "legacy-20260804")
+    base = catalog.get("librispeech", "legacy-20260804")
     first = replace(base, dataset_id="a", version="v1")
     second = replace(base, dataset_id="a", version="v2")
     locations = {"a@v1": [("snapshot", "bucket", "audio-data-contract/v1/full-catalog-20260914/")]}
