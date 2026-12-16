@@ -4251,6 +4251,18 @@ SpeechFake 双语伪造训练集（BD 部分）
 - `talcs@punc-written-v1-20261029`：talcs@icefall-20260908 训练集原标注加书面化标点（GB/T 15834，逗号从紧）：微调后的 Qwen3-4B（Qwen3.8-27B 的 9.6 万条输出蒸馏）以 Qwen3-ASR-1.7B 听音频得到的带标点转写作语气提示，只往原标注里插标点。模型改动了原文的条目，把模型输出的标点按字对齐搬回原标注；每条以 。？！ 结尾；原标注的字、空格（首尾除外）和大小写不变。没有汉字的条目（英文句子、拼读字母）和标注为空的条目原样保留。文件与源 supervisions 条数、顺序相同，只换 text。试点 200 条人工参照上：WenetSpeech markF1 92.4、其他来源 88.9（老师 93.2 / 88.2，原 FireRedPunc 79.8）
 - 含派生版本（与源数据可能重叠）
 
+### task43_train_exclusions
+
+—
+
+语言：ar、en、und、zh · 任务：语音识别、noise、目标说话人语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [task43_train_exclusions@round8-20261216](../../catalog/task43_train_exclusions.yaml#L1) | — | 未登记 | 没有 |
+
+- `task43_train_exclusions@round8-20261216`：核对整窗转写、声纹、方言来源和声音类别。仅为候选名单占位，核对后将名单登记到各自的源版本。原记录和正在训练的配置保持不变
+
 ### ts_asr_benchmark
 
 合成的中文目标说话人 ASR 评测集

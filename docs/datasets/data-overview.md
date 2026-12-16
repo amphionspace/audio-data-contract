@@ -1,6 +1,6 @@
 # 数据总览
 
-当前登记 **397 个数据集**；另有 **33 个下载来源声明**和 **1 个训练混合配方**。登记不代表本机文件已齐备。
+当前登记 **398 个数据集**；另有 **33 个下载来源声明**和 **1 个训练混合配方**。登记不代表本机文件已齐备。
 
 时长取单个版本的最大值，不跨版本相加；≈ 为参考表或估算值，— 为暂无完整时长。各版本的时长、说明、COS 地址和质量证据见[版本明细](data-versions.md)。
 
@@ -303,6 +303,7 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [speechfake](data-versions.md#speechfake) | en、es、et、fa、fi、fr、gl、he、hi、hu、id、is、it、ja、ka、ko、lv、zh | deepfake_detection | 1,098.0 | SpeechFake 双语伪造训练集（BD 部分） | 没有 |
 | [starrail_voice](data-versions.md#starrail_voice) | en、ja、ko、zh-CN | 语音合成 | 692.6 | 《崩坏：星穹铁道》多语配音，TTS 用 | `备份桶:audio-data-contract/DATA-TTS-UNIFIED/datasets/starrail_voice/`、`TTS 桶:starrail-voice/`（原始数据） |
 | [talcs](data-versions.md#talcs) | en、zh | 语音识别、热词增强语音识别 | 587.6 | 中英语码转换课堂语音（TALCS）；含热词和加噪版 | 快照 20260914、`备份桶:audio-data-contract/datasets/` 下 7 个目录 |
+| [task43_train_exclusions](data-versions.md#task43_train_exclusions) | ar、en、und、zh | 语音识别、noise、目标说话人语音识别 | — | — | 没有 |
 | [ts_asr_benchmark](data-versions.md#ts_asr_benchmark) | ar、en、es、id、ja、ko、pt、ru、th、zh | 目标说话人语音识别 | 46.5 | 合成的中文目标说话人 ASR 评测集 | `备份桶:audio-data-contract/datasets/ts_asr_benchmark/` |
 | [ts_asr_crosslingual](data-versions.md#ts_asr_crosslingual) | ar、en、es、id、ja、pt、ru、th、zh | 目标说话人语音识别 | 6.2 | — | `备份桶:audio-data-contract/datasets/ts_asr_crosslingual/` |
 | [ts_asr_farfield](data-versions.md#ts_asr_farfield) | ar、en、es、id、ja、ko、pt、ru、th、zh | 目标说话人语音识别 | 5.2 | 目标说话人评测：远场与混响 | `备份桶:audio-data-contract/datasets/ts_asr_farfield/` |
