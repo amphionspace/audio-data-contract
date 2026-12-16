@@ -1,0 +1,176 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: csemotions
+  version: hf-19498e62
+  languages:
+  - zh
+  tasks:
+  - ser
+  aliases: []
+  artifacts:
+  - name: parquet
+    kind: source-directory
+    root_alias: csemotions
+    relative_path: source/hf-19498e62/data
+    metadata:
+      files: 8
+  - name: upstream-sha256
+    kind: file-inventory
+    root_alias: csemotions
+    relative_path: source/hf-19498e62/SHA256SUMS.upstream
+    expected_bytes: 800
+    sha256: 749cf52d4abedab0c4cfdf1786aca0f3def79a439f548d9d5eea721129310b84
+  - name: notice
+    kind: license
+    root_alias: csemotions
+    relative_path: source/hf-19498e62/NOTICE
+    expected_bytes: 961
+    sha256: a59834ef167c51edb287ab6e552b895adebef7b33eaba645377d878dd564606c
+  - name: readme
+    kind: metadata
+    root_alias: csemotions
+    relative_path: source/hf-19498e62/README.md
+    expected_bytes: 4725
+    sha256: 73d57031e91d7286cc18dd9d86d506b6769e1dd74e218211ee9eafc8add2b4d7
+  splits:
+    all:
+      artifacts:
+        source_directory:
+        - parquet
+      statistics:
+        num_clips: 4160
+        speakers: 10
+  provenance:
+    summary: 中文表演情绪语音（CSEMOTIONS）
+    source: Hugging Face
+    url: https://huggingface.co/datasets/ATH-MaaS/CSEMOTIONS
+    revision: 19498e62e6745cf9ec9b69a44b826caa467eac31
+    snapshot_date: '2026-12-16'
+    license: 数据卡标 Apache-2.0。随包 NOTICE 列明使用 Emotional-Speech-Data（HLTSingapore），同时标注 MIT 并写明 “This database can only be used
+      for research purpose.”，未披露具体对应的录音。原文见 csemotions@hf-19498e62 的 notice。
+    audio_construction: real_recording
+    text_source: human
+    speaker_source: corpus_labels
+    listening:
+      status: none
+    allowed_uses:
+    - train
+    - model_selection
+    description: 10 位普通话配音演员（男女各 5 位）表演七类情绪，4,160 段 48 kHz WAV。上游仅有 train，训练和 G3 使用按演员和台词隔离的派生版本。
+    acquisition: 从固定提交获取 8 个 Parquet 文件，逐个核对 Git LFS SHA-256。
+    integrity: lfs_pointer_sha256_verified
+    run_dir: /workspace/data/staging/s2-data-20261215
+- schema_version: dataset-catalog/2.0
+  dataset_id: csemotions
+  version: ser-split-20261216
+  languages:
+  - zh
+  tasks:
+  - ser
+  aliases: []
+  derived_from: csemotions@hf-19498e62
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: csemotions
+    relative_path: versions/ser-split-20261216/audio_index.jsonl.gz
+    expected_bytes: 34330
+    sha256: 085c792ee484b79ef6209678bbf3b81810640e5e472433ff40a3dba04cb9c59a
+    metadata:
+      record_count: 2527
+  - name: train-records
+    kind: audio-records
+    root_alias: csemotions
+    relative_path: versions/ser-split-20261216/records_train.jsonl.gz
+    expected_bytes: 152759
+    sha256: ba4052d35fe0f8901f1617893c9311ada37bbf93da66220114c4e84267a12828
+    metadata:
+      record_count: 2142
+  - name: test-records
+    kind: audio-records
+    root_alias: csemotions
+    relative_path: versions/ser-split-20261216/records_test.jsonl.gz
+    expected_bytes: 32604
+    sha256: fd13320a2e773ea350aff34cbb47a1727f244944ebf38bceaf399086ef393b35
+    metadata:
+      record_count: 385
+  - name: test-speakers
+    kind: source-keys
+    root_alias: csemotions
+    relative_path: versions/ser-split-20261216/test-speakers.txt
+    expected_bytes: 80
+    sha256: bebbaf3630f172d2fce83fb6ce1eb655488c46b8911752cfe0777eb6304232de
+    metadata:
+      record_count: 4
+  - name: report
+    kind: quality-report
+    root_alias: csemotions
+    relative_path: versions/ser-split-20261216/report.json
+    expected_bytes: 1067
+    sha256: 701ee38a0c287013613701fbbe1ef9621064b08f7e8c80a7e6036c4bac4250eb
+  splits:
+    train:
+      artifacts:
+        records:
+        - train-records
+        audio_index:
+        - audio-index
+      task: ser
+      statistics:
+        records: 2142
+        duration_hours: 4.895
+        speakers: 6
+        duration_basis: sum of record audio_slots durations
+      provenance:
+        allowed_uses:
+        - train
+        source_keys:
+        - namespace: csemotions_speaker
+          fields:
+          - labels.speaker
+    test:
+      artifacts:
+        records:
+        - test-records
+        audio_index:
+        - audio-index
+      task: ser
+      statistics:
+        records: 385
+        duration_hours: 1.056
+        speakers: 4
+        duration_basis: sum of record audio_slots durations
+      provenance:
+        allowed_uses:
+        - model_selection
+  provenance:
+    summary: 中文情绪训练与 G3 演员、台词留出
+    status: complete
+    synthetic: none
+    snapshot_date: '2026-12-16'
+    license: 数据卡标 Apache-2.0。随包 NOTICE 列明使用 Emotional-Speech-Data（HLTSingapore），同时标注 MIT 并写明 “This database can only be used
+      for research purpose.”，未披露具体对应的录音。原文见 csemotions@hf-19498e62 的 notice。
+    audio_construction: real_recording
+    text_source: human
+    speaker_source: corpus_labels
+    listening:
+      status: none
+    allowed_uses:
+    - train
+    - model_selection
+    holdout:
+    - namespace: csemotions_speaker
+      artifact: test-speakers
+    description: AmphionLive S2 中文情绪和 G3 判定（AF-894）。按哈希取男女各 2 位演员，留出其 218 句归一化台词。测试只取这些演员的留出台词，训练只取其余 6 位演员的其他台词。labels.emotion4
+      非空即中性、高兴、生气、悲伤四类，训练 1,176 条，测试 255 条。每句仅有一种表演情绪，词义可能提示答案。
+    sources:
+    - csemotions@hf-19498e62:all
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: 4badfd5974fb1d002574dca79035e55005d615fe
+      script: scripts/s2/build_csemotions.py
+      command: python -I scripts/s2/build_csemotions.py --source-dir <csemotions>/source/hf-19498e62 --version ser-split-20261216
+        --output-dir <csemotions>/versions/ser-split-20261216
+      seed: 20261216
+      determinism: exact
+      qc: versions/ser-split-20261216/report.json
+    run_dir: /workspace/data/staging/s2-data-20261215
