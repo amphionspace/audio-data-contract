@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Speech-emotion records of CSEMOTIONS with a speaker-disjoint test split, for AmphionLive next-gen S2 (gate G3).
 
-CSEMOTIONS (huggingface.co/datasets/ATH-MaaS/CSEMOTIONS, Apache-2.0): 4,160 Mandarin utterances by 10 professional
+CSEMOTIONS (huggingface.co/datasets/ATH-MaaS/CSEMOTIONS, see upstream NOTICE for ESD): 4,160 Mandarin utterances by 10 professional
 voice actors (5 female, 5 male) in seven emotions (neutral, happy, angry, sad, surprise, playfulness, fearful),
 studio WAV. The upstream release is parquet; each row holds the WAV bytes, the transcript, the emotion and the
 speaker. This script writes each WAV out unchanged (audio/<speaker>/<shard>-<row>.wav) and builds records.
@@ -10,7 +10,8 @@ speaker. This script writes each WAV out unchanged (audio/<speaker>/<shard>-<row
   and is null for the other three.
 - Each sentence is written for one emotion and read only in that emotion, so the words give the emotion away:
   a test score on this set does not show that the emotion was heard.
-- Test speakers: --test-per-gender actors of each gender in seeded hash order; the rest train.
+- Reserve --test-per-gender actors of each gender. Keep a seeded quarter of their normalized sentences for
+  testing and exclude every recording of those sentences from training.
 
     python build_csemotions.py --source-dir <csemotions>/source/hf-19498e62 \
         --version ser-split-20261216 --output-dir <csemotions>/versions/ser-split-20261216
@@ -22,12 +23,18 @@ import gzip
 import hashlib
 import io
 import json
+import re
+import unicodedata
 import wave
 from pathlib import Path
 
 import pyarrow.parquet as pq
 
 FOUR = {"neutral", "happy", "angry", "sad"}
+
+
+def sentence(text):
+    return re.sub(r"[\W_]+", "", unicodedata.normalize("NFKC", text).lower())
 
 
 def write_jsonl_gz(path, rows):
@@ -63,10 +70,14 @@ def main():
     for g in ("female", "male"):
         test |= set([s for s in order if gender[s] == g][: args.test_per_gender])
 
+    test_texts = {sentence(rec["text"]) for _, _, rec in items if rec["speaker"] in test}
+    test_texts = {text for text in test_texts if int(hashlib.sha1(f"{args.seed}:{text}".encode()).hexdigest(), 16) % 4 == 0}
     rows = {"train": [], "test": []}
     index = []
     for shard, row, rec in items:
         speaker, emotion = rec["speaker"], rec["emotion"].strip().lower()
+        if (speaker in test) != (sentence(rec["text"]) in test_texts):
+            continue
         rel = f"audio/{speaker}/{shard}-{row:04d}.wav"
         path = out / rel
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -101,6 +112,7 @@ def main():
         texts[rec["text"]].add(rec["emotion"].strip().lower())
     report = {"version": args.version, "params": {"test_per_gender": args.test_per_gender, "seed": args.seed},
               "speakers": {s: gender[s] for s in speakers}, "test_speakers": sorted(test),
+              "test_sentences": len(test_texts), "excluded_for_isolation": len(items) - len(index),
               "distinct_texts": len(texts), "texts_in_several_emotions": sum(len(v) > 1 for v in texts.values()),
               "splits": {s: {"records": len(r), "hours": round(sum(x["audio_slots"][0]["ref"]["duration"] for x in r) / 3600, 3),
                              "speakers": len({x["labels"]["speaker"] for x in r}),
