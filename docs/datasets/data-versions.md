@@ -3752,6 +3752,18 @@ A 线英文合成对话（Emilia2 短句拼接）
 - `emilia_yodas@tts-unified-v0.1`：音频编码字节存放在 Lance 表内；原始划分在 metadata_json.original_split，统一输出全部为 train。ASR 用 tts_lance.iter_asr_samples（tts-asr-rules/v1）读取，会排除原始 dev/test 等
 - 含派生版本（与源数据可能重叠）
 
+### emiliaduplex
+
+EmiliaDuplex 合成全双工对话双声道完整版
+
+语言：de、en、es、fr、it、ja、ko、pt、ru、zh · 任务：full_duplex_dialogue
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [emiliaduplex@hf-ac3e8aa9ee71](../../catalog/emiliaduplex.yaml#L1) | 64,946.8 | 已登记 | 没有 |
+
+- `emiliaduplex@hf-ac3e8aa9ee71`：AmphionLive 的十语种合成对话，16 kHz 双声道 FLAC，左用户、右助手。每行是一段完整会话，时长按每路帧数除以采样率计一次。 共 2,869,488 条，训练候选为 data 下的 delegation、qa、tool_use，合计 2,020,145 条。validation 只作选模，filtered_out 只作诊断。 读取 Parquet 时按 session_id 跳过各划分的 exclude_records 名单。302 条问答与验证集同源，另有 164 条会话与可读取的评测参考同句。 过滤与适用范围见 docs/datasets/emiliaduplex.md。与单声道 Compact 版的相同会话不能重复计数
+
 ### emiliaduplex_compact
 
 合成全双工对话用户音轨（EmiliaDuplex）

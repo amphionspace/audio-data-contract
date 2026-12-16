@@ -1,0 +1,154 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: emiliaduplex
+  version: hf-ac3e8aa9ee71
+  languages: [en, zh, fr, ru, es, de, pt, it, ja, ko]
+  tasks: [full_duplex_dialogue]
+  artifacts:
+    - name: source
+      kind: hf-dataset-snapshot
+      root_alias: emiliaduplex
+      relative_path: source/hf-ac3e8aa9ee71
+      metadata:
+        file_count: 32053
+        expected_bytes: 3751990856571
+        tree_sha256: e1d1020ce1900a3b213dd40d698a11e69815ab6341642597ed294930865ad135
+    - name: download_state
+      kind: dataset-state
+      root_alias: emiliaduplex
+      relative_path: versions/hf-ac3e8aa9ee71/download_state/state.json
+      expected_bytes: 1026
+      sha256: 01dca15b1a7584f578bcfc675a99681286b4cec3843c64c9ccf903be6bac8347
+    - name: download_journal
+      kind: file-manifest
+      root_alias: emiliaduplex
+      relative_path: versions/hf-ac3e8aa9ee71/download_state/verified.jsonl
+      expected_bytes: 9495518
+      sha256: 08288e4dc7128c9c4d83de51373f32cb9a9256dfaa4b02512151b0fe563ea694
+    - name: validation-sessions
+      kind: source-keys
+      root_alias: emiliaduplex
+      relative_path: versions/hf-ac3e8aa9ee71/isolation/validation-sessions.txt
+      expected_bytes: 2644092
+      sha256: 88b398fb14b8364cfa64e0dbd8e9ba3c5d8fbc33740a747cb74769185498fa64
+    - name: validation-sources
+      kind: source-keys
+      root_alias: emiliaduplex
+      relative_path: versions/hf-ac3e8aa9ee71/isolation/validation-sources.txt
+      expected_bytes: 2299715
+      sha256: 18c036661eb426912ed4bdc00ef98863e63e053a403406051d83144046c61726
+    - name: qa-validation-overlap
+      kind: record-id-list
+      root_alias: emiliaduplex
+      relative_path: versions/hf-ac3e8aa9ee71/isolation/qa-validation.txt
+      expected_bytes: 9966
+      sha256: 284141376636ffc084fa9d36164dae24e9991d509b46d70fc6b129dc20e14082
+      metadata: {record_count: 302, description: 与验证会话同源的训练问答 session_id}
+    - name: delegation-text-overlap
+      kind: record-id-list
+      root_alias: emiliaduplex
+      relative_path: versions/hf-ac3e8aa9ee71/isolation/delegation-text.txt
+      expected_bytes: 2508
+      sha256: dedd7f362ed8f2e890d8cd5bd83ca624d7e91ed7d7246b6d57de7e0a1ceccc52
+      metadata: {record_count: 76, description: 与评测参考同句的训练会话 session_id}
+    - name: qa-text-overlap
+      kind: record-id-list
+      root_alias: emiliaduplex
+      relative_path: versions/hf-ac3e8aa9ee71/isolation/qa-text.txt
+      expected_bytes: 2607
+      sha256: 81cda6f480d5527e368e7807915c69263a28f96a0e9a7c6a72202072467249b7
+      metadata: {record_count: 79, description: 与评测参考同句的训练会话 session_id}
+    - name: tool-use-text-overlap
+      kind: record-id-list
+      root_alias: emiliaduplex
+      relative_path: versions/hf-ac3e8aa9ee71/isolation/tool_use-text.txt
+      expected_bytes: 297
+      sha256: 42f6cbddb574a0509980da7de14fc320d454894f00fae18ed00784ee117b5484
+      metadata: {record_count: 9, description: 与评测参考同句的训练会话 session_id}
+  splits:
+    delegation:
+      artifacts: {source: [source], exclude_records: [delegation-text-overlap]}
+      statistics:
+        count: 1074429
+        duration_hours: 22151.5664
+        duration_basis: data/delegation, duration_samples / sample_rate_hz per session before exclusions
+        languages: {en: 16281.725, zh: 3904.7213, fr: 466.0071, ru: 465.4857, es: 379.5522, de: 261.8582, pt: 190.6231, it: 88.5883, ja: 60.1981, ko: 52.8074}
+        sample_formats: {2ch/16000Hz/FLAC: 1074429}
+    qa:
+      artifacts: {source: [source], exclude_records: [qa-validation-overlap, qa-text-overlap]}
+      statistics:
+        count: 915430
+        duration_hours: 21092.4301
+        duration_basis: data/qa, duration_samples / sample_rate_hz per session before exclusions
+        languages: {en: 16492.6966, zh: 4599.7335}
+        sample_formats: {2ch/16000Hz/FLAC: 915430}
+    tool_use:
+      artifacts: {source: [source], exclude_records: [tool-use-text-overlap]}
+      statistics:
+        count: 30286
+        duration_hours: 360.1052
+        duration_basis: data/tool_use, duration_samples / sample_rate_hz per session before exclusions
+        languages: {en: 195.3384, zh: 124.2691, fr: 11.179, es: 8.5289, ru: 7.742, de: 3.4608, pt: 4.6702, it: 2.7784, ja: 0.7486, ko: 1.39}
+        sample_formats: {2ch/16000Hz/FLAC: 30286}
+    validation_delegation:
+      artifacts: {source: [source]}
+      statistics: {count: 3238, duration_hours: 71.979, duration_basis: validation/delegation per session}
+      provenance: {allowed_uses: [model_selection]}
+    validation_qa:
+      artifacts: {source: [source]}
+      statistics: {count: 76700, duration_hours: 1754.9222, duration_basis: validation/qa per session}
+      provenance: {allowed_uses: [model_selection]}
+    validation_tool_use:
+      artifacts: {source: [source]}
+      statistics: {count: 186, duration_hours: 3.6932, duration_basis: validation/tool_use per session}
+      provenance: {allowed_uses: [model_selection]}
+    filtered_out_delegation:
+      artifacts: {source: [source]}
+      statistics: {count: 652034, duration_hours: 16864.4467, duration_basis: filtered_out/delegation per session}
+      provenance: {allowed_uses: [internal_diagnosis]}
+    filtered_out_qa:
+      artifacts: {source: [source]}
+      statistics: {count: 49787, duration_hours: 1119.4156, duration_basis: filtered_out/qa per session}
+      provenance: {allowed_uses: [internal_diagnosis]}
+    filtered_out_tool_use:
+      artifacts: {source: [source]}
+      statistics: {count: 67398, duration_hours: 1528.2572, duration_basis: filtered_out/tool_use per session}
+      provenance: {allowed_uses: [internal_diagnosis]}
+  provenance:
+    audio_construction: tts
+    text_source: tts_script
+    speaker_source: construction
+    listening: {status: none}
+    allowed_uses: [train]
+    synthetic: full
+    summary: EmiliaDuplex 合成全双工对话双声道完整版
+    source: Hugging Face
+    source_id: AmphionLive/EmiliaDuplex
+    revision: ac3e8aa9ee7166fe6e4cf2bd82290da23481e8fe
+    url: https://huggingface.co/datasets/AmphionLive/EmiliaDuplex
+    download_mirror: https://hf-mirror.com（问答部分 95 个分片由 huggingface.co 同版本补齐）
+    license: [apache-2.0]
+    license_terms: Apache 2.0 覆盖 AmphionLive 原创部分。第三方材料保留上游许可，英文问答基于 FlexiSLM-Data，背景人声含 AMI 片段（CC BY 4.0）。
+    source_keys:
+      - namespace: emiliaduplex_session
+        fields: [session_id]
+      - namespace: emiliaduplex_source
+        fields: [original_session_id, parent_session_id]
+    holdout:
+      - namespace: emiliaduplex_session
+        artifact: validation-sessions
+      - namespace: emiliaduplex_source
+        artifact: validation-sources
+    description: >-
+      AmphionLive 的十语种合成对话，16 kHz 双声道 FLAC，左用户、右助手。每行是一段完整会话，时长按每路帧数除以采样率计一次。
+      共 2,869,488 条，训练候选为 data 下的 delegation、qa、tool_use，合计 2,020,145 条。validation 只作选模，filtered_out 只作诊断。
+      读取 Parquet 时按 session_id 跳过各划分的 exclude_records 名单。302 条问答与验证集同源，另有 164 条会话与可读取的评测参考同句。
+      过滤与适用范围见 docs/datasets/emiliaduplex.md。与单声道 Compact 版的相同会话不能重复计数。
+    eval_isolation: >-
+      2026-12-17 对照 AmphionEval 可读取的合格参考，按轮次和事件文本逐句检查，delegation 命中 76 条、qa 79 条、tool_use 9 条，主要来自日语和英语 Common Voice 及相关混音划分。
+      113 个参考划分在本机无法解析，未覆盖的参考不作无重合承诺。另按全部 80,124 条验证记录的会话、原始和父编号隔离。
+    download_scope: Pinned repository snapshot including data, filtered_out, validation and release_info
+    expected_download_files: 32053
+    expected_download_bytes: 3751990856571
+    integrity: verified
+    integrity_method: Upstream LFS SHA256 or git blob SHA1 for each file, deduplicated across four parts
+    local_scan_date: '2026-12-17'
