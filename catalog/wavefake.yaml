@@ -23,36 +23,67 @@
     sha256: ac8ec4b90888e665a69eb6329ca84c370cacd1bfd9adc0ba548d5b671dc88327
     metadata:
       record_count: 101700
-  - name: train-records
+  - name: train_jsut-records
     kind: audio-records
     root_alias: wavefake
-    relative_path: versions/zenodo-5642694/records/train.jsonl.gz
-    sha256: 5d80c2c10154b3ac725eb5e627134275e5b680c3046f84456e88a94c83a39349
+    relative_path: versions/zenodo-5642694/records/train_jsut.jsonl.gz
+    sha256: 2482f7fd9aca5110fd6aa4031aaec0a7d720910aa73889d687ee56e0abfa7619
     metadata:
-      record_count: 101700
+      record_count: 10000
+  - name: train_ljspeech-records
+    kind: audio-records
+    root_alias: wavefake
+    relative_path: versions/zenodo-5642694/records/train_ljspeech.jsonl.gz
+    sha256: 4075170c380ec5adfaea5bbb0d0436fe03772ec56ac9f9e8e463e3adc5c0ae2f
+    metadata:
+      record_count: 91700
   splits:
-    train:
+    train_jsut:
       artifacts:
         records:
-        - train-records
+        - train_jsut-records
         audio_index:
         - audio-index
         source:
         - source
       task: deepfake_detection
       statistics:
-        records: 101700
+        records: 10000
         bonafide: 0
-        spoof: 101700
-        duration_hours: 181.098
+        spoof: 10000
+        duration_hours: 13.5761
         duration_basis: audio header duration (soundfile) of every file in the split
         sample_formats:
           1ch/24000Hz: 10000
-          1ch/22050Hz: 91700
-        speakers: 2
+        speakers: 1
         by_attack:
           jsut_multi_band_melgan: 5000
           jsut_parallel_wavegan: 5000
+      provenance:
+        source_keys:
+        - namespace: jsut
+          fields:
+          - id
+          pattern: (?:BASIC5000|basic5000)_\d{4}
+    train_ljspeech:
+      artifacts:
+        records:
+        - train_ljspeech-records
+        audio_index:
+        - audio-index
+        source:
+        - source
+      task: deepfake_detection
+      statistics:
+        records: 91700
+        bonafide: 0
+        spoof: 91700
+        duration_hours: 167.5219
+        duration_basis: audio header duration (soundfile) of every file in the split
+        sample_formats:
+          1ch/22050Hz: 91700
+        speakers: 1
+        by_attack:
           ljspeech_full_band_melgan: 13100
           ljspeech_hifiGAN: 13100
           ljspeech_melgan: 13100
@@ -60,6 +91,12 @@
           ljspeech_multi_band_melgan: 13100
           ljspeech_parallel_wavegan: 13100
           ljspeech_waveglow: 13100
+      provenance:
+        source_keys:
+        - namespace: ljspeech
+          fields:
+          - id
+          pattern: LJ\d{3}-\d{4}
   provenance:
     audio_construction: tts
     text_source: none
@@ -82,14 +119,5 @@
     download_scope: Zenodo 5642694 generated_audio.zip 中 9 个目录（7 个 ljspeech_*、2 个 jsut_*），另存 LICENSE、datasheet.pdf 和 Zenodo 记录元数据
     integrity: verified
     integrity_method: 每个文件对照上传清单 partial-batch-*.json 的 SHA256 和字节数（上传方从官方归档读出后计算）；source 目录树哈希按 路径\0字节数\0SHA256 排序累加
-    source_keys:
-    - namespace: ljspeech
-      fields:
-      - id
-      pattern: LJ\d{3}-\d{4}
-    - namespace: jsut
-      fields:
-      - id
-      pattern: (?:BASIC5000|basic5000)_\d{4}
     intake_task: AF-642
     local_scan_date: '2026-12-15'
