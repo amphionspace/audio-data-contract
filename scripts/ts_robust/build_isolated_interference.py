@@ -12,7 +12,7 @@ VERSION = "isolation-20261216"
 SOURCES = {
     "zh": (POOL, "v3-20261018", "zh"),
     "en": (POOL, "v3-20261018", "en"),
-    "es": (POOL, "es-v2-20261110", "es"),
+    "es": (POOL, "es-v2.1-20261215", "es"),
     "ar": (POOL, "ar-v1-20261129", "ar"),
     "aishellmix": ("aishellmix", "pack3-current-audio-record-20260910", "train_1spk"),
     "librimix": ("librimix", "960-current-audio-record-20260910", "train_1spk"),
