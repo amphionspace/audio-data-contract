@@ -1,9 +1,11 @@
 import re
 from dataclasses import replace
 from pathlib import Path
+from unittest.mock import patch
 
 import pytest
 
+import audio_data_contract.overview as overview_module
 from audio_data_contract import load_catalog
 from audio_data_contract.cli import main
 from audio_data_contract.errors import ContractError
@@ -155,6 +157,27 @@ def test_reported_split_hours_take_priority_over_nominal_hours(catalog):
 
     assert duration.kind == "reported"
     assert duration.hours == 198.5
+
+
+def test_overview_reuses_inputs_only_within_one_update(tmp_path):
+    catalog_path = tmp_path / "catalog.jsonl"
+    views_path = tmp_path / "views.jsonl"
+    output = tmp_path / "overview.md"
+    catalog_path.write_text("", encoding="utf-8")
+    views_path.write_text("", encoding="utf-8")
+    kwargs = {"catalog_path": catalog_path, "views_path": views_path}
+
+    with (
+        patch.object(overview_module, "load_catalog", wraps=load_catalog) as load,
+        patch.object(overview_module, "_source_links", wraps=overview_module._source_links) as links,
+    ):
+        update_data_overview(output, **kwargs)
+        load.assert_called_once_with(catalog_path)
+        links.assert_called_once_with(catalog_path)
+
+    views_path.write_text("# updated views\n[]\n", encoding="utf-8")
+    with pytest.raises(ContractError, match=r"views\.jsonl:2: declaration must be an object"):
+        update_data_overview(output, check=True, **kwargs)
 
 
 def test_overview_check_rejects_stale_content(tmp_path):

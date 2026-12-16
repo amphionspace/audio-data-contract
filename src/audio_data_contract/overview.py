@@ -257,12 +257,6 @@ def _languages_and_tasks(members: list[DatasetSpec]) -> tuple[str, str]:
     return _cell(languages), _cell(_task_list(tasks))
 
 
-def _sorted_specs(catalog_path: str | Path, views_path: str | Path) -> list[DatasetSpec]:
-    catalog = load_catalog(catalog_path)
-    load_view_catalog(views_path, catalog)
-    return sorted(catalog, key=lambda spec: (spec.dataset_id, spec.version))
-
-
 def _source_links(catalog_path: str | Path) -> dict[str, str]:
     links = {}
     for source in declaration_files(catalog_path):
@@ -572,7 +566,11 @@ def _bar_chart(title: str, subtitle: str, rows: list[tuple], unit: str) -> str:
 
 
 def render_overview_charts(catalog_path: str | Path = "catalog") -> dict[str, str]:
-    top, coverage = _chart_data(list(load_catalog(catalog_path)))
+    return _render_overview_charts(list(load_catalog(catalog_path)))
+
+
+def _render_overview_charts(specs: list[DatasetSpec]) -> dict[str, str]:
+    top, coverage = _chart_data(specs)
     return {
         "data-duration-top20.svg": _bar_chart(
             "数据集时长 Top 20",
@@ -589,29 +587,43 @@ def render_overview_charts(catalog_path: str | Path = "catalog") -> dict[str, st
     }
 
 
+class _OverviewData:
+    def __init__(self, catalog_path: str | Path, views_path: str | Path) -> None:
+        catalog = load_catalog(catalog_path)
+        load_view_catalog(views_path, catalog)
+        self.chart_specs = list(catalog)
+        self.specs = sorted(catalog, key=lambda spec: (spec.dataset_id, spec.version))
+        self.families, self.groups, self.planned, self.mixtures = _inventory(self.specs)
+        self.links = _source_links(catalog_path)
+        self.locations = _cos_locations(catalog_path, self.specs)
+        self.merged = _predecessors(self.specs)
+        shown = {
+            spec.key
+            for members in self.groups.values()
+            for spec in _cos_specs(members, self.merged)
+        }
+        self.legend = _cos_legend(self.locations, shown)
+
+
 def render_data_overview(
     catalog_path: str | Path = "catalog",
     views_path: str | Path = "views",
 ) -> str:
     """Render one row per data family, independently of consumer frameworks."""
-    specs = _sorted_specs(catalog_path, views_path)
-    families, groups, planned, mixtures = _inventory(specs)
-    links = _source_links(catalog_path)
-    locations = _cos_locations(catalog_path, specs)
-    merged = _predecessors(specs)
-    shown = {
-        spec.key for members in groups.values() for spec in _cos_specs(members, merged)
-    }
+    return _render_data_overview(_OverviewData(catalog_path, views_path))
+
+
+def _render_data_overview(data: _OverviewData) -> str:
     lines = [
         "# 数据总览",
         "",
-        f"当前登记 **{len(groups)} 个数据集**；另有 **{len(planned)} 个下载来源声明**和 **{len(mixtures)} 个训练混合配方**。登记不代表本机文件已齐备。",
+        f"当前登记 **{len(data.groups)} 个数据集**；另有 **{len(data.planned)} 个下载来源声明**和 **{len(data.mixtures)} 个训练混合配方**。登记不代表本机文件已齐备。",
         "",
         "时长取单个版本的最大值，不跨版本相加；≈ 为参考表或估算值，— 为暂无完整时长。各版本的时长、说明、COS 地址和质量证据见[版本明细](data-versions.md)。",
         "",
         "COS 列：",
         "",
-        *_cos_legend(locations, shown),
+        *data.legend,
         "",
         "## 数据规模与登记覆盖",
         "",
@@ -622,7 +634,7 @@ def render_data_overview(
         "Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本有完整时长即算已登记。",
         "",
     ]
-    for section, entries in _sections(groups):
+    for section, entries in _sections(data.groups):
         lines.extend(
             [
                 f"## {section}",
@@ -636,7 +648,7 @@ def render_data_overview(
             lines.append(
                 f"| [{_cell(family)}](data-versions.md#{_anchor(family)}) | {languages} | "
                 f"{tasks} | {_peak_cell(members)} | {_summary(members)} | "
-                f"{_cos_cell(_cos_specs(members, merged), locations)} |"
+                f"{_cos_cell(_cos_specs(members, data.merged), data.locations)} |"
             )
         lines.append("")
     lines.extend(
@@ -649,11 +661,11 @@ def render_data_overview(
             "|---|---|---|---|",
         ]
     )
-    for spec in planned:
+    for spec in data.planned:
         lines.append(
-            f"| [{_cell(families[spec.dataset_id])}]({links[spec.key]}) | {_cell(spec.version)} | {_cell('、'.join(spec.languages))} | {_cell(_task_list(spec.tasks))} |"
+            f"| [{_cell(data.families[spec.dataset_id])}]({data.links[spec.key]}) | {_cell(spec.version)} | {_cell('、'.join(spec.languages))} | {_cell(_task_list(spec.tasks))} |"
         )
-    if mixtures:
+    if data.mixtures:
         lines.extend(
             [
                 "",
@@ -663,8 +675,8 @@ def render_data_overview(
                 "",
             ]
         )
-        for spec in mixtures:
-            lines.append(f"- [{_cell(spec.key)}]({links[spec.key]})")
+        for spec in data.mixtures:
+            lines.append(f"- [{_cell(spec.key)}]({data.links[spec.key]})")
     lines.extend(
         [
             "",
@@ -685,14 +697,10 @@ def render_data_versions(
     views_path: str | Path = "views",
 ) -> str:
     """Render every current version of each family, with its scope and notes."""
-    specs = _sorted_specs(catalog_path, views_path)
-    _, groups, _, _ = _inventory(specs)
-    links = _source_links(catalog_path)
-    locations = _cos_locations(catalog_path, specs)
-    merged = _predecessors(specs)
-    shown = {
-        spec.key for members in groups.values() for spec in _cos_specs(members, merged)
-    }
+    return _render_data_versions(_OverviewData(catalog_path, views_path))
+
+
+def _render_data_versions(data: _OverviewData) -> str:
     lines = [
         "# 数据版本明细",
         "",
@@ -705,10 +713,10 @@ def render_data_versions(
         "",
         "COS 列：",
         "",
-        *_cos_legend(locations, shown),
+        *data.legend,
         "",
     ]
-    for section, entries in _sections(groups):
+    for section, entries in _sections(data.groups):
         lines.extend([f"## {section}", ""])
         for family, members in entries:
             languages, tasks = _languages_and_tasks(members)
@@ -722,17 +730,17 @@ def render_data_versions(
                     "",
                     "| 版本 | 时长（小时） | 口径 | COS |",
                     "|---|---:|---|---|",
-                    *_version_rows(members, links, locations),
+                    *_version_rows(members, data.links, data.locations),
                     "",
                 ]
             )
             notes = _family_notes(members)
-            old = [spec for member in members for spec in merged.get(member.key, [])]
+            old = [spec for member in members for spec in data.merged.get(member.key, [])]
             if old:
                 notes.append(
                     "- 已并入的旧版本："
                     + "、".join(
-                        f"`{spec.key}`（COS：{_cos_cell([spec], locations, full=True)}）"
+                        f"`{spec.key}`（COS：{_cos_cell([spec], data.locations, full=True)}）"
                         for spec in old
                     )
                 )
@@ -748,9 +756,9 @@ def render_data_versions(
             "|---|---|---|---|",
         ]
     )
-    for key, conclusion, evidence, caution in _quality_rows(specs):
+    for key, conclusion, evidence, caution in _quality_rows(data.specs):
         lines.append(
-            f"| [{_cell(key)}]({links[key]}) | {_cell(conclusion)} | {_cell(evidence)} | {_cell(caution)} |"
+            f"| [{_cell(key)}]({data.links[key]}) | {_cell(conclusion)} | {_cell(evidence)} | {_cell(caution)} |"
         )
     lines.extend(
         [
@@ -772,16 +780,15 @@ def update_data_overview(
     """Write the overview, or fail when a checked overview is stale."""
 
     destination = Path(output)
+    data = _OverviewData(catalog_path, views_path)
     artifacts = {
-        destination: render_data_overview(catalog_path, views_path),
-        destination.parent / "data-versions.md": render_data_versions(
-            catalog_path, views_path
-        ),
+        destination: _render_data_overview(data),
+        destination.parent / "data-versions.md": _render_data_versions(data),
     }
     artifacts.update(
         {
             destination.parent / "assets" / name: content
-            for name, content in render_overview_charts(catalog_path).items()
+            for name, content in _render_overview_charts(data.chart_specs).items()
         }
     )
     if check:
