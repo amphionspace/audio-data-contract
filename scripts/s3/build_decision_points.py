@@ -25,7 +25,8 @@ Events (times in seconds within the clip):
   action=continue; the same event marks a backchannel opportunity for the backchanneling side.
 - side_talk: a user segment labelled "talking to others". action=silent for the other talker.
 
-Splits keep evaluation apart: sessions of FastTurn-Testset (built from SmoothConv) go to the test split, sessions held
+Splits keep evaluation apart: sessions of FastTurn-Testset (built from SmoothConv) go to the test split, except the
+FastTurn sessions whose recordings also appear in DuplexConv (a training source), which are dropped; sessions held
 out by smoothconv@s2-labels-20261216 are dropped (their audio already selects S2 models), the rest go to train. A
 session is the token before "_seg" in the clip name, so every cut of a recording stays on one side.
 
@@ -142,11 +143,13 @@ def main():
     parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
 
-    fastturn = set()
+    fastturn, duplexconv = set(), set()
     for line in (args.s2_labels_dir / "excluded-sessions.tsv").read_text().splitlines()[1:]:
         session, reasons = line.split("\t")[:2]
         if "fastturn" in reasons.split(","):
             fastturn.add(session)
+        if "duplexconv" in reasons.split(","):
+            duplexconv.add(session)
     holdout = set()
     with gzip.open(args.s2_labels_dir / "records_holdout.jsonl.gz", "rt") as f:
         for line in f:
@@ -161,7 +164,10 @@ def main():
     for path in sorted(args.smoothconv_dir.glob("*/*.json")):
         clip = f"{path.parent.name}/{path.stem}"
         session = session_of(path.stem)
-        split = "test" if session in fastturn else "dropped" if session in holdout else "train"
+        if session in fastturn:
+            split = "dropped" if session in duplexconv else "test"
+        else:
+            split = "dropped" if session in holdout else "train"
         segments = load_segments(path)
         events = derive_events(segments) if segments else None
         if events is None:
@@ -181,7 +187,9 @@ def main():
         w.close()
     report = {"version": args.version, "params": {"max_gap": MAX_GAP, "min_pause": MIN_PAUSE,
               "overlap_take": OVERLAP_TAKE, "max_yield": MAX_YIELD},
-              "sessions": {"fastturn_test": len(fastturn), "s2_holdout_dropped": len(holdout)},
+              "sessions": {"fastturn_test": len(fastturn - duplexconv),
+                           "fastturn_in_duplexconv_dropped": len(fastturn & duplexconv),
+                           "s2_holdout_dropped": len(holdout)},
               "hours_two_party": {k: round(v, 2) for k, v in hours.items()}, "counts": dict(sorted(counts.items()))}
     (args.output_dir / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1) + "\n")
     print(json.dumps(report, ensure_ascii=False, indent=1))
