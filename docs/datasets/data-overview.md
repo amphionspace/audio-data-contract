@@ -1,6 +1,6 @@
 # 数据总览
 
-当前登记 **400 个数据集**；另有 **33 个下载来源声明**和 **1 个训练混合配方**。登记不代表本机文件已齐备。
+当前登记 **402 个数据集**；另有 **33 个下载来源声明**和 **1 个训练混合配方**。登记不代表本机文件已齐备。
 
 时长取单个版本的最大值，不跨版本相加；≈ 为参考表或估算值，— 为暂无完整时长。各版本的时长、说明、COS 地址和质量证据见[版本明细](data-versions.md)。
 
@@ -73,6 +73,7 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [librispeech](data-versions.md#librispeech) | en | 语音识别、热词增强语音识别 | 971.6 | 英文有声书朗读（LibriSpeech）；含热词和加噪版 | 快照 20260914、`备份桶:audio-data-contract/datasets/` 下 8 个目录 |
 | [librispeechmix](data-versions.md#librispeechmix) | en | 目标说话人语音识别 | — | LibriSpeechMix 官方 TS 测试 | `备份桶:audio-data-contract/datasets/librispeechmix/` |
 | [libritts_r](data-versions.md#libritts_r) | en | 语音识别、语音合成 | 583.1 | 英文有声书 TTS 语料，音频经修复（LibriTTS-R） | `备份桶:audio-data-contract/DATA-TTS-UNIFIED/datasets/libritts_r/`、`TTS 桶:LibriTTS-R/`（原始数据） |
+| [liva_au_conversations](data-versions.md#liva_au_conversations) | en | 语音识别 | 0.1 | 澳大利亚英语双声道通话样本 | 没有 |
 | [ljspeech](data-versions.md#ljspeech) | en | 语音识别、deepfake_detection、语音合成 | 23.9 | LJSpeech 1.1 英语单人朗读（伪造检测真人侧） | 部分版本：`备份桶:audio-data-contract/DATA-TTS-UNIFIED/datasets/ljspeech/`、`TTS 桶:LJSpeech/`（原始数据） |
 | [magicdata_multistream_en](data-versions.md#magicdata_multistream_en) | en | 语音识别、带说话人标注的语音识别 | 2.8 | 英文双人自然对话分轨录音（MagicData 样本） | 没有 |
 | [magichub_en_children_read](data-versions.md#magichub_en_children_read) | en | 语音识别 | 1.7 | 中国儿童英语朗读（MagicHub） | 没有 |
@@ -412,6 +413,7 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [musan](data-versions.md#musan) | und | noise | — | 噪声与音乐素材（MUSAN） | 快照 20260914、`备份桶:audio-data-contract/datasets/musan/` |
 | [nurc_sp](data-versions.md#nurc_sp) | pt | 语音识别 | 13.0 | 圣保罗葡语访谈精选（NURC-SP 最小集） | `备份桶:audio-data-contract/datasets/nurc_sp_corpus_minimo/` |
 | [open_large_bn](data-versions.md#open_large_bn) | bn | 语音识别 | 5,045.8 | 孟加拉语大规模语音识别数据 | 快照 20260914 |
+| [quranic_surah_exp](data-versions.md#quranic_surah_exp) | ar | 语音识别 | 3.6 | 阿拉伯语整章朗读样本 | 没有 |
 | [real_rir_slr28](data-versions.md#real_rir_slr28) | und | 音频增强、rir | 0.1 | 真实房间冲激响应（OpenSLR 28） | 快照 20260914、`备份桶:audio-data-contract/datasets/real_rir_slr28/` |
 | [rulibrispeech_ru](data-versions.md#rulibrispeech_ru) | ru | 语音识别 | 98.2 | 俄语有声书朗读（Russian LibriSpeech） | 部分版本：快照 20260914、`备份桶:audio-data-contract/datasets/rulibrispeech_ru/` |
 | [seoul_corpus](data-versions.md#seoul_corpus) | ko | 语音识别 | 42.8 | 首尔方言韩语自发口语访谈（Seoul Corpus） | 没有 |

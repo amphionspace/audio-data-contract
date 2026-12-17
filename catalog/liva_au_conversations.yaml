@@ -1,0 +1,56 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: liva_au_conversations
+  version: hf-194f0c0f9636
+  languages:
+  - en
+  tasks:
+  - asr
+  aliases: []
+  artifacts:
+  - name: source
+    kind: hf-dataset-snapshot
+    root_alias: liva_au_conversations
+    relative_path: source/hf-194f0c0f9636
+    metadata:
+      file_count: 9
+      expected_bytes: 34584714
+      tree_sha256: ea9eea6459dac5c2ab6c68b2f0725d8d3a65088cb0a09bfbcc23e8111ce02cc0
+  - name: download_state
+    kind: dataset-state
+    root_alias: liva_au_conversations
+    relative_path: versions/hf-194f0c0f9636/download_state/state.json
+    expected_bytes: 977
+    sha256: 76487be78bcea273c91adda1221ee36a1c3096c213e6b0e0bc989fe56418b792
+  splits:
+    train:
+      artifacts:
+        source:
+        - source
+      statistics:
+        count: 3
+        duration_hours: 0.05
+        duration_basis: Full decode of all three 48 kHz stereo WAV clips, 60 seconds each
+  provenance:
+    audio_construction: real_conversation
+    text_source: human
+    speaker_source: corpus_labels
+    listening:
+      status: none
+    allowed_uses:
+    - train
+    summary: 澳大利亚英语双声道通话样本
+    source: Hugging Face
+    source_id: liva-ai/australian-accented-english
+    revision: 194f0c0f9636ee9bc0a9bf2c79cb346a4f0fe320
+    url: https://huggingface.co/datasets/liva-ai/australian-accented-english
+    description: 澳大利亚英语销售、商务和辅导通话的公开样本。每段左右声道分开，两路波形不同。transcripts/ 中 53 段含时间戳、说话人和口语现象标注，发布方说明转写经两轮人工复核。只统计公开的三分钟。发布方未写明许可。
+    license:
+    - unspecified
+    download_scope: Three public Australian English stereo call samples and reviewed transcripts
+    expected_download_files: 9
+    expected_download_bytes: 34584714
+    integrity: verified
+    integrity_method: Hugging Face LFS SHA256 and Git blob SHA1 at the pinned revision. Per-file journal under
+      versions/hf-194f0c0f9636/download_state/verified.jsonl.
+    intake_task: AF-433
+    local_scan_date: '2026-12-17'

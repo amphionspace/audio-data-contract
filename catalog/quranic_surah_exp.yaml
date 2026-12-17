@@ -1,0 +1,57 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: quranic_surah_exp
+  version: hf-9600c334c984
+  languages:
+  - ar
+  tasks:
+  - asr
+  aliases: []
+  artifacts:
+  - name: source
+    kind: hf-dataset-snapshot
+    root_alias: quranic_surah_exp
+    relative_path: source/hf-9600c334c984
+    metadata:
+      file_count: 4
+      expected_bytes: 411878245
+      tree_sha256: c8d7fcb15f4d746e2f08b9ffd64374fd007d3d330fb9ab94ff18357d1ea3d3b8
+  - name: download_state
+    kind: dataset-state
+    root_alias: quranic_surah_exp
+    relative_path: versions/hf-9600c334c984/download_state/state.json
+    expected_bytes: 948
+    sha256: b3db404ca9060a8c2639a68012ce5d0cff4a53d3f4d958ca663c8a7ee539a7df
+  splits:
+    train:
+      artifacts:
+        source:
+        - source
+      statistics:
+        count: 65
+        duration_hours: 3.5709
+        duration_basis: MP3 headers of all 65 embedded recordings, 44.1 kHz stereo. Published duration column
+          sums to 3.5586 hours.
+  provenance:
+    audio_construction: real_recording
+    text_source: none
+    speaker_source: corpus_labels
+    listening:
+      status: none
+    allowed_uses:
+    - train
+    summary: 阿拉伯语整章朗读样本
+    source: Hugging Face
+    source_id: rabah2026/Quranic_Surah_Corpus_Exp
+    revision: 9600c334c984a3c7fe5262ee80d8e04da369b2bd
+    url: https://huggingface.co/datasets/rabah2026/Quranic_Surah_Corpus_Exp
+    description: Saad Al-Ghamdi 单人朗读。原仓库两个 Parquet 分片覆盖第 50 至 114 章，合计 1,671 节。带音素和章节、词级时间信息，未提供人工逐字转写。时长取音频头，不能将章节时间信息当作人工转写。训练派生前须补标并按章、节核对同源。发布方未写明许可。
+    license:
+    - unspecified
+    download_scope: Full surahs by Saad Al-Ghamdi, no duplicate Wasl fragments
+    expected_download_files: 4
+    expected_download_bytes: 411878245
+    integrity: verified
+    integrity_method: Hugging Face LFS SHA256 and Git blob SHA1 at the pinned revision. Per-file journal under
+      versions/hf-9600c334c984/download_state/verified.jsonl.
+    intake_task: AF-433
+    local_scan_date: '2026-12-17'

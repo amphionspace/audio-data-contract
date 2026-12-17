@@ -760,6 +760,18 @@ LibriSpeechMix 官方 TS 测试
 
 - `libritts_r@tts-unified-v0.1`：音频编码字节存放在 Lance 表内；原始划分在 metadata_json.original_split，统一输出全部为 train。ASR 用 tts_lance.iter_asr_samples（tts-asr-rules/v1）读取，会排除原始 dev/test 等
 
+### liva_au_conversations
+
+澳大利亚英语双声道通话样本
+
+语言：en · 任务：语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [liva_au_conversations@hf-194f0c0f9636](../../catalog/liva_au_conversations.yaml#L1) | 0.1 | 已登记 | 没有 |
+
+- `liva_au_conversations@hf-194f0c0f9636`：澳大利亚英语销售、商务和辅导通话的公开样本。每段左右声道分开，两路波形不同。transcripts/ 中 53 段含时间戳、说话人和口语现象标注，发布方说明转写经两轮人工复核。只统计公开的三分钟。发布方未写明许可
+
 ### ljspeech
 
 LJSpeech 1.1 英语单人朗读（伪造检测真人侧）
@@ -6648,6 +6660,18 @@ MLS 葡语有声书朗读
 | [open_large_bn@legacy](../../catalog/legacy_multilingual.yaml#L459) | 5,045.8 | 已登记 | 快照 20260914 |
 
 - 有含标点版本
+
+### quranic_surah_exp
+
+阿拉伯语整章朗读样本
+
+语言：ar · 任务：语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [quranic_surah_exp@hf-9600c334c984](../../catalog/quranic_surah_exp.yaml#L1) | 3.6 | 已登记 | 没有 |
+
+- `quranic_surah_exp@hf-9600c334c984`：Saad Al-Ghamdi 单人朗读。原仓库两个 Parquet 分片覆盖第 50 至 114 章，合计 1,671 节。带音素和章节、词级时间信息，未提供人工逐字转写。时长取音频头，不能将章节时间信息当作人工转写。训练派生前须补标并按章、节核对同源。发布方未写明许可
 
 ### real_rir_slr28
 
