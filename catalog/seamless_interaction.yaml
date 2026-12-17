@@ -185,7 +185,7 @@
       sha256: 25d3e72d5fbde7a8f666dcdd7e2aba0e86d184fd24d69d8879c2591593a54f24
       metadata:
         record_count: 495
-        description: 英文轮次测试集留出的 30 位参与者所在的全部 495 个有声会话，按会话编号排除，两位参与者的音轨都不进训练
+        description: 英文轮次测试集留出的 33 人所在的全部 495 个有声会话，按会话编号排除，两位参与者的音轨都不进训练
   splits:
     naturalistic:
       artifacts:
@@ -238,10 +238,10 @@
       和已登记的 dev/test（hf-ba9e212ab927）没有相同的音轨或对话，但有 99 位参与者两边都出现，拿 dev/test 做评测时要按说话人去重。CC BY-NC 4.0。
       exclude_records 的编号是会话编号，即成员名去掉 `_P<参与者>` 和扩展名后的 `V<nn>_S<nnnn>_I<nnnnnnnn>`，命中的会话两条音轨都跳过。
     eval_isolation: >-
-      2026-12-17 应 AF-1059 要求，从 train 按参与者留出英文轮次测试集：只选从未出现在 dev/test 的参与者，共 30 人，
-      选取脚本为 adc-duplex-dp 分支 feat/duplex-decision-points 的 scripts/s3/select_seamless_holdout.py。这 30 人所在的 495 个会话
+      2026-12-17 应 AF-1059 要求，从 train 按参与者留出英文轮次测试集：只选从未出现在 dev/test 的参与者，共 30 个参与者编号。编号只在同一厂商（`V<nn>`）内唯一，1190、1224、5080 在两个厂商下各是一个人，实际 33 人。
+      选取脚本为 adc-duplex-dp 分支 feat/duplex-decision-points 的 scripts/s3/select_seamless_holdout.py。这 33 人所在的 495 个会话
       （naturalistic 430 个、improvised 65 个，共 990 条音轨，按索引帧数计 62.6 小时，按会话计 31.3 小时）列入 turn-taking-holdout，任何训练都要排除。
-      排除后 naturalistic 余 89,144 条、5,156.9338 小时，improvised 余 34,382 条、2,611.9257 小时。这 30 人另有 15 个会话两条音轨均为空，
+      排除后 naturalistic 余 89,144 条、5,156.9338 小时，improvised 余 34,382 条、2,611.9257 小时。这些人另有 15 个会话两条音轨均为空，
       不在名单内，也没有音频可读。
     download_scope: .wav and .json members of all 20,728 naturalistic/train and improvised/train WebDataset tars at the pinned revision, read with HTTP range requests (hf-mirror.com and huggingface.co); .mp4/.npz members and extras/ not downloaded; wav transcoded to FLAC PCM_16
     integrity: verified
