@@ -569,8 +569,10 @@ FoR for-norm 伪造检测训练集
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
+| [ielts_speaking@en-train-v1-20261217](../../catalog/af433_r10_relabel.yaml#L158) | — | 未登记 | 没有 |
 | [ielts_speaking@hf-5045c70ea687](../../catalog/ielts_speaking.yaml#L1) | 19.7 | 已登记 | 没有 |
 
+- `ielts_speaking@en-train-v1-20261217`：IELTS 口语模拟面试：只取面试窗内 Candidate / Examiner 句子，用第二个 ASR 引擎复核 Whisper 转写；角色沿用上游，不复核。先校准规则再跑全量
 - `ielts_speaking@hf-5045c70ea687`：上游为 Amanafif554/IELTS-Dataset-WAV-and-Trasnscription 的 c57b38aa。Whisper large-v3 自动转写，规则和 Qwen3-14B 校正角色和边界。 读 transcriptions/*.json 时按 video_id 应用 exclude_records，余 93 段。只用面试时间窗内标为 Candidate 或 Examiner 的句子。 7 份待复核，6 份无分数。分数来自模拟面试或标题。发布方未写明许可
 
 ### iemocap_ser
@@ -780,8 +782,10 @@ LibriSpeechMix 官方 TS 测试
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
+| [liva_au_conversations@en-train-v1-20261217](../../catalog/af433_r10_relabel.yaml#L197) | — | 未登记 | 没有 |
 | [liva_au_conversations@hf-194f0c0f9636](../../catalog/liva_au_conversations.yaml#L1) | 0.1 | 已登记 | 没有 |
 
+- `liva_au_conversations@en-train-v1-20261217`：澳大利亚英语双声道通话样本：按声道用两个 ASR 引擎复核来源不明的转写；先校准规则再跑全量
 - `liva_au_conversations@hf-194f0c0f9636`：澳大利亚英语双人通话的公开样本。每段左右声道分开，两路波形不同。transcripts/ 中 53 条标注有 8 条纯非语音事件。发布方仅说明完整版转写经过两轮人工复核，样本转写来源未知，须复核。只统计公开的三分钟。发布方未写明许可
 
 ### ljspeech
@@ -5554,8 +5558,10 @@ AQQD V3 阿语朗读录音，含十种诵读风格
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
+| [aqqd_v3@ar-train-v1-20261217](../../catalog/af433_r10_relabel.yaml#L41) | — | 未登记 | 没有 |
 | [aqqd_v3@hf-0ce4d6cfddc7](../../catalog/aqqd_v3.yaml#L1) | 99.3 | 已登记 | 没有 |
 
+- `aqqd_v3@ar-train-v1-20261217`：AQQD V3 补逐字稿：文件名节范围不精确、部分是一节内的片段，按 ASR 在本章经文里定位实际内容；十种诵读风格分别量化与 Hafs 文本的差异。Hafs 标准经文（Tanzil 1.1 simple，去章首 basmala，ar-v1 规整）作文字；ASR 转写后在预期经文附近找最匹配的一段，对不上的丢掉、不改写；按章:节做评测同句隔离（610 节，全部朗读者）；按朗读者、章、节和波形查跨库同源
 - `aqqd_v3@hf-0ce4d6cfddc7`：14 个分卷组成一个 ZIP。以 AQQD_V3_audio_manifest.csv 的 relative_path 定位录音，保留 pcm_sha256、reciter、style 和章、节范围。 310 个朗读者编码未经独立身份核实。按朗读者划分时，同一编码的所有风格放在一起，R000 和 R1000 各自不可拆分。 只有描述性标注，缺逐字转写。补标后须复核评测同句及跨库同源，再生成训练记录
 
 ### audioset_road_traffic
@@ -6693,8 +6699,10 @@ MLS 葡语有声书朗读
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
+| [quran_audio_ayah@ar-train-v1-20261217](../../catalog/af433_r10_relabel.yaml#L2) | — | 未登记 | 没有 |
 | [quran_audio_ayah@hf-cddeaecdcb9a](../../catalog/quran_audio_ayah.yaml#L1) | 1,570.3 | 已登记 | 没有 |
 
+- `quran_audio_ayah@ar-train-v1-20261217`：Quran Audio 逐节朗读补标：自带 transcription / text 是原写法（无 hamza 等），换成 Hafs 标准经文并逐条核对音频。非 Hafs 诵读（两位 Warsh、一位 Shu'ba）先量化差异再定是否收。Hafs 标准经文（Tanzil 1.1 simple，去章首 basmala，ar-v1 规整）作文字；ASR 转写后在预期经文附近找最匹配的一段，对不上的丢掉、不改写；按章:节做评测同句隔离（610 节，全部朗读者）；按朗读者、章、节和波形查跨库同源
 - `quran_audio_ayah@hf-cddeaecdcb9a`：读取 data/train-*.parquet。将原样 reciter 和无前导零的十进制 chapter、verse 用冒号连接为 id，应用 exclude_records。 两份名单合并排除 31,607 条，余 286,429 条，约 1,447.9319 小时。建议用 PyAV 解码内嵌 MP3。自带文本是原写法， 训练文字和同源核对以 AF-151 补标版本为准
 
 ### quran_muaalem_duration
@@ -6705,8 +6713,10 @@ MLS 葡语有声书朗读
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
+| [quran_muaalem_duration@ar-train-v1-20261217](../../catalog/af433_r10_relabel.yaml#L119) | — | 未登记 | 没有 |
 | [quran_muaalem_duration@hf-1b8718ea7469](../../catalog/quran_muaalem_duration.yaml#L1) | 15.9 | 已登记 | 没有 |
 
+- `quran_muaalem_duration@ar-train-v1-20261217`：Madd 长音片段补标：只留整节片段（full_ayah、multi_ayah_original），配 Hafs 标准经文并核对；单词级和两词窗口的小切片不单独补标。Hafs 标准经文（Tanzil 1.1 simple，去章首 basmala，ar-v1 规整）作文字；ASR 转写后在预期经文附近找最匹配的一段，对不上的丢掉、不改写；按章:节做评测同句隔离（610 节，全部朗读者）；按朗读者、章、节和波形查跨库同源
 - `quran_muaalem_duration@hf-1b8718ea7469`：只读 madd/train-*.parquet。按 clip_id 应用两份 exclude_records 后余 9,834 条约 7.5785 小时，仍有交叠。uthmani_text 对应原段，短片须重新打标。 ghunnah 全部为跨片段拼接，且含发布方标作测试用途的朗读者 29。该目录完全排除，禁止递归加载父目录
 
 ### quranic_surah_exp
@@ -6717,8 +6727,10 @@ MLS 葡语有声书朗读
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
+| [quranic_surah_exp@ar-train-v1-20261217](../../catalog/af433_r10_relabel.yaml#L80) | — | 未登记 | 没有 |
 | [quranic_surah_exp@hf-9600c334c984](../../catalog/quranic_surah_exp.yaml#L1) | 3.6 | 已登记 | 没有 |
 
+- `quranic_surah_exp@ar-train-v1-20261217`：Saad Al-Ghamdi 第 50–114 章整章朗读，按发布方逐节时间轴切成逐节记录，配 Hafs 标准经文并核对；与 Quran Audio 的 Ghamadi 查重。Hafs 标准经文（Tanzil 1.1 simple，去章首 basmala，ar-v1 规整）作文字；ASR 转写后在预期经文附近找最匹配的一段，对不上的丢掉、不改写；按章:节做评测同句隔离（610 节，全部朗读者）；按朗读者、章、节和波形查跨库同源
 - `quranic_surah_exp@hf-9600c334c984`：Saad Al-Ghamdi 单人朗读。原仓库两个 Parquet 分片覆盖第 50 至 114 章，正节号共 1,606 节，另有 65 条编号 0 和 3 条 istiadha 时间记录。带音素和章节、词级时间信息，未提供人工逐字转写。全量解码时长与音频头一致。训练派生前须补标并按章、节核对同源。发布方未写明许可
 
 ### real_rir_slr28

@@ -1,0 +1,235 @@
+# 占位登记：AF-433 第 10 轮六个来源的补标版本（AF-151），进行中，进度见各版本状态文件和 run_dir README。
+- schema_version: dataset-catalog/2.0
+  dataset_id: quran_audio_ayah
+  version: ar-train-v1-20261217
+  languages:
+  - ar
+  tasks:
+  - asr
+  aliases: []
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/quran_audio_ayah/versions/ar-train-v1-20261217/state.json
+  splits:
+    train:
+      artifacts:
+        preparation_state:
+        - preparation_state
+      statistics:
+        source_records: 286429
+        source_hours: 1447.9319
+      provenance:
+        preparation_status: building
+  provenance:
+    preparation_status: building
+    owner: mingdong
+    description: Quran Audio 逐节朗读补标：自带 transcription / text 是原写法（无 hamza 等），换成 Hafs 标准经文并逐条核对音频。非 Hafs 诵读（两位 Warsh、一位 Shu'ba）先量化差异再定是否收。Hafs 标准经文（Tanzil 1.1 simple，去章首 basmala，ar-v1 规整）作文字；ASR 转写后在预期经文附近找最匹配的一段，对不上的丢掉、不改写；按章:节做评测同句隔离（610 节，全部朗读者）；按朗读者、章、节和波形查跨库同源。
+    audio_construction: real_recording
+    text_source: machine
+    speaker_source: corpus_labels
+    listening:
+      status: none
+    allowed_uses:
+    - train
+    source: quran_audio_ayah@hf-cddeaecdcb9a
+    license:
+    - cc0-1.0
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/af433-r10-relabel
+    intake_task: AF-433
+- schema_version: dataset-catalog/2.0
+  dataset_id: aqqd_v3
+  version: ar-train-v1-20261217
+  languages:
+  - ar
+  tasks:
+  - asr
+  aliases: []
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/aqqd_v3/versions/ar-train-v1-20261217/state.json
+  splits:
+    train:
+      artifacts:
+        preparation_state:
+        - preparation_state
+      statistics:
+        source_records: 30357
+        source_hours: 99.286
+      provenance:
+        preparation_status: building
+  provenance:
+    preparation_status: building
+    owner: mingdong
+    description: AQQD V3 补逐字稿：文件名节范围不精确、部分是一节内的片段，按 ASR 在本章经文里定位实际内容；十种诵读风格分别量化与 Hafs 文本的差异。Hafs 标准经文（Tanzil 1.1 simple，去章首 basmala，ar-v1 规整）作文字；ASR 转写后在预期经文附近找最匹配的一段，对不上的丢掉、不改写；按章:节做评测同句隔离（610 节，全部朗读者）；按朗读者、章、节和波形查跨库同源。
+    audio_construction: real_recording
+    text_source: machine
+    speaker_source: corpus_labels
+    listening:
+      status: none
+    allowed_uses:
+    - train
+    source: aqqd_v3@hf-0ce4d6cfddc7
+    license:
+    - cc0-1.0
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/af433-r10-relabel
+    intake_task: AF-433
+- schema_version: dataset-catalog/2.0
+  dataset_id: quranic_surah_exp
+  version: ar-train-v1-20261217
+  languages:
+  - ar
+  tasks:
+  - asr
+  aliases: []
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/quranic_surah_exp/versions/ar-train-v1-20261217/state.json
+  splits:
+    train:
+      artifacts:
+        preparation_state:
+        - preparation_state
+      statistics:
+        source_records: 65
+        source_hours: 3.5709
+      provenance:
+        preparation_status: building
+  provenance:
+    preparation_status: building
+    owner: mingdong
+    description: Saad Al-Ghamdi 第 50–114 章整章朗读，按发布方逐节时间轴切成逐节记录，配 Hafs 标准经文并核对；与 Quran Audio 的 Ghamadi 查重。Hafs 标准经文（Tanzil 1.1 simple，去章首 basmala，ar-v1 规整）作文字；ASR 转写后在预期经文附近找最匹配的一段，对不上的丢掉、不改写；按章:节做评测同句隔离（610 节，全部朗读者）；按朗读者、章、节和波形查跨库同源。
+    audio_construction: real_recording
+    text_source: machine
+    speaker_source: corpus_labels
+    listening:
+      status: none
+    allowed_uses:
+    - train
+    source: quranic_surah_exp@hf-9600c334c984
+    license:
+    - unspecified
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/af433-r10-relabel
+    intake_task: AF-433
+- schema_version: dataset-catalog/2.0
+  dataset_id: quran_muaalem_duration
+  version: ar-train-v1-20261217
+  languages:
+  - ar
+  tasks:
+  - asr
+  aliases: []
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/quran_muaalem_duration/versions/ar-train-v1-20261217/state.json
+  splits:
+    train:
+      artifacts:
+        preparation_state:
+        - preparation_state
+      statistics:
+        source_records: 9834
+        source_hours: 7.5785
+      provenance:
+        preparation_status: building
+  provenance:
+    preparation_status: building
+    owner: mingdong
+    description: Madd 长音片段补标：只留整节片段（full_ayah、multi_ayah_original），配 Hafs 标准经文并核对；单词级和两词窗口的小切片不单独补标。Hafs 标准经文（Tanzil 1.1 simple，去章首 basmala，ar-v1 规整）作文字；ASR 转写后在预期经文附近找最匹配的一段，对不上的丢掉、不改写；按章:节做评测同句隔离（610 节，全部朗读者）；按朗读者、章、节和波形查跨库同源。
+    audio_construction: real_recording
+    text_source: machine
+    speaker_source: corpus_labels
+    listening:
+      status: none
+    allowed_uses:
+    - train
+    source: quran_muaalem_duration@hf-1b8718ea7469 (madd train)
+    license:
+    - QML-1.0
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/af433-r10-relabel
+    intake_task: AF-433
+- schema_version: dataset-catalog/2.0
+  dataset_id: ielts_speaking
+  version: en-train-v1-20261217
+  languages:
+  - en
+  tasks:
+  - asr
+  aliases: []
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/ielts_speaking/versions/en-train-v1-20261217/state.json
+  splits:
+    train:
+      artifacts:
+        preparation_state:
+        - preparation_state
+      statistics:
+        source_records: 93
+        source_hours: 19.4305
+      provenance:
+        preparation_status: building
+  provenance:
+    preparation_status: building
+    owner: mingdong
+    description: IELTS 口语模拟面试：只取面试窗内 Candidate / Examiner 句子，用第二个 ASR 引擎复核 Whisper 转写；角色沿用上游，不复核。先校准规则再跑全量。
+    audio_construction: real_conversation
+    text_source: machine
+    speaker_source: model_inferred
+    listening:
+      status: none
+    allowed_uses:
+    - train
+    source: ielts_speaking@hf-5045c70ea687
+    license:
+    - unspecified
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/af433-r10-relabel
+    intake_task: AF-433
+- schema_version: dataset-catalog/2.0
+  dataset_id: liva_au_conversations
+  version: en-train-v1-20261217
+  languages:
+  - en
+  tasks:
+  - asr
+  aliases: []
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/liva_au_conversations/versions/en-train-v1-20261217/state.json
+  splits:
+    train:
+      artifacts:
+        preparation_state:
+        - preparation_state
+      statistics:
+        source_records: 3
+        source_hours: 0.05
+      provenance:
+        preparation_status: building
+  provenance:
+    preparation_status: building
+    owner: mingdong
+    description: 澳大利亚英语双声道通话样本：按声道用两个 ASR 引擎复核来源不明的转写；先校准规则再跑全量。
+    audio_construction: real_conversation
+    text_source: machine
+    speaker_source: corpus_labels
+    listening:
+      status: none
+    allowed_uses:
+    - train
+    source: liva_au_conversations@hf-194f0c0f9636
+    license:
+    - unspecified
+    run_dir: /workspace/workspace/mingdong/data/amphiondata/af433-r10-relabel
+    intake_task: AF-433
