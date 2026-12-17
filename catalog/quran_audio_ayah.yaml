@@ -1,0 +1,63 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: quran_audio_ayah
+  version: hf-cddeaecdcb9a
+  languages: [ar]
+  tasks: [asr]
+  aliases: []
+  artifacts:
+  - name: source
+    kind: hf-dataset-snapshot
+    root_alias: quran_audio_ayah
+    relative_path: source/hf-cddeaecdcb9a
+    metadata:
+      file_count: 263
+      expected_bytes: 58319172222
+      tree_sha256: b87ff422b46254cb59843a001c213c0eb01d0e5e62f3c63945dd8d1028b382a8
+  - name: download_state
+    kind: dataset-state
+    root_alias: quran_audio_ayah
+    relative_path: versions/hf-cddeaecdcb9a/download_state/state.json
+    expected_bytes: 932
+    sha256: 94639b21a1f257d887d9b182b3b9f6d47927ff7e290415ab5e38679e0a289bc7
+  - name: ayah-exclude
+    kind: record-id-list
+    root_alias: quran_audio_ayah
+    relative_path: versions/hf-cddeaecdcb9a/isolation/ayah-exclude.txt
+    expected_bytes: 66080
+    sha256: 65f9e4fd06e0cbd7f3461288bb2bf0f554f1169e1ddd4f6b90b26f6abe43e0b1
+    metadata: {record_count: 2984, description: "按 reciter:chapter:verse 排除同句、解码失败和相同 MP3 字节的重复项"}
+  splits:
+    train:
+      artifacts: {source: [source], exclude_records: [ayah-exclude]}
+      statistics:
+        count: 318036
+        duration_hours: 1570.3397
+        duration_basis: Full PyAV decode of 317571 readable MP3s before exclusions. Count includes 465 failed rows with no duration credited.
+  provenance:
+    audio_construction: real_recording
+    text_source: unknown
+    speaker_source: corpus_labels
+    listening: {status: none}
+    allowed_uses: [train]
+    summary: 阿语逐节朗读，51 个朗读者标签，含两个文本字段
+    source: Hugging Face
+    source_id: nour-world/quran-audio
+    revision: cddeaecdcb9a36a79e728def5a4f001795a60085
+    url: https://huggingface.co/datasets/nour-world/quran-audio
+    source_keys:
+    - namespace: quran_audio_ayah
+      fields: [id]
+    description: >-
+      读取 data/train-*.parquet。将原样 reciter 和无前导零的十进制 chapter、verse 用冒号连接为 id，应用 exclude_records。
+      过滤后 315,052 条，约 1,562.9361 小时。建议用 PyAV 解码内嵌 MP3。转写来源未说明，补标后再核同源和同句。
+    eval_isolation: >-
+      2026-12-17 对照可读评测参考，transcription 和 text 任一字段同句均排除。48 节共 2,448 条涉及 Common Voice 阿语及相关评测集。
+      另排除 461 条解码失败和 75 条 MP3 字节相同的录音。解码失败共 465 条，其中 4 条已计入同句。
+    license: [cc0-1.0]
+    download_scope: Complete upstream snapshot with 261 train Parquet shards and two metadata files
+    expected_download_files: 263
+    expected_download_bytes: 58319172222
+    integrity: verified
+    integrity_method: Pinned Hugging Face LFS SHA256 and repository blob SHA1. Per-file journal under versions/hf-cddeaecdcb9a/download_state/verified.jsonl.
+    intake_task: AF-433
+    local_scan_date: '2026-12-17'

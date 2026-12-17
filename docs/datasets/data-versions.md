@@ -5546,6 +5546,18 @@ YouTube 中英混说视频片段（YODAS 子集）
 
 ## 其他语言数据
 
+### aqqd_v3
+
+AQQD V3 阿语朗读录音，含十种诵读风格
+
+语言：ar · 任务：语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [aqqd_v3@hf-0ce4d6cfddc7](../../catalog/aqqd_v3.yaml#L1) | 99.3 | 已登记 | 没有 |
+
+- `aqqd_v3@hf-0ce4d6cfddc7`：14 个分卷组成一个 ZIP。以 AQQD_V3_audio_manifest.csv 的 relative_path 定位录音，保留 pcm_sha256、reciter、style 和章、节范围。 310 个朗读者编码未经独立身份核实。按朗读者划分时，同一编码的所有风格放在一起，R000 和 R1000 各自不可拆分。 只有描述性标注，缺逐字转写。补标后须复核评测同句及跨库同源，再生成训练记录
+
 ### audioset_road_traffic
 
 AudioSet 道路交通噪声
@@ -6672,6 +6684,18 @@ MLS 葡语有声书朗读
 | [open_large_bn@legacy](../../catalog/legacy_multilingual.yaml#L459) | 5,045.8 | 已登记 | 快照 20260914 |
 
 - 有含标点版本
+
+### quran_audio_ayah
+
+阿语逐节朗读，51 个朗读者标签，含两个文本字段
+
+语言：ar · 任务：语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [quran_audio_ayah@hf-cddeaecdcb9a](../../catalog/quran_audio_ayah.yaml#L1) | 1,570.3 | 已登记 | 没有 |
+
+- `quran_audio_ayah@hf-cddeaecdcb9a`：读取 data/train-*.parquet。将原样 reciter 和无前导零的十进制 chapter、verse 用冒号连接为 id，应用 exclude_records。 过滤后 315,052 条，约 1,562.9361 小时。建议用 PyAV 解码内嵌 MP3。转写来源未说明，补标后再核同源和同句
 
 ### quran_muaalem_duration
 
