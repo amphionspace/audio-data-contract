@@ -6695,7 +6695,7 @@ MLS 葡语有声书朗读
 |---|---:|---|---|
 | [quran_audio_ayah@hf-cddeaecdcb9a](../../catalog/quran_audio_ayah.yaml#L1) | 1,570.3 | 已登记 | 没有 |
 
-- `quran_audio_ayah@hf-cddeaecdcb9a`：读取 data/train-*.parquet。将原样 reciter 和无前导零的十进制 chapter、verse 用冒号连接为 id，应用 exclude_records。 过滤后 315,052 条，约 1,562.9361 小时。建议用 PyAV 解码内嵌 MP3。转写来源未说明，补标后再核同源和同句
+- `quran_audio_ayah@hf-cddeaecdcb9a`：读取 data/train-*.parquet。将原样 reciter 和无前导零的十进制 chapter、verse 用冒号连接为 id，应用 exclude_records。 两份名单合并排除 30,230 条，余 287,806 条，约 1,452.5934 小时。建议用 PyAV 解码内嵌 MP3。自带文本是原写法， 训练文字和同源核对以 AF-151 补标版本为准
 
 ### quran_muaalem_duration
 
@@ -6707,7 +6707,7 @@ MLS 葡语有声书朗读
 |---|---:|---|---|
 | [quran_muaalem_duration@hf-1b8718ea7469](../../catalog/quran_muaalem_duration.yaml#L1) | 15.9 | 已登记 | 没有 |
 
-- `quran_muaalem_duration@hf-1b8718ea7469`：只读 madd/train-*.parquet。按 clip_id 应用 exclude_records 后余 10,582 条约 8.2970 小时，仍有交叠。uthmani_text 对应原段，短片须重新打标。 ghunnah 全部为跨片段拼接，且含发布方标作测试用途的朗读者 29。该目录完全排除，禁止递归加载父目录
+- `quran_muaalem_duration@hf-1b8718ea7469`：只读 madd/train-*.parquet。按 clip_id 应用两份 exclude_records 后余 9,867 条约 7.6080 小时，仍有交叠。uthmani_text 对应原段，短片须重新打标。 ghunnah 全部为跨片段拼接，且含发布方标作测试用途的朗读者 29。该目录完全排除，禁止递归加载父目录
 
 ### quranic_surah_exp
 

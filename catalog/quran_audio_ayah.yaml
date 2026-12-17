@@ -26,9 +26,16 @@
     expected_bytes: 66080
     sha256: 65f9e4fd06e0cbd7f3461288bb2bf0f554f1169e1ddd4f6b90b26f6abe43e0b1
     metadata: {record_count: 2984, description: "按 reciter:chapter:verse 排除同句、解码失败和相同 MP3 字节的重复项"}
+  - name: ayah-verse-exclude
+    kind: record-id-list
+    root_alias: quran_audio_ayah
+    relative_path: versions/hf-cddeaecdcb9a/isolation/ayah-verse-exclude.txt
+    expected_bytes: 665073
+    sha256: 1a8c65fa27678f66f2b49ffbc8601fc76538acd1aee765226b1a98928e5c1c9e
+    metadata: {record_count: 29733, description: "按章:节排除与评测参考重合的 583 节，51 个朗读者全部录音"}
   splits:
     train:
-      artifacts: {source: [source], exclude_records: [ayah-exclude]}
+      artifacts: {source: [source], exclude_records: [ayah-exclude, ayah-verse-exclude]}
       statistics:
         count: 318036
         duration_hours: 1570.3397
@@ -49,10 +56,13 @@
       fields: [id]
     description: >-
       读取 data/train-*.parquet。将原样 reciter 和无前导零的十进制 chapter、verse 用冒号连接为 id，应用 exclude_records。
-      过滤后 315,052 条，约 1,562.9361 小时。建议用 PyAV 解码内嵌 MP3。转写来源未说明，补标后再核同源和同句。
+      两份名单合并排除 30,230 条，余 287,806 条，约 1,452.5934 小时。建议用 PyAV 解码内嵌 MP3。自带文本是原写法，
+      训练文字和同源核对以 AF-151 补标版本为准。
     eval_isolation: >-
-      2026-12-17 对照可读评测参考，transcription 和 text 任一字段同句均排除。48 节共 2,448 条涉及 Common Voice 阿语及相关评测集。
-      另排除 461 条解码失败和 75 条 MP3 字节相同的录音。解码失败共 465 条，其中 4 条已计入同句。
+      2026-12-17 先按 transcription、text 同句排除 48 节共 2,448 条，另排除 461 条解码失败和 75 条 MP3 字节相同的录音，
+      即 ayah-exclude。自带文本是原写法，评测参考是现代写法，此法漏排。同日改按章:节比对 Tanzil Hafs 现代写法（去章首 basmala），
+      583 节与评测参考重合（562 节整句相同，21 节评测句包含在经文内），主要来自 Common Voice 阿语测试集和多语种评测 cv-ar，
+      另有热词、混噪和目标说话人评测。这 583 节的 51 个朗读者全部录音列入 ayah-verse-exclude，两份名单须同时应用。
     license: [cc0-1.0]
     download_scope: Complete upstream snapshot with 261 train Parquet shards and two metadata files
     expected_download_files: 263
