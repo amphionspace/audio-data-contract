@@ -101,8 +101,8 @@
     kind: quality-report
     root_alias: aidc_data
     relative_path: datasets/turn_taking_bench/versions/v1-20261217/isolation.json
-    expected_bytes: 2521
-    sha256: 13c592f85ed5a5c086ee6aa842edf660faaa697280c3459b183cf64c377d41a1
+    expected_bytes: 2773
+    sha256: ce69e0c77cbdc40de6a110742ec28af9933063d32971ee15d95bcb792a4adf2a
   - name: stats
     kind: quality-report
     root_alias: aidc_data
@@ -183,7 +183,22 @@
       两个命名空间）：以后从 Seamless train 派生的训练版本要声明 source_keys（namespace seamless_interaction_session，取会话编号，如
       V03_S2027_I00000002），训练读取时才会自动去掉这些会话；源版本 seamless_interaction@train-audio-flac16-20261211 上同一份名单另作 exclude_records
       登记（ADC #517）。这 30 人另有 15 个会话两条音轨都没有声音，不在名单内。隔离核对见 isolation.json：两部分与已登记的训练版本、AmphionLive S1/S2 训练清单、D60
-      蒸馏清单、AF-928 A 组清单都没有共用会话；duplex-data 的英文自动决策点 auto_en_v1（还没进训练）含 11 个排除会话，进训练前要去掉。同句检查不适用：
-      参考答案是行为标签，不是文本。出题脚本 scripts/s3/build_turn_testset.py（中文）和 build_turn_testset_auto.py（英文）在分支
-      feat/duplex-decision-points，提交未推送，provenance.build 推送后补。
+      蒸馏清单、AF-928 A 组清单都没有共用会话；duplex-data 的英文自动决策点 auto_en_v1（还没进训练）原含 11 个排除会话，12-18 已删掉并复核为 0。同句检查不适用：
+      参考答案是行为标签，不是文本。
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: eddf9da6498d4fadfad23adc96697e80787fcf72
+      script: scripts/s3/pack_turn_testset.py
+      command: python -I scripts/s3/pack_turn_testset.py --cases <out>/zh <out>/en --output <briefs>/turn-taking-v1/manifest.jsonl
+      seed: null
+      determinism: statistical
+      origin: reconstructed
+      note: >-
+        pack 之前的步骤：中文 build_decision_points.py（SmoothConv 专家标注，取 FastTurn 测试会话）→ build_turn_testset.py --per-kind 300
+        --write-wav → check_turn_testset.py（Silero VAD）→ build_turn_testset.py --keep-ids passed_ids.txt；英文 select_seamless_holdout.py →
+        build_auto_decision_points.py --only-test → build_turn_testset_auto.py --per-kind 300 → check_turn_testset.py。抽题按固定哈希顺序，
+        不用随机种子；VAD 核对和声学判定按 statistical 记。登记时按交付清单逐题转成 records，题号和字段不变，原行放在 metadata.manifest。
+      evidence:
+      - source/README.md（交付说明）
+      - scripts/s3/*.py 的模块说明（提交 eddf9da）
     run_dir: /workspace/workspace/mingdong/scratch/herdr-swarm/briefs/duplex-data/turn-taking-v1
