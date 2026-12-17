@@ -1,0 +1,64 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: quran_muaalem_duration
+  version: hf-1b8718ea7469
+  languages: [ar]
+  tasks: [asr]
+  aliases: []
+  artifacts:
+  - name: madd-train
+    kind: hf-dataset-snapshot
+    root_alias: quran_muaalem_duration
+    relative_path: source/hf-1b8718ea7469/madd
+    metadata:
+      file_count: 6
+      expected_bytes: 1834206817
+      tree_sha256: 00a3e3670450a9752a898796fc3d23b5e5023292f8f6fbe1e1881208f287d119
+  - name: download_state
+    kind: dataset-state
+    root_alias: quran_muaalem_duration
+    relative_path: versions/hf-1b8718ea7469/download_state/state.json
+    expected_bytes: 986
+    sha256: 973aff9875dc3da5e525beab9f98b63628d5446ab19e8c71dc819abde5970e12
+  - name: madd-exclude
+    kind: record-id-list
+    root_alias: quran_muaalem_duration
+    relative_path: versions/hf-1b8718ea7469/isolation/madd-exclude.txt
+    expected_bytes: 75475
+    sha256: 24e71988461fc1aae197061de1d14def87a3d1fa1fd201c4c918018820472606
+    metadata: {record_count: 3508, description: 按 clip_id 排除 22 条参考同句和其余片段中 3486 条重复波形}
+  splits:
+    train:
+      artifacts: {source: [madd-train], exclude_records: [madd-exclude]}
+      statistics:
+        count: 14090
+        duration_hours: 15.8992
+        duration_basis: Full decode of 16 kHz mono Madd train clips before exclusions, including repeated and overlapping audio
+  provenance:
+    audio_construction: real_recording
+    text_source: unknown
+    speaker_source: corpus_labels
+    listening: {status: none}
+    allowed_uses: [train]
+    summary: 阿语朗读长音片段（仅 Madd 训练分片）
+    source: Hugging Face
+    source_id: abdo666666666/quran-muaalem-ghunnah-madd-dataset
+    revision: 1b8718ea7469bef2b4d924cb92514a33ad2d740c
+    url: https://huggingface.co/datasets/abdo666666666/quran-muaalem-ghunnah-madd-dataset
+    source_keys:
+    - namespace: muaalem_annotated_v3
+      fields: [source_id]
+    eval_isolation: >-
+      2026-12-17 对照可读取的 486,603 条不同参考，4 个原段的 22 条记录与 common_voice_ar@ar-eval-v1-20261127:test 同句，
+      同样出现在多语种评测的 cv-ar 划分，部分也见于阿语目标说话人识别评测。按 clip_id 排除这 22 条及另 3,486 条重复波形。
+    description: >-
+      只读 madd/train-*.parquet。按 clip_id 应用 exclude_records 后余 10,582 条约 8.2970 小时，仍有交叠。uthmani_text 对应原段，短片须重新打标。
+      ghunnah 全部为跨片段拼接，且含发布方标作测试用途的朗读者 29。该目录完全排除，禁止递归加载父目录。
+    license: [QML-1.0]
+    license_terms: Quran Muaalem License 1.0，原文和附加要求见固定版本的 LICENSE 和 NOTICE。
+    download_scope: Both train directories and metadata verified. Only the six Madd train shards are registered as source.
+    expected_download_files: 17
+    expected_download_bytes: 3034302819
+    integrity: verified
+    integrity_method: Pinned LFS SHA256 and Git blob SHA1 in versions/hf-1b8718ea7469/download_state/verified.jsonl
+    intake_task: AF-433
+    local_scan_date: '2026-12-17'

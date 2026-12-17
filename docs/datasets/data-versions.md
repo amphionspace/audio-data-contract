@@ -561,6 +561,18 @@ FoR for-norm 伪造检测训练集
 
 - `icsi@modelscope-argmaxinc-20261025`：ICSI 会议语料：伯克利 ICSI 研究所 2000–2002 年录的 75 场真实英文工作会议（每场 3–10 人，共 53 位登记说话人），71.7 小时。这一版的音频是官方的近讲混合音轨（把所有人的头戴麦叠成一路，16 kHz 单声道），每场带说话人分段（12.9 万段），适合做说话人日志评测；另附官方 MRT 原始转写（含时间、说话人）和 NXT 标注（词、分段、对话行为），可做多人会议 ASR。不含远场桌面麦通道
 
+### ielts_speaking
+
+英语口语模拟面试录音
+
+语言：en · 任务：语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [ielts_speaking@hf-5045c70ea687](../../catalog/ielts_speaking.yaml#L1) | 19.7 | 已登记 | 没有 |
+
+- `ielts_speaking@hf-5045c70ea687`：上游为 Amanafif554/IELTS-Dataset-WAV-and-Trasnscription 的 c57b38aa。Whisper large-v3 自动转写，规则和 Qwen3-14B 校正角色和边界。 读 transcriptions/*.json 时按 video_id 应用 exclude_records，余 93 段。只用面试时间窗内标为 Candidate 或 Examiner 的句子。 7 份待复核，6 份无分数。分数来自模拟面试或标题。发布方未写明许可
+
 ### iemocap_ser
 
 英文双人表演对话情感识别评测（IEMOCAP）
@@ -759,6 +771,18 @@ LibriSpeechMix 官方 TS 测试
 | [libritts_r@tts-unified-v0.1](../../catalog/tts_unified.yaml#L998) | 583.1 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/DATA-TTS-UNIFIED/datasets/libritts_r/`、`amphion-tts-data-1373259071:LibriTTS-R/`（原始数据） |
 
 - `libritts_r@tts-unified-v0.1`：音频编码字节存放在 Lance 表内；原始划分在 metadata_json.original_split，统一输出全部为 train。ASR 用 tts_lance.iter_asr_samples（tts-asr-rules/v1）读取，会排除原始 dev/test 等
+
+### liva_au_conversations
+
+澳大利亚英语双声道通话样本
+
+语言：en · 任务：语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [liva_au_conversations@hf-194f0c0f9636](../../catalog/liva_au_conversations.yaml#L1) | 0.1 | 已登记 | 没有 |
+
+- `liva_au_conversations@hf-194f0c0f9636`：澳大利亚英语双人通话的公开样本。每段左右声道分开，两路波形不同。transcripts/ 中 53 条标注有 8 条纯非语音事件。发布方仅说明完整版转写经过两轮人工复核，样本转写来源未知，须复核。只统计公开的三分钟。发布方未写明许可
 
 ### ljspeech
 
@@ -6648,6 +6672,30 @@ MLS 葡语有声书朗读
 | [open_large_bn@legacy](../../catalog/legacy_multilingual.yaml#L459) | 5,045.8 | 已登记 | 快照 20260914 |
 
 - 有含标点版本
+
+### quran_muaalem_duration
+
+阿语朗读长音片段（仅 Madd 训练分片）
+
+语言：ar · 任务：语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [quran_muaalem_duration@hf-1b8718ea7469](../../catalog/quran_muaalem_duration.yaml#L1) | 15.9 | 已登记 | 没有 |
+
+- `quran_muaalem_duration@hf-1b8718ea7469`：只读 madd/train-*.parquet。按 clip_id 应用 exclude_records 后余 10,582 条约 8.2970 小时，仍有交叠。uthmani_text 对应原段，短片须重新打标。 ghunnah 全部为跨片段拼接，且含发布方标作测试用途的朗读者 29。该目录完全排除，禁止递归加载父目录
+
+### quranic_surah_exp
+
+阿拉伯语整章朗读样本
+
+语言：ar · 任务：语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [quranic_surah_exp@hf-9600c334c984](../../catalog/quranic_surah_exp.yaml#L1) | 3.6 | 已登记 | 没有 |
+
+- `quranic_surah_exp@hf-9600c334c984`：Saad Al-Ghamdi 单人朗读。原仓库两个 Parquet 分片覆盖第 50 至 114 章，正节号共 1,606 节，另有 65 条编号 0 和 3 条 istiadha 时间记录。带音素和章节、词级时间信息，未提供人工逐字转写。全量解码时长与音频头一致。训练派生前须补标并按章、节核对同源。发布方未写明许可
 
 ### real_rir_slr28
 
