@@ -61,13 +61,15 @@ def run(line):
     a = acc()
     p = {c: a.speech_probs(tracks[c][:n], sr) for c in (0, 1)}
     e = {c: a.energy_db(tracks[c][:n], sr) for c in (0, 1)}
-    events = a.acoustic_events(p, e, [0, 1])
+    segments = a.acoustic_segments(p, e, [0, 1])
+    events = a.builder().derive_events(segments) or []
     for x in events:
         x["source"] = "auto"
         x["conf"] = 0.5
     return {"id": f"{row['dataset']}:{row['session']}", "dataset_id": row["dataset"], "version": row["version"],
             "session": row["session"], "split": row.get("eval_split") or "train", "pair": row,
-            "duration_s": round(n / sr, 3), "sample_rate_hz": sr, "events": events}
+            "duration_s": round(n / sr, 3), "sample_rate_hz": sr, "events": events,
+            "segments": [[round(x[0], 3), round(x[1], 3), x[2], x[3]] for x in segments]}
 
 
 def init(args):

@@ -94,6 +94,11 @@ def segments(mask):
 
 
 def acoustic_events(p, e, chs):
+    return builder().derive_events(acoustic_segments(p, e, chs)) or []
+
+
+def acoustic_segments(p, e, chs):
+    """Own-speech segments per channel as derive_events tuples (start, end, ch, turn, cues, text)."""
     a, b = chs
     n = min(len(p[a]), len(p[b]), len(e[a]), len(e[b]))
     pa, pb, ea, eb = p[a][:n], p[b][:n], e[a][:n], e[b][:n]
@@ -107,7 +112,7 @@ def acoustic_events(p, e, chs):
     for s, t, c in segs:
         near_other = any(o[2] != c and o[0] < t + 1.0 and o[1] > s - 1.0 for o in segs)
         labelled.append((s, t, c, "backchannel" if t - s < BC_MAX and near_other else None, set(), ""))
-    return builder().derive_events(labelled) or []
+    return labelled
 
 
 def check(line):
