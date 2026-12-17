@@ -77,15 +77,21 @@ def main():
     parser.add_argument("--examples", type=Path, required=True)
     parser.add_argument("--roots", default="/workspace/data/registry/roots.json")
     parser.add_argument("--per-type", type=int, default=25)
+    parser.add_argument("--dataset", action="append", help="only these datasets (repeatable)")
+    parser.add_argument("--exclude-sessions", type=Path, help="sessions to leave out, one per line (e.g. the"
+                        " held-out test sessions, train-excluded-sessions.txt)")
     parser.add_argument("--page", default="duplex-en-turns-v1")
     parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
     roots = json.loads(Path(args.roots).read_text())
+    excluded = set(args.exclude_sessions.read_text().split()) if args.exclude_sessions else set()
     pools = collections.defaultdict(list)
     for path in args.auto_events:
         with gzip.open(path, "rt", encoding="utf-8") as f:
             for line in f:
                 row = json.loads(line)
+                if row["session"] in excluded or (args.dataset and row["dataset_id"] not in args.dataset):
+                    continue
                 for k, e in enumerate(row["events"]):
                     if e["type"] in ANSWER and PRE <= e["t"] <= row["duration_s"] - POST:
                         key = hashlib.sha256(f"page1\0{row['id']}\0{k}".encode()).hexdigest()
