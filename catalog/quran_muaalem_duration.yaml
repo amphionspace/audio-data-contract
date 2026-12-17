@@ -29,10 +29,10 @@
   - name: madd-verse-exclude
     kind: record-id-list
     root_alias: quran_muaalem_duration
-    relative_path: versions/hf-1b8718ea7469/isolation/madd-verse-exclude.txt
-    expected_bytes: 22376
-    sha256: e638783312b315dea21a0aab3953ff9d3e42c6b34985342241f6368e90c4e484
-    metadata: {record_count: 1039, description: 按 clip_id 排除所在章节范围含评测重合经节的片段}
+    relative_path: versions/hf-1b8718ea7469/isolation/madd-verse-exclude-v2.txt
+    expected_bytes: 23454
+    sha256: 8fe13693f344572c2890a937c9fa76d439a035b55b96babaee99923627e4cf5b
+    metadata: {record_count: 1089, description: 按 clip_id 排除所在章节范围含评测重合经节的片段}
   splits:
     train:
       artifacts: {source: [madd-train], exclude_records: [madd-exclude, madd-verse-exclude]}
@@ -57,11 +57,11 @@
     eval_isolation: >-
       2026-12-17 先按原段 uthmani_text 对照可读取的 486,603 条不同参考，4 个原段的 22 条同句，连同另 3,486 条重复波形列入
       madd-exclude。uthmani_text 是原写法，评测参考是现代写法，此法漏排。同日改按章:节比对 Tanzil Hafs 现代写法，
-      全书 610 节与评测参考重合（含 27 节整节经文包含在更长的评测句里或统一写法后重合）。片段的 sura_idx、start_aya_idx 至
-      end_aya_idx 任一节命中即排除，共 1,039 条，涉及 70 节，主要来自 Common Voice 阿语测试集、多语种评测 cv-ar 和目标说话人评测，
+      全书 619 节与评测参考重合（含 27 节整节经文包含在更长的评测句里或统一写法后重合，9 节第 1 节前念 basmala 后重合）。片段的 sura_idx、start_aya_idx 至
+      end_aya_idx 任一节命中即排除，共 1,089 条，涉及 76 节，主要来自 Common Voice 阿语测试集、多语种评测 cv-ar 和目标说话人评测，
       列入 madd-verse-exclude，两份名单须同时应用。
     description: >-
-      只读 madd/train-*.parquet。按 clip_id 应用两份 exclude_records 后余 9,834 条约 7.5785 小时，仍有交叠。uthmani_text 对应原段，短片须重新打标。
+      只读 madd/train-*.parquet。按 clip_id 应用两份 exclude_records 后余 9,794 条约 7.5529 小时，仍有交叠。uthmani_text 对应原段，短片须重新打标。
       ghunnah 全部为跨片段拼接，且含发布方标作测试用途的朗读者 29。该目录完全排除，禁止递归加载父目录。
     license: [QML-1.0]
     license_terms: Quran Muaalem License 1.0，原文和附加要求见固定版本的 LICENSE 和 NOTICE。
