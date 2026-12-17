@@ -8,8 +8,8 @@ acoustic_cross_check.py (Silero VAD per track, leak-aware bleed suppression, sho
 as backchannels) and turned into events by build_decision_points.derive_events. Events carry source "auto"; they may
 only be trained on for event types that passed a human agreement check.
 
---sessions limits the run to sessions listed in a file; --hold-out-participants writes sessions whose participants
-are listed there to the test split (Seamless file names end in _P<participant>).
+--hold-out-participants marks sessions with a listed participant as the test split (Seamless file names end in
+_P<digits>[letter]; see select_seamless_holdout.py); --only-test keeps only those sessions.
 
     python -I build_auto_decision_points.py --pairs paired-tracks-20261216.jsonl.gz --roots roots.json \
         --silero-jit silero_vad.jit --output <out>/auto_events.jsonl.gz [--dataset otospeech_full_duplex_280h] \
@@ -86,6 +86,7 @@ def main():
     parser.add_argument("--dataset", action="append", help="only these datasets (repeatable)")
     parser.add_argument("--limit", type=int, help="first N sessions per dataset in a seeded hash order")
     parser.add_argument("--hold-out-participants", type=Path)
+    parser.add_argument("--only-test", action="store_true", help="only sessions with a held-out participant")
     parser.add_argument("--workers", type=int, default=8)
     parser.add_argument("--threads", type=int, default=4)
     args = parser.parse_args()
@@ -96,9 +97,11 @@ def main():
             row = json.loads(line)
             if args.dataset and row["dataset"] not in args.dataset:
                 continue
-            parts = {m for p in row.get("files", []) for m in re.findall(r"_P(\w+?)\.flac$", p)}
+            parts = {m for p in row.get("files", []) for m in re.findall(r"_P(\d+)[A-Za-z]?\.flac$", p)}
             if parts & held:
                 row["eval_split"] = "test"
+            elif args.only_test:
+                continue
             key = hashlib.sha256(f"s3-auto\0{row['dataset']}\0{row['session']}".encode()).hexdigest()
             rows[row["dataset"]].append((key, json.dumps(row)))
     lines = []
