@@ -1,6 +1,6 @@
 # 2026 年 12 月 17 日真人语音来源
 
-AF-433 第 10 轮登记四份原始来源。按 `roots.json` 解析根目录，只读各划分声明的 `source`，显式应用 `exclude_records`。各版 `versions/<版本>/download_state/verified.jsonl` 保存逐个文件的上游校验值。Madd 使用 QML-1.0，原文见该版 `LICENSE` 和 `NOTICE`。其余三份发布方未写明许可。
+AF-433 第 10 轮收集的原始来源按 `roots.json` 解析根目录，只读各划分声明的 `source`，显式应用 `exclude_records`。各版 `versions/<版本>/download_state/verified.jsonl` 保存逐个文件的上游校验值。Madd 使用 QML-1.0，原文见该版 `LICENSE` 和 `NOTICE`。澳英通话、阿语整章朗读和英语模拟面试的发布方未写明许可。
 
 | 数据集和版本 | 内容 | 读取方法 |
 |---|---|---|
@@ -18,3 +18,21 @@ AF-433 第 10 轮登记四份原始来源。按 `roots.json` 解析根目录，�
 Madd 的[生成代码](https://github.com/omar2004khaled/quran-muaalem/blob/74a3bba4a04ad26e77f56825e7c55da153c6e708/src/quran_muaalem/madd_dataset/pipeline.py)从原录音截取片段。实收朗读者编号为 0、3、6、11、25、28。`uthmani_text` 属于原段，须交 AF-151 重新核对片段文字。用原段文字与同一批参考比对，先排除 4 个 `source_id` 对应的 22 条，再按文件名、行号顺序保留每个 16 kHz 单声道 PCM16 波形的首次出现，排除另 3,486 条。派生前按 `source_id` 分组，复查与其他朗读库的重叠和补标后的同句。
 
 下载状态覆盖两个目录和附属文件共 17 个文件。`ghunnah` 的 5,750 条全部标为 `cross_clip`，其中 1,008 条的朗读者编号 29 在发布说明里列作测试用途。整个目录未列入任何划分，勿递归加载上级目录。
+
+## AQQD V3 阿语朗读
+
+[`aqqd_v3@hf-0ce4d6cfddc7`](https://huggingface.co/datasets/nour-world/AQQD/tree/0ce4d6cfddc775b3ae0ad81d064b4a9318ae9f40) 来自 [Harvard Dataverse](https://doi.org/10.7910/DVN/A8GM5Y) 的镜像，发布方标注 CC0-1.0。30,357 条 WAV 合计 99.2860 小时，覆盖十种诵读风格。14 个分卷与三份说明文件均通过上游 SHA256 核验。压缩包内每条 WAV 均已核对路径、字节数和摘要。清单里的 PCM 摘要无重复。
+
+在 `source/hf-0ce4d6cfddc7/` 下从 `AQQD_Dataset_v3.zip.001` 读取整个分卷包。用 `AQQD_V3_audio_manifest.csv` 的 `relative_path` 在 `AQQD V3.0/` 下定位文件，保留 `pcm_sha256`、`reciter`、`style` 及文件名中含前导零的章节、节号范围与片段后缀。`AQQDV3 details.xlsx` 只描述朗读者和章节范围，不能按行号匹配录音。
+
+310 个朗读者编码不能直接当作人数。若按朗读者划分，须将同一编码下的全部风格放在同一侧，尤其是 `R000` 和 `R1000`。原始包没有逐字转写，交 AF-151 补标后再核对评测同句和其他版本、其他朗读库复用的录音。
+
+## Quran Audio 阿语逐节朗读
+
+[`quran_audio_ayah@hf-cddeaecdcb9a`](https://huggingface.co/datasets/nour-world/quran-audio/tree/cddeaecdcb9a36a79e728def5a4f001795a60085) 发布方标注 CC0-1.0，列出的来源为 EveryAyah 和 King Fahd Glorious Quran Printing Complex。`data/train-*.parquet` 的 261 个分片共 318,036 条，覆盖 51 个朗读者标签和 6,236 个章、节组合。
+
+读取时用 `f"{reciter}:{chapter}:{verse}"` 构造 `id`，保留朗读者标签原样，两个整数不补零。跳过 `versions/hf-cddeaecdcb9a/isolation/ayah-exclude.txt` 的 2,984 个编号后，取 `audio.bytes`，共 315,052 条、1,562.9361 小时。建议使用 PyAV 全段解码。`soundfile` 无法识别其中一部分 MP3 的文件头。转写的制作方式未说明，交 AF-151 复核，并按朗读者、章、节核对与其他朗读库重复的录音。
+
+- 12 月 17 日按 ADC 同句规则分别核对 `transcription` 和 `text`。两列分别命中 1,377 和 1,326 条，合并排除 48 节的全部 2,448 条录音，涉及 Common Voice 阿语及相关评测集。4,396 个候选划分中，113 个未解析，1,963 个没有合格参考。结论仅覆盖可读参考。
+- PyAV 19.0.1 逐条完整解码，317,571 条共 1,570.3397 小时。失败的 465 条中，4 条已因同句排除，另排除 461 条。
+- 比较原始 MP3 的 SHA256，按分片名和行号顺序保留首次出现的录音，另排除 75 条。与同句命中项字节相同的音频也不得保留。

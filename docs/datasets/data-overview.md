@@ -1,6 +1,6 @@
 # 数据总览
 
-当前登记 **404 个数据集**；另有 **33 个下载来源声明**和 **1 个训练混合配方**。登记不代表本机文件已齐备。
+当前登记 **406 个数据集**；另有 **33 个下载来源声明**和 **1 个训练混合配方**。登记不代表本机文件已齐备。
 
 时长取单个版本的最大值，不跨版本相加；≈ 为参考表或估算值，— 为暂无完整时长。各版本的时长、说明、COS 地址和质量证据见[版本明细](data-versions.md)。
 
@@ -339,6 +339,7 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 
 | 数据集 | 语言 | 任务 | 时长（小时） | 简介 | COS |
 |---|---|---|---:|---|---|
+| [aqqd_v3](data-versions.md#aqqd_v3) | ar | 语音识别 | 99.3 | AQQD V3 阿语朗读录音，含十种诵读风格 | 没有 |
 | [audioset_road_traffic](data-versions.md#audioset_road_traffic) | und | noise | — | AudioSet 道路交通噪声 | 快照 20260914、`备份桶:audio-data-contract/datasets/audioset_road_traffic/` |
 | [banspeech_bn](data-versions.md#banspeech_bn) | bn | 语音识别 | 6.5 | 孟加拉语语音识别数据（BanSpeech） | 快照 20260914、`备份桶:audio-data-contract/datasets/banspeech_bn/` |
 | [casablanca](data-versions.md#casablanca) | ar | 语音识别 | — | Casablanca 八种阿拉伯语方言 | `备份桶:audio-data-contract/datasets/casablanca/` |
@@ -414,6 +415,7 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [musan](data-versions.md#musan) | und | noise | — | 噪声与音乐素材（MUSAN） | 快照 20260914、`备份桶:audio-data-contract/datasets/musan/` |
 | [nurc_sp](data-versions.md#nurc_sp) | pt | 语音识别 | 13.0 | 圣保罗葡语访谈精选（NURC-SP 最小集） | `备份桶:audio-data-contract/datasets/nurc_sp_corpus_minimo/` |
 | [open_large_bn](data-versions.md#open_large_bn) | bn | 语音识别 | 5,045.8 | 孟加拉语大规模语音识别数据 | 快照 20260914 |
+| [quran_audio_ayah](data-versions.md#quran_audio_ayah) | ar | 语音识别 | 1,570.3 | 阿语逐节朗读，51 个朗读者标签，含两个文本字段 | 没有 |
 | [quran_muaalem_duration](data-versions.md#quran_muaalem_duration) | ar | 语音识别 | 15.9 | 阿语朗读长音片段（仅 Madd 训练分片） | 没有 |
 | [quranic_surah_exp](data-versions.md#quranic_surah_exp) | ar | 语音识别 | 3.6 | 阿拉伯语整章朗读样本 | 没有 |
 | [real_rir_slr28](data-versions.md#real_rir_slr28) | und | 音频增强、rir | 0.1 | 真实房间冲激响应（OpenSLR 28） | 快照 20260914、`备份桶:audio-data-contract/datasets/real_rir_slr28/` |
