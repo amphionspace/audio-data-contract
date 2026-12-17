@@ -44,7 +44,7 @@
     source_id: rabah2026/Quranic_Surah_Corpus_Exp
     revision: 9600c334c984a3c7fe5262ee80d8e04da369b2bd
     url: https://huggingface.co/datasets/rabah2026/Quranic_Surah_Corpus_Exp
-    description: Saad Al-Ghamdi 单人朗读。原仓库两个 Parquet 分片覆盖第 50 至 114 章，合计 1,671 节。带音素和章节、词级时间信息，未提供人工逐字转写。时长取音频头，不能将章节时间信息当作人工转写。训练派生前须补标并按章、节核对同源。发布方未写明许可。
+    description: Saad Al-Ghamdi 单人朗读。原仓库两个 Parquet 分片覆盖第 50 至 114 章，正节号共 1,606 节，另有 65 条编号 0 和 3 条 istiadha 时间记录。带音素和章节、词级时间信息，未提供人工逐字转写。全量解码时长与音频头一致。训练派生前须补标并按章、节核对同源。发布方未写明许可。
     license:
     - unspecified
     download_scope: Full surahs by Saad Al-Ghamdi, no duplicate Wasl fragments

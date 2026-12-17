@@ -770,7 +770,7 @@ LibriSpeechMix 官方 TS 测试
 |---|---:|---|---|
 | [liva_au_conversations@hf-194f0c0f9636](../../catalog/liva_au_conversations.yaml#L1) | 0.1 | 已登记 | 没有 |
 
-- `liva_au_conversations@hf-194f0c0f9636`：澳大利亚英语销售、商务和辅导通话的公开样本。每段左右声道分开，两路波形不同。transcripts/ 中 53 段含时间戳、说话人和口语现象标注，发布方说明转写经两轮人工复核。只统计公开的三分钟。发布方未写明许可
+- `liva_au_conversations@hf-194f0c0f9636`：澳大利亚英语双人通话的公开样本。每段左右声道分开，两路波形不同。transcripts/ 中 53 条标注有 8 条纯非语音事件。发布方仅说明完整版转写经过两轮人工复核，样本转写来源未知，须复核。只统计公开的三分钟。发布方未写明许可
 
 ### ljspeech
 
@@ -6671,7 +6671,7 @@ MLS 葡语有声书朗读
 |---|---:|---|---|
 | [quranic_surah_exp@hf-9600c334c984](../../catalog/quranic_surah_exp.yaml#L1) | 3.6 | 已登记 | 没有 |
 
-- `quranic_surah_exp@hf-9600c334c984`：Saad Al-Ghamdi 单人朗读。原仓库两个 Parquet 分片覆盖第 50 至 114 章，合计 1,671 节。带音素和章节、词级时间信息，未提供人工逐字转写。时长取音频头，不能将章节时间信息当作人工转写。训练派生前须补标并按章、节核对同源。发布方未写明许可
+- `quranic_surah_exp@hf-9600c334c984`：Saad Al-Ghamdi 单人朗读。原仓库两个 Parquet 分片覆盖第 50 至 114 章，正节号共 1,606 节，另有 65 条编号 0 和 3 条 istiadha 时间记录。带音素和章节、词级时间信息，未提供人工逐字转写。全量解码时长与音频头一致。训练派生前须补标并按章、节核对同源。发布方未写明许可
 
 ### real_rir_slr28
 

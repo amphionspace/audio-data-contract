@@ -32,7 +32,7 @@
         duration_basis: Full decode of all three 48 kHz stereo WAV clips, 60 seconds each
   provenance:
     audio_construction: real_conversation
-    text_source: human
+    text_source: unknown
     speaker_source: corpus_labels
     listening:
       status: none
@@ -43,7 +43,7 @@
     source_id: liva-ai/australian-accented-english
     revision: 194f0c0f9636ee9bc0a9bf2c79cb346a4f0fe320
     url: https://huggingface.co/datasets/liva-ai/australian-accented-english
-    description: 澳大利亚英语销售、商务和辅导通话的公开样本。每段左右声道分开，两路波形不同。transcripts/ 中 53 段含时间戳、说话人和口语现象标注，发布方说明转写经两轮人工复核。只统计公开的三分钟。发布方未写明许可。
+    description: 澳大利亚英语双人通话的公开样本。每段左右声道分开，两路波形不同。transcripts/ 中 53 条标注有 8 条纯非语音事件。发布方仅说明完整版转写经过两轮人工复核，样本转写来源未知，须复核。只统计公开的三分钟。发布方未写明许可。
     license:
     - unspecified
     download_scope: Three public Australian English stereo call samples and reviewed transcripts
