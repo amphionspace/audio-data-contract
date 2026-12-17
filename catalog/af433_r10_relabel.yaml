@@ -170,17 +170,17 @@
     root_alias: aidc_data
     relative_path: datasets/ielts_speaking/versions/en-train-v1-20261217/recordings_train.jsonl.gz
     expected_bytes: 4397
-    sha256: e2e1441f67c3b615f3f550b145cf8a9da490ad8ab7b1251aac5bb8ca9f0fc95b
+    sha256: ac4d25a8f77cfa91378a30953a8836f6d11cffccaf1494af3bfedb3fbd75101a
     metadata:
       record_count: 93
   - name: train_supervisions
     kind: lhotse-supervisions
     root_alias: aidc_data
     relative_path: datasets/ielts_speaking/versions/en-train-v1-20261217/supervisions_train.jsonl.gz
-    expected_bytes: 366826
-    sha256: 596cd5914fd2d17abe4bd147c35cf6db153ef7f93bdd362cc863f47daf2ff5e0
+    expected_bytes: 368334
+    sha256: 94c619d46d93417280b6dd54347c8aa397c530630d3d40b96f7225ffe5251e9f
     metadata:
-      record_count: 3004
+      record_count: 3015
   - name: preparation_state
     kind: dataset-state
     root_alias: aidc_data
@@ -195,28 +195,34 @@
         preparation_state:
         - preparation_state
       statistics:
-        records: 3004
-        duration_hours: 15.583
-        duration_basis: sum of supervision durations (interview windows of at most 25 s)
+        records: 3015
+        duration_hours: 15.641
+        duration_basis: sum of supervision durations (interview windows; 175 windows / 1.264 h are 25-30.18 s, 1 is over 30 s)
         recordings: 93
         source_windows: 3152
-        dropped_windows: 148
-        dropped_hours: 0.61
-        examiner_sentence_share_kept: 0.413
-        examiner_sentence_share_dropped: 0.521
+        dropped_windows: 137
+        dropped_hours: 0.552
+        examiner_sentence_share_kept: 0.415
+        examiner_sentence_share_dropped: 0.482
   recipe_parameters:
     windows: consecutive in-window Candidate / Examiner sentences of one recording, span <= 25 s, cut at a gap > 2 s,
-      at overlapping timestamps and at any sentence outside the interview window or labelled otherwise
+      at overlapping timestamps and at any sentence outside the interview window or labelled otherwise; a single sentence
+      longer than 25 s is not cut, and each window keeps 0.15 s on both sides, so windows run up to 30.18 s
     check_engine: Qwen3-ASR-1.7B
-    rule: WER <= 0.15 after en_norm and at most 2 reference words missing at either end
+    rule: WER <= 0.15 after en_compare.en_norm_v2 (fillers dropped, numbers digit by digit, British spelling and
+      contractions unified) and at most 2 reference words missing at either end; threshold carried over from the
+      Arabic rule, not calibrated against human transcripts
     channel: 0 (both channels carry the same mix)
   provenance:
     preparation_status: prepared
     owner: mingdong
     description: IELTS 口语模拟面试的训练窗口。上游文字是 Whisper large-v3 转写，原样保留（含 uh、um 等填充词，带大小写和标点），不改写；用
-      Qwen3-ASR-1.7B 逐窗复核（Whisper 与上游同源，不作核对）。只取面试时间窗内标为 Candidate / Examiner 的句子，连续句拼成不超过 25 秒的窗口。保留 3,004 窗 / 15.58 h，丢掉
-      148 窗 / 0.61 h（抽 25 条约一半是真问题：时间戳错位、广告串入；被丢窗里考官句占 52%，保留窗里占 41%）。角色（custom.roles）沿用上游 Qwen3-14B 的结果，未复核；speaker
-      为空。源版本 hf-5045c70ea687 已按 video_id 排除 1 段与评测重合的录音，本版本不含它。规则、校准和被丢名单见 run_dir README 与 en/ielts-windows/dropped.jsonl。
+      Qwen3-ASR-1.7B 逐窗复核（Whisper 与上游同源，不作核对）。比对前两边去掉填充词，所以填充词本身没有核对；交付文本不留填充词时要先规整。只取面试时间窗内标为
+      Candidate / Examiner 的句子，连续句拼成约 25 秒的窗口（单句超过 25 秒不切，最长 30.18 秒）。保留 3,015 窗 / 15.64 h，丢掉 137 窗 / 0.55 h。
+      门槛沿用阿语规则，没有用人工标注校准；抽 25 条被丢窗口按文字看：7 条是真问题（时间戳错位把考官下一问拼进窗口、解说词）；3 条只差数字、拼写写法（改用
+      en_norm_v2 后已收回）；7 条是 Qwen 漏掉重复词、连字符写法或输出截短造成的误杀；8 条判不了（很短的窗口或两边各有错）。被丢窗里考官句占 48%，保留窗里占 42%。角色（custom.roles）沿用上游 Qwen3-14B 的结果，未复核；speaker
+      为空。源版本 hf-5045c70ea687 已按 video_id 排除 1 段与评测重合的录音，本版本不含它。抽查明细见 run_dir en/ielts-windows/dropped-review.tsv，被丢名单
+      en/ielts-windows/dropped.jsonl。
     audio_construction: real_conversation
     text_source: machine
     speaker_source: model_inferred
@@ -255,15 +261,15 @@
     root_alias: aidc_data
     relative_path: datasets/liva_au_conversations/versions/en-train-v1-20261217/recordings_train.jsonl.gz
     expected_bytes: 247
-    sha256: 03136afb2cc0f26b8a172ec714c4559c6b87428f6ce419f2c061d6d007ced7bd
+    sha256: d167c71e56a549adad757cab266ddc293682c22fa7aeaf3a7d85a724b5c2c78f
     metadata:
       record_count: 3
   - name: train_supervisions
     kind: lhotse-supervisions
     root_alias: aidc_data
     relative_path: datasets/liva_au_conversations/versions/en-train-v1-20261217/supervisions_train.jsonl.gz
-    expected_bytes: 2805
-    sha256: 7fc17d8905cb9c09c8685099091d0c5ad738ef71591185d0b7abce54adc3d45f
+    expected_bytes: 2801
+    sha256: f44304fd2e1d967a1ac2a0b1ae8b21497080d19004cbdcce339bc8c0fc14eb75
     metadata:
       record_count: 45
   - name: preparation_state
@@ -289,13 +295,13 @@
     check_engines:
     - Qwen3-ASR-1.7B
     - whisper-large-v3
-    rule: every turn that is not only an event tag, on its speaker's channel; 40 of 45 agree with an engine at WER <= 0.2,
-      the other 5 differ in spelling or a sub-second backchannel and were read one by one; none dropped
+    rule: every turn that is not only an event tag, on its speaker's channel; 42 of 45 agree with an engine at WER <= 0.2
+      (en_compare.en_norm_v2), the other 3 were read one by one against both engines; none dropped
   provenance:
     preparation_status: prepared
     owner: mingdong
     description: 澳大利亚英语双声道通话公开样本（3 段 × 60 秒）。每轮按说话人所在声道切，文字原样用发布方转写（来源未知），去掉 8 条纯非语音事件。两个引擎逐轮机核：45
-      轮中 40 轮与某一引擎词错率 ≤0.2，其余 5 轮只差拼写或不到 1 秒的附和，逐条看过后全部保留。说话人按声道区分，性别和地区来自发布方 metadata。规模很小，主要用于口音覆盖。
+      轮中 42 轮与某一引擎词错率 ≤0.2，其余 3 轮逐条对照两个引擎看过后全部保留。说话人按声道区分，性别和地区来自发布方 metadata。规模很小：6 个说话人，都是悉尼的男性，口音覆盖有限。
     audio_construction: real_conversation
     text_source: unknown
     speaker_source: corpus_labels
