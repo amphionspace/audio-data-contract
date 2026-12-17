@@ -42,6 +42,8 @@
           hours: 12.61
           recordings: 10219
           supervisions: 10219
+        provenance:
+          allowed_uses: [model_selection]
       test:
         artifacts:
           recordings:
@@ -52,6 +54,8 @@
           hours: 12.67
           recordings: 10498
           supervisions: 10498
+        provenance:
+          allowed_uses: [model_selection, external_evaluation]
       train:
         artifacts:
           recordings:
@@ -62,7 +66,15 @@
           hours: 32.97
           recordings: 28870
           supervisions: 28870
+        provenance:
+          allowed_uses: [train]
     provenance:
+      # 来源声明：Common Voice 官方 train / dev / test 划分（都取自 validated，至少两人投票确认录音与原句一致），文本是所念原句、
+      # 未改写；说话人是发布方的 client_id；本方没人听审。用途按官方划分：train 可训练，dev 选模，test 选模和对外评测。
+      audio_construction: real_recording
+      text_source: human
+      speaker_source: corpus_labels
+      listening: {status: none}
       summary: 众包朗读阿拉伯语（Common Voice）
       has_punctuation: true
       has_true_casing:
@@ -182,6 +194,10 @@
           hours: 10.3
           recordings: 17
           supervisions: 5002
+        provenance:
+          text_source: human
+          speaker_source: none
+          allowed_uses: [model_selection]
       test:
         artifacts:
           recordings:
@@ -192,6 +208,10 @@
           hours: 10.56
           recordings: 17
           supervisions: 5365
+        provenance:
+          text_source: human
+          speaker_source: none
+          allowed_uses: [model_selection, external_evaluation]
       train:
         artifacts:
           recordings:
@@ -202,7 +222,18 @@
           hours: 1194.67
           recordings: 2214
           supervisions: 375103
+        provenance:
+          text_source: machine
+          speaker_source: corpus_labels
+          allowed_uses: [train]
     provenance:
+      # 来源声明：MGB-2 半岛电视台节目真人录音。train 的文本是节目字幕经发布方自动对齐（轻监督，不是逐字人工转写），从严写 machine，说话人用对齐结果里的节目内编号；
+      # dev / test 是发布方人工转写，清单没有说话人字段（编号只在 id 里），写 none。本方没人听审。用途按官方划分：train 可训练，
+      # dev 选模，test 选模和对外评测。
+      audio_construction: real_recording
+      text_source: [machine, human]
+      speaker_source: [corpus_labels, none]
+      listening: {status: none}
       summary: 半岛电视台阿拉伯语广播（MGB-2）
       has_punctuation: false
       has_true_casing:
@@ -1007,6 +1038,8 @@
           hours: 26.83
           recordings: 15900
           supervisions: 15900
+        provenance:
+          allowed_uses: [model_selection]
       test:
         artifacts:
           recordings:
@@ -1017,6 +1050,8 @@
           hours: 26.99
           recordings: 15900
           supervisions: 15900
+        provenance:
+          allowed_uses: [model_selection, external_evaluation]
       train:
         artifacts:
           recordings:
@@ -1027,7 +1062,15 @@
           hours: 514.65
           recordings: 357397
           supervisions: 357397
+        provenance:
+          allowed_uses: [train]
     provenance:
+      # 来源声明：Common Voice 官方 train / dev / test 划分（都取自 validated，至少两人投票确认录音与原句一致），文本是所念原句、
+      # 未改写；说话人是发布方的 client_id；本方没人听审。用途按官方划分：train 可训练，dev 选模，test 选模和对外评测。
+      audio_construction: real_recording
+      text_source: human
+      speaker_source: corpus_labels
+      listening: {status: none}
       summary: 众包朗读西班牙语（Common Voice）
       has_punctuation: true
       has_true_casing: true
@@ -1077,6 +1120,8 @@
           hours: 3.11
           recordings: 908
           supervisions: 908
+        provenance:
+          allowed_uses: [model_selection, external_evaluation]
       train:
         artifacts:
           recordings:
@@ -1087,6 +1132,8 @@
           hours: 8.79
           recordings: 2796
           supervisions: 2796
+        provenance:
+          allowed_uses: [train]
       validation:
         artifacts:
           recordings:
@@ -1097,7 +1144,15 @@
           hours: 1.35
           recordings: 408
           supervisions: 408
+        provenance:
+          allowed_uses: [model_selection]
     provenance:
+      # 来源声明：FLEURS 官方划分（母语者朗读 FLoRes 维基句子，文本是所读原句）；FLEURS 不给说话人编号；本方没人听审。用途按官方划分：train 可训练，
+      # validation 选模，test 选模和对外评测。
+      audio_construction: real_recording
+      text_source: human
+      speaker_source: none
+      listening: {status: none}
       summary: 多语朗读西班牙语部分（FLEURS）
       has_punctuation: true
       has_true_casing: true
@@ -1159,6 +1214,9 @@
           hours: 9.99
           recordings: 2408
           supervisions: 2408
+        provenance:
+          text_source: machine
+          allowed_uses: [model_selection]
       dev_punc:
         artifacts:
           recordings:
@@ -1169,6 +1227,9 @@
           supervisions: 2408
           duration_hours: 9.988661475694444
           duration_basis: 'sum of supervisions durations; overlapping segments may count speech more than once; sources: multilingual:es/mls_es/data/manifests/mls-spanish_supervisions_dev_punc.jsonl.gz'
+        provenance:
+          text_source: model_output
+          allowed_uses: [model_selection]
       test:
         artifacts:
           recordings:
@@ -1179,6 +1240,9 @@
           hours: 10.0
           recordings: 2385
           supervisions: 2385
+        provenance:
+          text_source: machine
+          allowed_uses: [model_selection, external_evaluation]
       test_punc:
         artifacts:
           recordings:
@@ -1189,6 +1253,9 @@
           supervisions: 2385
           duration_hours: 10.003648993055556
           duration_basis: 'sum of supervisions durations; overlapping segments may count speech more than once; sources: multilingual:es/mls_es/data/manifests/mls-spanish_supervisions_test_punc.jsonl.gz'
+        provenance:
+          text_source: model_output
+          allowed_uses: [model_selection, external_evaluation]
       train:
         artifacts:
           recordings:
@@ -1199,6 +1266,9 @@
           hours: 917.68
           recordings: 220701
           supervisions: 220701
+        provenance:
+          text_source: machine
+          allowed_uses: [train]
       train_punc:
         artifacts:
           recordings:
@@ -1209,7 +1279,17 @@
           supervisions: 220701
           duration_hours: 917.6841761111111
           duration_basis: 'sum of supervisions durations; overlapping segments may count speech more than once; sources: multilingual:es/mls_es/data/manifests/mls-spanish_supervisions_train_punc.jsonl.gz'
+        provenance:
+          text_source: model_output
+          allowed_uses: [train]
     provenance:
+      # 来源声明：MLS 西语官方划分（LibriVox 有声书真人录音；文本是书原文，由发布方用 ASR 对齐切句、按匹配度挑选，不是逐句人工转写，从严写 machine）；
+      # *_punc 是同一批文本由模型补了标点，写 model_output。说话人编号来自发布方；本方没人听审。用途按官方划分：train 可训练，
+      # dev 选模，test 选模和对外评测（*_punc 同）。
+      audio_construction: real_recording
+      text_source: [machine, model_output]
+      speaker_source: corpus_labels
+      listening: {status: none}
       summary: 西班牙语有声书朗读（MLS）
       has_punctuation: false
       has_true_casing: false
@@ -1658,6 +1738,8 @@
           hours: 11.27
           recordings: 9019
           supervisions: 9019
+        provenance:
+          allowed_uses: [model_selection]
       test:
         artifacts:
           recordings:
@@ -1668,6 +1750,8 @@
           hours: 11.79
           recordings: 9019
           supervisions: 9019
+        provenance:
+          allowed_uses: [model_selection, external_evaluation]
       train:
         artifacts:
           recordings:
@@ -1678,7 +1762,15 @@
           hours: 25.11
           recordings: 19694
           supervisions: 19694
+        provenance:
+          allowed_uses: [train]
     provenance:
+      # 来源声明：Common Voice 官方 train / dev / test 划分（都取自 validated，至少两人投票确认录音与原句一致），文本是所念原句、
+      # 未改写；说话人是发布方的 client_id；本方没人听审。用途按官方划分：train 可训练，dev 选模，test 选模和对外评测。
+      audio_construction: real_recording
+      text_source: human
+      speaker_source: corpus_labels
+      listening: {status: none}
       summary: 众包朗读日语（Common Voice）
       has_punctuation: true
       has_true_casing:
@@ -1872,6 +1964,8 @@
           hours: 0.73
           recordings: 504
           supervisions: 504
+        provenance:
+          allowed_uses: [model_selection]
       test:
         artifacts:
           recordings:
@@ -1882,6 +1976,8 @@
           hours: 0.73
           recordings: 523
           supervisions: 523
+        provenance:
+          allowed_uses: [model_selection, external_evaluation]
       train:
         artifacts:
           recordings:
@@ -1892,7 +1988,15 @@
           hours: 1.13
           recordings: 658
           supervisions: 658
+        provenance:
+          allowed_uses: [train]
     provenance:
+      # 来源声明：Common Voice 官方 train / dev / test 划分（都取自 validated，至少两人投票确认录音与原句一致），文本是所念原句、
+      # 未改写；说话人是发布方的 client_id；本方没人听审。用途按官方划分：train 可训练，dev 选模，test 选模和对外评测。
+      audio_construction: real_recording
+      text_source: human
+      speaker_source: corpus_labels
+      listening: {status: none}
       summary: 众包朗读韩语（Common Voice）
       has_punctuation: true
       has_true_casing:
@@ -2138,6 +2242,8 @@
           hours: 15.61
           recordings: 10260
           supervisions: 10260
+        provenance:
+          allowed_uses: [model_selection]
       test:
         artifacts:
           recordings:
@@ -2148,6 +2254,8 @@
           hours: 16.01
           recordings: 10261
           supervisions: 10261
+        provenance:
+          allowed_uses: [model_selection, external_evaluation]
       train:
         artifacts:
           recordings:
@@ -2158,7 +2266,15 @@
           hours: 38.31
           recordings: 26772
           supervisions: 26772
+        provenance:
+          allowed_uses: [train]
     provenance:
+      # 来源声明：Common Voice 官方 train / dev / test 划分（都取自 validated，至少两人投票确认录音与原句一致），文本是所念原句、
+      # 未改写；说话人是发布方的 client_id；本方没人听审。用途按官方划分：train 可训练，dev 选模，test 选模和对外评测。
+      audio_construction: real_recording
+      text_source: human
+      speaker_source: corpus_labels
+      listening: {status: none}
       summary: 众包朗读俄语（Common Voice）
       has_punctuation: true
       has_true_casing:
