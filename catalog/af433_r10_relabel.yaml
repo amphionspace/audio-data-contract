@@ -1,4 +1,4 @@
-# 占位登记：AF-433 第 10 轮六个来源的补标版本（AF-151），进行中，进度见各版本状态文件和 run_dir README。
+# AF-433 第 10 轮六个来源的补标版本（AF-151）：英语两源已转正；四个古兰经来源仍是占位，进度见各版本状态文件和 run_dir README。
 - schema_version: dataset-catalog/2.0
   dataset_id: quran_audio_ayah
   version: ar-train-v1-20261217
@@ -163,7 +163,24 @@
   tasks:
   - asr
   aliases: []
+  derived_from: ielts_speaking@hf-5045c70ea687
   artifacts:
+  - name: train_recordings
+    kind: lhotse-recordings
+    root_alias: aidc_data
+    relative_path: datasets/ielts_speaking/versions/en-train-v1-20261217/recordings_train.jsonl.gz
+    expected_bytes: 4397
+    sha256: ac4d25a8f77cfa91378a30953a8836f6d11cffccaf1494af3bfedb3fbd75101a
+    metadata:
+      record_count: 93
+  - name: train_supervisions
+    kind: lhotse-supervisions
+    root_alias: aidc_data
+    relative_path: datasets/ielts_speaking/versions/en-train-v1-20261217/supervisions_train.jsonl.gz
+    expected_bytes: 368334
+    sha256: 94c619d46d93417280b6dd54347c8aa397c530630d3d40b96f7225ffe5251e9f
+    metadata:
+      record_count: 3015
   - name: preparation_state
     kind: dataset-state
     root_alias: aidc_data
@@ -171,17 +188,41 @@
   splits:
     train:
       artifacts:
+        recordings:
+        - train_recordings
+        supervisions:
+        - train_supervisions
         preparation_state:
         - preparation_state
       statistics:
-        source_records: 93
-        source_hours: 19.4305
-      provenance:
-        preparation_status: building
+        records: 3015
+        duration_hours: 15.641
+        duration_basis: sum of supervision durations (interview windows; 175 windows / 1.264 h are 25-30.18 s, 1 is over 30 s)
+        recordings: 93
+        source_windows: 3152
+        dropped_windows: 137
+        dropped_hours: 0.552
+        examiner_sentence_share_kept: 0.415
+        examiner_sentence_share_dropped: 0.482
+  recipe_parameters:
+    windows: consecutive in-window Candidate / Examiner sentences of one recording, span <= 25 s, cut at a gap > 2 s,
+      at overlapping timestamps and at any sentence outside the interview window or labelled otherwise; a single sentence
+      longer than 25 s is not cut, and each window keeps 0.15 s on both sides, so windows run up to 30.18 s
+    check_engine: Qwen3-ASR-1.7B
+    rule: WER <= 0.15 after en_compare.en_norm_v2 (fillers dropped, numbers digit by digit, British spelling and
+      contractions unified) and at most 2 reference words missing at either end; threshold carried over from the
+      Arabic rule, not calibrated against human transcripts
+    channel: 0 (both channels carry the same mix)
   provenance:
-    preparation_status: building
+    preparation_status: prepared
     owner: mingdong
-    description: IELTS 口语模拟面试：只取面试窗内 Candidate / Examiner 句子，用第二个 ASR 引擎复核 Whisper 转写；角色沿用上游，不复核。先校准规则再跑全量。
+    description: IELTS 口语模拟面试的训练窗口。上游文字是 Whisper large-v3 转写，原样保留（含 uh、um 等填充词，带大小写和标点），不改写；用
+      Qwen3-ASR-1.7B 逐窗复核（Whisper 与上游同源，不作核对）。比对前两边去掉填充词，所以填充词本身没有核对；交付文本不留填充词时要先规整。只取面试时间窗内标为
+      Candidate / Examiner 的句子，连续句拼成约 25 秒的窗口（单句超过 25 秒不切，最长 30.18 秒）。保留 3,015 窗 / 15.64 h，丢掉 137 窗 / 0.55 h。
+      门槛沿用阿语规则，没有用人工标注校准；抽 25 条被丢窗口按文字看：7 条是真问题（时间戳错位把考官下一问拼进窗口、解说词）；3 条只差数字、拼写写法（改用
+      en_norm_v2 后已收回）；7 条是 Qwen 漏掉重复词、连字符写法或输出截短造成的误杀；8 条判不了（很短的窗口或两边各有错）。被丢窗里考官句占 48%，保留窗里占 42%。角色（custom.roles）沿用上游 Qwen3-14B 的结果，未复核；speaker
+      为空。源版本 hf-5045c70ea687 已按 video_id 排除 1 段与评测重合的录音，本版本不含它。抽查明细见 run_dir en/ielts-windows/dropped-review.tsv，被丢名单
+      en/ielts-windows/dropped.jsonl。
     audio_construction: real_conversation
     text_source: machine
     speaker_source: model_inferred
@@ -189,10 +230,21 @@
       status: none
     allowed_uses:
     - train
+    eval_isolation: >-
+      2026-12-17 按 check_text.py 和 amphion-eval main 0216ad0 的 4,282 个评测条目比，0 条与评测参考相同。git 目录的 icefall 测试集指向已不存在的
+      /workspace/data/LHOTSE，所以用发布版注册表目录（407,761 条参考）和 git 目录各跑一次；两次都读不到的只有 34 个 contract-v1-20261113 条目，
+      它们与已读到的 icefall-20260908 / legacy 测试集是同一批数据。结果在 run_dir en/eval-overlap/。
     source: ielts_speaking@hf-5045c70ea687
     license:
     - unspecified
     run_dir: /workspace/workspace/mingdong/data/amphiondata/af433-r10-relabel
+    scripts:
+    - /workspace/workspace/mingdong/data/amphiondata/af433-r10-relabel/scripts/en_prepare.py
+    - /workspace/workspace/mingdong/data/amphiondata/af433-r10-relabel/scripts/ielts_windows.py
+    - /workspace/workspace/mingdong/data/amphiondata/af433-r10-relabel/scripts/asr_http.py
+    - /workspace/workspace/mingdong/data/amphiondata/af433-r10-relabel/scripts/en_compare.py
+    - /workspace/workspace/mingdong/data/amphiondata/af433-r10-relabel/scripts/edge.py
+    - /workspace/workspace/mingdong/data/amphiondata/af433-r10-relabel/scripts/build_en.py
     intake_task: AF-433
 - schema_version: dataset-catalog/2.0
   dataset_id: liva_au_conversations
@@ -202,7 +254,24 @@
   tasks:
   - asr
   aliases: []
+  derived_from: liva_au_conversations@hf-194f0c0f9636
   artifacts:
+  - name: train_recordings
+    kind: lhotse-recordings
+    root_alias: aidc_data
+    relative_path: datasets/liva_au_conversations/versions/en-train-v1-20261217/recordings_train.jsonl.gz
+    expected_bytes: 247
+    sha256: d167c71e56a549adad757cab266ddc293682c22fa7aeaf3a7d85a724b5c2c78f
+    metadata:
+      record_count: 3
+  - name: train_supervisions
+    kind: lhotse-supervisions
+    root_alias: aidc_data
+    relative_path: datasets/liva_au_conversations/versions/en-train-v1-20261217/supervisions_train.jsonl.gz
+    expected_bytes: 2801
+    sha256: f44304fd2e1d967a1ac2a0b1ae8b21497080d19004cbdcce339bc8c0fc14eb75
+    metadata:
+      record_count: 45
   - name: preparation_state
     kind: dataset-state
     root_alias: aidc_data
@@ -210,26 +279,47 @@
   splits:
     train:
       artifacts:
+        recordings:
+        - train_recordings
+        supervisions:
+        - train_supervisions
         preparation_state:
         - preparation_state
       statistics:
-        source_records: 3
-        source_hours: 0.05
-      provenance:
-        preparation_status: building
+        records: 45
+        duration_hours: 0.0453
+        duration_basis: sum of supervision durations
+        recordings: 3
+        event_only_turns_skipped: 8
+  recipe_parameters:
+    check_engines:
+    - Qwen3-ASR-1.7B
+    - whisper-large-v3
+    rule: every turn that is not only an event tag, on its speaker's channel; 42 of 45 agree with an engine at WER <= 0.2
+      (en_compare.en_norm_v2), the other 3 were read one by one against both engines; none dropped
   provenance:
-    preparation_status: building
+    preparation_status: prepared
     owner: mingdong
-    description: 澳大利亚英语双声道通话样本：按声道用两个 ASR 引擎复核来源不明的转写；先校准规则再跑全量。
+    description: 澳大利亚英语双声道通话公开样本（3 段 × 60 秒）。每轮按说话人所在声道切，文字原样用发布方转写（来源未知），去掉 8 条纯非语音事件。两个引擎逐轮机核：45
+      轮中 42 轮与某一引擎词错率 ≤0.2，其余 3 轮逐条对照两个引擎看过后全部保留。说话人按声道区分，性别和地区来自发布方 metadata。规模很小：6 个说话人，都是悉尼的男性，口音覆盖有限。
     audio_construction: real_conversation
-    text_source: machine
+    text_source: unknown
     speaker_source: corpus_labels
     listening:
       status: none
     allowed_uses:
     - train
+    eval_isolation: >-
+      2026-12-17 按 check_text.py 和 amphion-eval main 0216ad0 的 4,282 个评测条目比，0 条与评测参考相同。git 目录的 icefall 测试集指向已不存在的
+      /workspace/data/LHOTSE，所以用发布版注册表目录（407,761 条参考）和 git 目录各跑一次；两次都读不到的只有 34 个 contract-v1-20261113 条目，
+      它们与已读到的 icefall-20260908 / legacy 测试集是同一批数据。结果在 run_dir en/eval-overlap/。
     source: liva_au_conversations@hf-194f0c0f9636
     license:
     - unspecified
     run_dir: /workspace/workspace/mingdong/data/amphiondata/af433-r10-relabel
+    scripts:
+    - /workspace/workspace/mingdong/data/amphiondata/af433-r10-relabel/scripts/en_prepare.py
+    - /workspace/workspace/mingdong/data/amphiondata/af433-r10-relabel/scripts/asr_http.py
+    - /workspace/workspace/mingdong/data/amphiondata/af433-r10-relabel/scripts/en_compare.py
+    - /workspace/workspace/mingdong/data/amphiondata/af433-r10-relabel/scripts/build_en.py
     intake_task: AF-433
