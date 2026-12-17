@@ -1,0 +1,189 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: turn_taking_bench
+  version: v1-20261217
+  languages:
+  - zh
+  - en
+  tasks:
+  - turn_taking
+  aliases: []
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/turn_taking_bench/versions/v1-20261217/audio-index.jsonl.gz
+    expected_bytes: 96024
+    sha256: e34257cc60f07e26849da9974a014311c2c904ed627dbfb2e1f6d011073cd6f9
+    metadata:
+      record_count: 1257
+  - name: zh-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/turn_taking_bench/versions/v1-20261217/records/zh.jsonl.gz
+    expected_bytes: 119776
+    sha256: ebc96ede33119b31cbab256591d784b08183dd7335cb79df0891cd0cf4eda3ea
+    metadata:
+      record_count: 657
+  - name: en-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/turn_taking_bench/versions/v1-20261217/records/en.jsonl.gz
+    expected_bytes: 98047
+    sha256: eeed221a988c09d90a591eb499a552f8fe5089a9f320cd1c93e97bfe6c7a0b91
+    metadata:
+      record_count: 600
+  - name: smoothconv-holdout-sessions
+    kind: source-keys
+    root_alias: aidc_data
+    relative_path: datasets/turn_taking_bench/versions/v1-20261217/holdout/smoothconv-sessions.txt
+    expected_bytes: 2277
+    sha256: cedec1e56913eb44abe34169ac8dfbfba8319c3fe720e921c9fe5dbc90e5435a
+    metadata:
+      record_count: 207
+      description: 中文题用到的 SmoothConv 会话编号（smoothconv_session 命名空间，同 smoothconv 训练版本的 metadata.session）
+  - name: seamless-holdout-sessions
+    kind: source-keys
+    root_alias: aidc_data
+    relative_path: datasets/turn_taking_bench/versions/v1-20261217/holdout/seamless-sessions.txt
+    expected_bytes: 9900
+    sha256: 25d3e72d5fbde7a8f666dcdd7e2aba0e86d184fd24d69d8879c2591593a54f24
+    metadata:
+      record_count: 495
+      description: 含 30 位留出参与者的全部 Seamless train 会话（交付的 train-excluded-sessions.txt 原样），不进任何训练
+  - name: delivered-manifest
+    kind: jsonl-manifest
+    root_alias: aidc_data
+    relative_path: datasets/turn_taking_bench/versions/v1-20261217/source/manifest.jsonl
+    expected_bytes: 958318
+    sha256: 89a086f6e576417d9cd3e9d00fed8c854e8eb5c9e3ba6098189f9aa96a59d2a5
+    metadata:
+      record_count: 1257
+      description: duplex-data 交付的合并清单原文件（中英 1,257 题）
+  - name: delivered-manifest-zh
+    kind: jsonl-manifest
+    root_alias: aidc_data
+    relative_path: datasets/turn_taking_bench/versions/v1-20261217/source/manifest.zh.jsonl
+    expected_bytes: 474112
+    sha256: decdb062483722992533dd312526421d619ebce1aefd1404de010ed238e4c119
+    metadata:
+      record_count: 657
+      description: 先交的中文清单原文件，和合并清单里的中文部分逐行相同
+  - name: delivery-readme
+    kind: documentation
+    root_alias: aidc_data
+    relative_path: datasets/turn_taking_bench/versions/v1-20261217/source/README.md
+    expected_bytes: 3167
+    sha256: bf5dad2883e5a7c5cb0c6004df73ea2a70dca469bbb7e9651c969e3136d8ae48
+  - name: seamless-holdout-participants
+    kind: documentation
+    root_alias: aidc_data
+    relative_path: datasets/turn_taking_bench/versions/v1-20261217/source/seamless-holdout/participants.txt
+    expected_bytes: 150
+    sha256: 92be03d178f2ac0f8990f6332540dcec1b0721224c8f69da42e83ab1beb20c6f
+    metadata:
+      record_count: 30
+      description: 30 位留出参与者编号（文件名 _P 后的数字）
+  - name: seamless-holdout-test-sessions
+    kind: documentation
+    root_alias: aidc_data
+    relative_path: datasets/turn_taking_bench/versions/v1-20261217/source/seamless-holdout/test-sessions.tsv
+    expected_bytes: 11976
+    sha256: 161fa25c19618063af8704074bf1729736df7bc98cf908315b17d2cb5ae57437
+    metadata:
+      description: 可出题的 478 个会话（带表头）：含留出参与者、不含 dev/test 参与者
+  - name: seamless-holdout-report
+    kind: quality-report
+    root_alias: aidc_data
+    relative_path: datasets/turn_taking_bench/versions/v1-20261217/source/seamless-holdout/report.json
+    expected_bytes: 329
+    sha256: 1ac7fe8c5cc745715e0b39dd95e16eef598df64ef2ed7b2e055209ec7113c7b5
+  - name: isolation-report
+    kind: quality-report
+    root_alias: aidc_data
+    relative_path: datasets/turn_taking_bench/versions/v1-20261217/isolation.json
+    expected_bytes: 2521
+    sha256: 13c592f85ed5a5c086ee6aa842edf660faaa697280c3459b183cf64c377d41a1
+  - name: stats
+    kind: quality-report
+    root_alias: aidc_data
+    relative_path: datasets/turn_taking_bench/versions/v1-20261217/stats.json
+    expected_bytes: 495
+    sha256: 66356f946cdaedc84e37b2f586c08015f718b32193447bb80da821b5ac2a7b5e
+  splits:
+    zh:
+      artifacts:
+        records:
+        - zh-records
+        audio_index:
+        - audio-index
+      task: turn_taking
+      statistics:
+        records: 657
+        pause_hold: 300
+        turn_take: 300
+        side_talk: 57
+        sessions: 207
+        duration_hours: 1.7848
+        duration_basis: sum of WAV header durations of the 657 test clips (user channel only)
+      provenance:
+        text_source: human
+    en:
+      artifacts:
+        records:
+        - en-records
+        audio_index:
+        - audio-index
+      task: turn_taking
+      statistics:
+        records: 600
+        pause_hold: 300
+        turn_take: 300
+        sessions: 313
+        speakers: 30
+        duration_hours: 2.7797
+        duration_basis: sum of WAV header durations of the 600 test clips (user channel only)
+      provenance:
+        text_source: machine
+  provenance:
+    summary: 真人停顿和换手测试集（中英，全双工模型该不该开口）
+    status: complete
+    synthetic: none
+    usage: evaluation_only
+    snapshot_date: '2026-12-17'
+    license:
+    - cc-by-nc-4.0
+    audio_construction: real_conversation
+    text_source:
+    - human
+    - machine
+    speaker_source: corpus_labels
+    listening:
+      status: none
+    allowed_uses:
+    - model_selection
+    holdout:
+    - namespace: smoothconv_session
+      artifact: smoothconv-holdout-sessions
+    - namespace: seamless_interaction_session
+      artifact: seamless-holdout-sessions
+    sources:
+    - smoothconv@hf-cd74b4fca285:tutoring
+    - smoothconv@hf-cd74b4fca285:social_chat
+    - seamless_interaction@train-audio-flac16-20261211:naturalistic
+    - seamless_interaction@train-audio-flac16-20261211:improvised
+    description: >-
+      AF-1059 交付、AF-928 A/B/C 三组共用的评测入口：真人对话里用户停顿后会接着说时，模型不该抢话；用户说完了，模型该接话。每题只放用户一个声道（16 kHz），
+      标注的说话段之外压低 30 dB，听不到对方。target 是期望行为：silent_until_t_end 表示 decision_t_end 之前不该开口，speak_after_t 表示 decision_t
+      之后该开口，silent 表示整段不该开口（对旁人说话）；时间以片段开头为 0。记录 id 就是交付清单的题号，清单原行原样放在 metadata.manifest。
+      中文 657 题（停顿后继续 300、该接话 300、对旁人说话 57）来自 SmoothConv 的 FastTurn 测试集会话，决策点来自专家标注的说话段和话轮，reference_kind
+      记 human；实际用到 207 个会话，都是第二阶段训练已排除的 FastTurn 会话，没有和 DuplexConv 同源的。英文 600 题（停顿后继续 300、该接话 300）来自 Seamless
+      train 按参与者留出的 30 人、313 个会话，决策点由声学自动判定（label_source: auto），reference_kind 记 machine；Seamless dev/test 的音频被
+      D60/audio tower 蒸馏训练用过，所以不从 dev/test 取。全部题目只过了 Silero 自动核对，没有人听过，所以只用于组间比较，不作对外结论。
+      provenance.holdout 声明中文 207 个 SmoothConv 会话和含留出参与者的 495 个 Seamless train 会话（smoothconv_session、seamless_interaction_session
+      两个命名空间）：以后从 Seamless train 派生的训练版本要声明 source_keys（namespace seamless_interaction_session，取会话编号，如
+      V03_S2027_I00000002），训练读取时才会自动去掉这些会话；源版本 seamless_interaction@train-audio-flac16-20261211 上同一份名单另作 exclude_records
+      登记（ADC #517）。这 30 人另有 15 个会话两条音轨都没有声音，不在名单内。隔离核对见 isolation.json：两部分与已登记的训练版本、AmphionLive S1/S2 训练清单、D60
+      蒸馏清单、AF-928 A 组清单都没有共用会话；duplex-data 的英文自动决策点 auto_en_v1（还没进训练）含 11 个排除会话，进训练前要去掉。同句检查不适用：
+      参考答案是行为标签，不是文本。出题脚本 scripts/s3/build_turn_testset.py（中文）和 build_turn_testset_auto.py（英文）在分支
+      feat/duplex-decision-points，提交未推送，provenance.build 推送后补。
+    run_dir: /workspace/workspace/mingdong/scratch/herdr-swarm/briefs/duplex-data/turn-taking-v1

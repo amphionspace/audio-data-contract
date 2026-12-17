@@ -5376,6 +5376,18 @@ TSE 评测集：5 类声学环境，合成部分带干净目标
 - `tts_crosslingual_enroll@v2-20261110`：aishellmix 与 librimix train_1spk 各 1000 个训练目标说话人，以其一段 4–12 秒的真实注册片段为音色， 用 Qwen3-TTS-12Hz-1.7B-Base 上下文克隆（--voice icl：同时给出该片段的转写，即以它为混合段的 train_1spk 记录的标注）。 每人合成 2 句另一种语言、2 句本语言，用作 TS-ASR 训练时的注册音频。目标在场与缺席都用这些音频，两种语言都有，所以"合成"本身不会成为线索。 句子取自同一来源其他记录的标注，每句只用一次。 起因：ts_asr_crosslingual 上，注册语言与混合段不同时，真人漏识 18–39%。 质检：每条合成音频与音色来源片段算 ECAPA 余弦，保留 ≥ 0.5 的。 门槛高于不同说话人之间余弦的 p99（0.471，均值 0.111）；真人跨语言余弦均值 0.673。 7,879 条中保留 7,552 条 / 10.9 h，覆盖 1,995 个说话人。各类余弦均值：英文说话人说中文 0.674、中文说话人说英文 0.655、本语言 0.705 / 0.773。 没有做听审，也没有核对合成文本（注册音频的内容不进训练答案）。 取代 v1-20261110（x-vector 克隆，跨语言音色弱）。2026-11-09 生成，2026-11-28 登记转正。 音频与表格原样登记，路径相对版本目录。脚本 scripts/ts_benchmark/tts_training_enrollments.py（PR #186，--voice icl 为默认）
 - 已并入的旧版本：`tts_crosslingual_enroll@v1-20261110`（COS：`amphion-audio-backup-1373259071:audio-data-contract/datasets/tts_crosslingual_enroll/`）
 
+### turn_taking_bench
+
+真人停顿和换手测试集（中英，全双工模型该不该开口）
+
+语言：en、zh · 任务：turn_taking
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [turn_taking_bench@v1-20261217](../../catalog/turn_taking_bench.yaml#L1) | 4.6 | 已登记 | 没有 |
+
+- `turn_taking_bench@v1-20261217`：AF-1059 交付、AF-928 A/B/C 三组共用的评测入口：真人对话里用户停顿后会接着说时，模型不该抢话；用户说完了，模型该接话。每题只放用户一个声道（16 kHz）， 标注的说话段之外压低 30 dB，听不到对方。target 是期望行为：silent_until_t_end 表示 decision_t_end 之前不该开口，speak_after_t 表示 decision_t 之后该开口，silent 表示整段不该开口（对旁人说话）；时间以片段开头为 0。记录 id 就是交付清单的题号，清单原行原样放在 metadata.manifest。 中文 657 题（停顿后继续 300、该接话 300、对旁人说话 57）来自 SmoothConv 的 FastTurn 测试集会话，决策点来自专家标注的说话段和话轮，reference_kind 记 human；实际用到 207 个会话，都是第二阶段训练已排除的 FastTurn 会话，没有和 DuplexConv 同源的。英文 600 题（停顿后继续 300、该接话 300）来自 Seamless train 按参与者留出的 30 人、313 个会话，决策点由声学自动判定（label_source: auto），reference_kind 记 machine；Seamless dev/test 的音频被 D60/audio tower 蒸馏训练用过，所以不从 dev/test 取。全部题目只过了 Silero 自动核对，没有人听过，所以只用于组间比较，不作对外结论。 provenance.holdout 声明中文 207 个 SmoothConv 会话和含留出参与者的 495 个 Seamless train 会话（smoothconv_session、seamless_interaction_session 两个命名空间）：以后从 Seamless train 派生的训练版本要声明 source_keys（namespace seamless_interaction_session，取会话编号，如 V03_S2027_I00000002），训练读取时才会自动去掉这些会话；源版本 seamless_interaction@train-audio-flac16-20261211 上同一份名单另作 exclude_records 登记（ADC #517）。这 30 人另有 15 个会话两条音轨都没有声音，不在名单内。隔离核对见 isolation.json：两部分与已登记的训练版本、AmphionLive S1/S2 训练清单、D60 蒸馏清单、AF-928 A 组清单都没有共用会话；duplex-data 的英文自动决策点 auto_en_v1（还没进训练）含 11 个排除会话，进训练前要去掉。同句检查不适用： 参考答案是行为标签，不是文本。出题脚本 scripts/s3/build_turn_testset.py（中文）和 build_turn_testset_auto.py（英文）在分支 feat/duplex-decision-points，提交未推送，provenance.build 推送后补
+
 ### verifier_calibration
 
 核对模型校准集：已知答案的样本，测核对方判不判得准
