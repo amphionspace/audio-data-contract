@@ -1423,6 +1423,7 @@
         train_text_overlap: 11
       provenance:
         description: Common Voice es 测试集（众包朗读、多口音），沿用已有西语热词标注，按 sha256(id) 取前 N 条正例
+        speaker_source: corpus_labels
     fleurs_es:
       artifacts:
         records:
@@ -1445,6 +1446,7 @@
         train_text_overlap: 0
       provenance:
         description: FLEURS es 测试集（朗读维基句子，同一句话有多个说话人），沿用已有西语热词标注，全部正例
+        speaker_source: none
     mls_es:
       artifacts:
         records:
@@ -1467,7 +1469,16 @@
         train_text_overlap: 6
       provenance:
         description: MLS es 测试集（LibriVox 有声书，原标注全小写无标点），沿用已有西语热词标注，全部正例
+        speaker_source: corpus_labels
   provenance:
+    # 来源声明：各公开测试集的真人录音原样整句使用，不拼接、不加噪。参考文本是父版本原句，但记录没写 labels.reference_kind，按规则只能写 unknown。
+    # 说话人 CV、MLS 用语料标注，FLEURS 没有（按 split 写）。没人听审；热词是 Qwen3.8-27B 抽取 + 复核、未经人工核对，
+    # 所以只写选模，不写对外评测。
+    audio_construction: real_recording
+    text_source: unknown
+    speaker_source: [corpus_labels, none]
+    listening: {status: none}
+    allowed_uses: [model_selection]
     build:
       repo: https://github.com/amphionspace/audio-data-contract
       commit: e3aeb30eea2fd4b19f1326439f502a26c9880c5b
@@ -1709,6 +1720,7 @@
         train_text_overlap: 37
       provenance:
         description: Common Voice 24.0 ar 测试集（众包朗读，句子以标准阿拉伯语为主，部分带元音符号），阿拉伯语热词标注（Qwen3.8-27B 抽取 + 复核），按 sha256(id) 取前 N 条正例
+        speaker_source: corpus_labels
     fleurs_ar:
       artifacts:
         records:
@@ -1731,6 +1743,7 @@
         train_text_overlap: 0
       provenance:
         description: FLEURS ar_eg 测试集（朗读维基句子，同一句话有多个说话人），阿拉伯语热词标注，全部正例
+        speaker_source: none
     mgb2_ar:
       artifacts:
         records:
@@ -1753,7 +1766,16 @@
         train_text_overlap: 6
       provenance:
         description: MGB-2 测试集（半岛电视台节目分段，以标准阿拉伯语为主、夹杂方言，真实广播），阿拉伯语热词标注，全部正例
+        speaker_source: none
   provenance:
+    # 来源声明：各公开测试集的真人录音原样整句使用，不拼接、不加噪。参考文本是父版本原句，但记录没写 labels.reference_kind，按规则只能写 unknown。
+    # 说话人 CV 用语料标注，FLEURS、MGB-2 没有（按 split 写）。没人听审；热词是 Qwen3.8-27B 抽取 + 复核、未经人工核对，
+    # 所以只写选模，不写对外评测。
+    audio_construction: real_recording
+    text_source: unknown
+    speaker_source: [corpus_labels, none]
+    listening: {status: none}
+    allowed_uses: [model_selection]
     status: complete
     synthetic: none
     usage: evaluation_only
@@ -1840,6 +1862,7 @@
         train_text_overlap: 10
       provenance:
         description: Common Voice 24.0 ru 测试集（众包朗读），俄语热词标注（Qwen3.8-27B 抽取 + 复核），按 sha256(id) 取前 N 条正例
+        speaker_source: corpus_labels
     fleurs_ru:
       artifacts:
         records:
@@ -1862,6 +1885,7 @@
         train_text_overlap: 0
       provenance:
         description: FLEURS ru 测试集（朗读维基句子，同一句话有多个说话人），俄语热词标注，全部正例
+        speaker_source: none
     golos_ru:
       artifacts:
         records:
@@ -1884,7 +1908,16 @@
         train_text_overlap: 0
       provenance:
         description: Golos crowd 测试集（众包用户在手机上念语音助手指令，转写小写无标点），俄语热词标注，按 sha256(id) 取前 N 条正例
+        speaker_source: none
   provenance:
+    # 来源声明：各公开测试集的真人录音原样整句使用，不拼接、不加噪。参考文本是父版本原句，但记录没写 labels.reference_kind，按规则只能写 unknown。
+    # 说话人 CV 用语料标注，FLEURS、Golos 没有（按 split 写）。没人听审；热词是 Qwen3.8-27B 抽取 + 复核、未经人工核对，
+    # 所以只写选模，不写对外评测。
+    audio_construction: real_recording
+    text_source: unknown
+    speaker_source: [corpus_labels, none]
+    listening: {status: none}
+    allowed_uses: [model_selection]
     superseded_by: hotword_bench@ru-v2-20261211
     status: complete
     synthetic: none
@@ -1973,6 +2006,7 @@
         train_text_overlap: 4
       provenance:
         description: Common Voice 24.0 ja 测试集（众包朗读），日语热词标注（Qwen3.8-27B 抽取 + 复核），按 sha256(id) 取前 N 条正例
+        speaker_source: corpus_labels
     fleurs_ja:
       artifacts:
         records:
@@ -1995,6 +2029,7 @@
         train_text_overlap: 0
       provenance:
         description: FLEURS ja 测试集（朗读维基句子，同一句话有多个说话人），日语热词标注，全部正例
+        speaker_source: none
     gsb_ja:
       artifacts:
         records:
@@ -2017,7 +2052,16 @@
         train_text_overlap: 0
       provenance:
         description: GigaSpeechBench JPN 测试集（真实视频与播客，人工转写）按 sha256(id) 抽 8,000 段标注，按 sha256(id) 取前 N 条正例
+        speaker_source: unknown
   provenance:
+    # 来源声明：各公开测试集的真人录音原样整句使用（GigaSpeechBench 按发布方分段时间切句），不拼接、不加噪。参考文本是父版本原句，但记录没写 labels.reference_kind，
+    # 按规则只能写 unknown。说话人 CV、GigaSpeechBench 用语料标注，FLEURS 没有（按 split 写）。没人听审；
+    # 热词是 Qwen3.8-27B 抽取 + 复核、未经人工核对，所以只写选模，不写对外评测。
+    audio_construction: real_recording
+    text_source: unknown
+    speaker_source: [corpus_labels, none, unknown]
+    listening: {status: none}
+    allowed_uses: [model_selection]
     superseded_by: hotword_bench@ja-v2-20261211
     status: complete
     synthetic: none
@@ -2113,6 +2157,7 @@
         train_text_overlap: 0
       provenance:
         description: Common Voice 24.0 ko 测试集（众包朗读），韩语热词标注（Qwen3.8-27B 抽取 + 复核），全部正例
+        speaker_source: corpus_labels
     fleurs_ko:
       artifacts:
         records:
@@ -2135,6 +2180,7 @@
         train_text_overlap: 0
       provenance:
         description: FLEURS ko 测试集（朗读维基句子，同一句话有多个说话人），韩语热词标注，全部正例
+        speaker_source: none
     gsb_ko:
       artifacts:
         records:
@@ -2157,6 +2203,7 @@
         train_text_overlap: 0
       provenance:
         description: GigaSpeechBench KOR 测试集（真实视频与播客，人工转写）按 sha256(id) 抽 8,000 段标注，按 sha256(id) 取前 N 条正例
+        speaker_source: unknown
     zeroth_ko:
       artifacts:
         records:
@@ -2179,7 +2226,16 @@
         train_text_overlap: 0
       provenance:
         description: Zeroth-Korean 测试集（安静环境朗读新闻句子，10 人），韩语热词标注，全部正例
+        speaker_source: corpus_labels
   provenance:
+    # 来源声明：各公开测试集的真人录音原样整句使用（GigaSpeechBench 按发布方分段时间切句），不拼接、不加噪。参考文本是父版本原句，但记录没写 labels.reference_kind，
+    # 按规则只能写 unknown。说话人 CV、Zeroth、GigaSpeechBench 用语料标注，FLEURS 没有（按 split 写）。
+    # 没人听审；热词是 Qwen3.8-27B 抽取 + 复核、未经人工核对，所以只写选模，不写对外评测。
+    audio_construction: real_recording
+    text_source: unknown
+    speaker_source: [corpus_labels, none, unknown]
+    listening: {status: none}
+    allowed_uses: [model_selection]
     status: complete
     synthetic: none
     usage: evaluation_only
@@ -2268,6 +2324,7 @@
         train_text_overlap: 0
       provenance:
         description: Common Voice 17.0 id 测试集（众包朗读），印尼语热词标注（Qwen3.8-27B 抽取 + 复核），按 sha256(id) 取前 N 条正例
+        speaker_source: corpus_labels
     fleurs_id:
       artifacts:
         records:
@@ -2290,6 +2347,7 @@
         train_text_overlap: 0
       provenance:
         description: FLEURS id 测试集（朗读维基句子，同一句话有多个说话人），印尼语热词标注，全部正例
+        speaker_source: none
     gsb_id:
       artifacts:
         records:
@@ -2312,7 +2370,16 @@
         train_text_overlap: 0
       provenance:
         description: GigaSpeechBench IDN 测试集（真实视频与播客，人工转写）按 sha256(id) 抽 8,000 段标注，按 sha256(id) 取前 N 条正例
+        speaker_source: unknown
   provenance:
+    # 来源声明：各公开测试集的真人录音原样整句使用（GigaSpeechBench 按发布方分段时间切句），不拼接、不加噪。参考文本是父版本原句，但记录没写 labels.reference_kind，
+    # 按规则只能写 unknown。说话人 CV、GigaSpeechBench 用语料标注，FLEURS 没有（按 split 写）。没人听审；
+    # 热词是 Qwen3.8-27B 抽取 + 复核、未经人工核对，所以只写选模，不写对外评测。
+    audio_construction: real_recording
+    text_source: unknown
+    speaker_source: [corpus_labels, none, unknown]
+    listening: {status: none}
+    allowed_uses: [model_selection]
     superseded_by: hotword_bench@id-v2-20261211
     status: complete
     synthetic: none
@@ -2399,6 +2466,7 @@
         train_text_overlap: 0
       provenance:
         description: Common Voice 17.0 th 测试集（众包朗读），泰语热词标注（Qwen3.8-27B 抽取 + 复核），按 sha256(id) 取前 N 条正例
+        speaker_source: corpus_labels
     fleurs_th:
       artifacts:
         records:
@@ -2421,6 +2489,7 @@
         train_text_overlap: 0
       provenance:
         description: FLEURS th 测试集（朗读维基句子，同一句话有多个说话人），泰语热词标注，全部正例
+        speaker_source: none
     gsb_th:
       artifacts:
         records:
@@ -2443,7 +2512,16 @@
         train_text_overlap: 0
       provenance:
         description: GigaSpeechBench THA 测试集（真实视频与播客，人工转写）按 sha256(id) 抽 8,000 段标注，按 sha256(id) 取前 N 条正例
+        speaker_source: unknown
   provenance:
+    # 来源声明：各公开测试集的真人录音原样整句使用（GigaSpeechBench 按发布方分段时间切句），不拼接、不加噪。参考文本是父版本原句，但记录没写 labels.reference_kind，
+    # 按规则只能写 unknown。说话人 CV、GigaSpeechBench 用语料标注，FLEURS 没有（按 split 写）。没人听审；
+    # 热词是 Qwen3.8-27B 抽取 + 复核、未经人工核对，所以只写选模，不写对外评测。
+    audio_construction: real_recording
+    text_source: unknown
+    speaker_source: [corpus_labels, none, unknown]
+    listening: {status: none}
+    allowed_uses: [model_selection]
     status: complete
     synthetic: none
     usage: evaluation_only
@@ -2536,6 +2614,7 @@
         train_text_overlap: 4
       provenance:
         description: Common Voice 24.0 ja 测试集（众包朗读），日语热词标注（Qwen3.8-27B 抽取 + 复核），按 sha256(id) 取前 N 条正例；ja-v2-20261211 去掉 98 条（no_speech 49、no_speech,text_missing 18、text_mismatch 5、text_missing 26）
+        speaker_source: corpus_labels
     fleurs_ja:
       artifacts:
         records:
@@ -2558,6 +2637,7 @@
         train_text_overlap: 0
       provenance:
         description: FLEURS ja 测试集（朗读维基句子，同一句话有多个说话人），日语热词标注，全部正例
+        speaker_source: none
     gsb_ja:
       artifacts:
         records:
@@ -2580,7 +2660,16 @@
         train_text_overlap: 0
       provenance:
         description: GigaSpeechBench JPN 测试集（真实视频与播客，人工转写）按 sha256(id) 抽 8,000 段标注，按 sha256(id) 取前 N 条正例
+        speaker_source: unknown
   provenance:
+    # 来源声明：各公开测试集的真人录音原样整句使用（GigaSpeechBench 按发布方分段时间切句），不拼接、不加噪；v2 只比 v1 少几条有问题的记录，
+    # 音频和文本不变。参考文本是父版本原句，但记录没写 labels.reference_kind，按规则只能写 unknown。说话人 CV、GigaSpeechBench 用语料标注，
+    # FLEURS 没有（按 split 写）。没人听审；热词是 Qwen3.8-27B 抽取 + 复核、未经人工核对，所以只写选模，不写对外评测。
+    audio_construction: real_recording
+    text_source: unknown
+    speaker_source: [corpus_labels, none, unknown]
+    listening: {status: none}
+    allowed_uses: [model_selection]
     status: complete
     synthetic: none
     usage: evaluation_only
@@ -2669,6 +2758,7 @@
         train_text_overlap: 10
       provenance:
         description: Common Voice 24.0 ru 测试集（众包朗读），俄语热词标注（Qwen3.8-27B 抽取 + 复核），按 sha256(id) 取前 N 条正例；ru-v2-20261211 去掉 2 条（text_missing 2）
+        speaker_source: corpus_labels
     fleurs_ru:
       artifacts:
         records:
@@ -2691,6 +2781,7 @@
         train_text_overlap: 0
       provenance:
         description: FLEURS ru 测试集（朗读维基句子，同一句话有多个说话人），俄语热词标注，全部正例
+        speaker_source: none
     golos_ru:
       artifacts:
         records:
@@ -2713,7 +2804,16 @@
         train_text_overlap: 0
       provenance:
         description: Golos crowd 测试集（众包用户在手机上念语音助手指令，转写小写无标点），俄语热词标注，按 sha256(id) 取前 N 条正例；ru-v2-20261211 去掉 2 条（dup_audio_in_split 1、no_speech 1）
+        speaker_source: none
   provenance:
+    # 来源声明：各公开测试集的真人录音原样整句使用，不拼接、不加噪；v2 只比 v1 少几条有问题的记录，音频和文本不变。参考文本是父版本原句，但记录没写 labels.reference_kind，
+    # 按规则只能写 unknown。说话人 CV 用语料标注，FLEURS、Golos 没有（按 split 写）。没人听审；热词是 Qwen3.8-27B 抽取 + 复核、
+    # 未经人工核对，所以只写选模，不写对外评测。
+    audio_construction: real_recording
+    text_source: unknown
+    speaker_source: [corpus_labels, none]
+    listening: {status: none}
+    allowed_uses: [model_selection]
     status: complete
     synthetic: none
     usage: evaluation_only
@@ -2802,6 +2902,7 @@
         train_text_overlap: 0
       provenance:
         description: Common Voice 17.0 id 测试集（众包朗读），印尼语热词标注（Qwen3.8-27B 抽取 + 复核），按 sha256(id) 取前 N 条正例
+        speaker_source: corpus_labels
     fleurs_id:
       artifacts:
         records:
@@ -2824,6 +2925,7 @@
         train_text_overlap: 0
       provenance:
         description: FLEURS id 测试集（朗读维基句子，同一句话有多个说话人），印尼语热词标注，全部正例
+        speaker_source: none
     gsb_id:
       artifacts:
         records:
@@ -2846,7 +2948,16 @@
         train_text_overlap: 0
       provenance:
         description: GigaSpeechBench IDN 测试集（真实视频与播客，人工转写）按 sha256(id) 抽 8,000 段标注，按 sha256(id) 取前 N 条正例；id-v2-20261211 去掉 1 条（text_missing 1）
+        speaker_source: unknown
   provenance:
+    # 来源声明：各公开测试集的真人录音原样整句使用（GigaSpeechBench 按发布方分段时间切句），不拼接、不加噪；v2 只比 v1 少几条有问题的记录，
+    # 音频和文本不变。参考文本是父版本原句，但记录没写 labels.reference_kind，按规则只能写 unknown。说话人 CV、GigaSpeechBench 用语料标注，
+    # FLEURS 没有（按 split 写）。没人听审；热词是 Qwen3.8-27B 抽取 + 复核、未经人工核对，所以只写选模，不写对外评测。
+    audio_construction: real_recording
+    text_source: unknown
+    speaker_source: [corpus_labels, none, unknown]
+    listening: {status: none}
+    allowed_uses: [model_selection]
     status: complete
     synthetic: none
     usage: evaluation_only

@@ -1,6 +1,6 @@
 # 2026 年 12 月 17 日真人语音来源
 
-AF-433 第 10 轮收集的原始来源按 `roots.json` 解析根目录，只读各划分声明的 `source`，显式应用 `exclude_records`。各版 `versions/<版本>/download_state/verified.jsonl` 保存逐个文件的上游校验值。Madd 使用 QML-1.0，原文见该版 `LICENSE` 和 `NOTICE`。澳英通话、阿语整章朗读和英语模拟面试的发布方未写明许可。
+AF-433 第 10 轮收集的原始来源按 `roots.json` 解析根目录，只读各划分声明的 `source`，显式应用 `exclude_records`。各版 `versions/<版本>/download_state/verified.jsonl` 保存逐个文件的上游校验值。Madd 使用 QML-1.0，原文见该版 `LICENSE` 和 `NOTICE`。澳英通话、阿语整章朗读和英语模拟面试的发布方未写明许可。Warsh 朗读的发布方不给音频许可，`LICENSE.md` 转述了两个来源站的条款。
 
 | 数据集和版本 | 内容 | 读取方法 |
 |---|---|---|
@@ -37,6 +37,17 @@ Madd 的[生成代码](https://github.com/omar2004khaled/quran-muaalem/blob/74a3
 - PyAV 19.0.1 逐条完整解码，317,571 条共 1,570.3397 小时。失败的 465 条中，4 条已因同句排除，另排除 461 条。
 - 比较原始 MP3 的 SHA256，按分片名和行号顺序保留首次出现的录音，另排除 75 条。与同句命中项字节相同的音频也不得保留。
 
+## Warsh 阿语朗读片段
+
+[`warsh_recitations@hf-6b71aedbad1e`](https://huggingface.co/datasets/TalqinApp/warsh-recitations/tree/6b71aedbad1ec53cd0338e097bb8a1e795326c24) 是 Warsh 读法（北非常用）的整章朗读，按停顿切成片段，不另切音频文件。只下载了 `train` 划分 59 位朗读者的 `audio/` 整章 FLAC（16 kHz 单声道）、`clips/train.jsonl.gz` 和说明文件，共 6,405 个文件、128.7 GB。`clips/train.jsonl.gz` 有 585,180 个片段，合计 1,511.0288 小时。
+
+读取时按 `id` 跳过 `versions/hf-6b71aedbad1e/isolation/clip-verse-exclude.txt` 的 50,211 个片段和 `clip-missing-audio.txt` 的 2,381 个片段（合并 52,417 个）。之后按 `file` 打开整章 FLAC，取 `start` 至 `end` 秒，共 532,763 条、1,375.1444 小时。
+
+- `first_word`、`last_word` 写成 `章:节:词`，`basmala:n` 表示 basmala 的第 n 个词。有 55 处写成区间，如 `72:16:1-72:16:2`，表示两个词连读。
+- 片段的词位置是语音模型对 Warsh 标准文本（King Fahd Complex）的匹配结果，`phonemes` 由文本生成，都不是听写。训练文字须交 AF-151 补标。
+- 发布方把 10 个有缺节、错位的整章文件移到了 `audio_with_mistakes/`，但片段仍留在列表里。其中 7 个属于训练朗读者，没有下载，引用它们的 2,381 个片段（6.8558 小时）列入 `clip-missing-audio.txt`。`audio/` 里仍有较小的问题，发布方只人工检查了一部分朗读者，见上游 README 的 “Known problems”。
+- 许可：37 位朗读者只来自 midad.com，条款是个人非商用并注明来源；另 22 位来自 midad.com 或 mp3quran.net，mp3quran.net 允许任何人使用。
+
 ## 古兰经评测隔离
 
 古兰经数据自带的文字多为原写法（如 العلمين），评测参考是现代写法（如 العالمين），按自带文字做同句检查会漏排。12 月 17 日改用 Tanzil 1.1 的 Hafs 现代写法（`quran-simple`），去掉拼在每章第 1 节前的 basmala，按阿语 ar-v1 规整，再按 ADC 同句规则与 amphion-eval 全部 2,925 个评测条目的 15,555 句阿语参考比对。跨节包含也算重合。
@@ -45,4 +56,5 @@ Madd 的[生成代码](https://github.com/omar2004khaled/quran-muaalem/blob/74a3
 - 再查反方向：26 节整节经文（或连续 2 至 3 节合起来，至少 6 词）包含在更长的评测句里，如评测句为 basmala 加 21:1，补标给第 1 节带上 basmala 后会整句相同；另有 17:81 统一 hamza、ى、ة 写法后重合。另有 9 节第 1 节前念 basmala 后与评测句整句相同或包含在评测句内：12:1、53:1、74:1、75:1、91:1、96:1、114:1 与 Common Voice 阿语测试句整句相同，26:1、28:1（断字母 طسم）在目标说话人评测的一条拼接参考里。录音可能在第 1 节前念 basmala，补标版本也会给第 1 节带上，故一并排除。其中 12:1、26:1、28:1 是断字母节，补标版本直接丢掉，这 3 节只按录音可能带 basmala 排除。basmala 这一类不设 6 词门槛：26:1、28:1 加 basmala 只有 5 个词，包含在 7 个词的拼接参考里，属于从严。合计 619 节。这一步对照 amphion-eval `0216ad0` 的 4,282 个评测条目，原 583 节全部复现。
 - 逐节结果和脚本在 AIDC `/workspace/workspace/mingdong/data/amphiondata/af433-r10-relabel/eval-overlap/verses.jsonl`、`summary.json` 和 `scripts/verse_eval_overlap.py`；反方向补查的脚本、参考和结果在 `/workspace/data/staging/open-speech-20261113/scan-r10/verse-reverse/`（`reverse_check.py`、`basmala_check.py`、`extra-verses.jsonl`、`basmala-verses.tsv`、`lists/excluded-verses.tsv`）。两次都有 39 个评测条目无法读取，均为中文、英文集，结论只覆盖可读参考。
 - Quran Audio 的 51 个朗读者都有全部 6,236 节，按章:节排除这 619 节的全部录音。Madd 按片段的 `sura_idx`、`start_aya_idx` 至 `end_aya_idx` 判断。原名单保留不动，新名单另列，两份须同时应用。
+- Warsh 本按 Madani 末次计数，共 6,214 节，和 Hafs 的 Kufan 计数（6,236 节）对不上，要先换算。每章按片段边界取每节词数，用动态规划把 1 至 3 节一组和 Kufan 节对齐：6,025 节一对一，57 组两节对一节，72 组一节对两节，3 组一节对三节。法蒂哈章（Warsh 不给开头的 basmala 编号，把 Kufan 第 7 节拆成两节）和黄牛章开头（Warsh 不把 الم 单独算节）这两处已知分歧，对齐结果都正确。随机抽查 6 处节号有偏移的经节，音素和换算后的经文逐词相同。片段所跨任一 Warsh 节对应到 619 节内即排除。只念 basmala 的片段不对应经节，评测参考里没有单独的 basmala，所以保留。脚本和对照表在 `/workspace/data/staging/open-speech-20261113/scan-r10/warsh-verse/`（`align_clips.py`、`aligned/groups.tsv`）。
 - 之后的古兰经来源一律按章:节做这项检查，不以自带文字为唯一依据。训练文字以 AF-151 补标版本为准。

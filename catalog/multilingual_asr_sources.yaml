@@ -318,7 +318,15 @@
         count: 428
         duration_hours: 1.3015
         duration_basis: sum of TSV num_samples / 16000; pinned upstream file hashes verified
+      provenance:
+        allowed_uses: [model_selection, external_evaluation]
   provenance:
+    # 来源声明：FLEURS ar_eg 官方 test（母语者朗读 FLoRes 维基句子，文本是所读原句）；FLEURS 不给说话人编号；本方没人听审。
+    # 公开测试集，可选模和对外评测。
+    audio_construction: real_recording
+    text_source: human
+    speaker_source: none
+    listening: {status: none}
     locale: ar_eg
     dataset_family: fleurs_ar
     description: Google FLEURS 的 ar_eg 子集（音频归档和 TSV 转写），只下载了 test，与 fleurs_pt 同一修订。
@@ -1620,6 +1628,8 @@
         speakers: 31
         duration_hours: 3.8625
         duration_basis: sum of clip_durations.tsv for the split TSV rows; every row has its clip in the split tar
+      provenance:
+        allowed_uses: [model_selection]
     test:
       artifacts:
         source:
@@ -1635,7 +1645,15 @@
         speakers: 335
         duration_hours: 4.1537
         duration_basis: sum of clip_durations.tsv for the split TSV rows; every row has its clip in the split tar
+      provenance:
+        allowed_uses: [model_selection, external_evaluation]
   provenance:
+    # 来源声明：Common Voice 官方 17.0 dev / test 划分（都取自 validated，至少两人投票确认录音与原句一致），文本是所念原句、
+    # 未改写；说话人是发布方的 client_id；本方没人听审。用途按官方划分：dev 选模，test 选模和对外评测。
+    audio_construction: real_recording
+    text_source: human
+    speaker_source: corpus_labels
+    listening: {status: none}
     summary: Common Voice 17 印尼语朗读
     locale: id
     release: Common Voice 17.0
@@ -2235,6 +2253,8 @@
         count: 2602
         duration_hours: 8.4909
         duration_basis: sum of TSV num_samples / 16000; pinned upstream file hashes verified
+      provenance:
+        allowed_uses: [train]
     dev:
       artifacts:
         source:
@@ -2247,6 +2267,8 @@
         count: 439
         duration_hours: 1.4277
         duration_basis: sum of TSV num_samples / 16000; pinned upstream file hashes verified
+      provenance:
+        allowed_uses: [model_selection]
     test:
       artifacts:
         source:
@@ -2259,7 +2281,15 @@
         count: 1021
         duration_hours: 3.4218
         duration_basis: sum of TSV num_samples / 16000; pinned upstream file hashes verified
+      provenance:
+        allowed_uses: [model_selection, external_evaluation]
   provenance:
+    # 来源声明：FLEURS th_th 官方划分（母语者朗读 FLoRes 维基句子，文本是所读原句）；FLEURS 不给说话人编号；本方没人听审。用途按官方划分：train 可训练，
+    # dev 选模，test 选模和对外评测。
+    audio_construction: real_recording
+    text_source: human
+    speaker_source: none
+    listening: {status: none}
     summary: FLEURS 泰语朗读
     locale: th_th
     dataset_family: fleurs_th
@@ -2361,6 +2391,8 @@
         speakers: 205
         duration_hours: 37.4643
         duration_basis: sum of clip_durations.tsv for the split TSV rows; every row has its clip in the split tar
+      provenance:
+        allowed_uses: [train]
     dev:
       artifacts:
         source:
@@ -2376,6 +2408,8 @@
         speakers: 1754
         duration_hours: 14.3846
         duration_basis: sum of clip_durations.tsv for the split TSV rows; every row has its clip in the split tar
+      provenance:
+        allowed_uses: [model_selection]
     test:
       artifacts:
         source:
@@ -2391,7 +2425,15 @@
         speakers: 4416
         duration_hours: 15.021
         duration_basis: sum of clip_durations.tsv for the split TSV rows; every row has its clip in the split tar
+      provenance:
+        allowed_uses: [model_selection, external_evaluation]
   provenance:
+    # 来源声明：Common Voice 官方 17.0 train / dev / test 划分（都取自 validated，至少两人投票确认录音与原句一致），
+    # 文本是所念原句、未改写；说话人是发布方的 client_id；本方没人听审。用途按官方划分：train 可训练，dev 选模，test 选模和对外评测。
+    audio_construction: real_recording
+    text_source: human
+    speaker_source: corpus_labels
+    listening: {status: none}
     summary: Common Voice 17 泰语朗读
     locale: th
     release: Common Voice 17.0

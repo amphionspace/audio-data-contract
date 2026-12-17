@@ -151,6 +151,14 @@
         provenance:
           notes: 农业、AI 与 IT、艺术、生物、电商、工程、娱乐、金融、人文、法律、医疗、军事 12 个领域，中英文各一组
     provenance:
+      # 来源声明：SpeechColab 发布的测试集，整段录音原样不切分（抽看日语、农业、儿童、口音英语各一条，都是真实视频、播客、讨论里的自然口语，有重叠标记）。
+      # 上游 README 没写转写是否人工完成，从严写 unknown。说话人是发布方在一条录音内的编号，多数配置有，少数没有。本方没人听审。公开测试集，
+      # 可选模和对外评测。
+      audio_construction: real_recording
+      text_source: unknown
+      speaker_source: [unknown, none]
+      listening: {status: none}
+      allowed_uses: [model_selection, external_evaluation]
       summary: 多方言多语种 ASR 评测（GigaSpeechBench）
       source: Hugging Face
       source_id: speechcolab/GigaSpeechBench
