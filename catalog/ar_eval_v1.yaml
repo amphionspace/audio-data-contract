@@ -82,7 +82,16 @@
             fleurs_ar@legacy:validation: 0
             yodas_ar@legacy:all: 251
           note: Arabic training versions must drop these speakers and sentences
+      provenance:
+        allowed_uses: [model_selection, external_evaluation]
   provenance:
+    # 来源声明：Common Voice 官方 dev / test 原样（取自 validated，文本是所念原句、未改写）；说话人是发布方的 client_id；
+    # 本方没人听审。与训练说话人零重叠；test 是公开测试集，可对外评测，dev 只用于选模。
+    audio_construction: real_recording
+    text_source: human
+    speaker_source: corpus_labels
+    listening: {status: none}
+    allowed_uses: [model_selection]
     summary: CV 24.0 阿拉伯语 dev/test
     preparation_status: prepared
     owner: mingdong
@@ -170,7 +179,16 @@
             fleurs_ar@legacy:validation: 0
             yodas_ar@legacy:all: 4
           note: Arabic training versions must drop these speakers and sentences
+      provenance:
+        allowed_uses: [model_selection, external_evaluation]
   provenance:
+    # 来源声明：MGB-2 官方 dev / test 原样（半岛电视台节目真人录音，发布方人工转写）；清单没有说话人字段；本方没人听审。test 是公开测试集，
+    # 可对外评测，dev 只用于选模。
+    audio_construction: real_recording
+    text_source: human
+    speaker_source: none
+    listening: {status: none}
+    allowed_uses: [model_selection]
     summary: MGB-2 半岛电视台广播 dev/test
     preparation_status: prepared
     owner: mingdong
@@ -225,6 +243,13 @@
             yodas_ar@legacy:all: 0
           note: Arabic training versions must drop these speakers and sentences
   provenance:
+    # 来源声明：FLEURS 官方 test 原样（母语者朗读维基句子，文本是所读原句）；FLEURS 没有说话人编号；本方没人听审。公开测试集、与训练零重叠，
+    # 可对外评测。
+    audio_construction: real_recording
+    text_source: human
+    speaker_source: none
+    listening: {status: none}
+    allowed_uses: [model_selection, external_evaluation]
     summary: FLEURS 阿拉伯语 test
     preparation_status: prepared
     owner: mingdong

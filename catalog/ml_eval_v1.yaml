@@ -81,6 +81,8 @@
         speakers: 105
         duration_hours: 51.6797
         duration_basis: decoded frames of every audio cell
+      provenance:
+        allowed_uses: [model_selection]
     test:
       artifacts:
         source:
@@ -92,7 +94,15 @@
         speakers: 10
         duration_hours: 1.1909
         duration_basis: decoded frames of every audio cell
+      provenance:
+        allowed_uses: [model_selection, external_evaluation]
   provenance:
+    # 来源声明：Zeroth-Korean 官方 train / test，安静环境朗读新闻句子的真人录音，文本是所读原句；说话人编号来自发布方；本方没人听审。
+    # 整份留作韩语评测说话人、韩语训练不得使用，所以 train 只写选模；test 是公开测试集，可对外评测。
+    audio_construction: real_recording
+    text_source: human
+    speaker_source: corpus_labels
+    listening: {status: none}
     summary: Zeroth-Korean 韩语朗读（评测留出）
     dataset_family: zeroth_korean
     description: Zeroth-Korean（OpenSLR 40）的 HF parquet 版：train 105 人 22,263 句约 51.6 小时、test 10 人 457 句约 1.2 小时，16 kHz，安静环境朗读新闻句子（train 的 3,000 句由多人重复朗读），每行带 speaker_id。韩语 CV 够 TS 条件的只有 34 人，所以整份留作评测说话人（zeroth_korean@ko-eval-v1-20261203），韩语训练不得使用。
@@ -181,7 +191,16 @@
           sentence_rows:
             common_voice_ru@legacy:train: 74
           note: training versions drop these sentences (ml-train-20261203/eval-text)
+      provenance:
+        allowed_uses: [model_selection, external_evaluation]
   provenance:
+    # 来源声明：Common Voice 官方 dev / test 原样（取自 validated，文本是所念原句、未改写）；说话人是发布方的 client_id；
+    # 本方没人听审。与训练说话人零重叠；test 是公开测试集，可对外评测，dev 只用于选模。
+    audio_construction: real_recording
+    text_source: human
+    speaker_source: corpus_labels
+    listening: {status: none}
+    allowed_uses: [model_selection]
     summary: CV 24.0 俄语 dev/test
     dataset_family: common_voice_ru
     preparation_status: prepared
@@ -235,6 +254,14 @@
             fleurs_ru@legacy:train: 0
           note: training versions drop these sentences (ml-train-20261203/eval-text)
   provenance:
+    # 来源声明：FLEURS 官方 test 原样（母语者朗读维基句子）；文本是 raw transcription 原文，但取自 multilingual_asr_bench@v2-20261110，
+    # 那一版的记录没写 labels.reference_kind，只能跟着写 unknown。FLEURS 没有说话人编号；本方没人听审。公开测试集，
+    # 可对外评测。
+    audio_construction: real_recording
+    text_source: unknown
+    speaker_source: none
+    listening: {status: none}
+    allowed_uses: [model_selection, external_evaluation]
     summary: FLEURS 俄语 test
     dataset_family: fleurs_ru
     preparation_status: prepared
@@ -310,6 +337,13 @@
         duration_hours: 1.408
         duration_basis: sum of supervision durations
   provenance:
+    # 来源声明：Golos 官方 test 原样（crowd 为众包用户手机录音，farfield 为房间里对智能音箱的远场录音）；文本取自 multilingual_asr_bench@v2-20261110，
+    # 那一版的记录没写 labels.reference_kind，只能跟着写 unknown。没有说话人编号；本方没人听审。公开测试集，可对外评测。
+    audio_construction: real_recording
+    text_source: unknown
+    speaker_source: none
+    listening: {status: none}
+    allowed_uses: [model_selection, external_evaluation]
     summary: Golos 俄语 crowd/farfield test
     dataset_family: golos
     preparation_status: prepared
@@ -394,7 +428,16 @@
           sentence_rows:
             common_voice_ja@legacy:train: 58
           note: training versions drop these sentences (ml-train-20261203/eval-text)
+      provenance:
+        allowed_uses: [model_selection, external_evaluation]
   provenance:
+    # 来源声明：Common Voice 官方 dev / test 原样（取自 validated，文本是所念原句、未改写）；说话人是发布方的 client_id；
+    # 本方没人听审。与训练说话人零重叠；test 是公开测试集，可对外评测，dev 只用于选模。
+    audio_construction: real_recording
+    text_source: human
+    speaker_source: corpus_labels
+    listening: {status: none}
+    allowed_uses: [model_selection]
     summary: CV 24.0 日语 dev/test
     dataset_family: common_voice_ja
     preparation_status: prepared
@@ -448,6 +491,14 @@
             fleurs_ja@legacy:train: 0
           note: training versions drop these sentences (ml-train-20261203/eval-text)
   provenance:
+    # 来源声明：FLEURS 官方 test 原样（母语者朗读维基句子）；文本是 raw transcription 原文，但取自 multilingual_asr_bench@v2-20261110，
+    # 那一版的记录没写 labels.reference_kind，只能跟着写 unknown。FLEURS 没有说话人编号；本方没人听审。公开测试集，
+    # 可对外评测。
+    audio_construction: real_recording
+    text_source: unknown
+    speaker_source: none
+    listening: {status: none}
+    allowed_uses: [model_selection, external_evaluation]
     summary: FLEURS 日语 test
     dataset_family: fleurs_ja
     preparation_status: prepared
@@ -497,6 +548,13 @@
         duration_hours: 20.0012
         duration_basis: sum of supervision durations
   provenance:
+    # 来源声明：GigaSpeechBench 低资源语种 test 的长录音原样、按发布方分段时间切句（真实视频与播客）；父版本转写来源未知，跟着写 unknown。
+    # 说话人是发布方在一条录音内的编号；本方没人听审。公开测试集，可对外评测。
+    audio_construction: real_recording
+    text_source: unknown
+    speaker_source: unknown
+    listening: {status: none}
+    allowed_uses: [model_selection, external_evaluation]
     summary: GigaSpeechBench 日语 test
     dataset_family: gigaspeech_bench
     preparation_status: prepared
@@ -581,7 +639,16 @@
           sentence_rows:
             common_voice_id@hf-8262c16bf297:train: 0
           note: training versions drop these sentences (ml-train-20261203/eval-text)
+      provenance:
+        allowed_uses: [model_selection, external_evaluation]
   provenance:
+    # 来源声明：Common Voice 官方 dev / test 原样（取自 validated，文本是所念原句、未改写）；说话人是发布方的 client_id；
+    # 本方没人听审。与训练说话人零重叠；test 是公开测试集，可对外评测，dev 只用于选模。
+    audio_construction: real_recording
+    text_source: human
+    speaker_source: corpus_labels
+    listening: {status: none}
+    allowed_uses: [model_selection]
     summary: CV 17.0 印尼语 dev/test
     dataset_family: common_voice_id
     preparation_status: prepared
@@ -631,6 +698,14 @@
         duration_hours: 2.3654
         duration_basis: sum of supervision durations
   provenance:
+    # 来源声明：FLEURS 官方 test 原样（母语者朗读维基句子）；文本是 raw transcription 原文，但取自 multilingual_asr_bench@v2-20261110，
+    # 那一版的记录没写 labels.reference_kind，只能跟着写 unknown。FLEURS 没有说话人编号；本方没人听审。公开测试集，
+    # 可对外评测。
+    audio_construction: real_recording
+    text_source: unknown
+    speaker_source: none
+    listening: {status: none}
+    allowed_uses: [model_selection, external_evaluation]
     summary: FLEURS 印尼语 test
     dataset_family: fleurs_id
     preparation_status: prepared
@@ -729,6 +804,13 @@
         duration_hours: 21.1764
         duration_basis: sum of supervision durations
   provenance:
+    # 来源声明：GigaSpeechBench 低资源语种 test 的长录音原样、按发布方分段时间切句（真实视频与播客）；父版本转写来源未知，跟着写 unknown。
+    # 说话人是发布方在一条录音内的编号；本方没人听审。公开测试集，可对外评测。
+    audio_construction: real_recording
+    text_source: unknown
+    speaker_source: unknown
+    listening: {status: none}
+    allowed_uses: [model_selection, external_evaluation]
     summary: GigaSpeechBench 印尼语 test
     dataset_family: gigaspeech_bench
     preparation_status: prepared
@@ -813,7 +895,16 @@
           sentence_rows:
             common_voice_th@hf-8262c16bf297:train: 119
           note: training versions drop these sentences (ml-train-20261203/eval-text)
+      provenance:
+        allowed_uses: [model_selection, external_evaluation]
   provenance:
+    # 来源声明：Common Voice 官方 dev / test 原样（取自 validated，文本是所念原句、未改写）；说话人是发布方的 client_id；
+    # 本方没人听审。与训练说话人零重叠；test 是公开测试集，可对外评测，dev 只用于选模。
+    audio_construction: real_recording
+    text_source: human
+    speaker_source: corpus_labels
+    listening: {status: none}
+    allowed_uses: [model_selection]
     summary: CV 17.0 泰语 dev/test
     dataset_family: common_voice_th
     preparation_status: prepared
@@ -867,6 +958,13 @@
             fleurs_th@hf-70bb2e84b976:train: 0
           note: training versions drop these sentences (ml-train-20261203/eval-text)
   provenance:
+    # 来源声明：FLEURS 官方 test 原样（母语者朗读维基句子，文本是所读原句）；FLEURS 没有说话人编号；本方没人听审。公开测试集、与训练零重叠，
+    # 可对外评测。
+    audio_construction: real_recording
+    text_source: human
+    speaker_source: none
+    listening: {status: none}
+    allowed_uses: [model_selection, external_evaluation]
     summary: FLEURS 泰语 test
     dataset_family: fleurs_th
     preparation_status: prepared
@@ -991,6 +1089,13 @@
         duration_hours: 20.8853
         duration_basis: sum of supervision durations
   provenance:
+    # 来源声明：GigaSpeechBench 低资源语种 test 的长录音原样、按发布方分段时间切句（真实视频与播客）；父版本转写来源未知，跟着写 unknown。
+    # 说话人是发布方在一条录音内的编号；本方没人听审。公开测试集，可对外评测。
+    audio_construction: real_recording
+    text_source: unknown
+    speaker_source: unknown
+    listening: {status: none}
+    allowed_uses: [model_selection, external_evaluation]
     summary: GigaSpeechBench 泰语 test
     dataset_family: gigaspeech_bench
     preparation_status: prepared
@@ -1125,7 +1230,16 @@
           sentence_rows:
             common_voice_ko@legacy:train: 0
           note: training versions drop these sentences (ml-train-20261203/eval-text)
+      provenance:
+        allowed_uses: [model_selection, external_evaluation]
   provenance:
+    # 来源声明：Common Voice 官方 dev / test 原样（取自 validated，文本是所念原句、未改写）；说话人是发布方的 client_id；
+    # 本方没人听审。与训练说话人零重叠；test 是公开测试集，可对外评测，dev 只用于选模。
+    audio_construction: real_recording
+    text_source: human
+    speaker_source: corpus_labels
+    listening: {status: none}
+    allowed_uses: [model_selection]
     summary: CV 24.0 韩语 dev/test
     dataset_family: common_voice_ko
     preparation_status: prepared
@@ -1179,6 +1293,14 @@
             fleurs_ko@legacy:train: 0
           note: training versions drop these sentences (ml-train-20261203/eval-text)
   provenance:
+    # 来源声明：FLEURS 官方 test 原样（母语者朗读维基句子）；文本是 raw transcription 原文，但取自 multilingual_asr_bench@v2-20261110，
+    # 那一版的记录没写 labels.reference_kind，只能跟着写 unknown。FLEURS 没有说话人编号；本方没人听审。公开测试集，
+    # 可对外评测。
+    audio_construction: real_recording
+    text_source: unknown
+    speaker_source: none
+    listening: {status: none}
+    allowed_uses: [model_selection, external_evaluation]
     summary: FLEURS 韩语 test
     dataset_family: fleurs_ko
     preparation_status: prepared
@@ -1228,6 +1350,13 @@
         duration_hours: 20.0005
         duration_basis: sum of supervision durations
   provenance:
+    # 来源声明：GigaSpeechBench 低资源语种 test 的长录音原样、按发布方分段时间切句（真实视频与播客）；父版本转写来源未知，跟着写 unknown。
+    # 说话人是发布方在一条录音内的编号；本方没人听审。公开测试集，可对外评测。
+    audio_construction: real_recording
+    text_source: unknown
+    speaker_source: unknown
+    listening: {status: none}
+    allowed_uses: [model_selection, external_evaluation]
     summary: GigaSpeechBench 韩语 test
     dataset_family: gigaspeech_bench
     preparation_status: prepared
@@ -1291,6 +1420,8 @@
         duration_hours: 1.1909
         duration_basis: sum of supervision durations
         speakers: 10
+      provenance:
+        allowed_uses: [model_selection, external_evaluation]
     heldout:
       artifacts:
         recordings:
@@ -1305,6 +1436,13 @@
         duration_basis: sum of supervision durations
         speakers: 105
   provenance:
+    # 来源声明：Zeroth-Korean 官方录音原样（安静环境朗读新闻句子，文本是所读原句）；说话人编号来自发布方；本方没人听审。test 是官方测试集，
+    # 可对外评测；heldout 是官方 train，只作评测说话人，只用于选模。
+    audio_construction: real_recording
+    text_source: human
+    speaker_source: corpus_labels
+    listening: {status: none}
+    allowed_uses: [model_selection]
     summary: Zeroth-Korean 全部说话人（评测留出）
     dataset_family: zeroth_korean
     preparation_status: prepared
