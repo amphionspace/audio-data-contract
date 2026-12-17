@@ -13,27 +13,27 @@
     kind: lhotse-recordings
     root_alias: aidc_data
     relative_path: datasets/quran_audio_ayah/versions/ar-train-v1-20261217/recordings_train.jsonl.gz
-    expected_bytes: 3713951
-    sha256: 43c397efcbf378b91be0e7d20a6ed49b34f445181ca248cee4bc1ac282641139
+    expected_bytes: 3616031
+    sha256: 0736df6c87684fe04650109f5e81b20e5e1ec542683e75974618f02a669a34f0
     metadata:
-      record_count: 251315
+      record_count: 245133
   - name: train_supervisions
     kind: lhotse-supervisions
     root_alias: aidc_data
     relative_path: datasets/quran_audio_ayah/versions/ar-train-v1-20261217/supervisions_train.jsonl.gz
-    expected_bytes: 12683230
-    sha256: 65beddea3de21a0535dc9a83bbd8323ea1447b04457d28f3d2b8a40ef746b297
+    expected_bytes: 12387045
+    sha256: 70649d2cf3480898ba03cbfbeca5d327cf6350426860495e7d0de00fea48c441
     metadata:
-      record_count: 251315
+      record_count: 245133
   - name: train_exclude_records
     kind: record-id-list
     root_alias: aidc_data
     relative_path: datasets/quran_audio_ayah/versions/ar-train-v1-20261217/exclude-records-eval-isolation.txt
-    expected_bytes: 1964727
-    sha256: f507c3fc23ea739459e6b44c8c9ae2904a0b36ebbfde3c5d004211498cadbdd2
+    expected_bytes: 1902315
+    sha256: 2ceff0c708f8219db08ba401cb9e90d91b76296626e3b2abefab753c133a6bea
     metadata:
-      record_count: 28388
-      description: 训练时的 exclude_records 名单（28,388 条 / 104.2699 h）：涉及与评测参考重合的 619 节经文的记录，见 provenance.eval_isolation。ID 写法
+      record_count: 27639
+      description: 训练时的 exclude_records 名单（27,639 条 / 100.9119 h）：涉及与评测参考重合的 619 节经文的记录，见 provenance.eval_isolation。ID 写法
         <dataset>@<version>:train:<supervision id>
   - name: preparation_state
     kind: dataset-state
@@ -49,36 +49,43 @@
         preparation_state:
         - preparation_state
       statistics:
-        records: 251315
-        duration_hours: 923.2801
+        records: 245133
+        duration_hours: 897.3854
         duration_basis: sum of supervision durations (whole verse clips, 0.3-30 s)
-        recordings: 251315
-        speakers: 48
-        excluded_records: 28388
-        excluded_hours: 104.2699
-        duration_hours_after_exclusion: 819.0102
+        recordings: 245133
+        speakers: 47
+        excluded_records: 27639
+        excluded_hours: 100.9119
+        duration_hours_after_exclusion: 796.4735
         source_records: 285971
         source_hours: 1447.0057
+        source_records_note: source_records / source_hours are the parent version after its exclusion lists; this version
+          unpacks all 318,036 parent rows and applies its own rules (619-verse isolation, byte duplicates by file hash; rows
+          the parent could not decode are repaired)
         source_clips_extracted: 266815
         source_clips_hours: 976.947
         source_rows_skipped:
           not_recitation: 6236
           outside_0.3-30s: 44921
+          outside_0.3-30s_hours_estimate: 574.0
           undecodable: 64
         dropped:
           check_failed:
-          - 3596
-          - 9.558
+          - 3569
+          - 9.453
           muqattaat:
-          - 1394
-          - 3.826
-          warsh_reciters:
-          - 10325
-          - 39.414
-          shuba_differing_verses:
-          - 185
-          - 0.869
-        stereo_records: 209453
+          - 1359
+          - 3.716
+          warsh_and_shuba_reciters:
+          - 15591
+          - 61.02
+          copy_under_other_reciter:
+          - 1102
+          - 5.23
+          byte_duplicate:
+          - 61
+          - 0.142
+        stereo_records: 203305
   recipe_parameters:
     text: Tanzil 1.1 Hafs simple, basmala stripped from verse 1 (except 1:1), ar-v1 normalization; prefix variants none /
       basmala / isti'adha / isti'adha+basmala
@@ -97,11 +104,13 @@
     owner: mingdong
     description: Quran Audio 逐节朗读补标：自带的 text 是旧写法（无 hamza 等），换成 Hafs 标准经文并逐条核对音频。Hafs 标准经文（Tanzil 1.1 simple，去章首 basmala，ar-v1
       规整）作文字，不用 ASR 的字；whisper-large-v3 先转写，不过的再用 Qwen3-ASR-1.7B，取两个引擎里较好的一个和预期经文比（含开头 isti'adha / basmala 四种前缀变体），去空格字错率
-      ≤0.15、两端各缺字 ≤10% 才收，对不上的丢掉、不改写。断字母开头的经文（如 الم）ASR 判不了，整节丢掉。门槛在 961 条样本上校准过（run_dir README「校准」一节）。 去掉：两位 Warsh 朗读者（warsh_ibrahim_aldosary、warsh_yassin_al_jazaery）整人去掉，因为
-      12.8% 的经文里两人一致读出 Hafs 文字没有的词形（如 الأفئدة→لفئدة 一类 Warsh 读法，run_dir scripts/qiraat_diff.py）；Shu'ba 读法的 الحذيفي-شعبة-آيات
-      保留，只去掉 185 节读法与他本人 Hafs 录音不同的经文；Abdullaah 不是阿语朗读（校准时查出），整人不收。其余 48 位朗读者两两比波形，没有同一录音换名的情况（最高 0.22）。被拒样本按原因各抽 20 条看文字：字错率不过的里约
-      4 条是录音多读或重复，约 14 条是 ASR 在慢速吟诵（mujawwad）或短节上认不出的误杀，两端缺字的多是 ASR 漏掉开头的 ف/و 等连写字母或句尾停顿读法；这些听不了对错，不收。1–3 词的短节丢 5.6%，更长的丢
-      0.6–1.7%，合计不过的只占 1.0% 时长。保留 251,315 条 / 923.28 h，去掉评测重合记录后 222,927 条 / 819.01 h。
+      ≤0.15、两端各缺字 ≤10% 才收，对不上的丢掉、不改写。断字母开头的经文（如 الم）ASR 判不了，整节丢掉。门槛在 961 条样本上校准过（run_dir README「校准」一节）。 去掉的朗读者：两位 Warsh（warsh_ibrahim_aldosary、warsh_yassin_al_jazaery），12.8%
+      的经文里两人一致读出 Hafs 文字没有的词形（Warsh 读法，run_dir scripts/qiraat_diff.py）；Shu'ba 读法的 الحذيفي-شعبة-آيات，5,228 节里 569 节就是他 Hafs
+      目录的录音，其余与之相关 0.2–0.5（像改剪过），读法又有 5.1% 的节与 Hafs 文字不同；Abdullaah 不是阿语朗读（校准时查出）。同一录音挂在两个名字下的去掉一份：Abdul_Basit_Mujawwad 3,372
+      节里 1,102 节就是 AbdulSamad 的录音（逐节波形互相关 ≥0.5，两峰之间空着；run_dir scripts/dedup_extra.py）；字节完全相同的文件（18 组，多是同一录音复用在文字相同的经节上，2 组跨朗读者名字、2
+      组经文不同）每组只留第一条通过核对的，去掉 61 条。其余朗读者目录两两抽 8 节比过，没有别的同录音。被拒样本按原因各抽 20 条看文字：字错率不过的里约 4 条是录音多读或重复，约 14 条是 ASR 在慢速吟诵（mujawwad）或短节上认不出的误杀，两端缺字的多是
+      ASR 漏掉开头的 ف/و 等连写字母或句尾停顿读法；这些听不了对错，不收。1–3 词的短节丢 5.6%，更长的丢 0.6–1.7%，合计不过的只占 1.0% 时长。超过 30 秒的整节不收：源版本里约 44,790 条 / 574
+      h（PyAV 审计时长估算，不含 Abdullaah），长节和慢速吟诵的覆盖因此少得多。保留 245,133 条 / 897.39 h，去掉评测重合记录后 217,494 条 / 796.47 h。
     audio_construction: real_recording
     text_source: machine
     speaker_source: corpus_labels
@@ -112,7 +121,7 @@
     eval_isolation: '评测同句隔离按章:节，用 data-collect 定稿的 619 节（ADC #516）：amphion-eval main 0216ad0 的 4,282 个评测条目里，评测句在经文里、整节经文在评测句里、统一
       hamza 等写法后再查，以及念 basmala 后与评测句整句相同的首节（含本线查出的 12:1、53:1、74:1、75:1、91:1、96:1、114:1）。名单是 staging verse-reverse/lists/excluded-verses.tsv，sha256
       ead4c4a18a93a072fd68361c9dcc1dd6f54571afcc1bd13bfe30783e2347b341，构建时校验。涉及这些节的记录列进 train_exclude_records，训练时排除，不从版本里删。另用
-      check_text.py 对本版本复核：26,128 条记录与评测参考整句相同，全部在排除名单里。'
+      check_text.py 对本版本复核：25,444 条记录与评测参考整句相同，全部在排除名单里。'
     audio_storage: 音频是从源版本解出的逐条文件，放在本版本目录 datasets/quran_audio_ayah/versions/ar-train-v1-20261217/audio/（录音清单直接指向它们），不单独登记哈希；被丢掉的条目的文件也还在目录里。
     source: quran_audio_ayah@hf-cddeaecdcb9a
     license:
@@ -129,6 +138,7 @@
     - /workspace/workspace/mingdong/data/amphiondata/af433-r10-relabel/scripts/build_ar.py
     - /workspace/workspace/mingdong/data/amphiondata/af433-r10-relabel/scripts/qiraat_diff.py
     - /workspace/workspace/mingdong/data/amphiondata/af433-r10-relabel/scripts/dedup_qa_reciters.py
+    - /workspace/workspace/mingdong/data/amphiondata/af433-r10-relabel/scripts/dedup_extra.py
     intake_task: AF-433
 - schema_version: dataset-catalog/2.0
   dataset_id: aqqd_v3
@@ -145,7 +155,7 @@
     root_alias: aidc_data
     relative_path: datasets/aqqd_v3/versions/ar-train-v1-20261217/recordings_train.jsonl.gz
     expected_bytes: 491566
-    sha256: a9b44b669c2b4312138202ad971be785863b98b090f3cd4826d94cb5bd9fa567
+    sha256: 13c2db4c6e4a1ea6516dfe4fa3568ab071c5be55bd4653e108ec55d551712478
     metadata:
       record_count: 27382
   - name: train_supervisions
@@ -153,7 +163,7 @@
     root_alias: aidc_data
     relative_path: datasets/aqqd_v3/versions/ar-train-v1-20261217/supervisions_train.jsonl.gz
     expected_bytes: 1440527
-    sha256: 4bf16574c6ec7a54546c0eae61d3ce22317ac47d024e7b814951799d111e60e4
+    sha256: e2ceebd9cc61e78a4b48c98bb78ac0612460b7118027503a4e8e11067902432d
     metadata:
       record_count: 27382
   - name: train_exclude_records
@@ -258,6 +268,7 @@
     - /workspace/workspace/mingdong/data/amphiondata/af433-r10-relabel/scripts/build_ar.py
     - /workspace/workspace/mingdong/data/amphiondata/af433-r10-relabel/scripts/pilot_sample.py
     - /workspace/workspace/mingdong/data/amphiondata/af433-r10-relabel/scripts/dedup_aqqd_s5.py
+    - /workspace/workspace/mingdong/data/amphiondata/af433-r10-relabel/scripts/dedup_extra.py
     intake_task: AF-433
 - schema_version: dataset-catalog/2.0
   dataset_id: quranic_surah_exp
@@ -301,7 +312,7 @@
     retired:
       date: '2026-12-17'
       reason: 不出训练记录：这份整章朗读和 Quran Audio 的 Ghamadi 是同一批录音（30 对抽样波形互相关 0.91–0.99，1,574 节里 1,573 节两边都有），逐节内容已在 quran_audio_ayah@ar-train-v1-20261217
-        里（朗读者 Ghamadi），收两份会重复。只保留状态文件，解出的音频已删除。
+        里（朗读者 Ghamadi），收两份会重复。只保留状态文件；本版本目录下解出的音频在登记 PR 合入后删除。
 - schema_version: dataset-catalog/2.0
   dataset_id: quran_muaalem_duration
   version: ar-train-v1-20261217
@@ -317,7 +328,7 @@
     root_alias: aidc_data
     relative_path: datasets/quran_muaalem_duration/versions/ar-train-v1-20261217/recordings_train.jsonl.gz
     expected_bytes: 24933
-    sha256: 9a2993036ebc62bd91212afd4374a98457e56aaf39627c18ab7a8cee1069f703
+    sha256: d158efdbb79fbfcc4d9a967a8297b059209bb3493912f16307083de3b006f6fc
     metadata:
       record_count: 1882
   - name: train_supervisions
@@ -325,7 +336,7 @@
     root_alias: aidc_data
     relative_path: datasets/quran_muaalem_duration/versions/ar-train-v1-20261217/supervisions_train.jsonl.gz
     expected_bytes: 71078
-    sha256: b7aefd0f32ed90e85a3fde24d682e5de08a207a37fb312e1f939af451ce4f18f
+    sha256: bdcb16440895a7f74bfe45dfe3d7d5096d1f1192921b107e274ffc1e86000c17
     metadata:
       record_count: 1882
   - name: train_exclude_records
@@ -391,8 +402,8 @@
     description: Madd 长音片段补标：只留整节片段（full_ayah、multi_ayah_original），去掉源版本排除名单里的条目；单词级和两词窗口的小切片不单独补标。Hafs 标准经文（Tanzil 1.1 simple，去章首
       basmala，ar-v1 规整）作文字，不用 ASR 的字；whisper-large-v3 先转写，不过的再用 Qwen3-ASR-1.7B，取两个引擎里较好的一个和预期经文比（含开头 isti'adha / basmala 四种前缀变体），去空格字错率
       ≤0.15、两端各缺字 ≤10% 才收，对不上的丢掉、不改写。断字母开头的经文（如 الم）ASR 判不了，整节丢掉。门槛在 961 条样本上校准过（run_dir README「校准」一节）。 朗读者 3 就是 Quran Audio
-      的 mahmoud_ali_al_banna（时长相同、波形互相关 0.94/0.99），整人去掉；其余 5 位与 Quran Audio 不重复（≤0.14）。保留 1,882 条 / 3.79 h，去掉评测重合记录后 1,753
-      条 / 3.44 h。
+      的 mahmoud_ali_al_banna（同节 8 节里 6 节波形互相关 0.94–0.995），整人去掉；其余 5 位对 48 位 Quran Audio 朗读者各比 8 节，最高 0.16，不重复（run_dir full/quran_muaalem_duration/vs_qa.json）。保留
+      1,882 条 / 3.79 h，去掉评测重合记录后 1,753 条 / 3.44 h。
     audio_construction: real_recording
     text_source: machine
     speaker_source: corpus_labels
@@ -418,6 +429,7 @@
     - /workspace/workspace/mingdong/data/amphiondata/af433-r10-relabel/scripts/judge.py
     - /workspace/workspace/mingdong/data/amphiondata/af433-r10-relabel/scripts/short_verse_check.py
     - /workspace/workspace/mingdong/data/amphiondata/af433-r10-relabel/scripts/build_ar.py
+    - /workspace/workspace/mingdong/data/amphiondata/af433-r10-relabel/scripts/dedup_extra.py
     intake_task: AF-433
 - schema_version: dataset-catalog/2.0
   dataset_id: ielts_speaking

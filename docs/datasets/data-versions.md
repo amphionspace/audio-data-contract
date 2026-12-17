@@ -569,7 +569,7 @@ FoR for-norm 伪造检测训练集
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
-| [ielts_speaking@en-train-v1-20261217](../../catalog/af433_r10_relabel.yaml#L422) | 15.6 | 已登记 | 没有 |
+| [ielts_speaking@en-train-v1-20261217](../../catalog/af433_r10_relabel.yaml#L434) | 15.6 | 已登记 | 没有 |
 | [ielts_speaking@hf-5045c70ea687](../../catalog/ielts_speaking.yaml#L1) | 19.7 | 已登记 | 没有 |
 
 - `ielts_speaking@en-train-v1-20261217`：IELTS 口语模拟面试的训练窗口。上游文字是 Whisper large-v3 转写，原样保留（含 uh、um 等填充词，带大小写和标点），不改写；用 Qwen3-ASR-1.7B 逐窗复核（Whisper 与上游同源，不作核对）。比对前两边去掉填充词，所以填充词本身没有核对；交付文本不留填充词时要先规整。只取面试时间窗内标为 Candidate / Examiner 的句子，连续句拼成约 25 秒的窗口（单句超过 25 秒不切，最长 30.18 秒）。保留 3,015 窗 / 15.64 h，丢掉 137 窗 / 0.55 h。 门槛沿用阿语规则，没有用人工标注校准；抽 25 条被丢窗口按文字看：7 条是真问题（时间戳错位把考官下一问拼进窗口、解说词）；3 条只差数字、拼写写法（改用 en_norm_v2 后已收回）；7 条是 Qwen 漏掉重复词、连字符写法或输出截短造成的误杀；8 条判不了（很短的窗口或两边各有错）。被丢窗里考官句占 48%，保留窗里占 42%。角色（custom.roles）沿用上游 Qwen3-14B 的结果，未复核；speaker 为空。源版本 hf-5045c70ea687 已按 video_id 排除 1 段与评测重合的录音，本版本不含它。抽查明细见 run_dir en/ielts-windows/dropped-review.tsv，被丢名单 en/ielts-windows/dropped.jsonl
@@ -783,7 +783,7 @@ LibriSpeechMix 官方 TS 测试
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
-| [liva_au_conversations@en-train-v1-20261217](../../catalog/af433_r10_relabel.yaml#L513) | 0.0 | 已登记 | 没有 |
+| [liva_au_conversations@en-train-v1-20261217](../../catalog/af433_r10_relabel.yaml#L525) | 0.0 | 已登记 | 没有 |
 | [liva_au_conversations@hf-194f0c0f9636](../../catalog/liva_au_conversations.yaml#L1) | 0.1 | 已登记 | 没有 |
 
 - `liva_au_conversations@en-train-v1-20261217`：澳大利亚英语双声道通话公开样本（3 段 × 60 秒）。每轮按说话人所在声道切，文字原样用发布方转写（来源未知），去掉 8 条纯非语音事件。两个引擎逐轮机核：45 轮中 42 轮与某一引擎词错率 ≤0.2，其余 3 轮逐条对照两个引擎看过后全部保留。说话人按声道区分，性别和地区来自发布方 metadata。规模很小：6 个说话人，都是悉尼的男性，口音覆盖有限
@@ -5560,7 +5560,7 @@ AQQD V3 阿语朗读录音，含十种诵读风格
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
-| [aqqd_v3@ar-train-v1-20261217](../../catalog/af433_r10_relabel.yaml#L133) | 87.4 | 已登记 | 没有 |
+| [aqqd_v3@ar-train-v1-20261217](../../catalog/af433_r10_relabel.yaml#L143) | 87.4 | 已登记 | 没有 |
 | [aqqd_v3@hf-0ce4d6cfddc7](../../catalog/aqqd_v3.yaml#L1) | 99.3 | 已登记 | 没有 |
 
 - `aqqd_v3@ar-train-v1-20261217`：AQQD V3 补逐字稿：文件名里的节范围不准，部分是一节里的片段，所以按 ASR 在本章经文里定位实际读的那一段（连续词），文字取这一段的 Hafs 经文；片段不是整节时，文字是这几个词加句号（custom.whole_verses 为 false）。Hafs 标准经文（Tanzil 1.1 simple，去章首 basmala，ar-v1 规整）作文字，不用 ASR 的字；whisper-large-v3 先转写，不过的再用 Qwen3-ASR-1.7B，取两个引擎里较好的一个和预期经文比（含开头 isti'adha / basmala 四种前缀变体），去空格字错率 ≤0.15、两端各缺字 ≤10% 才收，对不上的丢掉、不改写。断字母开头的经文（如 الم）ASR 判不了，整节丢掉。门槛在 961 条样本上校准过（run_dir README「校准」一节）。 风格 S5 里混有 Quran Audio 的原录音：逐条和名称范围内 Quran Audio 的同节录音比波形，归一化互相关 ≥0.5 的 1,195 条去掉（同录音 0.87–0.999，不同录音 ≤0.36）。各风格通过率 91–97%。保留 27,382 条 / 87.39 h，去掉评测重合记录后 24,281 条 / 76.95 h
@@ -6702,10 +6702,10 @@ MLS 葡语有声书朗读
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
-| [quran_audio_ayah@ar-train-v1-20261217](../../catalog/af433_r10_relabel.yaml#L2) | 923.3 | 已登记 | 没有 |
+| [quran_audio_ayah@ar-train-v1-20261217](../../catalog/af433_r10_relabel.yaml#L2) | 897.4 | 已登记 | 没有 |
 | [quran_audio_ayah@hf-cddeaecdcb9a](../../catalog/quran_audio_ayah.yaml#L1) | 1,570.3 | 已登记 | 没有 |
 
-- `quran_audio_ayah@ar-train-v1-20261217`：Quran Audio 逐节朗读补标：自带的 text 是旧写法（无 hamza 等），换成 Hafs 标准经文并逐条核对音频。Hafs 标准经文（Tanzil 1.1 simple，去章首 basmala，ar-v1 规整）作文字，不用 ASR 的字；whisper-large-v3 先转写，不过的再用 Qwen3-ASR-1.7B，取两个引擎里较好的一个和预期经文比（含开头 isti'adha / basmala 四种前缀变体），去空格字错率 ≤0.15、两端各缺字 ≤10% 才收，对不上的丢掉、不改写。断字母开头的经文（如 الم）ASR 判不了，整节丢掉。门槛在 961 条样本上校准过（run_dir README「校准」一节）。 去掉：两位 Warsh 朗读者（warsh_ibrahim_aldosary、warsh_yassin_al_jazaery）整人去掉，因为 12.8% 的经文里两人一致读出 Hafs 文字没有的词形（如 الأفئدة→لفئدة 一类 Warsh 读法，run_dir scripts/qiraat_diff.py）；Shu'ba 读法的 الحذيفي-شعبة-آيات 保留，只去掉 185 节读法与他本人 Hafs 录音不同的经文；Abdullaah 不是阿语朗读（校准时查出），整人不收。其余 48 位朗读者两两比波形，没有同一录音换名的情况（最高 0.22）。被拒样本按原因各抽 20 条看文字：字错率不过的里约 4 条是录音多读或重复，约 14 条是 ASR 在慢速吟诵（mujawwad）或短节上认不出的误杀，两端缺字的多是 ASR 漏掉开头的 ف/و 等连写字母或句尾停顿读法；这些听不了对错，不收。1–3 词的短节丢 5.6%，更长的丢 0.6–1.7%，合计不过的只占 1.0% 时长。保留 251,315 条 / 923.28 h，去掉评测重合记录后 222,927 条 / 819.01 h
+- `quran_audio_ayah@ar-train-v1-20261217`：Quran Audio 逐节朗读补标：自带的 text 是旧写法（无 hamza 等），换成 Hafs 标准经文并逐条核对音频。Hafs 标准经文（Tanzil 1.1 simple，去章首 basmala，ar-v1 规整）作文字，不用 ASR 的字；whisper-large-v3 先转写，不过的再用 Qwen3-ASR-1.7B，取两个引擎里较好的一个和预期经文比（含开头 isti'adha / basmala 四种前缀变体），去空格字错率 ≤0.15、两端各缺字 ≤10% 才收，对不上的丢掉、不改写。断字母开头的经文（如 الم）ASR 判不了，整节丢掉。门槛在 961 条样本上校准过（run_dir README「校准」一节）。 去掉的朗读者：两位 Warsh（warsh_ibrahim_aldosary、warsh_yassin_al_jazaery），12.8% 的经文里两人一致读出 Hafs 文字没有的词形（Warsh 读法，run_dir scripts/qiraat_diff.py）；Shu'ba 读法的 الحذيفي-شعبة-آيات，5,228 节里 569 节就是他 Hafs 目录的录音，其余与之相关 0.2–0.5（像改剪过），读法又有 5.1% 的节与 Hafs 文字不同；Abdullaah 不是阿语朗读（校准时查出）。同一录音挂在两个名字下的去掉一份：Abdul_Basit_Mujawwad 3,372 节里 1,102 节就是 AbdulSamad 的录音（逐节波形互相关 ≥0.5，两峰之间空着；run_dir scripts/dedup_extra.py）；字节完全相同的文件（18 组，多是同一录音复用在文字相同的经节上，2 组跨朗读者名字、2 组经文不同）每组只留第一条通过核对的，去掉 61 条。其余朗读者目录两两抽 8 节比过，没有别的同录音。被拒样本按原因各抽 20 条看文字：字错率不过的里约 4 条是录音多读或重复，约 14 条是 ASR 在慢速吟诵（mujawwad）或短节上认不出的误杀，两端缺字的多是 ASR 漏掉开头的 ف/و 等连写字母或句尾停顿读法；这些听不了对错，不收。1–3 词的短节丢 5.6%，更长的丢 0.6–1.7%，合计不过的只占 1.0% 时长。超过 30 秒的整节不收：源版本里约 44,790 条 / 574 h（PyAV 审计时长估算，不含 Abdullaah），长节和慢速吟诵的覆盖因此少得多。保留 245,133 条 / 897.39 h，去掉评测重合记录后 217,494 条 / 796.47 h
 - `quran_audio_ayah@hf-cddeaecdcb9a`：读取 data/train-*.parquet。将原样 reciter 和无前导零的十进制 chapter、verse 用冒号连接为 id，应用 exclude_records。 两份名单合并排除 32,065 条，余 285,971 条，约 1,447.0057 小时。建议用 PyAV 解码内嵌 MP3。自带文本是原写法， 训练文字和同源核对以 AF-151 补标版本为准
 - 含派生版本（与源数据可能重叠）
 
@@ -6717,10 +6717,10 @@ MLS 葡语有声书朗读
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
-| [quran_muaalem_duration@ar-train-v1-20261217](../../catalog/af433_r10_relabel.yaml#L305) | 3.8 | 已登记 | 没有 |
+| [quran_muaalem_duration@ar-train-v1-20261217](../../catalog/af433_r10_relabel.yaml#L316) | 3.8 | 已登记 | 没有 |
 | [quran_muaalem_duration@hf-1b8718ea7469](../../catalog/quran_muaalem_duration.yaml#L1) | 15.9 | 已登记 | 没有 |
 
-- `quran_muaalem_duration@ar-train-v1-20261217`：Madd 长音片段补标：只留整节片段（full_ayah、multi_ayah_original），去掉源版本排除名单里的条目；单词级和两词窗口的小切片不单独补标。Hafs 标准经文（Tanzil 1.1 simple，去章首 basmala，ar-v1 规整）作文字，不用 ASR 的字；whisper-large-v3 先转写，不过的再用 Qwen3-ASR-1.7B，取两个引擎里较好的一个和预期经文比（含开头 isti'adha / basmala 四种前缀变体），去空格字错率 ≤0.15、两端各缺字 ≤10% 才收，对不上的丢掉、不改写。断字母开头的经文（如 الم）ASR 判不了，整节丢掉。门槛在 961 条样本上校准过（run_dir README「校准」一节）。 朗读者 3 就是 Quran Audio 的 mahmoud_ali_al_banna（时长相同、波形互相关 0.94/0.99），整人去掉；其余 5 位与 Quran Audio 不重复（≤0.14）。保留 1,882 条 / 3.79 h，去掉评测重合记录后 1,753 条 / 3.44 h
+- `quran_muaalem_duration@ar-train-v1-20261217`：Madd 长音片段补标：只留整节片段（full_ayah、multi_ayah_original），去掉源版本排除名单里的条目；单词级和两词窗口的小切片不单独补标。Hafs 标准经文（Tanzil 1.1 simple，去章首 basmala，ar-v1 规整）作文字，不用 ASR 的字；whisper-large-v3 先转写，不过的再用 Qwen3-ASR-1.7B，取两个引擎里较好的一个和预期经文比（含开头 isti'adha / basmala 四种前缀变体），去空格字错率 ≤0.15、两端各缺字 ≤10% 才收，对不上的丢掉、不改写。断字母开头的经文（如 الم）ASR 判不了，整节丢掉。门槛在 961 条样本上校准过（run_dir README「校准」一节）。 朗读者 3 就是 Quran Audio 的 mahmoud_ali_al_banna（同节 8 节里 6 节波形互相关 0.94–0.995），整人去掉；其余 5 位对 48 位 Quran Audio 朗读者各比 8 节，最高 0.16，不重复（run_dir full/quran_muaalem_duration/vs_qa.json）。保留 1,882 条 / 3.79 h，去掉评测重合记录后 1,753 条 / 3.44 h
 - `quran_muaalem_duration@hf-1b8718ea7469`：只读 madd/train-*.parquet。按 clip_id 应用两份 exclude_records 后余 9,794 条约 7.5529 小时，仍有交叠。uthmani_text 对应原段，短片须重新打标。 ghunnah 全部为跨片段拼接，且含发布方标作测试用途的朗读者 29。该目录完全排除，禁止递归加载父目录
 - 含派生版本（与源数据可能重叠）
 
@@ -6732,7 +6732,7 @@ MLS 葡语有声书朗读
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
-| [quranic_surah_exp@ar-train-v1-20261217](../../catalog/af433_r10_relabel.yaml#L262) | — | 未登记 | 没有 |
+| [quranic_surah_exp@ar-train-v1-20261217](../../catalog/af433_r10_relabel.yaml#L273) | — | 未登记 | 没有 |
 | [quranic_surah_exp@hf-9600c334c984](../../catalog/quranic_surah_exp.yaml#L1) | 3.6 | 已登记 | 没有 |
 
 - `quranic_surah_exp@ar-train-v1-20261217`：Saad Al-Ghamdi 第 50–114 章整章朗读，按发布方逐节时间轴切成逐节记录，配 Hafs 标准经文并核对；与 Quran Audio 的 Ghamadi 查重。Hafs 标准经文（Tanzil 1.1 simple，去章首 basmala，ar-v1 规整）作文字；ASR 转写后在预期经文附近找最匹配的一段，对不上的丢掉、不改写；按章:节做评测同句隔离（619 节，全部朗读者）；按朗读者、章、节和波形查跨库同源
