@@ -942,8 +942,7 @@
       custom.hotwords；文字仍是 Emilia2 自带的机器转写（实质是 Qwen3-ASR 伪标签）。子集：按交付线 AF-943 冻结配置（m2-20261217/ce-data.yaml）的 Emilia2 一行取可用行（清洗通过、去掉排除名单 r7、0.3–30 秒，9,531,066 条 / 7,996.65 h），按 sha256（盐 ar-teacher-emilia2-1000h-v1:）排序取前
       1,000 h（1,190,484 条）。重标：Cohere Transcribe 2.0（CohereLabs/cohere-transcribe-2.0，transformers 5.27.1，强制 language=ar，贪心解码，bf16，ACP 4 卡约 1.6 小时，失败 0 条），同一次推理记下词元对数概率的第 10 百分位（lp_p10）和模型自带 CTC 头的对齐覆盖度（ctc_cover）。保留规则在重标前写死：输出非空且以结束符收尾、lp_p10
       ≥ −0.1、ctc_cover ≤ 4；按 ar-v1 规整后去掉 ar-4 / ar-5 行；Cohere 文字与阿拉伯语评测句相同的去掉（build_manifests.norm，以及 open-audio-llm PR #175 规则、测试句至少 5 个词）。去掉 193,878 条（Cohere lp_p10 < -0.1 189,229、Cohere ctc_cover > 4
-      4,198、Cohere text is an eval sentence 383、Cohere decoding without eos 66、Cohere text empty 1、ar-5 other script 1），保留 996,606 条 / 816.626 h，两个版本的行完全相同。依据（AF-941 第 2 步）：抽检 380 条上用与 Cohere、Qwen 不同源的
-      NVIDIA stt_ar_fastconformer_hybrid_large_pc_v1.0 当裁判，两种文字不同的行里判 Cohere 更对 74.7%、原文字 12.3%；按裁判在 asr/ar-asr-test 上量出的偏向换算，估计至少 76% 的分歧行 Cohere 更对，门限 −0.1 时保留行错误率约 8–10%。没有人听审。custom.hotwords 去掉（没有训练流读
+      4,198、Cohere text is an eval sentence 383、Cohere decoding without eos 66、Cohere text empty 1、ar-5 other script 1），保留 996,606 条 / 816.626 h，两个版本的行完全相同。依据（AF-941 第 2 步）：用与 Cohere、Qwen 不同源的 NVIDIA stt_ar_fastconformer_hybrid_large_pc_v1.0 当裁判，Emilia2 试点 2,420 条里两种文字不同的 1,590 条判 Cohere 更对 74.7%、原文字 12.3%（其中抽检 200 条为 74.3% / 11.4%）；按裁判在 asr/ar-asr-test 上量出的偏向换算，估计至少 76% 的分歧行 Cohere 更对，门限 −0.1 时保留行错误率约 8–10%。没有人听审。custom.hotwords 去掉（没有训练流读
       Emilia2 热词）。录音清单引用原版本的音频文件。'
     speaker_label: 同 emilia2@ar-train-v1-20261128：speaker 是 Emilia2 对约 1 分钟片段做说话人分离的标签，跨片段的身份未知
     source: emilia2@ar-train-v1-20261128 (emilia2@tts-unified-v0.1, language = 'ar')
@@ -1056,8 +1055,7 @@
       Emilia2 一行取可用行（清洗通过、去掉排除名单 r7、0.3–30 秒，9,531,066 条 / 7,996.65 h），按 sha256（盐 ar-teacher-emilia2-1000h-v1:）排序取前 1,000 h（1,190,484 条）。重标：Cohere Transcribe 2.0（CohereLabs/cohere-transcribe-2.0，transformers
       5.27.1，强制 language=ar，贪心解码，bf16，ACP 4 卡约 1.6 小时，失败 0 条），同一次推理记下词元对数概率的第 10 百分位（lp_p10）和模型自带 CTC 头的对齐覆盖度（ctc_cover）。保留规则在重标前写死：输出非空且以结束符收尾、lp_p10 ≥ −0.1、ctc_cover ≤ 4；按 ar-v1 规整后去掉 ar-4 / ar-5 行；Cohere
       文字与阿拉伯语评测句相同的去掉（build_manifests.norm，以及 open-audio-llm PR #175 规则、测试句至少 5 个词）。去掉 193,878 条（Cohere lp_p10 < -0.1 189,229、Cohere ctc_cover > 4 4,198、Cohere text is an eval sentence 383、Cohere decoding
-      without eos 66、Cohere text empty 1、ar-5 other script 1），保留 996,606 条 / 816.626 h，两个版本的行完全相同。依据（AF-941 第 2 步）：抽检 380 条上用与 Cohere、Qwen 不同源的 NVIDIA stt_ar_fastconformer_hybrid_large_pc_v1.0 当裁判，两种文字不同的行里判
-      Cohere 更对 74.7%、原文字 12.3%；按裁判在 asr/ar-asr-test 上量出的偏向换算，估计至少 76% 的分歧行 Cohere 更对，门限 −0.1 时保留行错误率约 8–10%。没有人听审。custom.hotwords 去掉（没有训练流读 Emilia2 热词）。录音清单引用原版本的音频文件。'
+      without eos 66、Cohere text empty 1、ar-5 other script 1），保留 996,606 条 / 816.626 h，两个版本的行完全相同。依据（AF-941 第 2 步）：用与 Cohere、Qwen 不同源的 NVIDIA stt_ar_fastconformer_hybrid_large_pc_v1.0 当裁判，Emilia2 试点 2,420 条里两种文字不同的 1,590 条判 Cohere 更对 74.7%、原文字 12.3%（其中抽检 200 条为 74.3% / 11.4%）；按裁判在 asr/ar-asr-test 上量出的偏向换算，估计至少 76% 的分歧行 Cohere 更对，门限 −0.1 时保留行错误率约 8–10%。没有人听审。custom.hotwords 去掉（没有训练流读 Emilia2 热词）。录音清单引用原版本的音频文件。'
     speaker_label: 同 emilia2@ar-train-v1-20261128：speaker 是 Emilia2 对约 1 分钟片段做说话人分离的标签，跨片段的身份未知
     source: emilia2@ar-train-v1-20261128 (emilia2@tts-unified-v0.1, language = 'ar')
     license:
