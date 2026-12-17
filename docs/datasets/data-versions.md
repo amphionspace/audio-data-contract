@@ -1947,7 +1947,7 @@ Common Voice 中文众包朗读；含清洗、热词、加噪版
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [duplexconv@hf-0bb99da7ab7a](../../catalog/duplexconv.yaml#L1) | 2,000.2 | 已登记 | 没有 |
-| [duplexconv@train-label-v1-20261201-ctxclean-20261202-nolyrics-20261203](../../catalog/duplexconv.yaml#L284) | 1,556.3 | 已登记 | 没有 |
+| [duplexconv@train-label-v1-20261201-ctxclean-20261202-nolyrics-20261203](../../catalog/duplexconv.yaml#L290) | 1,556.3 | 已登记 | 没有 |
 
 - `duplexconv@hf-0bb99da7ab7a`：西工大 ASLP 与 QualiaLabs 2026-06 开源，93,709 段、2,000.2 小时（每段 8–618 秒，平均 76.8 秒）的中文多人自然对话， 辅导课（Edu、edu，700.0 h）和闲聊（none_Edu，1,300.2 h）两类场景。每段一个 48 kHz 多声道 WAV（2–4 声道，标注按声道 分开），打包在约 8 GB 的 tar 里；标注在各文件夹的 jsons.tar.gz，每段一个同名 JSON，按声道列出语句：起止时间、语种、 LLM 打的性别/年龄/情感/口音/副语言标签和文本、轮次状态（complete、incomplete、backchannel、wait）、语句内的说话人分段、 SNR、MOS 和声音事件。共 1,749,177 条语句、2,486.8 小时（重叠部分按每人分别计时）。转写和各类标签都由 LLM 辅助流水线 生成，不是人工精标：6.6% 的语句没有文本，闲聊场景 41% 的语句没有轮次状态、20% 语种为 unknown；音频与标注一一对应。 团队计划用 AmphionData 重新清洗转写后再用于训练。同系列的 100 小时人工精标版见 smoothconv。按文件大小和前 1 MiB 内容比对，与 smoothconv 的 2,503 段没有完全相同的片段，但切分不同的同源录音无法据此排除。 CC BY-NC 4.0，仅限学术研究
 - `duplexconv@train-label-v1-20261201-ctxclean-20261202-nolyrics-20261203`：在 train-label-v1-20261201-ctxclean-20261202 上，闲聊（none_Edu）窗口里训练文本写着歌词（直播背景音乐的唱词，或本人唱歌）的声道整声道去掉：该声道的语句从 target 和 metadata.turns 删除；音频用其余声道按原录音的混音增益重新相加，写成本版本目录 audio16k_mix/ 下的窗级单声道混音；说话人按出现顺序重新编号，labels 和 check_agg 重算，剩余声道核对误差 >30 或没有文本的窗整窗去掉。辅导课（Edu、edu）不动。用户 2026-12-03 定的处理单位是声道（只删歌词句会让伴奏留在音频里却没有文本）。判定：两个本地开源模型 Qwen3.6-27B、Qwen3.8-27B（关思考，提示词 lyrics-v1）逐窗逐声道判断，任一判为歌词即删；第二轮（lyrics-read-v1）两者都判为“念出来的文案”（语音房试音文案、语录等）则保留，救回 831 个声道。以 180 窗 409 个声道的人工判读（参考 qwen-audio-3.1-captioner 给出的唱歌段和背景音乐描述）为准：歌词声道召回 82%，干净声道误删 0.6%；漏掉的多是夹在聊天里的一两句歌词片段，只看文本判不出。结果：闲聊 60,053 窗中 15,634 窗去掉 16,953 个声道；其中 695 窗删完没有文本、776 窗剩余声道核对不过，整窗去掉；闲聊余 58,582 窗 / 915.95 h（原 945.53 h），训练文本字数减少 17.7%（被删声道里也有大量普通聊天）。全版本 1/2/3/4 人窗口由 943/78,768/14,568/3,150 变为 9,133/74,630/10,371/1,824。改动窗的 metadata.lyrics_removal 写明删掉的声道、原文本、父版本 check_agg 和音频位置
@@ -5375,6 +5375,18 @@ TSE 评测集：5 类声学环境，合成部分带干净目标
 
 - `tts_crosslingual_enroll@v2-20261110`：aishellmix 与 librimix train_1spk 各 1000 个训练目标说话人，以其一段 4–12 秒的真实注册片段为音色， 用 Qwen3-TTS-12Hz-1.7B-Base 上下文克隆（--voice icl：同时给出该片段的转写，即以它为混合段的 train_1spk 记录的标注）。 每人合成 2 句另一种语言、2 句本语言，用作 TS-ASR 训练时的注册音频。目标在场与缺席都用这些音频，两种语言都有，所以"合成"本身不会成为线索。 句子取自同一来源其他记录的标注，每句只用一次。 起因：ts_asr_crosslingual 上，注册语言与混合段不同时，真人漏识 18–39%。 质检：每条合成音频与音色来源片段算 ECAPA 余弦，保留 ≥ 0.5 的。 门槛高于不同说话人之间余弦的 p99（0.471，均值 0.111）；真人跨语言余弦均值 0.673。 7,879 条中保留 7,552 条 / 10.9 h，覆盖 1,995 个说话人。各类余弦均值：英文说话人说中文 0.674、中文说话人说英文 0.655、本语言 0.705 / 0.773。 没有做听审，也没有核对合成文本（注册音频的内容不进训练答案）。 取代 v1-20261110（x-vector 克隆，跨语言音色弱）。2026-11-09 生成，2026-11-28 登记转正。 音频与表格原样登记，路径相对版本目录。脚本 scripts/ts_benchmark/tts_training_enrollments.py（PR #186，--voice icl 为默认）
 - 已并入的旧版本：`tts_crosslingual_enroll@v1-20261110`（COS：`amphion-audio-backup-1373259071:audio-data-contract/datasets/tts_crosslingual_enroll/`）
+
+### turn_taking_bench
+
+真人停顿和换手测试集（中英，全双工模型该不该开口）
+
+语言：en、zh · 任务：turn_taking
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [turn_taking_bench@v1-20261217](../../catalog/turn_taking_bench.yaml#L1) | 4.6 | 已登记 | 没有 |
+
+- `turn_taking_bench@v1-20261217`：AF-1059 交付、AF-928 A/B/C 三组共用的评测入口：真人对话里用户停顿后会接着说时，模型不该抢话；用户说完了，模型该接话。每题只放用户一个声道（16 kHz）， 标注的说话段之外压低 30 dB，听不到对方。target 是期望行为：silent_until_t_end 表示 decision_t_end 之前不该开口，speak_after_t 表示 decision_t 之后该开口，silent 表示整段不该开口（对旁人说话）；时间以片段开头为 0。记录 id 就是交付清单的题号，清单原行原样放在 metadata.manifest。 中文 657 题（停顿后继续 300、该接话 300、对旁人说话 57）来自 SmoothConv 的 FastTurn 测试集会话，决策点来自专家标注的说话段和话轮，reference_kind 记 human；实际用到 207 个会话，都是第二阶段训练已排除的 FastTurn 会话。其中会话 9YBAVm5zTT 的 5 题（2 道该接话、3 道对旁人说话） 和 DuplexConv 录音 none_Edu--068091 同源（10 字片段比对查出，第二阶段按整句比对漏掉），题号保留，列在 duplexconv-same-origin-records， 用过 DuplexConv 训练的模型要另报去掉这 5 题的成绩；holdout 也声明了这段录音（duplexconv_recording），DuplexConv 训练版本读取时自动去掉。英文 600 题（停顿后继续 300、该接话 300）来自 Seamless train 按参与者留出的 30 个编号（编号只在同一厂商 V00–V03 内唯一，按厂商区分是 33 人）、313 个会话，决策点由声学自动判定（label_source: auto），reference_kind 记 machine；Seamless dev/test 的音频被 D60/audio tower 蒸馏训练用过，所以不从 dev/test 取。全部题目只过了 Silero 自动核对，没有人听过，所以只用于组间比较，不作对外结论。 provenance.holdout 声明中文 207 个 SmoothConv 会话和含留出参与者的 495 个 Seamless train 会话（这 33 人在 train 里的全部有声会话；命名空间分别是 smoothconv_session、 seamless_interaction_session）：以后从 Seamless train 派生的训练版本要声明 source_keys（namespace seamless_interaction_session，取会话编号，如 V03_S2027_I00000002），训练读取时才会自动去掉这些会话；源版本 seamless_interaction@train-audio-flac16-20261211 上同一份名单另作 exclude_records 登记（ADC #517），但 exclude_records 只对读这份名单的脚本生效，open-audio-llm 靠这里的 holdout 加训练版本的 source_keys 自动去掉。本版本两个划分也按同样的命名空间声明 source_keys（metadata.session），误放进训练时会被整体去掉；所以也不能在 open-audio-llm 里当验证集读（会整体去掉、报空），评测走 amphion-eval 或独立脚本。英文 labels.speaker 写成 seamless_interaction:<厂商>:<编号>。这些人另有 15 个会话两条音轨都没有声音，不在名单内。隔离核对见 isolation.json：除上面 DuplexConv 那段录音外，两部分与已登记的训练版本、AmphionLive S1/S2 训练清单、D60 蒸馏清单、AF-928 A 组清单都没有共用会话；duplex-data 的英文自动决策点 auto_en_v1（还没进训练）原含 11 个排除会话，12-18 已删掉并复核为 0。同句检查不适用： 参考答案是行为标签，不是文本
 
 ### verifier_calibration
 

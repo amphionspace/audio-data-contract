@@ -1,6 +1,6 @@
 # 数据总览
 
-当前登记 **406 个数据集**；另有 **33 个下载来源声明**和 **1 个训练混合配方**。登记不代表本机文件已齐备。
+当前登记 **407 个数据集**；另有 **33 个下载来源声明**和 **1 个训练混合配方**。登记不代表本机文件已齐备。
 
 时长取单个版本的最大值，不跨版本相加；≈ 为参考表或估算值，— 为暂无完整时长。各版本的时长、说明、COS 地址和质量证据见[版本明细](data-versions.md)。
 
@@ -325,6 +325,7 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [ts_scene_pool](data-versions.md#ts_scene_pool) | ar、en、es、id、ja、ko、pt、ru、th、zh | 目标说话人语音识别 | 513.8 | 目标说话人难例场景素材（相近声音、交接） | 部分版本：`备份桶:audio-data-contract/datasets/ts_scene_pool/` |
 | [tse_benchmark](data-versions.md#tse_benchmark) | en、zh | 目标说话人提取 | 6.0 | TSE 评测集：5 类声学环境，合成部分带干净目标 | `备份桶:audio-data-contract/datasets/tse_benchmark/` |
 | [tts_crosslingual_enroll](data-versions.md#tts_crosslingual_enroll) | en、zh | 目标说话人语音识别 | 10.9 | — | 部分版本：`备份桶:audio-data-contract/datasets/tts_crosslingual_enroll/` |
+| [turn_taking_bench](data-versions.md#turn_taking_bench) | en、zh | turn_taking | 4.6 | 真人停顿和换手测试集（中英，全双工模型该不该开口） | 没有 |
 | [verifier_calibration](data-versions.md#verifier_calibration) | ar、en、es、pt、zh | verifier-calibration | — | 核对模型校准集：已知答案的样本，测核对方判不判得准 | 部分版本：`备份桶:audio-data-contract/datasets/context_correction_zh/` |
 | [vitw](data-versions.md#vitw) | en、zh | 语音识别 | 1,085.4 | 真实场景中英语音（VITW）；含回声、远场等评测 | 部分版本：快照 20260914、`备份桶:audio-data-contract/datasets/` 下 18 个目录 |
 | [wavefake](data-versions.md#wavefake) | en、ja | deepfake_detection | 181.1 | WaveFake 1.2.0 声码器伪造语音 | 没有 |

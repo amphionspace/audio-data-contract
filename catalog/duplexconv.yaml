@@ -190,6 +190,9 @@
         provenance:
           training_use: train
     provenance:
+      source_keys:
+        - namespace: duplexconv_recording
+          fields: [metadata.recording_id]
       preparation_status: prepared
       superseded_by: duplexconv@train-label-v1-20261201-ctxclean-20261202
       owner: mingdong
@@ -270,6 +273,9 @@
         provenance:
           training_use: train
     provenance:
+      source_keys:
+        - namespace: duplexconv_recording
+          fields: [metadata.recording_id]
       preparation_status: prepared
       superseded_by: duplexconv@train-label-v1-20261201-ctxclean-20261202-nolyrics-20261203
       owner: mingdong
@@ -365,6 +371,9 @@
         provenance:
           training_use: train
     provenance:
+      source_keys:
+        - namespace: duplexconv_recording
+          fields: [metadata.recording_id]
       preparation_status: prepared
       owner: mingdong
       summary: DuplexConv 说话人文本（闲聊去掉歌词声道）
