@@ -28,8 +28,8 @@
     kind: audio-records
     root_alias: aidc_data
     relative_path: datasets/turn_taking_bench/versions/v1-20261217/records/en.jsonl.gz
-    expected_bytes: 98047
-    sha256: eeed221a988c09d90a591eb499a552f8fe5089a9f320cd1c93e97bfe6c7a0b91
+    expected_bytes: 98169
+    sha256: 92b09603fb398d68ad1c842c2b93a1ddb46f2389a0991e7b4e9234c5076575f0
     metadata:
       record_count: 600
   - name: smoothconv-holdout-sessions
@@ -49,7 +49,7 @@
     sha256: 25d3e72d5fbde7a8f666dcdd7e2aba0e86d184fd24d69d8879c2591593a54f24
     metadata:
       record_count: 495
-      description: 含 30 位留出参与者的全部 Seamless train 会话（交付的 train-excluded-sessions.txt 原样），不进任何训练
+      description: 含留出参与者（30 个编号、33 人）的全部 Seamless train 会话（交付的 train-excluded-sessions.txt 原样），不进任何训练
   - name: delivered-manifest
     kind: jsonl-manifest
     root_alias: aidc_data
@@ -72,8 +72,8 @@
     kind: documentation
     root_alias: aidc_data
     relative_path: datasets/turn_taking_bench/versions/v1-20261217/source/README.md
-    expected_bytes: 3167
-    sha256: bf5dad2883e5a7c5cb0c6004df73ea2a70dca469bbb7e9651c969e3136d8ae48
+    expected_bytes: 3820
+    sha256: f2c59f16b3a69681334ab0f7585caca0cdc698522023211ca5e08f46cf915424
   - name: seamless-holdout-participants
     kind: documentation
     root_alias: aidc_data
@@ -82,7 +82,7 @@
     sha256: 92be03d178f2ac0f8990f6332540dcec1b0721224c8f69da42e83ab1beb20c6f
     metadata:
       record_count: 30
-      description: 30 位留出参与者编号（文件名 _P 后的数字）
+      description: 30 个留出参与者编号（文件名 _P 后的数字；编号只在同一厂商内唯一，按厂商区分是 33 人）
   - name: seamless-holdout-test-sessions
     kind: documentation
     root_alias: aidc_data
@@ -95,20 +95,20 @@
     kind: quality-report
     root_alias: aidc_data
     relative_path: datasets/turn_taking_bench/versions/v1-20261217/source/seamless-holdout/report.json
-    expected_bytes: 329
-    sha256: 1ac7fe8c5cc745715e0b39dd95e16eef598df64ef2ed7b2e055209ec7113c7b5
+    expected_bytes: 353
+    sha256: 0862c15eac98446140f12caa0876f1c8b21eb63aba330ede7b1691be5d49d27c
   - name: isolation-report
     kind: quality-report
     root_alias: aidc_data
     relative_path: datasets/turn_taking_bench/versions/v1-20261217/isolation.json
-    expected_bytes: 2773
-    sha256: ce69e0c77cbdc40de6a110742ec28af9933063d32971ee15d95bcb792a4adf2a
+    expected_bytes: 3405
+    sha256: 09ca103a5e43aaa7c6bfc312cf124c02a7f3edf6e83bf384dd0d076835879258
   - name: stats
     kind: quality-report
     root_alias: aidc_data
     relative_path: datasets/turn_taking_bench/versions/v1-20261217/stats.json
-    expected_bytes: 495
-    sha256: 66356f946cdaedc84e37b2f586c08015f718b32193447bb80da821b5ac2a7b5e
+    expected_bytes: 520
+    sha256: e5c43aa3c7cb31429e30d669e0b74cb15e4204c31966203eb9fb3ec0314e13df
   splits:
     zh:
       artifacts:
@@ -127,6 +127,10 @@
         duration_basis: sum of WAV header durations of the 657 test clips (user channel only)
       provenance:
         text_source: human
+        source_keys:
+        - namespace: smoothconv_session
+          fields:
+          - metadata.session
     en:
       artifacts:
         records:
@@ -139,11 +143,16 @@
         pause_hold: 300
         turn_take: 300
         sessions: 313
-        speakers: 30
+        speakers: 33
+        participant_ids: 30
         duration_hours: 2.7797
         duration_basis: sum of WAV header durations of the 600 test clips (user channel only)
       provenance:
         text_source: machine
+        source_keys:
+        - namespace: seamless_interaction_session
+          fields:
+          - metadata.session
   provenance:
     summary: 真人停顿和换手测试集（中英，全双工模型该不该开口）
     status: complete
@@ -177,17 +186,19 @@
       之后该开口，silent 表示整段不该开口（对旁人说话）；时间以片段开头为 0。记录 id 就是交付清单的题号，清单原行原样放在 metadata.manifest。
       中文 657 题（停顿后继续 300、该接话 300、对旁人说话 57）来自 SmoothConv 的 FastTurn 测试集会话，决策点来自专家标注的说话段和话轮，reference_kind
       记 human；实际用到 207 个会话，都是第二阶段训练已排除的 FastTurn 会话，没有和 DuplexConv 同源的。英文 600 题（停顿后继续 300、该接话 300）来自 Seamless
-      train 按参与者留出的 30 人、313 个会话，决策点由声学自动判定（label_source: auto），reference_kind 记 machine；Seamless dev/test 的音频被
+      train 按参与者留出的 30 个编号（编号只在同一厂商 V00–V03 内唯一，按厂商区分是 33 人）、313 个会话，决策点由声学自动判定（label_source: auto），reference_kind 记 machine；Seamless dev/test 的音频被
       D60/audio tower 蒸馏训练用过，所以不从 dev/test 取。全部题目只过了 Silero 自动核对，没有人听过，所以只用于组间比较，不作对外结论。
-      provenance.holdout 声明中文 207 个 SmoothConv 会话和含留出参与者的 495 个 Seamless train 会话（smoothconv_session、seamless_interaction_session
-      两个命名空间）：以后从 Seamless train 派生的训练版本要声明 source_keys（namespace seamless_interaction_session，取会话编号，如
+      provenance.holdout 声明中文 207 个 SmoothConv 会话和含留出参与者的 495 个 Seamless train 会话（这 33 人在 train 里的全部有声会话；命名空间分别是 smoothconv_session、
+      seamless_interaction_session）：以后从 Seamless train 派生的训练版本要声明 source_keys（namespace seamless_interaction_session，取会话编号，如
       V03_S2027_I00000002），训练读取时才会自动去掉这些会话；源版本 seamless_interaction@train-audio-flac16-20261211 上同一份名单另作 exclude_records
-      登记（ADC #517）。这 30 人另有 15 个会话两条音轨都没有声音，不在名单内。隔离核对见 isolation.json：两部分与已登记的训练版本、AmphionLive S1/S2 训练清单、D60
+      登记（ADC #517），但 exclude_records 只对读这份名单的脚本生效，open-audio-llm 靠这里的 holdout 加训练版本的 source_keys
+      自动去掉。本版本两个划分也按同样的命名空间声明 source_keys（metadata.session），误放进训练时会被整体去掉。英文 labels.speaker 写成
+      seamless_interaction:<厂商>:<编号>。这些人另有 15 个会话两条音轨都没有声音，不在名单内。隔离核对见 isolation.json：两部分与已登记的训练版本、AmphionLive S1/S2 训练清单、D60
       蒸馏清单、AF-928 A 组清单都没有共用会话；duplex-data 的英文自动决策点 auto_en_v1（还没进训练）原含 11 个排除会话，12-18 已删掉并复核为 0。同句检查不适用：
       参考答案是行为标签，不是文本。
     build:
       repo: https://github.com/amphionspace/audio-data-contract
-      commit: eddf9da6498d4fadfad23adc96697e80787fcf72
+      commit: c121fae56d56d104ff8ff59a6c9bceb62d397322
       script: scripts/s3/pack_turn_testset.py
       command: python -I scripts/s3/pack_turn_testset.py --cases <out>/zh <out>/en --output <briefs>/turn-taking-v1/manifest.jsonl
       seed: null
@@ -200,5 +211,5 @@
         不用随机种子；VAD 核对和声学判定按 statistical 记。登记时按交付清单逐题转成 records，题号和字段不变，原行放在 metadata.manifest。
       evidence:
       - source/README.md（交付说明）
-      - scripts/s3/*.py 的模块说明（提交 eddf9da）
+      - scripts/s3/*.py 的模块说明；题目和名单在提交 eddf9da 时出，c121fae 改为从 dev/test 原始 tar 读参与者（291 个编号、294 人），重跑名单逐字节不变
     run_dir: /workspace/workspace/mingdong/scratch/herdr-swarm/briefs/duplex-data/turn-taking-v1
