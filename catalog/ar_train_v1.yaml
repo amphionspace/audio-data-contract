@@ -849,6 +849,230 @@
     - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/scripts/register_v11.py
     - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/scripts/register_v2.py
 - schema_version: dataset-catalog/2.0
+  dataset_id: emilia2
+  version: ar-teacher-orig-1000h-20261218
+  languages:
+  - ar
+  tasks:
+  - asr
+  aliases: []
+  derived_from: emilia2@ar-train-v1-20261128
+  artifacts:
+  - name: train_recordings
+    kind: lhotse-recordings
+    root_alias: aidc_data
+    relative_path: datasets/emilia2/versions/ar-teacher-orig-1000h-20261218/emilia2-ar_recordings_train.jsonl.gz
+    expected_bytes: 53808183
+    sha256: 1e9cd7c1b2adf5825c78cd07c013f90498068cb78c86de4b2c8f43963a461c8a
+    metadata:
+      record_count: 996606
+  - name: train_supervisions
+    kind: lhotse-supervisions
+    root_alias: aidc_data
+    relative_path: datasets/emilia2/versions/ar-teacher-orig-1000h-20261218/emilia2-ar_supervisions_train.jsonl.gz
+    expected_bytes: 94639041
+    sha256: a0ffd78c5130d8ab51bbd37355314e30c5816226ae7deaa1a156168e6a2e99c5
+    metadata:
+      record_count: 996606
+      pass_count: 996606
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/emilia2/versions/ar-teacher-orig-1000h-20261218/state.json
+    expected_bytes: 1188
+    sha256: a24261a6043a1d55866ea91afcf6d08c3990626f23bd49cd57046f68c8645781
+  splits:
+    train:
+      artifacts:
+        recordings:
+        - train_recordings
+        supervisions:
+        - train_supervisions
+        preparation_state:
+        - preparation_state
+      statistics:
+        records: 996606
+        duration_hours: 816.626
+        duration_basis: sum of supervision durations of the kept rows
+        source_records: 1190484
+        source_hours: 1000.0
+        dropped_records:
+          Cohere lp_p10 < -0.1: 189229
+          Cohere ctc_cover > 4: 4198
+          Cohere text is an eval sentence: 383
+          Cohere decoding without eos: 66
+          Cohere text empty: 1
+          ar-5 other script: 1
+  recipe_parameters:
+    subset:
+      source: emilia2@ar-train-v1-20261128
+      frozen_config: /workspace/data/ts-overlap-20261119/task43-stage2-a07/m2-20261217/ce-data.yaml
+      frozen_config_sha256: 0c45d8a6c3fc7125e4a784ad1977be9ec3177eef3860d8aeddf9a556e5d13315
+      exclude_records: /workspace/data/ts-overlap-20261119/task43-stage2-a07/excl-r7/emilia2@ar-train-v1-20261128--78fad90c5f-r7.txt
+      clean_pass_only: true
+      duration_seconds:
+      - 0.3
+      - 30.0
+      order: sha256('ar-teacher-emilia2-1000h-v1:' + id)
+      hours: 1000.0
+    teacher:
+      model: CohereLabs/cohere-transcribe-2.0
+      decoding: greedy, language=ar forced, bf16, 16 kHz mono
+      runtime: transformers 5.27.1, use_kernels=False
+    keep_rule:
+      text: non-empty, decoding ended with eos
+      lp_p10_min: -0.1
+      ctc_cover_max: 4.0
+      training_text: ar-v1; drop ar-4 / ar-5
+      eval_exclusion: 'Cohere text not an eval sentence (build_manifests.norm; open-audio-llm PR #175, refs >= 5 words)'
+    text: original Emilia2 text (unchanged)
+    hotwords: dropped (custom.hotwords removed)
+  provenance:
+    # 来源声明：Emilia2 的真实录音；文本是 Emilia2 自带的机器转写（Qwen3-ASR 伪标签），记 machine；说话人来自 Emilia2 的说话人分离；父版本没写听审情况，记 unknown。
+    audio_construction: real_recording
+    text_source: machine
+    speaker_source: model_inferred
+    listening:
+      status: unknown
+    allowed_uses:
+    - train
+    preparation_status: prepared
+    owner: mingdong
+    description: 'emilia2@ar-train-v1-20261128 的 1,000 小时子集，文字不变（2026-12-18，AF-941 第 3 步：阿语老师模型训练对照的对照组；实验组 emilia2@ar-teacher-cohere-1000h-20261218 行与本版本完全相同，只是文字换成 Cohere Transcribe 2.0 的转写）。只删不改：保留的行与父版本逐字相同，只去掉
+      custom.hotwords；文字仍是 Emilia2 自带的机器转写（实质是 Qwen3-ASR 伪标签）。子集：按交付线 AF-943 冻结配置（m2-20261217/ce-data.yaml）的 Emilia2 一行取可用行（清洗通过、去掉排除名单 r7、0.3–30 秒，9,531,066 条 / 7,996.65 h），按 sha256（盐 ar-teacher-emilia2-1000h-v1:）排序取前
+      1,000 h（1,190,484 条）。重标：Cohere Transcribe 2.0（CohereLabs/cohere-transcribe-2.0，transformers 5.27.1，强制 language=ar，贪心解码，bf16，ACP 4 卡约 1.6 小时，失败 0 条），同一次推理记下词元对数概率的第 10 百分位（lp_p10）和模型自带 CTC 头的对齐覆盖度（ctc_cover）。保留规则在重标前写死：输出非空且以结束符收尾、lp_p10
+      ≥ −0.1、ctc_cover ≤ 4；按 ar-v1 规整后去掉 ar-4 / ar-5 行；Cohere 文字与阿拉伯语评测句相同的去掉（build_manifests.norm，以及 open-audio-llm PR #175 规则、测试句至少 5 个词）。去掉 193,878 条（Cohere lp_p10 < -0.1 189,229、Cohere ctc_cover > 4
+      4,198、Cohere text is an eval sentence 383、Cohere decoding without eos 66、Cohere text empty 1、ar-5 other script 1），保留 996,606 条 / 816.626 h，两个版本的行完全相同。依据（AF-941 第 2 步）：用与 Cohere、Qwen 不同源的 NVIDIA stt_ar_fastconformer_hybrid_large_pc_v1.0 当裁判，Emilia2 试点 2,420 条里两种文字不同的 1,590 条判 Cohere 更对 74.7%、原文字 12.3%（其中抽检 200 条为 74.3% / 11.4%）；按裁判在 asr/ar-asr-test 上量出的偏向换算，估计至少 76% 的分歧行 Cohere 更对，门限 −0.1 时保留行错误率约 8–10%。没有人听审。custom.hotwords 去掉（没有训练流读
+      Emilia2 热词）。录音清单引用原版本的音频文件。'
+    speaker_label: 同 emilia2@ar-train-v1-20261128：speaker 是 Emilia2 对约 1 分钟片段做说话人分离的标签，跨片段的身份未知
+    source: emilia2@ar-train-v1-20261128 (emilia2@tts-unified-v0.1, language = 'ar')
+    license:
+    - not stated (emilia2@tts-unified-v0.1 records no license)
+    run_dir: /workspace/data/ae-runs/ar-opensource-1217/step3
+    scripts:
+    - /workspace/data/ae-runs/ar-opensource-1217/step3/make_emilia2_subset.py
+    - /workspace/data/ae-runs/ar-opensource-1217/step3/relabel_emilia2.py
+    - /workspace/data/ae-runs/ar-opensource-1217/step3/acp_relabel.sh
+    - /workspace/data/ae-runs/ar-opensource-1217/step3/build_versions.py
+    - /workspace/data/ae-runs/ar-opensource-1217/step3/register_versions.py
+    - /workspace/data/ae-runs/ar-opensource-1217/pilot/label_cohere.py
+    - /workspace/data/ae-runs/ar-opensource-1217/pilot/ctc_support.py
+    - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/scripts/ar_text.py
+    - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/scripts/build_manifests.py
+    - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/scripts/eval_isolation.py
+- schema_version: dataset-catalog/2.0
+  dataset_id: emilia2
+  version: ar-teacher-cohere-1000h-20261218
+  languages:
+  - ar
+  tasks:
+  - asr
+  aliases: []
+  derived_from: emilia2@ar-train-v1-20261128
+  artifacts:
+  - name: train_recordings
+    kind: lhotse-recordings
+    root_alias: aidc_data
+    relative_path: datasets/emilia2/versions/ar-teacher-cohere-1000h-20261218/emilia2-ar_recordings_train.jsonl.gz
+    expected_bytes: 53808183
+    sha256: 4f9536175f8db467ec6f322fb2f4bf6ed3e1aa859a3110a414f338af2ca66f38
+    metadata:
+      record_count: 996606
+  - name: train_supervisions
+    kind: lhotse-supervisions
+    root_alias: aidc_data
+    relative_path: datasets/emilia2/versions/ar-teacher-cohere-1000h-20261218/emilia2-ar_supervisions_train.jsonl.gz
+    expected_bytes: 130947677
+    sha256: 02c1ea2634132dd55073d69117588ab71210b49c214c7b8e505a09852be39579
+    metadata:
+      record_count: 996606
+      pass_count: 996606
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/emilia2/versions/ar-teacher-cohere-1000h-20261218/state.json
+    expected_bytes: 1209
+    sha256: 5dbdb86b39fe9b6fd213441b4c203ded4cf4353c3758a6c6b8261fda8face39c
+  splits:
+    train:
+      artifacts:
+        recordings:
+        - train_recordings
+        supervisions:
+        - train_supervisions
+        preparation_state:
+        - preparation_state
+      statistics:
+        records: 996606
+        duration_hours: 816.626
+        duration_basis: sum of supervision durations of the kept rows
+        source_records: 1190484
+        source_hours: 1000.0
+        dropped_records:
+          Cohere lp_p10 < -0.1: 189229
+          Cohere ctc_cover > 4: 4198
+          Cohere text is an eval sentence: 383
+          Cohere decoding without eos: 66
+          Cohere text empty: 1
+          ar-5 other script: 1
+  recipe_parameters:
+    subset:
+      source: emilia2@ar-train-v1-20261128
+      frozen_config: /workspace/data/ts-overlap-20261119/task43-stage2-a07/m2-20261217/ce-data.yaml
+      frozen_config_sha256: 0c45d8a6c3fc7125e4a784ad1977be9ec3177eef3860d8aeddf9a556e5d13315
+      exclude_records: /workspace/data/ts-overlap-20261119/task43-stage2-a07/excl-r7/emilia2@ar-train-v1-20261128--78fad90c5f-r7.txt
+      clean_pass_only: true
+      duration_seconds:
+      - 0.3
+      - 30.0
+      order: sha256('ar-teacher-emilia2-1000h-v1:' + id)
+      hours: 1000.0
+    teacher:
+      model: CohereLabs/cohere-transcribe-2.0
+      decoding: greedy, language=ar forced, bf16, 16 kHz mono
+      runtime: transformers 5.27.1, use_kernels=False
+    keep_rule:
+      text: non-empty, decoding ended with eos
+      lp_p10_min: -0.1
+      ctc_cover_max: 4.0
+      training_text: ar-v1; drop ar-4 / ar-5
+      eval_exclusion: 'Cohere text not an eval sentence (build_manifests.norm; open-audio-llm PR #175, refs >= 5 words)'
+    text: ar-v1 form of the Cohere text (scripts/ar_text.py)
+    hotwords: dropped (custom.hotwords removed)
+  provenance:
+    # 来源声明：Emilia2 的真实录音；文本是 Cohere Transcribe 2.0 的机器转写，记 machine；说话人来自 Emilia2 的说话人分离；新文字没有人听过。
+    audio_construction: real_recording
+    text_source: machine
+    speaker_source: model_inferred
+    listening:
+      status: none
+    allowed_uses:
+    - train
+    preparation_status: prepared
+    owner: mingdong
+    description: 'emilia2@ar-train-v1-20261128 的 1,000 小时子集，文字换成 Cohere Transcribe 2.0 的转写（2026-12-18，AF-941 第 3 步：阿语老师模型训练对照的实验组；对照组 emilia2@ar-teacher-orig-1000h-20261218 行与本版本完全相同，保留原文字）。原文字是 Emilia2
+      自带的 Qwen3-ASR 伪标签。文字是 Cohere 输出按 ar-v1 规整（去元音符号与延长符、东阿拉伯数字改西式、阿拉伯标点且句末有标点），custom.original_text 是原文字，custom.teacher 记模型、解码、原始输出、规整规则、lp_p10、lp_mean、ctc_cover。子集：按交付线 AF-943 冻结配置（m2-20261217/ce-data.yaml）的
+      Emilia2 一行取可用行（清洗通过、去掉排除名单 r7、0.3–30 秒，9,531,066 条 / 7,996.65 h），按 sha256（盐 ar-teacher-emilia2-1000h-v1:）排序取前 1,000 h（1,190,484 条）。重标：Cohere Transcribe 2.0（CohereLabs/cohere-transcribe-2.0，transformers
+      5.27.1，强制 language=ar，贪心解码，bf16，ACP 4 卡约 1.6 小时，失败 0 条），同一次推理记下词元对数概率的第 10 百分位（lp_p10）和模型自带 CTC 头的对齐覆盖度（ctc_cover）。保留规则在重标前写死：输出非空且以结束符收尾、lp_p10 ≥ −0.1、ctc_cover ≤ 4；按 ar-v1 规整后去掉 ar-4 / ar-5 行；Cohere
+      文字与阿拉伯语评测句相同的去掉（build_manifests.norm，以及 open-audio-llm PR #175 规则、测试句至少 5 个词）。去掉 193,878 条（Cohere lp_p10 < -0.1 189,229、Cohere ctc_cover > 4 4,198、Cohere text is an eval sentence 383、Cohere decoding
+      without eos 66、Cohere text empty 1、ar-5 other script 1），保留 996,606 条 / 816.626 h，两个版本的行完全相同。依据（AF-941 第 2 步）：用与 Cohere、Qwen 不同源的 NVIDIA stt_ar_fastconformer_hybrid_large_pc_v1.0 当裁判，Emilia2 试点 2,420 条里两种文字不同的 1,590 条判 Cohere 更对 74.7%、原文字 12.3%（其中抽检 200 条为 74.3% / 11.4%）；按裁判在 asr/ar-asr-test 上量出的偏向换算，估计至少 76% 的分歧行 Cohere 更对，门限 −0.1 时保留行错误率约 8–10%。没有人听审。custom.hotwords 去掉（没有训练流读 Emilia2 热词）。录音清单引用原版本的音频文件。'
+    speaker_label: 同 emilia2@ar-train-v1-20261128：speaker 是 Emilia2 对约 1 分钟片段做说话人分离的标签，跨片段的身份未知
+    source: emilia2@ar-train-v1-20261128 (emilia2@tts-unified-v0.1, language = 'ar')
+    license:
+    - not stated (emilia2@tts-unified-v0.1 records no license)
+    run_dir: /workspace/data/ae-runs/ar-opensource-1217/step3
+    scripts:
+    - /workspace/data/ae-runs/ar-opensource-1217/step3/make_emilia2_subset.py
+    - /workspace/data/ae-runs/ar-opensource-1217/step3/relabel_emilia2.py
+    - /workspace/data/ae-runs/ar-opensource-1217/step3/acp_relabel.sh
+    - /workspace/data/ae-runs/ar-opensource-1217/step3/build_versions.py
+    - /workspace/data/ae-runs/ar-opensource-1217/step3/register_versions.py
+    - /workspace/data/ae-runs/ar-opensource-1217/pilot/label_cohere.py
+    - /workspace/data/ae-runs/ar-opensource-1217/pilot/ctc_support.py
+    - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/scripts/ar_text.py
+    - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/scripts/build_manifests.py
+    - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/scripts/eval_isolation.py
+- schema_version: dataset-catalog/2.0
   dataset_id: opendatalab_multilingual
   version: ar-train-v1-20261128
   languages:
