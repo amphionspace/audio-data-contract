@@ -569,11 +569,12 @@ FoR for-norm 伪造检测训练集
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
-| [ielts_speaking@en-train-v1-20261217](../../catalog/af433_r10_relabel.yaml#L158) | — | 未登记 | 没有 |
+| [ielts_speaking@en-train-v1-20261217](../../catalog/af433_r10_relabel.yaml#L158) | 15.6 | 已登记 | 没有 |
 | [ielts_speaking@hf-5045c70ea687](../../catalog/ielts_speaking.yaml#L1) | 19.7 | 已登记 | 没有 |
 
-- `ielts_speaking@en-train-v1-20261217`：IELTS 口语模拟面试：只取面试窗内 Candidate / Examiner 句子，用第二个 ASR 引擎复核 Whisper 转写；角色沿用上游，不复核。先校准规则再跑全量
+- `ielts_speaking@en-train-v1-20261217`：IELTS 口语模拟面试的训练窗口。上游文字是 Whisper large-v3 转写，原样保留（含 uh、um 等填充词，带大小写和标点），不改写；用 Qwen3-ASR-1.7B 逐窗复核（Whisper 与上游同源，不作核对）。只取面试时间窗内标为 Candidate / Examiner 的句子，连续句拼成不超过 25 秒的窗口。保留 3,004 窗 / 15.58 h，丢掉 148 窗 / 0.61 h（抽 25 条约一半是真问题：时间戳错位、广告串入；被丢窗里考官句占 52%，保留窗里占 41%）。角色（custom.roles）沿用上游 Qwen3-14B 的结果，未复核；speaker 为空。源版本 hf-5045c70ea687 已按 video_id 排除 1 段与评测重合的录音，本版本不含它。规则、校准和被丢名单见 run_dir README 与 en/ielts-windows/dropped.jsonl
 - `ielts_speaking@hf-5045c70ea687`：上游为 Amanafif554/IELTS-Dataset-WAV-and-Trasnscription 的 c57b38aa。Whisper large-v3 自动转写，规则和 Qwen3-14B 校正角色和边界。 读 transcriptions/*.json 时按 video_id 应用 exclude_records，余 93 段。只用面试时间窗内标为 Candidate 或 Examiner 的句子。 7 份待复核，6 份无分数。分数来自模拟面试或标题。发布方未写明许可
+- 含派生版本（与源数据可能重叠）
 
 ### iemocap_ser
 
@@ -782,11 +783,12 @@ LibriSpeechMix 官方 TS 测试
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
-| [liva_au_conversations@en-train-v1-20261217](../../catalog/af433_r10_relabel.yaml#L197) | — | 未登记 | 没有 |
+| [liva_au_conversations@en-train-v1-20261217](../../catalog/af433_r10_relabel.yaml#L243) | 0.0 | 已登记 | 没有 |
 | [liva_au_conversations@hf-194f0c0f9636](../../catalog/liva_au_conversations.yaml#L1) | 0.1 | 已登记 | 没有 |
 
-- `liva_au_conversations@en-train-v1-20261217`：澳大利亚英语双声道通话样本：按声道用两个 ASR 引擎复核来源不明的转写；先校准规则再跑全量
+- `liva_au_conversations@en-train-v1-20261217`：澳大利亚英语双声道通话公开样本（3 段 × 60 秒）。每轮按说话人所在声道切，文字原样用发布方转写（来源未知），去掉 8 条纯非语音事件。两个引擎逐轮机核：45 轮中 40 轮与某一引擎词错率 ≤0.2，其余 5 轮只差拼写或不到 1 秒的附和，逐条看过后全部保留。说话人按声道区分，性别和地区来自发布方 metadata。规模很小，主要用于口音覆盖
 - `liva_au_conversations@hf-194f0c0f9636`：澳大利亚英语双人通话的公开样本。每段左右声道分开，两路波形不同。transcripts/ 中 53 条标注有 8 条纯非语音事件。发布方仅说明完整版转写经过两轮人工复核，样本转写来源未知，须复核。只统计公开的三分钟。发布方未写明许可
+- 含派生版本（与源数据可能重叠）
 
 ### ljspeech
 
