@@ -2052,14 +2052,14 @@
         train_text_overlap: 0
       provenance:
         description: GigaSpeechBench JPN 测试集（真实视频与播客，人工转写）按 sha256(id) 抽 8,000 段标注，按 sha256(id) 取前 N 条正例
-        speaker_source: corpus_labels
+        speaker_source: unknown
   provenance:
     # 来源声明：各公开测试集的真人录音原样整句使用（GigaSpeechBench 按发布方分段时间切句），不拼接、不加噪。参考文本是父版本原句，但记录没写 labels.reference_kind，
     # 按规则只能写 unknown。说话人 CV、GigaSpeechBench 用语料标注，FLEURS 没有（按 split 写）。没人听审；
     # 热词是 Qwen3.8-27B 抽取 + 复核、未经人工核对，所以只写选模，不写对外评测。
     audio_construction: real_recording
     text_source: unknown
-    speaker_source: [corpus_labels, none]
+    speaker_source: [corpus_labels, none, unknown]
     listening: {status: none}
     allowed_uses: [model_selection]
     superseded_by: hotword_bench@ja-v2-20261211
@@ -2203,7 +2203,7 @@
         train_text_overlap: 0
       provenance:
         description: GigaSpeechBench KOR 测试集（真实视频与播客，人工转写）按 sha256(id) 抽 8,000 段标注，按 sha256(id) 取前 N 条正例
-        speaker_source: corpus_labels
+        speaker_source: unknown
     zeroth_ko:
       artifacts:
         records:
@@ -2233,7 +2233,7 @@
     # 没人听审；热词是 Qwen3.8-27B 抽取 + 复核、未经人工核对，所以只写选模，不写对外评测。
     audio_construction: real_recording
     text_source: unknown
-    speaker_source: [corpus_labels, none]
+    speaker_source: [corpus_labels, none, unknown]
     listening: {status: none}
     allowed_uses: [model_selection]
     status: complete
@@ -2370,14 +2370,14 @@
         train_text_overlap: 0
       provenance:
         description: GigaSpeechBench IDN 测试集（真实视频与播客，人工转写）按 sha256(id) 抽 8,000 段标注，按 sha256(id) 取前 N 条正例
-        speaker_source: corpus_labels
+        speaker_source: unknown
   provenance:
     # 来源声明：各公开测试集的真人录音原样整句使用（GigaSpeechBench 按发布方分段时间切句），不拼接、不加噪。参考文本是父版本原句，但记录没写 labels.reference_kind，
     # 按规则只能写 unknown。说话人 CV、GigaSpeechBench 用语料标注，FLEURS 没有（按 split 写）。没人听审；
     # 热词是 Qwen3.8-27B 抽取 + 复核、未经人工核对，所以只写选模，不写对外评测。
     audio_construction: real_recording
     text_source: unknown
-    speaker_source: [corpus_labels, none]
+    speaker_source: [corpus_labels, none, unknown]
     listening: {status: none}
     allowed_uses: [model_selection]
     superseded_by: hotword_bench@id-v2-20261211
@@ -2512,14 +2512,14 @@
         train_text_overlap: 0
       provenance:
         description: GigaSpeechBench THA 测试集（真实视频与播客，人工转写）按 sha256(id) 抽 8,000 段标注，按 sha256(id) 取前 N 条正例
-        speaker_source: corpus_labels
+        speaker_source: unknown
   provenance:
     # 来源声明：各公开测试集的真人录音原样整句使用（GigaSpeechBench 按发布方分段时间切句），不拼接、不加噪。参考文本是父版本原句，但记录没写 labels.reference_kind，
     # 按规则只能写 unknown。说话人 CV、GigaSpeechBench 用语料标注，FLEURS 没有（按 split 写）。没人听审；
     # 热词是 Qwen3.8-27B 抽取 + 复核、未经人工核对，所以只写选模，不写对外评测。
     audio_construction: real_recording
     text_source: unknown
-    speaker_source: [corpus_labels, none]
+    speaker_source: [corpus_labels, none, unknown]
     listening: {status: none}
     allowed_uses: [model_selection]
     status: complete
@@ -2660,14 +2660,14 @@
         train_text_overlap: 0
       provenance:
         description: GigaSpeechBench JPN 测试集（真实视频与播客，人工转写）按 sha256(id) 抽 8,000 段标注，按 sha256(id) 取前 N 条正例
-        speaker_source: corpus_labels
+        speaker_source: unknown
   provenance:
     # 来源声明：各公开测试集的真人录音原样整句使用（GigaSpeechBench 按发布方分段时间切句），不拼接、不加噪；v2 只比 v1 少几条有问题的记录，
     # 音频和文本不变。参考文本是父版本原句，但记录没写 labels.reference_kind，按规则只能写 unknown。说话人 CV、GigaSpeechBench 用语料标注，
     # FLEURS 没有（按 split 写）。没人听审；热词是 Qwen3.8-27B 抽取 + 复核、未经人工核对，所以只写选模，不写对外评测。
     audio_construction: real_recording
     text_source: unknown
-    speaker_source: [corpus_labels, none]
+    speaker_source: [corpus_labels, none, unknown]
     listening: {status: none}
     allowed_uses: [model_selection]
     status: complete
@@ -2948,14 +2948,14 @@
         train_text_overlap: 0
       provenance:
         description: GigaSpeechBench IDN 测试集（真实视频与播客，人工转写）按 sha256(id) 抽 8,000 段标注，按 sha256(id) 取前 N 条正例；id-v2-20261211 去掉 1 条（text_missing 1）
-        speaker_source: corpus_labels
+        speaker_source: unknown
   provenance:
     # 来源声明：各公开测试集的真人录音原样整句使用（GigaSpeechBench 按发布方分段时间切句），不拼接、不加噪；v2 只比 v1 少几条有问题的记录，
     # 音频和文本不变。参考文本是父版本原句，但记录没写 labels.reference_kind，按规则只能写 unknown。说话人 CV、GigaSpeechBench 用语料标注，
     # FLEURS 没有（按 split 写）。没人听审；热词是 Qwen3.8-27B 抽取 + 复核、未经人工核对，所以只写选模，不写对外评测。
     audio_construction: real_recording
     text_source: unknown
-    speaker_source: [corpus_labels, none]
+    speaker_source: [corpus_labels, none, unknown]
     listening: {status: none}
     allowed_uses: [model_selection]
     status: complete

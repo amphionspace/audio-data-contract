@@ -552,7 +552,7 @@
     # 说话人是发布方在一条录音内的编号；本方没人听审。公开测试集，可对外评测。
     audio_construction: real_recording
     text_source: unknown
-    speaker_source: corpus_labels
+    speaker_source: unknown
     listening: {status: none}
     allowed_uses: [model_selection, external_evaluation]
     summary: GigaSpeechBench 日语 test
@@ -808,7 +808,7 @@
     # 说话人是发布方在一条录音内的编号；本方没人听审。公开测试集，可对外评测。
     audio_construction: real_recording
     text_source: unknown
-    speaker_source: corpus_labels
+    speaker_source: unknown
     listening: {status: none}
     allowed_uses: [model_selection, external_evaluation]
     summary: GigaSpeechBench 印尼语 test
@@ -1093,7 +1093,7 @@
     # 说话人是发布方在一条录音内的编号；本方没人听审。公开测试集，可对外评测。
     audio_construction: real_recording
     text_source: unknown
-    speaker_source: corpus_labels
+    speaker_source: unknown
     listening: {status: none}
     allowed_uses: [model_selection, external_evaluation]
     summary: GigaSpeechBench 泰语 test
@@ -1354,7 +1354,7 @@
     # 说话人是发布方在一条录音内的编号；本方没人听审。公开测试集，可对外评测。
     audio_construction: real_recording
     text_source: unknown
-    speaker_source: corpus_labels
+    speaker_source: unknown
     listening: {status: none}
     allowed_uses: [model_selection, external_evaluation]
     summary: GigaSpeechBench 韩语 test

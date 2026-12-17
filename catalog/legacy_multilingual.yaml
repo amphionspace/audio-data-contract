@@ -1255,7 +1255,7 @@
           duration_basis: 'sum of supervisions durations; overlapping segments may count speech more than once; sources: multilingual:es/mls_es/data/manifests/mls-spanish_supervisions_test_punc.jsonl.gz'
         provenance:
           text_source: model_output
-          allowed_uses: [model_selection, external_evaluation]
+          allowed_uses: [model_selection]
       train:
         artifacts:
           recordings:

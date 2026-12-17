@@ -1598,7 +1598,7 @@
         dropped_empty_transcripts: 62
       provenance:
         description: VoxPopuli fr test：欧洲议会法语现场发言录音（2009–2020）；转写取 raw_text（带大小写和标点）。
-        speaker_source: corpus_labels
+        speaker_source: [corpus_labels, none]
     voxpopuli-de:
       artifacts:
         records:
@@ -1614,7 +1614,7 @@
         dropped_empty_transcripts: 2
       provenance:
         description: VoxPopuli de test：欧洲议会德语现场发言录音（2009–2020）；转写取 raw_text（带大小写和标点）。
-        speaker_source: corpus_labels
+        speaker_source: [corpus_labels, none]
     golos-crowd:
       artifacts:
         records:

@@ -156,7 +156,7 @@
       # 可选模和对外评测。
       audio_construction: real_recording
       text_source: unknown
-      speaker_source: [corpus_labels, none]
+      speaker_source: [unknown, none]
       listening: {status: none}
       allowed_uses: [model_selection, external_evaluation]
       summary: 多方言多语种 ASR 评测（GigaSpeechBench）
