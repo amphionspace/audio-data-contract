@@ -6951,6 +6951,18 @@ VoxPopuli 法语欧洲议会发言
 
 - `voxpopuli_fr@hf-42f01879c780`：VoxPopuli 人工转写 ASR 数据的 fr test（HF parquet 转换版，音频以 wav 字节存在 parquet 内）；train/validation 未下载
 
+### warsh_recitations
+
+阿语 Warsh 读法朗读片段，59 位朗读者
+
+语言：ar · 任务：语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [warsh_recitations@hf-6b71aedbad1e](../../catalog/warsh_recitations.yaml#L1) | 1,511.0 | 已登记 | 没有 |
+
+- `warsh_recitations@hf-6b71aedbad1e`：读取 clips/train.jsonl.gz，每行一个片段，id 形如 `abdallah_alobaid/001/3930`；按 file 打开 audio/ 下的整章 FLAC（16 kHz 单声道）， 取 start 至 end 秒，不另切文件。应用 exclude_records 后余 532,763 条、1,375.1444 小时。片段的词位置是语音模型对 Warsh 标准文本的匹配结果， phonemes 由文本生成，不是听写；训练文字须交 AF-151 补标。节号按 Warsh 本的 Madani 计数（共 6,214 节），和 Hafs 的 Kufan 计数（6,236 节）不同， 和其他古兰经来源按章节对照时要先换算。只下了 train 划分的 59 位朗读者，test、held_out 的朗读者和 validation 片段都没下。 发布方自己不给音频许可，LICENSE.md 引两个来源站的条款：midad.com 限个人非商用并注明来源（37 位朗读者只来自它），mp3quran.net 允许任何人使用（另 22 位来自其一或两者）
+
 ### wham
 
 WHAM! 噪声训练划分

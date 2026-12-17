@@ -1,6 +1,6 @@
 # 数据总览
 
-当前登记 **407 个数据集**；另有 **33 个下载来源声明**和 **1 个训练混合配方**。登记不代表本机文件已齐备。
+当前登记 **408 个数据集**；另有 **33 个下载来源声明**和 **1 个训练混合配方**。登记不代表本机文件已齐备。
 
 时长取单个版本的最大值，不跨版本相加；≈ 为参考表或估算值，— 为暂无完整时长。各版本的时长、说明、COS 地址和质量证据见[版本明细](data-versions.md)。
 
@@ -435,6 +435,7 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [voxforge_spanish](data-versions.md#voxforge_spanish) | es | 语音识别 | 49.7 | VoxForge 西语朗读（多为西班牙） | `备份桶:audio-data-contract/datasets/voxforge_spanish/` |
 | [voxpopuli_de](data-versions.md#voxpopuli_de) | de | 语音识别 | — | VoxPopuli 德语欧洲议会发言 | `备份桶:audio-data-contract/datasets/voxpopuli_de/` |
 | [voxpopuli_fr](data-versions.md#voxpopuli_fr) | fr | 语音识别 | — | VoxPopuli 法语欧洲议会发言 | `备份桶:audio-data-contract/datasets/voxpopuli_fr/` |
+| [warsh_recitations](data-versions.md#warsh_recitations) | ar | 语音识别 | 1,511.0 | 阿语 Warsh 读法朗读片段，59 位朗读者 | 没有 |
 | [wham](data-versions.md#wham) | und | noise | — | WHAM! 噪声训练划分 | `备份桶:audio-data-contract/datasets/wham/` |
 | [wham_noise](data-versions.md#wham_noise) | und | noise | 81.7 | 湾区餐厅、咖啡馆等真实环境噪声（WHAM!） | `备份桶:audio-data-contract/datasets/noise_open/` |
 | [wikipedia_spanish](data-versions.md#wikipedia_spanish) | es | 语音识别 | 25.6 | 西语维基百科条目朗读 | `备份桶:audio-data-contract/datasets/wikipedia_spanish/` |
