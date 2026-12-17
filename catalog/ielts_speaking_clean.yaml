@@ -47,6 +47,9 @@
     source_keys:
     - namespace: youtube
       fields: [video_id]
+    eval_isolation: >-
+      2026-12-17 对照可读取的 486,603 条不同参考，11,658 条标注中有 1 句与 common_voice_en@icefall-20260908:test 相同，
+      也见于英语热词和多语种评测的 cv-en 划分。该句虽在面试窗外，原始音频仍包含它，按 video_id 排除整段。
     description: >-
       上游为 Amanafif554/IELTS-Dataset-WAV-and-Trasnscription 的 c57b38aa。Whisper large-v3 自动转写，规则和 Qwen3-14B 校正角色和边界。
       读 transcriptions/*.json 时按 video_id 应用 exclude_records，余 93 段。只用面试时间窗内标为 Candidate 或 Examiner 的句子。

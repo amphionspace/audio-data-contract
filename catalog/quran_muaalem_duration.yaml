@@ -47,6 +47,9 @@
     source_keys:
     - namespace: muaalem_annotated_v3
       fields: [source_id]
+    eval_isolation: >-
+      2026-12-17 对照可读取的 486,603 条不同参考，4 个原段的 22 条记录与 common_voice_ar@ar-eval-v1-20261127:test 同句，
+      同样出现在多语种评测的 cv-ar 划分，部分也见于阿语目标说话人识别评测。按 clip_id 排除这 22 条及另 3,486 条重复波形。
     description: >-
       只读 madd/train-*.parquet。按 clip_id 应用 exclude_records 后余 10,582 条约 8.2970 小时，仍有交叠。uthmani_text 对应原段，短片须重新打标。
       ghunnah 全部为跨片段拼接，且含发布方标作测试用途的朗读者 29。该目录完全排除，禁止递归加载父目录。
