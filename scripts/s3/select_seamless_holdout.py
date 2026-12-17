@@ -27,6 +27,8 @@ import os
 import re
 from pathlib import Path
 
+import soundfile as sf
+
 MAX_SESSIONS, MIN_PARTICIPANTS, MIN_SESSIONS = 50, 30, 300
 PID = re.compile(r"_P(\d+)[A-Za-z]?\.flac$")
 
@@ -35,6 +37,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--pairs", type=Path, required=True)
     parser.add_argument("--devtest-audio", type=Path, required=True)
+    parser.add_argument("--roots", default="/workspace/data/registry/roots.json")
     parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
     devtest = {m.group(1) for _, _, files in os.walk(args.devtest_audio) for f in files if (m := PID.search(f))}
@@ -44,7 +47,7 @@ def main():
             row = json.loads(line)
             if row["dataset"] == "seamless_interaction":
                 sessions.append((row["session"], [PID.search(p).group(1) for p in row["files"]],
-                                 row["frames"][0] / 16000))
+                                 (row["frames"][0], row["files"][0])))
     degree = collections.Counter(p for _, ps, _ in sessions for p in ps)
     eligible = sorted((p for p, n in degree.items() if p not in devtest and n <= MAX_SESSIONS),
                       key=lambda p: hashlib.sha256(f"s3-seamless-holdout\0{p}".encode()).hexdigest())
@@ -55,6 +58,8 @@ def main():
         held.add(p)
         test = [s for s in sessions if set(s[1]) & held and not set(s[1]) & devtest]
     excluded = [s for s in sessions if set(s[1]) & held]
+    root = Path(json.loads(Path(args.roots).read_text())["seamless_interaction"])
+    hours = {s: frames / sf.info(root / path).samplerate / 3600 for s, _, (frames, path) in excluded}
     args.output_dir.mkdir(parents=True, exist_ok=True)
     (args.output_dir / "participants.txt").write_text("".join(p + "\n" for p in sorted(held)))
     (args.output_dir / "test-sessions.tsv").write_text(
@@ -64,9 +69,9 @@ def main():
     report = {"devtest_participants": len(devtest), "train_participants": len(degree),
               "train_participants_also_in_devtest": len(set(degree) & devtest),
               "held_participants": len(held), "test_sessions": len(test),
-              "test_hours": round(sum(h for _, _, h in test) / 3600, 2),
+              "test_hours": round(sum(hours[s] for s, _, _ in test), 2),
               "train_excluded_sessions": len(excluded),
-              "train_excluded_hours": round(sum(h for _, _, h in excluded) / 3600, 2),
+              "train_excluded_hours": round(sum(hours.values()), 2),
               "params": {"max_sessions": MAX_SESSIONS, "min_participants": MIN_PARTICIPANTS,
                          "min_sessions": MIN_SESSIONS}}
     (args.output_dir / "report.json").write_text(json.dumps(report, indent=1) + "\n")
