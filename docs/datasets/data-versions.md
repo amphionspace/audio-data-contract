@@ -561,7 +561,7 @@ FoR for-norm 伪造检测训练集
 
 - `icsi@modelscope-argmaxinc-20261025`：ICSI 会议语料：伯克利 ICSI 研究所 2000–2002 年录的 75 场真实英文工作会议（每场 3–10 人，共 53 位登记说话人），71.7 小时。这一版的音频是官方的近讲混合音轨（把所有人的头戴麦叠成一路，16 kHz 单声道），每场带说话人分段（12.9 万段），适合做说话人日志评测；另附官方 MRT 原始转写（含时间、说话人）和 NXT 标注（词、分段、对话行为），可做多人会议 ASR。不含远场桌面麦通道
 
-### ielts_speaking_clean
+### ielts_speaking
 
 英语口语模拟面试录音
 
@@ -569,9 +569,9 @@ FoR for-norm 伪造检测训练集
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
-| [ielts_speaking_clean@hf-5045c70ea687](../../catalog/ielts_speaking_clean.yaml#L1) | 19.7 | 已登记 | 没有 |
+| [ielts_speaking@hf-5045c70ea687](../../catalog/ielts_speaking.yaml#L1) | 19.7 | 已登记 | 没有 |
 
-- `ielts_speaking_clean@hf-5045c70ea687`：上游为 Amanafif554/IELTS-Dataset-WAV-and-Trasnscription 的 c57b38aa。Whisper large-v3 自动转写，规则和 Qwen3-14B 校正角色和边界。 读 transcriptions/*.json 时按 video_id 应用 exclude_records，余 93 段。只用面试时间窗内标为 Candidate 或 Examiner 的句子。 7 份待复核，6 份无分数。分数来自模拟面试或标题。发布方未写明许可
+- `ielts_speaking@hf-5045c70ea687`：上游为 Amanafif554/IELTS-Dataset-WAV-and-Trasnscription 的 c57b38aa。Whisper large-v3 自动转写，规则和 Qwen3-14B 校正角色和边界。 读 transcriptions/*.json 时按 video_id 应用 exclude_records，余 93 段。只用面试时间窗内标为 Candidate 或 Examiner 的句子。 7 份待复核，6 份无分数。分数来自模拟面试或标题。发布方未写明许可
 
 ### iemocap_ser
 

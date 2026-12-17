@@ -1,5 +1,5 @@
 - schema_version: dataset-catalog/2.0
-  dataset_id: ielts_speaking_clean
+  dataset_id: ielts_speaking
   version: hf-5045c70ea687
   languages: [en]
   tasks: [asr]
@@ -7,7 +7,7 @@
   artifacts:
   - name: source
     kind: hf-dataset-snapshot
-    root_alias: ielts_speaking_clean
+    root_alias: ielts_speaking
     relative_path: source/hf-5045c70ea687
     metadata:
       file_count: 289
@@ -15,13 +15,13 @@
       tree_sha256: 1f5de319739bc89cbc9896e2dc564f5b56f172aec1a1e45d8d75e3f2ae405efd
   - name: download_state
     kind: dataset-state
-    root_alias: ielts_speaking_clean
+    root_alias: ielts_speaking
     relative_path: versions/hf-5045c70ea687/download_state/state.json
-    expected_bytes: 972
-    sha256: d6463047eeb6d72e7a06e28e059a70139c50f7f293b4d39de2f9c27476be0964
+    expected_bytes: 954
+    sha256: 88abaf2d421486508b18ac2d6a51769c7aeb35dc13bc2a9dce1f1645d59ac228
   - name: text-overlap
     kind: record-id-list
-    root_alias: ielts_speaking_clean
+    root_alias: ielts_speaking
     relative_path: versions/hf-5045c70ea687/isolation/text-overlap.txt
     expected_bytes: 12
     sha256: 79af2ff8c6aed3118f2b4bfeaa73858078a82d55cea04f29ff53b22d11132ef6

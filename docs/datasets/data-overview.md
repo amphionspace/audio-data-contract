@@ -60,7 +60,7 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [hifitts](data-versions.md#hifitts) | en | 语音识别、语音合成 | 291.7 | 英文有声书高保真朗读（Hi-Fi TTS） | `备份桶:audio-data-contract/DATA-TTS-UNIFIED/datasets/hifitts/`、`TTS 桶:HiFiTTS/`（原始数据） |
 | [hifitts2](data-versions.md#hifitts2) | en | 语音识别、语音合成 | 35,932.7 | 英文有声书高保真朗读（Hi-Fi TTS 2） | `备份桶:audio-data-contract/DATA-TTS-UNIFIED/datasets/hifitts2/` |
 | [icsi](data-versions.md#icsi) | en | 语音识别、说话人分段与归属 | 71.7 | 伯克利 ICSI 英文工作会议（近讲混合音轨） | `备份桶:audio-data-contract/datasets/icsi/` |
-| [ielts_speaking_clean](data-versions.md#ielts_speaking_clean) | en | 语音识别 | 19.7 | 英语口语模拟面试录音 | 没有 |
+| [ielts_speaking](data-versions.md#ielts_speaking) | en | 语音识别 | 19.7 | 英语口语模拟面试录音 | 没有 |
 | [iemocap_ser](data-versions.md#iemocap_ser) | en | 语音情感识别 | 1.5 | 英文双人表演对话情感识别评测（IEMOCAP） | 快照 20260914、`备份桶:audio-data-contract/datasets/iemocap_ser/` |
 | [krisp_voice_isolation](data-versions.md#krisp_voice_isolation) | en | 语音识别 | 5.6 | 旁边有人说话时的真实录音转写评测（Krisp） | 没有 |
 | [legco_speech_en](data-versions.md#legco_speech_en) | en | 语音识别 | 249.6 | 香港立法会会议英语 | 快照 20260914、`备份桶:audio-data-contract/datasets/legco_speech_en/` |
