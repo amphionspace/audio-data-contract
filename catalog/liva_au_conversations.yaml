@@ -46,7 +46,7 @@
     description: 澳大利亚英语双人通话的公开样本。每段左右声道分开，两路波形不同。transcripts/ 中 53 条标注有 8 条纯非语音事件。发布方仅说明完整版转写经过两轮人工复核，样本转写来源未知，须复核。只统计公开的三分钟。发布方未写明许可。
     license:
     - unspecified
-    download_scope: Three public Australian English stereo call samples and reviewed transcripts
+    download_scope: Three public Australian English stereo call samples and their transcripts of unknown origin
     expected_download_files: 9
     expected_download_bytes: 34584714
     integrity: verified

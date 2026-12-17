@@ -1,0 +1,61 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: ielts_speaking_clean
+  version: hf-5045c70ea687
+  languages: [en]
+  tasks: [asr]
+  aliases: []
+  artifacts:
+  - name: source
+    kind: hf-dataset-snapshot
+    root_alias: ielts_speaking_clean
+    relative_path: source/hf-5045c70ea687
+    metadata:
+      file_count: 289
+      expected_bytes: 12543410067
+      tree_sha256: 1f5de319739bc89cbc9896e2dc564f5b56f172aec1a1e45d8d75e3f2ae405efd
+  - name: download_state
+    kind: dataset-state
+    root_alias: ielts_speaking_clean
+    relative_path: versions/hf-5045c70ea687/download_state/state.json
+    expected_bytes: 972
+    sha256: d6463047eeb6d72e7a06e28e059a70139c50f7f293b4d39de2f9c27476be0964
+  - name: text-overlap
+    kind: record-id-list
+    root_alias: ielts_speaking_clean
+    relative_path: versions/hf-5045c70ea687/isolation/text-overlap.txt
+    expected_bytes: 12
+    sha256: 79af2ff8c6aed3118f2b4bfeaa73858078a82d55cea04f29ff53b22d11132ef6
+    metadata: {record_count: 1, description: 完整录音有一句与评测参考相同，按 video_id 排除整段}
+  splits:
+    train:
+      artifacts: {source: [source], exclude_records: [text-overlap]}
+      statistics:
+        count: 94
+        duration_hours: 19.7400
+        duration_basis: Full decode of all untrimmed 44.1 kHz stereo WAVs before exclusions and interview windowing
+  provenance:
+    audio_construction: real_conversation
+    text_source: machine
+    speaker_source: model_inferred
+    listening: {status: none}
+    allowed_uses: [train]
+    summary: 英语口语模拟面试录音
+    source: Hugging Face
+    source_id: vicky0710/IELTS-Speaking-Clean-1
+    revision: 5045c70ea6875a3c0e5eacd95c44ba72754061f2
+    url: https://huggingface.co/datasets/vicky0710/IELTS-Speaking-Clean-1
+    source_keys:
+    - namespace: youtube
+      fields: [video_id]
+    description: >-
+      上游为 Amanafif554/IELTS-Dataset-WAV-and-Trasnscription 的 c57b38aa。Whisper large-v3 自动转写，规则和 Qwen3-14B 校正角色和边界。
+      读 transcriptions/*.json 时按 video_id 应用 exclude_records，余 93 段。只用面试时间窗内标为 Candidate 或 Examiner 的句子。
+      7 份待复核，6 份无分数。分数来自模拟面试或标题。发布方未写明许可。
+    license: [unspecified]
+    download_scope: All 94 recordings, transcripts and cleaning reports
+    expected_download_files: 289
+    expected_download_bytes: 12543410067
+    integrity: verified
+    integrity_method: Pinned LFS SHA256 and Git blob SHA1 in versions/hf-5045c70ea687/download_state/verified.jsonl
+    intake_task: AF-433
+    local_scan_date: '2026-12-17'

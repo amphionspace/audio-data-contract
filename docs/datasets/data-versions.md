@@ -561,6 +561,18 @@ FoR for-norm 伪造检测训练集
 
 - `icsi@modelscope-argmaxinc-20261025`：ICSI 会议语料：伯克利 ICSI 研究所 2000–2002 年录的 75 场真实英文工作会议（每场 3–10 人，共 53 位登记说话人），71.7 小时。这一版的音频是官方的近讲混合音轨（把所有人的头戴麦叠成一路，16 kHz 单声道），每场带说话人分段（12.9 万段），适合做说话人日志评测；另附官方 MRT 原始转写（含时间、说话人）和 NXT 标注（词、分段、对话行为），可做多人会议 ASR。不含远场桌面麦通道
 
+### ielts_speaking_clean
+
+英语口语模拟面试录音
+
+语言：en · 任务：语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [ielts_speaking_clean@hf-5045c70ea687](../../catalog/ielts_speaking_clean.yaml#L1) | 19.7 | 已登记 | 没有 |
+
+- `ielts_speaking_clean@hf-5045c70ea687`：上游为 Amanafif554/IELTS-Dataset-WAV-and-Trasnscription 的 c57b38aa。Whisper large-v3 自动转写，规则和 Qwen3-14B 校正角色和边界。 读 transcriptions/*.json 时按 video_id 应用 exclude_records，余 93 段。只用面试时间窗内标为 Candidate 或 Examiner 的句子。 7 份待复核，6 份无分数。分数来自模拟面试或标题。发布方未写明许可
+
 ### iemocap_ser
 
 英文双人表演对话情感识别评测（IEMOCAP）
@@ -6660,6 +6672,18 @@ MLS 葡语有声书朗读
 | [open_large_bn@legacy](../../catalog/legacy_multilingual.yaml#L459) | 5,045.8 | 已登记 | 快照 20260914 |
 
 - 有含标点版本
+
+### quran_muaalem_duration
+
+阿语朗读长音片段（仅 Madd 训练分片）
+
+语言：ar · 任务：语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [quran_muaalem_duration@hf-1b8718ea7469](../../catalog/quran_muaalem_duration.yaml#L1) | 15.9 | 已登记 | 没有 |
+
+- `quran_muaalem_duration@hf-1b8718ea7469`：只读 madd/train-*.parquet。按 clip_id 应用 exclude_records 后余 10,582 条约 8.2970 小时，仍有交叠。uthmani_text 对应原段，短片须重新打标。 ghunnah 全部为跨片段拼接，且含发布方标作测试用途的朗读者 29。该目录完全排除，禁止递归加载父目录
 
 ### quranic_surah_exp
 

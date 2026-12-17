@@ -275,5 +275,7 @@
   "emilia_nv": "/workspace/data/datasets/emilia_nv",
   "smiip_nv": "/workspace/data/datasets/smiip_nv",
   "liva_au_conversations": "/workspace/data/datasets/liva_au_conversations",
-  "quranic_surah_exp": "/workspace/data/datasets/quranic_surah_exp"
+  "quranic_surah_exp": "/workspace/data/datasets/quranic_surah_exp",
+  "ielts_speaking_clean": "/workspace/data/datasets/ielts_speaking_clean",
+  "quran_muaalem_duration": "/workspace/data/datasets/quran_muaalem_duration"
 }
