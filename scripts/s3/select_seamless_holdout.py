@@ -12,10 +12,15 @@ D60 audio-tower distill run), so English test items come from the train split in
 - every train session with a held-out participant stays out of training labels (D group), so the test voices are
   never trained on.
 
-Participant ids are the digits after "_P" in the track file names (a trailing letter is a recording variant).
+Participant numbers are the digits after "_P" in file names (a trailing letter is a recording variant). A number is
+unique only within a vendor (the V00..V03 session prefix), so the same number can be different people in different
+vendors. Selection and the dev/test check match on the number alone, which is conservative: every person carrying a
+held-out number is held out, and a number seen anywhere in dev/test is never eligible. The report also counts people
+as (vendor, number). Dev/test participants are read from the member names of every dev/test tar of the source
+download (headers only), not from a derived version.
 
     python -I select_seamless_holdout.py --pairs paired-tracks-20261216.jsonl.gz \
-        --devtest-audio <seamless>/versions/train-label-v1-20261203/audio16k --output-dir <dir>
+        --devtest-source <seamless>/source/hf-ba9e212ab927 --output-dir <dir>
 """
 
 import argparse
@@ -23,24 +28,33 @@ import collections
 import gzip
 import hashlib
 import json
-import os
 import re
+import tarfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import soundfile as sf
 
 MAX_SESSIONS, MIN_PARTICIPANTS, MIN_SESSIONS = 50, 30, 300
 PID = re.compile(r"_P(\d+)[A-Za-z]?\.flac$")
+MEMBER = re.compile(r"(V\d\d)_S\d+_I\d+_P(\d+)[A-Za-z]?\.")
+
+
+def tar_people(path):
+    with tarfile.open(path, "r:") as archive:
+        return {m.groups() for m in map(MEMBER.search, archive.getnames()) if m}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--pairs", type=Path, required=True)
-    parser.add_argument("--devtest-audio", type=Path, required=True)
+    parser.add_argument("--devtest-source", type=Path, required=True)
     parser.add_argument("--roots", default="/workspace/data/registry/roots.json")
     parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
-    devtest = {m.group(1) for _, _, files in os.walk(args.devtest_audio) for f in files if (m := PID.search(f))}
+    with ThreadPoolExecutor(16) as pool:
+        devtest_people = set().union(*pool.map(tar_people, sorted(args.devtest_source.rglob("*.tar"))))
+    devtest = {number for _, number in devtest_people}
     sessions = []
     with gzip.open(args.pairs, "rt", encoding="utf-8") as f:
         for line in f:
@@ -58,6 +72,7 @@ def main():
         held.add(p)
         test = [s for s in sessions if set(s[1]) & held and not set(s[1]) & devtest]
     excluded = [s for s in sessions if set(s[1]) & held]
+    held_people = {(s.split("_")[0], p) for s, ps, _ in excluded for p in ps if p in held}
     root = Path(json.loads(Path(args.roots).read_text())["seamless_interaction"])
     hours = {s: frames / sf.info(root / path).samplerate / 3600 for s, _, (frames, path) in excluded}
     args.output_dir.mkdir(parents=True, exist_ok=True)
@@ -66,9 +81,10 @@ def main():
         "session\tuser_participants\n"
         + "".join(f"{s}\t{','.join(p for p in ps if p in held)}\n" for s, ps, _ in sorted(test)))
     (args.output_dir / "train-excluded-sessions.txt").write_text("".join(s + "\n" for s, _, _ in sorted(excluded)))
-    report = {"devtest_participants": len(devtest), "train_participants": len(degree),
-              "train_participants_also_in_devtest": len(set(degree) & devtest),
-              "held_participants": len(held), "test_sessions": len(test),
+    report = {"devtest_numbers": len(devtest), "devtest_people": len(devtest_people),
+              "train_numbers": len(degree),
+              "train_numbers_also_in_devtest": len(set(degree) & devtest),
+              "held_numbers": len(held), "held_people": len(held_people), "test_sessions": len(test),
               "test_hours": round(sum(hours[s] for s, _, _ in test), 2),
               "train_excluded_sessions": len(excluded),
               "train_excluded_hours": round(sum(hours.values()), 2),
