@@ -7,7 +7,7 @@ AF-433 第 10 轮收集的原始来源按 `roots.json` 解析根目录，只读�
 | [澳大利亚英语通话](https://huggingface.co/datasets/liva-ai/australian-accented-english/tree/194f0c0f9636ee9bc0a9bf2c79cb346a4f0fe320) `liva_au_conversations@hf-194f0c0f9636` | 3 段各 60 秒的双声道样本，合计 0.05 小时 | 按 `audio/metadata.jsonl` 的 `conversation_id` 配对 `audio/*.wav` 和 `transcripts/*.json`。左右声道分别对应两位说话人。 |
 | [阿语朗读](https://huggingface.co/datasets/rabah2026/Quranic_Surah_Corpus_Exp/tree/9600c334c984a3c7fe5262ee80d8e04da369b2bd) `quranic_surah_exp@hf-9600c334c984` | 1 人朗读第 50 至 114 章，共 65 条，约 3.57 小时 | 读取 `Hafs_An_Assim/saad_al_ghamdi_murattal/*.parquet` 的 `audio.bytes`。音频为双声道 MP3，两个声道来自同一条朗读。 |
 | [英语模拟面试](https://huggingface.co/datasets/vicky0710/IELTS-Speaking-Clean-1/tree/5045c70ea6875a3c0e5eacd95c44ba72754061f2) `ielts_speaking@hf-5045c70ea687` | 94 条完整录音约 19.74 小时。排除一条后 93 条，面试时间窗合计 17.8120 小时 | 用 `transcriptions/*.json` 的 `file_name` 匹配 `data/*.wav`，按 `video_id` 排除 `text-overlap.txt` 中的录音。 |
-| [阿语长音](https://huggingface.co/datasets/abdo666666666/quran-muaalem-ghunnah-madd-dataset/tree/1b8718ea7469bef2b4d924cb92514a33ad2d740c/madd) `quran_muaalem_duration@hf-1b8718ea7469` | Madd 原始 14,090 条约 15.8992 小时，过滤后 9,834 条约 7.5785 小时，仍有时间重叠 | 仅从 `madd` 目录读 6 个 `train-*.parquet` 的 `audio.bytes`，按 `clip_id` 排除 `madd-exclude.txt` 和 `madd-verse-exclude.txt` 中的片段。 |
+| [阿语长音](https://huggingface.co/datasets/abdo666666666/quran-muaalem-ghunnah-madd-dataset/tree/1b8718ea7469bef2b4d924cb92514a33ad2d740c/madd) `quran_muaalem_duration@hf-1b8718ea7469` | Madd 原始 14,090 条约 15.8992 小时，过滤后 9,794 条约 7.5529 小时，仍有时间重叠 | 仅从 `madd` 目录读 6 个 `train-*.parquet` 的 `audio.bytes`，按 `clip_id` 排除 `madd-exclude.txt` 和 `madd-verse-exclude-v2.txt` 中的片段。 |
 
 澳英 3 条 WAV 均已完整解码。发布方只在完整版规格中说明了两轮人工复核。公开样本的转写来源未知，交 AF-151 复核。53 条标注中有 8 条纯非语音事件。按 ADC 的同句规则，53 条标注与当天 AmphionEval 正式目录中提取的 486,603 条不同参考文本没有匹配。另有 113 个划分未解析、1,963 个划分未取到符合长度要求的参考。此结果只覆盖可读的参考文本。
 
@@ -15,7 +15,7 @@ AF-433 第 10 轮收集的原始来源按 `roots.json` 解析根目录，只读�
 
 英语模拟面试按同一批参考查了 11,658 句。有一句在面试时间窗外且已标为 `removed`，原始 WAV 仍含这段音频，因此整条录音排除。其余只取 `test_start_sec` 至 `test_end_sec` 内标为 `Examiner` 或 `Candidate` 的 10,468 句。原始转写来自 Whisper large-v3，自动校正角色和边界，交 AF-151 复核。模拟分数来自视频或标题，不能当成官方成绩。
 
-Madd 的[生成代码](https://github.com/omar2004khaled/quran-muaalem/blob/74a3bba4a04ad26e77f56825e7c55da153c6e708/src/quran_muaalem/madd_dataset/pipeline.py)从原录音截取片段。实收朗读者编号为 0、3、6、11、25、28。`uthmani_text` 属于原段，须交 AF-151 重新核对片段文字。用原段文字与同一批参考比对，先排除 4 个 `source_id` 对应的 22 条，再按文件名、行号顺序保留每个 16 kHz 单声道 PCM16 波形的首次出现，排除另 3,486 条。原段文字是原写法，和评测参考的现代写法对不上，同日改按章:节比对（见下文“古兰经评测隔离”），片段所跨任一节与评测重合即排除，`madd-verse-exclude.txt` 共 1,039 条，涉及 70 节，其中 748 条是新增。派生前按 `source_id` 分组，复查与其他朗读库的重叠和补标后的同句。
+Madd 的[生成代码](https://github.com/omar2004khaled/quran-muaalem/blob/74a3bba4a04ad26e77f56825e7c55da153c6e708/src/quran_muaalem/madd_dataset/pipeline.py)从原录音截取片段。实收朗读者编号为 0、3、6、11、25、28。`uthmani_text` 属于原段，须交 AF-151 重新核对片段文字。用原段文字与同一批参考比对，先排除 4 个 `source_id` 对应的 22 条，再按文件名、行号顺序保留每个 16 kHz 单声道 PCM16 波形的首次出现，排除另 3,486 条。原段文字是原写法，和评测参考的现代写法对不上，同日改按章:节比对（见下文“古兰经评测隔离”），片段所跨任一节与评测重合即排除，`madd-verse-exclude-v2.txt` 共 1,089 条，涉及 76 节，其中 788 条是新增。派生前按 `source_id` 分组，复查与其他朗读库的重叠和补标后的同句。
 
 下载状态覆盖两个目录和附属文件共 17 个文件。`ghunnah` 的 5,750 条全部标为 `cross_clip`，其中 1,008 条的朗读者编号 29 在发布说明里列作测试用途。整个目录未列入任何划分，勿递归加载上级目录。
 
@@ -31,7 +31,7 @@ Madd 的[生成代码](https://github.com/omar2004khaled/quran-muaalem/blob/74a3
 
 [`quran_audio_ayah@hf-cddeaecdcb9a`](https://huggingface.co/datasets/nour-world/quran-audio/tree/cddeaecdcb9a36a79e728def5a4f001795a60085) 发布方标注 CC0-1.0，列出的来源为 EveryAyah 和 King Fahd Glorious Quran Printing Complex。`data/train-*.parquet` 的 261 个分片共 318,036 条，覆盖 51 个朗读者标签和 6,236 个章、节组合。
 
-读取时用 `f"{reciter}:{chapter}:{verse}"` 构造 `id`，保留朗读者标签原样，两个整数不补零。跳过 `versions/hf-cddeaecdcb9a/isolation/ayah-exclude.txt` 的 2,984 个编号和同目录 `ayah-verse-exclude.txt` 的 31,110 个编号（合并 31,607 个）后，取 `audio.bytes`，共 286,429 条、1,447.9319 小时。建议使用 PyAV 全段解码。`soundfile` 无法识别其中一部分 MP3 的文件头。转写的制作方式未说明，交 AF-151 复核，并按朗读者、章、节核对与其他朗读库重复的录音。
+读取时用 `f"{reciter}:{chapter}:{verse}"` 构造 `id`，保留朗读者标签原样，两个整数不补零。跳过 `versions/hf-cddeaecdcb9a/isolation/ayah-exclude.txt` 的 2,984 个编号和同目录 `ayah-verse-exclude-v2.txt` 的 31,569 个编号（合并 32,065 个）后，取 `audio.bytes`，共 285,971 条、1,447.0057 小时。建议使用 PyAV 全段解码。`soundfile` 无法识别其中一部分 MP3 的文件头。转写的制作方式未说明，交 AF-151 复核，并按朗读者、章、节核对与其他朗读库重复的录音。
 
 - 12 月 17 日按 ADC 同句规则分别核对 `transcription` 和 `text`。两列分别命中 1,377 和 1,326 条，合并排除 48 节的全部 2,448 条录音，涉及 Common Voice 阿语及相关评测集。4,396 个候选划分中，113 个未解析，1,963 个没有合格参考。结论仅覆盖可读参考。两列都是原写法，此法漏排，已由下文按章:节的结果取代。
 - PyAV 19.0.1 逐条完整解码，317,571 条共 1,570.3397 小时。失败的 465 条中，4 条已因同句排除，另排除 461 条。
@@ -42,7 +42,7 @@ Madd 的[生成代码](https://github.com/omar2004khaled/quran-muaalem/blob/74a3
 古兰经数据自带的文字多为原写法（如 العلمين），评测参考是现代写法（如 العالمين），按自带文字做同句检查会漏排。12 月 17 日改用 Tanzil 1.1 的 Hafs 现代写法（`quran-simple`），去掉拼在每章第 1 节前的 basmala，按阿语 ar-v1 规整，再按 ADC 同句规则与 amphion-eval 全部 2,925 个评测条目的 15,555 句阿语参考比对。跨节包含也算重合。
 
 - 6,236 节中 583 节与评测参考重合：562 节整句相同，21 节是评测句包含在经文内。主要来自 Common Voice 阿语测试集和多语种评测的 cv-ar 划分，另有热词、混噪和目标说话人评测。按原写法比只能查出 73 节。
-- 再查反方向：26 节整节经文（或连续 2 至 3 节合起来，至少 6 词）包含在更长的评测句里，如评测句为 basmala 加 21:1，补标给第 1 节带上 basmala 后会整句相同；另有 17:81 统一 hamza、ى、ة 写法后重合。合计 610 节。这一步对照 amphion-eval `0216ad0` 的 4,282 个评测条目，原 583 节全部复现。
-- 逐节结果和脚本在 AIDC `/workspace/workspace/mingdong/data/amphiondata/af433-r10-relabel/eval-overlap/verses.jsonl`、`summary.json` 和 `scripts/verse_eval_overlap.py`；反方向补查的脚本、参考和结果在 `/workspace/data/staging/open-speech-20261113/scan-r10/verse-reverse/`（`reverse_check.py`、`extra-verses.jsonl`、`lists/excluded-verses.tsv`）。两次都有 39 个评测条目无法读取，均为中文、英文集，结论只覆盖可读参考。
-- Quran Audio 的 51 个朗读者都有全部 6,236 节，按章:节排除这 610 节的全部录音。Madd 按片段的 `sura_idx`、`start_aya_idx` 至 `end_aya_idx` 判断。原名单保留不动，新名单另列，两份须同时应用。
+- 再查反方向：26 节整节经文（或连续 2 至 3 节合起来，至少 6 词）包含在更长的评测句里，如评测句为 basmala 加 21:1，补标给第 1 节带上 basmala 后会整句相同；另有 17:81 统一 hamza、ى、ة 写法后重合。另有 9 节第 1 节前念 basmala 后与评测句整句相同或包含在评测句内：12:1、53:1、74:1、75:1、91:1、96:1、114:1 与 Common Voice 阿语测试句整句相同，26:1、28:1（断字母 طسم）在目标说话人评测的一条拼接参考里。录音可能在第 1 节前念 basmala，补标版本也会给第 1 节带上，故一并排除。其中 12:1、26:1、28:1 是断字母节，补标版本直接丢掉，这 3 节只按录音可能带 basmala 排除。basmala 这一类不设 6 词门槛：26:1、28:1 加 basmala 只有 5 个词，包含在 7 个词的拼接参考里，属于从严。合计 619 节。这一步对照 amphion-eval `0216ad0` 的 4,282 个评测条目，原 583 节全部复现。
+- 逐节结果和脚本在 AIDC `/workspace/workspace/mingdong/data/amphiondata/af433-r10-relabel/eval-overlap/verses.jsonl`、`summary.json` 和 `scripts/verse_eval_overlap.py`；反方向补查的脚本、参考和结果在 `/workspace/data/staging/open-speech-20261113/scan-r10/verse-reverse/`（`reverse_check.py`、`basmala_check.py`、`extra-verses.jsonl`、`basmala-verses.tsv`、`lists/excluded-verses.tsv`）。两次都有 39 个评测条目无法读取，均为中文、英文集，结论只覆盖可读参考。
+- Quran Audio 的 51 个朗读者都有全部 6,236 节，按章:节排除这 619 节的全部录音。Madd 按片段的 `sura_idx`、`start_aya_idx` 至 `end_aya_idx` 判断。原名单保留不动，新名单另列，两份须同时应用。
 - 之后的古兰经来源一律按章:节做这项检查，不以自带文字为唯一依据。训练文字以 AF-151 补标版本为准。
