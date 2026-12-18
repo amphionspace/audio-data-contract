@@ -11,9 +11,10 @@ only, with an absent-target request for every window, to replace the 17 spliced 
 * owner-neg: v1's records of the kept windows (ids unchanged), plus one record for every other kept window by v1's
   rule: the deployment enrollment of a person of another recording of the same source (another speaker id and an
   ECAPA cosine < ``STRANGER_MAX_SIM`` between the 5 s crop and every person's solo speech in the window), drawn
-  among the kept windows' enrollments; the reference is empty. New ids continue after v1's last;
+  among the enrollments of the kept windows in the same half; the reference is empty. New ids continue after v1's last;
 * ``labels.replay_half``: A / B by recording, balanced per source on the positive windows, so a threshold set on one
-  half can be checked on the other; a recording's windows (both splits) stay in one half.
+  half can be checked on the other; a recording's windows (both splits) stay in one half. ``labels.enroll_half`` is
+  the half of the enrollment's recording: only some of v1's own negatives cross halves (``neg_cross_half``).
 
 No audio is written: the index rows are v1's and point at v1's files. ``source/<version>/report.json`` holds the
 counts, the strangers drawn and a recomputation of v1's own negatives' similarities (the embedding check).
@@ -143,6 +144,7 @@ def main():
     for r in pos:
         key = (r["labels"]["corpus"], r["labels"]["recording"], r["metadata"]["target_speaker"])
         enrolls.setdefault(key, r)
+    half = halves(pos)
     next_index = max(r["metadata"]["index"] for r in records["owner-neg"]) + 1
     new_neg, no_stranger, stranger_use = [], [], Counter()
     for w in pos:
@@ -151,7 +153,8 @@ def main():
             continue
         corpus, rid = w["labels"]["corpus"], w["labels"]["recording"]
         present = {u["speaker"] for u in w["metadata"]["window_utts"]}
-        pool = sorted(k for k in enrolls if k[0] == corpus and k[1] != rid and k[2] not in present)
+        pool = sorted(k for k in enrolls if k[0] == corpus and k[1] != rid and k[2] not in present
+                      and half[(k[0], k[1])] == half[(corpus, rid)])
         random.Random(f"{SEED}:{wid}:stranger").shuffle(pool)
         found = None
         for key in pool:
@@ -190,13 +193,13 @@ def main():
         next_index += 1
     embed.close()
 
-    half = halves(pos)
     out_records, used = {}, set()
     for split, rows in (("owner-pos", pos), ("owner-neg", kept["owner-neg"] + new_neg)):
         out = []
         for r in sorted(rows, key=lambda r: r["metadata"]["index"]):
             r = copy.deepcopy(r)
             r["labels"]["replay_half"] = half[(r["labels"]["corpus"], r["labels"]["recording"])]
+            r["labels"]["enroll_half"] = half[(r["labels"]["corpus"], r["metadata"]["enrollment"]["recording"])]
             for slot in r["audio_slots"]:
                 slot["ref"]["version"], slot["ref"]["split"] = VERSION, split
                 used.add(slot["ref"]["cut_id"])
@@ -236,6 +239,13 @@ def main():
         "by_half_corpus": {split: {f"{h}:{c}": n for (h, c), n in sorted(Counter(
             (r["labels"]["replay_half"], r["labels"]["corpus"]) for r in out_records[split]).items())} for split in SPLITS},
         "train_split_speaker": {split: sum(r["labels"]["train_split_speaker"] for r in out_records[split]) for split in SPLITS},
+        "neg_cross_half": sorted(r["id"] for r in out_records["owner-neg"]
+                                 if r["labels"]["enroll_half"] != r["labels"]["replay_half"]),
+        "neg_unscored_speakers": {r["id"]: sorted({u["speaker"] for u in r["metadata"]["window_utts"]}
+                                                  - set(r["metadata"]["speaker_sims"]))
+                                  for r in out_records["owner-neg"]
+                                  if {u["speaker"] for u in r["metadata"]["window_utts"]} - set(r["metadata"]["speaker_sims"])},
+        "impostor_sim_median_new": sorted(r["labels"]["impostor_sim"] for r in new_neg)[len(new_neg) // 2] if new_neg else None,
         "neg_added": len(new_neg), "neg_kept_from_v1": len(kept["owner-neg"]), "no_stranger": no_stranger,
         "stranger_reuse_max": max(stranger_use.values()) if stranger_use else 0,
         "strangers": len(stranger_use),
@@ -249,21 +259,25 @@ def main():
     print(json.dumps(report, ensure_ascii=False, indent=1), flush=True)
     if args.no_register:
         return
-    register(artifacts, split_decl, stats)
+    register(artifacts, split_decl, stats, report)
 
 
-def register(artifacts, split_decl, stats):
+def register(artifacts, split_decl, stats, report):
     pos, neg = stats["owner-pos"], stats["owner-neg"]
+    cross, unscored = len(report["neg_cross_half"]), len(report["neg_unscored_speakers"])
     description = (
         f"{DATASET_ID}@{SOURCE}（机主模式串人探针）只留真人录音的版本，用来替换 tdtech_badcase@v4-20261210:owner 的 17 条"
         "人工拼接模拟音频（同一段 65 秒拼接录音配 17 种注册音，旁人句疑为 TTS）作机主门槛。去掉 MagicHub 重口音和中英混说两个来源"
-        "（两人各用一部手机，窗口是两轨相加，属模拟混音）；留下的窗口都按一条真实录音的时间线切出，混音不变：MagicData-RAMC dev/test"
+        "（两人各用一部手机，窗口是两轨相加，属模拟混音）；留下的测试混音都按一条真实录音的时间线切出，原样不变，没有拼接或叠加：MagicData-RAMC dev/test"
         "（两人共用一部手机）、MagicHub 普通话面对面对话 ASR-CCSC、多设备对话 ASR-MultiDeviCCSC 的安卓手机那一路、AliMeeting Test/Eval 与"
         f"AISHELL-4 test 远场通道 0。owner-pos {pos['records']} 个窗口（{pos['recordings']} 段录音）沿用 v1 的记录、id、注册与答案；"
         f"owner-neg {neg['records']} 条：v1 的同 id 记录之外，按 v1 同一规则给其余每个窗口补一条（注册换成同来源另一段录音的人，说话人编号不同，"
-        f"注册前 5 秒与窗口内每个人独说的 ECAPA 余弦 <{STRANGER_MAX_SIM}，从本版窗口的注册音里按种子抽；答案为空），新 id 接在 v1 之后。"
-        "labels.replay_half 按录音把窗口分成 A/B 两半（每个来源按正样本窗口数平衡，同一录音的两种记录在同一半），"
-        "可以在一半上定阈值、另一半上复核，也可整版重复回放。其余标签与 v1 相同（窗口结构、泄漏分母 leak_*、声纹相似度、"
+        f"注册前 5 秒与窗口内每个人独说的 ECAPA 余弦 <{STRANGER_MAX_SIM}，从本版同一半窗口的注册音里按种子抽；答案为空），新 id 接在 v1 之后。"
+        f"与 v1 相同，独说不到 1 秒的人不算声纹，{unscored} 条缺席记录里有这样的人，不能证明他们与注册人的余弦也 <0.5（名单见 report.json 的 neg_unscored_speakers）。"
+        "注册音同 v1 按部署规则取：目标本人最早一句合格的话，连同其后的干净语句存到 10 秒，所以注册音本身可能由同一人不相邻的几句话连成。"
+        "labels.replay_half 按录音把窗口分成 A/B 两半（每个来源按正样本窗口数平衡，同一录音的两种记录在同一半），labels.enroll_half 是注册音所在录音的那一半；"
+        f"新补的缺席记录只用同一半的注册音，v1 原有的缺席记录中有 {cross} 条注册人来自另一半（labels.enroll_half 与 replay_half 不同），"
+        "要两半完全独立时去掉这些记录。可以在一半上定阈值、另一半上复核，也可整版重复回放。其余标签与 v1 相同（窗口结构、泄漏分母 leak_*、声纹相似度、"
         "labels.train_split_speaker 标出也出现在 RAMC train 里的人）。没有写新音频，音频索引指向 v1 的文件。统计与抽样记录见 "
         f"source/{VERSION}/report.json。生成脚本 scripts/ts_real/owner_real_gate.py。只用于评测，不进训练；"
         "MagicHub 与 MagicData 数据为 CC BY-NC-ND 4.0，仅内部评测使用。")
