@@ -1,0 +1,81 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: tadabur_ar
+  version: hf-3beb78d1a5d3
+  languages: [ar]
+  tasks: [asr]
+  aliases: []
+  artifacts:
+  - name: source
+    kind: hf-dataset-snapshot
+    root_alias: tadabur_ar
+    relative_path: source/hf-3beb78d1a5d3
+    metadata:
+      file_count: 390
+      expected_bytes: 937008301479
+      tree_sha256: fe1e2741f8257d0f1a7132681cc79e9d62c3cf5c537c57364efdceba0b719d0e
+  - name: download_state
+    kind: dataset-state
+    root_alias: tadabur_ar
+    relative_path: versions/hf-3beb78d1a5d3/download_state/state.json
+    expected_bytes: 922
+    sha256: f8e3322649a2129c10bbde4c1548a5a404524edebd606222124490de68cebb5a
+  - name: download_journal
+    kind: file-manifest
+    root_alias: tadabur_ar
+    relative_path: versions/hf-3beb78d1a5d3/download_state/verified.jsonl
+    expected_bytes: 108142
+    sha256: 7a96e410e0b58590ffb962d4bb9c77111a9f699dcf771cd509d8046613e17284
+  - name: ayah-verse-exclude
+    kind: record-id-list
+    root_alias: tadabur_ar
+    relative_path: versions/hf-3beb78d1a5d3/isolation/ayah-verse-exclude-v2.txt
+    expected_bytes: 1788179
+    sha256: 297492eddff948f4f9f0096f28fb5e295edd8016d5f8468a5049326149aab75c
+    metadata:
+      record_count: 40801
+      description: 按标准章:节 (surah_id+1):ayah_id 排除与评测参考重合的 619 个古兰经节，文件名章节号命中也排除，所有朗读者均应用
+  splits:
+    train:
+      artifacts:
+        source: [source]
+        exclude_records: [ayah-verse-exclude]
+      statistics:
+        count: 384450
+        duration_hours: 1445.8637
+        reciters: 671
+        verse_pairs: 6116
+        duration_basis: 排除前按 Parquet 记录的 ayah_duration_s 求和，抽查音频为 48 kHz 双声道 WAV
+  provenance:
+    audio_construction: real_recording
+    text_source: machine
+    speaker_source: corpus_labels
+    listening: {status: none}
+    allowed_uses: [train]
+    summary: 阿拉伯语古兰经逐节朗读，含词级自动对齐和 671 个朗读者
+    source: Hugging Face
+    source_id: nour-world/tadabur
+    revision: 3beb78d1a5d31e0a11463f9ffbe582bc10d7c09f
+    url: https://huggingface.co/datasets/nour-world/tadabur
+    paper: https://arxiv.org/abs/2604.18932
+    license: [cc-by-nc-4.0]
+    source_keys:
+    - namespace: tadabur_ar
+      fields: [id]
+    description: >-
+      只读取 data/train-*.parquet，排除 preview.parquet。原样取 audio.path 为 id，按 id 应用排除名单。同一朗读者同一节可有多条录音。
+      共 384,450 条、1,445.8637 小时、671 个朗读者编号。含 text_ar_simple、text_ar_uthmani、ayah_duration_s 和词级时间对齐。
+      文本是发布方提供的古兰经参考文字和自动对齐结果，不是人工逐条听写。surah_dict.json 的章号从 0 起（الفاتحة 为 0），标准章号为 surah_id+1，
+      文件名中的 S 号同样从 0 起；数据中没有第 1 章。排除 40,801 条、132.3131 小时，余 343,649 条、1,313.5506 小时。
+    eval_isolation: >-
+      2026-12-18 不使用数据自带 text 字段做同句检查，直接按 `/workspace/data/staging/open-speech-20261113/scan-r10/verse-reverse/lists/excluded-verses.tsv`
+      的 619 个 Kufan 章:节排除。逐行读取 385 个 train Parquet 的 surah_id、ayah_id 和 audio.path，按 (surah_id+1, ayah_id) 对照：加 1 后全部记录的节号都在该章节数内，
+      不加则 93,385 条越界。611 个节有录音，1:7、2:16、3:112、12:1、21:102、23:64、26:1、28:1 无录音。文件名与字段章节不一致的 23 条，任一方命中即排除（多排 5 条）。
+      标准经文 2:2 的 214 条全部排除。名单为 ayah-verse-exclude，取代首版漏排的 ayah-verse-exclude.txt（未改 surah_id 偏移，不得使用）。
+      脚本 `/workspace/data/staging/open-speech-20261113/scan-r10/tadabur_isolation_v2.py`，统计和核对结果见同目录 `tadabur_registration_stats-v2.json`。
+    download_scope: train Parquet shards and metadata files only; preview.parquet and duplicate preview material were not downloaded
+    expected_download_files: 390
+    expected_download_bytes: 937008301479
+    integrity: verified
+    integrity_method: Pinned Hugging Face file hashes recorded in the download state and verified.jsonl; source tree hash uses path, size and per-file SHA256
+    intake_task: AF-433
+    local_scan_date: '2026-12-18'

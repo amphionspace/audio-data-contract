@@ -280,5 +280,7 @@
   "quran_muaalem_duration": "/workspace/data/datasets/quran_muaalem_duration",
   "aqqd_v3": "/workspace/data/datasets/aqqd_v3",
   "quran_audio_ayah": "/workspace/data/datasets/quran_audio_ayah",
-  "warsh_recitations": "/workspace/data/datasets/warsh_recitations"
+  "warsh_recitations": "/workspace/data/datasets/warsh_recitations",
+  "financial_voice_archive": "/workspace/data/datasets/financial_voice_archive",
+  "tadabur_ar": "/workspace/data/datasets/tadabur_ar"
 }

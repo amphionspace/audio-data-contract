@@ -1,6 +1,6 @@
 # 数据总览
 
-当前登记 **408 个数据集**；另有 **33 个下载来源声明**和 **1 个训练混合配方**。登记不代表本机文件已齐备。
+当前登记 **410 个数据集**；另有 **33 个下载来源声明**和 **1 个训练混合配方**。登记不代表本机文件已齐备。
 
 时长取单个版本的最大值，不跨版本相加；≈ 为参考表或估算值，— 为暂无完整时长。各版本的时长、说明、COS 地址和质量证据见[版本明细](data-versions.md)。
 
@@ -275,6 +275,7 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [emiliaduplex_compact](data-versions.md#emiliaduplex_compact) | de、en、es、fr、it、ja、ko、pt、ru、zh | full_duplex_dialogue | 64,784.2 | 合成全双工对话用户音轨（EmiliaDuplex） | 没有 |
 | [eval_overlap](data-versions.md#eval_overlap) | ar、en、es、ja、pt、zh | 语音识别 | — | 评测隔离名单（标出不删）：英文榜单 | 没有 |
 | [farfield_speech_noise_1spk](data-versions.md#farfield_speech_noise_1spk) | en、zh | noise | 32.7 | 1–3 人远场人声噪声（Emilia 干声加混响） | `备份桶:audio-data-contract/datasets/` 下 3 个目录 |
+| [financial_voice_archive](data-versions.md#financial_voice_archive) | ar、en、hi、ja、ko、ru、th、und、zh | 语音识别 | 4,029.1 | 英语为主的多语种财报电话会和投资者活动短音频，配机器转写 | 没有 |
 | [flexivoice](data-versions.md#flexivoice) | en、ja、ko、zh | 语音合成 | 9,752.2 | — | `备份桶:audio-data-contract/DATA-TTS-UNIFIED/datasets/flexivoice/` |
 | [genshin_voice](data-versions.md#genshin_voice) | en-US、ja、ko、zh | 语音合成 | 1,039.7 | 《原神》多语配音，TTS 用 | `备份桶:audio-data-contract/DATA-TTS-UNIFIED/datasets/genshin_voice/`、`TTS 桶:genshin-voice/`（原始数据） |
 | [gigaspeech_bench](data-versions.md#gigaspeech_bench) | ar、en、fil、id、ja、ko、ms、th、vi、yue、zh | 语音识别、语音翻译、带说话人标注的语音识别、说话人分段与归属 | 903.6 | 多方言多语种 ASR 评测（GigaSpeechBench） | 没有 |
@@ -425,6 +426,7 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [sim_rir_slr26](data-versions.md#sim_rir_slr26) | und | rir | — | 模拟房间冲激响应（OpenSLR 26） | 快照 20260914、`备份桶:audio-data-contract/datasets/sim_rir_slr26/` |
 | [sim_rir_slr28](data-versions.md#sim_rir_slr28) | und | rir | — | 模拟房间冲激响应（OpenSLR 28） | 快照 20260914、`备份桶:audio-data-contract/datasets/sim_rir_slr28/` |
 | [slr37_bn](data-versions.md#slr37_bn) | bn | 语音识别 | 5.0 | 孟加拉语高质量 TTS 朗读（OpenSLR 37） | 快照 20260914、`备份桶:audio-data-contract/datasets/slr37_bn/` |
+| [tadabur_ar](data-versions.md#tadabur_ar) | ar | 语音识别 | 1,445.9 | 阿拉伯语古兰经逐节朗读，含词级自动对齐和 671 个朗读者 | 没有 |
 | [tarsila_asr](data-versions.md#tarsila_asr) | pt | 语音识别 | 72.5 | 巴西葡语 ASR 合并测试集（TARSILA） | `备份桶:audio-data-contract/datasets/tarsila_asr/` |
 | [tedx_spanish](data-versions.md#tedx_spanish) | es | 语音识别 | 24.5 | TEDx 西语演讲（仅限非商用） | `备份桶:audio-data-contract/datasets/tedx_spanish/` |
 | [tele_con_ciencia](data-versions.md#tele_con_ciencia) | es | 语音识别 | 28.3 | 墨西哥西语科普电视节目 | `备份桶:audio-data-contract/datasets/tele_con_ciencia/` |
