@@ -31,7 +31,7 @@ import gzip
 import importlib.util
 import json
 import random
-from collections import Counter, defaultdict
+from collections import Counter
 from pathlib import Path
 
 import soundfile as sf
