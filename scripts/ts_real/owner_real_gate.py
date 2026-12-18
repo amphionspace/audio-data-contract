@@ -199,7 +199,8 @@ def main():
         for r in sorted(rows, key=lambda r: r["metadata"]["index"]):
             r = copy.deepcopy(r)
             r["labels"]["replay_half"] = half[(r["labels"]["corpus"], r["labels"]["recording"])]
-            r["labels"]["enroll_half"] = half[(r["labels"]["corpus"], r["metadata"]["enrollment"]["recording"])]
+            # None: the enrollment's recording has no window here (some of v1's strangers), so it is in neither half.
+            r["labels"]["enroll_half"] = half.get((r["labels"]["corpus"], r["metadata"]["enrollment"]["recording"]))
             for slot in r["audio_slots"]:
                 slot["ref"]["version"], slot["ref"]["split"] = VERSION, split
                 used.add(slot["ref"]["cut_id"])
@@ -240,7 +241,7 @@ def main():
             (r["labels"]["replay_half"], r["labels"]["corpus"]) for r in out_records[split]).items())} for split in SPLITS},
         "train_split_speaker": {split: sum(r["labels"]["train_split_speaker"] for r in out_records[split]) for split in SPLITS},
         "neg_cross_half": sorted(r["id"] for r in out_records["owner-neg"]
-                                 if r["labels"]["enroll_half"] != r["labels"]["replay_half"]),
+                                 if r["labels"]["enroll_half"] not in (None, r["labels"]["replay_half"])),
         "neg_unscored_speakers": {r["id"]: sorted({u["speaker"] for u in r["metadata"]["window_utts"]}
                                                   - set(r["metadata"]["speaker_sims"]))
                                   for r in out_records["owner-neg"]
@@ -275,7 +276,7 @@ def register(artifacts, split_decl, stats, report):
         f"注册前 5 秒与窗口内每个人独说的 ECAPA 余弦 <{STRANGER_MAX_SIM}，从本版同一半窗口的注册音里按种子抽；答案为空），新 id 接在 v1 之后。"
         f"与 v1 相同，独说不到 1 秒的人不算声纹，{unscored} 条缺席记录里有这样的人，不能证明他们与注册人的余弦也 <0.5（名单见 report.json 的 neg_unscored_speakers）。"
         "注册音同 v1 按部署规则取：目标本人最早一句合格的话，连同其后的干净语句存到 10 秒，所以注册音本身可能由同一人不相邻的几句话连成。"
-        "labels.replay_half 按录音把窗口分成 A/B 两半（每个来源按正样本窗口数平衡，同一录音的两种记录在同一半），labels.enroll_half 是注册音所在录音的那一半；"
+        "labels.replay_half 按录音把窗口分成 A/B 两半（每个来源按正样本窗口数平衡，同一录音的两种记录在同一半），labels.enroll_half 是注册音所在录音的那一半（该录音没有入选窗口时为空，不属于任何一半）；"
         f"新补的缺席记录只用同一半的注册音，v1 原有的缺席记录中有 {cross} 条注册人来自另一半（labels.enroll_half 与 replay_half 不同），"
         "要两半完全独立时去掉这些记录。可以在一半上定阈值、另一半上复核，也可整版重复回放。其余标签与 v1 相同（窗口结构、泄漏分母 leak_*、声纹相似度、"
         "labels.train_split_speaker 标出也出现在 RAMC train 里的人）。没有写新音频，音频索引指向 v1 的文件。统计与抽样记录见 "
