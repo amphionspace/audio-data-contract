@@ -1,0 +1,109 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: financial_voice_archive
+  version: hf-8f38e7df5f13
+  languages: [en, ar, hi, ja, ko, ru, th, zh, und]
+  tasks: [asr]
+  aliases: []
+  artifacts:
+  - name: source
+    kind: hf-dataset-snapshot
+    root_alias: financial_voice_archive
+    relative_path: source/hf-8f38e7df5f13
+    metadata:
+      file_count: 412
+      expected_bytes: 467646801920
+      tree_sha256: 0ebf2b4e2579a0bc014be6b78266d71576ad2983d317c5c0c7c4746674c8fb74
+  - name: download_state
+    kind: dataset-state
+    root_alias: financial_voice_archive
+    relative_path: versions/hf-8f38e7df5f13/download_state/state.json
+    expected_bytes: 1010
+    sha256: 552221068917f86c4431bfdb027ba8c6337970fef5bdddea2a1b8169f1f1f474
+  - name: download_journal
+    kind: file-manifest
+    root_alias: financial_voice_archive
+    relative_path: versions/hf-8f38e7df5f13/download_state/verified.jsonl
+    expected_bytes: 110810
+    sha256: e0140f349eb7e667196f68cd0632eb3ac9dd48c564c84483ca8c2df63f2d1d63
+  - name: duplicate-call-exclude
+    kind: record-id-list
+    root_alias: financial_voice_archive
+    relative_path: versions/hf-8f38e7df5f13/isolation/duplicate-call-exclude.txt
+    expected_bytes: 25086
+    sha256: 50abef28d0034de737f5eee5ff7735745a4ea315335b96e54c3e5c1b5bbe55ae
+    metadata:
+      record_count: 409
+      description: 上游列出的三组重复通话中的备用录音，保留发行方录音
+  - name: eval-overlap-exclude
+    kind: record-id-list
+    root_alias: financial_voice_archive
+    relative_path: versions/hf-8f38e7df5f13/isolation/eval-overlap-exclude-v3.txt
+    expected_bytes: 3173
+    sha256: 4f6721c4596a262b7ce85d3198c0bc60f30f232e35991085f25d6fdbff31ed50
+    metadata:
+      record_count: 52
+      description: 与 AmphionEval 可读评测参考同句的英语和日语记录
+  splits:
+    train:
+      artifacts:
+        source: [source]
+        exclude_records: [duplicate-call-exclude, eval-overlap-exclude]
+      statistics:
+        count: 493126
+        duration_hours: 4029.0636
+        calls: 4904
+        recording_ids: 4910
+        duration_basis: 排除前按分包内 JSON 的 duration_seconds 求和，采样率来自 sample_rate 字段
+        sample_rates_hz: {'16000': 491359, '24000': 1767}
+        language_script_groups:
+          ascii: {records: 484810, duration_hours: 3960.0615}
+          latin_diacritic: {records: 2340, duration_hours: 19.4285}
+          zh_ja_script: {records: 4372, duration_hours: 36.2582}
+          other_zh_ja_script: {records: 473, duration_hours: 3.9397}
+          ko: {records: 1015, duration_hours: 8.4373}
+          ko_zh_ja_script: {records: 7, duration_hours: 0.0583}
+          other: {records: 77, duration_hours: 0.6405}
+          th: {records: 16, duration_hours: 0.1333}
+          hi: {records: 9, duration_hours: 0.0604}
+          ar: {records: 3, duration_hours: 0.0125}
+          ar_zh_ja_script: {records: 2, duration_hours: 0.0167}
+          ru: {records: 2, duration_hours: 0.0167}
+  provenance:
+    audio_construction: real_recording
+    text_source: machine
+    speaker_source: unknown
+    listening: {status: none}
+    allowed_uses: [train]
+    summary: 英语为主的多语种财报电话会和投资者活动短音频，配机器转写
+    source: Hugging Face
+    source_id: OperyaAI/FinancialVoiceArchive
+    revision: 8f38e7df5f132857cc4624d8c31258073914386f
+    url: https://huggingface.co/datasets/OperyaAI/FinancialVoiceArchive
+    upstream: https://huggingface.co/datasets/OperyaAI/FinancialVoice/tree/d2aeddd254b9d92f4c7aa191dfc3b50ccb97c24c
+    license: [cc-by-nc-sa-4.0]
+    source_keys:
+    - namespace: financial_voice_archive
+      fields: [recording_id, metadata.recording_id]
+    description: >-
+      OperyaAI/FinancialVoiceArchive 是 OperyaAI/FinancialVoice@d2aeddd254b9 的重新打包，音频和转写字节原样保留，另加索引和分组。
+      只下载 Archive 固定 revision 的 train/*.tar，共 412 个分包、493,126 个 30 秒左右的 WAV/TXT/JSON 样本，原始总时长约 4,029.0636 小时。
+      原样取 JSON 的 file_name 为 id，按 recording_id 追溯录音。491,359 条标为 16 kHz，1,767 条标为 24 kHz。
+      主要为 TENET 机器转写，另含其他模型及修订文本。按 speech_label 区分语音、静音和音乐等。未提供逐条语种，英语为主，另见中、日、韩、阿、印地、泰、俄等语种，
+      未确认语种归 und。补标前先核对语言和音频质量。许可只覆盖 OperyaAI 可授予的权利，发行方和原始录音权利人仍保留各自权利。
+    duplicate_call_isolation: >-
+      按原始库 OperyaAI/FinancialVoice@d2aeddd254b9 卡片给出的三组重复通话（AVIFY 2025-Q3、IONQ 2026-Q3、SOUN 2026-Q3）保留发行方录音，备用 call_id 共 409 条、3.3858 小时，名单为 duplicate-call-exclude。
+    eval_isolation: >-
+      2026-12-18 用 ae eval-sets list --source catalog --group evaluation 的 4,399 个候选划分运行 scripts/eval_overlap/check_text.py。
+      正式表读到 486,603 条不同参考，命中 SPGISpeech 47 条、Monsoon 1 条、GigaSpeech 日语 4 条，其中 2 条也命中 Common Voice 日语。
+      用仓库声明补查 5 个划分，没有新增命中。余 116 个划分不可读，结论只覆盖可读参考。报告在
+      /workspace/data/staging/open-speech-20261113/scan-r10/financial_voice_eval-overlap-{v3,extra}/report.json。
+    training_exclusions: >-
+      按 file_name 同时应用 duplicate-call-exclude 和 eval-overlap-exclude。两份名单无交集，排除后余 492,665 条、4,025.5968 小时，仍需补标和同源核对。
+    source_scan: /workspace/data/staging/open-speech-20261113/scan-r10/financial_voice_registration_stats-v3.json
+    download_scope: FinancialVoiceArchive train/*.tar only; supplements, validation and test material were not downloaded
+    expected_download_files: 412
+    expected_download_bytes: 467646801920
+    integrity: verified
+    integrity_method: Pinned Hugging Face file hashes recorded in the download state and verified.jsonl; source tree hash uses path, size and per-file SHA256
+    intake_task: AF-433
+    local_scan_date: '2026-12-18'

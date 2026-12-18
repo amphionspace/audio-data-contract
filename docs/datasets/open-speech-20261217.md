@@ -48,6 +48,24 @@ Madd 的[生成代码](https://github.com/omar2004khaled/quran-muaalem/blob/74a3
 - 发布方把 10 个有缺节、错位的整章文件移到了 `audio_with_mistakes/`，但片段仍留在列表里。其中 7 个属于训练朗读者，没有下载，引用它们的 2,381 个片段（6.8558 小时）列入 `clip-missing-audio.txt`。`audio/` 里仍有较小的问题，发布方只人工检查了一部分朗读者，见上游 README 的 “Known problems”。
 - 许可：37 位朗读者只来自 midad.com，条款是个人非商用并注明来源；另 22 位来自 midad.com 或 mp3quran.net，mp3quran.net 允许任何人使用。
 
+## FinancialVoice 财报电话会
+
+[`financial_voice_archive@hf-8f38e7df5f13`](https://huggingface.co/datasets/OperyaAI/FinancialVoiceArchive/tree/8f38e7df5f132857cc4624d8c31258073914386f) 来自 `OperyaAI/FinancialVoiceArchive`，是原始库 [`OperyaAI/FinancialVoice@d2aeddd254b9`](https://huggingface.co/datasets/OperyaAI/FinancialVoice/tree/d2aeddd254b9d92f4c7aa191dfc3b50ccb97c24c) 的重新打包，音频和转写字节原样保留。只下载 `train/*.tar`，共 412 个分包、493,126 条 WAV/TXT/JSON 样本、约 4,029.0636 小时。JSON 标注 491,359 条为 16 kHz、1,767 条为 24 kHz。以 `file_name` 原值为记录 ID，按 `recording_id` 追溯录音。应用两份排除名单后余 492,665 条、4,025.5968 小时。
+
+- 英语为主，另见中、日、韩等语种。上游没有逐条语种标签，文字主要来自 TENET 机器转写。补标前按语种和质量筛选，留意 `speech_label` 标出的静音、音乐等片段。
+- 原始库 `d2aeddd254b9` 的卡片列出 3 组重复通话（AVIFY 2025-Q3、IONQ 2026-Q3、SOUN 2026-Q3），保留发行方录音，备用录音按 `call_id` 排除 409 条、3.3858 小时，名单为 `versions/hf-8f38e7df5f13/isolation/duplicate-call-exclude.txt`。
+- 12 月 18 日用 `ae eval-sets list --source catalog --group evaluation` 取目录，按 ADC 同句规则检查 4,399 个候选划分。排除 48 条英语、4 条日语，名单为 `eval-overlap-exclude-v3.txt`。用仓库声明补查 5 个划分后仍有 116 个划分不可读，详见 `scan-r10/financial_voice_eval-overlap-{v3,extra}/report.json`。补标后还需复查同句和同源。
+- 许可为 CC BY-NC-SA 4.0。该许可只覆盖 OperyaAI 可授予的权利，发行方和原始录音权利人仍保留各自权利。下载状态和逐文件校验记录在 `versions/hf-8f38e7df5f13/download_state/`。
+
+## Tadabur 阿语逐节朗读
+
+[`tadabur_ar@hf-3beb78d1a5d3`](https://huggingface.co/datasets/nour-world/tadabur/tree/3beb78d1a5d31e0a11463f9ffbe582bc10d7c09f) 只读 `data/train-*.parquet` 的 385 个分片。共 384,450 条、1,445.8637 小时、671 个朗读者编号。时长取 `ayah_duration_s`，音频取 `audio.bytes`。许可为 CC BY-NC 4.0。
+
+- 以 `audio.path` 原值为记录 ID。同一个人可能多次朗读同一节，用人名或编号加章、节号会误合并录音。
+- `surah_dict.json` 的章号从 0 起，文件名里的 `S` 号也一样，标准章号是 `surah_id + 1`。按 `(surah_id + 1, ayah_id)` 对照下文的 619 节，611 节有录音（数据里没有第 1 章）。文件名和字段章节不一致的 23 条，任一方命中即排除。按 `versions/hf-3beb78d1a5d3/isolation/ayah-verse-exclude-v2.txt` 排除 40,801 条、132.3131 小时，余 343,649 条、1,313.5506 小时。
+- 首版名单 `ayah-verse-exclude.txt` 直接用原章号对照，漏排 37,227 条、误排 25,515 条（如 2:2 的 214 条全部漏排），保留备查，不得使用。核对脚本和统计在 `scan-r10/tadabur_isolation_v2.py`、`tadabur_registration_stats-v2.json`。
+- 自带文字来自标准经文和自动对齐，补标时还需核对实际朗读内容及与其他朗读库重复的录音。
+
 ## 古兰经评测隔离
 
 古兰经数据自带的文字多为原写法（如 العلمين），评测参考是现代写法（如 العالمين），按自带文字做同句检查会漏排。12 月 17 日改用 Tanzil 1.1 的 Hafs 现代写法（`quran-simple`），去掉拼在每章第 1 节前的 basmala，按阿语 ar-v1 规整，再按 ADC 同句规则与 amphion-eval 全部 2,925 个评测条目的 15,555 句阿语参考比对。跨节包含也算重合。
