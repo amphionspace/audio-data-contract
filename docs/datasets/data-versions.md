@@ -177,6 +177,7 @@ Common Voice 英语众包朗读；含清洗、热词、加噪版
 | [common_voice_en@retrieval-v1-20261221](../../catalog/cv_hotword_retrieval.yaml#L133) | 1,801.6 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_en/` |
 | [common_voice_en@train-punc-v1-20261102-final-v1-20261120](../../catalog/text_final_v1.yaml#L2021) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_en/` |
 | [common_voice_en@utility-pilot-v1-20261221](../../catalog/cv_hotword_utility_pilot.yaml#L42) | — | 未登记 | 没有 |
+| [common_voice_en@utility-top50-v1-20261221](../../catalog/cv_hotword_utility_top50.yaml#L53) | — | 未登记 | 没有 |
 | [commonvoice_en@eval-20260804](../../catalog/open_audio_eval.yaml#L280) | 27.2 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/commonvoice_en/` |
 | [commonvoice_en_clean@clean-v1-20260805](../../catalog/local_lhotse_derived.yaml#L311) | 1,835.4 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/commonvoice_en_clean/` |
 | [commonvoice_en_hotwords@eval-20260804](../../catalog/open_audio_eval.yaml#L350) | 27.2 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/commonvoice_en_hotwords/` |
@@ -212,6 +213,7 @@ Common Voice 英语众包朗读；含清洗、热词、加噪版
 - `common_voice_en@retrieval-v1-20261221`：AF-980。只取 Common Voice 英文热词版 train，保留无标注热词的句子。按说话人切分，去掉与双语原始 test 及已知评测参考重合的样本，dev 不含与 train 同句的样本。详见 docs/datasets/cv-hotword-retrieval.md
 - `common_voice_en@train-punc-v1-20261102-final-v1-20261120`：common_voice_en@train-punc-v1-20261102（交付配方 v7set34 训练用的版本）的训练文本终版，按 audio-data-contract docs/reference/training-text.md（v1） 应用全部已执行的文本修正，替代配方原来的版本和中间修正版本。起点 common_voice_en@train-punc-v1-20261102；已含修正：无（各轮修正对本数据都没有改动）。其余字段、录音清单和音频照旧，引用起点版本的产物
 - `common_voice_en@utility-pilot-v1-20261221`：AF-980 英文训练标签试跑。仅保存原训练 ID、漏词、近音词及对照词的教师信号，详见 docs/datasets/cv-hotword-utility-pilot.md
+- `common_voice_en@utility-top50-v1-20261221`：AF-980 训练集 Gemma v3 前 50 词与教师效用标签，见 docs/datasets/cv-hotword-utility-top50.md
 - `commonvoice_en_clean@clean-v1-20260805`：Qwen3-ASR-1.7B + whisper-large-v3 双引擎筛选；train 需过滤 1,127 条失败记录；test 清单尚未应用筛选结果
 - 含派生版本（与源数据可能重叠）
 - 已并入的旧版本：`common_voice_en@train-punc-v1-20261102`（COS：`amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_en/`）
@@ -1809,6 +1811,7 @@ Common Voice 中文众包朗读；含清洗、热词、加噪版
 | [common_voice_zh@retrieval-v1-20261221](../../catalog/cv_hotword_retrieval.yaml#L1) | 41.8 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_zh/` |
 | [common_voice_zh@train-punc-v1-20261102-final-v4-20261127](../../catalog/text_final_v4.yaml#L978) | — | 未登记 | 没有 |
 | [common_voice_zh@utility-pilot-v1-20261221](../../catalog/cv_hotword_utility_pilot.yaml#L1) | — | 未登记 | 没有 |
+| [common_voice_zh@utility-top50-v1-20261221](../../catalog/cv_hotword_utility_top50.yaml#L1) | — | 未登记 | 没有 |
 | [commonvoice_zh@eval-20260804](../../catalog/open_audio_eval.yaml#L318) | 17.5 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_zh/` |
 | [commonvoice_zh_clean@clean-v1-20260805](../../catalog/local_lhotse_derived.yaml#L487) | 17.5 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/commonvoice_zh_clean/` |
 | [commonvoice_zh_hotwords@eval-20260804](../../catalog/open_audio_eval.yaml#L382) | 17.5 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/commonvoice_zh_hotwords/` |
@@ -1843,6 +1846,7 @@ Common Voice 中文众包朗读；含清洗、热词、加噪版
 - `common_voice_zh@retrieval-v1-20261221`：AF-980。只取 Common Voice 中文热词版 train，保留无标注热词的句子。按说话人切分，去掉与双语原始 test 及已知评测参考重合的样本，dev 不含与 train 同句的样本。详见 docs/datasets/cv-hotword-retrieval.md
 - `common_voice_zh@train-punc-v1-20261102-final-v4-20261127`：common_voice_zh@train-punc-v1-20261102 的训练文本终版 v4：在 common_voice_zh@train-punc-v1-20261102-final-v1-20261120 上补做数字写成阿拉伯数字（规则 9，zh-num-v1）984 条，value 1,029 处、date 96 处、digits 12 处、time 4 处、percent 1 处，按 audio-data-contract docs/reference/training-text.md（v4）。同一行里的场景文本跟着 target 改，热词表的词各自转换（原样出现在 target 里的不动）；其余字段、录音清单和音频照旧，引用起点版本的产物
 - `common_voice_zh@utility-pilot-v1-20261221`：AF-980 中文训练标签试跑。仅保存原训练 ID、漏词、近音词及对照词的教师信号，详见 docs/datasets/cv-hotword-utility-pilot.md
+- `common_voice_zh@utility-top50-v1-20261221`：AF-980 训练集 Gemma v3 前 50 词与教师效用标签，见 docs/datasets/cv-hotword-utility-top50.md
 - 含派生版本（与源数据可能重叠）
 - 已并入的旧版本：`common_voice_zh@train-punc-v1-20261102-final-v1-20261120`（COS：`amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_zh/`）
 
