@@ -129,4 +129,4 @@
     allowed_uses: [internal_diagnosis]
     source: Everyday 话题和 Qwen3-TTS VoiceDesign 合成参考音，参考 SmoothConv 训练标注汇总节奏统计。
     method: Flow 闭源模型分开写审，ACP GPU 生成口语参考音、Base 克隆和对齐，按话轮内语义落点编排接话。仅内部诊断。
-    run_dir: /workspace/data/datasets/duplex_synth_zh/versions/flow-rhythm-20261221/run
+    run_dir: /workspace/data/datasets/duplex_synth_zh/versions/flow-rhythm-20261221/take3
