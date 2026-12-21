@@ -1,0 +1,104 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: common_voice_zh
+  version: utility-top50-v1-20261221
+  languages: [zh]
+  tasks: [asr_hotwords]
+  artifacts:
+  - name: utility_labels
+    kind: hotword-utility-labels
+    root_alias: common_voice_zh
+    relative_path: versions/utility-top50-v1-20261221/utility_labels.jsonl.gz
+    expected_bytes: 8869
+    sha256: 8f993cd92da09c4958b346704416c64a6a42a3330a03338c31be9c3d2ef9c8cc
+    metadata: {record_count: 320, teacher: AmphionASR-1.7B@ar-r7-confgate-20261205}
+  - name: top50
+    kind: hotword-retrieval-list
+    root_alias: common_voice_zh
+    relative_path: versions/utility-top50-v1-20261221/top50.jsonl.gz
+    metadata:
+      record_count: 320
+      top_k: 50
+      adapter_sha256: 9046179363dbd79b2409e81646057869912c560a7817c197dae7fe13c9f8d5bb
+      vocab_sha256: 866d16f3d1403c6cee9a1b0520bc9f9fbf61ebf732c4033d8a1fa602cb911771
+    expected_bytes: 94740
+    sha256: 48368002416040b82c2669f8e4f4c8656da645a6b14afd60f9669e9bc1d3be49
+  - name: builder
+    kind: build-snapshot
+    root_alias: common_voice_zh
+    relative_path: versions/utility-top50-v1-20261221/build.tar.gz
+    expected_bytes: 20292
+    sha256: bd596798497e3ee70a40a5b6b379f1e234312a3ad116bc880cee12f5b51ddc8b
+  splits:
+    train:
+      artifacts: {utility_labels: [utility_labels], top50: [top50]}
+      statistics: {record_count: 320, without_hotwords: 64, rows_with_pairs: 54, pairs: 174}
+  provenance:
+    dataset_family: common_voice_zh
+    description: AF-980 训练集 Gemma v3 前 50 词与教师效用标签，见 docs/datasets/cv-hotword-utility-top50.md。
+    sources: [common_voice_zh@retrieval-v1-20261221]
+    audio_construction: unknown
+    text_source: unknown
+    speaker_source: corpus_labels
+    listening: {status: unknown}
+    allowed_uses: [train]
+    source_keys: [{namespace: common_voice_zh, fields: [id], pattern: '[^:]+$'}]
+    build:
+      repo: https://git.amphiondev.com/amphion/amphioneval
+      commit: 468dc5a51f05920dee2610fd1dd8fca59b58fc0b
+      script: src/amphion_eval/integrations/open_audio_llm/hotword_labels.py
+      command: ae open-audio-llm hotword-labels --catalog registry/catalog --roots registry/roots.json --selection mined/zh --teacher AmphionASR-1.7B@ar-r7-confgate-20261205 --port 18091 --workers 24 --output utility_labels.jsonl.gz
+      seed: 980
+      determinism: statistical
+      note: RAG-ASR 6fe8f1d93168ac347679fd40ecd11ff31e03f02e。初稿 pt-wjqjla5q，训练候选 pt-ltmshyjb，教师打标 pt-7n6rgov3。
+- schema_version: dataset-catalog/2.0
+  dataset_id: common_voice_en
+  version: utility-top50-v1-20261221
+  languages: [en]
+  tasks: [asr_hotwords]
+  artifacts:
+  - name: utility_labels
+    kind: hotword-utility-labels
+    root_alias: common_voice_en
+    relative_path: versions/utility-top50-v1-20261221/utility_labels.jsonl.gz
+    expected_bytes: 7186
+    sha256: d874fdd5ffa9e9269ab9a3ec7cc8b923d576f51d6357188b0c53067ef015e892
+    metadata: {record_count: 320, teacher: AmphionASR-1.7B@ar-r7-confgate-20261205}
+  - name: top50
+    kind: hotword-retrieval-list
+    root_alias: common_voice_en
+    relative_path: versions/utility-top50-v1-20261221/top50.jsonl.gz
+    metadata:
+      record_count: 320
+      top_k: 50
+      adapter_sha256: 9046179363dbd79b2409e81646057869912c560a7817c197dae7fe13c9f8d5bb
+      vocab_sha256: 026aa3d0cc26128937c536c60d303cd30f498c23f996667d60fa989fd3062d07
+    expected_bytes: 85945
+    sha256: 74ef5b6ac25a7c938f4008354a9dfb2afa7363b0be2bb86bc9725f624de19d06
+  - name: builder
+    kind: build-snapshot
+    root_alias: common_voice_en
+    relative_path: versions/utility-top50-v1-20261221/build.tar.gz
+    expected_bytes: 20292
+    sha256: bd596798497e3ee70a40a5b6b379f1e234312a3ad116bc880cee12f5b51ddc8b
+  splits:
+    train:
+      artifacts: {utility_labels: [utility_labels], top50: [top50]}
+      statistics: {record_count: 320, without_hotwords: 64, rows_with_pairs: 43, pairs: 126}
+  provenance:
+    dataset_family: common_voice_en
+    description: AF-980 训练集 Gemma v3 前 50 词与教师效用标签，见 docs/datasets/cv-hotword-utility-top50.md。
+    sources: [common_voice_en@retrieval-v1-20261221]
+    audio_construction: unknown
+    text_source: unknown
+    speaker_source: corpus_labels
+    listening: {status: unknown}
+    allowed_uses: [train]
+    source_keys: [{namespace: common_voice_en, fields: [id], pattern: '[^:]+$'}]
+    build:
+      repo: https://git.amphiondev.com/amphion/amphioneval
+      commit: 468dc5a51f05920dee2610fd1dd8fca59b58fc0b
+      script: src/amphion_eval/integrations/open_audio_llm/hotword_labels.py
+      command: ae open-audio-llm hotword-labels --catalog registry/catalog --roots registry/roots.json --selection mined/en --teacher AmphionASR-1.7B@ar-r7-confgate-20261205 --port 18091 --workers 24 --output utility_labels.jsonl.gz
+      seed: 980
+      determinism: statistical
+      note: RAG-ASR 6fe8f1d93168ac347679fd40ecd11ff31e03f02e。初稿 pt-wjqjla5q，训练候选 pt-ltmshyjb，教师打标 pt-7n6rgov3。
