@@ -139,7 +139,24 @@ def test_registered_local_views_are_valid_and_resolvable(capsys):
     datasets = load_catalog(ROOT / "catalog")
     views = load_view_catalog(ROOT / "views", datasets)
 
-    assert len(views) == 137
+    assert len(views) == 139
+    for language in ("zh", "en"):
+        view_id = f"common_voice_{language}/hotword-retrieval"
+        version = "retrieval-v1-20261221"
+        view = views.get(view_id, version)
+        assert view.lineage_status == "exact"
+        assert view.source.dataset_id == f"commonvoice_{language}_hotwords"
+        assert view.source.version == "hotwords-v1-20260805"
+        result = resolve_view(views, datasets, view_id, version)
+        assert result.key == f"common_voice_{language}@{version}"
+        assert set(result.splits) == {"train", "dev"}
+        assert result.split("train").provenance["allowed_uses"] == ["train"]
+        assert result.split("dev").provenance["allowed_uses"] == ["model_selection"]
+        for split in result.splits.values():
+            assert split.artifacts["records_lance"] == ("record_index",)
+        assert result.artifact("record_index").metadata["rows"] == sum(
+            split.statistics["record_count"] for split in result.splits.values()
+        )
     assert all(view.materialization == "full" for view in views)
     americas = resolve_view(views, datasets, "common_voice_es/americas", "americas-v1-20261103")
     assert americas.key == "common_voice_es@americas-v1-20261103"
@@ -190,4 +207,4 @@ def test_registered_local_views_are_valid_and_resolvable(capsys):
         assert views.get(view_id, version).lineage_status == "exact"
 
     assert main(["validate-views", str(ROOT / "views"), str(ROOT / "catalog")]) == 0
-    assert json.loads(capsys.readouterr().out) == {"views": 137}
+    assert json.loads(capsys.readouterr().out) == {"views": 139}

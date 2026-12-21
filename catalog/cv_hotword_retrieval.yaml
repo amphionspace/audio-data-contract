@@ -1,0 +1,264 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: common_voice_zh
+  version: retrieval-v1-20261221
+  languages:
+  - zh
+  tasks:
+  - asr_hotwords
+  derived_from: commonvoice_zh_hotwords
+  artifacts:
+  - name: train_recordings
+    kind: lhotse-recordings
+    root_alias: common_voice_zh
+    relative_path: versions/retrieval-v1-20261221/train_recordings.jsonl.gz
+    expected_bytes: 400905
+    sha256: c66f1719fe00642d66d6e322b2f285df886eeacc9abb5b49c2176fa419c2cb4f
+    metadata:
+      record_count: 26929
+  - name: train_supervisions
+    kind: lhotse-supervisions
+    root_alias: common_voice_zh
+    relative_path: versions/retrieval-v1-20261221/train_supervisions.jsonl.gz
+    expected_bytes: 1550189
+    sha256: 93c0da40473b6e919173d2bc3e3dfc82f38a8e582b65db600c31b0446afa7717
+    metadata:
+      record_count: 26929
+  - name: dev_recordings
+    kind: lhotse-recordings
+    root_alias: common_voice_zh
+    relative_path: versions/retrieval-v1-20261221/dev_recordings.jsonl.gz
+    expected_bytes: 29940
+    sha256: 0590011fc1db550f132715b14aacb36440a2bd98306c8c39b3d5c82b4f594457
+    metadata:
+      record_count: 2069
+  - name: dev_supervisions
+    kind: lhotse-supervisions
+    root_alias: common_voice_zh
+    relative_path: versions/retrieval-v1-20261221/dev_supervisions.jsonl.gz
+    expected_bytes: 115176
+    sha256: 5c200212b099970c94e92f0b0af5ae2ed89db085bec8e52c3ec039fef596d760
+    metadata:
+      record_count: 2069
+  - name: source_overlap
+    kind: record-id-list
+    root_alias: common_voice_zh
+    relative_path: versions/retrieval-v1-20261221/source_overlap.txt
+    expected_bytes: 4977
+    sha256: 56f93feff8dac6943006cdb05c8d793163b9edcd3b35fbbe16e94f702ff634d8
+    metadata:
+      record_count: 63
+  - name: qc
+    kind: quality-report
+    root_alias: common_voice_zh
+    relative_path: versions/retrieval-v1-20261221/qc.json
+    expected_bytes: 1153
+    sha256: 652adcc8fdf58e03cb9936880069a8352b95ca5c1b00fe8e62cb3e85a6eb62bc
+  - expected_bytes: 1109
+    kind: lance-record-index
+    metadata:
+      rows: 28998
+      schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+      snapshot_version: 13
+    name: record_index
+    relative_path: versions/retrieval-v1-20261221/record_index/index.json
+    root_alias: common_voice_zh
+    sha256: b1734edced491b2b8e5d103b439a015fdd29cadfe733f6f20ed57d4e0ad41dca
+  splits:
+    train:
+      artifacts:
+        recordings:
+        - train_recordings
+        supervisions:
+        - train_supervisions
+        records_lance:
+        - record_index
+      statistics:
+        duration_hours: 39.097215272325336
+        duration_basis: sum of supervision durations
+        record_count: 26929
+        without_hotwords: 7626
+      provenance:
+        allowed_uses:
+        - train
+    dev:
+      artifacts:
+        recordings:
+        - dev_recordings
+        supervisions:
+        - dev_supervisions
+        records_lance:
+        - record_index
+      statistics:
+        duration_hours: 2.7134274739583324
+        duration_basis: sum of supervision durations
+        record_count: 2069
+        without_hotwords: 590
+      provenance:
+        allowed_uses:
+        - model_selection
+  provenance:
+    dataset_family: common_voice_zh
+    description: AF-980。只取 Common Voice 中文热词版 train，保留无标注热词的句子。按说话人切分，去掉与双语原始 test 及已知评测参考重合的样本，dev 不含与 train 同句的样本。详见
+      docs/datasets/cv-hotword-retrieval.md。
+    sources:
+    - commonvoice_zh_hotwords@hotwords-v1-20260805
+    - commonvoice_en_hotwords@hotwords-v1-20260805
+    audio_construction: unknown
+    text_source: unknown
+    speaker_source: corpus_labels
+    listening:
+      status: unknown
+    allowed_uses:
+    - train
+    - model_selection
+    source_keys:
+    - namespace: common_voice_zh
+      fields:
+      - id
+      pattern: '[^:]+$'
+    eval_isolation: 2026-12-21 以 check_text.py 检查 4316 个评测条目，492492 条不同参考，34 个 contract-v1-20261113 旧条目缺少声明。源 train
+      命中 63 条，主要来自跨语种目标说话人测试集中的 Common Voice 片段。source_overlap 保存原始版本的记录 ID，构造时已排除，和其他排除条件有交集。
+    build:
+      repo: https://github.com/amphionspace/RAG-ASR
+      commit: a32f2bf733eb70d7a236a9a4da2a6429ace9ea18
+      script: src/rag_asr/utility_data.py
+      command: PYTHONPATH=src python -m rag_asr.utility_data --catalog registry/catalog --roots registry/roots.json --overlap overlap --output rebuilt
+      seed: null
+      determinism: exact
+      qc: datasets/common_voice_zh/versions/retrieval-v1-20261221/qc.json
+      note: >-
+        使用 Python 3.14.7 和 AIDC 已迁移的 registry。按 RAG-ASR 的 docs/UTILITY_DATA.md
+        将中英文 source_overlap.txt 分别改名放入 overlap，两个版本同时构建。清单、排除名单和 QC
+        已逐字节复核，Lance 索引另行构建和校验。脚本 SHA-256 为 d6221c08cfdbe7ded9c2fef1a2ce7a99fe51db0704b360c777004e8dce9b6288。
+- schema_version: dataset-catalog/2.0
+  dataset_id: common_voice_en
+  version: retrieval-v1-20261221
+  languages:
+  - en
+  tasks:
+  - asr_hotwords
+  derived_from: commonvoice_en_hotwords
+  artifacts:
+  - name: train_recordings
+    kind: lhotse-recordings
+    root_alias: common_voice_en
+    relative_path: versions/retrieval-v1-20261221/train_recordings.jsonl.gz
+    expected_bytes: 15345062
+    sha256: 09de28bfaafac886a3b6a8c8813b8627e1d604affa6e25901e52b5f39b494024
+    metadata:
+      record_count: 1085458
+  - name: train_supervisions
+    kind: lhotse-supervisions
+    root_alias: common_voice_en
+    relative_path: versions/retrieval-v1-20261221/train_supervisions.jsonl.gz
+    expected_bytes: 65527718
+    sha256: 7d86b5013d46694c6dba44f7aeb8ebfe4a99794e7f517ace8a260ac7a16e9ce7
+    metadata:
+      record_count: 1085458
+  - name: dev_recordings
+    kind: lhotse-recordings
+    root_alias: common_voice_en
+    relative_path: versions/retrieval-v1-20261221/dev_recordings.jsonl.gz
+    expected_bytes: 761617
+    sha256: 67d95df27f71341f9fa620cfb4ffa5d6b8e9f1f9ef0cede50a6ba2e1b98d9e17
+    metadata:
+      record_count: 53636
+  - name: dev_supervisions
+    kind: lhotse-supervisions
+    root_alias: common_voice_en
+    relative_path: versions/retrieval-v1-20261221/dev_supervisions.jsonl.gz
+    expected_bytes: 3272072
+    sha256: 2373a7854e8f15107f0870404988d801b209a513b25a576c17bdfa94f8313ead
+    metadata:
+      record_count: 53636
+  - name: source_overlap
+    kind: record-id-list
+    root_alias: common_voice_en
+    relative_path: versions/retrieval-v1-20261221/source_overlap.txt
+    expected_bytes: 91880
+    sha256: 067c557d147b91e35ad1194e0a1e2ca64d51400e5fff217fbdf68b092c049d05
+    metadata:
+      record_count: 1211
+  - name: qc
+    kind: quality-report
+    root_alias: common_voice_en
+    relative_path: versions/retrieval-v1-20261221/qc.json
+    expected_bytes: 1240
+    sha256: d1d7c6fd5bdfa21ff26aaaae0efa18fd22e5edc84dfb54a3f682d31b3bef9a4a
+  - expected_bytes: 1114
+    kind: lance-record-index
+    metadata:
+      rows: 1139094
+      schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+      snapshot_version: 13
+    name: record_index
+    relative_path: versions/retrieval-v1-20261221/record_index/index.json
+    root_alias: common_voice_en
+    sha256: af9340698075c268c71502abd4854639b9b67b37d0cb8aaa8562a641bec22308
+  splits:
+    train:
+      artifacts:
+        recordings:
+        - train_recordings
+        supervisions:
+        - train_supervisions
+        records_lance:
+        - record_index
+      statistics:
+        duration_hours: 1717.549740022564
+        duration_basis: sum of supervision durations
+        record_count: 1085458
+        without_hotwords: 470092
+      provenance:
+        allowed_uses:
+        - train
+    dev:
+      artifacts:
+        recordings:
+        - dev_recordings
+        supervisions:
+        - dev_supervisions
+        records_lance:
+        - record_index
+      statistics:
+        duration_hours: 84.0392629509568
+        duration_basis: sum of supervision durations
+        record_count: 53636
+        without_hotwords: 22841
+      provenance:
+        allowed_uses:
+        - model_selection
+  provenance:
+    dataset_family: common_voice_en
+    description: AF-980。只取 Common Voice 英文热词版 train，保留无标注热词的句子。按说话人切分，去掉与双语原始 test 及已知评测参考重合的样本，dev 不含与 train 同句的样本。详见
+      docs/datasets/cv-hotword-retrieval.md。
+    sources:
+    - commonvoice_zh_hotwords@hotwords-v1-20260805
+    - commonvoice_en_hotwords@hotwords-v1-20260805
+    audio_construction: unknown
+    text_source: unknown
+    speaker_source: corpus_labels
+    listening:
+      status: unknown
+    allowed_uses:
+    - train
+    - model_selection
+    source_keys:
+    - namespace: common_voice_en
+      fields:
+      - id
+      pattern: '[^:]+$'
+    eval_isolation: 2026-12-21 以 check_text.py 检查 4316 个评测条目，492492 条不同参考，34 个 contract-v1-20261113 旧条目缺少声明。源 train
+      命中 1211 条，主要来自多语种识别测试集的 cv-en、Common Voice 英文测试集及 Open ASR Leaderboard。source_overlap 保存原始版本的记录 ID，构造时已排除，和其他排除条件有交集。
+    build:
+      repo: https://github.com/amphionspace/RAG-ASR
+      commit: a32f2bf733eb70d7a236a9a4da2a6429ace9ea18
+      script: src/rag_asr/utility_data.py
+      command: PYTHONPATH=src python -m rag_asr.utility_data --catalog registry/catalog --roots registry/roots.json --overlap overlap --output rebuilt
+      seed: null
+      determinism: exact
+      qc: datasets/common_voice_en/versions/retrieval-v1-20261221/qc.json
+      note: >-
+        使用 Python 3.14.7 和 AIDC 已迁移的 registry。按 RAG-ASR 的 docs/UTILITY_DATA.md
+        将中英文 source_overlap.txt 分别改名放入 overlap，两个版本同时构建。清单、排除名单和 QC
+        已逐字节复核，Lance 索引另行构建和校验。脚本 SHA-256 为 d6221c08cfdbe7ded9c2fef1a2ce7a99fe51db0704b360c777004e8dce9b6288。

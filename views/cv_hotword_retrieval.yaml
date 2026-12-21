@@ -1,0 +1,38 @@
+- schema_version: dataset-view/1.0
+  view_id: common_voice_zh/hotword-retrieval
+  version: retrieval-v1-20261221
+  source: {dataset_id: commonvoice_zh_hotwords, version: hotwords-v1-20260805}
+  result: {dataset_id: common_voice_zh, version: retrieval-v1-20261221}
+  materialization: full
+  lineage_status: exact
+  transforms:
+    - name: cv-hotword-retrieval-split
+      version: retrieval-v1-20261221
+      kind: filter
+      writes: [$membership]
+      parameters:
+        source_split: train
+        exclude: source_overlap
+        test_holdout: [zh, en]
+        dev_speaker_hash: SHA256(AF-980/v1/<speaker>)[:8] interpreted big-endian modulo 20 equals 0
+        dev_exclude_train_text: true
+        tool: RAG-ASR/src/rag_asr/utility_data.py
+- schema_version: dataset-view/1.0
+  view_id: common_voice_en/hotword-retrieval
+  version: retrieval-v1-20261221
+  source: {dataset_id: commonvoice_en_hotwords, version: hotwords-v1-20260805}
+  result: {dataset_id: common_voice_en, version: retrieval-v1-20261221}
+  materialization: full
+  lineage_status: exact
+  transforms:
+    - name: cv-hotword-retrieval-split
+      version: retrieval-v1-20261221
+      kind: filter
+      writes: [$membership]
+      parameters:
+        source_split: train
+        exclude: source_overlap
+        test_holdout: [zh, en]
+        dev_speaker_hash: SHA256(AF-980/v1/<speaker>)[:8] interpreted big-endian modulo 20 equals 0
+        dev_exclude_train_text: true
+        tool: RAG-ASR/src/rag_asr/utility_data.py

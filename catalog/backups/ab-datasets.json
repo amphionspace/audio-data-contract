@@ -69,6 +69,14 @@
       "alias": "common_voice_ar",
       "synced": "2026-11-27"
     },
+    "common_voice_en@retrieval-v1-20261221": {
+      "alias": "common_voice_en",
+      "synced": "2026-12-21"
+    },
+    "common_voice_zh@retrieval-v1-20261221": {
+      "alias": "common_voice_zh",
+      "synced": "2026-12-21"
+    },
     "fleurs_ar@ar-eval-v1-20261127": {
       "alias": "fleurs_ar",
       "synced": "2026-11-27"
