@@ -35,7 +35,7 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [audioset_esc_test](data-versions.md#audioset_esc_test) | en | 背景声场景描述 | 6.8 | AudioSet 背景声场景描述评测集 | 快照 20260914、`备份桶:audio-data-contract/datasets/audioset_esc_test/` |
 | [chime4](data-versions.md#chime4) | en | 语音识别 | 10.1 | 四种噪声环境的英文朗读评测集（CHiME-4） | `备份桶:audio-data-contract/datasets/chime4/` |
 | [chime6](data-versions.md#chime6) | en | 语音识别、重叠语音检测、带说话人标注的语音识别、说话人分段与归属、目标说话人语音识别 | 174.5 | 家庭聚会英文对话，多通道远场重叠（CHiME-6） | 快照 20260914、`备份桶:audio-data-contract/datasets/chime6/` |
-| [common_voice_en](data-versions.md#common_voice_en) | en | 语音识别、热词增强语音识别 | 1,862.7 | Common Voice 英语众包朗读；含清洗、热词、加噪版 | 快照 20260914、`备份桶:audio-data-contract/datasets/` 下 26 个目录 |
+| [common_voice_en](data-versions.md#common_voice_en) | en | 语音识别、热词增强语音识别 | 1,862.7 | Common Voice 英语众包朗读；含清洗、热词、加噪版 | 部分版本：快照 20260914、`备份桶:audio-data-contract/datasets/` 下 26 个目录 |
 | [coraal](data-versions.md#coraal) | en | 语音识别、带说话人标注的语音识别 | 160.9 | 非裔美国英语社会语言学访谈（CORAAL） | 没有 |
 | [crema_d](data-versions.md#crema_d) | en | 语音情感识别 | 5.3 | 英文表演情绪语音（CREMA-D） | 没有 |
 | [cs_dialogue_en](data-versions.md#cs_dialogue_en) | en | 语音识别、热词增强语音识别 | 26.6 | CS-Dialogue 对话中的纯英文语句 | 快照 20260914、`备份桶:audio-data-contract/datasets/cs_dialogue_en/` |
