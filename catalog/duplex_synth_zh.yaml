@@ -152,3 +152,25 @@
     source: 复用 duplex_synth_zh@flow-rhythm-20261221 的 Flow 写审回执与合成参考音，保留原来源组。
     method: ACP GPU 上用 CosyVoice3 逐句控制语气并加入少量副语言标记，按字级时序拼装并读回。仅内部诊断。
     run_dir: /workspace/data/datasets/duplex_synth_zh/versions/flow-expression-20261221/run
+- schema_version: dataset-catalog/2.0
+  dataset_id: duplex_synth_zh
+  version: flow-dialog-20261221
+  languages: [zh]
+  tasks: [full_duplex_dialogue]
+  splits: {}
+  artifacts:
+    - name: preparation_state
+      kind: dataset-state
+      root_alias: aidc_data
+      relative_path: datasets/duplex_synth_zh/versions/flow-dialog-20261221/state.json
+  provenance:
+    preparation_status: building
+    owner: mingdong
+    audio_construction: tts
+    text_source: [machine]
+    speaker_source: construction
+    listening: {status: none}
+    allowed_uses: [internal_diagnosis]
+    source: Flow 写审，警务训练池 KeSpeech 参考音，SmoothConv 训练侧话轮时序。
+    method: ACP GPU 上用 ZipVoice-Dialog-Stereo 直接生成双轨，用 Fish S2 Pro 按真人话轮节奏重建双轨。仅内部试听。
+    run_dir: /workspace/data/datasets/duplex_synth_zh/versions/flow-dialog-20261221/run
