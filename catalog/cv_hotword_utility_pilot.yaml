@@ -1,0 +1,82 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: common_voice_zh
+  version: utility-pilot-v1-20261221
+  languages: [zh]
+  tasks: [asr_hotwords]
+  artifacts:
+  - name: utility_labels
+    kind: hotword-utility-labels
+    root_alias: common_voice_zh
+    relative_path: versions/utility-pilot-v1-20261221/utility_labels.jsonl.gz
+    expected_bytes: 15874
+    sha256: 3dfa745233d334523544a9863cc7728a6ed270137a934d6da58dc4ddd5ccef8d
+    metadata: {record_count: 320, teacher: AmphionASR-1.7B@ar-r7-confgate-20261205}
+  - name: builder
+    kind: build-snapshot
+    root_alias: common_voice_zh
+    relative_path: versions/utility-pilot-v1-20261221/build.tar.gz
+    expected_bytes: 12302
+    sha256: 41548b37bb2d996a572da2904323f5e59b63b409fa8a9bb7fa9598c1c72f06c4
+  splits:
+    train:
+      artifacts: {utility_labels: [utility_labels]}
+      statistics: {record_count: 320, without_hotwords: 64, rows_with_pairs: 86, pairs: 390}
+  provenance:
+    dataset_family: common_voice_zh
+    description: AF-980 中文训练标签试跑。仅保存原训练 ID、漏词、近音词及对照词的教师信号，详见 docs/datasets/cv-hotword-utility-pilot.md。
+    sources: [common_voice_zh@retrieval-v1-20261221]
+    audio_construction: unknown
+    text_source: unknown
+    speaker_source: corpus_labels
+    listening: {status: unknown}
+    allowed_uses: [train]
+    source_keys: [{namespace: common_voice_zh, fields: [id], pattern: '[^:]+$'}]
+    build:
+      repo: https://git.amphiondev.com/amphion/amphioneval
+      commit: 2816e9e56d2382d1fc16a9d88f6428806b1c8318
+      script: src/amphion_eval/integrations/open_audio_llm/hotword_labels.py
+      command: ae open-audio-llm hotword-labels --catalog registry/catalog --roots registry/roots.json --selection near-v1/zh --teacher AmphionASR-1.7B@ar-r7-confgate-20261205 --port 18091 --workers 24 --output utility_labels.jsonl.gz
+      seed: 980
+      determinism: statistical
+      note: 抽样和近音候选见 RAG-ASR 4be2b8dbfe305d7d03f1c786b6612c101a8bcc74，打标源码与 builder 快照逐字节一致。ACP pt-wjqjla5q 和 pt-nrntiy2f。
+- schema_version: dataset-catalog/2.0
+  dataset_id: common_voice_en
+  version: utility-pilot-v1-20261221
+  languages: [en]
+  tasks: [asr_hotwords]
+  artifacts:
+  - name: utility_labels
+    kind: hotword-utility-labels
+    root_alias: common_voice_en
+    relative_path: versions/utility-pilot-v1-20261221/utility_labels.jsonl.gz
+    expected_bytes: 13328
+    sha256: 80109bb316daad05015b06ee5a50273c6aa63cead8c7423802ef9a961aa69780
+    metadata: {record_count: 320, teacher: AmphionASR-1.7B@ar-r7-confgate-20261205}
+  - name: builder
+    kind: build-snapshot
+    root_alias: common_voice_en
+    relative_path: versions/utility-pilot-v1-20261221/build.tar.gz
+    expected_bytes: 12302
+    sha256: 41548b37bb2d996a572da2904323f5e59b63b409fa8a9bb7fa9598c1c72f06c4
+  splits:
+    train:
+      artifacts: {utility_labels: [utility_labels]}
+      statistics: {record_count: 320, without_hotwords: 64, rows_with_pairs: 68, pairs: 298}
+  provenance:
+    dataset_family: common_voice_en
+    description: AF-980 英文训练标签试跑。仅保存原训练 ID、漏词、近音词及对照词的教师信号，详见 docs/datasets/cv-hotword-utility-pilot.md。
+    sources: [common_voice_en@retrieval-v1-20261221]
+    audio_construction: unknown
+    text_source: unknown
+    speaker_source: corpus_labels
+    listening: {status: unknown}
+    allowed_uses: [train]
+    source_keys: [{namespace: common_voice_en, fields: [id], pattern: '[^:]+$'}]
+    build:
+      repo: https://git.amphiondev.com/amphion/amphioneval
+      commit: 2816e9e56d2382d1fc16a9d88f6428806b1c8318
+      script: src/amphion_eval/integrations/open_audio_llm/hotword_labels.py
+      command: ae open-audio-llm hotword-labels --catalog registry/catalog --roots registry/roots.json --selection near-v1/en --teacher AmphionASR-1.7B@ar-r7-confgate-20261205 --port 18091 --workers 24 --output utility_labels.jsonl.gz
+      seed: 980
+      determinism: statistical
+      note: 抽样和近音候选见 RAG-ASR 4be2b8dbfe305d7d03f1c786b6612c101a8bcc74，打标源码与 builder 快照逐字节一致。ACP pt-wjqjla5q 和 pt-nrntiy2f。
