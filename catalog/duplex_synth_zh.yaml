@@ -1,0 +1,110 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: duplex_synth_zh
+  version: flow-clone-pilot-20261221
+  languages: [zh]
+  tasks: [full_duplex_dialogue]
+  splits: {}
+  artifacts:
+    - name: preparation_state
+      kind: dataset-state
+      root_alias: aidc_data
+      relative_path: datasets/duplex_synth_zh/versions/flow-clone-pilot-20261221/state.json
+  provenance:
+    preparation_status: building
+    owner: mingdong
+    audio_construction: tts
+    text_source: [machine]
+    speaker_source: construction
+    listening: {status: none}
+    allowed_uses: [internal_diagnosis]
+    source: Google SGD train/schema.json 的服务和意图，原创中文对白与设计音色
+    method: Flow 阿里云闭源模型分别写稿和审稿，Qwen3-TTS VoiceDesign 生成参考音，Base 克隆合成。仅供内部试听，未交训或验收。
+    run_dir: /workspace/data/datasets/duplex_synth_zh/versions/flow-clone-pilot-20261221
+- schema_version: dataset-catalog/2.0
+  dataset_id: duplex_synth_zh
+  version: flow-conversation-20261221
+  languages: [zh]
+  tasks: [full_duplex_dialogue]
+  splits: {}
+  artifacts:
+    - name: preparation_state
+      kind: dataset-state
+      root_alias: aidc_data
+      relative_path: datasets/duplex_synth_zh/versions/flow-conversation-20261221/state.json
+  provenance:
+    preparation_status: building
+    owner: mingdong
+    audio_construction: tts
+    text_source: [machine]
+    speaker_source: construction
+    listening: {status: none}
+    allowed_uses: [internal_diagnosis]
+    source: 开放话题与意图结构，警务单说训练参考池的 KeSpeech 原片。参考 SmoothConv 训练侧双人闲聊标注统计。
+    method: Flow 闭源模型独立写稿和审稿，ACP GPU 上用 Qwen3-TTS Base 克隆。仅供内部试听。
+    run_dir: /workspace/data/datasets/duplex_synth_zh/versions/flow-conversation-20261221
+- schema_version: dataset-catalog/2.0
+  dataset_id: duplex_synth_zh
+  version: flow-natural-20261221
+  languages: [zh]
+  tasks: [full_duplex_dialogue]
+  splits: {}
+  artifacts:
+    - name: preparation_state
+      kind: dataset-state
+      root_alias: aidc_data
+      relative_path: datasets/duplex_synth_zh/versions/flow-natural-20261221/state.json
+  provenance:
+    preparation_status: building
+    owner: mingdong
+    audio_construction: tts
+    text_source: [machine]
+    speaker_source: construction
+    listening: {status: none}
+    allowed_uses: [internal_diagnosis]
+    source: 开放话题和意图结构，警务单说训练参考池 KeSpeech 原片，SmoothConv 训练侧双人对话标注统计。
+    method: Flow 闭源模型分开写稿和审稿，ACP GPU 整轮克隆和字级对齐，按触发词编排双轨。内部试听与读取验证。
+    run_dir: /workspace/data/datasets/duplex_synth_zh/versions/flow-natural-20261221
+- schema_version: dataset-catalog/2.0
+  dataset_id: duplex_synth_zh
+  version: flow-sessions-20261221
+  languages: [zh]
+  tasks: [full_duplex_dialogue]
+  splits: {}
+  artifacts:
+    - name: preparation_state
+      kind: dataset-state
+      root_alias: aidc_data
+      relative_path: datasets/duplex_synth_zh/versions/flow-sessions-20261221/state.json
+  provenance:
+    preparation_status: building
+    owner: mingdong
+    audio_construction: tts
+    text_source: [machine]
+    speaker_source: construction
+    listening: {status: none}
+    allowed_uses: [internal_diagnosis]
+    source: Everyday 话题与警务单说训练参考池 KeSpeech 原片。
+    method: Flow 闭源模型独立写稿和审稿，ACP GPU 整轮克隆和字级对齐。双人和三人长会话，逐人保留轨道并读回用户侧混音。仅内部诊断。
+    run_dir: /workspace/data/datasets/duplex_synth_zh/versions/flow-sessions-20261221
+- schema_version: dataset-catalog/2.0
+  dataset_id: duplex_synth_zh
+  version: flow-instructions-20261221
+  languages: [zh]
+  tasks: [full_duplex_dialogue]
+  splits: {}
+  artifacts:
+    - name: preparation_state
+      kind: dataset-state
+      root_alias: aidc_data
+      relative_path: datasets/duplex_synth_zh/versions/flow-instructions-20261221/state.json
+  provenance:
+    preparation_status: building
+    owner: mingdong
+    audio_construction: tts
+    text_source: [machine]
+    speaker_source: construction
+    listening: {status: none}
+    allowed_uses: [internal_diagnosis]
+    source: Everyday 话题和警务单说训练池 KeSpeech 参考音。
+    method: Flow 写审分离，ACP GPU 整轮克隆及对齐。同一来声按系统指令分组生成建议、追问和等待，内部诊断。
+    run_dir: /workspace/data/datasets/duplex_synth_zh/versions/flow-instructions-20261221/run
