@@ -107,4 +107,4 @@
     allowed_uses: [internal_diagnosis]
     source: Everyday 话题和警务单说训练池 KeSpeech 参考音。
     method: Flow 写审分离，ACP GPU 整轮克隆及对齐。同一来声按系统指令分组生成建议、追问和等待，内部诊断。
-    run_dir: /workspace/data/datasets/duplex_synth_zh/versions/flow-instructions-20261221/run
+    run_dir: /workspace/data/datasets/duplex_synth_zh/versions/flow-instructions-20261221/production
