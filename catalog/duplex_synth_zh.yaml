@@ -130,3 +130,25 @@
     source: Everyday 话题和 Qwen3-TTS VoiceDesign 合成参考音，参考 SmoothConv 训练标注汇总节奏统计。
     method: Flow 闭源模型分开写审，ACP GPU 生成口语参考音、Base 克隆和对齐，按话轮内语义落点编排接话。仅内部诊断。
     run_dir: /workspace/data/datasets/duplex_synth_zh/versions/flow-rhythm-20261221/take3
+- schema_version: dataset-catalog/2.0
+  dataset_id: duplex_synth_zh
+  version: flow-expression-20261221
+  languages: [zh]
+  tasks: [full_duplex_dialogue]
+  splits: {}
+  artifacts:
+    - name: preparation_state
+      kind: dataset-state
+      root_alias: aidc_data
+      relative_path: datasets/duplex_synth_zh/versions/flow-expression-20261221/state.json
+  provenance:
+    preparation_status: building
+    owner: mingdong
+    audio_construction: tts
+    text_source: [machine]
+    speaker_source: construction
+    listening: {status: none}
+    allowed_uses: [internal_diagnosis]
+    source: 复用 duplex_synth_zh@flow-rhythm-20261221 的 Flow 写审回执与合成参考音，保留原来源组。
+    method: ACP GPU 上用 CosyVoice3 逐句控制语气并加入少量副语言标记，按字级时序拼装并读回。仅内部诊断。
+    run_dir: /workspace/data/datasets/duplex_synth_zh/versions/flow-expression-20261221/run
