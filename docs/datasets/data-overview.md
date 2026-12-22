@@ -1,6 +1,6 @@
 # 数据总览
 
-当前登记 **410 个数据集**；另有 **33 个下载来源声明**和 **1 个训练混合配方**。登记不代表本机文件已齐备。
+当前登记 **411 个数据集**；另有 **33 个下载来源声明**和 **1 个训练混合配方**。登记不代表本机文件已齐备。
 
 时长取单个版本的最大值，不跨版本相加；≈ 为参考表或估算值，— 为暂无完整时长。各版本的时长、说明、COS 地址和质量证据见[版本明细](data-versions.md)。
 
@@ -151,6 +151,7 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [context_correction_zh](data-versions.md#context_correction_zh) | zh | 语音识别、目标说话人语音识别 | 40.5 | 中文上下文纠偏评测集，同音词按语境写 | `备份桶:audio-data-contract/datasets/context_correction_zh/` |
 | [csemotions](data-versions.md#csemotions) | zh | 语音情感识别、语音合成 | 10.2 | 中文表演情绪语音（CSEMOTIONS） | 部分版本：`备份桶:audio-data-contract/DATA-TTS-UNIFIED/datasets/csemotions/`、`TTS 桶:CSEMOTIONS/`（原始数据） |
 | [dingqiao_meeting](data-versions.md#dingqiao_meeting) | zh | 说话人分段与归属 | 0.3 | — | 快照 20260918 |
+| [duplex_synth_zh](data-versions.md#duplex_synth_zh) | zh | full_duplex_dialogue | — | — | 没有 |
 | [duplexconv](data-versions.md#duplexconv) | zh | 语音识别、带说话人标注的语音识别、说话人分段与归属 | 2,000.2 | 中文多人自然对话，LLM 辅助标注（DuplexConv） | 没有 |
 | [emilia2_zh_dialogue_diarize](data-versions.md#emilia2_zh_dialogue_diarize) | zh | 语音识别、diarization、带说话人标注的语音识别 | 3,167.4 | Emilia2 中文对话的说话人日志伪标签 | 部分版本：`备份桶:audio-data-contract/datasets/emilia2_zh_dialogue_diarize/` |
 | [emilia2_zh_overlap_farsim](data-versions.md#emilia2_zh_overlap_farsim) | zh | 带说话人标注的语音识别 | — | Emilia2 中文对话重排的重叠远场多人数据 | `备份桶:audio-data-contract/datasets/emilia2_zh_overlap_farsim/` |

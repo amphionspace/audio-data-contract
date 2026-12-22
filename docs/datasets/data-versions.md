@@ -1946,6 +1946,24 @@ Common Voice 中文众包朗读；含清洗、热词、加噪版
 
 - `dingqiao_meeting@acceptance-20260918`：Customer on-site acceptance recordings supplied 2026-09-18 for SDK replay. Audio bytes unchanged from the delivered WAVs and verified against samples.json sha256, frames, sample rate and channels.
 
+### duplex_synth_zh
+
+—
+
+语言：zh · 任务：full_duplex_dialogue
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [duplex_synth_zh@flow-clone-pilot-20261221](../../catalog/duplex_synth_zh.yaml#L1) | — | 未登记 | 没有 |
+| [duplex_synth_zh@flow-conversation-20261221](../../catalog/duplex_synth_zh.yaml#L23) | — | 未登记 | 没有 |
+| [duplex_synth_zh@flow-dialog-20261221](../../catalog/duplex_synth_zh.yaml#L155) | — | 未登记 | 没有 |
+| [duplex_synth_zh@flow-emilia2-20261222](../../catalog/duplex_synth_zh.yaml#L177) | — | 未登记 | 没有 |
+| [duplex_synth_zh@flow-expression-20261221](../../catalog/duplex_synth_zh.yaml#L133) | — | 未登记 | 没有 |
+| [duplex_synth_zh@flow-instructions-20261221](../../catalog/duplex_synth_zh.yaml#L89) | — | 未登记 | 没有 |
+| [duplex_synth_zh@flow-natural-20261221](../../catalog/duplex_synth_zh.yaml#L45) | — | 未登记 | 没有 |
+| [duplex_synth_zh@flow-rhythm-20261221](../../catalog/duplex_synth_zh.yaml#L111) | — | 未登记 | 没有 |
+| [duplex_synth_zh@flow-sessions-20261221](../../catalog/duplex_synth_zh.yaml#L67) | — | 未登记 | 没有 |
+
 ### duplexconv
 
 中文多人自然对话，LLM 辅助标注（DuplexConv）

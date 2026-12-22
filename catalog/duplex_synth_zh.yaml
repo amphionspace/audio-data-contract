@@ -191,14 +191,15 @@
     audio_construction: concatenated
     text_source: [machine, model_output, tts_script]
     speaker_source: model_inferred
-    listening: {status: none}
+    listening: {status: unknown, records: [datasets/duplex_synth_zh/versions/flow-emilia2-20261222/run/chat/README.md]}
     allowed_uses: [internal_diagnosis]
     sources:
       - emilia2_zh_dialogue_diarize@moss-transcribe-diarize-0.9B-pro4plus-sim06:train_120s
       - emilia2_zh_dialogue_diarize@moss-transcribe-diarize-0.9B-m4a64k:train_120s
       - police_terms_single_train@v1-20261023:train
-    source: Emilia2 中文对话单通道原录和说话人伪标签，助手沿用警务训练参考池中的 KeSpeech 原音。源许可未在此版本核实。
-    method: 同窗同人连续原声，按原录核对留出，Flow 写审回复，ACP GPU 合成固定助手，分别按因果时钟与原录间隔拼装。仅内部试听。
+      - smoothconv@s2-labels-20261216:train
+    source: Emilia2 中文对话单通道原录和说话人伪标签。早期参考来自警务训练池 KeSpeech，chat 使用 SmoothConv 同场成年说话人的人工标注口语片段（CC BY-NC 4.0，仅研究）。
+    method: 同窗同人连续原声，按原录核对留出，Flow 写审回复，ACP GPU 合成。chat 逐轮选同人口语参考，按不同种子生成独立整场，按动态间隔拼装并读回。各轮听审进度见状态文件，总覆盖率未知。仅内部试听。
     build:
       repo: https://git.amphiondev.com/amphion/amphiondata
       commit: 99536b88b2af8f54fa90555492969a5e3679ea61
