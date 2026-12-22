@@ -174,3 +174,28 @@
     source: Flow 写审，警务训练池 KeSpeech 参考音，SmoothConv 训练侧话轮时序。
     method: ACP GPU 上用 ZipVoice-Dialog-Stereo 直接生成双轨，用 Fish S2 Pro 按真人话轮节奏重建双轨。仅内部试听。
     run_dir: /workspace/data/datasets/duplex_synth_zh/versions/flow-dialog-20261221/run
+- schema_version: dataset-catalog/2.0
+  dataset_id: duplex_synth_zh
+  version: flow-emilia2-20261222
+  languages: [zh]
+  tasks: [full_duplex_dialogue]
+  splits: {}
+  artifacts:
+    - name: preparation_state
+      kind: dataset-state
+      root_alias: aidc_data
+      relative_path: datasets/duplex_synth_zh/versions/flow-emilia2-20261222/state.json
+  provenance:
+    preparation_status: building
+    owner: mingdong
+    audio_construction: concatenated
+    text_source: [machine, model_output, tts_script]
+    speaker_source: model_inferred
+    listening: {status: none}
+    allowed_uses: [internal_diagnosis]
+    sources:
+      - emilia2_zh_dialogue_diarize@moss-transcribe-diarize-0.9B-pro4plus-sim06:train_120s
+      - emilia2_zh_dialogue_diarize@moss-transcribe-diarize-0.9B-m4a64k:train_120s
+    source: Emilia2 中文对话单通道原录和说话人伪标签，源许可未在此版本核实。
+    method: 同窗同人连续原声，按原录隔离，计划配 Flow 写审的助手回复和 ACP GPU 合成助手。仅内部试听。
+    run_dir: /workspace/data/datasets/duplex_synth_zh/versions/flow-emilia2-20261222/run
