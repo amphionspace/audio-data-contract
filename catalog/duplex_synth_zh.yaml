@@ -196,6 +196,16 @@
     sources:
       - emilia2_zh_dialogue_diarize@moss-transcribe-diarize-0.9B-pro4plus-sim06:train_120s
       - emilia2_zh_dialogue_diarize@moss-transcribe-diarize-0.9B-m4a64k:train_120s
-    source: Emilia2 中文对话单通道原录和说话人伪标签，源许可未在此版本核实。
-    method: 同窗同人连续原声，按原录隔离，计划配 Flow 写审的助手回复和 ACP GPU 合成助手。仅内部试听。
+      - police_terms_single_train@v1-20261023:train
+    source: Emilia2 中文对话单通道原录和说话人伪标签，助手沿用警务训练参考池中的 KeSpeech 原音。源许可未在此版本核实。
+    method: 同窗同人连续原声，按原录核对留出，Flow 写审回复，ACP GPU 合成固定助手，分别按因果时钟与原录间隔拼装。仅内部试听。
+    build:
+      repo: https://git.amphiondev.com/amphion/amphiondata
+      commit: 99536b88b2af8f54fa90555492969a5e3679ea61
+      script: scripts/synthetic/duplex/emilia_source.py
+      command: python -B scripts/synthetic/duplex/emilia_source.py ${aidc_data}/datasets/duplex_synth_zh/versions/flow-emilia2-20261222/run/pool
+      seed: null
+      determinism: exact
+      qc: datasets/duplex_synth_zh/versions/flow-emilia2-20261222/run/pool/summary.json
+      note: 可精确复跑原声候选索引。请用空输出目录。两场诊断样本的选窗、去标识摘要、写审回执、合成与读回步骤见运行目录 README.md。重新调用模型不保证逐样本一致。
     run_dir: /workspace/data/datasets/duplex_synth_zh/versions/flow-emilia2-20261222/run
