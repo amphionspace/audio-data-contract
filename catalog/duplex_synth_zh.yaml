@@ -229,6 +229,6 @@
     speaker_source: construction
     listening: {status: none}
     allowed_uses: [internal_diagnosis]
-    source: EmiliaDuplex hf-ac3e8aa9ee71 训练侧委派元数据统计，复用 flow-instructions-20261221 隔离的 Flow 台本和 ACP 合成音频。
-    method: 核对训练序列中的委派监督和回调时序。用同来声指令分支和模拟后端回调验证交互时间线，限内部诊断。
+    source: EmiliaDuplex hf-ac3e8aa9ee71 训练侧委派元数据和中文双轨，复用 flow-instructions-20261221 隔离的 Flow 台本和 ACP 合成音频。
+    method: 核对训练序列中的委派监督和回调时序。用同来声指令分支和模拟回调验证交互时间线。另在同一中文追问上调整后台完成时刻与汇报顺序，保持来源组隔离，限内部诊断。
     run_dir: /workspace/data/datasets/duplex_synth_zh/versions/flow-interaction-20261223/run
