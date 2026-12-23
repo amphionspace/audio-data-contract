@@ -210,3 +210,25 @@
       qc: datasets/duplex_synth_zh/versions/flow-emilia2-20261222/run/pool/summary.json
       note: 可精确复跑原声候选索引。请用空输出目录。两场诊断样本的选窗、去标识摘要、写审回执、合成与读回步骤见运行目录 README.md。重新调用模型不保证逐样本一致。
     run_dir: /workspace/data/datasets/duplex_synth_zh/versions/flow-emilia2-20261222/run
+- schema_version: dataset-catalog/2.0
+  dataset_id: duplex_synth_zh
+  version: flow-interaction-20261223
+  languages: [zh]
+  tasks: [full_duplex_dialogue]
+  splits: {}
+  artifacts:
+    - name: preparation_state
+      kind: dataset-state
+      root_alias: aidc_data
+      relative_path: datasets/duplex_synth_zh/versions/flow-interaction-20261223/state.json
+  provenance:
+    preparation_status: building
+    owner: mingdong
+    audio_construction: concatenated
+    text_source: [machine, tts_script]
+    speaker_source: construction
+    listening: {status: none}
+    allowed_uses: [internal_diagnosis]
+    source: EmiliaDuplex hf-ac3e8aa9ee71 训练侧委派元数据统计，复用 flow-instructions-20261221 隔离的 Flow 台本和 ACP 合成音频。
+    method: 核对训练序列中的委派监督和回调时序。用同来声指令分支和模拟后端回调验证交互时间线，限内部诊断。
+    run_dir: /workspace/data/datasets/duplex_synth_zh/versions/flow-interaction-20261223/run

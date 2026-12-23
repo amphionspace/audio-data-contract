@@ -1960,6 +1960,7 @@ Common Voice 中文众包朗读；含清洗、热词、加噪版
 | [duplex_synth_zh@flow-emilia2-20261222](../../catalog/duplex_synth_zh.yaml#L177) | — | 未登记 | 没有 |
 | [duplex_synth_zh@flow-expression-20261221](../../catalog/duplex_synth_zh.yaml#L133) | — | 未登记 | 没有 |
 | [duplex_synth_zh@flow-instructions-20261221](../../catalog/duplex_synth_zh.yaml#L89) | — | 未登记 | 没有 |
+| [duplex_synth_zh@flow-interaction-20261223](../../catalog/duplex_synth_zh.yaml#L213) | — | 未登记 | 没有 |
 | [duplex_synth_zh@flow-natural-20261221](../../catalog/duplex_synth_zh.yaml#L45) | — | 未登记 | 没有 |
 | [duplex_synth_zh@flow-rhythm-20261221](../../catalog/duplex_synth_zh.yaml#L111) | — | 未登记 | 没有 |
 | [duplex_synth_zh@flow-sessions-20261221](../../catalog/duplex_synth_zh.yaml#L67) | — | 未登记 | 没有 |
