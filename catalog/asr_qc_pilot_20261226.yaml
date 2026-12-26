@@ -1,0 +1,46 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: common_voice_ar
+  version: asr-qc-pilot-v1-20261226
+  languages: [ar]
+  tasks: [asr]
+  derived_from: common_voice_ar@legacy
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/common_voice_ar/versions/asr-qc-pilot-v1-20261226/state.json
+  splits: {}
+  provenance:
+    preparation_status: building
+    owner: data-eval-qc
+    run_dir: datasets/common_voice_ar/versions/asr-qc-pilot-v1-20261226
+    sources: [common_voice_ar@legacy, common_voice_ar@ar-train-v1-20261128, common_voice_ar@hf-8262c16bf297]
+    method: 保留训练原文，按原录、切点、投票和已有转写核对，单列重复和需复核项。
+    audio_construction: real_recording
+    text_source: human
+    speaker_source: corpus_labels
+    listening: {status: none}
+    allowed_uses: [internal_diagnosis]
+- schema_version: dataset-catalog/2.0
+  dataset_id: librispeech
+  version: asr-qc-pilot-v1-20261226
+  languages: [en]
+  tasks: [asr]
+  derived_from: librispeech@train-punc-v1-20261102-final-v1-20261120
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/librispeech/versions/asr-qc-pilot-v1-20261226/state.json
+  splits: {}
+  provenance:
+    preparation_status: building
+    owner: data-eval-qc
+    run_dir: datasets/librispeech/versions/asr-qc-pilot-v1-20261226
+    sources: [librispeech@train-punc-v1-20261102-final-v1-20261120, librispeech@legacy-20260804]
+    method: 核对训练原始朗读稿、标点稿和已有无提示转写，单列重复和需复核项。
+    audio_construction: unknown
+    text_source: unknown
+    speaker_source: unknown
+    listening: {status: none}
+    allowed_uses: [internal_diagnosis]
