@@ -213,7 +213,7 @@
 - schema_version: dataset-catalog/2.0
   dataset_id: duplex_synth_zh
   version: flow-interaction-20261223
-  languages: [zh]
+  languages: [zh, en]
   tasks: [full_duplex_dialogue]
   splits: {}
   artifacts:
@@ -229,6 +229,6 @@
     speaker_source: construction
     listening: {status: none}
     allowed_uses: [internal_diagnosis]
-    source: EmiliaDuplex hf-ac3e8aa9ee71 训练侧委派元数据和中文双轨，复用 flow-instructions-20261221 隔离的 Flow 台本和 ACP 合成音频。
-    method: 核对训练序列中的委派监督和回调时序。用同来声指令分支和模拟回调验证交互时间线。另在同一中文追问上调整后台完成时刻与汇报顺序，保持来源组隔离，限内部诊断。
+    source: EmiliaDuplex hf-ac3e8aa9ee71 训练侧委派元数据和中文双轨，复用 flow-instructions-20261221 隔离的 Flow 台本和 ACP 合成音频。双语试听使用 police_terms_single_train、SmoothConv 和 liva_au_conversations 的训练侧声音参考。
+    method: 核对训练序列中的委派监督和回调时序。用同来声指令分支和模拟回调验证交互时间线。另在同一中文追问上调整后台完成时刻与汇报顺序，保持来源组隔离。双语试听将陪聊和助手场景分开，助手台本经 Flow 写审后由 ACP GPU 整句合成，限内部诊断。
     run_dir: /workspace/data/datasets/duplex_synth_zh/versions/flow-interaction-20261223/run
