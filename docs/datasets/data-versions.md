@@ -727,6 +727,7 @@ LibriSeVoc 声码器重合成（伪造检测）
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
+| [librispeech@asr-qc-pilot-v1-20261226](../../catalog/asr_qc_pilot_20261226.yaml#L24) | — | 未登记 | 没有 |
 | [librispeech@eval-20260804](../../catalog/open_audio_eval.yaml#L574) | — | 未登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/librispeech/` |
 | [librispeech@hotwords-v1-20261102](../../catalog/hotwords_v1_20261102.yaml#L240) | 65.7 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/librispeech/` |
 | [librispeech@icefall-20260908](../../catalog/icefall_runtime.yaml#L1) | 971.6 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/librispeech/` |
@@ -5720,6 +5721,7 @@ CV 24.0 阿拉伯语 dev/test
 | [common_voice_ar@ar-eval-v1-20261127](../../catalog/ar_eval_v1.yaml#L2) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_ar/` |
 | [common_voice_ar@ar-train-v1-20261128](../../catalog/ar_train_v1.yaml#L2) | 37.3 | 已登记 | 没有 |
 | [common_voice_ar@ar-train-v1-20261128-hwconf-v1-20261207](../../catalog/ar_train_v1.yaml#L1481) | 6.4 | 已登记 | 没有 |
+| [common_voice_ar@asr-qc-pilot-v1-20261226](../../catalog/asr_qc_pilot_20261226.yaml#L1) | — | 未登记 | 没有 |
 | [common_voice_ar@hf-8262c16bf297](../../catalog/multilingual_asr_sources.yaml#L344) | 60.3 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_ar/` |
 | [common_voice_ar@legacy](../../catalog/legacy_multilingual.yaml#L1) | 58.2 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_ar/` |
 

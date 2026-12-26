@@ -71,7 +71,7 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [librimix](data-versions.md#librimix) | en | 目标说话人语音识别 | 6,921.9 | LibriSpeech 混合的目标说话人数据 | 快照 20260914、`备份桶:audio-data-contract/datasets/librimix/` |
 | [librimix_test](data-versions.md#librimix_test) | en | 目标说话人语音识别 | — | LibriMix 官方测试 + SpeakerBeam 注册 | `备份桶:audio-data-contract/datasets/librimix_test/` |
 | [librisevoc](data-versions.md#librisevoc) | en | deepfake_detection | 242.9 | LibriSeVoc 声码器重合成（伪造检测） | 没有 |
-| [librispeech](data-versions.md#librispeech) | en | 语音识别、热词增强语音识别 | 971.6 | 英文有声书朗读（LibriSpeech）；含热词和加噪版 | 快照 20260914、`备份桶:audio-data-contract/datasets/` 下 8 个目录 |
+| [librispeech](data-versions.md#librispeech) | en | 语音识别、热词增强语音识别 | 971.6 | 英文有声书朗读（LibriSpeech）；含热词和加噪版 | 部分版本：快照 20260914、`备份桶:audio-data-contract/datasets/` 下 8 个目录 |
 | [librispeechmix](data-versions.md#librispeechmix) | en | 目标说话人语音识别 | — | LibriSpeechMix 官方 TS 测试 | `备份桶:audio-data-contract/datasets/librispeechmix/` |
 | [libritts_r](data-versions.md#libritts_r) | en | 语音识别、语音合成 | 583.1 | 英文有声书 TTS 语料，音频经修复（LibriTTS-R） | `备份桶:audio-data-contract/DATA-TTS-UNIFIED/datasets/libritts_r/`、`TTS 桶:LibriTTS-R/`（原始数据） |
 | [liva_au_conversations](data-versions.md#liva_au_conversations) | en | 语音识别 | 0.1 | 澳大利亚英语双声道通话样本 | 没有 |
