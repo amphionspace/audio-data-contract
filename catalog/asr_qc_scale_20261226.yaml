@@ -1,0 +1,258 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: asr_1205_qc
+  version: asr-qc-scale-v1-20261226
+  languages:
+  - zh
+  - en
+  - es
+  - ar
+  tasks:
+  - asr
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/asr_1205_qc/versions/asr-qc-scale-v1-20261226/state.json
+  splits: {}
+  provenance:
+    preparation_status: building
+    owner: data-eval-qc
+    run_dir: datasets/asr_1205_qc/versions/asr-qc-scale-v1-20261226
+    sources:
+    - aishell2@train-punc-v1-20261102-final-v4-20261127
+    - aishell4@allspk-asr-v1-20261103-final-v4-20261127
+    - aishell4@allspk-ts-v1-20261104-final-v4-20261127
+    - aishell4@asr-20261014-punc-20261102-final-v4-20261127
+    - aishell4@turn-taking-20261014-utts-punc-20261102-final-v4-20261127
+    - aishellmix@pack3-current-audio-record-20260910-punc-20261102-final-v4-20261127
+    - alimeeting_sdm@allspk-asr-v1-20261103-final-v4-20261127
+    - alimeeting_sdm@allspk-ts-v1-20261104-final-v4-20261127
+    - alimeeting_sdm@asr-20261014-punc-20261102-final-v4-20261127
+    - alimeeting_sdm@turn-taking-20261014-utts-punc-20261102-final-v4-20261127
+    - ami_sdm@asr-20261014-punc-20261102-final-v1-20261120
+    - ami_sdm@turn-taking-20261014-utts-punc-20261102-final-v1-20261120
+    - asr_babble_speech_pool@ar-v1-20261129
+    - asr_babble_speech_pool@es-v1-20261110-final-v1-20261120
+    - asr_babble_speech_pool@v1-20261024-punc-20261102-final-v4-20261127
+    - asr_distant_talk_pool@v1-20261102-final-v4-20261127
+    - asr_distant_talk_pool@v1-20261102-punc-20261102-final-v4-20261127
+    - chime6@turn-taking-20261014-final-v1-20261120
+    - common_voice_ar@ar-train-v1-20261128
+    - common_voice_en@train-punc-v1-20261102-final-v1-20261120
+    - common_voice_es@cv27-train-v1-20261111-final-v1-20261120
+    - common_voice_es@es-train-hwconf-v1-20261111-final-v1-20261120
+    - common_voice_es@es-train-v1-20261108-final-v1-20261120
+    - common_voice_zh@train-punc-v1-20261102-final-v4-20261127
+    - emilia2@ar-train-v1-20261128
+    - emilia2_dialog@dialog-turn-taking-20261013-enroll-final-v4-20261127
+    - emilia2_mix@mix-20261013-utts-final-v4-20261127
+    - emilia2_short@short-lance-20261023-final-v4-20261127
+    - fleurs_ar@ar-train-v1-20261128
+    - fleurs_en@legacy-final-v1-20261120
+    - fleurs_zh@legacy-20260804-final-v4-20261127
+    - gigaspeech@train-punc-v1-20261102-final-v1-20261120
+    - hard_hw_sft@hard-20261014-final-v4-20261127
+    - hw_sft@hw-20261014-final-v4-20261127
+    - kespeech@train-punc-v1-20261102-final-v4-20261127
+    - librimix@960-current-audio-record-20260910-punc-20261102-final-v1-20261120
+    - librispeech@train-punc-v1-20261102-final-v1-20261120
+    - magicdata_ramc@allspk-asr-v1-20261103-final-v4-20261127
+    - magicdata_ramc@allspk-ts-v1-20261104-final-v4-20261127
+    - magicdata_ramc@train-punc-v1-20261102-final-v4-20261127
+    - magicdata_ramc@turn-taking-20261014-utts-punc-20261102-final-v4-20261127
+    - masc@ar-train-lid-20261130
+    - mgb2@ar-train-v1-20261128
+    - mls_es@es-train-hwconf-v1-20261111-final-v1-20261120
+    - mls_es@es-train-v1-20261108-final-v1-20261120
+    - opendatalab_multilingual@ar-train-v1-20261128
+    - police_asr_unified@train-punc-v1-20261102-final-v4-20261127
+    - police_terms_single_train@hotwords-confusable-v1-20261102-final-v4-20261127
+    - police_terms_single_train@train-punc-v1-20261102-final-v4-20261127
+    - talcs@clean-dual-qwen-moss-v1-20261009
+    - threed_speaker_zh_far_asr@train-punc-v1-20261102-final-v4-20261127
+    - ts_nonspeech_pool@ar-babble-20261129
+    - ts_nonspeech_pool@babble-20261024-final-v1-20261120
+    - ts_nonspeech_pool@es-babble-20261110
+    - ts_nonspeech_pool@v1-20261016-final-v1-20261120
+    - ts_real_train@en-v1-20261101-utts-final-v1-20261120
+    - ts_real_train@en-v1-20261101-utts-punc-20261102-final-v1-20261120
+    - ts_real_train@v1-20261017-utts-punc-20261102-final-v4-20261127
+    - ts_real_train@v2-20261018-utts-punc-20261102-final-v4-20261127
+    - ts_real_train@v3-20261020-utts-punc-20261102-final-v4-20261127
+    - ts_scene_pool@alt-twins-20261024-punchw-20261102-final-v4-20261127
+    - ts_scene_pool@alt-twins-20261024-punchw2-20261102-final-v1-20261120
+    - ts_scene_pool@ar-1spk-v1-20261129
+    - ts_scene_pool@ar-alt-twins-20261129-punchw-20261129
+    - ts_scene_pool@ar-handover-20261129-punchw-20261129
+    - ts_scene_pool@ar-hard-20261129-punchw-20261129
+    - ts_scene_pool@ar-near-20261129-punchw-20261129
+    - ts_scene_pool@ar-solo-20261129-punchw-20261129
+    - ts_scene_pool@csd-alt-twins-20261101-punchw2-20261102-final-v1-20261120
+    - ts_scene_pool@csd-handover-20261101-punchw2-20261102-final-v1-20261120
+    - ts_scene_pool@csd-hard-20261101-punchw2-20261102-final-v1-20261120
+    - ts_scene_pool@csd-near-20261101-punchw2-20261102-final-v1-20261120
+    - ts_scene_pool@csd-solo-20261101-punchw2-20261102-final-v1-20261120
+    - ts_scene_pool@cvaccent-alt-twins-20261101-punchw2-20261102-final-v1-20261120
+    - ts_scene_pool@cvaccent-handover-20261101-punchw2-20261102-final-v1-20261120
+    - ts_scene_pool@cvaccent-hard-20261101-punchw2-20261102-final-v1-20261120
+    - ts_scene_pool@cvaccent-near-20261101-punchw2-20261102-final-v1-20261120
+    - ts_scene_pool@cvaccent-solo-20261101-punchw2-20261102-final-v1-20261120
+    - ts_scene_pool@es-1spk-v2-20261110-final-v1-20261120
+    - ts_scene_pool@es-alt-twins-20261109-punchw-20261109-final-v1-20261120
+    - ts_scene_pool@es-handover-20261109-punchw-20261109-final-v1-20261120
+    - ts_scene_pool@es-hard-20261109-punchw-20261109-final-v1-20261120
+    - ts_scene_pool@es-near-20261109-punchw-20261109-final-v1-20261120
+    - ts_scene_pool@es-solo-20261109-punchw-20261109-final-v1-20261120
+    - ts_scene_pool@handover-20261021-punchw-20261102-final-v4-20261127
+    - ts_scene_pool@handover-20261021-punchw2-20261102-final-v1-20261120
+    - ts_scene_pool@hard-20261016-punchw-20261102-final-v4-20261127
+    - ts_scene_pool@hard-20261016-punchw2-20261102-final-v1-20261120
+    - ts_scene_pool@magicdata-alt-twins-20261024-punchw-20261102-final-v4-20261127
+    - ts_scene_pool@magicdata-handover-20261023-punchw-20261102-final-v4-20261127
+    - ts_scene_pool@magicdata-hard-20261023-punchw-20261102-final-v4-20261127
+    - ts_scene_pool@magicdata-near-20261023-punchw-20261102-final-v4-20261127
+    - ts_scene_pool@multi-20261017-punchw-20261102-final-v4-20261127
+    - ts_scene_pool@multi-20261017-punchw2-20261102-final-v1-20261120
+    - ts_scene_pool@solo-20261020-punchw-20261102-final-v4-20261127
+    - ts_scene_pool@solo-20261020-punchw2-20261102-final-v1-20261120
+    - ts_scene_pool@xsession-alt-twins-20261024-punchw-20261102-final-v4-20261127
+    - ts_scene_pool@xsession-handover-20261023-punchw-20261102-final-v4-20261127
+    - ts_scene_pool@xsession-hard-20261023-punchw-20261102-final-v4-20261127
+    - ts_scene_pool@xsession-near-20261023-punchw-20261102-final-v4-20261127
+    - vitw@2m-20261013-final-v4-20261127
+    - wenetspeech_clean@train-punc-v1-20261102-final-v6-20261201
+    - yodas_ar@ar-train-lid-20261130
+    method: 按 12.05 训练来源建分片台账，分开普通转写、阿语、热词、空答和指定人。沿用已登记排除和来源限制，未证实的归属不进训练。
+    audio_construction: unknown
+    text_source: unknown
+    speaker_source: unknown
+    listening:
+      status: none
+    allowed_uses:
+    - internal_diagnosis
+- schema_version: dataset-catalog/2.0
+  dataset_id: gigaspeech
+  version: asr-qc-scale-v1-20261226
+  languages:
+  - en
+  tasks:
+  - asr
+  derived_from: gigaspeech@train-punc-v1-20261102-final-v1-20261120
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/gigaspeech/versions/asr-qc-scale-v1-20261226/state.json
+  splits: {}
+  provenance:
+    preparation_status: building
+    owner: data-eval-qc
+    run_dir: datasets/gigaspeech/versions/asr-qc-scale-v1-20261226
+    sources:
+    - gigaspeech@train-punc-v1-20261102-final-v1-20261120
+    - gigaspeech@legacy-20260804
+    method: 按原录分片，继承 XL 与派生排除，核切点、原文和无提示转写。
+    audio_construction: unknown
+    text_source: unknown
+    speaker_source: unknown
+    listening:
+      status: none
+    allowed_uses:
+    - internal_diagnosis
+- schema_version: dataset-catalog/2.0
+  dataset_id: mls
+  version: asr-qc-scale-v1-20261226
+  languages:
+  - en
+  tasks:
+  - asr
+  derived_from: mls@punc-written-en-v1-20261109
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/mls/versions/asr-qc-scale-v1-20261226/state.json
+  splits: {}
+  provenance:
+    preparation_status: building
+    owner: data-eval-qc
+    run_dir: datasets/mls/versions/asr-qc-scale-v1-20261226
+    sources:
+    - mls@punc-written-en-v1-20261109
+    - mls@legacy-20260804
+    method: 按原录分片，继承排除，核原稿、标点改写、音文与跨库重复。
+    audio_construction: unknown
+    text_source: unknown
+    speaker_source: unknown
+    listening:
+      status: none
+    allowed_uses:
+    - internal_diagnosis
+- schema_version: dataset-catalog/2.0
+  dataset_id: emilia2
+  version: asr-qc-scale-v1-20261226
+  languages:
+  - zh
+  - en
+  tasks:
+  - asr
+  derived_from: emilia2@extracted-enzh-flac16k-20261012
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/emilia2/versions/asr-qc-scale-v1-20261226/state.json
+  splits: {}
+  provenance:
+    preparation_status: building
+    owner: data-eval-qc
+    run_dir: datasets/emilia2/versions/asr-qc-scale-v1-20261226
+    sources:
+    - emilia2@extracted-enzh-flac16k-20261012
+    - emilia2_zh_dialogue_diarize@moss-transcribe-diarize-0.9B-pro4plus-sim06
+    - emilia2_zh_dialogue_diarize@moss-transcribe-diarize-0.9B-m4a64k
+    - emilia2_en_dialogue_diarize@moss-transcribe-diarize-0.9B
+    method: 按原录和对话窗继承排除，分开重叠、短句和完整发言，保留教师来源和分歧。
+    audio_construction: unknown
+    text_source: unknown
+    speaker_source: unknown
+    listening:
+      status: none
+    allowed_uses:
+    - internal_diagnosis
+- schema_version: dataset-catalog/2.0
+  dataset_id: financial_voice_archive
+  version: asr-qc-scale-v1-20261226
+  languages:
+  - en
+  - ar
+  - hi
+  - ja
+  - ko
+  - ru
+  - th
+  - zh
+  - und
+  tasks:
+  - asr
+  derived_from: financial_voice_archive@hf-8f38e7df5f13
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/financial_voice_archive/versions/asr-qc-scale-v1-20261226/state.json
+  splits: {}
+  provenance:
+    preparation_status: building
+    owner: data-eval-qc
+    run_dir: datasets/financial_voice_archive/versions/asr-qc-scale-v1-20261226
+    sources:
+    - financial_voice_archive@hf-8f38e7df5f13
+    method: 按分包和通话核原始清单，合并两份排除，单列状态占位和未知语种，保留权利限制。
+    audio_construction: unknown
+    text_source: unknown
+    speaker_source: unknown
+    listening:
+      status: none
+    allowed_uses:
+    - internal_diagnosis

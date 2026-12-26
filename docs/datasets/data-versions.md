@@ -492,6 +492,7 @@ FoR for-norm 伪造检测训练集
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
+| [gigaspeech@asr-qc-scale-v1-20261226](../../catalog/asr_qc_scale_20261226.yaml#L133) | — | 未登记 | 没有 |
 | [gigaspeech@eval-20260804](../../catalog/open_audio_eval.yaml#L218) | 40.3 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/gigaspeech/` |
 | [gigaspeech@icefall-20260908](../../catalog/icefall_runtime.yaml#L229) | 10,050.7 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/gigaspeech/` |
 | [gigaspeech@legacy-20260804](../../catalog/icefall_base.yaml#L190) | 10,050.7 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/gigaspeech/` |
@@ -909,6 +910,7 @@ LJSpeech 1.1 英语单人朗读（伪造检测真人侧）
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
+| [mls@asr-qc-scale-v1-20261226](../../catalog/asr_qc_scale_20261226.yaml#L162) | — | 未登记 | 没有 |
 | [mls@eval-20260804](../../catalog/open_audio_eval.yaml#L249) | 15.5 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/mls/` |
 | [mls@icefall-20260908](../../catalog/icefall_runtime.yaml#L147) | 44,691.0 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/mls/` |
 | [mls@legacy-20260804](../../catalog/icefall_base.yaml#L117) | 44,691.0 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/mls/` |
@@ -3467,6 +3469,16 @@ WenetSpeech L 中的 YouTube 部分
 - `ascend@hf-737e9800ae31`：CAiRE 在香港录制的中英语码转换自然多轮对话，共 12,314 句、10.6 小时，16 kHz 单声道，专家转写。 每句标出语言（中文 6,139、英文 2,850、中英混说 3,325 句）、说话人、话题（教育、科技、人设、体育等）。train/validation/test 的说话人互不重叠（18/3/2 人），测试集只有 2 位说话人，结果方差会比较大。适合评测普通话-英语混说的真实对话识别。CC BY-SA 4.0
 - 含派生版本（与源数据可能重叠）
 
+### asr_1205_qc
+
+—
+
+语言：ar、en、es、zh · 任务：语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [asr_1205_qc@asr-qc-scale-v1-20261226](../../catalog/asr_qc_scale_20261226.yaml#L1) | — | 未登记 | 没有 |
+
 ### asr_babble_bench
 
 普通 ASR 背景人声评测集（中英），仅评测
@@ -3709,6 +3721,7 @@ CS-Dialogue 对话中的中英混说语句
 | [emilia2@ar-teacher-cohere-1000h-20261218](../../catalog/ar_train_v1.yaml#L963) | 816.6 | 已登记 | 没有 |
 | [emilia2@ar-teacher-orig-1000h-20261218](../../catalog/ar_train_v1.yaml#L851) | 816.6 | 已登记 | 没有 |
 | [emilia2@ar-train-v1-20261128](../../catalog/ar_train_v1.yaml#L702) | 8,333.7 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/emilia2/` |
+| [emilia2@asr-qc-scale-v1-20261226](../../catalog/asr_qc_scale_20261226.yaml#L191) | — | 未登记 | 没有 |
 | [emilia2@extracted-enzh-flac16k-20261012](../../catalog/emilia2_extracted.yaml#L140) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/emilia2/` |
 | [emilia2@ja-train-v1-20261203](../../catalog/ja_train_v1.yaml#L2) | 3,914.5 | 已登记 | 没有 |
 | [emilia2@ko-train-v1-20261203](../../catalog/ko_train_v1.yaml#L2) | 2,536.3 | 已登记 | 没有 |
@@ -3867,9 +3880,11 @@ EmiliaDuplex 合成全双工对话双声道完整版
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
+| [financial_voice_archive@asr-qc-scale-v1-20261226](../../catalog/asr_qc_scale_20261226.yaml#L223) | — | 未登记 | 没有 |
 | [financial_voice_archive@hf-8f38e7df5f13](../../catalog/financial_voice_archive.yaml#L1) | 4,029.1 | 已登记 | 没有 |
 
 - `financial_voice_archive@hf-8f38e7df5f13`：OperyaAI/FinancialVoiceArchive 是 OperyaAI/FinancialVoice@d2aeddd254b9 的重新打包，音频和转写字节原样保留，另加索引和分组。 只下载 Archive 固定 revision 的 train/*.tar，共 412 个分包、493,126 个 30 秒左右的 WAV/TXT/JSON 样本，原始总时长约 4,029.0636 小时。 原样取 JSON 的 file_name 为 id，按 recording_id 追溯录音。491,359 条标为 16 kHz，1,767 条标为 24 kHz。 主要为 TENET 机器转写，另含其他模型及修订文本。按 speech_label 区分语音、静音和音乐等。未提供逐条语种，英语为主，另见中、日、韩、阿、印地、泰、俄等语种， 未确认语种归 und。补标前先核对语言和音频质量。许可只覆盖 OperyaAI 可授予的权利，发行方和原始录音权利人仍保留各自权利
+- 含派生版本（与源数据可能重叠）
 
 ### flexivoice
 

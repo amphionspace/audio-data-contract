@@ -1,6 +1,6 @@
 # 数据总览
 
-当前登记 **410 个数据集**；另有 **33 个下载来源声明**和 **1 个训练混合配方**。登记不代表本机文件已齐备。
+当前登记 **411 个数据集**；另有 **33 个下载来源声明**和 **1 个训练混合配方**。登记不代表本机文件已齐备。
 
 时长取单个版本的最大值，不跨版本相加；≈ 为参考表或估算值，— 为暂无完整时长。各版本的时长、说明、COS 地址和质量证据见[版本明细](data-versions.md)。
 
@@ -83,7 +83,7 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [maryland_bill_hearings](data-versions.md#maryland_bill_hearings) | en | 语音识别 | 95.7 | 马里兰州议会委员会听证英语 | 没有 |
 | [meetingbank](data-versions.md#meetingbank) | en | 语音识别、说话人分段与归属 | 3,416.7 | 美国六城市议会会议录音（MeetingBank） | 没有 |
 | [meld_ser](data-versions.md#meld_ser) | en | 语音情感识别 | 2.3 | 美剧《老友记》对话情感识别评测（MELD） | 快照 20260914、`备份桶:audio-data-contract/datasets/meld_ser/` |
-| [mls](data-versions.md#mls) | en | 语音识别 | 44,691.0 | 英文有声书朗读（MLS 英语） | 快照 20260914、`备份桶:audio-data-contract/datasets/mls/` |
+| [mls](data-versions.md#mls) | en | 语音识别 | 44,691.0 | 英文有声书朗读（MLS 英语） | 部分版本：快照 20260914、`备份桶:audio-data-contract/datasets/mls/` |
 | [msp_podcast_ser](data-versions.md#msp_podcast_ser) | en | 语音情感识别 | — | 英文播客情感识别评测（MSP-Podcast） | 快照 20260914、`备份桶:audio-data-contract/datasets/msp_podcast_ser/` |
 | [nonverbaltts](data-versions.md#nonverbaltts) | en | 语音合成 | 17.6 | — | 没有 |
 | [notsofar](data-versions.md#notsofar) | en | 语音识别、连续语音分离、diarization、重叠语音检测、带说话人标注的语音识别、说话人分段与归属 | ≈200.0 | 微软英文远场会议，真实录制与模拟（NOTSOFAR） | 快照 20260914、`备份桶:audio-data-contract/datasets/notsofar/`、`备份桶:audio-data-contract/datasets/notsofar_sdm/` |
@@ -254,6 +254,7 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [BAAI/CS-Dialogue long_wav (ModelScope master)](data-versions.md#baaics-dialogue-long_wav-modelscope-master) | en、zh、zh-en | 语音识别、带说话人标注的语音识别 | 98.3 | 中英语码转换双人对话（CS-Dialogue） | 快照 20260914、`备份桶:audio-data-contract/datasets/cs_dialogue/` |
 | [ami](data-versions.md#ami) | en、zh | 语音识别、说话人分段与归属、目标说话人语音识别 | 259.3 | 英文会议远场版（AMI SDM）；含轮流说话混合版 | 部分版本：快照 20260914、`备份桶:audio-data-contract/datasets/ami_sdm/` |
 | [ascend](data-versions.md#ascend) | en、zh | 语音识别、语码转换语音识别 | 10.6 | 香港中英混说自然对话（ASCEND） | 部分版本：`备份桶:audio-data-contract/datasets/ascend/` |
+| [asr_1205_qc](data-versions.md#asr_1205_qc) | ar、en、es、zh | 语音识别 | — | — | 没有 |
 | [asr_babble_bench](data-versions.md#asr_babble_bench) | ar、en、es、id、ja、ko、pt、ru、th、zh | 语音识别 | 10.1 | 普通 ASR 背景人声评测集（中英），仅评测 | `备份桶:audio-data-contract/datasets/asr_babble_bench/` |
 | [asr_babble_speech_pool](data-versions.md#asr_babble_speech_pool) | ar、en、es、id、ja、ko、pt、ru、th、zh | 语音识别 | 85.5 | 带房间背景人声的中英 ASR 训练句 | 部分版本：`备份桶:audio-data-contract/datasets/asr_babble_speech_pool/` |
 | [asr_distant_talk_pool](data-versions.md#asr_distant_talk_pool) | en、zh | 语音识别 | 55.2 | 远处背景人声训练池：S2 正例划分 | 部分版本：`备份桶:audio-data-contract/datasets/asr_distant_talk_pool/` |
