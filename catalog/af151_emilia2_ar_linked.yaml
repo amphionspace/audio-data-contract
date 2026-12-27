@@ -1,48 +1,202 @@
 - schema_version: dataset-catalog/2.0
   dataset_id: emilia2
   version: ar-asr-linked-short-v1-20261228
-  languages: [ar]
-  tasks: [asr]
+  languages:
+    - ar
+  tasks:
+    - asr
   derived_from: emilia2@ar-train-v1-20261128
   artifacts:
-  - name: preparation_state
-    kind: dataset-state
-    root_alias: aidc_data
-    relative_path: datasets/emilia2/versions/ar-asr-linked-short-v1-20261228/state.json
-  splits: {}
+    - name: selection
+      kind: build-parameters
+      root_alias: aidc_data
+      relative_path: datasets/emilia2/versions/ar-asr-linked-short-v1-20261228/artifacts-01/selection.json
+      expected_bytes: 1460
+      sha256: c80aabc27b04253875f6581c0c71cceb657882339d0cf3a391e35f3f8ebdce9d
+    - name: near_risk
+      kind: record-id-list
+      root_alias: aidc_data
+      relative_path: datasets/emilia2/versions/ar-asr-linked-short-v1-20261228/artifacts-01/near-risk.ids
+      expected_bytes: 73905
+      sha256: 71495a04a4cd3da443b34223de941295c5d1270b7dddf06b58fc8bfd870c3eec
+      metadata:
+        record_count: 1137
+        description: 与同文件内已标记的风险段相隔不足 100 毫秒，未判为错标。按需排除时每行一个 supervision ID，余 52695 条。
+    - name: decisions
+      kind: selection-decisions
+      root_alias: aidc_data
+      relative_path: datasets/emilia2/versions/ar-asr-linked-short-v1-20261228/artifacts-01/decisions.jsonl.gz
+      expected_bytes: 7532028
+      sha256: 3cc202d425152daf62e773675a471ce11390394510aaa503ba7b663e5a9fe9e0
+      metadata:
+        rows: 68135
+    - name: recordings
+      kind: lhotse-recordings
+      root_alias: aidc_data
+      relative_path: datasets/emilia2/versions/ar-asr-linked-short-v1-20261228/artifacts-01/manifests/recordings.jsonl.gz
+      expected_bytes: 2733855
+      sha256: 7dd9fc0b0d5d59dd8ede8e663a089306ce3173923d89d93be697a75986b7d2bd
+      metadata:
+        record_count: 53832
+    - name: supervisions
+      kind: lhotse-supervisions
+      root_alias: aidc_data
+      relative_path: datasets/emilia2/versions/ar-asr-linked-short-v1-20261228/artifacts-01/manifests/supervisions.jsonl.gz
+      expected_bytes: 3822473
+      sha256: 03429721445252662bbf9b68c2fac451084996f9c761347329eb6b987aa5c648
+      metadata:
+        record_count: 53832
+    - name: record_index
+      kind: lance-record-index
+      root_alias: aidc_data
+      relative_path: datasets/emilia2/versions/ar-asr-linked-short-v1-20261228/artifacts-01/record_index/index.json
+      expected_bytes: 752
+      sha256: 0e3cf795e9cc1d69f30356ae8c6f41626b0af29e42f20ae600076963a08adfcc
+      metadata:
+        snapshot_version: 13
+        rows: 53832
+        schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  splits:
+    train:
+      artifacts:
+        recordings:
+          - recordings
+        supervisions:
+          - supervisions
+        records_lance:
+          - record_index
+      statistics:
+        records: 53832
+        duration_hours: 36.69842777777778
+        duration_basis: sum of selected 16 kHz recording frames / 57600000
   provenance:
-    preparation_status: building
+    preparation_status: prepared
     owner: data-eval-qc
     run_dir: af151-scale-20261226/ar-linked-read01/short
-    sources: [emilia2@ar-train-v1-20261128]
-    description: 阿语普通识别增量，同原录其他片段含英语信号，单列2 秒至不足 3 秒的阿语切片，保留原文与原切点。
-    method: 核对语种、无提示转写和已有机器稿，继承校准与父版排除，核同源录音、重叠与实际训练读取。有分歧时待复核。
+    sources:
+      - emilia2@ar-train-v1-20261128
+    description: 普通阿语 ASR 训练子集，保留父版音频、切点与机器转写，去掉说话人和热词字段。只作同源父版对应部分的替代，不与原记录叠加。未做人听逐词核验。
+    method: 同原录其他片段存在英语信号。2 秒至不足 3 秒的 68135 条原切片中保留 53832 条，暂缓 14303 条。按本句语种、原文和两路机器转写一致或仅标点空格差异选取。复核原始时间轴，避开风险时段和跨文件未对齐记录，排除前两批已用波形。
     audio_construction: unknown
     text_source: unknown
     speaker_source: none
-    listening: {status: none}
-    allowed_uses: [internal_diagnosis]
+    listening:
+      status: none
+    allowed_uses:
+      - train
+    build:
+      repo: amphiondata
+      commit: 218374476e8b8bf15b0e0c8f04edebbdca17f63b
+      script: src/amphiondata/cleaning/emilia_ar.py
+      command: python -m amphiondata.cleaning.emilia_ar "$AIDC_DATA/datasets/emilia2/versions/ar-asr-linked-short-v1-20261228/artifacts-01/selection.json" --roots roots.json --output new-manifests
+      seed:
+      determinism: exact
+      params_file:
+        path: datasets/emilia2/versions/ar-asr-linked-short-v1-20261228/artifacts-01/selection.json
+        sha256: c80aabc27b04253875f6581c0c71cceb657882339d0cf3a391e35f3f8ebdce9d
+      note: AIDC_DATA 取 roots.json 中的 aidc_data。固定逐条选择记录，从父版复建两份清单并核对字节摘要。索引通过 ADC build-record-index 另建。
+    license:
+      - not stated (emilia2@tts-unified-v0.1 records no license)
+    isolation: 排除父版已知同句和历史训练排除，复核登记原录键及 287 个语种校准原录，排除 37 个开放划分内的同句。未核范围不作独立验收声明。
+    limitations: 仅适用于普通阿语转写。不能据此推断指定人、缺席、空答、热词或翻译正确。未测逐词误差与训练收益。
 - schema_version: dataset-catalog/2.0
   dataset_id: emilia2
   version: ar-asr-linked-long-v1-20261228
-  languages: [ar]
-  tasks: [asr]
+  languages:
+    - ar
+  tasks:
+    - asr
   derived_from: emilia2@ar-train-v1-20261128
   artifacts:
-  - name: preparation_state
-    kind: dataset-state
-    root_alias: aidc_data
-    relative_path: datasets/emilia2/versions/ar-asr-linked-long-v1-20261228/state.json
-  splits: {}
+    - name: selection
+      kind: build-parameters
+      root_alias: aidc_data
+      relative_path: datasets/emilia2/versions/ar-asr-linked-long-v1-20261228/artifacts-01/selection.json
+      expected_bytes: 1419
+      sha256: e971412cbe63e771deaa10295bbd16321605703b4e835e2ef90bce49acdeca52
+    - name: near_risk
+      kind: record-id-list
+      root_alias: aidc_data
+      relative_path: datasets/emilia2/versions/ar-asr-linked-long-v1-20261228/artifacts-01/near-risk.ids
+      expected_bytes: 53755
+      sha256: 8902f1834e180e8a5dc75c8271b64c9440d8785ea11b325a275ba04db5315899
+      metadata:
+        record_count: 827
+        description: 与同文件内已标记的风险段相隔不足 100 毫秒，未判为错标。按需排除时每行一个 supervision ID，余 42118 条。
+    - name: decisions
+      kind: selection-decisions
+      root_alias: aidc_data
+      relative_path: datasets/emilia2/versions/ar-asr-linked-long-v1-20261228/artifacts-01/decisions.jsonl.gz
+      expected_bytes: 5989847
+      sha256: db32ec95f410281b4b5094de5450ed134d3b3fd6cfc639fa4e505becd3bc38bf
+      metadata:
+        rows: 53155
+    - name: recordings
+      kind: lhotse-recordings
+      root_alias: aidc_data
+      relative_path: datasets/emilia2/versions/ar-asr-linked-long-v1-20261228/artifacts-01/manifests/recordings.jsonl.gz
+      expected_bytes: 2261690
+      sha256: 3878aaae9ba07d21ca7544499487315ea5601025955ff660aa2f09af5d11778c
+      metadata:
+        record_count: 42945
+    - name: supervisions
+      kind: lhotse-supervisions
+      root_alias: aidc_data
+      relative_path: datasets/emilia2/versions/ar-asr-linked-long-v1-20261228/artifacts-01/manifests/supervisions.jsonl.gz
+      expected_bytes: 3562761
+      sha256: 97b9e030910bb759c74fe9d1d5823751a9ea9045c85e7a5efa71e60304364d32
+      metadata:
+        record_count: 42945
+    - name: record_index
+      kind: lance-record-index
+      root_alias: aidc_data
+      relative_path: datasets/emilia2/versions/ar-asr-linked-long-v1-20261228/artifacts-01/record_index/index.json
+      expected_bytes: 751
+      sha256: cf1e146730ca31c8e2f26750ae3814de97cf6c9c87c19e403040cc51bc0ac893
+      metadata:
+        snapshot_version: 13
+        rows: 42945
+        schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  splits:
+    train:
+      artifacts:
+        recordings:
+          - recordings
+        supervisions:
+          - supervisions
+        records_lance:
+          - record_index
+      statistics:
+        records: 42945
+        duration_hours: 48.588033333333335
+        duration_basis: sum of selected 16 kHz recording frames / 57600000
   provenance:
-    preparation_status: building
+    preparation_status: prepared
     owner: data-eval-qc
     run_dir: af151-scale-20261226/ar-linked-read01/long
-    sources: [emilia2@ar-train-v1-20261128]
-    description: 阿语普通识别增量，同原录其他片段含英语信号，单列3 秒至不足 20 秒的阿语切片，保留原文与原切点。
-    method: 核对语种、无提示转写和已有机器稿，继承校准与父版排除，核同源录音、重叠与实际训练读取。有分歧时待复核。
+    sources:
+      - emilia2@ar-train-v1-20261128
+    description: 普通阿语 ASR 训练子集，保留父版音频、切点与机器转写，去掉说话人和热词字段。只作同源父版对应部分的替代，不与原记录叠加。未做人听逐词核验。
+    method: 同原录其他片段存在英语信号。3 秒至不足 20 秒的 53155 条原切片中保留 42945 条，暂缓 10210 条。按本句语种、原文和两路机器转写一致或仅标点空格差异选取。复核原始时间轴，避开风险时段和跨文件未对齐记录，排除前两批已用波形。
     audio_construction: unknown
     text_source: unknown
     speaker_source: none
-    listening: {status: none}
-    allowed_uses: [internal_diagnosis]
+    listening:
+      status: none
+    allowed_uses:
+      - train
+    build:
+      repo: amphiondata
+      commit: 218374476e8b8bf15b0e0c8f04edebbdca17f63b
+      script: src/amphiondata/cleaning/emilia_ar.py
+      command: python -m amphiondata.cleaning.emilia_ar "$AIDC_DATA/datasets/emilia2/versions/ar-asr-linked-long-v1-20261228/artifacts-01/selection.json" --roots roots.json --output new-manifests
+      seed:
+      determinism: exact
+      params_file:
+        path: datasets/emilia2/versions/ar-asr-linked-long-v1-20261228/artifacts-01/selection.json
+        sha256: e971412cbe63e771deaa10295bbd16321605703b4e835e2ef90bce49acdeca52
+      note: AIDC_DATA 取 roots.json 中的 aidc_data。固定逐条选择记录，从父版复建两份清单并核对字节摘要。索引通过 ADC build-record-index 另建。
+    license:
+      - not stated (emilia2@tts-unified-v0.1 records no license)
+    isolation: 排除父版已知同句和历史训练排除，复核登记原录键及 287 个语种校准原录，排除 37 个开放划分内的同句。未核范围不作独立验收声明。
+    limitations: 仅适用于普通阿语转写。不能据此推断指定人、缺席、空答、热词或翻译正确。未测逐词误差与训练收益。
