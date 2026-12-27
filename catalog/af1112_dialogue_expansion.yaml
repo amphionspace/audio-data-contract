@@ -1,28 +1,135 @@
 - schema_version: dataset-catalog/2.0
   dataset_id: emilia2
   version: dialogue-asr-v2-20261227
-  languages: [zh, en]
-  tasks: [asr]
+  languages:
+    - zh
+    - en
+  tasks:
+    - asr
   derived_from: emilia2@extracted-enzh-flac16k-20261012
   artifacts:
-  - name: preparation_state
-    kind: dataset-state
-    root_alias: aidc_data
-    relative_path: datasets/emilia2/versions/dialogue-asr-v2-20261227/state.json
-  splits: {}
+    - name: selection
+      kind: build-parameters
+      root_alias: aidc_data
+      relative_path: datasets/emilia2/versions/dialogue-asr-v2-20261227/artifacts-01/selection.json
+      expected_bytes: 128264
+      sha256: 0760b16d17f6a4865cd283e27e819f10c05007f389d80e7b336201aba1ebbe9b
+    - name: decisions
+      kind: selection-decisions
+      root_alias: aidc_data
+      relative_path: datasets/emilia2/versions/dialogue-asr-v2-20261227/artifacts-01/decisions.jsonl.gz
+      expected_bytes: 18799775
+      sha256: ff6e914158bf05114f8fc752b5fdf03230f49d24dc5896c8a47ac5da39292fcd
+      metadata:
+        rows: 283668
+    - name: r7
+      kind: record-id-list
+      root_alias: aidc_data
+      relative_path: datasets/emilia2/versions/dialogue-asr-v2-20261227/artifacts-01/r7-exclude.txt
+      expected_bytes: 646701
+      sha256: a5a805c4b0bf19c681a6670c4f979dcfcc24c079270f3aa4e3a9c4b3a00067f1
+      metadata:
+        record_count: 19597
+        description: 与 12.05 R7 回放同时使用时从本版本排除。每行一个 supervision ID。
+    - name: r7_coverage
+      kind: quality-report
+      root_alias: aidc_data
+      relative_path: datasets/emilia2/versions/dialogue-asr-v2-20261227/artifacts-01/r7.json
+      expected_bytes: 2251
+      sha256: 1e3d9d647c73e0da5867ea2a1060e446b301bef8552ffc8e840c86505d869e5b
+    - name: prior_r7
+      kind: record-id-list
+      root_alias: aidc_data
+      relative_path: datasets/emilia2/versions/dialogue-asr-v2-20261227/artifacts-01/prior-r7-exclude.txt
+      expected_bytes: 338943
+      sha256: bfe6d70ea91a63d133c2478b23d665bf1aa0ae6911743e7b8b26d2bc944900af
+      metadata:
+        record_count: 10271
+        description: 仅适用于 emilia2@asr-qc-scale-v1-20261226:train，和 R7 回放并用时替换首批原名单。每行一个 supervision ID。
+    - name: prior_r7_coverage
+      kind: quality-report
+      root_alias: aidc_data
+      relative_path: datasets/emilia2/versions/dialogue-asr-v2-20261227/artifacts-01/prior-r7.json
+      expected_bytes: 2174
+      sha256: a1516101b1cf3f79025dba801a65d2f037f602b7929bdb8731218042eb2c7c06
+      metadata:
+        description: 首批 R7 补充排除范围及回执。
+    - name: recordings
+      kind: lhotse-recordings
+      root_alias: aidc_data
+      relative_path: datasets/emilia2/versions/dialogue-asr-v2-20261227/artifacts-01/manifests/recordings.jsonl.gz
+      expected_bytes: 619427
+      sha256: ef46283059e9d07c60de48db7487f479a3e7b95749ad2e82308463deca564ccb
+      metadata:
+        record_count: 18705
+    - name: supervisions
+      kind: lhotse-supervisions
+      root_alias: aidc_data
+      relative_path: datasets/emilia2/versions/dialogue-asr-v2-20261227/artifacts-01/manifests/supervisions.jsonl.gz
+      expected_bytes: 8703095
+      sha256: 7940e9c0ead8a2627e3d8839809bea4c3f59a0b2577394aef9b7baa17faaf69d
+      metadata:
+        record_count: 99582
+        pass_count: 99582
+    - name: record_index
+      kind: lance-record-index
+      root_alias: aidc_data
+      relative_path: datasets/emilia2/versions/dialogue-asr-v2-20261227/artifacts-01/record_index/index.json
+      expected_bytes: 745
+      sha256: 7ef1eb95a73a08b238e285ec1ce8cf6898f91d2c23a18b6a0216762fcec273a9
+      metadata:
+        snapshot_version: 13
+        rows: 99582
+        schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  splits:
+    train:
+      artifacts:
+        recordings:
+          - recordings
+        supervisions:
+          - supervisions
+        records_lance:
+          - record_index
+      statistics:
+        records: 99582
+        duration_hours: 120.92168055555555
+        duration_basis: sum of emitted turn lengths at 16 kHz / 57600000
   provenance:
-    preparation_status: building
+    preparation_status: prepared
     owner: data-eval-qc
     run_dir: af151-scale-20261226/dialogue-next01
     sources:
-    - emilia2@extracted-enzh-flac16k-20261012
-    - emilia2_zh_dialogue_diarize@moss-transcribe-diarize-0.9B-pro4plus-sim06
-    - emilia2_zh_dialogue_diarize@moss-transcribe-diarize-0.9B-m4a64k
-    - emilia2_en_dialogue_diarize@moss-transcribe-diarize-0.9B
-    description: 中英文对话普通识别增量。与首批按原录和切点去重，先核无叠说且句界清楚的轮次。
-    method: 继承父版排除，核原录、已有训练来源、独立留出与首批区间。按实际波形检查原文，保留逐条取舍并用训练读取器复核。
+      - emilia2@extracted-enzh-flac16k-20261012
+      - emilia2_zh_dialogue_diarize@moss-transcribe-diarize-0.9B-pro4plus-sim06
+      - emilia2_zh_dialogue_diarize@moss-transcribe-diarize-0.9B-m4a64k
+      - emilia2_en_dialogue_diarize@moss-transcribe-diarize-0.9B
+    description: 中英文对话普通识别第二批。中文 74,558 条，英文 25,024 条。沿用父版内部训练范围。
+    method: 保留父版 2 至 30 秒单轮的原切点，已标注邻句间隔至少 200 毫秒。MOSS 原文与未提示语种的 Cohere 转写经 ae 归一相符，含纯汉字仅空格有别 22,179 条。逐条核波形与来源。逐条取舍见 decisions。
     audio_construction: unknown
-    text_source: unknown
+    text_source: machine
     speaker_source: none
-    listening: {status: none}
-    allowed_uses: [internal_diagnosis]
+    listening:
+      status: none
+    allowed_uses:
+      - train
+    license:
+      - not stated in parent catalog; existing parent terms apply
+    build:
+      repo: amphiondata
+      commit: ddde7b40bdc873ccad251199c691ae58dd05ed62
+      script: src/amphiondata/cleaning/dialogue_turns.py
+      command: python -m amphiondata.cleaning.dialogue_turns "$AIDC_DATA/datasets/emilia2/versions/dialogue-asr-v2-20261227/artifacts-01/selection.json" --roots roots.json --output new-manifests
+      seed:
+      determinism: exact
+      params_file:
+        path: datasets/emilia2/versions/dialogue-asr-v2-20261227/artifacts-01/selection.json
+        sha256: 0760b16d17f6a4865cd283e27e819f10c05007f389d80e7b336201aba1ebbe9b
+      note: 按原 aidc_data 挂载路径，锁定逐轮判断、三个父版窗口及录音索引。训练两表按摘要复建，索引用 ADC build-record-index 生成。
+    source_keys:
+      - namespace: emilia2
+        fields:
+          - recording_id
+          - metadata.recording_id
+        pattern: (?<![0-9a-f])[0-9a-f]{16}(?![0-9a-f])
+    isolation: 继承父版排除，核已有 28 个训练来源、校准、首批原录和 ADC 留出来源。按训练文本的强短语匹配整录暂缓 23,653 条。短句可能缺检索键，常用语可能命中。候选按 37 个开放划分核 189,696 条参考，合并已查的同句名单排除 1 条。
+    limitations: 仅限普通转写，替换父版同源切段。与 12.05 R7 回放并用时，按 r7 名单排除本表 19,597 条，余 79,985 条、96.20 小时。名单含混音、注册音时段交叠及按原录编号与时段保守排除的短句。首批另用 prior_r7 完整名单。未逐词人工听审，未核未开放分区。指定人、重叠、空答与翻译不在用途内。
