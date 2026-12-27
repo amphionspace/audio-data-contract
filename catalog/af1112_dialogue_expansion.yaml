@@ -1,0 +1,28 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: emilia2
+  version: dialogue-asr-v2-20261227
+  languages: [zh, en]
+  tasks: [asr]
+  derived_from: emilia2@extracted-enzh-flac16k-20261012
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/emilia2/versions/dialogue-asr-v2-20261227/state.json
+  splits: {}
+  provenance:
+    preparation_status: building
+    owner: data-eval-qc
+    run_dir: af151-scale-20261226/dialogue-next01
+    sources:
+    - emilia2@extracted-enzh-flac16k-20261012
+    - emilia2_zh_dialogue_diarize@moss-transcribe-diarize-0.9B-pro4plus-sim06
+    - emilia2_zh_dialogue_diarize@moss-transcribe-diarize-0.9B-m4a64k
+    - emilia2_en_dialogue_diarize@moss-transcribe-diarize-0.9B
+    description: 中英文对话普通识别增量。与首批按原录和切点去重，先核无叠说且句界清楚的轮次。
+    method: 继承父版排除，核原录、已有训练来源、独立留出与首批区间。按实际波形检查原文，保留逐条取舍并用训练读取器复核。
+    audio_construction: unknown
+    text_source: unknown
+    speaker_source: none
+    listening: {status: none}
+    allowed_uses: [internal_diagnosis]
