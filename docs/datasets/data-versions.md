@@ -508,7 +508,7 @@ FoR for-norm 伪造检测训练集
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
-| [gigaspeech@asr-qc-scale-v1-20261226](../../catalog/asr_qc_scale_20261226.yaml#L133) | — | 未登记 | 没有 |
+| [gigaspeech@asr-qc-scale-v1-20261226](../../catalog/asr_qc_scale_20261226.yaml#L133) | 664.9 | 已登记 | 没有 |
 | [gigaspeech@eval-20260804](../../catalog/open_audio_eval.yaml#L218) | 40.3 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/gigaspeech/` |
 | [gigaspeech@icefall-20260908](../../catalog/icefall_runtime.yaml#L229) | 10,050.7 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/gigaspeech/` |
 | [gigaspeech@legacy-20260804](../../catalog/icefall_base.yaml#L190) | 10,050.7 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/gigaspeech/` |
@@ -522,6 +522,7 @@ FoR for-norm 伪造检测训练集
 | [gigaspeech@youtube-diarize-census-v1-20261009](../../catalog/diarization_raw_gigaspeech-census.yaml#L2) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/gigaspeech/` |
 | [gigaspeech@legacy-20260804](../../catalog/icefall_base.yaml#L190) | 10,000.0 | [参考表](https://ccnuebbmik1f.feishu.cn/wiki/CEXFwEjPoi2bIukVjk9c5FdOn12?sheet=3d4d23) | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/gigaspeech/` |
 
+- `gigaspeech@asr-qc-scale-v1-20261226`：普通英语 ASR 训练子集。使用原录、原切点和父版带标点文本，只替换父版对应记录，禁止交叠采样
 - `gigaspeech@punc-teacher-v1-20261102`：gigaspeech@legacy-20260804 的 train 监督片段里的 Qwen3.8-27B 老师给 45000 句加的英文标点（44168 句去掉标点后与输入一致，ok=true）：custom.punctuation_teacher 记输出 text、ok 和模型看到的无标点输入 input。这批句子用来微调 Qwen3-4B 学生，抽样见 amphiondata scripts/punctuation/build_teacher_set_en.py。只含这些句子，text 与父版本相同，不是标点后的文本；录音沿用父版本，不复制音频。中间产物，供复现和比较学生，不直接用于训练。脚本 scripts/punctuation/register_punc_intermediates.py
 - `gigaspeech@punc-written-en-v1-20261102`：gigaspeech@legacy-20260804 训练集原标注加英文书面化标点并恢复大小写（规范 en-v1，amphiondata written_punctuation_en）：Qwen3.8-27B 给 10 万条加标点，蒸馏到 Qwen3-4B 学生（LoRA）跑全量，不带听音提示。只插 , . ? ! ; : 和改大小写，转小写去标点后与原标注逐词一致；模型改了词的条目退回原标注只加句号；代词 I 统一大写，首字母大写，每条以 . ? ! 结尾。文件与源 supervisions 条数、顺序相同，只换 text；导出后逐条回读核对
 - `gigaspeech@train-punc-v1-20261102-final-v1-20261120`：gigaspeech@train-punc-v1-20261102（交付配方 v7set34 训练用的版本）的训练文本终版，按 audio-data-contract docs/reference/training-text.md（v1） 应用全部已执行的文本修正，替代配方原来的版本和中间修正版本。起点 gigaspeech@train-punc-v1-20261102；已含修正：无（各轮修正对本数据都没有改动）。其余字段、录音清单和音频照旧，引用起点版本的产物
@@ -926,13 +927,14 @@ LJSpeech 1.1 英语单人朗读（伪造检测真人侧）
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
-| [mls@asr-qc-scale-v1-20261226](../../catalog/asr_qc_scale_20261226.yaml#L162) | — | 未登记 | 没有 |
+| [mls@asr-qc-scale-v1-20261226](../../catalog/asr_qc_scale_20261226.yaml#L285) | 14,185.5 | 已登记 | 没有 |
 | [mls@eval-20260804](../../catalog/open_audio_eval.yaml#L249) | 15.5 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/mls/` |
 | [mls@icefall-20260908](../../catalog/icefall_runtime.yaml#L147) | 44,691.0 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/mls/` |
 | [mls@legacy-20260804](../../catalog/icefall_base.yaml#L117) | 44,691.0 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/mls/` |
 | [mls@punc-written-en-v1-20261109](../../catalog/punc_written_mls_emilia.yaml#L2) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/mls/` |
 | [mls@legacy-20260804](../../catalog/icefall_base.yaml#L117) | 44,500.0 | [参考表](https://ccnuebbmik1f.feishu.cn/wiki/CEXFwEjPoi2bIukVjk9c5FdOn12?sheet=3d4d23) | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/mls/` |
 
+- `mls@asr-qc-scale-v1-20261226`：普通英语 ASR 训练子集。使用原录、原切点和父版带标点文本，只替换父版对应记录，禁止交叠采样
 - `mls@punc-written-en-v1-20261109`：mls@legacy-20260804 训练集原标注（全小写、无标点）加英文书面化标点并恢复大小写（规范 en-v1，amphiondata written_punctuation_en）， 学生 student-en-v1（与 punc-written-en-v1-20261102 同一模型）跑全量，不带听音提示。只插 , . ? ! ; : 和改大小写，转小写去标点后与原标注逐词一致。 只在连字符和空格上不同的输出（约 3.7%，如 story-hour 写成 story hour）把标点和大小写搬回原标注，原标注的词和连字符不变； 模型改了词的条目（约 1.7%，多为原标注粘词或 OCR 错字）退回原标注只加句号。代词 I 统一大写，首字母大写，每条以 . ? ! 结尾。 文件与源 supervisions 条数、顺序相同，只换 text；导出后逐条回读核对，0 个问题
 - 含派生版本（与源数据可能重叠）
 
@@ -3754,7 +3756,7 @@ CS-Dialogue 对话中的中英混说语句
 | [emilia2@ar-teacher-cohere-1000h-20261218](../../catalog/ar_train_v1.yaml#L963) | 816.6 | 已登记 | 没有 |
 | [emilia2@ar-teacher-orig-1000h-20261218](../../catalog/ar_train_v1.yaml#L851) | 816.6 | 已登记 | 没有 |
 | [emilia2@ar-train-v1-20261128](../../catalog/ar_train_v1.yaml#L702) | 8,333.7 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/emilia2/` |
-| [emilia2@asr-qc-scale-v1-20261226](../../catalog/asr_qc_scale_20261226.yaml#L191) | — | 未登记 | 没有 |
+| [emilia2@asr-qc-scale-v1-20261226](../../catalog/asr_qc_scale_20261226.yaml#L533) | — | 未登记 | 没有 |
 | [emilia2@extracted-enzh-flac16k-20261012](../../catalog/emilia2_extracted.yaml#L140) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/emilia2/` |
 | [emilia2@ja-train-v1-20261203](../../catalog/ja_train_v1.yaml#L2) | 3,914.5 | 已登记 | 没有 |
 | [emilia2@ko-train-v1-20261203](../../catalog/ko_train_v1.yaml#L2) | 2,536.3 | 已登记 | 没有 |
@@ -3915,7 +3917,7 @@ EmiliaDuplex 合成全双工对话双声道完整版
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [financial_voice_archive@asr-calibration-v1-20261221](../../catalog/af151_r10_calibration.yaml#L26) | — | 未登记 | 没有 |
-| [financial_voice_archive@asr-qc-scale-v1-20261226](../../catalog/asr_qc_scale_20261226.yaml#L223) | — | 未登记 | 没有 |
+| [financial_voice_archive@asr-qc-scale-v1-20261226](../../catalog/asr_qc_scale_20261226.yaml#L565) | — | 未登记 | 没有 |
 | [financial_voice_archive@hf-8f38e7df5f13](../../catalog/financial_voice_archive.yaml#L1) | 4,029.1 | 已登记 | 没有 |
 
 - `financial_voice_archive@asr-calibration-v1-20261221`：仅登记校准进度，运行目录以 state.json 的 metadata.run_dir 为准。暂无可交训材料
