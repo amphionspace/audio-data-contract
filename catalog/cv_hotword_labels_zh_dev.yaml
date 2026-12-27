@@ -1,0 +1,113 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: common_voice_zh
+  version: retrieval-labels-dev-v2-20261227
+  derived_from: common_voice_zh@retrieval-v1-20261221
+  languages:
+  - zh
+  tasks:
+  - asr_hotwords
+  artifacts:
+  - name: dev_recording_ids
+    kind: source-keys
+    root_alias: common_voice_zh
+    relative_path: versions/retrieval-labels-dev-v2-20261227/dev_recording_ids.txt
+    expected_bytes: 57932
+    sha256: 9c88ed313b3f84c90e8c13c4be8f3905a70bc5e417d3547990d936974ac0f705
+    metadata:
+      record_count: 2069
+  - name: dev_recordings
+    kind: lhotse-recordings
+    root_alias: common_voice_zh
+    relative_path: versions/retrieval-v1-20261221/dev_recordings.jsonl.gz
+    expected_bytes: 29940
+    sha256: 0590011fc1db550f132715b14aacb36440a2bd98306c8c39b3d5c82b4f594457
+    metadata:
+      record_count: 2069
+  - name: dev_supervisions
+    kind: lhotse-supervisions
+    root_alias: common_voice_zh
+    relative_path: versions/retrieval-labels-dev-v2-20261227/dev_supervisions.jsonl.gz
+    expected_bytes: 111922
+    sha256: ac450a5de04b2a7b74e169182faeee166f701478752ecad720222e949e70aeaf
+    metadata:
+      record_count: 2069
+  - name: audit
+    kind: hotword-label-audit
+    root_alias: common_voice_zh
+    relative_path: versions/retrieval-labels-dev-v2-20261227/dev_audit.jsonl.gz
+    expected_bytes: 3141
+    sha256: ad35b5308d6f974e2688e2cccd86a23bd0d23949fc641aa70f9f627cb503234f
+  - name: qc
+    kind: quality-report
+    root_alias: common_voice_zh
+    relative_path: versions/retrieval-labels-dev-v2-20261227/dev_qc.json
+    expected_bytes: 1283
+    sha256: 8dfd1988649d63b650b34978423cb900f186997739b91e52e9fafe81dabf6ad5
+  - name: builder
+    kind: build-snapshot
+    root_alias: common_voice_zh
+    relative_path: versions/retrieval-labels-dev-v2-20261227/build.tar.gz
+    expected_bytes: 177336
+    sha256: 2816c22892bd1acc57dd77240a7f97293c181559124a0e65278482c4e16fc18f
+  - name: record_index
+    kind: lance-record-index
+    root_alias: common_voice_zh
+    relative_path: versions/retrieval-labels-dev-v2-20261227/record_index/index.json
+    expected_bytes: 765
+    sha256: 0c96362c6959e909601d459a33949dc1f2fe7452f35dc25c030887ade41b197f
+    metadata:
+      snapshot_version: 13
+      rows: 2069
+      schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  splits:
+    dev:
+      artifacts:
+        recordings:
+        - dev_recordings
+        supervisions:
+        - dev_supervisions
+        audit:
+        - audit
+        records_lance:
+        - record_index
+      statistics:
+        duration_hours: 2.7134274739583324
+        duration_basis: sum of supervision durations
+        record_count: 2069
+        without_hotwords: 569
+        speaker_count: 26
+        supplemented_rows: 140
+        added_hotwords: 147
+      provenance:
+        allowed_uses:
+        - model_selection
+  provenance:
+    dataset_family: common_voice_zh
+    description: AF-980 词表内热词机器补标。沿用父版本 dev 全部录音、转写、说话人和原标注。只追加两个模型均选中的词。无人工听审。
+    sources:
+    - common_voice_zh@retrieval-v1-20261221
+    audio_construction: unknown
+    text_source: unknown
+    speaker_source: corpus_labels
+    listening:
+      status: unknown
+    allowed_uses:
+    - model_selection
+    source_keys:
+    - namespace: common_voice_zh
+      fields:
+      - id
+      pattern: '[^:]+$'
+    holdout:
+    - namespace: common_voice_zh
+      artifact: dev_recording_ids
+    build:
+      repo: https://github.com/amphionspace/RAG-ASR
+      commit: 415439c19c127c0f70202b46e2e85409c19c457f
+      script: src/rag_asr/relabel_hotwords.py
+      command: PYTHONPATH=src python -m rag_asr.relabel_hotwords --catalog registry/catalog --roots registry/roots.json
+        --language zh --split dev --pool pool.txt --out cache --batch-size 40 --export
+      seed:
+      determinism: exact
+      note: 基线提交加 build.tar.gz 内源码。解包后离线重放缓存，使用 Python 3.12。重新请求闭源模型具有随机性。英文只送带非句首大写线索的词。未决定词保留未知。
+      qc: datasets/common_voice_zh/versions/retrieval-labels-dev-v2-20261227/dev_qc.json

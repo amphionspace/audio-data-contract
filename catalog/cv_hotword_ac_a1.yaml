@@ -1,0 +1,185 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: common_voice_zh
+  version: ac-a1-sft-v1-20261224
+  derived_from: common_voice_zh@retrieval-v1-20261221
+  languages: [zh]
+  tasks: [asr, asr_hotwords]
+  artifacts:
+  - name: records
+    kind: audio-records
+    root_alias: common_voice_zh
+    relative_path: versions/ac-a1-sft-v1-20261224/records.jsonl.gz
+    expected_bytes: 115932
+    sha256: ec15702eaaebea389bcee6526836313de20522e97aad80ca3569d3b81f1f3d9f
+    metadata:
+      record_count: 4725
+  - name: audio_index
+    kind: audio-index
+    root_alias: common_voice_zh
+    relative_path: versions/ac-a1-sft-v1-20261224/audio_index.jsonl.gz
+    expected_bytes: 5102
+    sha256: 60de0900d256a6df8521a6781228153dfe0823deb41f32a84b297331b5d9dff8
+    metadata:
+      record_count: 315
+  - name: build
+    kind: build-manifest
+    root_alias: common_voice_zh
+    relative_path: versions/ac-a1-sft-v1-20261224/build.json
+    expected_bytes: 577
+    sha256: da213ffaa70eb93f4f0f16787daeaffabb79f6be4b929b5a8a9911bd04bbd5a5
+  - name: builder
+    kind: build-snapshot
+    root_alias: common_voice_zh
+    relative_path: versions/ac-a1-sft-v1-20261224/builder.tar.gz
+    expected_bytes: 4253
+    sha256: c5243e0d2fe306cf399a0e615482822bc479bd4f18e2d87c5bc36d7df3f13998
+  - expected_bytes: 732
+    kind: lance-record-index
+    metadata:
+      rows: 4725
+      schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+      snapshot_version: 13
+    name: record_index
+    relative_path: versions/ac-a1-sft-v1-20261224/record_index/index.json
+    root_alias: common_voice_zh
+    sha256: 121f22762a8917818e0fa3e8eb0dfb57680f936e0b62978a32d2f9dacf5578ef
+  splits:
+    train:
+      artifacts: {records: [records], audio_index: [audio_index], records_lance: [record_index]}
+      task: asr_hotwords
+      statistics:
+        record_count: 4725
+        duration_hours: 6.990050261892924
+        duration_basis: sum of referenced parent supervision durations
+      provenance:
+        allowed_uses: [train]
+        source_keys:
+        - namespace: common_voice_zh
+          fields: [audio_slots]
+          pattern: common_voice_zh-CN_[0-9]+
+  provenance:
+    dataset_family: common_voice_zh
+    summary: Common Voice 中文众包朗读；含清洗、热词、加噪版
+    description: >-
+      A+C 方案的 A1 联合监督训练数据。每条录音保留普通 ASR、Gemma 真实召回、等长度 donor
+      干扰列表、单候选真实干预和单候选 donor 干预。音频引用 retrieval-v1 的父版本，热词列表
+      固定写入 audio-record metadata.prompt_hotwords。
+    sources:
+    - common_voice_zh@retrieval-v1-20261221
+    - common_voice_zh@utility-jev4-v1-20261223
+    audio_construction: unknown
+    text_source: unknown
+    speaker_source: corpus_labels
+    listening: {status: unknown}
+    allowed_uses: [train]
+    source_keys:
+    - namespace: common_voice_zh
+      fields: [audio_slots]
+      pattern: common_voice_zh-CN_[0-9]+
+    build:
+      repo: https://github.com/amphionspace/RAG-ASR
+      commit: 415439c19c127c0f70202b46e2e85409c19c457f
+      script: src/rag_asr/build_ac_sft.py
+      command: >-
+        tar -xzf "$BUILDER" && PYTHONPATH=src:../adc-af980/src python -m rag_asr.build_ac_sft
+        --catalog ../adc-af980/catalog --roots "$ROOTS" --output-root "$OUTPUT_ROOT" --language zh
+      seed:
+      determinism: statistical
+      origin: reconstructed
+      evidence: [build.json, builder.tar.gz]
+      note: >-
+        commit 仅为仓库基线，构建脚本增量在本版本的 builder 快照内。用干净副本解包已校验的 BUILDER，
+        ROOTS 指向 roots.json，OUTPUT_ROOT 指向空目录。重建后 records 和 audio_index 解压内容逐字节相同，gzip 时间戳会变化。
+
+- schema_version: dataset-catalog/2.0
+  dataset_id: common_voice_en
+  version: ac-a1-sft-v1-20261224
+  derived_from: common_voice_en@retrieval-v1-20261221
+  languages: [en]
+  tasks: [asr, asr_hotwords]
+  artifacts:
+  - name: records
+    kind: audio-records
+    root_alias: common_voice_en
+    relative_path: versions/ac-a1-sft-v1-20261224/records.jsonl.gz
+    expected_bytes: 112005
+    sha256: 84d0d1c52526757ce23eb16fef544bf166386577d2e60016c0cd15ad56320e5a
+    metadata:
+      record_count: 4785
+  - name: audio_index
+    kind: audio-index
+    root_alias: common_voice_en
+    relative_path: versions/ac-a1-sft-v1-20261224/audio_index.jsonl.gz
+    expected_bytes: 5224
+    sha256: 51d688c07de43f68097596d7e5aa9a8a8dc6d6a3379fe1ee5b50fcd14fcd3bdd
+    metadata:
+      record_count: 319
+  - name: build
+    kind: build-manifest
+    root_alias: common_voice_en
+    relative_path: versions/ac-a1-sft-v1-20261224/build.json
+    expected_bytes: 577
+    sha256: 3431dc1cad14a78f0f1c7d8a357e918fc4416062767852a1fbf043a4bf53b031
+  - name: builder
+    kind: build-snapshot
+    root_alias: common_voice_en
+    relative_path: versions/ac-a1-sft-v1-20261224/builder.tar.gz
+    expected_bytes: 4253
+    sha256: c5243e0d2fe306cf399a0e615482822bc479bd4f18e2d87c5bc36d7df3f13998
+  - expected_bytes: 732
+    kind: lance-record-index
+    metadata:
+      rows: 4785
+      schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+      snapshot_version: 13
+    name: record_index
+    relative_path: versions/ac-a1-sft-v1-20261224/record_index/index.json
+    root_alias: common_voice_en
+    sha256: 12e1a53ef26fd04617fe40925dbbbed9b41f20b7be39c8f7b73f15d4bd15227e
+  splits:
+    train:
+      artifacts: {records: [records], audio_index: [audio_index], records_lance: [record_index]}
+      task: asr_hotwords
+      statistics:
+        record_count: 4785
+        duration_hours: 7.80428728298607
+        duration_basis: sum of referenced parent supervision durations
+      provenance:
+        allowed_uses: [train]
+        source_keys:
+        - namespace: common_voice_en
+          fields: [audio_slots]
+          pattern: common_voice_en_[0-9]+
+  provenance:
+    dataset_family: common_voice_en
+    summary: Common Voice 英语众包朗读；含清洗、热词、加噪版
+    description: >-
+      A+C 方案的 A1 联合监督训练数据。每条录音保留普通 ASR、Gemma 真实召回、等长度 donor
+      干扰列表、单候选真实干预和单候选 donor 干预。音频引用 retrieval-v1 的父版本，热词列表
+      固定写入 audio-record metadata.prompt_hotwords。
+    sources:
+    - common_voice_en@retrieval-v1-20261221
+    - common_voice_en@utility-jev4-v1-20261223
+    audio_construction: unknown
+    text_source: unknown
+    speaker_source: corpus_labels
+    listening: {status: unknown}
+    allowed_uses: [train]
+    source_keys:
+    - namespace: common_voice_en
+      fields: [audio_slots]
+      pattern: common_voice_en_[0-9]+
+    build:
+      repo: https://github.com/amphionspace/RAG-ASR
+      commit: 415439c19c127c0f70202b46e2e85409c19c457f
+      script: src/rag_asr/build_ac_sft.py
+      command: >-
+        tar -xzf "$BUILDER" && PYTHONPATH=src:../adc-af980/src python -m rag_asr.build_ac_sft
+        --catalog ../adc-af980/catalog --roots "$ROOTS" --output-root "$OUTPUT_ROOT" --language en
+      seed:
+      determinism: statistical
+      origin: reconstructed
+      evidence: [build.json, builder.tar.gz]
+      note: >-
+        commit 仅为仓库基线，构建脚本增量在本版本的 builder 快照内。用干净副本解包已校验的 BUILDER，
+        ROOTS 指向 roots.json，OUTPUT_ROOT 指向空目录。重建后 records 和 audio_index 解压内容逐字节相同，gzip 时间戳会变化。
