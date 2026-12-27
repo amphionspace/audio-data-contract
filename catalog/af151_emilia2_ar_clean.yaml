@@ -1,24 +1,92 @@
 - schema_version: dataset-catalog/2.0
   dataset_id: emilia2
   version: ar-asr-clean-v1-20261227
-  languages: [ar]
-  tasks: [asr]
+  languages:
+    - ar
+  tasks:
+    - asr
   derived_from: emilia2@ar-train-v1-20261128
   artifacts:
-  - name: preparation_state
-    kind: dataset-state
-    root_alias: aidc_data
-    relative_path: datasets/emilia2/versions/ar-asr-clean-v1-20261227/state.json
-  splits: {}
+    - name: selection
+      kind: build-parameters
+      root_alias: aidc_data
+      relative_path: datasets/emilia2/versions/ar-asr-clean-v1-20261227/artifacts-05/selection.json
+      expected_bytes: 1505
+      sha256: 5566698ebca1bbff02d3ec2622ebae01da5a35f0b9978c4caa427384c5652ca4
+    - name: decisions
+      kind: selection-decisions
+      root_alias: aidc_data
+      relative_path: datasets/emilia2/versions/ar-asr-clean-v1-20261227/artifacts-05/decisions.jsonl.gz
+      expected_bytes: 56098409
+      sha256: 28e1236c6fda935bf14004653d93df1bf811378c068abefeca7a2dfa79167782
+      metadata:
+        rows: 512786
+    - name: recordings
+      kind: lhotse-recordings
+      root_alias: aidc_data
+      relative_path: datasets/emilia2/versions/ar-asr-clean-v1-20261227/artifacts-05/manifests/recordings.jsonl.gz
+      expected_bytes: 20577781
+      sha256: 5d749d3eb208eb47c9446d86eb666ee165fe59b176506386431e717ce85b7ca4
+      metadata:
+        record_count: 390773
+    - name: supervisions
+      kind: lhotse-supervisions
+      root_alias: aidc_data
+      relative_path: datasets/emilia2/versions/ar-asr-clean-v1-20261227/artifacts-05/manifests/supervisions.jsonl.gz
+      expected_bytes: 33203636
+      sha256: 2a6640610908ce1fccf3ae97fcb3de0380178a732cdd1bd6c9622d7a34270e03
+      metadata:
+        record_count: 390773
+    - name: record_index
+      kind: lance-record-index
+      root_alias: aidc_data
+      relative_path: datasets/emilia2/versions/ar-asr-clean-v1-20261227/artifacts-05/record_index/index.json
+      expected_bytes: 747
+      sha256: 8711b5938566094014844c48f202062307ef8ea30195ab767d9e8ef6d50adfcf
+      metadata:
+        snapshot_version: 13
+        rows: 390773
+        schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  splits:
+    train:
+      artifacts:
+        recordings:
+          - recordings
+        supervisions:
+          - supervisions
+        records_lance:
+          - record_index
+      statistics:
+        records: 390773
+        duration_hours: 447.0696134548611
+        duration_basis: sum of selected 16 kHz recording frames / 57600000
   provenance:
-    preparation_status: building
+    preparation_status: prepared
     owner: mingdong
     run_dir: af151-scale-20261226/ar-parent01
-    description: 普通阿语转写清洗在建。仅登记进度，候选已在独立目录试读，尚未开放训练。数量与待核项见状态文件。
-    sources: [emilia2@ar-train-v1-20261128]
-    method: 按原切点核语种、无提示转写与旧转写，保留原文；按原录回查历史排除，核跨库同句、误拒和读取结果。不继承热词、指定人或空答用途。
+    description: 普通阿语 ASR 训练子集，保留父版音频、切点与机器转写，去掉说话人和热词字段。只作同源父版对应部分的替代，不与原记录叠加。未做人听逐词核验。
+    sources:
+      - emilia2@ar-train-v1-20261128
+    method: 512786 条原切片中保留 390773 条。至少 3 秒，语种为阿语，原文与两路转写一致或仅差标点空格，核对读回和波形去重。122013 条另存去向，含同校准原录 35084 条。暂缓记录未定为错标。
     audio_construction: real_recording
     text_source: machine
-    speaker_source: unknown
-    listening: {status: none}
-    allowed_uses: [internal_diagnosis]
+    speaker_source: none
+    listening:
+      status: none
+    allowed_uses:
+      - train
+    build:
+      repo: amphiondata
+      commit: 32d2aec7ca45f3e3f8299b6ea85cba2cc05aaa9f
+      script: src/amphiondata/cleaning/emilia_ar.py
+      command: python -m amphiondata.cleaning.emilia_ar "$AIDC_DATA/datasets/emilia2/versions/ar-asr-clean-v1-20261227/artifacts-05/selection.json" --roots roots.json --output new-manifests
+      seed:
+      determinism: exact
+      params_file:
+        path: datasets/emilia2/versions/ar-asr-clean-v1-20261227/artifacts-05/selection.json
+        sha256: 5566698ebca1bbff02d3ec2622ebae01da5a35f0b9978c4caa427384c5652ca4
+      note: AIDC_DATA 取 roots.json 中的 aidc_data。固定逐条选择记录，从父版复建两份清单并核对字节摘要。索引通过 ADC build-record-index 另建。
+    license:
+      - not stated (emilia2@tts-unified-v0.1 records no license)
+    isolation: 继承父版同句和历史训练排除。复核四份排除表、258 个登记原录键和 287 个语种校准原录，保留项均无命中。按最终版本用 check_text.py 对照 37 个开放划分共 189696 条参考，同句命中为零。未覆盖部分不作独立验收声明。
+    limitations: 仅限父版既有训练范围内的普通阿语转写。父版与本版的相同切片不得重复采样。不能据此推断指定人、缺席、空答、热词或翻译正确。未测逐词误差与训练收益。
