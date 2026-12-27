@@ -1,0 +1,28 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: emilia2
+  version: dialogue-asr-v4-20261228
+  languages: [zh, en]
+  tasks: [asr]
+  derived_from: emilia2@extracted-enzh-flac16k-20261012
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/emilia2/versions/dialogue-asr-v4-20261228/state.json
+  splits: {}
+  provenance:
+    preparation_status: building
+    owner: data-eval-qc
+    run_dir: af151-scale-20261226/dialogue-next03
+    sources:
+    - emilia2@extracted-enzh-flac16k-20261012
+    - emilia2_zh_dialogue_diarize@moss-transcribe-diarize-0.9B-pro4plus-sim06
+    - emilia2_zh_dialogue_diarize@moss-transcribe-diarize-0.9B-m4a64k
+    - emilia2_en_dialogue_diarize@moss-transcribe-diarize-0.9B
+    description: 中英文普通转写第四批，复核因同一原录的其他句子与训练材料相似而暂缓的独说轮次。
+    method: 保留原文和原切点。复用音文核对及父版隔离记录，逐句核对训练文本、原录区间、音频摘要、既有批次和回放来源，再用训练读取器验证。
+    audio_construction: unknown
+    text_source: unknown
+    speaker_source: none
+    listening: {status: none}
+    allowed_uses: [internal_diagnosis]
