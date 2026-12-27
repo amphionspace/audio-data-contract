@@ -1,0 +1,50 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: tadabur_ar
+  version: asr-calibration-v1-20261221
+  languages: [ar]
+  tasks: [asr]
+  derived_from: tadabur_ar@hf-3beb78d1a5d3
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/tadabur_ar/versions/asr-calibration-v1-20261221/state.json
+  splits: {}
+  provenance:
+    preparation_status: building
+    owner: mingdong
+    run_dir: af151-r10-calibration-20261221
+    description: 仅登记校准进度，运行目录以 state.json 的 metadata.run_dir 为准。暂无可交训材料。
+    sources: [tadabur_ar@hf-3beb78d1a5d3]
+    method: 按原始路径应用逐节排除表 v2，合并字段和文件名的朗读者排除范围，复核整节实长、词界和跨库录音复用。读法待核，Warsh 暂缓。
+    audio_construction: real_recording
+    text_source: machine
+    speaker_source: corpus_labels
+    listening: {status: none}
+    license: [cc-by-nc-4.0]
+    allowed_uses: [internal_diagnosis]
+- schema_version: dataset-catalog/2.0
+  dataset_id: financial_voice_archive
+  version: asr-calibration-v1-20261221
+  languages: [en, ar, hi, ja, ko, ru, th, zh, und]
+  tasks: [asr]
+  derived_from: financial_voice_archive@hf-8f38e7df5f13
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/financial_voice_archive/versions/asr-calibration-v1-20261221/state.json
+  splits: {}
+  provenance:
+    preparation_status: building
+    owner: mingdong
+    run_dir: af151-r10-calibration-20261221
+    description: 仅登记校准进度，运行目录以 state.json 的 metadata.run_dir 为准。暂无可交训材料。
+    sources: [financial_voice_archive@hf-8f38e7df5f13]
+    method: 财报电话会清洗校准。沿用通话与同句排除表，按原录核重复区间、声音状态、切点和转写。与后续分片核对共用来源，时长不累加。
+    audio_construction: real_recording
+    text_source: machine
+    speaker_source: unknown
+    listening: {status: none}
+    license: [cc-by-nc-sa-4.0]
+    allowed_uses: [internal_diagnosis]

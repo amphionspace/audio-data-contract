@@ -3880,9 +3880,11 @@ EmiliaDuplex 合成全双工对话双声道完整版
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
+| [financial_voice_archive@asr-calibration-v1-20261221](../../catalog/af151_r10_calibration.yaml#L26) | — | 未登记 | 没有 |
 | [financial_voice_archive@asr-qc-scale-v1-20261226](../../catalog/asr_qc_scale_20261226.yaml#L223) | — | 未登记 | 没有 |
 | [financial_voice_archive@hf-8f38e7df5f13](../../catalog/financial_voice_archive.yaml#L1) | 4,029.1 | 已登记 | 没有 |
 
+- `financial_voice_archive@asr-calibration-v1-20261221`：仅登记校准进度，运行目录以 state.json 的 metadata.run_dir 为准。暂无可交训材料
 - `financial_voice_archive@hf-8f38e7df5f13`：OperyaAI/FinancialVoiceArchive 是 OperyaAI/FinancialVoice@d2aeddd254b9 的重新打包，音频和转写字节原样保留，另加索引和分组。 只下载 Archive 固定 revision 的 train/*.tar，共 412 个分包、493,126 个 30 秒左右的 WAV/TXT/JSON 样本，原始总时长约 4,029.0636 小时。 原样取 JSON 的 file_name 为 id，按 recording_id 追溯录音。491,359 条标为 16 kHz，1,767 条标为 24 kHz。 主要为 TENET 机器转写，另含其他模型及修订文本。按 speech_label 区分语音、静音和音乐等。未提供逐条语种，英语为主，另见中、日、韩、阿、印地、泰、俄等语种， 未确认语种归 und。补标前先核对语言和音频质量。许可只覆盖 OperyaAI 可授予的权利，发行方和原始录音权利人仍保留各自权利
 - 含派生版本（与源数据可能重叠）
 
@@ -6877,9 +6879,12 @@ MLS 葡语有声书朗读
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
+| [tadabur_ar@asr-calibration-v1-20261221](../../catalog/af151_r10_calibration.yaml#L1) | — | 未登记 | 没有 |
 | [tadabur_ar@hf-3beb78d1a5d3](../../catalog/tadabur_ar.yaml#L1) | 1,445.9 | 已登记 | 没有 |
 
+- `tadabur_ar@asr-calibration-v1-20261221`：仅登记校准进度，运行目录以 state.json 的 metadata.run_dir 为准。暂无可交训材料
 - `tadabur_ar@hf-3beb78d1a5d3`：只读取 data/train-*.parquet，排除 preview.parquet。原样取 audio.path 为 id，按 id 应用排除名单。同一朗读者同一节可有多条录音。 共 384,450 条、1,445.8637 小时、671 个朗读者编号。含 text_ar_simple、text_ar_uthmani、ayah_duration_s 和词级时间对齐。 文本是发布方提供的古兰经参考文字和自动对齐结果，不是人工逐条听写。surah_dict.json 的章号从 0 起（الفاتحة 为 0），标准章号为 surah_id+1， 文件名中的 S 号同样从 0 起；数据中没有第 1 章。排除 40,801 条、132.3131 小时，余 343,649 条、1,313.5506 小时
+- 含派生版本（与源数据可能重叠）
 
 ### tarsila_asr
 
