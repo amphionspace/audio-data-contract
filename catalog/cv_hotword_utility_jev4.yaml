@@ -1,0 +1,90 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: common_voice_zh
+  version: utility-jev4-v1-20261223
+  derived_from: common_voice_zh@retrieval-v1-20261221
+  languages: [zh]
+  tasks: [asr_hotwords]
+  artifacts:
+  - name: interventions
+    kind: hotword-utility-interventions
+    root_alias: common_voice_zh
+    relative_path: versions/utility-jev4-v1-20261223/interventions.jsonl.gz
+    expected_bytes: 293734
+    sha256: 387dd27eada2c677096fa50a18056f43fd941364322d4649d7250d2b4b81a350
+    metadata:
+      teacher: AmphionASR-1.7B@ar-r7-confgate-20261205
+      reranker_sha256: 953af9120764f3ebf885bb73d79784d594aa2448d15f0b2d5bb0b70186344df8
+      record_count: 315
+  - name: builder
+    kind: build-snapshot
+    root_alias: common_voice_zh
+    relative_path: versions/utility-jev4-v1-20261223/build.tar.gz
+    expected_bytes: 67514
+    sha256: 0b1d63e74740793ad6ef9485cc6e51dafb47f423c65fb585aaac58402c128711
+  splits:
+    train:
+      artifacts: {interventions: [interventions]}
+      statistics: {record_count: 315, without_hotwords: 64, candidates: 1260, unmatched_recordings: 5}
+  provenance:
+    dataset_family: common_voice_zh
+    description: AF-980 训练集上的四个候选与跨说话人替换实验，见 docs/datasets/cv-hotword-utility-jev4.md。
+    sources: [common_voice_zh@retrieval-v1-20261221, common_voice_zh@utility-top50-v1-20261221]
+    audio_construction: unknown
+    text_source: unknown
+    speaker_source: corpus_labels
+    listening: {status: unknown}
+    allowed_uses: [train]
+    source_keys: [{namespace: common_voice_zh, fields: [id], pattern: '[^:]+$'}]
+    build:
+      repo: amphion/amphioneval
+      commit: 4f2e8d1c132f348dc58278d5ce0efb4db16f4ac1
+      script: src/amphion_eval/legacy/vllm/driver.py
+      command: ae open-audio-llm vllm --model AmphionASR-1.7B --port "$PORT" --no-language --prompt-style qwen3_asr --backend chat --supervisions zh/real.jsonl.gz --recordings zh/recordings.jsonl.gz --retrieved-hotwords zh/real.map.jsonl -n 1600 --concurrency 24 --output zh/real.json
+      seed: 9804
+      determinism: statistical
+      note: 替换组将 real 改为 donor，数量改为 2520。输入 token 记录、RAG-ASR 415439c 的增量、run.sh 和打包脚本 build-skip.py 见 builder 快照。
+- schema_version: dataset-catalog/2.0
+  dataset_id: common_voice_en
+  version: utility-jev4-v1-20261223
+  derived_from: common_voice_en@retrieval-v1-20261221
+  languages: [en]
+  tasks: [asr_hotwords]
+  artifacts:
+  - name: interventions
+    kind: hotword-utility-interventions
+    root_alias: common_voice_en
+    relative_path: versions/utility-jev4-v1-20261223/interventions.jsonl.gz
+    expected_bytes: 290697
+    sha256: abbe2bbb94285a49278cc7703a66ec8a8f0120185da7c797d4cb9d108aea2f49
+    metadata:
+      teacher: AmphionASR-1.7B@ar-r7-confgate-20261205
+      reranker_sha256: c2fba6b73e160dae179762e20007bbb87857115d01e4d5fd2a69fb01ea7ce5cc
+      record_count: 319
+  - name: builder
+    kind: build-snapshot
+    root_alias: common_voice_en
+    relative_path: versions/utility-jev4-v1-20261223/build.tar.gz
+    expected_bytes: 67557
+    sha256: 53cd7827e8351ab10340258ab6276c39389c563277781f6fb2bfe16fb8481e82
+  splits:
+    train:
+      artifacts: {interventions: [interventions]}
+      statistics: {record_count: 319, without_hotwords: 64, candidates: 1276, unmatched_recordings: 1}
+  provenance:
+    dataset_family: common_voice_en
+    description: AF-980 训练集上的四个候选与跨说话人替换实验，见 docs/datasets/cv-hotword-utility-jev4.md。
+    sources: [common_voice_en@retrieval-v1-20261221, common_voice_en@utility-top50-v1-20261221]
+    audio_construction: unknown
+    text_source: unknown
+    speaker_source: corpus_labels
+    listening: {status: unknown}
+    allowed_uses: [train]
+    source_keys: [{namespace: common_voice_en, fields: [id], pattern: '[^:]+$'}]
+    build:
+      repo: amphion/amphioneval
+      commit: 4f2e8d1c132f348dc58278d5ce0efb4db16f4ac1
+      script: src/amphion_eval/legacy/vllm/driver.py
+      command: ae open-audio-llm vllm --model AmphionASR-1.7B --port "$PORT" --no-language --prompt-style qwen3_asr --backend chat --supervisions en/real.jsonl.gz --recordings en/recordings.jsonl.gz --retrieved-hotwords en/real.map.jsonl -n 1600 --concurrency 24 --output en/real.json
+      seed: 9804
+      determinism: statistical
+      note: 替换组将 real 改为 donor，数量改为 2552。输入 token 记录、RAG-ASR 415439c 的增量、run.sh 和打包脚本 build-skip.py 见 builder 快照。

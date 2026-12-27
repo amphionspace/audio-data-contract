@@ -1,0 +1,90 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: common_voice_zh
+  version: utility-marginal-v1-20261226
+  derived_from: common_voice_zh@utility-jev4-v1-20261223
+  languages: [zh]
+  tasks: [asr_hotwords]
+  artifacts:
+  - name: interventions
+    kind: hotword-utility-interventions
+    root_alias: common_voice_zh
+    relative_path: versions/utility-marginal-v1-20261226/interventions.jsonl.gz
+    expected_bytes: 278126
+    sha256: c0efb386d2a7a5770863b7293bd62624042dcdcddae10d9ca496ac13a13c4cfb
+    metadata:
+      teacher: AmphionASR-1.7B@ar-r7-confgate-20261205
+      reranker_sha256: 953af9120764f3ebf885bb73d79784d594aa2448d15f0b2d5bb0b70186344df8
+      record_count: 315
+  - name: builder
+    kind: build-snapshot
+    root_alias: common_voice_zh
+    relative_path: versions/utility-marginal-v1-20261226/build.tar.gz
+    expected_bytes: 2879975
+    sha256: 922865d7d2c484734bb77f4dcdfaf3ea4ca498d5b43546d68b810f4e9350332b
+  splits:
+    train:
+      artifacts: {interventions: [interventions]}
+      statistics: {record_count: 315, subsets_per_record: 16, repeats: 2, marginal_pairs: 10080}
+  provenance:
+    dataset_family: common_voice_zh
+    description: AF-980 训练录音四词保序子集两次回放。trials 按种子 9801、9802 和掩码 0 至 15 排列，最低位为首词。仅供训练。
+    sources: [common_voice_zh@retrieval-v1-20261221, common_voice_zh@utility-jev4-v1-20261223]
+    audio_construction: unknown
+    text_source: unknown
+    speaker_source: corpus_labels
+    listening: {status: unknown}
+    allowed_uses: [train]
+    source_keys: [{namespace: common_voice_zh, fields: [id], pattern: '[^:]+$'}]
+    build:
+      repo: amphion/amphioneval
+      commit: 4f2e8d1c132f348dc58278d5ce0efb4db16f4ac1
+      script: src/amphion_eval/legacy/vllm/driver.py
+      command: ae open-audio-llm vllm --model AmphionASR-1.7B --port "$PORT" --no-language --prompt-style qwen3_asr --backend chat --supervisions var/ac-marginal/zh/train/9801.jsonl.gz --recordings datasets/common_voice_zh/versions/retrieval-v1-20261221/train_recordings.jsonl.gz --retrieved-hotwords var/ac-marginal/zh/train/9801.map.jsonl -n 5040 --concurrency 24 --output var/ac-marginal/zh/train/9801.json
+      seed: 9801
+      determinism: statistical
+      note: 第二轮将 9801 换成 9802。A0 交付包关闭 MTP 与置信门。builder 保存两轮原始结果、映射、清单与 rag_asr.marginal_interventions 构建代码。
+- schema_version: dataset-catalog/2.0
+  dataset_id: common_voice_en
+  version: utility-marginal-v1-20261226
+  derived_from: common_voice_en@utility-jev4-v1-20261223
+  languages: [en]
+  tasks: [asr_hotwords]
+  artifacts:
+  - name: interventions
+    kind: hotword-utility-interventions
+    root_alias: common_voice_en
+    relative_path: versions/utility-marginal-v1-20261226/interventions.jsonl.gz
+    expected_bytes: 279100
+    sha256: 67284385d09ca4eea6d8d0065ddccc2b7e2a06dedcc24bd0b864db4fc5d64e4f
+    metadata:
+      teacher: AmphionASR-1.7B@ar-r7-confgate-20261205
+      reranker_sha256: c2fba6b73e160dae179762e20007bbb87857115d01e4d5fd2a69fb01ea7ce5cc
+      record_count: 319
+  - name: builder
+    kind: build-snapshot
+    root_alias: common_voice_en
+    relative_path: versions/utility-marginal-v1-20261226/build.tar.gz
+    expected_bytes: 2798195
+    sha256: 61b8a6af21d97b79b49dde26d597fb5601a0fb236fa6911025294efb9cd40357
+  splits:
+    train:
+      artifacts: {interventions: [interventions]}
+      statistics: {record_count: 319, subsets_per_record: 16, repeats: 2, marginal_pairs: 10208}
+  provenance:
+    dataset_family: common_voice_en
+    description: AF-980 训练录音四词保序子集两次回放。trials 按种子 9801、9802 和掩码 0 至 15 排列，最低位为首词。仅供训练。
+    sources: [common_voice_en@retrieval-v1-20261221, common_voice_en@utility-jev4-v1-20261223]
+    audio_construction: unknown
+    text_source: unknown
+    speaker_source: corpus_labels
+    listening: {status: unknown}
+    allowed_uses: [train]
+    source_keys: [{namespace: common_voice_en, fields: [id], pattern: '[^:]+$'}]
+    build:
+      repo: amphion/amphioneval
+      commit: 4f2e8d1c132f348dc58278d5ce0efb4db16f4ac1
+      script: src/amphion_eval/legacy/vllm/driver.py
+      command: ae open-audio-llm vllm --model AmphionASR-1.7B --port "$PORT" --no-language --prompt-style qwen3_asr --backend chat --supervisions var/ac-marginal/en/train/9801.jsonl.gz --recordings datasets/common_voice_en/versions/retrieval-v1-20261221/train_recordings.jsonl.gz --retrieved-hotwords var/ac-marginal/en/train/9801.map.jsonl -n 5104 --concurrency 24 --output var/ac-marginal/en/train/9801.json
+      seed: 9801
+      determinism: statistical
+      note: 第二轮将 9801 换成 9802。A0 交付包关闭 MTP 与置信门。builder 保存两轮原始结果、映射、清单与 rag_asr.marginal_interventions 构建代码。

@@ -1,0 +1,102 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: common_voice_zh
+  version: retrieval-labels-train-v2-20261227
+  derived_from: common_voice_zh@retrieval-v1-20261221
+  languages:
+  - zh
+  tasks:
+  - asr_hotwords
+  artifacts:
+  - name: train_recordings
+    kind: lhotse-recordings
+    root_alias: common_voice_zh
+    relative_path: versions/retrieval-v1-20261221/train_recordings.jsonl.gz
+    expected_bytes: 400905
+    sha256: c66f1719fe00642d66d6e322b2f285df886eeacc9abb5b49c2176fa419c2cb4f
+    metadata:
+      record_count: 26929
+  - name: train_supervisions
+    kind: lhotse-supervisions
+    root_alias: common_voice_zh
+    relative_path: versions/retrieval-labels-train-v2-20261227/train_supervisions.jsonl.gz
+    expected_bytes: 1505160
+    sha256: d1befd73e0620bc13200be1cf035d4e04cc4b8aa17b6be0d5fc06c87578f7b0f
+    metadata:
+      record_count: 26929
+  - name: audit
+    kind: hotword-label-audit
+    root_alias: common_voice_zh
+    relative_path: versions/retrieval-labels-train-v2-20261227/train_audit.jsonl.gz
+    expected_bytes: 34605
+    sha256: 7bf2f22ac964ddecb0deb4e6766ecaff3ecec096b5dac721f69815a8165ceabb
+  - name: qc
+    kind: quality-report
+    root_alias: common_voice_zh
+    relative_path: versions/retrieval-labels-train-v2-20261227/train_qc.json
+    expected_bytes: 1364
+    sha256: 2c4cb14ab0a24e6afe4ae0313396b539e69cb1694e279f351ebda04b6e406928
+  - name: builder
+    kind: build-snapshot
+    root_alias: common_voice_zh
+    relative_path: versions/retrieval-labels-train-v2-20261227/build.tar.gz
+    expected_bytes: 188962
+    sha256: 49a6ff2c160e8ab6e0b06943cbb977e6d0af1c5bc5c2e785f5a2beac3cba0276
+  - name: record_index
+    kind: lance-record-index
+    root_alias: common_voice_zh
+    relative_path: versions/retrieval-labels-train-v2-20261227/record_index/index.json
+    expected_bytes: 775
+    sha256: 2931fa541f6f72b86ebe0213e2706db2f922cc173d594ba2836e81398f5088a5
+    metadata:
+      snapshot_version: 13
+      rows: 26929
+      schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  splits:
+    train:
+      artifacts:
+        recordings:
+        - train_recordings
+        supervisions:
+        - train_supervisions
+        audit:
+        - audit
+        records_lance:
+        - record_index
+      statistics:
+        duration_hours: 39.097215272325336
+        duration_basis: sum of supervision durations
+        record_count: 26929
+        without_hotwords: 7296
+        speaker_count: 639
+        supplemented_rows: 1942
+        added_hotwords: 2066
+      provenance:
+        allowed_uses:
+        - train
+  provenance:
+    dataset_family: common_voice_zh
+    description: AF-980 词表内热词机器补标。沿用父版本 train 全部录音、转写、说话人和原标注。只追加两个模型均选中的词。无人工听审。
+    sources:
+    - common_voice_zh@retrieval-v1-20261221
+    audio_construction: unknown
+    text_source: unknown
+    speaker_source: corpus_labels
+    listening:
+      status: unknown
+    allowed_uses:
+    - train
+    source_keys:
+    - namespace: common_voice_zh
+      fields:
+      - id
+      pattern: '[^:]+$'
+    build:
+      repo: https://github.com/amphionspace/RAG-ASR
+      commit: 415439c19c127c0f70202b46e2e85409c19c457f
+      script: src/rag_asr/relabel_hotwords.py
+      command: PYTHONPATH=src python -m rag_asr.relabel_hotwords --catalog registry/catalog --roots registry/roots.json
+        --language zh --split train --pool pool.txt --out cache --batch-size 40 --export
+      seed:
+      determinism: exact
+      note: 基线提交加 build.tar.gz 内源码。解包后离线重放缓存，使用 Python 3.12。重新请求闭源模型具有随机性。英文只送带非句首大写线索的词。未决定词保留未知。
+      qc: datasets/common_voice_zh/versions/retrieval-labels-train-v2-20261227/train_qc.json

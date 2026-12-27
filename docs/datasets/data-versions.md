@@ -168,14 +168,22 @@ Common Voice 英语众包朗读；含清洗、热词、加噪版
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
+| [common_voice_en@ac-a1-sft-v1-20261224](../../catalog/cv_hotword_ac_a1.yaml#L94) | 7.8 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_en/` |
+| [common_voice_en@ac-m1-stable-v1-20261226](../../catalog/cv_hotword_ac_m1.yaml#L113) | 0.4 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_en/` |
 | [common_voice_en@hf-8262c16bf297](../../catalog/multilingual_asr_sources.yaml#L200) | 27.0 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_en/` |
 | [common_voice_en@hotwords-v1-20261102](../../catalog/hotwords_v1_20261102.yaml#L184) | 469.7 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_en/` |
 | [common_voice_en@icefall-20260908](../../catalog/icefall_runtime.yaml#L311) | 1,862.7 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_en/` |
 | [common_voice_en@legacy-20260804](../../catalog/icefall_base.yaml#L263) | 1,862.7 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_en/` |
 | [common_voice_en@punc-teacher-v1-20261102](../../catalog/punc_teacher_v1.yaml#L951) | 39.4 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_en/` |
 | [common_voice_en@punc-written-en-v1-20261102](../../catalog/en_punc_written_v1.yaml#L122) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_en/` |
+| [common_voice_en@retrieval-labels-dev-v2-20261227](../../catalog/cv_hotword_labels_en_dev.yaml#L1) | 84.0 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_en/` |
+| [common_voice_en@retrieval-labels-train-v2-20261227](../../catalog/cv_hotword_labels_en_train.yaml#L1) | 1,717.5 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_en/` |
 | [common_voice_en@retrieval-v1-20261221](../../catalog/cv_hotword_retrieval.yaml#L133) | 1,801.6 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_en/` |
 | [common_voice_en@train-punc-v1-20261102-final-v1-20261120](../../catalog/text_final_v1.yaml#L2021) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_en/` |
+| [common_voice_en@utility-adoption-v1-20261227](../../catalog/cv_hotword_utility_adoption.yaml#L40) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_en/` |
+| [common_voice_en@utility-jev4-v1-20261223](../../catalog/cv_hotword_utility_jev4.yaml#L46) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_en/` |
+| [common_voice_en@utility-marginal-v1-20261226](../../catalog/cv_hotword_utility_marginal.yaml#L46) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_en/` |
+| [common_voice_en@utility-marginal-v2-20261226](../../catalog/cv_hotword_utility_marginal_en_v2.yaml#L1) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_en/` |
 | [common_voice_en@utility-pilot-v1-20261221](../../catalog/cv_hotword_utility_pilot.yaml#L42) | — | 未登记 | 没有 |
 | [common_voice_en@utility-top50-v1-20261221](../../catalog/cv_hotword_utility_top50.yaml#L53) | — | 未登记 | 没有 |
 | [commonvoice_en@eval-20260804](../../catalog/open_audio_eval.yaml#L280) | 27.2 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/commonvoice_en/` |
@@ -206,12 +214,20 @@ Common Voice 英语众包朗读；含清洗、热词、加噪版
 | [cv_en_rir_slr28_sim_hotwords@eval-20260804](../../catalog/open_audio_eval.yaml#L2166) | 27.2 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/cv_en_rir_slr28_sim_hotwords/` |
 | [common_voice_en@legacy-20260804](../../catalog/icefall_base.yaml#L263) | 1,854.0 | [参考表](https://ccnuebbmik1f.feishu.cn/wiki/CEXFwEjPoi2bIukVjk9c5FdOn12?sheet=3d4d23) | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_en/` |
 
+- `common_voice_en@ac-a1-sft-v1-20261224`：A+C 方案的 A1 联合监督训练数据。每条录音保留普通 ASR、Gemma 真实召回、等长度 donor 干扰列表、单候选真实干预和单候选 donor 干预。音频引用 retrieval-v1 的父版本，热词列表 固定写入 audio-record metadata.prompt_hotwords
+- `common_voice_en@ac-m1-stable-v1-20261226`：仅使用 train。af980-a1-r7 两轮 ae 的空提示、真实列表、等长干扰列表三组错误数均逐句一致且至少一组与空提示不同。每段录音保留三种提示和原始转写，时长按三次计
 - `common_voice_en@hf-8262c16bf297`：Common Voice 17.0 en 的非官方 HF 镜像（官方 Mozilla 仓库需要授权），只下载了 test，与 common_voice_pt@hf-8262c16bf297 同一修订
 - `common_voice_en@hotwords-v1-20261102`：common_voice_en@train-punc-v1-20261102 中被 TS 场景池（open-audio-llm 训练配方 train-data-v7set30）用作目标或干扰语音的句子，带热词标注：custom.hotwords 是这句里说到的热词，按本行文本的写法（英文按整词匹配、不分大小写，所有格算同一个词；本行文本里找不到的词去掉）；custom.hotword_labeling 记标注来源、标注时看到的文本和模型原始抽取。314807 句里 144126 句有热词，其中 137676 句复用 hw_sft@hw-20261014 的已有标注。只含标过的句子，文本与父版本相同；录音沿用父版本，不复制音频。脚本 scripts/ts_hotwords/register_hotwords.py，标注工具 scripts/ts_hotwords/label_hotwords.py
 - `common_voice_en@punc-teacher-v1-20261102`：common_voice_en@legacy-20260804 的 train 监督片段里的 Qwen3.8-27B 老师给 25000 句加的英文标点（24624 句去掉标点后与输入一致，ok=true）：custom.punctuation_teacher 记输出 text、ok 和模型看到的无标点输入 input。这批句子用来微调 Qwen3-4B 学生，抽样见 amphiondata scripts/punctuation/build_teacher_set_en.py。只含这些句子，text 与父版本相同，不是标点后的文本；录音沿用父版本，不复制音频。中间产物，供复现和比较学生，不直接用于训练。脚本 scripts/punctuation/register_punc_intermediates.py
 - `common_voice_en@punc-written-en-v1-20261102`：common_voice_en@legacy-20260804 训练集原标注加英文书面化标点并恢复大小写（规范 en-v1，amphiondata written_punctuation_en）：Qwen3.8-27B 给 10 万条加标点，蒸馏到 Qwen3-4B 学生（LoRA）跑全量，不带听音提示。只插 , . ? ! ; : 和改大小写，转小写去标点后与原标注逐词一致；模型改了词的条目退回原标注只加句号；代词 I 统一大写，首字母大写，每条以 . ? ! 结尾。文件与源 supervisions 条数、顺序相同，只换 text；导出后逐条回读核对
+- `common_voice_en@retrieval-labels-dev-v2-20261227`：AF-980 词表内热词机器补标。沿用父版本 dev 全部录音、转写、说话人和原标注。只追加两个模型均选中的词。无人工听审
+- `common_voice_en@retrieval-labels-train-v2-20261227`：AF-980 词表内热词机器补标。沿用父版本 train 全部录音、转写、说话人和原标注。只追加两个模型均选中的词。无人工听审
 - `common_voice_en@retrieval-v1-20261221`：AF-980。只取 Common Voice 英文热词版 train，保留无标注热词的句子。按说话人切分，去掉与双语原始 test 及已知评测参考重合的样本，dev 不含与 train 同句的样本。详见 docs/datasets/cv-hotword-retrieval.md
 - `common_voice_en@train-punc-v1-20261102-final-v1-20261120`：common_voice_en@train-punc-v1-20261102（交付配方 v7set34 训练用的版本）的训练文本终版，按 audio-data-contract docs/reference/training-text.md（v1） 应用全部已执行的文本修正，替代配方原来的版本和中间修正版本。起点 common_voice_en@train-punc-v1-20261102；已含修正：无（各轮修正对本数据都没有改动）。其余字段、录音清单和音频照旧，引用起点版本的产物
+- `common_voice_en@utility-adoption-v1-20261227`：AF-980 C12 英文，按训练 ID 关联父版。masks 按子集 0 至 15 排列，仅含首词的提案参与训练。相对单独首词，两轮都增错且追加词两轮都写入，参考及两轮对照均缺失时对应位置 1。最低位为首词
+- `common_voice_en@utility-jev4-v1-20261223`：AF-980 训练集上的四个候选与跨说话人替换实验，见 docs/datasets/cv-hotword-utility-jev4.md
+- `common_voice_en@utility-marginal-v1-20261226`：AF-980 训练录音四词保序子集两次回放。trials 按种子 9801、9802 和掩码 0 至 15 排列，最低位为首词。仅供训练
+- `common_voice_en@utility-marginal-v2-20261226`：AF-980 C5 英文训练干预。保留 v1 的 319 条，从已登记 train 新增 1536 位说话人各一条，按规范化句子去重。四词的 16 个保序子集在 A0 上回放两轮，按种子 9801、9802 和掩码 0 至 15 排列。仅供训练
 - `common_voice_en@utility-pilot-v1-20261221`：AF-980 英文训练标签试跑。仅保存原训练 ID、漏词、近音词及对照词的教师信号，详见 docs/datasets/cv-hotword-utility-pilot.md
 - `common_voice_en@utility-top50-v1-20261221`：AF-980 训练集 Gemma v3 前 50 词与教师效用标签，见 docs/datasets/cv-hotword-utility-top50.md
 - `commonvoice_en_clean@clean-v1-20260805`：Qwen3-ASR-1.7B + whisper-large-v3 双引擎筛选；train 需过滤 1,127 条失败记录；test 清单尚未应用筛选结果
@@ -1806,13 +1822,21 @@ Common Voice 中文众包朗读；含清洗、热词、加噪版
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
+| [common_voice_zh@ac-a1-sft-v1-20261224](../../catalog/cv_hotword_ac_a1.yaml#L1) | 7.0 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_zh/` |
+| [common_voice_zh@ac-m1-stable-v1-20261226](../../catalog/cv_hotword_ac_m1.yaml#L1) | 0.1 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_zh/` |
 | [common_voice_zh@clean-dual-qwen-moss-v1-20261009](../../catalog/zh_source_clean_20261009.yaml#L338) | 41.8 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_zh/` |
 | [common_voice_zh@hf-8262c16bf297](../../catalog/multilingual_asr_sources.yaml#L64) | 17.5 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_zh/` |
 | [common_voice_zh@icefall-20260908](../../catalog/icefall_runtime.yaml#L1697) | 76.1 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_zh/` |
 | [common_voice_zh@legacy-20260804](../../catalog/icefall_base.yaml#L1323) | 76.1 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_zh/` |
 | [common_voice_zh@punc-written-v1-20261102](../../catalog/zh_punc_written_v1_gaps.yaml#L66) | 42.6 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_zh/` |
+| [common_voice_zh@retrieval-labels-dev-v2-20261227](../../catalog/cv_hotword_labels_zh_dev.yaml#L1) | 2.7 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_zh/` |
+| [common_voice_zh@retrieval-labels-train-v2-20261227](../../catalog/cv_hotword_labels_zh_train.yaml#L1) | 39.1 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_zh/` |
 | [common_voice_zh@retrieval-v1-20261221](../../catalog/cv_hotword_retrieval.yaml#L1) | 41.8 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_zh/` |
 | [common_voice_zh@train-punc-v1-20261102-final-v4-20261127](../../catalog/text_final_v4.yaml#L978) | — | 未登记 | 没有 |
+| [common_voice_zh@utility-adoption-v1-20261227](../../catalog/cv_hotword_utility_adoption.yaml#L1) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_zh/` |
+| [common_voice_zh@utility-jev4-v1-20261223](../../catalog/cv_hotword_utility_jev4.yaml#L1) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_zh/` |
+| [common_voice_zh@utility-marginal-v1-20261226](../../catalog/cv_hotword_utility_marginal.yaml#L1) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_zh/` |
+| [common_voice_zh@utility-marginal-v2-20261226](../../catalog/cv_hotword_utility_marginal_zh_v2.yaml#L1) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_zh/` |
 | [common_voice_zh@utility-pilot-v1-20261221](../../catalog/cv_hotword_utility_pilot.yaml#L1) | — | 未登记 | 没有 |
 | [common_voice_zh@utility-top50-v1-20261221](../../catalog/cv_hotword_utility_top50.yaml#L1) | — | 未登记 | 没有 |
 | [commonvoice_zh@eval-20260804](../../catalog/open_audio_eval.yaml#L318) | 17.5 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_zh/` |
@@ -1843,11 +1867,19 @@ Common Voice 中文众包朗读；含清洗、热词、加噪版
 | [cv_zh_rir_slr28_sim_hotwords@eval-20260804](../../catalog/open_audio_eval.yaml#L2518) | 17.4 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/cv_zh_rir_slr28_sim_hotwords/` |
 | [common_voice_zh@legacy-20260804](../../catalog/icefall_base.yaml#L1323) | 43.0 | [参考表](https://ccnuebbmik1f.feishu.cn/wiki/CEXFwEjPoi2bIukVjk9c5FdOn12?sheet=3d4d23) | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/common_voice_zh/` |
 
+- `common_voice_zh@ac-a1-sft-v1-20261224`：A+C 方案的 A1 联合监督训练数据。每条录音保留普通 ASR、Gemma 真实召回、等长度 donor 干扰列表、单候选真实干预和单候选 donor 干预。音频引用 retrieval-v1 的父版本，热词列表 固定写入 audio-record metadata.prompt_hotwords
+- `common_voice_zh@ac-m1-stable-v1-20261226`：仅使用 train。af980-a1-r7 两轮 ae 的空提示、真实列表、等长干扰列表三组错误数均逐句一致且至少一组与空提示不同。每段录音保留三种提示和原始转写，时长按三次计
 - `common_voice_zh@clean-dual-qwen-moss-v1-20261009`：common_voice_zh@icefall-20260908 的 train 监督片段，经 Qwen3-ASR-1.7B 与 MOSS-Transcribe-Diarize 双引擎一致性清洗（与 2026-10-08 的 primewords、aishell3、aidatatang、magicdata、magicdata_ramc 同一流程）；逐条写入 custom.clean（pass、reason、action、engine_status、两引擎各自和互相的 CER、MOSS 说话人段），不删除记录，读取时按 require_clean_pass 过滤。音频沿用源版本，不复制。规则 consensus-v6 / wenetspeech-faithful-v5：29560 条中 pass 28448、reject 1112。少于 2 个字的 too_short 共 0 条按规则不经引擎直接 pass。restore_disfluency 改写了 1 条的 text（原文留在 custom.original_text）；无标点清单另把 192 条的标点和撇号去掉。引擎原始结果和复核清单在 evidence/。脚本 scripts/zh_source_clean/register_clean_dual.py
 - `common_voice_zh@hf-8262c16bf297`：Common Voice 17.0 zh-CN 的非官方 HF 镜像（官方 Mozilla 仓库需要授权），只下载了 test，与 common_voice_pt@hf-8262c16bf297 同一修订
 - `common_voice_zh@punc-written-v1-20261102`：common_voice_zh@legacy-20260804 训练集原标注加书面化标点，方法与 punc-written-v1-20261029 相同（amphiondata docs/written-punctuation.md：GB/T 15834、逗号从紧；Qwen3-4B 学生 punc-student-v1 以 Qwen3-ASR-1.7B 听音频得到的带标点转写作语气提示，只往原标注里插标点）。模型改动原文的条目按字对齐把标点搬回原标注；每条以 。？！ 结尾；没有汉字的条目和空标注原样保留。文件与源 supervisions 条数、顺序相同，只换 text
+- `common_voice_zh@retrieval-labels-dev-v2-20261227`：AF-980 词表内热词机器补标。沿用父版本 dev 全部录音、转写、说话人和原标注。只追加两个模型均选中的词。无人工听审
+- `common_voice_zh@retrieval-labels-train-v2-20261227`：AF-980 词表内热词机器补标。沿用父版本 train 全部录音、转写、说话人和原标注。只追加两个模型均选中的词。无人工听审
 - `common_voice_zh@retrieval-v1-20261221`：AF-980。只取 Common Voice 中文热词版 train，保留无标注热词的句子。按说话人切分，去掉与双语原始 test 及已知评测参考重合的样本，dev 不含与 train 同句的样本。详见 docs/datasets/cv-hotword-retrieval.md
 - `common_voice_zh@train-punc-v1-20261102-final-v4-20261127`：common_voice_zh@train-punc-v1-20261102 的训练文本终版 v4：在 common_voice_zh@train-punc-v1-20261102-final-v1-20261120 上补做数字写成阿拉伯数字（规则 9，zh-num-v1）984 条，value 1,029 处、date 96 处、digits 12 处、time 4 处、percent 1 处，按 audio-data-contract docs/reference/training-text.md（v4）。同一行里的场景文本跟着 target 改，热词表的词各自转换（原样出现在 target 里的不动）；其余字段、录音清单和音频照旧，引用起点版本的产物
+- `common_voice_zh@utility-adoption-v1-20261227`：AF-980 C12 中文，按训练 ID 关联父版。masks 按子集 0 至 15 排列。相对空提示，两轮都增错且新增词两轮都写入，参考及两轮对照均不含该词时对应位置 1。最低位为首词
+- `common_voice_zh@utility-jev4-v1-20261223`：AF-980 训练集上的四个候选与跨说话人替换实验，见 docs/datasets/cv-hotword-utility-jev4.md
+- `common_voice_zh@utility-marginal-v1-20261226`：AF-980 训练录音四词保序子集两次回放。trials 按种子 9801、9802 和掩码 0 至 15 排列，最低位为首词。仅供训练
+- `common_voice_zh@utility-marginal-v2-20261226`：AF-980 C9 中文训练干预。继承 v1 的 315 条，从已登记 train 按说话人轮取 3072 条，覆盖 639 人。每条保留四词的 16 个保序子集在 A0 上两轮回放的编辑计数，含持平样本。仅供训练
 - `common_voice_zh@utility-pilot-v1-20261221`：AF-980 中文训练标签试跑。仅保存原训练 ID、漏词、近音词及对照词的教师信号，详见 docs/datasets/cv-hotword-utility-pilot.md
 - `common_voice_zh@utility-top50-v1-20261221`：AF-980 训练集 Gemma v3 前 50 词与教师效用标签，见 docs/datasets/cv-hotword-utility-top50.md
 - 含派生版本（与源数据可能重叠）

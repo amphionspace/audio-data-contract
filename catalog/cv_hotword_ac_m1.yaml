@@ -1,0 +1,224 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: common_voice_zh
+  version: ac-m1-stable-v1-20261226
+  derived_from: common_voice_zh@ac-a1-sft-v1-20261224
+  languages:
+  - zh
+  tasks:
+  - asr
+  - asr_hotwords
+  artifacts:
+  - name: records
+    kind: audio-records
+    root_alias: common_voice_zh
+    relative_path: versions/ac-m1-stable-v1-20261226/records.jsonl.gz
+    expected_bytes: 3885
+    sha256: 8689214f7c9aa1a83cc5329838915c893cbbf3e7175e2922c21ff461587702ae
+    metadata:
+      record_count: 69
+  - name: audio_index
+    kind: audio-index
+    root_alias: common_voice_zh
+    relative_path: versions/ac-m1-stable-v1-20261226/audio_index.jsonl.gz
+    expected_bytes: 657
+    sha256: 7da098273c9a9bf15f802b8961680c0dba05f68a49f606534d6f9ddc589f2d42
+    metadata:
+      record_count: 23
+  - name: hard_examples
+    kind: hard-examples
+    root_alias: common_voice_zh
+    relative_path: versions/ac-m1-stable-v1-20261226/hard_examples.jsonl.gz
+    expected_bytes: 27810
+    sha256: a301fd5542a0bceb7e0535c2f12cd4b737e9afac65f68966d4ff0b7198da3d88
+    metadata:
+      record_count: 23
+  - name: mining_summary
+    kind: build-manifest
+    root_alias: common_voice_zh
+    relative_path: versions/ac-m1-stable-v1-20261226/hard_examples.jsonl.summary.json
+    expected_bytes: 1128
+    sha256: 6c2edfa101284811a04e0a8dc1f8345d17726611b9947f6f0743166745097771
+  - name: builder
+    kind: build-snapshot
+    root_alias: common_voice_zh
+    relative_path: versions/ac-m1-stable-v1-20261226/builder.tar.gz
+    expected_bytes: 347064
+    sha256: 7a384726a350800adabb7b261d2b3e468a268b6307e7a0a9076107e019066953
+  - expected_bytes: 731
+    kind: lance-record-index
+    metadata:
+      rows: 69
+      schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+      snapshot_version: 13
+    name: record_index
+    relative_path: versions/ac-m1-stable-v1-20261226/record_index/index.json
+    root_alias: common_voice_zh
+    sha256: 5d9e3302252e9c3b897b5c969cce935cf7af18e22174133d92571230eef30f72
+  splits:
+    train:
+      artifacts:
+        records:
+        - records
+        audio_index:
+        - audio_index
+        records_lance:
+        - record_index
+      task: asr_hotwords
+      statistics:
+        record_count: 69
+        duration_hours: 0.08568002604166666
+        duration_basis: sum of referenced parent supervision durations
+      provenance:
+        allowed_uses:
+        - train
+        source_keys:
+        - namespace: common_voice_zh
+          fields:
+          - audio_slots
+          pattern: common_voice_zh-CN_[0-9]+
+  provenance:
+    dataset_family: common_voice_zh
+    summary: AF-980 M1 zh 训练难例及 C1 提示三元组
+    description: 仅使用 train。af980-a1-r7 两轮 ae 的空提示、真实列表、等长干扰列表三组错误数均逐句一致且至少一组与空提示不同。每段录音保留三种提示和原始转写，时长按三次计。
+    sources:
+    - common_voice_zh@ac-a1-sft-v1-20261224
+    - common_voice_zh@retrieval-v1-20261221
+    - common_voice_zh@utility-jev4-v1-20261223
+    audio_construction: unknown
+    text_source: unknown
+    speaker_source: corpus_labels
+    listening:
+      status: unknown
+    allowed_uses:
+    - train
+    source_keys:
+    - namespace: common_voice_zh
+      fields:
+      - audio_slots
+      pattern: common_voice_zh-CN_[0-9]+
+    build:
+      repo: https://github.com/amphionspace/RAG-ASR
+      commit: 415439c19c127c0f70202b46e2e85409c19c457f
+      script: src/rag_asr/build_ac_c1.py
+      command: tar -xzf "$BUILDER" && PYTHONPATH=src:../adc-af980/src python -m rag_asr.build_ac_c1 --catalog
+        ../adc-af980/catalog --roots "$ROOTS" --language zh --evidence var/ac-a1/train/zh --output-root "$OUTPUT_ROOT"
+      seed:
+      determinism: statistical
+      origin: reconstructed
+      evidence:
+      - hard_examples.jsonl.summary.json
+      - builder.tar.gz
+      note: commit 为仓库基线。builder 含脚本增量和六份 train 的 ae 原始结果。在干净副本解包已校验的快照，ROOTS 指向 roots.json，OUTPUT_ROOT 指向空目录。按解压后的
+        JSONL 校验，gzip 时间戳会变化。
+- schema_version: dataset-catalog/2.0
+  dataset_id: common_voice_en
+  version: ac-m1-stable-v1-20261226
+  derived_from: common_voice_en@ac-a1-sft-v1-20261224
+  languages:
+  - en
+  tasks:
+  - asr
+  - asr_hotwords
+  artifacts:
+  - name: records
+    kind: audio-records
+    root_alias: common_voice_en
+    relative_path: versions/ac-m1-stable-v1-20261226/records.jsonl.gz
+    expected_bytes: 11646
+    sha256: 6f7ffb010d93151a9171560cf04495d423d7ed3e606aa1a7cb0d965e5c1f86ca
+    metadata:
+      record_count: 246
+  - name: audio_index
+    kind: audio-index
+    root_alias: common_voice_en
+    relative_path: versions/ac-m1-stable-v1-20261226/audio_index.jsonl.gz
+    expected_bytes: 1637
+    sha256: bf8d620a1a9e6b9fccc74a973f9a8ea3f16b479db89a072c9236532e90d83cd4
+    metadata:
+      record_count: 82
+  - name: hard_examples
+    kind: hard-examples
+    root_alias: common_voice_en
+    relative_path: versions/ac-m1-stable-v1-20261226/hard_examples.jsonl.gz
+    expected_bytes: 92967
+    sha256: 44f209dfe803cd32446bb53539ed420c9988d1fa7768490b4cc4973684b59f82
+    metadata:
+      record_count: 82
+  - name: mining_summary
+    kind: build-manifest
+    root_alias: common_voice_en
+    relative_path: versions/ac-m1-stable-v1-20261226/hard_examples.jsonl.summary.json
+    expected_bytes: 1132
+    sha256: d517cc18b52bf56ead65e1dcdc6481efdda664b9a55aa1bb10b604783f45c2a3
+  - name: builder
+    kind: build-snapshot
+    root_alias: common_voice_en
+    relative_path: versions/ac-m1-stable-v1-20261226/builder.tar.gz
+    expected_bytes: 297362
+    sha256: 04f74b86e0bc41cbc36c5986cec8c4c085b934973047dc952f41645fa5f6cdea
+  - expected_bytes: 733
+    kind: lance-record-index
+    metadata:
+      rows: 246
+      schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+      snapshot_version: 13
+    name: record_index
+    relative_path: versions/ac-m1-stable-v1-20261226/record_index/index.json
+    root_alias: common_voice_en
+    sha256: 86b7c74185d03666cf12de89d4327b3dee0d41ba2b352bd3848933ac503af305
+  splits:
+    train:
+      artifacts:
+        records:
+        - records
+        audio_index:
+        - audio_index
+        records_lance:
+        - record_index
+      task: asr_hotwords
+      statistics:
+        record_count: 246
+        duration_hours: 0.40814678819444444
+        duration_basis: sum of referenced parent supervision durations
+      provenance:
+        allowed_uses:
+        - train
+        source_keys:
+        - namespace: common_voice_en
+          fields:
+          - audio_slots
+          pattern: common_voice_en_[0-9]+
+  provenance:
+    dataset_family: common_voice_en
+    summary: AF-980 M1 en 训练难例及 C1 提示三元组
+    description: 仅使用 train。af980-a1-r7 两轮 ae 的空提示、真实列表、等长干扰列表三组错误数均逐句一致且至少一组与空提示不同。每段录音保留三种提示和原始转写，时长按三次计。
+    sources:
+    - common_voice_en@ac-a1-sft-v1-20261224
+    - common_voice_en@retrieval-v1-20261221
+    - common_voice_en@utility-jev4-v1-20261223
+    audio_construction: unknown
+    text_source: unknown
+    speaker_source: corpus_labels
+    listening:
+      status: unknown
+    allowed_uses:
+    - train
+    source_keys:
+    - namespace: common_voice_en
+      fields:
+      - audio_slots
+      pattern: common_voice_en_[0-9]+
+    build:
+      repo: https://github.com/amphionspace/RAG-ASR
+      commit: 415439c19c127c0f70202b46e2e85409c19c457f
+      script: src/rag_asr/build_ac_c1.py
+      command: tar -xzf "$BUILDER" && PYTHONPATH=src:../adc-af980/src python -m rag_asr.build_ac_c1 --catalog
+        ../adc-af980/catalog --roots "$ROOTS" --language en --evidence var/ac-a1/train/en --output-root "$OUTPUT_ROOT"
+      seed:
+      determinism: statistical
+      origin: reconstructed
+      evidence:
+      - hard_examples.jsonl.summary.json
+      - builder.tar.gz
+      note: commit 为仓库基线。builder 含脚本增量和六份 train 的 ae 原始结果。在干净副本解包已校验的快照，ROOTS 指向 roots.json，OUTPUT_ROOT 指向空目录。按解压后的
+        JSONL 校验，gzip 时间戳会变化。

@@ -1,0 +1,71 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: common_voice_zh
+  version: utility-adoption-v1-20261227
+  derived_from: common_voice_zh@utility-marginal-v2-20261226
+  languages: [zh]
+  tasks: [asr_hotwords]
+  artifacts:
+  - name: adoption
+    kind: hotword-adoption-labels
+    root_alias: common_voice_zh
+    relative_path: versions/utility-adoption-v1-20261227/adoption.jsonl.gz
+    expected_bytes: 18934
+    sha256: 8e01f071cbc988f9e76d366d812f61a5a29a985e6e2b482c01dbe5ff86801388
+    metadata:
+      teacher: AmphionASR-1.7B@ar-r7-confgate-20261205
+      interventions_sha256: cc8c0109b69f21c4f0e04e06d18251abaa17a542a79688c2ef303bf41da79e00
+      control: 0
+  splits:
+    train:
+      artifacts: {adoption: [adoption]}
+      statistics: {record_count: 3387, speaker_count: 639, positives_recordings: 378, repeats: 2}
+  provenance:
+    dataset_family: common_voice_zh
+    description: AF-980 C12 中文，按训练 ID 关联父版。masks 按子集 0 至 15 排列。相对空提示，两轮都增错且新增词两轮都写入，参考及两轮对照均不含该词时对应位置 1。最低位为首词。
+    sources: [common_voice_zh@utility-marginal-v1-20261226, common_voice_zh@utility-marginal-v2-20261226]
+    audio_construction: unknown
+    text_source: unknown
+    speaker_source: corpus_labels
+    listening: {status: unknown}
+    allowed_uses: [train]
+    source_keys: [{namespace: common_voice_zh, fields: [id], pattern: '[^:]+$'}]
+    build: &adoption_build
+      repo: amphion/amphioneval
+      commit: 4f2e8d1c132f348dc58278d5ce0efb4db16f4ac1
+      script: src/amphion_eval/integrations/open_audio_llm/hotword_frontier.py
+      command: ae open-audio-llm hotword-frontier --adoption-labels --supervisions utility-marginal-v2-20261226/interventions.jsonl.gz utility-marginal-v1-20261226/build.tar.gz utility-marginal-v2-20261226/build.tar.gz | gzip -n > adoption.jsonl.gz
+      seed: null
+      determinism: exact
+      note: 基于该提交及本地 AF-980 C12 扩展，在各语种 versions 下使用两份已登记 builder 的 9801、9802 完整回放，逐词表与逐项编辑数核对父版。未增加音频。
+- schema_version: dataset-catalog/2.0
+  dataset_id: common_voice_en
+  version: utility-adoption-v1-20261227
+  derived_from: common_voice_en@utility-marginal-v2-20261226
+  languages: [en]
+  tasks: [asr_hotwords]
+  artifacts:
+  - name: adoption
+    kind: hotword-adoption-labels
+    root_alias: common_voice_en
+    relative_path: versions/utility-adoption-v1-20261227/adoption.jsonl.gz
+    expected_bytes: 10882
+    sha256: eaf695bff16b555908c0719115e1e8f9887cd73cff2b6705c67e2110c56d873e
+    metadata:
+      teacher: AmphionASR-1.7B@ar-r7-confgate-20261205
+      interventions_sha256: 55667a45c80d26fa60432f5cb823397505b55d3b2552a5c6aaf38fad3751e90b
+      control: 1
+  splits:
+    train:
+      artifacts: {adoption: [adoption]}
+      statistics: {record_count: 1855, speaker_count: 1808, positives_recordings: 158, repeats: 2}
+  provenance:
+    dataset_family: common_voice_en
+    description: AF-980 C12 英文，按训练 ID 关联父版。masks 按子集 0 至 15 排列，仅含首词的提案参与训练。相对单独首词，两轮都增错且追加词两轮都写入，参考及两轮对照均缺失时对应位置 1。最低位为首词。
+    sources: [common_voice_en@utility-marginal-v1-20261226, common_voice_en@utility-marginal-v2-20261226]
+    audio_construction: unknown
+    text_source: unknown
+    speaker_source: corpus_labels
+    listening: {status: unknown}
+    allowed_uses: [train]
+    source_keys: [{namespace: common_voice_en, fields: [id], pattern: '[^:]+$'}]
+    build: *adoption_build

@@ -69,13 +69,77 @@
       "alias": "common_voice_ar",
       "synced": "2026-11-27"
     },
+    "common_voice_en@ac-a1-sft-v1-20261224": {
+      "alias": "common_voice_en",
+      "synced": "2026-12-27"
+    },
+    "common_voice_en@ac-m1-stable-v1-20261226": {
+      "alias": "common_voice_en",
+      "synced": "2026-12-27"
+    },
+    "common_voice_en@retrieval-labels-dev-v2-20261227": {
+      "alias": "common_voice_en",
+      "synced": "2026-12-27"
+    },
+    "common_voice_en@retrieval-labels-train-v2-20261227": {
+      "alias": "common_voice_en",
+      "synced": "2026-12-27"
+    },
     "common_voice_en@retrieval-v1-20261221": {
       "alias": "common_voice_en",
       "synced": "2026-12-21"
     },
+    "common_voice_en@utility-adoption-v1-20261227": {
+      "alias": "common_voice_en",
+      "synced": "2026-12-27"
+    },
+    "common_voice_en@utility-jev4-v1-20261223": {
+      "alias": "common_voice_en",
+      "synced": "2026-12-27"
+    },
+    "common_voice_en@utility-marginal-v1-20261226": {
+      "alias": "common_voice_en",
+      "synced": "2026-12-27"
+    },
+    "common_voice_en@utility-marginal-v2-20261226": {
+      "alias": "common_voice_en",
+      "synced": "2026-12-27"
+    },
+    "common_voice_zh@ac-a1-sft-v1-20261224": {
+      "alias": "common_voice_zh",
+      "synced": "2026-12-27"
+    },
+    "common_voice_zh@ac-m1-stable-v1-20261226": {
+      "alias": "common_voice_zh",
+      "synced": "2026-12-27"
+    },
+    "common_voice_zh@retrieval-labels-dev-v2-20261227": {
+      "alias": "common_voice_zh",
+      "synced": "2026-12-27"
+    },
+    "common_voice_zh@retrieval-labels-train-v2-20261227": {
+      "alias": "common_voice_zh",
+      "synced": "2026-12-27"
+    },
     "common_voice_zh@retrieval-v1-20261221": {
       "alias": "common_voice_zh",
       "synced": "2026-12-21"
+    },
+    "common_voice_zh@utility-adoption-v1-20261227": {
+      "alias": "common_voice_zh",
+      "synced": "2026-12-27"
+    },
+    "common_voice_zh@utility-jev4-v1-20261223": {
+      "alias": "common_voice_zh",
+      "synced": "2026-12-27"
+    },
+    "common_voice_zh@utility-marginal-v1-20261226": {
+      "alias": "common_voice_zh",
+      "synced": "2026-12-27"
+    },
+    "common_voice_zh@utility-marginal-v2-20261226": {
+      "alias": "common_voice_zh",
+      "synced": "2026-12-27"
     },
     "fleurs_ar@ar-eval-v1-20261127": {
       "alias": "fleurs_ar",

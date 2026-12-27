@@ -1,0 +1,45 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: common_voice_en
+  version: utility-marginal-v2-20261226
+  derived_from: common_voice_en@utility-marginal-v1-20261226
+  languages: [en]
+  tasks: [asr_hotwords]
+  artifacts:
+  - name: interventions
+    kind: hotword-utility-interventions
+    root_alias: common_voice_en
+    relative_path: versions/utility-marginal-v2-20261226/interventions.jsonl.gz
+    expected_bytes: 1615785
+    sha256: 55667a45c80d26fa60432f5cb823397505b55d3b2552a5c6aaf38fad3751e90b
+    metadata:
+      teacher: AmphionASR-1.7B@ar-r7-confgate-20261205
+      reranker_sha256: c2fba6b73e160dae179762e20007bbb87857115d01e4d5fd2a69fb01ea7ce5cc
+      record_count: 1855
+  - name: builder
+    kind: build-snapshot
+    root_alias: common_voice_en
+    relative_path: versions/utility-marginal-v2-20261226/build.tar.gz
+    expected_bytes: 15035162
+    sha256: ac0fad313b82c3188726ca7d15f83d1dfa268f35a5ae93da460cda9abbb2cf5f
+  splits:
+    train:
+      artifacts: {interventions: [interventions]}
+      statistics: {record_count: 1855, speaker_count: 1808, subsets_per_record: 16, repeats: 2, marginal_pairs: 59360}
+  provenance:
+    dataset_family: common_voice_en
+    description: AF-980 C5 英文训练干预。保留 v1 的 319 条，从已登记 train 新增 1536 位说话人各一条，按规范化句子去重。四词的 16 个保序子集在 A0 上回放两轮，按种子 9801、9802 和掩码 0 至 15 排列。仅供训练。
+    sources: [common_voice_en@retrieval-v1-20261221, common_voice_en@utility-marginal-v1-20261226]
+    audio_construction: unknown
+    text_source: unknown
+    speaker_source: corpus_labels
+    listening: {status: unknown}
+    allowed_uses: [train]
+    source_keys: [{namespace: common_voice_en, fields: [id], pattern: '[^:]+$'}]
+    build:
+      repo: amphion/amphioneval
+      commit: 4f2e8d1c132f348dc58278d5ce0efb4db16f4ac1
+      script: src/amphion_eval/legacy/vllm/driver.py
+      command: ae open-audio-llm vllm --model AmphionASR-1.7B --port "$PORT" --no-language --prompt-style qwen3_asr --backend chat --supervisions var/ac-c5/en/extra/grid-0/9801.jsonl.gz --recordings var/ac-c5/en/extra/recordings.jsonl.gz --retrieved-hotwords var/ac-c5/en/extra/grid-0/9801.map.jsonl -n 8192 --concurrency 24 --output var/ac-c5/en/extra/grid-0/9801.json
+      seed: 9801
+      determinism: statistical
+      note: 新增样本先按录音再按说话人用固定 SHA-256 排序，排除旧说话人和重复句子。冻结 Jev980，ae 检索与审计。三个分片按录音序号模 3 分配，第二轮改用 9802，关闭 MTP 与置信门。构建快照含分片、映射、两轮 ae 结果和合并代码，v1 部分从登记版本直接继承。
