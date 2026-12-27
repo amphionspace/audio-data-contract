@@ -139,26 +139,149 @@
   - asr
   derived_from: gigaspeech@train-punc-v1-20261102-final-v1-20261120
   artifacts:
-  - name: preparation_state
-    kind: dataset-state
+  - name: recordings
+    kind: lhotse-recordings
+    relative_path: datasets/gigaspeech/versions/asr-qc-scale-v1-20261226/ordinary-en-01/manifests/recordings.jsonl.gz
     root_alias: aidc_data
-    relative_path: datasets/gigaspeech/versions/asr-qc-scale-v1-20261226/state.json
-  splits: {}
+    expected_bytes: 354896
+    sha256: e1bbd22bbe870f79e26f1c5aa59ad5a0efa8b6c707a5aea0d05b0c49922f7c38
+    metadata:
+      record_count: 17447
+  - name: supervisions
+    kind: lhotse-supervisions
+    relative_path: datasets/gigaspeech/versions/asr-qc-scale-v1-20261226/ordinary-en-01/manifests/supervisions.jsonl.gz
+    root_alias: aidc_data
+    expected_bytes: 27120180
+    sha256: b8a031346be083822563b63a5560399473d4843b46459d7b42c34ff0fd1bbbc0
+    metadata:
+      record_count: 477422
+      pass_count: 477422
+  - name: record_index
+    kind: lance-record-index
+    root_alias: aidc_data
+    relative_path: datasets/gigaspeech/versions/asr-qc-scale-v1-20261226/ordinary-en-01/record_index/index.json
+    expected_bytes: 750
+    sha256: ad9787077a0f5e88dc566954d11c04f357446d0bb9d7cd664856a72e1c0258e5
+    metadata:
+      snapshot_version: 13
+      rows: 477422
+      schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  - name: selection
+    kind: build-parameters
+    root_alias: aidc_data
+    relative_path: datasets/gigaspeech/versions/asr-qc-scale-v1-20261226/ordinary-en-01/selection.json
+    expected_bytes: 3921
+    sha256: d838a5b56d534a0c0683c6dfcee7bdddce93f0427df3ad451a3f7f6f644323db
+  - name: decisions_01
+    kind: selection-decisions
+    root_alias: aidc_data
+    relative_path: datasets/gigaspeech/versions/asr-qc-scale-v1-20261226/ordinary-en-01/gigaspeech-review05.jsonl.gz
+    expected_bytes: 3579297
+    sha256: f87007ffbd82d58bac66d328a21e50b0062aca434b23d8558cd6a6b14ae2f514
+  - name: decisions_02
+    kind: selection-decisions
+    root_alias: aidc_data
+    relative_path: datasets/gigaspeech/versions/asr-qc-scale-v1-20261226/ordinary-en-01/gigaspeech-review06.jsonl.gz
+    expected_bytes: 4673028
+    sha256: 01c8c5d831dcd36a3ddb109de4134a5c3514d15c63b6359164f46e052017c965
+  - name: decisions_03
+    kind: selection-decisions
+    root_alias: aidc_data
+    relative_path: datasets/gigaspeech/versions/asr-qc-scale-v1-20261226/ordinary-en-01/gigaspeech-review07.jsonl.gz
+    expected_bytes: 4019257
+    sha256: 1df6e6d92561a7e65387efe06c45c4d4d8027d4cf1a44b098c3cd62da0ac36f0
+  - name: decisions_04
+    kind: selection-decisions
+    root_alias: aidc_data
+    relative_path: datasets/gigaspeech/versions/asr-qc-scale-v1-20261226/ordinary-en-01/gigaspeech-review08.jsonl.gz
+    expected_bytes: 9566335
+    sha256: 030d05f28e5195749af1a39c6cc410f8860309555c9ac41e67033320e733af29
+  - name: decisions_05
+    kind: selection-decisions
+    root_alias: aidc_data
+    relative_path: datasets/gigaspeech/versions/asr-qc-scale-v1-20261226/ordinary-en-01/gigaspeech-review09.jsonl.gz
+    expected_bytes: 3825379
+    sha256: ede41b48df9964cf66d9a77ac4e6437256cc7f0ac3b5951b9a7253e72d3d532c
+  - name: decisions_06
+    kind: selection-decisions
+    root_alias: aidc_data
+    relative_path: datasets/gigaspeech/versions/asr-qc-scale-v1-20261226/ordinary-en-01/gigaspeech-review10.jsonl.gz
+    expected_bytes: 3542906
+    sha256: cfc4df80c269d821b4fa40fe39f83dfcc4b168198f190147c4db345998f82542
+  - name: decisions_07
+    kind: selection-decisions
+    root_alias: aidc_data
+    relative_path: datasets/gigaspeech/versions/asr-qc-scale-v1-20261226/ordinary-en-01/gigaspeech-review11.jsonl.gz
+    expected_bytes: 6041277
+    sha256: f8b7e463f5bc661421712d9ec42b2194ce2a57cf09c86c8383cedac5ef5ca457
+  - name: decisions_08
+    kind: selection-decisions
+    root_alias: aidc_data
+    relative_path: datasets/gigaspeech/versions/asr-qc-scale-v1-20261226/ordinary-en-01/gigaspeech-review12.jsonl.gz
+    expected_bytes: 2235440
+    sha256: afb9471e3b2e1cc5f9ad93664f78f41613a4b6947b1514eb49c736ef16f348c7
+  - name: decisions_09
+    kind: selection-decisions
+    root_alias: aidc_data
+    relative_path: datasets/gigaspeech/versions/asr-qc-scale-v1-20261226/ordinary-en-01/gigaspeech-review13.jsonl.gz
+    expected_bytes: 3903759
+    sha256: a52652a52691a22cbe04088d8d3fd741c2223b8b5158801841e234ed83e2e707
+  - name: decisions_10
+    kind: selection-decisions
+    root_alias: aidc_data
+    relative_path: datasets/gigaspeech/versions/asr-qc-scale-v1-20261226/ordinary-en-01/gigaspeech-review14.jsonl.gz
+    expected_bytes: 6805571
+    sha256: 6bcc2bc2c4fc4901c98cf1f8f9afde9e27058ca72547c7ed1ca07073806a7ff7
+  - name: decisions_11
+    kind: selection-decisions
+    root_alias: aidc_data
+    relative_path: datasets/gigaspeech/versions/asr-qc-scale-v1-20261226/ordinary-en-01/gigaspeech-review15.jsonl.gz
+    expected_bytes: 1310432
+    sha256: 32fd507122309d8f44ae987d8b22297395f3a97ab7e5dccba452bdfa56a4a279
+  splits:
+    train:
+      artifacts:
+        recordings:
+        - recordings
+        supervisions:
+        - supervisions
+        records_lance:
+        - record_index
+      statistics:
+        records: 477422
+        duration_hours: 664.9429041666667
+        duration_basis: sum of selected 16 kHz supervision frames / 57600000
   provenance:
-    preparation_status: building
+    preparation_status: prepared
     owner: data-eval-qc
     run_dir: datasets/gigaspeech/versions/asr-qc-scale-v1-20261226
     sources:
     - gigaspeech@train-punc-v1-20261102-final-v1-20261120
     - gigaspeech@legacy-20260804
-    method: 按原录分片，继承 XL 与派生排除，核切点、原文和无提示转写。
+    method: 父表 8282988 条，首批保留 477422 条。无提示转写报告英语，有实读波形摘要，原文和转写经 NFKC、大小写及标点规范化后逐词相同。数字另核。排除解码溢出关联及重复波形。另与原录及跨库关联复核后的清单取交集。
     audio_construction: unknown
     text_source: unknown
-    speaker_source: unknown
+    speaker_source: none
     listening:
       status: none
     allowed_uses:
-    - internal_diagnosis
+    - train
+    build:
+      repo: amphiondata
+      commit: 8649640b91ba66ba423b91c99fb6af411848616e
+      script: src/amphiondata/cleaning/english_asr.py
+      command: python -m amphiondata.cleaning.english_asr "$AIDC_DATA/datasets/gigaspeech/versions/asr-qc-scale-v1-20261226/ordinary-en-01/selection.json" --roots roots.json --output new-manifests
+      seed: null
+      determinism: exact
+      params_file:
+        path: datasets/gigaspeech/versions/asr-qc-scale-v1-20261226/ordinary-en-01/selection.json
+        sha256: d838a5b56d534a0c0683c6dfcee7bdddce93f0427df3ad451a3f7f6f644323db
+      note: AIDC_DATA 取 roots.json 的 aidc_data。固定选取分片、父表行位、原文摘要、声道和切点。复建两份清单并校验字节摘要。索引用 ADC build-record-index 另建。
+    license:
+    - not stated in parent catalog; existing parent terms apply
+    description: 普通英语 ASR 训练子集。使用原录、原切点和父版带标点文本，只替换父版对应记录，禁止交叠采样。
+    isolation: 继承同句、现用训练与历史范围排除。复核 24691 个编号及 4341 个来源组，入选零命中。两库入选 WAV 摘要无交集。check_text.py 对照 15 个开放英语划分 100494 条参考，同句零命中。
+    limitations: 仅限父版现有内部训练用途。未做人听逐词核验，未覆盖的评测范围和跨库人员关系未知。未选样本保留复核。不能据此训练指定人、缺席、空答或翻译。
 - schema_version: dataset-catalog/2.0
   dataset_id: mls
   version: asr-qc-scale-v1-20261226
@@ -168,26 +291,245 @@
   - asr
   derived_from: mls@punc-written-en-v1-20261109
   artifacts:
-  - name: preparation_state
-    kind: dataset-state
+  - name: recordings
+    kind: lhotse-recordings
+    relative_path: datasets/mls/versions/asr-qc-scale-v1-20261226/ordinary-en-01/manifests/recordings.jsonl.gz
     root_alias: aidc_data
-    relative_path: datasets/mls/versions/asr-qc-scale-v1-20261226/state.json
-  splits: {}
+    expected_bytes: 58294448
+    sha256: 295db848f589ca12597b4e3b66014b5cae61419acd83680f37d5b070fbb09b8a
+    metadata:
+      record_count: 3509634
+  - name: supervisions
+    kind: lhotse-supervisions
+    relative_path: datasets/mls/versions/asr-qc-scale-v1-20261226/ordinary-en-01/manifests/supervisions.jsonl.gz
+    root_alias: aidc_data
+    expected_bytes: 387229675
+    sha256: 7c83eb56e4d96970e359008297b7f420068b8050a02fb839149db4762ae8ec25
+    metadata:
+      record_count: 3509634
+      pass_count: 3509634
+  - name: record_index
+    kind: lance-record-index
+    root_alias: aidc_data
+    relative_path: datasets/mls/versions/asr-qc-scale-v1-20261226/ordinary-en-01/record_index_parallel/index.json
+    expected_bytes: 745
+    sha256: 44ae2c3e7d1fe69ebf3f9585ce4635e07f74ca5dd0ba282e11129f2d7f15813a
+    metadata:
+      snapshot_version: 13
+      rows: 3509634
+      schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  - name: selection
+    kind: build-parameters
+    root_alias: aidc_data
+    relative_path: datasets/mls/versions/asr-qc-scale-v1-20261226/ordinary-en-01/selection.json
+    expected_bytes: 7597
+    sha256: 0691294f93d9939694b32aa79322d7d27a08a8b834e13ed72a2e94674d8d537f
+  - name: decisions_01
+    kind: selection-decisions
+    root_alias: aidc_data
+    relative_path: datasets/mls/versions/asr-qc-scale-v1-20261226/ordinary-en-01/mls-review03.jsonl.gz
+    expected_bytes: 6169904
+    sha256: 29e3a268760fbb5c7d065bedb692eb90868e43f9b4a30bcd06ecac3b4474cfab
+  - name: decisions_02
+    kind: selection-decisions
+    root_alias: aidc_data
+    relative_path: datasets/mls/versions/asr-qc-scale-v1-20261226/ordinary-en-01/mls-review04.jsonl.gz
+    expected_bytes: 10444980
+    sha256: cd014fbbecc81561f811dad659b3fa01679f029d50326b06512a7b26e4a7a4ef
+  - name: decisions_03
+    kind: selection-decisions
+    root_alias: aidc_data
+    relative_path: datasets/mls/versions/asr-qc-scale-v1-20261226/ordinary-en-01/mls-review05.jsonl.gz
+    expected_bytes: 4253253
+    sha256: 53e7e14649675c663004003ae948f2e05d47f4a3bb74b590a9ffbf22f5c848a2
+  - name: decisions_04
+    kind: selection-decisions
+    root_alias: aidc_data
+    relative_path: datasets/mls/versions/asr-qc-scale-v1-20261226/ordinary-en-01/mls-review06.jsonl.gz
+    expected_bytes: 9072896
+    sha256: 0383891f054538b3d2ef675dbac0e2061881c8c38d7e4f860535670517705686
+  - name: decisions_05
+    kind: selection-decisions
+    root_alias: aidc_data
+    relative_path: datasets/mls/versions/asr-qc-scale-v1-20261226/ordinary-en-01/mls-review07.jsonl.gz
+    expected_bytes: 7375232
+    sha256: 00f25780d08a08664e9600413fe73d15e52127f2ab3d13675a79c864638d5c3b
+  - name: decisions_06
+    kind: selection-decisions
+    root_alias: aidc_data
+    relative_path: datasets/mls/versions/asr-qc-scale-v1-20261226/ordinary-en-01/mls-review08.jsonl.gz
+    expected_bytes: 8955752
+    sha256: 37854789a95415192db33decc0f402ff656ccc895995b170d63ec8371000a6d6
+  - name: decisions_07
+    kind: selection-decisions
+    root_alias: aidc_data
+    relative_path: datasets/mls/versions/asr-qc-scale-v1-20261226/ordinary-en-01/mls-review09.jsonl.gz
+    expected_bytes: 12707045
+    sha256: 99229368506afd739f1928ad2f950e2da5bcdd34c52c1cd3eb571d1b6a25c198
+  - name: decisions_08
+    kind: selection-decisions
+    root_alias: aidc_data
+    relative_path: datasets/mls/versions/asr-qc-scale-v1-20261226/ordinary-en-01/mls-review10.jsonl.gz
+    expected_bytes: 7996810
+    sha256: 698782ea9d2bdb414c5e85737a2065b0183ca01b7b55e0c13b5643b0728455de
+  - name: decisions_09
+    kind: selection-decisions
+    root_alias: aidc_data
+    relative_path: datasets/mls/versions/asr-qc-scale-v1-20261226/ordinary-en-01/mls-review11.jsonl.gz
+    expected_bytes: 5487639
+    sha256: 64d2040eeffb0c4aa03df70de2900ebdc2ebb33ad0a37b1fdc53ac6779f396da
+  - name: decisions_10
+    kind: selection-decisions
+    root_alias: aidc_data
+    relative_path: datasets/mls/versions/asr-qc-scale-v1-20261226/ordinary-en-01/mls-review12.jsonl.gz
+    expected_bytes: 7859479
+    sha256: 7186025008f6481d957f4fbfd37b9a262af680cb1a5e197fb4f901e3fbff94ce
+  - name: decisions_11
+    kind: selection-decisions
+    root_alias: aidc_data
+    relative_path: datasets/mls/versions/asr-qc-scale-v1-20261226/ordinary-en-01/mls-review13.jsonl.gz
+    expected_bytes: 6535077
+    sha256: 13042103e8b900a543e715bcb8324497220326b6aa6df038e62f4d54215296ce
+  - name: decisions_12
+    kind: selection-decisions
+    root_alias: aidc_data
+    relative_path: datasets/mls/versions/asr-qc-scale-v1-20261226/ordinary-en-01/mls-review14.jsonl.gz
+    expected_bytes: 6764323
+    sha256: 73ac92a6eb9d187478be196ca3e51fafc08b81dc279884b500bd20bfd5853a9f
+  - name: decisions_13
+    kind: selection-decisions
+    root_alias: aidc_data
+    relative_path: datasets/mls/versions/asr-qc-scale-v1-20261226/ordinary-en-01/mls-review15.jsonl.gz
+    expected_bytes: 6470321
+    sha256: c604fa93970b5d25727a1d6e1b57469f66be7d2ad41c4b21578d18d35c91b146
+  - name: decisions_14
+    kind: selection-decisions
+    root_alias: aidc_data
+    relative_path: datasets/mls/versions/asr-qc-scale-v1-20261226/ordinary-en-01/mls-review16.jsonl.gz
+    expected_bytes: 6341401
+    sha256: 630cdf48fc3a00a3e9f5a13d3502968b288a49b820c0fa002ff91bae0597f3ff
+  - name: decisions_15
+    kind: selection-decisions
+    root_alias: aidc_data
+    relative_path: datasets/mls/versions/asr-qc-scale-v1-20261226/ordinary-en-01/mls-review17.jsonl.gz
+    expected_bytes: 19703246
+    sha256: 59af410d9c740c956901c8d8c9a839d8067c8d067dcea06d0c6efa082ac8ced0
+  - name: decisions_16
+    kind: selection-decisions
+    root_alias: aidc_data
+    relative_path: datasets/mls/versions/asr-qc-scale-v1-20261226/ordinary-en-01/mls-review18.jsonl.gz
+    expected_bytes: 17375317
+    sha256: dae1e866302ffbdf6dd26f831c7dfd3c52a3522e5bbae32d8da650255cd4c9b2
+  - name: decisions_17
+    kind: selection-decisions
+    root_alias: aidc_data
+    relative_path: datasets/mls/versions/asr-qc-scale-v1-20261226/ordinary-en-01/mls-review19.jsonl.gz
+    expected_bytes: 20500609
+    sha256: 90a464332541fd8ef610b66db5ae4cd6319b0a4d084f4536525f5063fe763f7d
+  - name: decisions_18
+    kind: selection-decisions
+    root_alias: aidc_data
+    relative_path: datasets/mls/versions/asr-qc-scale-v1-20261226/ordinary-en-01/mls-review20.jsonl.gz
+    expected_bytes: 18746325
+    sha256: 3b9031ec2bf7f2adca79605ee37172f0d26516dba8afe12349119a8e9d178115
+  - name: decisions_19
+    kind: selection-decisions
+    root_alias: aidc_data
+    relative_path: datasets/mls/versions/asr-qc-scale-v1-20261226/ordinary-en-01/mls-review21.jsonl.gz
+    expected_bytes: 16403560
+    sha256: 9f4c7426d0cb0f76235749d4c13e1d9f718eee2ccd508559690c88ba1442202b
+  - name: decisions_20
+    kind: selection-decisions
+    root_alias: aidc_data
+    relative_path: datasets/mls/versions/asr-qc-scale-v1-20261226/ordinary-en-01/mls-review22.jsonl.gz
+    expected_bytes: 19980289
+    sha256: 6bc61f1a05a148721438b57d9beaeca7c314a5cbc7c6645344ae7b1330f725de
+  - name: decisions_21
+    kind: selection-decisions
+    root_alias: aidc_data
+    relative_path: datasets/mls/versions/asr-qc-scale-v1-20261226/ordinary-en-01/mls-review23.jsonl.gz
+    expected_bytes: 19490933
+    sha256: 42a3e9caccaa7c487dd46dae1f390cd61c6bf11ca405088e36c8ccb8402acaa3
+  - name: decisions_22
+    kind: selection-decisions
+    root_alias: aidc_data
+    relative_path: datasets/mls/versions/asr-qc-scale-v1-20261226/ordinary-en-01/mls-review24.jsonl.gz
+    expected_bytes: 19594977
+    sha256: 2da92413a5d8129f24ce9e9a82efd4ae516479fd692259bd659c5358921914bc
+  - name: decisions_23
+    kind: selection-decisions
+    root_alias: aidc_data
+    relative_path: datasets/mls/versions/asr-qc-scale-v1-20261226/ordinary-en-01/mls-review25.jsonl.gz
+    expected_bytes: 20605173
+    sha256: 37f31b7f27066c723d8c4066c286e6d6a0fa47a477273567d0a7d8a3757602f2
+  - name: decisions_24
+    kind: selection-decisions
+    root_alias: aidc_data
+    relative_path: datasets/mls/versions/asr-qc-scale-v1-20261226/ordinary-en-01/mls-review26.jsonl.gz
+    expected_bytes: 18170498
+    sha256: 755f8b0277b9ccd09b587570f008396fe0d706f01d2bab95a9061a345567b876
+  - name: decisions_25
+    kind: selection-decisions
+    root_alias: aidc_data
+    relative_path: datasets/mls/versions/asr-qc-scale-v1-20261226/ordinary-en-01/mls-review27.jsonl.gz
+    expected_bytes: 18535643
+    sha256: f228116387ad9c92d979edf3800eec0f987d331e599ba5494e7af6bc217eafb6
+  - name: decisions_26
+    kind: selection-decisions
+    root_alias: aidc_data
+    relative_path: datasets/mls/versions/asr-qc-scale-v1-20261226/ordinary-en-01/mls-review28.jsonl.gz
+    expected_bytes: 19371281
+    sha256: 706b30c2380d744d907acbc56382f057e805b7883cca95056f9cd3e084e3faef
+  - name: decisions_27
+    kind: selection-decisions
+    root_alias: aidc_data
+    relative_path: datasets/mls/versions/asr-qc-scale-v1-20261226/ordinary-en-01/mls-review29.jsonl.gz
+    expected_bytes: 17790653
+    sha256: 8b2385d11dabcbdfd74185b43b6b8394b4130de6381e5bd651e2e9e577d481a8
+  splits:
+    train:
+      artifacts:
+        recordings:
+        - recordings
+        supervisions:
+        - supervisions
+        records_lance:
+        - record_index
+      statistics:
+        records: 3509634
+        duration_hours: 14185.483317135417
+        duration_basis: sum of selected 16 kHz supervision frames / 57600000
   provenance:
-    preparation_status: building
+    preparation_status: prepared
     owner: data-eval-qc
     run_dir: datasets/mls/versions/asr-qc-scale-v1-20261226
     sources:
     - mls@punc-written-en-v1-20261109
     - mls@legacy-20260804
-    method: 按原录分片，继承排除，核原稿、标点改写、音文与跨库重复。
+    method: 父表 10808037 条，首批保留 3509634 条。无提示转写报告英语，有实读波形摘要，原文和转写经 NFKC、大小写及标点规范化后逐词相同。数字另核。排除解码溢出关联及重复波形。另排除已知波形重合章、解码失败章，跨库多句关联章暂缓。
     audio_construction: unknown
     text_source: unknown
-    speaker_source: unknown
+    speaker_source: none
     listening:
       status: none
     allowed_uses:
-    - internal_diagnosis
+    - train
+    build:
+      repo: amphiondata
+      commit: 8649640b91ba66ba423b91c99fb6af411848616e
+      script: src/amphiondata/cleaning/english_asr.py
+      command: python -m amphiondata.cleaning.english_asr "$AIDC_DATA/datasets/mls/versions/asr-qc-scale-v1-20261226/ordinary-en-01/selection.json" --roots roots.json --output new-manifests
+      seed: null
+      determinism: exact
+      params_file:
+        path: datasets/mls/versions/asr-qc-scale-v1-20261226/ordinary-en-01/selection.json
+        sha256: 0691294f93d9939694b32aa79322d7d27a08a8b834e13ed72a2e94674d8d537f
+      note: AIDC_DATA 取 roots.json 的 aidc_data。固定选取分片、父表行位、原文摘要、声道和切点。复建两份清单并校验字节摘要。索引用 ADC build-record-index 另建。
+    license:
+    - not stated in parent catalog; existing parent terms apply
+    description: 普通英语 ASR 训练子集。使用原录、原切点和父版带标点文本，只替换父版对应记录，禁止交叠采样。
+    isolation: 继承同句、现用训练与历史范围排除。复核 13342 个编号及 2260 个来源组，入选零命中。两库入选 WAV 摘要无交集。check_text.py 对照 15 个开放英语划分 100494 条参考，同句零命中。
+    limitations: 仅限父版现有内部训练用途。未做人听逐词核验，未覆盖的评测范围和跨库人员关系未知。未选样本保留复核。不能据此训练指定人、缺席、空答或翻译。
 - schema_version: dataset-catalog/2.0
   dataset_id: emilia2
   version: asr-qc-scale-v1-20261226
