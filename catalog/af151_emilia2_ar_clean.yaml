@@ -1,0 +1,24 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: emilia2
+  version: ar-asr-clean-v1-20261227
+  languages: [ar]
+  tasks: [asr]
+  derived_from: emilia2@ar-train-v1-20261128
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/emilia2/versions/ar-asr-clean-v1-20261227/state.json
+  splits: {}
+  provenance:
+    preparation_status: building
+    owner: mingdong
+    run_dir: af151-scale-20261226/ar-parent01
+    description: 普通阿语转写清洗在建。仅登记进度，候选已在独立目录试读，尚未开放训练。数量与待核项见状态文件。
+    sources: [emilia2@ar-train-v1-20261128]
+    method: 按原切点核语种、无提示转写与旧转写，保留原文；按原录回查历史排除，核跨库同句、误拒和读取结果。不继承热词、指定人或空答用途。
+    audio_construction: real_recording
+    text_source: machine
+    speaker_source: unknown
+    listening: {status: none}
+    allowed_uses: [internal_diagnosis]
