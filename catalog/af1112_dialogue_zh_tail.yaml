@@ -1,0 +1,26 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: emilia2
+  version: dialogue-asr-v3-20261228
+  languages: [zh]
+  tasks: [asr]
+  derived_from: emilia2@extracted-enzh-flac16k-20261012
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/emilia2/versions/dialogue-asr-v3-20261228/state.json
+  splits: {}
+  provenance:
+    preparation_status: building
+    owner: data-eval-qc
+    run_dir: af151-scale-20261226/dialogue-next02
+    sources:
+    - emilia2@extracted-enzh-flac16k-20261012
+    - emilia2_zh_dialogue_diarize@moss-transcribe-diarize-0.9B-pro4plus-sim06
+    description: 中文对话普通识别第三批，核对上一批未处理的独说轮次与仅因同录其他句关联而暂缓的记录。
+    method: 按原录、切点和实际波形去重，继承父版排除，核对训练来源、回放与留出范围。复用已有的转写回执，新增轮次按原切点核对并验证训练读取。
+    audio_construction: unknown
+    text_source: unknown
+    speaker_source: none
+    listening: {status: none}
+    allowed_uses: [internal_diagnosis]
