@@ -1,0 +1,24 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: emilia2
+  version: ar-asr-short-v1-20261228
+  languages: [ar]
+  tasks: [asr]
+  derived_from: emilia2@ar-train-v1-20261128
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/emilia2/versions/ar-asr-short-v1-20261228/state.json
+  splits: {}
+  provenance:
+    preparation_status: building
+    owner: data-eval-qc
+    run_dir: af151-scale-20261226/ar-short-read01
+    sources: [emilia2@ar-train-v1-20261128]
+    description: 阿语普通识别增量，单列 2 秒至不足 3 秒的父版切片，保留原文与原切点。
+    method: 核对语种、无提示转写和已有机器稿，继承校准与父版排除，核同源录音、重叠与实际训练读取。短句有分歧时待复核。
+    audio_construction: unknown
+    text_source: unknown
+    speaker_source: none
+    listening: {status: none}
+    allowed_uses: [internal_diagnosis]
