@@ -1,48 +1,184 @@
-- schema_version: dataset-catalog/2.0
-  dataset_id: masc
-  version: ar-asr-clean-v1-20261227
-  languages: [ar]
-  tasks: [asr]
-  derived_from: masc@ar-train-verbatim-20261214
-  artifacts:
-  - name: preparation_state
-    kind: dataset-state
-    root_alias: aidc_data
-    relative_path: datasets/masc/versions/ar-asr-clean-v1-20261227/state.json
-  splits: {}
-  provenance:
-    preparation_status: building
-    owner: mingdong
-    run_dir: af151-scale-20261226/ar-emilia-text01/eligible01
-    sources: [masc@ar-train-verbatim-20261214]
-    description: 普通阿语转写原文子集在建，核验进度见状态文件。
-    method: 同切点对照字幕、语种与既有转写，按原视频排除诊断同源，保留父版排除并核对波形与训练读取。
-    audio_construction: real_recording
-    text_source: unknown
-    speaker_source: none
-    listening: {status: none}
-    allowed_uses: [internal_diagnosis]
-- schema_version: dataset-catalog/2.0
-  dataset_id: yodas_ar
-  version: ar-asr-clean-v1-20261227
-  languages: [ar]
-  tasks: [asr]
-  derived_from: yodas_ar@ar-train-verbatim-20261214
-  artifacts:
-  - name: preparation_state
-    kind: dataset-state
-    root_alias: aidc_data
-    relative_path: datasets/yodas_ar/versions/ar-asr-clean-v1-20261227/state.json
-  splits: {}
-  provenance:
-    preparation_status: building
-    owner: mingdong
-    run_dir: af151-scale-20261226/ar-emilia-text01/eligible01
-    sources: [yodas_ar@ar-train-verbatim-20261214]
-    description: 普通阿语转写原文子集在建，核验进度见状态文件。
-    method: 同切点对照字幕、语种与既有转写，按原视频排除诊断同源，保留父版排除并核对波形与训练读取。
-    audio_construction: real_recording
-    text_source: unknown
-    speaker_source: none
-    listening: {status: none}
-    allowed_uses: [internal_diagnosis]
+  - schema_version: dataset-catalog/2.0
+    dataset_id: masc
+    version: ar-asr-clean-v1-20261227
+    languages:
+      - ar
+    tasks:
+      - asr
+    derived_from: masc@ar-train-verbatim-20261214
+    artifacts:
+      - name: selection
+        kind: build-parameters
+        root_alias: aidc_data
+        relative_path: datasets/masc/versions/ar-asr-clean-v1-20261227/artifacts-01/selection.json
+        expected_bytes: 45412
+        sha256: 766f18f9e312904acda430fb9c7869606921fd8b2261f075f5b0f6e013f3e0eb
+      - name: decisions
+        kind: selection-decisions
+        root_alias: aidc_data
+        relative_path: datasets/masc/versions/ar-asr-clean-v1-20261227/artifacts-01/decisions.jsonl.gz
+        expected_bytes: 4563921
+        sha256: b8948f0adc16a500f4429139a9ad7a17060c69d0f1705dab13dcee4faf8d7cbe
+        metadata:
+          rows: 448876
+      - name: recordings
+        kind: lhotse-recordings
+        root_alias: aidc_data
+        relative_path: datasets/masc/versions/ar-asr-clean-v1-20261227/artifacts-01/manifests/recordings.jsonl.gz
+        expected_bytes: 124294
+        sha256: 11538ba71cfd875a76fc289439642cb7cbdbfb7fb24e83f75dbbb2534726566b
+        metadata:
+          record_count: 7100
+      - name: supervisions
+        kind: lhotse-supervisions
+        root_alias: aidc_data
+        relative_path: datasets/masc/versions/ar-asr-clean-v1-20261227/artifacts-01/manifests/supervisions.jsonl.gz
+        expected_bytes: 286957
+        sha256: e6da565e326d4014a85326c8e410f304b6b2725256ead0d3a9ff540f14a4f081
+        metadata:
+          record_count: 7100
+      - name: record_index
+        kind: lance-record-index
+        root_alias: aidc_data
+        relative_path: datasets/masc/versions/ar-asr-clean-v1-20261227/artifacts-01/record_index/index.json
+        expected_bytes: 740
+        sha256: 2947ccb0743be6d3b938b3b01938cd8a32e69deb99982ad519a44193ba98cf19
+        metadata:
+          snapshot_version: 13
+          rows: 7100
+          schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+    splits:
+      train:
+        artifacts:
+          recordings:
+            - recordings
+          supervisions:
+            - supervisions
+          records_lance:
+            - record_index
+        statistics:
+          records: 7100
+          duration_hours: 6.741004131944444
+          duration_basis: sum of selected 16 kHz recording frames / 57600000
+    provenance:
+      preparation_status: prepared
+      owner: mingdong
+      run_dir: af151-scale-20261226/ar-emilia-text01/eligible01
+      sources:
+        - masc@ar-train-verbatim-20261214
+      description: 普通阿语转写。沿用父版原文、原音和切点，去掉人号与热词。按相同切片替代父版，避免重复采样。
+      method: 从现行父版 448876 条中保留 7100 条。核对旧版同切点、归一化文字一致、至少四词纯阿语、语种信号及两路转写一致。逐条核对音频摘要，按原视频隔离旧诊断来源。暂缓记录另记原因。
+      audio_construction: real_recording
+      text_source: unknown
+      speaker_source: none
+      listening:
+        status: none
+      allowed_uses:
+        - train
+      build:
+        repo: amphiondata
+        commit: 90cb2f3821bb36c5321b57571dbf01c172be939f
+        script: src/amphiondata/cleaning/arabic_captions.py
+        command: python -m amphiondata.cleaning.arabic_captions "$AIDC_DATA/datasets/masc/versions/ar-asr-clean-v1-20261227/artifacts-01/selection.json" --roots roots.json --output new-manifests
+        seed:
+        determinism: exact
+        params_file:
+          path: datasets/masc/versions/ar-asr-clean-v1-20261227/artifacts-01/selection.json
+          sha256: 766f18f9e312904acda430fb9c7869606921fd8b2261f075f5b0f6e013f3e0eb
+        note: AIDC_DATA 取 roots.json 的 aidc_data。固定逐行选择记录和父版，按摘要复建两表。索引用 ADC build-record-index 生成。
+      license:
+        - CC-BY-4.0
+      isolation: 继承 4 份父版排除表及历史隔离，排除 607 个旧诊断视频。复查登记原录键。最终子版与 37 个开放划分的 189696 条参考同句命中为零。训练读取器逐条解码并核实原文、长度和波形。
+      limitations: 未做人听逐词核验，未开放范围未知。不能据此推断指定人、缺席、空答、翻译或热词正确。不得叠加父版或历史热词派生中同一切片。
+  - schema_version: dataset-catalog/2.0
+    dataset_id: yodas_ar
+    version: ar-asr-clean-v1-20261227
+    languages:
+      - ar
+    tasks:
+      - asr
+    derived_from: yodas_ar@ar-train-verbatim-20261214
+    artifacts:
+      - name: selection
+        kind: build-parameters
+        root_alias: aidc_data
+        relative_path: datasets/yodas_ar/versions/ar-asr-clean-v1-20261227/artifacts-01/selection.json
+        expected_bytes: 45329
+        sha256: 1f770552e5960dd50be7c067599d3b98cde653a4e76964b9b0d07a1ce12157bf
+      - name: decisions
+        kind: selection-decisions
+        root_alias: aidc_data
+        relative_path: datasets/yodas_ar/versions/ar-asr-clean-v1-20261227/artifacts-01/decisions.jsonl.gz
+        expected_bytes: 572912
+        sha256: cd7e7765d57d2f39633da29d094ecd63727f7f42e66c0791add14176a8348697
+        metadata:
+          rows: 26983
+      - name: recordings
+        kind: lhotse-recordings
+        root_alias: aidc_data
+        relative_path: datasets/yodas_ar/versions/ar-asr-clean-v1-20261227/artifacts-01/manifests/recordings.jsonl.gz
+        expected_bytes: 30742
+        sha256: 33f59f1b7adc8bc1cae45918349477a2447ad844e8232e1a57fae47b42b7fadf
+        metadata:
+          record_count: 1081
+      - name: supervisions
+        kind: lhotse-supervisions
+        root_alias: aidc_data
+        relative_path: datasets/yodas_ar/versions/ar-asr-clean-v1-20261227/artifacts-01/manifests/supervisions.jsonl.gz
+        expected_bytes: 64454
+        sha256: 23a0a24dcaacad60b654ec2fab70f471184ec2950106b8f744855de59030a089
+        metadata:
+          record_count: 1081
+      - name: record_index
+        kind: lance-record-index
+        root_alias: aidc_data
+        relative_path: datasets/yodas_ar/versions/ar-asr-clean-v1-20261227/artifacts-01/record_index/index.json
+        expected_bytes: 744
+        sha256: 5a8326016584794590d3ac3656a8a3695e196d34790ce11be776bf195d1665d6
+        metadata:
+          snapshot_version: 13
+          rows: 1081
+          schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+    splits:
+      train:
+        artifacts:
+          recordings:
+            - recordings
+          supervisions:
+            - supervisions
+          records_lance:
+            - record_index
+        statistics:
+          records: 1081
+          duration_hours: 1.2703194444444443
+          duration_basis: sum of selected 16 kHz recording frames / 57600000
+    provenance:
+      preparation_status: prepared
+      owner: mingdong
+      run_dir: af151-scale-20261226/ar-emilia-text01/eligible01
+      sources:
+        - yodas_ar@ar-train-verbatim-20261214
+      description: 普通阿语转写。沿用父版原文、原音和切点，去掉人号与热词。按相同切片替代父版，避免重复采样。
+      method: 从现行父版 26983 条中保留 1081 条。核对旧版同切点、归一化文字一致、至少四词纯阿语、语种信号及两路转写一致。逐条核对音频摘要，按原视频隔离旧诊断来源。暂缓记录另记原因。
+      audio_construction: real_recording
+      text_source: unknown
+      speaker_source: none
+      listening:
+        status: none
+      allowed_uses:
+        - train
+      build:
+        repo: amphiondata
+        commit: 90cb2f3821bb36c5321b57571dbf01c172be939f
+        script: src/amphiondata/cleaning/arabic_captions.py
+        command: python -m amphiondata.cleaning.arabic_captions "$AIDC_DATA/datasets/yodas_ar/versions/ar-asr-clean-v1-20261227/artifacts-01/selection.json" --roots roots.json --output new-manifests
+        seed:
+        determinism: exact
+        params_file:
+          path: datasets/yodas_ar/versions/ar-asr-clean-v1-20261227/artifacts-01/selection.json
+          sha256: 1f770552e5960dd50be7c067599d3b98cde653a4e76964b9b0d07a1ce12157bf
+        note: AIDC_DATA 取 roots.json 的 aidc_data。固定逐行选择记录和父版，按摘要复建两表。索引用 ADC build-record-index 生成。
+      license:
+        - CC-BY-3.0
+      isolation: 继承 3 份父版排除表及历史隔离，排除 607 个旧诊断视频。复查登记原录键。最终子版与 37 个开放划分的 189696 条参考同句命中为零。训练读取器逐条解码并核实原文、长度和波形。
+      limitations: 未做人听逐词核验，未开放范围未知。不能据此推断指定人、缺席、空答、翻译或热词正确。不得叠加父版或历史热词派生中同一切片。
