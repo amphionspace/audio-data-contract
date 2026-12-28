@@ -1,28 +1,126 @@
-- schema_version: dataset-catalog/2.0
-  dataset_id: emilia2
-  version: dialogue-gap-qc-v1-20261228
-  languages: [zh, en]
-  tasks: [asr]
-  derived_from: emilia2@extracted-enzh-flac16k-20261012
-  artifacts:
-    - name: preparation_state
-      kind: dataset-state
-      root_alias: aidc_data
-      relative_path: datasets/emilia2/versions/dialogue-gap-qc-v1-20261228/state.json
-  splits: {}
-  provenance:
-    preparation_status: building
-    owner: data-eval-qc
-    run_dir: af151-scale-20261226/dialogue-next06
-    sources:
-      - emilia2@extracted-enzh-flac16k-20261012
-      - emilia2_zh_dialogue_diarize@moss-transcribe-diarize-0.9B-pro4plus-sim06
-      - emilia2_zh_dialogue_diarize@moss-transcribe-diarize-0.9B-m4a64k
-      - emilia2_en_dialogue_diarize@moss-transcribe-diarize-0.9B
-    description: 中英文普通对话邻句间隔试点，限内部质检。
-    method: 从既有轮次排除表之外，分层抽取未核且与邻句相隔不足 200 毫秒的无标注重叠轮次。保留原始采样点，先查来源、重复和边界，再做独立核文。
-    audio_construction: unknown
-    text_source: machine
-    speaker_source: none
-    listening: {status: none}
-    allowed_uses: [internal_diagnosis]
+  - schema_version: dataset-catalog/2.0
+    dataset_id: emilia2
+    version: dialogue-gap-qc-v1-20261228
+    languages:
+      - zh
+      - en
+    tasks:
+      - asr
+    derived_from: emilia2@extracted-enzh-flac16k-20261012
+    artifacts:
+      - name: selection
+        kind: build-parameters
+        root_alias: aidc_data
+        relative_path: datasets/emilia2/versions/dialogue-gap-qc-v1-20261228/agreement-01/selection.json
+        expected_bytes: 19575
+        sha256: 0a80c55d001df862c4e08b740a492f1da131877340e99911b57f08ca5c79a8d2
+      - name: decisions
+        kind: selection-decisions
+        root_alias: aidc_data
+        relative_path: datasets/emilia2/versions/dialogue-gap-qc-v1-20261228/agreement-01/decisions.jsonl.gz
+        expected_bytes: 9327234
+        sha256: e8cc4102c3bae0f69210d6ab0f5543c340cecfb79793d8b3c2faa22eb0c2bb62
+        metadata:
+          rows: 68505
+      - name: recordings
+        kind: lhotse-recordings
+        root_alias: aidc_data
+        relative_path: datasets/emilia2/versions/dialogue-gap-qc-v1-20261228/agreement-01/manifests/recordings.jsonl.gz
+        expected_bytes: 851067
+        sha256: 35c7ec5a848a6affd4b010e6bea1a5cf2aab031e3123762fa89f90765baa7897
+        metadata:
+          record_count: 25592
+      - name: supervisions
+        kind: lhotse-supervisions
+        root_alias: aidc_data
+        relative_path: datasets/emilia2/versions/dialogue-gap-qc-v1-20261228/agreement-01/manifests/supervisions.jsonl.gz
+        expected_bytes: 6432131
+        sha256: 3a8c97faef3540d64519586fdac655dce30348b1e20a0d4232725358825592b0
+        metadata:
+          record_count: 68505
+          pass_count: 68505
+      - name: r7
+        kind: record-id-list
+        root_alias: aidc_data
+        relative_path: datasets/emilia2/versions/dialogue-gap-qc-v1-20261228/agreement-01/r7-exclude.txt
+        expected_bytes: 433554
+        sha256: fabe7231958a6390addb4769fae2f436f7d35d8860c025cc4002687f9194d8a6
+        metadata:
+          record_count: 13138
+          description: 与 12.05 R7 回放并用时排除。每行一个 supervision ID。
+      - name: prior_training
+        kind: record-id-list
+        root_alias: aidc_data
+        relative_path: datasets/emilia2/versions/dialogue-gap-qc-v1-20261228/agreement-01/prior_training-exclude.txt
+        expected_bytes: 19404
+        sha256: 018e09c0de40c72ba561d774fcf041615e802d2f0ae886112923bca312df7cc9
+        metadata:
+          record_count: 588
+          description: 与既有 27M 训练来源并用时排除。每行一个 supervision ID。
+      - name: quality
+        kind: quality-report
+        root_alias: aidc_data
+        relative_path: datasets/emilia2/versions/dialogue-gap-qc-v1-20261228/agreement-01/quality.json
+        expected_bytes: 673
+        sha256: 786fac866158e8035c282e25e36ca0e76d3f8821423ffcbe4bfb6edbecdd04d7
+      - name: record_index
+        kind: lance-record-index
+        root_alias: aidc_data
+        relative_path: datasets/emilia2/versions/dialogue-gap-qc-v1-20261228/agreement-01/record_index/index.json
+        expected_bytes: 748
+        sha256: 6b280450b6c0d5ef419826fe811c2f8c447f833314f2169284ee64e53d302158
+        metadata:
+          snapshot_version: 13
+          rows: 68505
+          schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+    splits:
+      train:
+        artifacts:
+          recordings:
+            - recordings
+          supervisions:
+            - supervisions
+          records_lance:
+            - record_index
+        statistics:
+          records: 68505
+          duration_hours: 84.61656388888889
+          duration_basis: sum of unique emitted turn lengths at 16 kHz / 57600000
+    provenance:
+      preparation_status: prepared
+      owner: data-eval-qc
+      sources:
+        - emilia2@extracted-enzh-flac16k-20261012
+        - emilia2_zh_dialogue_diarize@moss-transcribe-diarize-0.9B-pro4plus-sim06
+        - emilia2_zh_dialogue_diarize@moss-transcribe-diarize-0.9B-m4a64k
+        - emilia2_en_dialogue_diarize@moss-transcribe-diarize-0.9B
+      description: 中英文普通对话双稿一致子集，中文 25,615 轮、英文 42,890 轮。仅供普通语音识别训练。
+      method: 使用 MOSS 逐轮原文和原切点。标注无重叠，邻句间隔 160 至不足 200 毫秒。只收独立核文归一后一致且通过隔离的轮次。排除抽听存疑、局部裁决和需要屏蔽的记录。
+      audio_construction: unknown
+      text_source: machine
+      speaker_source: none
+      listening:
+        status: none
+      allowed_uses:
+        - train
+      build:
+        repo: amphiondata
+        commit: ddde7b40bdc873ccad251199c691ae58dd05ed62
+        script: src/amphiondata/cleaning/dialogue_turns.py
+        command: python -m amphiondata.cleaning.dialogue_turns "$AIDC_DATA/datasets/emilia2/versions/dialogue-gap-qc-v1-20261228/agreement-01/selection.json" --roots roots.json --output new-manifests
+        seed:
+        determinism: exact
+        params_file:
+          path: datasets/emilia2/versions/dialogue-gap-qc-v1-20261228/agreement-01/selection.json
+          sha256: 0a80c55d001df862c4e08b740a492f1da131877340e99911b57f08ca5c79a8d2
+        note: 按原 aidc_data 挂载路径，锁定逐轮判断、中英文父版窗口及录音索引。训练两表按摘要复建，索引用 ADC build-record-index 生成。
+      license:
+        - not stated in parent catalog; existing parent terms apply
+      source_keys:
+        - namespace: emilia2
+          fields:
+            - recording_id
+            - metadata.recording_id
+          pattern: (?<![0-9a-f])[0-9a-f]{16}(?![0-9a-f])
+      isolation: 继承父版排除和留出来源，核对原音区间与波形。按最终训练原文复查 37 个开放划分和 39 个历史条目，均无同句命中。两组范围有重合。
+      limitations: 与 12.05 R7 回放并用时按 r7 排除 13,138 轮，与既有 27M 来源并用时按 prior_training 排除 588 轮。两表取并集后余 54,943 轮、68.535181 小时。仅替换父版对应片段。机器转写可能有共同错误，抽听未覆盖每一轮。限普通识别，不用于指定人、空答、翻译或独立验收。
