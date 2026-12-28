@@ -312,7 +312,7 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [talcs](data-versions.md#talcs) | en、zh | 语音识别、热词增强语音识别 | 587.6 | 中英语码转换课堂语音（TALCS）；含热词和加噪版 | 快照 20260914、`备份桶:audio-data-contract/datasets/` 下 7 个目录 |
 | [task43_train_exclusions](data-versions.md#task43_train_exclusions) | ar、en、und、zh | 语音识别、noise、目标说话人语音识别 | — | — | 没有 |
 | [ts_asr_benchmark](data-versions.md#ts_asr_benchmark) | ar、en、es、id、ja、ko、pt、ru、th、zh | 目标说话人语音识别 | 46.5 | 合成的中文目标说话人 ASR 评测集 | `备份桶:audio-data-contract/datasets/ts_asr_benchmark/` |
-| [ts_asr_crosslingual](data-versions.md#ts_asr_crosslingual) | ar、en、es、id、ja、pt、ru、th、zh | 目标说话人语音识别 | 6.2 | — | `备份桶:audio-data-contract/datasets/ts_asr_crosslingual/` |
+| [ts_asr_crosslingual](data-versions.md#ts_asr_crosslingual) | ar、en、es、id、ja、ko、pt、ru、th、zh | 目标说话人语音识别 | 6.2 | — | `备份桶:audio-data-contract/datasets/ts_asr_crosslingual/` |
 | [ts_asr_farfield](data-versions.md#ts_asr_farfield) | ar、en、es、id、ja、ko、pt、ru、th、zh | 目标说话人语音识别 | 5.2 | 目标说话人评测：远场与混响 | `备份桶:audio-data-contract/datasets/ts_asr_farfield/` |
 | [ts_asr_handover](data-versions.md#ts_asr_handover) | ar、en、es、id、ja、ko、pt、ru、th、zh | 目标说话人语音识别 | 3.8 | 目标说话人评测：与他人交替说话 | `备份桶:audio-data-contract/datasets/ts_asr_handover/` |
 | [ts_asr_hotwords](data-versions.md#ts_asr_hotwords) | ar、en、es、id、ja、ko、pt、ru、th、zh | 目标说话人语音识别 | — | — | 部分版本：`备份桶:audio-data-contract/datasets/ts_asr_hotwords/` |
