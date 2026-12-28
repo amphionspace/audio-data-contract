@@ -4519,7 +4519,7 @@ SpeechFake 双语伪造训练集（BD 部分）
 
 —
 
-语言：ar、en、es、id、ja、pt、ru、th、zh · 任务：目标说话人语音识别
+语言：ar、en、es、id、ja、ko、pt、ru、th、zh · 任务：目标说话人语音识别
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
@@ -4538,6 +4538,7 @@ SpeechFake 双语伪造训练集（BD 部分）
 | [ts_asr_crosslingual@id-v1-audit-20261211](../../catalog/ts_asr_crosslingual.yaml#L3676) | 3.4 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_crosslingual/` |
 | [ts_asr_crosslingual@ja-paired-base-v2-20261228](../../catalog/af941_ts_crosslingual_20261228.yaml#L774) | 1.5 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_crosslingual/` |
 | [ts_asr_crosslingual@ja-v1-20261203](../../catalog/ts_asr_crosslingual.yaml#L1760) | 3.5 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_crosslingual/` |
+| [ts_asr_crosslingual@ko-v1-20261228](../../catalog/ko_crosslingual_20261228.yaml#L1) | 0.3 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_crosslingual/` |
 | [ts_asr_crosslingual@pt-v1-20261117](../../catalog/ts_asr_crosslingual.yaml#L1088) | 3.4 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_crosslingual/` |
 | [ts_asr_crosslingual@pt-v1-audit-20261210](../../catalog/ts_asr_crosslingual.yaml#L2656) | 3.4 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_crosslingual/` |
 | [ts_asr_crosslingual@ru-v1-20261203](../../catalog/ts_asr_crosslingual.yaml#L1536) | 3.5 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/ts_asr_crosslingual/` |
@@ -4565,6 +4566,7 @@ SpeechFake 双语伪造训练集（BD 部分）
 - `ts_asr_crosslingual@id-v1-audit-20261211`：ts_asr_crosslingual id-v1-20261203 的质检修正版（20261211）：只含下列拆分，未受影响的记录与 id-v1-20261203（注册修正的拆分与 *-enroll-fix-20261209）逐条相同。受影响的记录用同一随机种子重抽场景，避开质检查出的源数据问题：一个说话人标签下其实是两个人、句子里没有人声、注册和目标句不是同一个声音、缺席样本里的干扰人疑似就是注册人（换了标签）；成对的拆分一起重抽，仍然共用场景。enroll-quiet 的 −25 dB 改在加底噪之后，与干净注册同样的信噪比（原来先降音量再加底噪，约四分之一的注册被底噪盖住）。新记录带 target_segments / target_silence。由 scripts/ts_benchmark/recipe-crosslingual-id.yaml（version 换成本版本）加 --exclude 和 --only 生成。只用于评测，不进训练
 - `ts_asr_crosslingual@ja-paired-base-v2-20261228`：由 ts_asr_crosslingual@ja-v1-20261203 原样选取。同语言和跨语言注册逐对核对混音、目标说话人、目标句与干扰人，排除不配对的两侧
 - `ts_asr_crosslingual@ja-v1-20261203`：跨语言注册 TS-ASR 评测集（混合段日语）：Common Voice 同一账号既录日语（24.0 dev/test）又录英文、从未作为 TS 训练目标、两种语言都核对过是同一人声（ECAPA，每种语言至少 5 句）的 17 人；每个场景配同语言（日语）与跨语言（英文）两种注册。没有合成音色部分。与阿拉伯语版 ar-v1-20261127、西语版 es-v1-20261111、葡语版 pt-v1-20261117 同一配方与随机种子。只用于评测，不进训练。配方见 scripts/ts_benchmark/recipe-crosslingual-ja.yaml
+- `ts_asr_crosslingual@ko-v1-20261228`：韩语跨语言注册小样本配对集。2 位 ECAPA 核验的真人双语目标，排除已知 TS 训练目标。韩语只取 CV 24.0 dev/test，计分句不复用，英文 CV train 仅用于注册。每组每人 5 对，混合音频逐对相同。限配对回归，不能外推到韩语人群，不能声称英文注册对普通 ASR 训练未见。只用于评测
 - `ts_asr_crosslingual@pt-v1-20261117`：跨语言注册 TS-ASR 评测集（混合段葡萄牙语）：Common Voice 同一账号既录葡语（27.0 dev/test）又录英文、从未作为 TS 训练目标、两种语言都核对过是同一人声（ECAPA，每种语言至少 5 句）的 44 人；每个场景配同语言（葡语）与跨语言（英文）两种注册。没有合成音色部分（Common Voice 里没有同时录葡语和中文的说话人）。与西语版 es-v1-20261111 同一配方与随机种子。只用于评测，不进训练。配方见 scripts/ts_benchmark/recipe-crosslingual-pt.yaml
 - `ts_asr_crosslingual@pt-v1-audit-20261210`：ts_asr_crosslingual pt-v1-20261117 的质检修正版（20261210）：只含下列拆分，未受影响的记录与 pt-v1-20261117（注册修正的拆分与 *-enroll-fix-20261209）逐条相同。受影响的记录用同一随机种子重抽场景，避开质检查出的源数据问题：一个说话人标签下其实是两个人、句子里没有人声、注册和目标句不是同一个声音、缺席样本里的干扰人疑似就是注册人（换了标签）；成对的拆分一起重抽，仍然共用场景。enroll-quiet 的 −25 dB 改在加底噪之后，与干净注册同样的信噪比（原来先降音量再加底噪，约四分之一的注册被底噪盖住）。新记录带 target_segments / target_silence。由 scripts/ts_benchmark/recipe-crosslingual-pt.yaml（version 换成本版本）加 --exclude 和 --only 生成。只用于评测，不进训练
 - `ts_asr_crosslingual@ru-v1-20261203`：跨语言注册 TS-ASR 评测集（混合段俄语）：Common Voice 同一账号既录俄语（24.0 dev/test）又录英文、从未作为 TS 训练目标、两种语言都核对过是同一人声（ECAPA，每种语言至少 5 句）的 87 人；每个场景配同语言（俄语）与跨语言（英文）两种注册。没有合成音色部分。与阿拉伯语版 ar-v1-20261127、西语版 es-v1-20261111、葡语版 pt-v1-20261117 同一配方与随机种子。只用于评测，不进训练。配方见 scripts/ts_benchmark/recipe-crosslingual-ru.yaml
