@@ -231,3 +231,15 @@
       status: none
     allowed_uses:
     - model_selection
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: b5654271ae202a1a18e44fb08a7d13e3241a9775
+      script: scripts/ts_benchmark/build.py
+      command: python scripts/ts_benchmark/build.py --recipe scripts/ts_benchmark/recipe-crosslingual-ko.yaml --roots roots.json --catalog build-catalog --workers 6 --noise-cache noise --rir-cache rir --no-register
+      seed: 20261109
+      determinism: exact
+      params_file:
+        path: scripts/ts_benchmark/recipe-crosslingual-ko.yaml
+        sha256: 1283ed0667a236a24c578d705ffadea73add8ee6258f3e12b4476e28566aed25
+      qc: datasets/ts_asr_crosslingual/versions/ko-v1-20261228/qc.json
+      note: 将 roots.json 的 ts_asr_crosslingual 指向空输出目录，aidc_data 指向已授权的源数据根。build-catalog 使用本地数据登记，noise 和 rir 取 ts_asr_crosslingual 源目录的 ja-v1-20261203 对应缓存。保留 audio、音频索引、记录及质检报告，排除复制的噪声与混响缓存。重建核对 212 个文件逐字节一致。
