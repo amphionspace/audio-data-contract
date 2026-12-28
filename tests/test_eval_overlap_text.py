@@ -1,6 +1,10 @@
+import runpy
 import unittest
+from pathlib import Path
 
-from scripts.eval_overlap.check_text import long_enough, norm
+checker = runpy.run_path(str(Path(__file__).resolve().parents[1] / 'scripts/eval_overlap/check_text.py'))
+long_enough = checker['long_enough']
+norm = checker['norm']
 
 
 class ShortReferenceTests(unittest.TestCase):
