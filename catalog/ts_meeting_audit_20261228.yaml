@@ -1,0 +1,27 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_scene_pool
+  version: zh-meeting-audit-v1-20261228
+  languages: [zh]
+  tasks: [ts_asr]
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/zh-meeting-audit-v1-20261228/state.json
+  splits: {}
+  provenance:
+    preparation_status: building
+    owner: ts-data
+    run_dir: ts-scale-1228/meet01
+    description: 中文会议指定人窗口复查。父版本缺少音频与文本来源分类，沿用待核状态，暂无可训练切分。
+    sources:
+    - alimeeting_sdm@allspk-ts-v1-20261104-final-v4-20261127
+    - aishell4@allspk-ts-v1-20261104-final-v4-20261127
+    - magicdata_ramc@allspk-ts-v1-20261104-final-v4-20261127
+    method: 继承各训练切分的排除记录，按窗检查注册音间隔、说话人、时间重叠和跨库留出，分开统计目标在场和缺席。
+    audio_construction: unknown
+    text_source: [unknown, none]
+    speaker_source: corpus_labels
+    listening: {status: none}
+    license: [AliMeeting terms unverified, AISHELL-4 terms unverified, MagicData-RAMC terms unverified]
+    allowed_uses: [internal_diagnosis]
