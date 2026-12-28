@@ -1,0 +1,61 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: gigaspeech
+  version: asr-clean-v1-20261228
+  languages: [en]
+  tasks: [asr]
+  derived_from: gigaspeech@icefall-20260908
+  artifacts:
+  - name: recordings
+    kind: lhotse-recordings
+    root_alias: aidc_data
+    relative_path: datasets/gigaspeech/versions/legacy-20260804/test_rec_0/gigaspeech_recordings_TEST.jsonl.gz
+    expected_bytes: 2562
+    sha256: f127f658dab041f4576c960488f76b411d276819970067e10585fc1a57dd3b4e
+    metadata: {record_count: 131}
+  - name: supervisions
+    kind: lhotse-supervisions
+    root_alias: aidc_data
+    relative_path: datasets/gigaspeech/versions/asr-clean-v1-20261228/supervisions.jsonl
+    expected_bytes: 5983026
+    sha256: ff4366f840160f0daccbbf573d13325c29bddfd97a2ea8fc60cf570a6d02ace4
+    metadata: {record_count: 25341}
+  - name: decisions
+    kind: selection-decisions
+    root_alias: aidc_data
+    relative_path: datasets/gigaspeech/versions/asr-clean-v1-20261228/decisions.json
+    expected_bytes: 39681
+    sha256: e3a179b3a788058c6211cc2c49e55fd48371c79d2a4ebdc5b9d36a50e48bc01f
+  splits:
+    test:
+      artifacts:
+        recordings: [recordings]
+        supervisions: [supervisions]
+      statistics:
+        count: 25341
+        empty_references: 5421
+        duration_hours: 39.81538305555556
+        duration_basis: sum of 2293366064 selected supervision frames at 16 kHz
+  provenance:
+    sources: ["gigaspeech@icefall-20260908:test"]
+    description: English ASR evaluation on the original recording timeline. Parent access and licensing terms apply.
+    method: Exclude 243 cuts under 100 ms. Of 25376 eligible cuts, review 152, retain 105 unchanged, remove 35 and correct 12 transcripts. Retain all 28 silent PCM16 controls.
+    audio_construction: unknown
+    text_source: [unknown, model_output]
+    speaker_source: none
+    listening:
+      status: sampled
+      coverage: 0.00023677045104770924
+      records: [datasets/gigaspeech/versions/asr-clean-v1-20261228/decisions.json]
+    limitations: A model reviewed 144 targets under fixed rules. A human resolved eight escalations, including six retained cuts (coverage above) and two removals. Other references inherit parent provenance.
+    allowed_uses: [model_selection]
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: f0432d280955b2079460fe9ad48a7ef17e658ee8
+      script: scripts/eval_audit/gigaspeech_test.py
+      command: python scripts/eval_audit/gigaspeech_test.py --roots roots.json --decisions "$AIDC_DATA/datasets/gigaspeech/versions/asr-clean-v1-20261228/decisions.json" --output supervisions.jsonl
+      seed: null
+      determinism: exact
+      params_file:
+        path: datasets/gigaspeech/versions/asr-clean-v1-20261228/decisions.json
+        sha256: e3a179b3a788058c6211cc2c49e55fd48371c79d2a4ebdc5b9d36a50e48bc01f
+      note: Set AIDC_DATA to the aidc_data root. Use authorized source files and review decisions. Verify the output digest against the supervisions artifact.

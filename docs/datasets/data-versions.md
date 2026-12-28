@@ -508,6 +508,7 @@ FoR for-norm 伪造检测训练集
 
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
+| [gigaspeech@asr-clean-v1-20261228](../../catalog/gigaspeech_test.yaml#L1) | 39.8 | 已登记 | 没有 |
 | [gigaspeech@asr-qc-linked-v1-20261228](../../catalog/af151_gigaspeech_turns.yaml#L1) | 867.1 | 已登记 | 没有 |
 | [gigaspeech@asr-qc-scale-v1-20261226](../../catalog/asr_qc_scale_20261226.yaml#L133) | 664.9 | 已登记 | 没有 |
 | [gigaspeech@eval-20260804](../../catalog/open_audio_eval.yaml#L218) | 40.3 | 已登记 | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/gigaspeech/` |
@@ -523,6 +524,7 @@ FoR for-norm 伪造检测训练集
 | [gigaspeech@youtube-diarize-census-v1-20261009](../../catalog/diarization_raw_gigaspeech-census.yaml#L2) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/gigaspeech/` |
 | [gigaspeech@legacy-20260804](../../catalog/icefall_base.yaml#L190) | 10,000.0 | [参考表](https://ccnuebbmik1f.feishu.cn/wiki/CEXFwEjPoi2bIukVjk9c5FdOn12?sheet=3d4d23) | 快照 20260914、`amphion-audio-backup-1373259071:audio-data-contract/datasets/gigaspeech/` |
 
+- `gigaspeech@asr-clean-v1-20261228`：English ASR evaluation on the original recording timeline. Parent access and licensing terms apply.
 - `gigaspeech@asr-qc-linked-v1-20261228`：普通英语 ASR 训练。可与首批合用，按原句替换父版对应记录，避免重复采样
 - `gigaspeech@asr-qc-scale-v1-20261226`：普通英语 ASR 训练子集。使用原录、原切点和父版带标点文本，只替换父版对应记录，禁止交叠采样
 - `gigaspeech@punc-teacher-v1-20261102`：gigaspeech@legacy-20260804 的 train 监督片段里的 Qwen3.8-27B 老师给 45000 句加的英文标点（44168 句去掉标点后与输入一致，ok=true）：custom.punctuation_teacher 记输出 text、ok 和模型看到的无标点输入 input。这批句子用来微调 Qwen3-4B 学生，抽样见 amphiondata scripts/punctuation/build_teacher_set_en.py。只含这些句子，text 与父版本相同，不是标点后的文本；录音沿用父版本，不复制音频。中间产物，供复现和比较学生，不直接用于训练。脚本 scripts/punctuation/register_punc_intermediates.py
