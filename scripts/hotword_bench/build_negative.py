@@ -330,7 +330,6 @@ def build(root, output, workers):
         }
         splits[split] = {
             "artifacts": roles,
-            "group": "test",
             "task": "asr_hotwords",
             "statistics": stats,
             "provenance": {
@@ -360,7 +359,7 @@ def build(root, output, workers):
             "path": f"scripts/hotword_bench/{RECIPE.name}",
             "sha256": sha256_file(RECIPE),
         },
-        "note": "AmphionEval native v7 tokenization, SoundFile PCM16, SciPy resample_poly.",
+        "note": "AmphionEval native v7 tokenization, numpy 2.5.3, SoundFile 0.14.0 (libsndfile 1.2.2) PCM16, SciPy 1.18.1 resample_poly.",
     }
     provenance = {
         "audio_construction": "real_recording",
@@ -371,6 +370,7 @@ def build(root, output, workers):
         "status": "complete",
         "synthetic": "none",
         "usage": "evaluation_only",
+        "summary": "八语种热词负例，机器空标注，固定干扰词，仅供评测",
         "sources": sources,
         "build": build_info,
         "description": "八语种 Common Voice test 原句，按来源和 ID 逐字核对参考。仅选 Qwen 抽取与热词字段均为空列表的记录。按旧版正例全集冻结词表，先定每语种 50 个干扰词，后排除全词表命中。",
