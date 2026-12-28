@@ -22,10 +22,10 @@
   - name: ar-exclude-records
     kind: record-id-list
     root_alias: aidc_data
-    relative_path: datasets/ts_scene_pool/versions/ar-solo-verified-v1-20261228/exclude-records.txt
-    expected_bytes: 32
-    sha256: b87b68cfd0e5d2fe30cea4b2b27dccdf8ac32eb880126ebf52c1300137fb3c0b
-    metadata: {record_count: 2, split: ar}
+    relative_path: datasets/ts_scene_pool/versions/ar-solo-verified-v1-20261228/exclude-records-masc.txt
+    expected_bytes: 896
+    sha256: bdb544f2998f476d16d27d92848083ce3a6a8f38ecb0d514f1a9131e5beb1bbe
+    metadata: {record_count: 56, split: ar}
   - name: ar-tracks
     kind: jsonl-metadata
     root_alias: aidc_data
@@ -44,14 +44,14 @@
         duration_basis: unique input speech, counting the shared query once per pair without enrollments
         all_clip_hours: 3.15299
         query_speakers: 10
-        diagnostic_records: 2056
-        diagnostic_pairs: 1028
-        diagnostic_query_hours: 0.97629
-        diagnostic_all_clip_hours: 3.15038
+        diagnostic_records: 2002
+        diagnostic_pairs: 1001
+        diagnostic_query_hours: 0.94873
+        diagnostic_all_clip_hours: 3.06357
   provenance:
     dataset_family: ts_scene_pool
     preparation_status: prepared
-    description: 阿语单人换注册冷启动诊断集。整版禁止训练，排除整对后保留 1,028 对供内部诊断。
+    description: 阿语单人换注册冷启动诊断集。整版禁止训练，排除整对后保留 1,001 对供内部诊断。
     audio_construction: real_recording
     text_source: [human_final, none, unknown]
     speaker_source: corpus_labels
@@ -71,23 +71,25 @@
       未人工核验身份和空答，不能外推到陌生说话人、多人重叠或远场。
     source_verification: >-
       legacy 的 train 是迁移清单。音频路径指向 CV24，未核实 CV24 官方分表。
-      按文件名、语种、说话人标签和原稿对照 CV17。净集有 3,067 段匹配 train.tsv、17 段匹配 other.tsv。
+      按文件名、语种、说话人标签和原稿对照 CV17。净集有 2,986 段匹配 train.tsv、17 段匹配 other.tsv。
       后者含 3 段正负共用查询、5 段正例注册和 9 段负例注册，共 20 次引用，涉及 16 对。诊断限制覆盖整版。
     partition_audit:
       tables: common_voice_ar@hf-8262c16bf297
-      distinct_recordings: 3084
-      train_tsv: 3067
+      distinct_recordings: 3003
+      train_tsv: 2986
       other_tsv: 17
       other_references: 20
       other_pairs: 16
     isolation:
       exclude_records: ar-exclude-records
       open_asr_splits: 37
-      open_asr_references: 189696
+      open_asr_references: 254784
       open_asr_same_sentence_hits: 0
       compact_arabic_sentence_pair_hits: 1
+      additional_masc_pairs: 27
+      additional_references: ['masc@hf-cb7f1f0618bd:validation', 'masc@hf-cb7f1f0618bd:test']
       note: >-
-        复用开放参考核查结果，未覆盖封存材料。另按阿语规整后去空格检查，命中一对，诊断也须排除正负两条。
+        规整阿语并覆盖短句，未覆盖封存材料。保留原先去空格命中的一对。补查 MASC 原始留出时同时检查注册音与查询音，另排除 27 对。
         配对前已排除 4,610 个历史疑点片段和 19 条 CV17 开发测试同句。
     build:
       repo: https://github.com/amphionspace/audio-data-contract
@@ -184,18 +186,18 @@
   - name: include-priority
     kind: record-id-list
     root_alias: aidc_data
-    relative_path: datasets/common_voice_ar/versions/ar-holdout-v1-20261228/priority.include.txt
-    expected_bytes: 146340
-    sha256: a8efdfe3a09909b3d6ee653f18b120201ccba7da1639deed3d75ac0f521156ab
+    relative_path: datasets/common_voice_ar/versions/ar-holdout-v1-20261228/priority-masc.include.txt
+    expected_bytes: 145206
+    sha256: 34f6dd4d7ea031a12b87e6bca5ba7dfe50ce8fc8cada12e73a058aa05ebc0521
     metadata:
       applies_to: common_voice_ar@legacy:train
-      record_count: 2710
-      duration_hours: 2.64989
+      record_count: 2689
+      duration_hours: 2.62452
       duration_basis: one supervision per distinct recording after exclusions
   splits: {}
   provenance:
     preparation_status: prepared
-    description: 阿语留出键及配套名单。普通 ASR 仅按 include-priority 从迁移版 train 选取 2,710 条，排除名单单独使用无法还原此子集。
+    description: 阿语留出键及配套名单。普通 ASR 仅按 include-priority 从迁移版 train 选取 2,689 条，排除名单单独使用无法还原此子集。
     audio_construction: unknown
     text_source: none
     speaker_source: none
@@ -221,9 +223,11 @@
       include_records: include-priority
       exclude_records: exclude-legacy
       candidates: 2722
-      excluded: 12
+      excluded: 33
+      additional_masc_matches: 21
+      additional_references: ['masc@hf-cb7f1f0618bd:validation', 'masc@hf-cb7f1f0618bd:test']
       tables: common_voice_ar@hf-8262c16bf297
-      train_tsv: 2710
+      train_tsv: 2689
       other_tsv: 0
       source_verification: >-
         按文件名、语种、说话人标签和朗读稿逐条核对。净集均匹配 CV17 train.tsv，至少两票赞成且无反对票。
