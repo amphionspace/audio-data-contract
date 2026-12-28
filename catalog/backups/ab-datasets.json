@@ -393,6 +393,10 @@
       "alias": "ts_asr_benchmark",
       "synced": "2026-12-10"
     },
+    "ts_asr_crosslingual@ar-paired-audit-v2-20261228": {
+      "alias": "ts_asr_crosslingual",
+      "synced": "2026-12-28"
+    },
     "ts_asr_crosslingual@ar-v1-20261127": {
       "alias": "ts_asr_crosslingual",
       "synced": "2026-11-27"
@@ -400,6 +404,14 @@
     "ts_asr_crosslingual@ar-v1-audit-20261210": {
       "alias": "ts_asr_crosslingual",
       "synced": "2026-12-10"
+    },
+    "ts_asr_crosslingual@en-paired-audit-v2-20261228": {
+      "alias": "ts_asr_crosslingual",
+      "synced": "2026-12-28"
+    },
+    "ts_asr_crosslingual@en-paired-base-v2-20261228": {
+      "alias": "ts_asr_crosslingual",
+      "synced": "2026-12-28"
     },
     "ts_asr_crosslingual@en-v1-20261109": {
       "alias": "ts_asr_crosslingual",
@@ -409,6 +421,10 @@
       "alias": "ts_asr_crosslingual",
       "synced": "2026-12-10"
     },
+    "ts_asr_crosslingual@es-paired-base-v2-20261228": {
+      "alias": "ts_asr_crosslingual",
+      "synced": "2026-12-28"
+    },
     "ts_asr_crosslingual@es-v1-20261111": {
       "alias": "ts_asr_crosslingual",
       "synced": "2026-12-07"
@@ -417,6 +433,10 @@
       "alias": "ts_asr_crosslingual",
       "synced": "2026-12-10"
     },
+    "ts_asr_crosslingual@id-paired-audit-v2-20261228": {
+      "alias": "ts_asr_crosslingual",
+      "synced": "2026-12-28"
+    },
     "ts_asr_crosslingual@id-v1-20261203": {
       "alias": "ts_asr_crosslingual",
       "synced": "2026-12-04"
@@ -424,6 +444,10 @@
     "ts_asr_crosslingual@id-v1-audit-20261211": {
       "alias": "ts_asr_crosslingual",
       "synced": "2026-12-11"
+    },
+    "ts_asr_crosslingual@ja-paired-base-v2-20261228": {
+      "alias": "ts_asr_crosslingual",
+      "synced": "2026-12-28"
     },
     "ts_asr_crosslingual@ja-v1-20261203": {
       "alias": "ts_asr_crosslingual",
@@ -445,6 +469,10 @@
       "alias": "ts_asr_crosslingual",
       "synced": "2026-12-11"
     },
+    "ts_asr_crosslingual@th-paired-audit-v2-20261228": {
+      "alias": "ts_asr_crosslingual",
+      "synced": "2026-12-28"
+    },
     "ts_asr_crosslingual@th-v1-20261203": {
       "alias": "ts_asr_crosslingual",
       "synced": "2026-12-04"
@@ -452,6 +480,14 @@
     "ts_asr_crosslingual@th-v1-audit-20261211": {
       "alias": "ts_asr_crosslingual",
       "synced": "2026-12-11"
+    },
+    "ts_asr_crosslingual@zh-paired-audit-v2-20261228": {
+      "alias": "ts_asr_crosslingual",
+      "synced": "2026-12-28"
+    },
+    "ts_asr_crosslingual@zh-paired-v2-20261228": {
+      "alias": "ts_asr_crosslingual",
+      "synced": "2026-12-28"
     },
     "ts_asr_crosslingual@zh-v1-20261109": {
       "alias": "ts_asr_crosslingual",
@@ -856,6 +892,10 @@
     "ts_asr_real@meeting-v5-20261125": {
       "alias": "ts_asr_real",
       "synced": "2026-11-25"
+    },
+    "ts_asr_real@meeting-xrec-v6-20261228": {
+      "alias": "ts_asr_real",
+      "synced": "2026-12-28"
     },
     "ts_asr_real@overlap-v1-20261017": {
       "alias": "ts_asr_real",
