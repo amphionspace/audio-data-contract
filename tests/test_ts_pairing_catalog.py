@@ -6,6 +6,19 @@ from audio_data_contract import load_catalog
 CATALOG = Path(__file__).parents[1] / "catalog"
 
 
+def test_ko_compact_panel_keeps_equal_arms_and_mirror():
+    version = "ko-v1-20261228"
+    spec = load_catalog(CATALOG).get("ts_asr_crosslingual", version)
+    ledger = json.loads((CATALOG / "backups/ab-datasets.json").read_text())
+    assert ledger["datasets"][f"ts_asr_crosslingual@{version}"]["alias"] == "ts_asr_crosslingual"
+    assert spec.artifact("audio-index").metadata["record_count"] == 200
+    assert len(spec.splits) == 10
+    for scene in ("solo", "k1", "k2", "abs1", "abs2"):
+        same, cross = [spec.splits[f"cvmini-{scene}-{arm}"] for arm in ("same", "cross")]
+        assert same.statistics == cross.statistics
+        assert same.statistics["records"] == 10
+
+
 def test_revised_splits_keep_parent_index_and_mirror():
     catalog = load_catalog(CATALOG)
     ledger = json.loads((CATALOG / "backups/ab-datasets.json").read_text())

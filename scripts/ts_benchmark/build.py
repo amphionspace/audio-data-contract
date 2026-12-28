@@ -604,11 +604,11 @@ def _cached_noise(path):
 # --- registration --------------------------------------------------------------
 
 
-def write_jsonl_gz(path, rows):
+def write_jsonl_gz(path, rows, *, mtime=None):
     path.parent.mkdir(parents=True, exist_ok=True)
-    with gzip.open(path, "wt", encoding="utf-8") as stream:
+    with gzip.GzipFile(path, "wb", mtime=mtime) as stream:
         for row in rows:
-            stream.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n")
+            stream.write((json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n").encode())
 
 
 def register(recipe, splits, results, data_root, alias):
@@ -618,6 +618,7 @@ def register(recipe, splits, results, data_root, alias):
     for r in results:
         by_split[r["split"]].append(r)
     index_rows, records_by_split = [], {}
+    mtime = 0 if recipe.get("compact_ko") else None
     for split in splits:
         rows = sorted(by_split[split["name"]], key=lambda r: r["index"])
         records = []
@@ -640,11 +641,11 @@ def register(recipe, splits, results, data_root, alias):
                 "target": r["target"], "language": language, "labels": r["labels"], "metadata": r["metadata"],
             }).to_dict())
         records_by_split[split["name"]] = records
-        write_jsonl_gz(data_root / "versions" / version / "records" / f"{split['name']}.jsonl.gz", records)
+        write_jsonl_gz(data_root / "versions" / version / "records" / f"{split['name']}.jsonl.gz", records, mtime=mtime)
     if len({e["cut_id"] for e in index_rows}) != len(index_rows):
         raise ValueError("duplicate cut ids: two samples would share one audio index entry")
     write_jsonl_gz(data_root / "versions" / version / "audio-index.jsonl.gz",
-                   sorted(index_rows, key=lambda e: e["cut_id"]))
+                   sorted(index_rows, key=lambda e: e["cut_id"]), mtime=mtime)
 
     def relative(*parts):
         return "/".join(("versions", version, *parts))
@@ -758,7 +759,15 @@ def main():
                    "same_person": {frozenset(pair) for pair in raw.get("same_person", [])}}
     jobs = []
     used = set() if recipe.get("unique_target_utterances") else None
-    planned = {split["name"]: plan_split(recipe, split, pools, similarity, used, exclude) for split in splits}
+    if recipe.get("compact_ko"):
+        import compact_ko
+
+        if args.only or args.limit or exclude or recipe["dataset_id"] != "ts_asr_crosslingual":
+            parser.error("compact_ko requires the complete paired benchmark")
+        compact_ko.isolate(recipe, roots, pools)
+        planned = compact_ko.plan_pairs(recipe, splits, pools, plan_split)
+    else:
+        planned = {split["name"]: plan_split(recipe, split, pools, similarity, used, exclude) for split in splits}
     if exclude:
         planned = align_pairs(recipe, splits, planned, pools, similarity, exclude)
     for split in splits:
@@ -775,13 +784,19 @@ def main():
     if recipe["dataset_id"] == "ts_asr_crosslingual" and not args.limit and not args.only:
         import qc_crosslingual  # exits non-zero, before the catalog is written, when a pair group fails
 
-        qc_crosslingual.check(recipe, data_root, roots, data_root / "versions" / version / "qc.json")
+        report = qc_crosslingual.check(recipe, data_root, roots, data_root / "versions" / version / "qc.json")
+        if recipe.get("compact_ko"):
+            compact_ko.verify(report, results)
     if args.reference_version and not qc_gate.report(qc_gate.check(
             data_root, version, args.reference_version, {s["name"]: s["n"] for s in splits})):
         sys.exit(f"quality gate failed against {args.reference_version}; {version} is not registered")
     if args.no_register:
         return
     path = REPO / "catalog" / f"{recipe['dataset_id']}.yaml"
+    if recipe.get("compact_ko"):
+        path = REPO / "catalog" / "ko_crosslingual_20261228.yaml"
+        provenance = declaration["provenance"]
+        provenance["sources"] = list(dict.fromkeys(provenance["sources"]))
     rows = list(yaml.safe_load(path.read_text())) if path.exists() else []
     if any(r["version"] == version for r in rows):
         raise FileExistsError(f"version already registered: {version}")

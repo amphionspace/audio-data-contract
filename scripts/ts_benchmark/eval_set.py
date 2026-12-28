@@ -166,7 +166,8 @@ NAMED = {
 }
 
 
-CROSSLINGUAL_SOURCES = {"cv": "真人（Common Voice 双语说话人）", "tts": "合成（Qwen3-TTS 跨语言克隆）"}
+CROSSLINGUAL_SOURCES = {"cv": "真人（Common Voice 双语说话人）", "tts": "合成（Qwen3-TTS 跨语言克隆）",
+                        "cvmini": "真人小样本（Common Voice 两位双语说话人，仅限配对回归）"}
 CROSSLINGUAL_SCENES = {"solo": "单人", "k1": "1 个干扰人", "k2": "2 个干扰人", "abs1": "目标缺席 · 1 个干扰人",
                        "abs2": "目标缺席 · 2 个干扰人"}
 CROSSLINGUAL_ENROLL = {"same": "同语言注册", "cross": "跨语言注册"}

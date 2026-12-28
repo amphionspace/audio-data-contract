@@ -1,0 +1,224 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_asr_crosslingual
+  version: ko-v1-20261228
+  languages:
+  - ko
+  tasks:
+  - ts_asr
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: ts_asr_crosslingual
+    relative_path: versions/ko-v1-20261228/audio-index.jsonl.gz
+    sha256: 9cdae8eb3d8323e4551c72abaaeb06f81e5f6886ff113dbcee1c8a5cebf970ec
+    metadata:
+      record_count: 200
+  - name: cvmini-solo-same-records
+    kind: audio-records
+    root_alias: ts_asr_crosslingual
+    relative_path: versions/ko-v1-20261228/records/cvmini-solo-same.jsonl.gz
+    sha256: d5c4b83019fe6967a2706ea93b320cb76e008318007b9558bc2c2a9551601d4d
+    metadata:
+      record_count: 10
+  - name: cvmini-solo-cross-records
+    kind: audio-records
+    root_alias: ts_asr_crosslingual
+    relative_path: versions/ko-v1-20261228/records/cvmini-solo-cross.jsonl.gz
+    sha256: 0292436ddaf22496f10d10b28b3322b9155a5823a7de48fc9a615fb8714f08be
+    metadata:
+      record_count: 10
+  - name: cvmini-k1-same-records
+    kind: audio-records
+    root_alias: ts_asr_crosslingual
+    relative_path: versions/ko-v1-20261228/records/cvmini-k1-same.jsonl.gz
+    sha256: c9c60e6c36fc7fd04d56a7e5b4d54ae1d36fd8a032d6d4702a47fa56178a0d95
+    metadata:
+      record_count: 10
+  - name: cvmini-k1-cross-records
+    kind: audio-records
+    root_alias: ts_asr_crosslingual
+    relative_path: versions/ko-v1-20261228/records/cvmini-k1-cross.jsonl.gz
+    sha256: e0e1fef2cb26e2423de575f388edb591bc48949cc9e50c9534e7d5d6ad1387cf
+    metadata:
+      record_count: 10
+  - name: cvmini-k2-same-records
+    kind: audio-records
+    root_alias: ts_asr_crosslingual
+    relative_path: versions/ko-v1-20261228/records/cvmini-k2-same.jsonl.gz
+    sha256: 231a7dc1d573061139d9adfb5a3bc2cb0129f5c63412461cc07f4ef79d1a7b9a
+    metadata:
+      record_count: 10
+  - name: cvmini-k2-cross-records
+    kind: audio-records
+    root_alias: ts_asr_crosslingual
+    relative_path: versions/ko-v1-20261228/records/cvmini-k2-cross.jsonl.gz
+    sha256: 69f3d3587975b718b9b74868cac5a6c5479afb68b176219072eaebfd5920311e
+    metadata:
+      record_count: 10
+  - name: cvmini-abs1-same-records
+    kind: audio-records
+    root_alias: ts_asr_crosslingual
+    relative_path: versions/ko-v1-20261228/records/cvmini-abs1-same.jsonl.gz
+    sha256: ca269f1712229ac69d22e52e02390a673da6cb30976ec754b223c56f7db8421c
+    metadata:
+      record_count: 10
+  - name: cvmini-abs1-cross-records
+    kind: audio-records
+    root_alias: ts_asr_crosslingual
+    relative_path: versions/ko-v1-20261228/records/cvmini-abs1-cross.jsonl.gz
+    sha256: 96bfc451164e7e9fabbb0b5f3d035459a1961e9d440cc88ccddbae9e6d365b74
+    metadata:
+      record_count: 10
+  - name: cvmini-abs2-same-records
+    kind: audio-records
+    root_alias: ts_asr_crosslingual
+    relative_path: versions/ko-v1-20261228/records/cvmini-abs2-same.jsonl.gz
+    sha256: 250b21aa2d44ad2f954eae6ec4cdc53e8197661a209d319c018813982ccd3808
+    metadata:
+      record_count: 10
+  - name: cvmini-abs2-cross-records
+    kind: audio-records
+    root_alias: ts_asr_crosslingual
+    relative_path: versions/ko-v1-20261228/records/cvmini-abs2-cross.jsonl.gz
+    sha256: 5433291a33f01aa770c60f068f454055134e8dbf1f22988622602e2cc798d2aa
+    metadata:
+      record_count: 10
+  splits:
+    cvmini-solo-same:
+      artifacts:
+        records:
+        - cvmini-solo-same-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 10
+        duration_hours: 0.0274
+        duration_basis: Mixture duration
+      provenance:
+        description: 'cvmini-solo: {"kind": "pos", "schedule": "full", "k": 0, "duration": [4, 12], "target_pool": "cv_ko", "interferer_pool": "cvi_ko", "enroll_pool": "ko_prompt", "pair": "cvmini-solo", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ko"}'
+    cvmini-solo-cross:
+      artifacts:
+        records:
+        - cvmini-solo-cross-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 10
+        duration_hours: 0.0274
+        duration_basis: Mixture duration
+      provenance:
+        description: 'cvmini-solo: {"kind": "pos", "schedule": "full", "k": 0, "duration": [4, 12], "target_pool": "cv_ko", "interferer_pool": "cvi_ko", "enroll_pool": "cv_en", "pair": "cvmini-solo", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ko"}'
+    cvmini-k1-same:
+      artifacts:
+        records:
+        - cvmini-k1-same-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 10
+        duration_hours: 0.027
+        duration_basis: Mixture duration
+      provenance:
+        description: 'cvmini-k1: {"kind": "pos", "schedule": "full", "k": 1, "duration": [6, 15], "sir_db": [-3, 3], "target_pool": "cv_ko", "interferer_pool": "cvi_ko", "enroll_pool": "ko_prompt", "pair": "cvmini-k1", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ko"}'
+    cvmini-k1-cross:
+      artifacts:
+        records:
+        - cvmini-k1-cross-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 10
+        duration_hours: 0.027
+        duration_basis: Mixture duration
+      provenance:
+        description: 'cvmini-k1: {"kind": "pos", "schedule": "full", "k": 1, "duration": [6, 15], "sir_db": [-3, 3], "target_pool": "cv_ko", "interferer_pool": "cvi_ko", "enroll_pool": "cv_en", "pair": "cvmini-k1", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ko"}'
+    cvmini-k2-same:
+      artifacts:
+        records:
+        - cvmini-k2-same-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 10
+        duration_hours: 0.0297
+        duration_basis: Mixture duration
+      provenance:
+        description: 'cvmini-k2: {"kind": "pos", "schedule": "full", "k": 2, "duration": [6, 15], "sir_db": [-3, 3], "target_pool": "cv_ko", "interferer_pool": "cvi_ko", "enroll_pool": "ko_prompt", "pair": "cvmini-k2", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ko"}'
+    cvmini-k2-cross:
+      artifacts:
+        records:
+        - cvmini-k2-cross-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 10
+        duration_hours: 0.0297
+        duration_basis: Mixture duration
+      provenance:
+        description: 'cvmini-k2: {"kind": "pos", "schedule": "full", "k": 2, "duration": [6, 15], "sir_db": [-3, 3], "target_pool": "cv_ko", "interferer_pool": "cvi_ko", "enroll_pool": "cv_en", "pair": "cvmini-k2", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ko"}'
+    cvmini-abs1-same:
+      artifacts:
+        records:
+        - cvmini-abs1-same-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 10
+        duration_hours: 0.0279
+        duration_basis: Mixture duration
+      provenance:
+        description: 'cvmini-abs1: {"kind": "neg", "k": 1, "duration": [6, 15], "target_pool": "cv_ko", "interferer_pool": "cvi_ko", "enroll_pool": "ko_prompt", "pair": "cvmini-abs1", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ko"}'
+    cvmini-abs1-cross:
+      artifacts:
+        records:
+        - cvmini-abs1-cross-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 10
+        duration_hours: 0.0279
+        duration_basis: Mixture duration
+      provenance:
+        description: 'cvmini-abs1: {"kind": "neg", "k": 1, "duration": [6, 15], "target_pool": "cv_ko", "interferer_pool": "cvi_ko", "enroll_pool": "cv_en", "pair": "cvmini-abs1", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ko"}'
+    cvmini-abs2-same:
+      artifacts:
+        records:
+        - cvmini-abs2-same-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 10
+        duration_hours: 0.029
+        duration_basis: Mixture duration
+      provenance:
+        description: 'cvmini-abs2: {"kind": "neg", "k": 2, "duration": [6, 15], "target_pool": "cv_ko", "interferer_pool": "cvi_ko", "enroll_pool": "ko_prompt", "pair": "cvmini-abs2", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ko"}'
+    cvmini-abs2-cross:
+      artifacts:
+        records:
+        - cvmini-abs2-cross-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 10
+        duration_hours: 0.029
+        duration_basis: Mixture duration
+      provenance:
+        description: 'cvmini-abs2: {"kind": "neg", "k": 2, "duration": [6, 15], "target_pool": "cv_ko", "interferer_pool": "cvi_ko", "enroll_pool": "cv_en", "pair": "cvmini-abs2", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "ko"}'
+  provenance:
+    status: complete
+    synthetic: full
+    description: 韩语跨语言注册小样本配对集。2 位 ECAPA 核验的真人双语目标，排除已知 TS 训练目标。韩语只取 CV 24.0 dev/test，计分句不复用，英文 CV train 仅用于注册。每组每人 5 对，混合音频逐对相同。限配对回归，不能外推到韩语人群，不能声称英文注册对普通 ASR 训练未见。只用于评测。
+    sources:
+    - cv_bilingual@ko-v1-20261203:cv-bilingual-ko
+    - cv_bilingual@ko-v1-20261203:cv-bilingual-en
+    - common_voice_ko@ko-eval-v1-20261203:cv-interferer-ko
