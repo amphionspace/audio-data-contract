@@ -1,0 +1,28 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: emilia2
+  version: dialogue-asr-v6-20261228
+  languages: [zh, en]
+  tasks: [asr]
+  derived_from: emilia2@extracted-enzh-flac16k-20261012
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/emilia2/versions/dialogue-asr-v6-20261228/state.json
+  splits: {}
+  provenance:
+    preparation_status: building
+    owner: data-eval-qc
+    run_dir: af151-scale-20261226/dialogue-next05
+    sources:
+    - emilia2@extracted-enzh-flac16k-20261012
+    - emilia2_zh_dialogue_diarize@moss-transcribe-diarize-0.9B-pro4plus-sim06
+    - emilia2_zh_dialogue_diarize@moss-transcribe-diarize-0.9B-m4a64k
+    - emilia2_en_dialogue_diarize@moss-transcribe-diarize-0.9B
+    description: 中英文普通转写第六批。与已处理轮次同来源但位于其他文件，按原始片段编号与采样区间单独核验。
+    method: 从第五批暂缓的异文件轮次中，仅取上游片段覆盖全窗且未查到同源共用片段的候选。核对前批和批内原音、原文、训练来源、隔离和读取结果。
+    audio_construction: unknown
+    text_source: unknown
+    speaker_source: none
+    listening: {status: none}
+    allowed_uses: [internal_diagnosis]
