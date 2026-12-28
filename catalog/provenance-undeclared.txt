@@ -227,7 +227,6 @@ common-voice-pt@26.0
 common-voice-yue@26.0
 common-voice-zh-cn@26.0
 common-voice-zh-hk@26.0
-common_voice_ar@ar-train-v1-20261128
 common_voice_ar@ar-train-v1-20261128-hwconf-v1-20261207
 common_voice_ar@hf-8262c16bf297
 common_voice_bn@legacy
@@ -486,9 +485,7 @@ eval_overlap@source-v1-20261128
 farfield_speech_noise_1spk@20261014
 farfield_speech_noise_2spk@20261014
 farfield_speech_noise_3spk@20261014
-fleurs_ar@ar-train-v1-20261128
 fleurs_ar@ar-train-v1-20261128-hwconf-v1-20261207
-fleurs_ar@legacy
 fleurs_bn@legacy
 fleurs_de@hf-70bb2e84b976
 fleurs_de@legacy
@@ -622,11 +619,7 @@ librimix_test@speakerbeam-v1-20261209
 librispeech@eval-20260804
 librispeech@hotwords-v1-20261102
 librispeech@icefall-20260908
-librispeech@legacy-20260804
 librispeech@punc-teacher-v1-20261102
-librispeech@punc-written-en-v1-20261102
-librispeech@train-punc-v1-20261102
-librispeech@train-punc-v1-20261102-final-v1-20261120
 librispeech_test_clean@eval-20260804
 librispeech_test_clean_hotwords@eval-20260804
 librispeech_test_other@eval-20260804

@@ -40,10 +40,8 @@
   splits:
     dev:
       artifacts:
-        recordings:
-        - dev_recordings
-        supervisions:
-        - dev_supervisions
+        recordings: [dev_recordings]
+        supervisions: [dev_supervisions]
       group: validation
       task: asr
       statistics:
@@ -62,10 +60,8 @@
           note: Arabic training versions must drop these speakers and sentences
     test:
       artifacts:
-        recordings:
-        - test_recordings
-        supervisions:
-        - test_supervisions
+        recordings: [test_recordings]
+        supervisions: [test_supervisions]
       group: test
       task: asr
       statistics:
@@ -85,18 +81,22 @@
       provenance:
         allowed_uses: [model_selection, external_evaluation]
   provenance:
-    # 来源声明：Common Voice 官方 dev / test 原样（取自 validated，文本是所念原句、未改写）；说话人是发布方的 client_id；
-    # 本方没人听审。与训练说话人零重叠；test 是公开测试集，可对外评测，dev 只用于选模。
+    source_verification: >-
+      沿用迁移版 dev / test 清单、朗读原稿和说话人标签。未取得 CV24 官方分表作独立核验。
     audio_construction: real_recording
     text_source: human
     speaker_source: corpus_labels
     listening: {status: none}
     allowed_uses: [model_selection]
     summary: CV 24.0 阿拉伯语 dev/test
+    source_keys:
+    - namespace: common_voice_ar
+      fields: [id]
+      pattern: 'common_voice_ar_[0-9]+$'
     preparation_status: prepared
     owner: mingdong
     usage: evaluation_only
-    description: 阿拉伯语评测用的 Common Voice 24.0 官方 dev / test 划分的 Lhotse 清单（common_voice_ar@legacy 的同名划分，音频为 mp3 原件，文本为原句，部分句子带元音符号，未清洗、未改写）。dev（64 人）与 test（1,016 人）一起供 TS-ASR、跨语言注册与背景人声评测集取说话人，test 供普通 ASR 与热词评测集取目标句。说话人与 CV 24.0 train 零重叠，dev 与 test 说话人不重叠；去元音符号后有部分句子与 train 相同，数目记在版本目录 overlap.json，阿拉伯语训练版本须去掉这些说话人和句子。只用于评测，不进训练。
+    description: 阿拉伯语评测使用 common_voice_ar@legacy 同名划分。dev 和 test 按说话人标签与迁移版 train 隔离，仍有同句。训练须排除评测说话人和同句。仅限评测。
     run_dir: /workspace/workspace/mingdong/data/amphiondata/ar-benchmarks-20261127
     scripts:
     - /workspace/workspace/mingdong/data/amphiondata/ar-benchmarks-20261127/scripts/build_eval_manifests.py

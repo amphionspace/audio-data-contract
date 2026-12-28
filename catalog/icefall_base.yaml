@@ -66,43 +66,43 @@
     splits:
       train:
         artifacts:
-          recordings:
-            - train_rec_0
-            - train_rec_1
-            - train_rec_2
-          supervisions:
-            - train_sup_0
-            - train_sup_1
-            - train_sup_2
+          recordings: [train_rec_0, train_rec_1, train_rec_2]
+          supervisions: [train_sup_0, train_sup_1, train_sup_2]
+        provenance:
+          allowed_uses: [train]
         statistics:
           duration_hours: 961.0543984027779
           duration_basis: 'sum of supervisions durations; overlapping segments may count speech more than once; sources: legacy_asr:LHOTSE/LibriSpeech/data/manifests/librispeech_supervisions_train-clean-100.jsonl.gz, legacy_asr:LHOTSE/LibriSpeech/data/manifests/librispeech_supervisions_train-clean-360.jsonl.gz, legacy_asr:LHOTSE/LibriSpeech/data/manifests/librispeech_supervisions_train-other-500.jsonl.gz'
       dev:
         artifacts:
-          recordings:
-            - dev_rec_0
-            - dev_rec_1
-          supervisions:
-            - dev_sup_0
-            - dev_sup_1
+          recordings: [dev_rec_0, dev_rec_1]
+          supervisions: [dev_sup_0, dev_sup_1]
         statistics:
           duration_hours: 10.508996145833333
           duration_basis: 'sum of supervisions durations; overlapping segments may count speech more than once; sources: legacy_asr:LHOTSE/LibriSpeech/data/manifests/librispeech_supervisions_dev-clean.jsonl.gz, legacy_asr:LHOTSE/LibriSpeech/data/manifests/librispeech_supervisions_dev-other.jsonl.gz'
       test_clean:
         artifacts:
-          recordings:
-            - test_clean_rec_0
-          supervisions:
-            - test_clean_sup_0
+          recordings: [test_clean_rec_0]
+          supervisions: [test_clean_sup_0]
         group: test
       test_other:
         artifacts:
-          recordings:
-            - test_other_rec_0
-          supervisions:
-            - test_other_sup_0
+          recordings: [test_other_rec_0]
+          supervisions: [test_other_sup_0]
         group: test
     provenance:
+      audio_construction: real_recording
+      text_source: unknown
+      speaker_source: corpus_labels
+      listening: {status: unknown}
+      allowed_uses: [internal_diagnosis]
+      attribution: LibriSpeech (OpenSLR 12)
+      license: cc-by-4.0
+      source_verification: >-
+        OpenSLR 12 的 LICENSE.TXT 和 README.TXT
+        说明原语料许可和 LibriVox 朗读来源。迁移清单的章节、朗读人和划分与 CHAPTERS.TXT 一致。
+        书稿对齐缺逐句听写依据。未比对原始音频包，迁移前的修订号未知。
+        训练仅限三个 train 子集。
       summary: 英文有声书朗读（LibriSpeech）；含热词和加噪版
       source: icefall pre-migration registry
       snapshot_date: '2026-08-04'
