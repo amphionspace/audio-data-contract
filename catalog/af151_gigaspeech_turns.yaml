@@ -1,0 +1,25 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: gigaspeech
+  version: asr-qc-linked-v1-20261228
+  languages: [en]
+  tasks: [asr]
+  derived_from: gigaspeech@train-punc-v1-20261102-final-v1-20261120
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/gigaspeech/versions/asr-qc-linked-v1-20261228/state.json
+  splits: {}
+  provenance:
+    preparation_status: building
+    owner: data-eval-qc
+    run_dir: af151-scale-20261226/giga-turns01
+    sources:
+    - gigaspeech@train-punc-v1-20261102-final-v1-20261120
+    description: 复核英语原录中因其他时段有相似短语而暂缓的转写，独立于已发布的首批。
+    method: 保留原文及切点，沿用既有音文逐词核对，排除已知重音频、同句、相交时段、原版隔离项及首批。核对训练读取和复建。
+    audio_construction: unknown
+    text_source: unknown
+    speaker_source: none
+    listening: {status: none}
+    allowed_uses: [internal_diagnosis]
