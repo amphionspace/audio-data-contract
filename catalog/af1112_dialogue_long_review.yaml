@@ -1,0 +1,27 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: emilia2
+  version: dialogue-long-zh-qc-v1-20261228
+  languages: [zh]
+  tasks: [asr]
+  derived_from: emilia2@extracted-enzh-flac16k-20261012
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/emilia2/versions/dialogue-long-zh-qc-v1-20261228/state.json
+  splits: {}
+  provenance:
+    preparation_status: building
+    owner: data-eval-qc
+    run_dir: af151-scale-20261226/dialogue-long01
+    sources:
+    - emilia2@extracted-enzh-flac16k-20261012
+    - emilia2_zh_dialogue_diarize@moss-transcribe-diarize-0.9B-pro4plus-sim06
+    - emilia2_zh_dialogue_diarize@moss-transcribe-diarize-0.9B-m4a64k
+    description: 中文长句音文分歧复核。只用于普通识别数据质量检查，尚未计入训练可用量。
+    method: 复用第五、六批中两份转写不同且通过来源及回放排重的 10 至 30 秒单人轮次。按时长和来源分层抽取原切段，由另一模型转写，保留原文和分歧，核查长句误拒。
+    audio_construction: unknown
+    text_source: unknown
+    speaker_source: none
+    listening: {status: none}
+    allowed_uses: [internal_diagnosis]
