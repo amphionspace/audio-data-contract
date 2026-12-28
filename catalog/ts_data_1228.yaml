@@ -1,0 +1,251 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_scene_pool
+  version: ar-solo-verified-v1-20261228
+  languages: [ar]
+  tasks: [ts_asr]
+  derived_from: common_voice_ar@legacy
+  artifacts:
+  - name: ar-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ar-solo-verified-v1-20261228/records_ar.jsonl.gz
+    expected_bytes: 127087
+    sha256: 2dd3a2ce8a93a933c6120a0dc2a16fc3f5a476aaa53e9a2fa1c14ebebba9f124
+    metadata: {record_count: 2058}
+  - name: ar-audio
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ar-solo-verified-v1-20261228/audio_index_ar.jsonl.gz
+    expected_bytes: 210527
+    sha256: a7a2d6db120ac452876a7c40fd09eb3cb5a706c46e72c27bb3b912213be21306
+    metadata: {record_count: 3087}
+  - name: ar-exclude-records
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ar-solo-verified-v1-20261228/exclude-records-masc.txt
+    expected_bytes: 896
+    sha256: bdb544f2998f476d16d27d92848083ce3a6a8f38ecb0d514f1a9131e5beb1bbe
+    metadata: {record_count: 56, split: ar}
+  - name: ar-tracks
+    kind: jsonl-metadata
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ar-solo-verified-v1-20261228/track_map_ar.jsonl.gz
+    expected_bytes: 130446
+    sha256: 5756627408dc10b9b78d2da48cf17aa6923501d479439ee74b3e31bb504a782e
+    metadata: {record_count: 3087}
+  splits:
+    ar:
+      task: ts_asr
+      artifacts: {records: [ar-records], audio_index: [ar-audio]}
+      statistics:
+        records: 2058
+        pairs: 1029
+        duration_hours: 0.97698
+        duration_basis: unique input speech, counting the shared query once per pair without enrollments
+        all_clip_hours: 3.15299
+        query_speakers: 10
+        diagnostic_records: 2002
+        diagnostic_pairs: 1001
+        diagnostic_query_hours: 0.94873
+        diagnostic_all_clip_hours: 3.06357
+  provenance:
+    dataset_family: ts_scene_pool
+    preparation_status: prepared
+    description: 阿语单人换注册冷启动诊断集。整版禁止训练，排除整对后保留 1,001 对供内部诊断。
+    audio_construction: real_recording
+    text_source: [human_final, none, unknown]
+    speaker_source: corpus_labels
+    listening: {status: none}
+    allowed_uses: [internal_diagnosis]
+    license: cc0-1.0
+    attribution: Mozilla Common Voice Arabic
+    sources:
+    - common_voice_ar@legacy:train
+    - common_voice_ar@ar-train-v1-20261128:train
+    source_keys:
+    - namespace: common_voice_ar
+      fields: [metadata.source_ids]
+    method: >-
+      每对共用一条单人查询，另取两条注册音。按语料标签配对，声纹与盲转仅作核对。
+      正例沿用规整朗读稿，human_final 是原记录标签，缺逐句听写依据。负例按配对规则置空。
+      未人工核验身份和空答，不能外推到陌生说话人、多人重叠或远场。
+    source_verification: >-
+      legacy 的 train 是迁移清单。音频路径指向 CV24，未核实 CV24 官方分表。
+      按文件名、语种、说话人标签和原稿对照 CV17。净集有 2,986 段匹配 train.tsv、17 段匹配 other.tsv。
+      后者含 3 段正负共用查询、5 段正例注册和 9 段负例注册，共 20 次引用，涉及 16 对。诊断限制覆盖整版。
+    partition_audit:
+      tables: common_voice_ar@hf-8262c16bf297
+      distinct_recordings: 3003
+      train_tsv: 2986
+      other_tsv: 17
+      other_references: 20
+      other_pairs: 16
+    isolation:
+      exclude_records: ar-exclude-records
+      open_asr_splits: 37
+      open_asr_references: 254784
+      open_asr_same_sentence_hits: 0
+      compact_arabic_sentence_pair_hits: 1
+      additional_masc_pairs: 27
+      additional_references: ['masc@hf-cb7f1f0618bd:validation', 'masc@hf-cb7f1f0618bd:test']
+      note: >-
+        规整阿语并覆盖短句，未覆盖封存材料。保留原先去空格命中的一对。补查 MASC 原始留出时同时检查注册音与查询音，另排除 27 对。
+        配对前已排除 4,610 个历史疑点片段和 19 条 CV17 开发测试同句。
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: 6a01e03de59dd44c6cdae3523c49aac95093cdaa
+      script: src/audio_data_contract/cli.py
+      origin: reconstructed
+      evidence: [ar-records, ar-audio, ar-tracks, ar-exclude-records]
+      seed: null
+      determinism: exact
+      command: |-
+        set -euo pipefail
+        resolve_ts() { audio-data-contract resolve catalog ts_scene_pool ar-solo-verified-v1-20261228 "$1"; }
+        records=$(resolve_ts ar-records)
+        blocked=$(resolve_ts ar-exclude-records)
+        gzip -dc "$records" | jq -r '.id' | grep -vxFf "$blocked"
+      note: Bash，标准输出为按原顺序保留的诊断记录键。固定输入为已登记的冻结产物，仅重放选择，不重跑配对或推理。
+- schema_version: dataset-catalog/2.0
+  dataset_id: common_voice_ar
+  version: ar-holdout-v1-20261228
+  languages: [ar]
+  tasks: [asr]
+  derived_from: common_voice_ar@ar-eval-v1-20261127
+  artifacts:
+  - name: eval-recordings
+    kind: source-keys
+    root_alias: aidc_data
+    relative_path: datasets/common_voice_ar/versions/ar-holdout-v1-20261228/recordings.txt
+    expected_bytes: 517925
+    sha256: 344bc9e68b2a5f6f9f14040f996bd27a7f2ad362ec1a640c791b4d436011f1b3
+    metadata: {record_count: 20717}
+  - name: sentence-recordings
+    kind: source-keys
+    root_alias: aidc_data
+    relative_path: datasets/common_voice_ar/versions/ar-holdout-v1-20261228/masks/sentence-recordings.txt
+    expected_bytes: 140400
+    sha256: 93904953eb43aeaee57f6088fcdbcaf2b8dc5e6a2bd5c4b8fc09dee1c62f32ba
+    metadata: {record_count: 5616}
+  - name: exclude-legacy
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/common_voice_ar/versions/ar-holdout-v1-20261228/masks/legacy.txt
+    expected_bytes: 287604
+    sha256: 744ff17621a0355b9e3c230ac0832f3c84d22d37737c733f797486d6c68f1660
+    metadata: {record_count: 5326, applies_to: 'common_voice_ar@legacy:train'}
+  - name: exclude-ar-train
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/common_voice_ar/versions/ar-holdout-v1-20261228/masks/ar-train-v1-20261128.txt
+    expected_bytes: 30668
+    sha256: bb8023a5b38d786dec49db83cc38dcc997ef11cbd0745f37bc24d9331e23719e
+    metadata: {record_count: 451, applies_to: 'common_voice_ar@ar-train-v1-20261128:train'}
+  - name: exclude-ts-1spk
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/common_voice_ar/versions/ar-holdout-v1-20261228/masks/ar-1spk-v1-20261129.exclude.txt
+    expected_bytes: 18518
+    sha256: 7e70e6d02280426748d23ff0add2ae0125eaa92112f6bad862e56f5aed008795
+    metadata: {record_count: 394, applies_to: 'ts_scene_pool@ar-1spk-v1-20261129:ar'}
+  - name: exclude-ts-alt-twins
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/common_voice_ar/versions/ar-holdout-v1-20261228/masks/ar-alt-twins-20261129-punchw-20261129.exclude.txt
+    expected_bytes: 11607
+    sha256: 52605676506b6ce8127aa941e632a2061914276fa6ba9f1a05511226b83eadbc
+    metadata: {record_count: 347, applies_to: 'ts_scene_pool@ar-alt-twins-20261129-punchw-20261129:ar'}
+  - name: exclude-ts-handover
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/common_voice_ar/versions/ar-holdout-v1-20261228/masks/ar-handover-20261129-punchw-20261129.exclude.txt
+    expected_bytes: 2157
+    sha256: c7dd15a0f4a5766495310e291d9a514016637aeb8a656cd9c360d1dc433d9525
+    metadata: {record_count: 56, applies_to: 'ts_scene_pool@ar-handover-20261129-punchw-20261129:ar'}
+  - name: exclude-ts-hard
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/common_voice_ar/versions/ar-holdout-v1-20261228/masks/ar-hard-20261129-punchw-20261129.exclude.txt
+    expected_bytes: 7044
+    sha256: 8833ce7ce68ef83cbedc25a158504c7591e4a2d77e6339f6a4ae3d4af49355ec
+    metadata: {record_count: 179, applies_to: 'ts_scene_pool@ar-hard-20261129-punchw-20261129:ar'}
+  - name: exclude-ts-near
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/common_voice_ar/versions/ar-holdout-v1-20261228/masks/ar-near-20261129-punchw-20261129.exclude.txt
+    expected_bytes: 22345
+    sha256: 5172894383c4bf771d0d50d5a9afddda0baf7ff8f859fd3d9b3f053ca7ab448e
+    metadata: {record_count: 709, applies_to: 'ts_scene_pool@ar-near-20261129-punchw-20261129:ar'}
+  - name: exclude-ts-solo
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/common_voice_ar/versions/ar-holdout-v1-20261228/masks/ar-solo-20261129-punchw-20261129.exclude.txt
+    expected_bytes: 2640
+    sha256: a9609ab4def75f33468dade3ddc8127259500e57ee112fe93d9bbbccf8716e41
+    metadata: {record_count: 84, applies_to: 'ts_scene_pool@ar-solo-20261129-punchw-20261129:ar'}
+  - name: include-priority
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/common_voice_ar/versions/ar-holdout-v1-20261228/priority-masc.include.txt
+    expected_bytes: 145206
+    sha256: 34f6dd4d7ea031a12b87e6bca5ba7dfe50ce8fc8cada12e73a058aa05ebc0521
+    metadata:
+      applies_to: common_voice_ar@legacy:train
+      record_count: 2689
+      duration_hours: 2.62452
+      duration_basis: one supervision per distinct recording after exclusions
+  splits: {}
+  provenance:
+    preparation_status: prepared
+    description: 阿语留出键及配套名单。普通 ASR 仅按 include-priority 从迁移版 train 选取 2,689 条，排除名单单独使用无法还原此子集。
+    audio_construction: unknown
+    text_source: none
+    speaker_source: none
+    listening: {status: none}
+    allowed_uses: [internal_diagnosis]
+    attribution: Mozilla Common Voice Arabic
+    license: cc0-1.0
+    sources:
+    - common_voice_ar@ar-eval-v1-20261127:dev
+    - common_voice_ar@ar-eval-v1-20261127:test
+    - common_voice_ar@legacy:train
+    - common_voice_ar@ar-train-v1-20261128:train
+    holdout:
+    - namespace: common_voice_ar
+      artifact: eval-recordings
+    - namespace: common_voice_ar
+      artifact: sentence-recordings
+    method: >-
+      保留开发和测试录音键 20,717 个。另根据阿语规整去空格同句、CV17 开发集和既有排除得到训练侧键 5,616 个。
+      六个历史场景的名单按版本追加排除，1,705 条直接命中，补齐关联配对后共 1,769 条。未命中也不代表可训练。
+    ordinary_asr:
+      source: common_voice_ar@legacy:train
+      include_records: include-priority
+      exclude_records: exclude-legacy
+      candidates: 2722
+      excluded: 33
+      additional_masc_matches: 21
+      additional_references: ['masc@hf-cb7f1f0618bd:validation', 'masc@hf-cb7f1f0618bd:test']
+      tables: common_voice_ar@hf-8262c16bf297
+      train_tsv: 2689
+      other_tsv: 0
+      source_verification: >-
+        按文件名、语种、说话人标签和朗读稿逐条核对。净集均匹配 CV17 train.tsv，至少两票赞成且无反对票。
+        无 CV17 other、dev 或 test 命中。投票来自历史分表，未核实 CV24 官方划分、跨版本波形一致性或逐词听写质量。
+        仅供普通 ASR 单独取数，与诊断集有重合。
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: 6a01e03de59dd44c6cdae3523c49aac95093cdaa
+      script: src/audio_data_contract/cli.py
+      origin: reconstructed
+      evidence: [include-priority, exclude-legacy, eval-recordings, sentence-recordings]
+      seed: null
+      determinism: exact
+      command: |-
+        set -euo pipefail
+        export LC_ALL=C
+        resolve_asr() { audio-data-contract resolve catalog common_voice_ar ar-holdout-v1-20261228 "$1"; }
+        selected=$(resolve_asr include-priority)
+        blocked=$(resolve_asr exclude-legacy)
+        comm -23 "$selected" "$blocked"
+      note: Bash，标准输出为普通 ASR 正选键。固定输入为已登记的冻结名单，仅重放净集选择，不重建历史质检或留出判定。

@@ -2523,10 +2523,8 @@
 - schema_version: dataset-catalog/2.0
   dataset_id: librispeech
   version: train-punc-v1-20261102-final-v1-20261120
-  languages:
-  - en
-  tasks:
-  - asr
+  languages: [en]
+  tasks: [asr]
   aliases: []
   derived_from: librispeech@train-punc-v1-20261102
   artifacts:
@@ -2595,21 +2593,23 @@
   splits:
     train:
       artifacts:
-        recordings:
-        - train_rec_0
-        - train_rec_1
-        - train_rec_2
-        supervisions:
-        - train_supervisions_punc_0
-        - train_supervisions_punc_1
-        - train_supervisions_punc_2
-        records_lance:
-        - record_index
+        recordings: [train_rec_0, train_rec_1, train_rec_2]
+        supervisions: [train_supervisions_punc_0, train_supervisions_punc_1, train_supervisions_punc_2]
+        records_lance: [record_index]
       statistics:
         records: 281241
         records_punctuated: 281241
       provenance: {}
   provenance:
+    audio_construction: real_recording
+    text_source: [model_output, unknown]
+    speaker_source: corpus_labels
+    listening: {status: unknown}
+    allowed_uses: [train]
+    attribution: LibriSpeech (OpenSLR 12)
+    license: cc-by-4.0
+    source_verification: preparation_state 的 metadata.rounds 为空，录音和监督表与 librispeech@train-punc-v1-20261102:train 共用。
+      文本来自书稿对齐和模型恢复标点、大小写，含回退原稿的记录，缺逐句听写依据。朗读人号来自语料。本次核对覆盖普通 ASR 训练。
     owner: mingdong
     description: librispeech@train-punc-v1-20261102（交付配方 v7set34 训练用的版本）的训练文本终版，按 audio-data-contract docs/reference/training-text.md（v1） 应用全部已执行的文本修正，替代配方原来的版本和中间修正版本。起点 librispeech@train-punc-v1-20261102；已含修正：无（各轮修正对本数据都没有改动）。其余字段、录音清单和音频照旧，引用起点版本的产物。
     source: librispeech@train-punc-v1-20261102

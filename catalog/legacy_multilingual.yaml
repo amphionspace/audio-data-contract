@@ -1,10 +1,8 @@
   - schema_version: dataset-catalog/2.0
     dataset_id: common_voice_ar
     version: legacy
-    languages:
-      - ar
-    tasks:
-      - asr
+    languages: [ar]
+    tasks: [asr]
     aliases: []
     artifacts:
       - name: dev_recordings
@@ -34,10 +32,8 @@
     splits:
       dev:
         artifacts:
-          recordings:
-            - dev_recordings
-          supervisions:
-            - dev_supervisions
+          recordings: [dev_recordings]
+          supervisions: [dev_supervisions]
         statistics:
           hours: 12.61
           recordings: 10219
@@ -46,10 +42,8 @@
           allowed_uses: [model_selection]
       test:
         artifacts:
-          recordings:
-            - test_recordings
-          supervisions:
-            - test_supervisions
+          recordings: [test_recordings]
+          supervisions: [test_supervisions]
         statistics:
           hours: 12.67
           recordings: 10498
@@ -58,23 +52,29 @@
           allowed_uses: [model_selection, external_evaluation]
       train:
         artifacts:
-          recordings:
-            - train_recordings
-          supervisions:
-            - train_supervisions
+          recordings: [train_recordings]
+          supervisions: [train_supervisions]
         statistics:
           hours: 32.97
           recordings: 28870
           supervisions: 28870
         provenance:
           allowed_uses: [train]
+          source_keys:
+          - namespace: common_voice_ar
+            fields: [id]
+            pattern: 'common_voice_ar_[0-9]+$'
     provenance:
-      # 来源声明：Common Voice 官方 train / dev / test 划分（都取自 validated，至少两人投票确认录音与原句一致），文本是所念原句、
-      # 未改写；说话人是发布方的 client_id；本方没人听审。用途按官方划分：train 可训练，dev 选模，test 选模和对外评测。
       audio_construction: real_recording
       text_source: human
       speaker_source: corpus_labels
       listening: {status: none}
+      attribution: Mozilla Common Voice 24.0 ar
+      source_verification: >-
+        train 为迁移清单。按 CV17 文件名、语种、说话人标签和原稿回查，28,073 条匹配 train，207 条匹配 other，
+        588 条匹配 dev，另 2 条仅匹配 validated。缺 CV24 分表和逐条投票依据。普通识别仅按首批正选名单取数。
+      license: cc0-1.0
+      license_evidence: 沿用阿语训练版登记，迁移副本未附许可原文。
       summary: 众包朗读阿拉伯语（Common Voice）
       has_punctuation: true
       has_true_casing:
@@ -83,10 +83,8 @@
   - schema_version: dataset-catalog/2.0
     dataset_id: fleurs_ar
     version: legacy
-    languages:
-      - ar
-    tasks:
-      - asr
+    languages: [ar]
+    tasks: [asr]
     aliases: []
     artifacts:
       - name: test_recordings
@@ -116,35 +114,37 @@
     splits:
       test:
         artifacts:
-          recordings:
-            - test_recordings
-          supervisions:
-            - test_supervisions
+          recordings: [test_recordings]
+          supervisions: [test_supervisions]
         statistics:
           hours: 1.3
           recordings: 428
           supervisions: 428
       train:
         artifacts:
-          recordings:
-            - train_recordings
-          supervisions:
-            - train_supervisions
-        statistics:
-          hours: 6.06
-          recordings: 2104
-          supervisions: 2104
+          recordings: [train_recordings]
+          supervisions: [train_supervisions]
+        statistics: {hours: 6.06, recordings: 2104, supervisions: 2104}
+        provenance:
+          allowed_uses: [train]
       validation:
         artifacts:
-          recordings:
-            - validation_recordings
-          supervisions:
-            - validation_supervisions
+          recordings: [validation_recordings]
+          supervisions: [validation_supervisions]
         statistics:
           hours: 0.86
           recordings: 295
           supervisions: 295
     provenance:
+      audio_construction: real_recording
+      text_source: unknown
+      speaker_source: none
+      listening: {status: unknown}
+      allowed_uses: [internal_diagnosis]
+      attribution: Google FLEURS ar_eg
+      license: cc-by-4.0
+      license_evidence: 沿用阿语训练版登记，迁移副本未附许可原文。
+      source_verification: 三个划分的监督表均无 speaker。文本是朗读稿，缺逐句听写依据。训练版本仅取 train。
       summary: 多语朗读阿拉伯语部分（FLEURS）
       has_punctuation: true
       has_true_casing: true

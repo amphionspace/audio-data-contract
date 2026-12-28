@@ -1,0 +1,48 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_scene_pool
+  version: cv-solo-scale-v1-20261228
+  languages: [zh, en, es, ja, ko, th]
+  tasks: [ts_asr, asr]
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/cv-solo-scale-v1-20261228/state.json
+  splits: {}
+  provenance:
+    preparation_status: building
+    owner: ts-data
+    run_dir: ts-scale-1228
+    description: Common Voice 单人朗读。仅为在建占位，不用于训练。
+    sources: [common_voice_zh@legacy-20260804, common_voice_en@legacy-20260804, common_voice_es@legacy, common_voice_ja@legacy, common_voice_ko@legacy, common_voice_th@th-train-v1-20261203]
+    method: 按原录、说话人和同句排除留出集，完整单句盲转，两路声纹核查后配对。普通识别和指定人分列。
+    audio_construction: [real_recording, simulated_mix]
+    text_source: [unknown, none]
+    speaker_source: corpus_labels
+    listening: {status: none}
+    license: [CC0-1.0]
+    allowed_uses: [internal_diagnosis]
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_scene_pool
+  version: ar-multisource-scale-v1-20261228
+  languages: [ar]
+  tasks: [ts_asr, asr]
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ar-multisource-scale-v1-20261228/state.json
+  splits: {}
+  provenance:
+    preparation_status: building
+    owner: ts-data
+    run_dir: ts-scale-1228
+    description: 阿语节目级分组、说话人复核与双人混音试制，仅登记进度。
+    sources: [emilia2@ar-asr-clean-v1-20261227, masc@ar-asr-clean-v1-20261227, yodas_ar@ar-asr-clean-v1-20261227]
+    method: 原录去重，按节目分组，跨库声纹近邻复查，区分自然对话和人工混音，区分正例和缺席目标。
+    audio_construction: [real_recording, simulated_mix]
+    text_source: [machine, unknown, none]
+    speaker_source: model_inferred
+    listening: {status: none}
+    license: [Emilia2 license not stated, MASC CC-BY-4.0, YODAS CC-BY-3.0]
+    allowed_uses: [internal_diagnosis]

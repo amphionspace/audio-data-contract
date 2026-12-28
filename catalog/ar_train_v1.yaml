@@ -2,10 +2,8 @@
 - schema_version: dataset-catalog/2.0
   dataset_id: common_voice_ar
   version: ar-train-v1-20261128
-  languages:
-  - ar
-  tasks:
-  - asr
+  languages: [ar]
+  tasks: [asr]
   aliases: []
   derived_from: common_voice_ar@legacy
   artifacts:
@@ -15,18 +13,14 @@
     relative_path: datasets/common_voice_ar/versions/ar-train-v1-20261128/cv-ar_recordings_train.jsonl.gz
     expected_bytes: 341134
     sha256: 87b672dca20be106d7d4934569c945de981881c23ec3e04e84a5e23044241989
-    metadata:
-      record_count: 32353
+    metadata: {record_count: 32353}
   - name: train_supervisions
     kind: lhotse-supervisions
     root_alias: aidc_data
     relative_path: datasets/common_voice_ar/versions/ar-train-v1-20261128/cv-ar_supervisions_train.jsonl.gz
     expected_bytes: 2202248
     sha256: 40e8eaf225c7548d6aec39cbf7b16c5d410e4b1e90f31a53581800752f542004
-    metadata:
-      record_count: 32353
-      pass_count: 32353
-      rows_with_hotwords: 5615
+    metadata: {record_count: 32353, pass_count: 32353, rows_with_hotwords: 5615}
   - name: preparation_state
     kind: dataset-state
     root_alias: aidc_data
@@ -46,12 +40,9 @@
   splits:
     train:
       artifacts:
-        recordings:
-        - train_recordings
-        supervisions:
-        - train_supervisions
-        preparation_state:
-        - preparation_state
+        recordings: [train_recordings]
+        supervisions: [train_supervisions]
+        preparation_state: [preparation_state]
       statistics:
         records: 32353
         duration_hours: 37.27
@@ -70,14 +61,10 @@
         speaker_groups_with_6_rows_1_8s: 72
   recipe_parameters:
     filter_rules: consensus-v9
-    engines:
-    - Qwen3-ASR-1.7B
-    - whisper-large-v3
+    engines: [Qwen3-ASR-1.7B, whisper-large-v3]
     language: ar
     clean_pass_only: true
-    duration_seconds:
-    - 0.3
-    - 30.0
+    duration_seconds: [0.3, 30.0]
     eval_exclusion: ar-eval-v1-20261127 speakers (CV 24.0 / 17.0 dev+test) and sentences (build_manifests.norm)
     text: 'ar-v1 (scripts/ar_text.py: ar-1 no diacritics or tatweel, NFKC; ar-2 Western digits; ar-3 Arabic marks, final mark;
       ar-4 drop Persian / Urdu letters; ar-5 drop scripts other than Arabic and Latin)'
@@ -85,18 +72,31 @@
       the text as a whole word after the same mark removal; custom.hotwords; rows whose source text was labelled for the ar-benchmarks
       vocabulary reuse that label
   provenance:
+    audio_construction: real_recording
+    text_source: unknown
+    speaker_source: corpus_labels
+    listening: {status: unknown}
+    allowed_uses: [train]
+    attribution: Mozilla Common Voice Arabic (24.0 clips, 17.0 other)
+    source_keys:
+    - namespace: common_voice_ar
+      fields: [id]
+      pattern: 'common_voice_ar_[0-9]+$'
+    source_verification: >-
+      来自迁移版 train 的 23,512 条按 CV17 表回查，23,366 条匹配 train，145 条匹配 other，1 条仅匹配 validated。
+      另有 8,841 条直接来自 CV17 other，其中 6,074 条无票。未核实 CV24 官方划分。
+      原句按 ar-v1 规整后与训练稿一致。双引擎用于筛选，缺逐句听写依据。普通 ASR 须合并 common_voice_ar@ar-holdout-v1-20261228 的 exclude-ar-train 和原排除名单。
     preparation_status: prepared
     owner: mingdong
-    description: Common Voice 阿拉伯语训练版本：CV 24.0 train 加 CV 17.0 other（录了音、投票未满）。去掉阿拉伯语评测集（ar-eval-v1-20261127）的 Common Voice
-      24.0 / 17.0 dev+test 说话人（1,081 人），以及去元音符号、统一 alef / ya / ta marbuta、去标点后与评测句相同的句子（37,204 句：CV 24.0 dev/test、MGB-2 dev/test、FLEURS
-      test、Casablanca、CV 17.0 test）；时长 0.3–30 秒。Qwen3-ASR-1.7B + whisper-large-v3 双引擎清洗（consensus-v9：阿拉伯语按 AmphionEval 原生打分口径统一写法后再比较），先抽样试跑、看过被拒样本。训练文本
-      ar-v1：去元音符号与延长符、东阿拉伯数字改西式、阿拉伯标点（، ؛ ؟）且句末有标点，与 AmphionEval 原生打分口径一致；含波斯 / 乌尔都字母的行（ar-4）和含阿拉伯、拉丁以外文字的行（ar-5）去掉。保留 32,353
-      句 / 37.27 h（源 32,793 句 / 37.7 h）。只含清洗通过的行；custom.hotwords 是 Qwen3.8-27B 标的热词（5,615 句有），custom.source_text 是规整前的原文。规则、试跑与质检见
-      run_dir README 和 finalize.json。
-    speaker_label: speaker 是 Common Voice client_id，真实说话人，跨句一致。按说话人分组共 308 组，其中 1–8 秒的句子 ≥6 句的 72 组
-    source: common_voice_ar@legacy (Common Voice 24.0 train) + common_voice_ar@hf-8262c16bf297 (Common Voice 17.0 other)
-    license:
-    - cc0-1.0
+    description: >-
+      阿语普通识别。合并迁移版 train 和 CV17 other，排除已知开发测试说话人和规整同句。
+      原清单按时长、双引擎核对和文字规则从 32,793 条中保留 32,353 条，共 37.27 小时。
+      其中 5,615 条附模型标注的热词。原稿和规整稿分别保存。
+      这些是追加隔离前的统计量。训练时须合并新旧排除，历史顺序和缓存需据此重建。
+      首批 2,710 条普通识别选集另从迁移版 train 读取。
+    speaker_label: speaker 沿用 Common Voice 的 client_id，未核验真人身份。按标签共 308 组，其中 1–8 秒的句子 ≥6 句的 72 组
+    source: common_voice_ar@legacy (迁移版 train) + common_voice_ar@hf-8262c16bf297 (Common Voice 17.0 other)
+    license: [cc0-1.0]
     run_dir: /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128
     scripts:
     - /workspace/workspace/mingdong/data/amphiondata/ar-train-20261128/scripts/build_manifests.py
@@ -114,10 +114,8 @@
 - schema_version: dataset-catalog/2.0
   dataset_id: fleurs_ar
   version: ar-train-v1-20261128
-  languages:
-  - ar
-  tasks:
-  - asr
+  languages: [ar]
+  tasks: [asr]
   aliases: []
   derived_from: fleurs_ar@legacy
   artifacts:
@@ -127,18 +125,14 @@
     relative_path: datasets/fleurs_ar/versions/ar-train-v1-20261128/fleurs-ar_recordings_train.jsonl.gz
     expected_bytes: 24206
     sha256: 63a558b5012580981fd31b2274886d06531ee33feb6c6ce2a144ae45fe0e8aad
-    metadata:
-      record_count: 2088
+    metadata: {record_count: 2088}
   - name: train_supervisions
     kind: lhotse-supervisions
     root_alias: aidc_data
     relative_path: datasets/fleurs_ar/versions/ar-train-v1-20261128/fleurs-ar_supervisions_train.jsonl.gz
     expected_bytes: 232366
     sha256: 270633b84877431e16d8e4cd73b50382cb5f48fc9744a2faa897ff7f811ae92b
-    metadata:
-      record_count: 2088
-      pass_count: 2088
-      rows_with_hotwords: 918
+    metadata: {record_count: 2088, pass_count: 2088, rows_with_hotwords: 918}
   - name: preparation_state
     kind: dataset-state
     root_alias: aidc_data
@@ -146,12 +140,9 @@
   splits:
     train:
       artifacts:
-        recordings:
-        - train_recordings
-        supervisions:
-        - train_supervisions
-        preparation_state:
-        - preparation_state
+        recordings: [train_recordings]
+        supervisions: [train_supervisions]
+        preparation_state: [preparation_state]
       statistics:
         records: 2088
         duration_hours: 5.98
@@ -179,6 +170,15 @@
     hotwords: Qwen3.8-27B, amphiondata extract_hotword prompt, 12 rows per request, no review; kept when the word occurs in
       the text as a whole word after the same mark removal; custom.hotwords
   provenance:
+    audio_construction: real_recording
+    text_source: unknown
+    speaker_source: none
+    listening: {status: unknown}
+    allowed_uses: [train]
+    attribution: Google FLEURS ar_eg train
+    source_verification: >-
+      按监督 ID 回查 fleurs_ar@legacy:train，2,088 条录音引用、切点和原句均一致，两侧均无 speaker。
+      朗读原句按 ar-v1 规整后与训练稿一致，缺逐句听写依据。本次核对覆盖普通 ASR 训练。
     preparation_status: prepared
     owner: mingdong
     description: FLEURS ar_eg train（埃及口音标准语朗读）训练版本。去掉阿拉伯语评测集（ar-eval-v1-20261127）的 Common Voice 24.0 / 17.0 dev+test 说话人（1,081

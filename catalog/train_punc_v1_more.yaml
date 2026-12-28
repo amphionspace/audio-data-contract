@@ -2,10 +2,8 @@
 - schema_version: dataset-catalog/2.0
   dataset_id: librispeech
   version: train-punc-v1-20261102
-  languages:
-  - en
-  tasks:
-  - asr
+  languages: [en]
+  tasks: [asr]
   aliases: []
   derived_from: librispeech@legacy-20260804
   artifacts:
@@ -74,24 +72,26 @@
   splits:
     train:
       artifacts:
-        recordings:
-        - train_rec_0
-        - train_rec_1
-        - train_rec_2
-        supervisions:
-        - train_supervisions_punc_0
-        - train_supervisions_punc_1
-        - train_supervisions_punc_2
-        preparation_state:
-        - preparation_state
-        records_lance:
-        - record_index
+        recordings: [train_rec_0, train_rec_1, train_rec_2]
+        supervisions: [train_supervisions_punc_0, train_supervisions_punc_1, train_supervisions_punc_2]
+        preparation_state: [preparation_state]
+        records_lance: [record_index]
       statistics:
         records: 281241
         records_punctuated: 281241
       provenance:
         preparation_status: prepared
   provenance:
+    audio_construction: real_recording
+    text_source: [model_output, unknown]
+    speaker_source: corpus_labels
+    listening: {status: unknown}
+    allowed_uses: [train]
+    attribution: LibriSpeech (OpenSLR 12)
+    license: cc-by-4.0
+    punctuated_from: librispeech@punc-written-en-v1-20261102:train
+    source_verification: preparation_state 的 metadata.punctuated_from 列出三份输入。281,241 条与这些标注逐行一致，
+      去六种标点、转小写后与 legacy 逐词一致。沿用书稿对齐、模型加标点和原稿回退的来源分类。
     preparation_status: prepared
     owner: mingdong
     description: librispeech@legacy-20260804 的 train 训练版本，目标文本换成带标点的写法（按 id 取自 datasets/librispeech/versions/punc-written-en-v1-20261102/librispeech_supervisions_train-clean-100_punc_written.jsonl.gz, datasets/librispeech/versions/punc-written-en-v1-20261102/librispeech_supervisions_train-clean-360_punc_written.jsonl.gz, datasets/librispeech/versions/punc-written-en-v1-20261102/librispeech_supervisions_train-other-500_punc_written.jsonl.gz；去掉标点和空格、转小写后与原文一致才替换，否则保留原文）。其余字段与源版本相同，录音引用源版本。
