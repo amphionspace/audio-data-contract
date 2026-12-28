@@ -1,0 +1,1031 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_asr_crosslingual
+  version: zh-paired-audit-v2-20261228
+  languages:
+  - zh
+  tasks:
+  - ts_asr
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: ts_asr_crosslingual
+    relative_path: versions/zh-v1-audit-20261210/audio-index.jsonl.gz
+    sha256: 5957d961f79ecd2d17fadf0a66dfe2b692dfc8d229c298d858f8efc13f281e5c
+    metadata:
+      record_count: 4000
+  - name: tts-k1-same-records
+    kind: audio-records
+    root_alias: ts_asr_crosslingual
+    relative_path: versions/zh-paired-audit-v2-20261228/records/tts-k1-same.jsonl.gz
+    sha256: f641cdac2dae61d74c1f1dca3cc7d5abcaff83d3671a04a4e6f5b2a97826be4e
+    metadata:
+      record_count: 97
+  - name: tts-k1-cross-records
+    kind: audio-records
+    root_alias: ts_asr_crosslingual
+    relative_path: versions/zh-paired-audit-v2-20261228/records/tts-k1-cross.jsonl.gz
+    sha256: ba7070436438090f14b023f60723808e33245d29b010ec50cb28687bac703ca1
+    metadata:
+      record_count: 97
+  - name: tts-k2-same-records
+    kind: audio-records
+    root_alias: ts_asr_crosslingual
+    relative_path: versions/zh-paired-audit-v2-20261228/records/tts-k2-same.jsonl.gz
+    sha256: 0d5fe0d04b9738065088b8dba39d507bd9fa4c7fd98fd577890c6e5adbc126ac
+    metadata:
+      record_count: 99
+  - name: tts-k2-cross-records
+    kind: audio-records
+    root_alias: ts_asr_crosslingual
+    relative_path: versions/zh-paired-audit-v2-20261228/records/tts-k2-cross.jsonl.gz
+    sha256: 5ef80084eb5741e5368bf51f6b9e1d2a49f21f91fdaf8394044b4f317bc344d3
+    metadata:
+      record_count: 99
+  splits:
+    tts-k1-same:
+      artifacts:
+        records:
+        - tts-k1-same-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 97
+        duration_hours: 0.28039
+        duration_basis: Mixture duration
+      provenance:
+        description: 'tts-k1: {"kind": "pos", "schedule": "full", "k": 1, "duration":
+          [6, 15], "sir_db": [-3, 3], "target_pool": "tts_zh", "interferer_pool":
+          "tts_zh", "enroll_pool": "tts_zh", "pair": "tts-k1", "noise_floor": {"dbfs":
+          [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools":
+          ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10,
+          "language": "zh"}'
+    tts-k1-cross:
+      artifacts:
+        records:
+        - tts-k1-cross-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 97
+        duration_hours: 0.28039
+        duration_basis: Mixture duration
+      provenance:
+        description: 'tts-k1: {"kind": "pos", "schedule": "full", "k": 1, "duration":
+          [6, 15], "sir_db": [-3, 3], "target_pool": "tts_zh", "interferer_pool":
+          "tts_zh", "enroll_pool": "tts_en", "pair": "tts-k1", "noise_floor": {"dbfs":
+          [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools":
+          ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10,
+          "language": "zh"}'
+    tts-k2-same:
+      artifacts:
+        records:
+        - tts-k2-same-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 99
+        duration_hours: 0.280679
+        duration_basis: Mixture duration
+      provenance:
+        description: 'tts-k2: {"kind": "pos", "schedule": "full", "k": 2, "duration":
+          [6, 15], "sir_db": [-3, 3], "target_pool": "tts_zh", "interferer_pool":
+          "tts_zh", "enroll_pool": "tts_zh", "pair": "tts-k2", "noise_floor": {"dbfs":
+          [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools":
+          ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10,
+          "language": "zh"}'
+    tts-k2-cross:
+      artifacts:
+        records:
+        - tts-k2-cross-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 99
+        duration_hours: 0.280679
+        duration_basis: Mixture duration
+      provenance:
+        description: 'tts-k2: {"kind": "pos", "schedule": "full", "k": 2, "duration":
+          [6, 15], "sir_db": [-3, 3], "target_pool": "tts_zh", "interferer_pool":
+          "tts_zh", "enroll_pool": "tts_en", "pair": "tts-k2", "noise_floor": {"dbfs":
+          [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools":
+          ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10,
+          "language": "zh"}'
+  provenance:
+    status: complete
+    synthetic: full
+    audio_construction: [tts, simulated_mix]
+    text_source: unknown
+    speaker_source: construction
+    listening: {status: none}
+    allowed_uses: [model_selection]
+    description: 由 ts_asr_crosslingual@zh-v1-audit-20261210 原样选取。同语言和跨语言注册逐对核对混音、目标说话人、目标句与干扰人，排除不配对的两侧。
+    sources:
+    - ts_asr_crosslingual@zh-v1-audit-20261210:tts-k1-same
+    - ts_asr_crosslingual@zh-v1-audit-20261210:tts-k1-cross
+    - ts_asr_crosslingual@zh-v1-audit-20261210:tts-k2-same
+    - ts_asr_crosslingual@zh-v1-audit-20261210:tts-k2-cross
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_asr_crosslingual
+  version: en-paired-audit-v2-20261228
+  languages:
+  - en
+  tasks:
+  - ts_asr
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: ts_asr_crosslingual
+    relative_path: versions/en-v1-audit-20261210/audio-index.jsonl.gz
+    sha256: 75e8885a8d4d4284b01ed57a8dbbe66fcce91eb688fecfb4fe8ec5e3b0b1f060
+    metadata:
+      record_count: 3600
+  - name: tts-solo-same-records
+    kind: audio-records
+    root_alias: ts_asr_crosslingual
+    relative_path: versions/en-paired-audit-v2-20261228/records/tts-solo-same.jsonl.gz
+    sha256: 4f819826b3b71717edea6102235fd72cb22d79b34dc74cf039fcfe845d7cefa1
+    metadata:
+      record_count: 94
+  - name: tts-solo-cross-records
+    kind: audio-records
+    root_alias: ts_asr_crosslingual
+    relative_path: versions/en-paired-audit-v2-20261228/records/tts-solo-cross.jsonl.gz
+    sha256: 599530f2996388d0befa50ca74489e047032afc2a1e53ae19003c0d242d97d0a
+    metadata:
+      record_count: 94
+  - name: tts-k1-same-records
+    kind: audio-records
+    root_alias: ts_asr_crosslingual
+    relative_path: versions/en-paired-audit-v2-20261228/records/tts-k1-same.jsonl.gz
+    sha256: dabed50f9e14d4aecf72b47c1890dfafa4d73683b78a028ea95d9ae90b9b52c0
+    metadata:
+      record_count: 99
+  - name: tts-k1-cross-records
+    kind: audio-records
+    root_alias: ts_asr_crosslingual
+    relative_path: versions/en-paired-audit-v2-20261228/records/tts-k1-cross.jsonl.gz
+    sha256: 4dc4c50406f551ccd76cbfd5ccf7e6c25d6e4fdee16ff2f5afd9ce9dba9c807a
+    metadata:
+      record_count: 99
+  - name: tts-k2-same-records
+    kind: audio-records
+    root_alias: ts_asr_crosslingual
+    relative_path: versions/en-paired-audit-v2-20261228/records/tts-k2-same.jsonl.gz
+    sha256: 8046079f07c4e25d5c6f43a74ab1a402c907cf79d205b4ffc244a4ffa3453495
+    metadata:
+      record_count: 96
+  - name: tts-k2-cross-records
+    kind: audio-records
+    root_alias: ts_asr_crosslingual
+    relative_path: versions/en-paired-audit-v2-20261228/records/tts-k2-cross.jsonl.gz
+    sha256: 56cdd1eb1b6cd6c500ef3ea1275ca138e52e7c2e3814385e7edcfcbe1305f05c
+    metadata:
+      record_count: 96
+  splits:
+    tts-solo-same:
+      artifacts:
+        records:
+        - tts-solo-same-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 94
+        duration_hours: 0.22428
+        duration_basis: Mixture duration
+      provenance:
+        description: 'tts-solo: {"kind": "pos", "schedule": "full", "k": 0, "duration":
+          [4, 12], "target_pool": "tts_en", "interferer_pool": "tts_en", "enroll_pool":
+          "tts_en", "pair": "tts-solo", "noise_floor": {"dbfs": [-65, -35], "kinds":
+          {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset",
+          "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "en"}'
+    tts-solo-cross:
+      artifacts:
+        records:
+        - tts-solo-cross-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 94
+        duration_hours: 0.22428
+        duration_basis: Mixture duration
+      provenance:
+        description: 'tts-solo: {"kind": "pos", "schedule": "full", "k": 0, "duration":
+          [4, 12], "target_pool": "tts_en", "interferer_pool": "tts_en", "enroll_pool":
+          "tts_zh", "pair": "tts-solo", "noise_floor": {"dbfs": [-65, -35], "kinds":
+          {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset",
+          "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "en"}'
+    tts-k1-same:
+      artifacts:
+        records:
+        - tts-k1-same-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 99
+        duration_hours: 0.286338
+        duration_basis: Mixture duration
+      provenance:
+        description: 'tts-k1: {"kind": "pos", "schedule": "full", "k": 1, "duration":
+          [6, 15], "sir_db": [-3, 3], "target_pool": "tts_en", "interferer_pool":
+          "tts_en", "enroll_pool": "tts_en", "pair": "tts-k1", "noise_floor": {"dbfs":
+          [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools":
+          ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10,
+          "language": "en"}'
+    tts-k1-cross:
+      artifacts:
+        records:
+        - tts-k1-cross-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 99
+        duration_hours: 0.286338
+        duration_basis: Mixture duration
+      provenance:
+        description: 'tts-k1: {"kind": "pos", "schedule": "full", "k": 1, "duration":
+          [6, 15], "sir_db": [-3, 3], "target_pool": "tts_en", "interferer_pool":
+          "tts_en", "enroll_pool": "tts_zh", "pair": "tts-k1", "noise_floor": {"dbfs":
+          [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools":
+          ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10,
+          "language": "en"}'
+    tts-k2-same:
+      artifacts:
+        records:
+        - tts-k2-same-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 96
+        duration_hours: 0.270829
+        duration_basis: Mixture duration
+      provenance:
+        description: 'tts-k2: {"kind": "pos", "schedule": "full", "k": 2, "duration":
+          [6, 15], "sir_db": [-3, 3], "target_pool": "tts_en", "interferer_pool":
+          "tts_en", "enroll_pool": "tts_en", "pair": "tts-k2", "noise_floor": {"dbfs":
+          [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools":
+          ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10,
+          "language": "en"}'
+    tts-k2-cross:
+      artifacts:
+        records:
+        - tts-k2-cross-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 96
+        duration_hours: 0.270829
+        duration_basis: Mixture duration
+      provenance:
+        description: 'tts-k2: {"kind": "pos", "schedule": "full", "k": 2, "duration":
+          [6, 15], "sir_db": [-3, 3], "target_pool": "tts_en", "interferer_pool":
+          "tts_en", "enroll_pool": "tts_zh", "pair": "tts-k2", "noise_floor": {"dbfs":
+          [-65, -35], "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools":
+          ["wham", "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10,
+          "language": "en"}'
+  provenance:
+    status: complete
+    synthetic: full
+    audio_construction: [tts, simulated_mix]
+    text_source: unknown
+    speaker_source: construction
+    listening: {status: none}
+    allowed_uses: [model_selection]
+    description: 由 ts_asr_crosslingual@en-v1-audit-20261210 原样选取。同语言和跨语言注册逐对核对混音、目标说话人、目标句与干扰人，排除不配对的两侧。
+    sources:
+    - ts_asr_crosslingual@en-v1-audit-20261210:tts-solo-same
+    - ts_asr_crosslingual@en-v1-audit-20261210:tts-solo-cross
+    - ts_asr_crosslingual@en-v1-audit-20261210:tts-k1-same
+    - ts_asr_crosslingual@en-v1-audit-20261210:tts-k1-cross
+    - ts_asr_crosslingual@en-v1-audit-20261210:tts-k2-same
+    - ts_asr_crosslingual@en-v1-audit-20261210:tts-k2-cross
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_asr_crosslingual
+  version: en-paired-base-v2-20261228
+  languages:
+  - en
+  tasks:
+  - ts_asr
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: ts_asr_crosslingual
+    relative_path: versions/en-v1-20261109/audio-index.jsonl.gz
+    sha256: 758efded978732e48a7c4fd583c02b1762cdaa4a3c490d49819f90e55b44ecb7
+    metadata:
+      record_count: 4400
+  - name: tts-abs1-same-records
+    kind: audio-records
+    root_alias: ts_asr_crosslingual
+    relative_path: versions/en-paired-base-v2-20261228/records/tts-abs1-same.jsonl.gz
+    sha256: edc3419c9e43062803144fcd9280cdbaba458f80cceb4ea2bb7743da549da64d
+    metadata:
+      record_count: 97
+  - name: tts-abs1-cross-records
+    kind: audio-records
+    root_alias: ts_asr_crosslingual
+    relative_path: versions/en-paired-base-v2-20261228/records/tts-abs1-cross.jsonl.gz
+    sha256: f6a3db8de1a9bb107c9bf81cd2fc836e8d79c4916d95a5227d0c7e25f6b217d1
+    metadata:
+      record_count: 97
+  - name: tts-abs2-same-records
+    kind: audio-records
+    root_alias: ts_asr_crosslingual
+    relative_path: versions/en-paired-base-v2-20261228/records/tts-abs2-same.jsonl.gz
+    sha256: 365483023f6c7aaf6e98165249cb8aee30463d0773764e7e5a94d946d410b218
+    metadata:
+      record_count: 98
+  - name: tts-abs2-cross-records
+    kind: audio-records
+    root_alias: ts_asr_crosslingual
+    relative_path: versions/en-paired-base-v2-20261228/records/tts-abs2-cross.jsonl.gz
+    sha256: 99a455e23d82bb16d81ce91492fa9e60d3cb7eb439f3d60a75e0a5c8266d4d75
+    metadata:
+      record_count: 98
+  splits:
+    tts-abs1-same:
+      artifacts:
+        records:
+        - tts-abs1-same-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 97
+        duration_hours: 0.269966
+        duration_basis: Mixture duration
+      provenance:
+        description: 'tts-abs1: {"kind": "neg", "k": 1, "duration": [6, 15], "target_pool":
+          "tts_en", "interferer_pool": "tts_en", "enroll_pool": "tts_en", "pair":
+          "tts-abs1", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15,
+          "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]},
+          "enroll_store_seconds": 10, "language": "en"}'
+    tts-abs1-cross:
+      artifacts:
+        records:
+        - tts-abs1-cross-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 97
+        duration_hours: 0.269966
+        duration_basis: Mixture duration
+      provenance:
+        description: 'tts-abs1: {"kind": "neg", "k": 1, "duration": [6, 15], "target_pool":
+          "tts_en", "interferer_pool": "tts_en", "enroll_pool": "tts_zh", "pair":
+          "tts-abs1", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15,
+          "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]},
+          "enroll_store_seconds": 10, "language": "en"}'
+    tts-abs2-same:
+      artifacts:
+        records:
+        - tts-abs2-same-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 98
+        duration_hours: 0.286937
+        duration_basis: Mixture duration
+      provenance:
+        description: 'tts-abs2: {"kind": "neg", "k": 2, "duration": [6, 15], "target_pool":
+          "tts_en", "interferer_pool": "tts_en", "enroll_pool": "tts_en", "pair":
+          "tts-abs2", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15,
+          "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]},
+          "enroll_store_seconds": 10, "language": "en"}'
+    tts-abs2-cross:
+      artifacts:
+        records:
+        - tts-abs2-cross-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 98
+        duration_hours: 0.286937
+        duration_basis: Mixture duration
+      provenance:
+        description: 'tts-abs2: {"kind": "neg", "k": 2, "duration": [6, 15], "target_pool":
+          "tts_en", "interferer_pool": "tts_en", "enroll_pool": "tts_zh", "pair":
+          "tts-abs2", "noise_floor": {"dbfs": [-65, -35], "kinds": {"white": 0.15,
+          "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset", "dns5_freesound"]},
+          "enroll_store_seconds": 10, "language": "en"}'
+  provenance:
+    status: complete
+    synthetic: full
+    audio_construction: [tts, simulated_mix]
+    text_source: unknown
+    speaker_source: construction
+    listening: {status: none}
+    allowed_uses: [model_selection]
+    description: 由 ts_asr_crosslingual@en-v1-20261109 原样选取。同语言和跨语言注册逐对核对混音、目标说话人、目标句与干扰人，排除不配对的两侧。
+    sources:
+    - ts_asr_crosslingual@en-v1-20261109:tts-abs1-same
+    - ts_asr_crosslingual@en-v1-20261109:tts-abs1-cross
+    - ts_asr_crosslingual@en-v1-20261109:tts-abs2-same
+    - ts_asr_crosslingual@en-v1-20261109:tts-abs2-cross
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_asr_crosslingual
+  version: ar-paired-audit-v2-20261228
+  languages:
+  - ar
+  tasks:
+  - ts_asr
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: ts_asr_crosslingual
+    relative_path: versions/ar-v1-audit-20261210/audio-index.jsonl.gz
+    sha256: 8f18b36e04c10a4009be85998154aef52b3ad0a710a08ccef38bd56e07970435
+    metadata:
+      record_count: 2400
+  - name: cv-k2-same-records
+    kind: audio-records
+    root_alias: ts_asr_crosslingual
+    relative_path: versions/ar-paired-audit-v2-20261228/records/cv-k2-same.jsonl.gz
+    sha256: e1e054042463e323f3ca18e64712c61bcf92127eedbacee083ac3e75a45c862b
+    metadata:
+      record_count: 117
+  - name: cv-k2-cross-records
+    kind: audio-records
+    root_alias: ts_asr_crosslingual
+    relative_path: versions/ar-paired-audit-v2-20261228/records/cv-k2-cross.jsonl.gz
+    sha256: 797745820ed9f111e43ad9ae86b41df82fc9880e4ea47f73dff38c77c2ad33c0
+    metadata:
+      record_count: 117
+  splits:
+    cv-k2-same:
+      artifacts:
+        records:
+        - cv-k2-same-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 117
+        duration_hours: 0.340202
+        duration_basis: Mixture duration
+      provenance:
+        description: 'cv-k2: {"kind": "pos", "schedule": "full", "k": 2, "duration":
+          [6, 15], "sir_db": [-3, 3], "target_pool": "cv_ar", "interferer_pool": "cvi_ar",
+          "enroll_pool": "cv_ar", "pair": "cv-k2", "noise_floor": {"dbfs": [-65, -35],
+          "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham",
+          "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language":
+          "ar"}'
+    cv-k2-cross:
+      artifacts:
+        records:
+        - cv-k2-cross-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 117
+        duration_hours: 0.340202
+        duration_basis: Mixture duration
+      provenance:
+        description: 'cv-k2: {"kind": "pos", "schedule": "full", "k": 2, "duration":
+          [6, 15], "sir_db": [-3, 3], "target_pool": "cv_ar", "interferer_pool": "cvi_ar",
+          "enroll_pool": "cv_en", "pair": "cv-k2", "noise_floor": {"dbfs": [-65, -35],
+          "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham",
+          "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language":
+          "ar"}'
+  provenance:
+    status: complete
+    synthetic: full
+    audio_construction: simulated_mix
+    text_source: unknown
+    speaker_source: construction
+    listening: {status: none}
+    allowed_uses: [model_selection]
+    description: 由 ts_asr_crosslingual@ar-v1-audit-20261210 原样选取。同语言和跨语言注册逐对核对混音、目标说话人、目标句与干扰人，排除不配对的两侧。
+    sources:
+    - ts_asr_crosslingual@ar-v1-audit-20261210:cv-k2-same
+    - ts_asr_crosslingual@ar-v1-audit-20261210:cv-k2-cross
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_asr_crosslingual
+  version: es-paired-base-v2-20261228
+  languages:
+  - es
+  tasks:
+  - ts_asr
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: ts_asr_crosslingual
+    relative_path: versions/es-v1-20261111/audio-index.jsonl.gz
+    expected_bytes: 124271
+    sha256: c4aa2f6b96628f02713e34ec73f73e8fd2466b40eb704e256e6f720ffed4e63a
+    metadata:
+      record_count: 2400
+  - name: cv-solo-same-records
+    kind: audio-records
+    root_alias: ts_asr_crosslingual
+    relative_path: versions/es-paired-base-v2-20261228/records/cv-solo-same.jsonl.gz
+    sha256: 5c199f41a029fc6c94b86837e320ba30a990d2a5708eae9e254191f0b254ed7f
+    metadata:
+      record_count: 119
+  - name: cv-solo-cross-records
+    kind: audio-records
+    root_alias: ts_asr_crosslingual
+    relative_path: versions/es-paired-base-v2-20261228/records/cv-solo-cross.jsonl.gz
+    sha256: 7006934d8038de58c986955bec5b18aaf5f52ca3093193d88c2ade14ea5bda7c
+    metadata:
+      record_count: 119
+  - name: cv-k1-same-records
+    kind: audio-records
+    root_alias: ts_asr_crosslingual
+    relative_path: versions/es-paired-base-v2-20261228/records/cv-k1-same.jsonl.gz
+    sha256: 553b629e77a6b4a67dbace63fe24cd23ce40e1e03b69bea32de7b770387e08a9
+    metadata:
+      record_count: 118
+  - name: cv-k1-cross-records
+    kind: audio-records
+    root_alias: ts_asr_crosslingual
+    relative_path: versions/es-paired-base-v2-20261228/records/cv-k1-cross.jsonl.gz
+    sha256: fed75367334e741d43c6b51fc9cae1c0400c8b966e6537d3e55be17038fa92ec
+    metadata:
+      record_count: 118
+  - name: cv-k2-same-records
+    kind: audio-records
+    root_alias: ts_asr_crosslingual
+    relative_path: versions/es-paired-base-v2-20261228/records/cv-k2-same.jsonl.gz
+    sha256: 2e142bba9b4b8df00527ebfc0a4e37055f2aca46ccba22478fda6187659a9461
+    metadata:
+      record_count: 117
+  - name: cv-k2-cross-records
+    kind: audio-records
+    root_alias: ts_asr_crosslingual
+    relative_path: versions/es-paired-base-v2-20261228/records/cv-k2-cross.jsonl.gz
+    sha256: a9d0fb508e694ce49844c05147b02045eb3d4cd0418df0a1efae864bcf11218e
+    metadata:
+      record_count: 117
+  splits:
+    cv-solo-same:
+      artifacts:
+        records:
+        - cv-solo-same-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 119
+        duration_hours: 0.302358
+        duration_basis: Mixture duration
+      provenance:
+        description: 'cv-solo: {"kind": "pos", "schedule": "full", "k": 0, "duration":
+          [4, 12], "target_pool": "cv_es", "interferer_pool": "cvi_es", "enroll_pool":
+          "cv_es", "pair": "cv-solo", "noise_floor": {"dbfs": [-65, -35], "kinds":
+          {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset",
+          "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "es"}'
+    cv-solo-cross:
+      artifacts:
+        records:
+        - cv-solo-cross-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 119
+        duration_hours: 0.302358
+        duration_basis: Mixture duration
+      provenance:
+        description: 'cv-solo: {"kind": "pos", "schedule": "full", "k": 0, "duration":
+          [4, 12], "target_pool": "cv_es", "interferer_pool": "cvi_es", "enroll_pool":
+          "cv_en", "pair": "cv-solo", "noise_floor": {"dbfs": [-65, -35], "kinds":
+          {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset",
+          "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "es"}'
+    cv-k1-same:
+      artifacts:
+        records:
+        - cv-k1-same-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 118
+        duration_hours: 0.373296
+        duration_basis: Mixture duration
+      provenance:
+        description: 'cv-k1: {"kind": "pos", "schedule": "full", "k": 1, "duration":
+          [6, 15], "sir_db": [-3, 3], "target_pool": "cv_es", "interferer_pool": "cvi_es",
+          "enroll_pool": "cv_es", "pair": "cv-k1", "noise_floor": {"dbfs": [-65, -35],
+          "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham",
+          "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language":
+          "es"}'
+    cv-k1-cross:
+      artifacts:
+        records:
+        - cv-k1-cross-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 118
+        duration_hours: 0.373296
+        duration_basis: Mixture duration
+      provenance:
+        description: 'cv-k1: {"kind": "pos", "schedule": "full", "k": 1, "duration":
+          [6, 15], "sir_db": [-3, 3], "target_pool": "cv_es", "interferer_pool": "cvi_es",
+          "enroll_pool": "cv_en", "pair": "cv-k1", "noise_floor": {"dbfs": [-65, -35],
+          "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham",
+          "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language":
+          "es"}'
+    cv-k2-same:
+      artifacts:
+        records:
+        - cv-k2-same-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 117
+        duration_hours: 0.352041
+        duration_basis: Mixture duration
+      provenance:
+        description: 'cv-k2: {"kind": "pos", "schedule": "full", "k": 2, "duration":
+          [6, 15], "sir_db": [-3, 3], "target_pool": "cv_es", "interferer_pool": "cvi_es",
+          "enroll_pool": "cv_es", "pair": "cv-k2", "noise_floor": {"dbfs": [-65, -35],
+          "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham",
+          "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language":
+          "es"}'
+    cv-k2-cross:
+      artifacts:
+        records:
+        - cv-k2-cross-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 117
+        duration_hours: 0.352041
+        duration_basis: Mixture duration
+      provenance:
+        description: 'cv-k2: {"kind": "pos", "schedule": "full", "k": 2, "duration":
+          [6, 15], "sir_db": [-3, 3], "target_pool": "cv_es", "interferer_pool": "cvi_es",
+          "enroll_pool": "cv_en", "pair": "cv-k2", "noise_floor": {"dbfs": [-65, -35],
+          "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham",
+          "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language":
+          "es"}'
+  provenance:
+    status: complete
+    synthetic: full
+    audio_construction: simulated_mix
+    text_source: unknown
+    speaker_source: construction
+    listening: {status: none}
+    allowed_uses: [model_selection]
+    description: 由 ts_asr_crosslingual@es-v1-20261111 原样选取。同语言和跨语言注册逐对核对混音、目标说话人、目标句与干扰人，排除不配对的两侧。
+    sources:
+    - ts_asr_crosslingual@es-v1-20261111:cv-solo-same
+    - ts_asr_crosslingual@es-v1-20261111:cv-solo-cross
+    - ts_asr_crosslingual@es-v1-20261111:cv-k1-same
+    - ts_asr_crosslingual@es-v1-20261111:cv-k1-cross
+    - ts_asr_crosslingual@es-v1-20261111:cv-k2-same
+    - ts_asr_crosslingual@es-v1-20261111:cv-k2-cross
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_asr_crosslingual
+  version: id-paired-audit-v2-20261228
+  languages:
+  - id
+  tasks:
+  - ts_asr
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: ts_asr_crosslingual
+    relative_path: versions/id-v1-audit-20261211/audio-index.jsonl.gz
+    sha256: a1c3177147b271a9002ec560cc0be844b352046f1950a929fa7aed37ec0a5763
+    metadata:
+      record_count: 2400
+  - name: cv-k2-same-records
+    kind: audio-records
+    root_alias: ts_asr_crosslingual
+    relative_path: versions/id-paired-audit-v2-20261228/records/cv-k2-same.jsonl.gz
+    sha256: 83581c73ae85961f5d2a490cab6c4f380e5c5ea7cf096df4f37f6ef7e45ef597
+    metadata:
+      record_count: 119
+  - name: cv-k2-cross-records
+    kind: audio-records
+    root_alias: ts_asr_crosslingual
+    relative_path: versions/id-paired-audit-v2-20261228/records/cv-k2-cross.jsonl.gz
+    sha256: 08a1bd8ccce5472d7ee826507bcde8467bf06cdcfe02f0a9e530d67e3a8187a5
+    metadata:
+      record_count: 119
+  splits:
+    cv-k2-same:
+      artifacts:
+        records:
+        - cv-k2-same-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 119
+        duration_hours: 0.342899
+        duration_basis: Mixture duration
+      provenance:
+        description: 'cv-k2: {"kind": "pos", "schedule": "full", "k": 2, "duration":
+          [6, 15], "sir_db": [-3, 3], "target_pool": "cv_id", "interferer_pool": "cvi_id",
+          "enroll_pool": "cv_id", "pair": "cv-k2", "noise_floor": {"dbfs": [-65, -35],
+          "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham",
+          "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language":
+          "id"}'
+    cv-k2-cross:
+      artifacts:
+        records:
+        - cv-k2-cross-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 119
+        duration_hours: 0.342899
+        duration_basis: Mixture duration
+      provenance:
+        description: 'cv-k2: {"kind": "pos", "schedule": "full", "k": 2, "duration":
+          [6, 15], "sir_db": [-3, 3], "target_pool": "cv_id", "interferer_pool": "cvi_id",
+          "enroll_pool": "cv_en", "pair": "cv-k2", "noise_floor": {"dbfs": [-65, -35],
+          "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham",
+          "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language":
+          "id"}'
+  provenance:
+    status: complete
+    synthetic: full
+    audio_construction: simulated_mix
+    text_source: unknown
+    speaker_source: construction
+    listening: {status: none}
+    allowed_uses: [model_selection]
+    description: 由 ts_asr_crosslingual@id-v1-audit-20261211 原样选取。同语言和跨语言注册逐对核对混音、目标说话人、目标句与干扰人，排除不配对的两侧。
+    sources:
+    - ts_asr_crosslingual@id-v1-audit-20261211:cv-k2-same
+    - ts_asr_crosslingual@id-v1-audit-20261211:cv-k2-cross
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_asr_crosslingual
+  version: ja-paired-base-v2-20261228
+  languages:
+  - ja
+  tasks:
+  - ts_asr
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: ts_asr_crosslingual
+    relative_path: versions/ja-v1-20261203/audio-index.jsonl.gz
+    sha256: ce9957bf3d25e5c24147dc82c31354d915764a8552c2b825f8c5650d1bff8462
+    metadata:
+      record_count: 2400
+  - name: cv-k1-same-records
+    kind: audio-records
+    root_alias: ts_asr_crosslingual
+    relative_path: versions/ja-paired-base-v2-20261228/records/cv-k1-same.jsonl.gz
+    sha256: c728dd51b966e08a4541329fa0b48a0e258380876d9d9a0ebf08049191163ff5
+    metadata:
+      record_count: 119
+  - name: cv-k1-cross-records
+    kind: audio-records
+    root_alias: ts_asr_crosslingual
+    relative_path: versions/ja-paired-base-v2-20261228/records/cv-k1-cross.jsonl.gz
+    sha256: 455532f975b3708441860c9f52659330b2916badf94da7e14cb1a0f49ded80a0
+    metadata:
+      record_count: 119
+  - name: cv-k2-same-records
+    kind: audio-records
+    root_alias: ts_asr_crosslingual
+    relative_path: versions/ja-paired-base-v2-20261228/records/cv-k2-same.jsonl.gz
+    sha256: ba835fc7d023413caf73bb779b379291b6af12d50f5ba718b3fb13545e587058
+    metadata:
+      record_count: 119
+  - name: cv-k2-cross-records
+    kind: audio-records
+    root_alias: ts_asr_crosslingual
+    relative_path: versions/ja-paired-base-v2-20261228/records/cv-k2-cross.jsonl.gz
+    sha256: 399f8d818898e32caab42f456ff2cbe23d434c323adcdeddcb601f94a027b026
+    metadata:
+      record_count: 119
+  splits:
+    cv-k1-same:
+      artifacts:
+        records:
+        - cv-k1-same-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 119
+        duration_hours: 0.375482
+        duration_basis: Mixture duration
+      provenance:
+        description: 'cv-k1: {"kind": "pos", "schedule": "full", "k": 1, "duration":
+          [6, 15], "sir_db": [-3, 3], "target_pool": "cv_ja", "interferer_pool": "cvi_ja",
+          "enroll_pool": "cv_ja", "pair": "cv-k1", "noise_floor": {"dbfs": [-65, -35],
+          "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham",
+          "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language":
+          "ja"}'
+    cv-k1-cross:
+      artifacts:
+        records:
+        - cv-k1-cross-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 119
+        duration_hours: 0.375482
+        duration_basis: Mixture duration
+      provenance:
+        description: 'cv-k1: {"kind": "pos", "schedule": "full", "k": 1, "duration":
+          [6, 15], "sir_db": [-3, 3], "target_pool": "cv_ja", "interferer_pool": "cvi_ja",
+          "enroll_pool": "cv_en", "pair": "cv-k1", "noise_floor": {"dbfs": [-65, -35],
+          "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham",
+          "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language":
+          "ja"}'
+    cv-k2-same:
+      artifacts:
+        records:
+        - cv-k2-same-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 119
+        duration_hours: 0.35852
+        duration_basis: Mixture duration
+      provenance:
+        description: 'cv-k2: {"kind": "pos", "schedule": "full", "k": 2, "duration":
+          [6, 15], "sir_db": [-3, 3], "target_pool": "cv_ja", "interferer_pool": "cvi_ja",
+          "enroll_pool": "cv_ja", "pair": "cv-k2", "noise_floor": {"dbfs": [-65, -35],
+          "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham",
+          "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language":
+          "ja"}'
+    cv-k2-cross:
+      artifacts:
+        records:
+        - cv-k2-cross-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 119
+        duration_hours: 0.35852
+        duration_basis: Mixture duration
+      provenance:
+        description: 'cv-k2: {"kind": "pos", "schedule": "full", "k": 2, "duration":
+          [6, 15], "sir_db": [-3, 3], "target_pool": "cv_ja", "interferer_pool": "cvi_ja",
+          "enroll_pool": "cv_en", "pair": "cv-k2", "noise_floor": {"dbfs": [-65, -35],
+          "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham",
+          "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language":
+          "ja"}'
+  provenance:
+    status: complete
+    synthetic: full
+    audio_construction: simulated_mix
+    text_source: unknown
+    speaker_source: construction
+    listening: {status: none}
+    allowed_uses: [model_selection]
+    description: 由 ts_asr_crosslingual@ja-v1-20261203 原样选取。同语言和跨语言注册逐对核对混音、目标说话人、目标句与干扰人，排除不配对的两侧。
+    sources:
+    - ts_asr_crosslingual@ja-v1-20261203:cv-k1-same
+    - ts_asr_crosslingual@ja-v1-20261203:cv-k1-cross
+    - ts_asr_crosslingual@ja-v1-20261203:cv-k2-same
+    - ts_asr_crosslingual@ja-v1-20261203:cv-k2-cross
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_asr_crosslingual
+  version: th-paired-audit-v2-20261228
+  languages:
+  - th
+  tasks:
+  - ts_asr
+  artifacts:
+  - name: audio-index
+    kind: audio-index
+    root_alias: ts_asr_crosslingual
+    relative_path: versions/th-v1-audit-20261211/audio-index.jsonl.gz
+    sha256: 5c811665bf1497d0756d218e620a5e7b7859c3f1cdeddeca353ef90a0e4b815d
+    metadata:
+      record_count: 2400
+  - name: cv-solo-same-records
+    kind: audio-records
+    root_alias: ts_asr_crosslingual
+    relative_path: versions/th-paired-audit-v2-20261228/records/cv-solo-same.jsonl.gz
+    sha256: f1430f949d6820c494a99c95139599265b01d1ba5e95e68f97a4070754202394
+    metadata:
+      record_count: 119
+  - name: cv-solo-cross-records
+    kind: audio-records
+    root_alias: ts_asr_crosslingual
+    relative_path: versions/th-paired-audit-v2-20261228/records/cv-solo-cross.jsonl.gz
+    sha256: 46810c7ad35f5abc2d2844782cf9b097b2c3318a9159818347c5ec31e6508256
+    metadata:
+      record_count: 119
+  - name: cv-k2-same-records
+    kind: audio-records
+    root_alias: ts_asr_crosslingual
+    relative_path: versions/th-paired-audit-v2-20261228/records/cv-k2-same.jsonl.gz
+    sha256: f9a6268ab4c22654e500386336ed82cde97ad67bb5cd3e28f2ef96e8c8320914
+    metadata:
+      record_count: 119
+  - name: cv-k2-cross-records
+    kind: audio-records
+    root_alias: ts_asr_crosslingual
+    relative_path: versions/th-paired-audit-v2-20261228/records/cv-k2-cross.jsonl.gz
+    sha256: fe89b0e545333710c067e338571a17731f26a5cfc300d3dd98b07f9ff17adf1b
+    metadata:
+      record_count: 119
+  splits:
+    cv-solo-same:
+      artifacts:
+        records:
+        - cv-solo-same-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 119
+        duration_hours: 0.280069
+        duration_basis: Mixture duration
+      provenance:
+        description: 'cv-solo: {"kind": "pos", "schedule": "full", "k": 0, "duration":
+          [4, 12], "target_pool": "cv_th", "interferer_pool": "cvi_th", "enroll_pool":
+          "cv_th", "pair": "cv-solo", "noise_floor": {"dbfs": [-65, -35], "kinds":
+          {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset",
+          "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "th"}'
+    cv-solo-cross:
+      artifacts:
+        records:
+        - cv-solo-cross-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 119
+        duration_hours: 0.280069
+        duration_basis: Mixture duration
+      provenance:
+        description: 'cv-solo: {"kind": "pos", "schedule": "full", "k": 0, "duration":
+          [4, 12], "target_pool": "cv_th", "interferer_pool": "cvi_th", "enroll_pool":
+          "cv_en", "pair": "cv-solo", "noise_floor": {"dbfs": [-65, -35], "kinds":
+          {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham", "dns5_audioset",
+          "dns5_freesound"]}, "enroll_store_seconds": 10, "language": "th"}'
+    cv-k2-same:
+      artifacts:
+        records:
+        - cv-k2-same-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 119
+        duration_hours: 0.348525
+        duration_basis: Mixture duration
+      provenance:
+        description: 'cv-k2: {"kind": "pos", "schedule": "full", "k": 2, "duration":
+          [6, 15], "sir_db": [-3, 3], "target_pool": "cv_th", "interferer_pool": "cvi_th",
+          "enroll_pool": "cv_th", "pair": "cv-k2", "noise_floor": {"dbfs": [-65, -35],
+          "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham",
+          "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language":
+          "th"}'
+    cv-k2-cross:
+      artifacts:
+        records:
+        - cv-k2-cross-records
+        audio_index:
+        - audio-index
+      task: ts_asr
+      statistics:
+        records: 119
+        duration_hours: 0.348525
+        duration_basis: Mixture duration
+      provenance:
+        description: 'cv-k2: {"kind": "pos", "schedule": "full", "k": 2, "duration":
+          [6, 15], "sir_db": [-3, 3], "target_pool": "cv_th", "interferer_pool": "cvi_th",
+          "enroll_pool": "cv_en", "pair": "cv-k2", "noise_floor": {"dbfs": [-65, -35],
+          "kinds": {"white": 0.15, "pink": 0.15, "real": 0.7}, "real_pools": ["wham",
+          "dns5_audioset", "dns5_freesound"]}, "enroll_store_seconds": 10, "language":
+          "th"}'
+  provenance:
+    status: complete
+    synthetic: full
+    audio_construction: simulated_mix
+    text_source: unknown
+    speaker_source: construction
+    listening: {status: none}
+    allowed_uses: [model_selection]
+    description: 由 ts_asr_crosslingual@th-v1-audit-20261211 原样选取。同语言和跨语言注册逐对核对混音、目标说话人、目标句与干扰人，排除不配对的两侧。
+    sources:
+    - ts_asr_crosslingual@th-v1-audit-20261211:cv-solo-same
+    - ts_asr_crosslingual@th-v1-audit-20261211:cv-solo-cross
+    - ts_asr_crosslingual@th-v1-audit-20261211:cv-k2-same
+    - ts_asr_crosslingual@th-v1-audit-20261211:cv-k2-cross
