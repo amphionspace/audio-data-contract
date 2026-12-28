@@ -1,0 +1,56 @@
+dataset_id: hotword_bench_negative
+version: v1-20261228
+seed: 20261228
+max_records: 500
+list_size: 50
+ts_sources: [benchmark, farfield, handover, hotwords, noise, shortseg, singing]
+languages:
+  ar:
+    records: 500
+    vocabulary_sha256: c1e9403d8650900d178be0000ba5a96e1fab9f32b44f6f5d15c387ae0ac90aa9
+    train:
+      - common_voice_ar/versions/ar-train-v1-20261128/cv-ar_supervisions_train.jsonl.gz
+      - fleurs_ar/versions/ar-train-v1-20261128/fleurs-ar_supervisions_train.jsonl.gz
+      - mgb2/versions/ar-train-v1-20261128/mgb2_supervisions_train.jsonl.gz
+  es:
+    records: 500
+    vocabulary_sha256: b747b883adaf8ffe1d0d40b062002e90252816447fabd319f2ec57a4527df0ed
+    train:
+      - common_voice_es/versions/legacy/manifests/cv-es_supervisions_train.jsonl.gz
+      - common_voice_es/versions/cv27-train-v1-20261111/cv27-es_supervisions_train.jsonl.gz
+  id:
+    records: 209
+    vocabulary_sha256: ba114aa000824947ece980e56ac55603cedf04c743a8975c4802aaebc8d31732
+    train:
+      - common_voice_id/versions/id-train-v1-20261203/common_voice_id_supervisions_train.jsonl.gz
+      - fleurs_id/versions/id-train-v1-20261203/fleurs_id_supervisions_train.jsonl.gz
+  ja:
+    records: 500
+    vocabulary_sha256: 6a6968ab8cd848fe1e83e914ea9857e06bc0fd94011899a0846742cdb648a6e6
+    train:
+      - common_voice_ja/versions/ja-train-v1-20261203/common_voice_ja_supervisions_train.jsonl.gz
+      - fleurs_ja/versions/ja-train-v1-20261203/fleurs_ja_supervisions_train.jsonl.gz
+  ko:
+    records: 112
+    vocabulary_sha256: ef5f3591d800e41f26735536d402a72f05fec4e156da6b408c854b0e1037fb49
+    train:
+      - common_voice_ko/versions/ko-train-v1-20261203/common_voice_ko_supervisions_train.jsonl.gz
+      - fleurs_ko/versions/ko-train-v1-20261203/fleurs_ko_supervisions_train.jsonl.gz
+  pt:
+    records: 500
+    vocabulary_sha256: 8463549770139053286ed2daf781fd3bdd77b586f9f30f7dcfdeb034e1294ed8
+    train:
+      - common_voice_pt/versions/pt-train-v3-20261204/cv27-pt_supervisions_train.jsonl.gz
+      - fleurs_pt/versions/pt-train-v2-20261129/fleurs_pt_supervisions_train.jsonl.gz
+  ru:
+    records: 500
+    vocabulary_sha256: 497216351e6d98a5197f169ef23dc5703cab6c0650cf8328c64fe77969c0b0d1
+    train:
+      - common_voice_ru/versions/ru-train-v1-20261203/common_voice_ru_supervisions_train.jsonl.gz
+      - fleurs_ru/versions/ru-train-v1-20261203/fleurs_ru_supervisions_train.jsonl.gz
+  th:
+    records: 500
+    vocabulary_sha256: 3e0a419566e603b313d0d31008215b0225a11d6c24a66430a879ca19b4c2a6eb
+    train:
+      - common_voice_th/versions/th-train-v1-20261203/common_voice_th_supervisions_train.jsonl.gz
+      - fleurs_th/versions/th-train-v1-20261203/fleurs_th_supervisions_train.jsonl.gz
