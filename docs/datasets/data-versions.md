@@ -3770,7 +3770,7 @@ CS-Dialogue 对话中的中英混说语句
 | [emilia2@dialogue-asr-v5-20261228](../../catalog/af1112_dialogue_more_turns.yaml#L1) | 733.0 | 已登记 | 没有 |
 | [emilia2@dialogue-asr-v6-20261228](../../catalog/af1112_dialogue_sibling_turns.yaml#L1) | 62.1 | 已登记 | 没有 |
 | [emilia2@dialogue-asr-v7-20261228](../../catalog/af1112_dialogue_long_turns.yaml#L1) | 3.5 | 已登记 | 没有 |
-| [emilia2@dialogue-gap-qc-v1-20261228](../../catalog/af1112_dialogue_gap_pilot.yaml#L1) | — | 未登记 | 没有 |
+| [emilia2@dialogue-gap-qc-v1-20261228](../../catalog/af1112_dialogue_gap_pilot.yaml#L1) | 84.6 | 已登记 | 没有 |
 | [emilia2@dialogue-long-zh-qc-v1-20261228](../../catalog/af1112_dialogue_long_review.yaml#L1) | — | 未登记 | 没有 |
 | [emilia2@extracted-enzh-flac16k-20261012](../../catalog/emilia2_extracted.yaml#L140) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/emilia2/` |
 | [emilia2@ja-train-v1-20261203](../../catalog/ja_train_v1.yaml#L2) | 3,914.5 | 已登记 | 没有 |
@@ -3792,7 +3792,7 @@ CS-Dialogue 对话中的中英混说语句
 - `emilia2@dialogue-asr-v5-20261228`：中英文对话普通识别第五批，中文 195,662 条，英文 346,657 条。沿用父版内部训练范围
 - `emilia2@dialogue-asr-v6-20261228`：中英文对话普通识别第六批，中文 24,226 条，英文 21,803 条。沿用父版内部训练范围
 - `emilia2@dialogue-asr-v7-20261228`：第五、六批未收录的中文对话长句。只供普通识别训练，沿用父版授权
-- `emilia2@dialogue-gap-qc-v1-20261228`：中英文普通对话邻句间隔试点，限内部质检
+- `emilia2@dialogue-gap-qc-v1-20261228`：中英文普通对话双稿一致子集，中文 25,615 轮、英文 42,890 轮。仅供普通语音识别训练
 - `emilia2@dialogue-long-zh-qc-v1-20261228`：中文长句音文分歧复核。只用于普通识别数据质量检查，尚未计入训练可用量
 - `emilia2@extracted-enzh-flac16k-20261012`：基于 extracted-enzh-20261012 的 dialog 和 long（standalone short 已在 emilia2@tts-unified-v0.1 中，不转）：每个 m4a 用与 DATA-TTS-UNIFIED Emilia2 接入相同的 FFmpeg 7.0.2 静态版完整解码（应用 edit list）， soxr 重采样到 16 kHz 单声道，按 round(gain*x*32768) 量化为 FLAC PCM16，峰值超出时整条降增益、不削波，写后逐样本回读核对。 目的：训练读取可随机跳转、不依赖 ffmpeg（原 m4a 读一个 120 秒窗口需 1–5 秒，16 kHz FLAC 约 0.03–0.3 秒）。 这份解包数据不用于 TTS（TTS 用 emilia2@tts-unified-v0.1）。 2026-10-17 转码完成：2,101,933 个文件、112,444 h 全部成功，FLAC 共 7.29 TB，20,240 个降了增益（最小 0.64）。 2026-10-18 删除原 m4a：逐个核对 FLAC 字节数与帧数后删除，保留 23 个仍被训练读取的 m4a（见 extracted-enzh-20261012 的 m4a_removed）。 emilia2_mix、emilia2_dialog、emilia2_zh_dialogue_diarize 的音频索引仍写 .m4a 路径，open-audio-llm（#63 起）读取时自动改读同名 .flac； 其他读取方需要自行把路径换成 .flac
 - `emilia2@ja-train-v1-20261203`：Emilia2 日语训练版本：emilia2@tts-unified-v0.1 中 language = 'ja' 的行（tts-asr-rules/v1 读取），重采样为 16 kHz FLAC（scripts/build_emilia_ml.py）；按录音以同一比例 0.2633 抽取（日语第一版约 5,000 h，打散抽，不取前 N 小时）。文本是 Emilia2 自带的机器转写，与 Qwen3-ASR-1.7B 的输出高度一致（试跑 1,500 条规整后完全相同 76.6%），实质是 Qwen3-ASR 的伪标签，宜单独定权重；双引擎里只有 whisper 是独立的校验。Qwen3-ASR-1.7B + whisper-large-v3 双引擎清洗（consensus-v9，2026-12-03 起），只用清洗通过的行。训练文本：清洗输入的原文（标点照原样），整理成书面形式但不改词：去掉零宽字符，句末没有 。？！…（及半角 ? ! .）时补「。」（句末的逗号类先去掉）（finalize_ml.written）。去掉与日语评测句相同的行（NFKC、小写、去掉标点符号和空格后整句相同；至少 6 个字，scripts/ml_eval_text.py）、评测说话人（CV dev/test）和含本语种文字、拉丁字母以外文字的行。清洗对超短句（reason too_short）不拿引擎核对，这里补一道：只留至少一个引擎与标注完全一致的（去掉 0 句）。去掉事件标注：括号里的笑声、掌声、音乐等词和 ♪ 从文本里删掉，只剩事件标注的行去掉。保留 2,747,895 句 / 3914.53 h（源 2,758,693 句 / 3922.19 h）。custom.hotwords 是 Qwen3.8-27B 标的热词（amphiondata extract_hotword 提示词，12 句一批，不复核），按 NFKC 后去空格的子串在文本里出现才保留（748,088 句有），custom.hotword_labeling 记标注时的文本与模型原始抽取。评测隔离检查（open-audio-llm PR #175 规则，scripts/ml_eval_isolation.py）没有命中。多语种第一版（AF-302；用户 2026-12-03 确认全部来源都用，许可按原样登记）；规则、核对与质检见 run_dir README“收尾”与 finalize/ja/emilia2.json
