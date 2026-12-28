@@ -222,3 +222,12 @@
     - cv_bilingual@ko-v1-20261203:cv-bilingual-ko
     - cv_bilingual@ko-v1-20261203:cv-bilingual-en
     - common_voice_ko@ko-eval-v1-20261203:cv-interferer-ko
+    audio_construction:
+    - concatenated
+    - simulated_mix
+    text_source: unknown
+    speaker_source: construction
+    listening:
+      status: none
+    allowed_uses:
+    - model_selection

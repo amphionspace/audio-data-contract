@@ -796,6 +796,8 @@ def main():
     if recipe.get("compact_ko"):
         path = REPO / "catalog" / "ko_crosslingual_20261228.yaml"
         provenance = declaration["provenance"]
+        provenance.update(audio_construction=["concatenated", "simulated_mix"], text_source="unknown",
+                          speaker_source="construction", listening={"status": "none"}, allowed_uses=["model_selection"])
         provenance["sources"] = list(dict.fromkeys(provenance["sources"]))
     rows = list(yaml.safe_load(path.read_text())) if path.exists() else []
     if any(r["version"] == version for r in rows):
