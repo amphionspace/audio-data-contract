@@ -139,7 +139,17 @@ def test_registered_local_views_are_valid_and_resolvable(capsys):
     datasets = load_catalog(ROOT / "catalog")
     views = load_view_catalog(ROOT / "views", datasets)
 
-    assert len(views) == 139
+    assert len(views) == 140
+    cicc_view = views.get("cicc_wealth/asr-hotwords", "train-v1-20261228")
+    assert cicc_view.source.version == "source-20261227"
+    assert cicc_view.lineage_status == "exact"
+    cicc = resolve_view(views, datasets, cicc_view.view_id, cicc_view.version)
+    assert cicc.key == "cicc_wealth@train-v1-20261228"
+    assert set(cicc.splits) == {"train"}
+    assert cicc.artifact("record_index").metadata["rows"] == 863547
+    assert cicc.artifact("vocabulary").metadata["term_count"] == 23414
+    assert cicc.artifact("business_terms").metadata["term_count"] == 427
+    assert cicc.artifact("eval_overlap").metadata["record_count"] == 1
     for language in ("zh", "en"):
         view_id = f"common_voice_{language}/hotword-retrieval"
         version = "retrieval-v1-20261221"
@@ -207,4 +217,4 @@ def test_registered_local_views_are_valid_and_resolvable(capsys):
         assert views.get(view_id, version).lineage_status == "exact"
 
     assert main(["validate-views", str(ROOT / "views"), str(ROOT / "catalog")]) == 0
-    assert json.loads(capsys.readouterr().out) == {"views": 139}
+    assert json.loads(capsys.readouterr().out) == {"views": 140}

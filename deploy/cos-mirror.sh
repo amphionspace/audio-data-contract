@@ -22,6 +22,7 @@ export AMPHION_BUCKET_STATE_DIR=${AMPHION_BUCKET_STATE_DIR:-/tmp/cos-mirror-ab-s
 # catalog 不直接列出、但被已登记版本的 manifest 引用的目录（见 storage-zones.yaml）。
 # DATA-TTS/WenetSpeech-{Yue,Chuan,Wu} 不在这里：TTS 桶同名目录已有一份相同的（文件名与总大小一致）。
 INCLUDE=(
+  /workspace/data/cicc_wealth/audio
   /workspace/data/datasets/farfield_speech_noise
 )
 

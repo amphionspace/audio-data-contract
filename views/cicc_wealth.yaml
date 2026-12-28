@@ -1,0 +1,21 @@
+- schema_version: dataset-view/1.0
+  view_id: cicc_wealth/asr-hotwords
+  version: train-v1-20261228
+  source: {dataset_id: cicc_wealth, version: source-20261227}
+  result: {dataset_id: cicc_wealth, version: train-v1-20261228}
+  materialization: full
+  lineage_status: exact
+  transforms:
+  - name: normalize-list-separators
+    version: v1-20261228
+    kind: filter
+    writes: [target, hotwords, metadata.hotwords_hard, $membership]
+    parameters:
+      script: scripts/cicc_register.py
+      audit: slash_audit
+      review: review_ids
+      normalized: 3072
+      quarantined: 17880
+      retained: 863547
+      excluded_vocabulary_entries: 13
+      duration_source: FLAC STREAMINFO
