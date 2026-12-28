@@ -19,7 +19,7 @@
     - emilia2_zh_dialogue_diarize@moss-transcribe-diarize-0.9B-pro4plus-sim06
     - emilia2_zh_dialogue_diarize@moss-transcribe-diarize-0.9B-m4a64k
     - emilia2_en_dialogue_diarize@moss-transcribe-diarize-0.9B
-    description: 中英文普通转写第五批。在首批训练原录中查找尚未核过的独说轮次。
+    description: 中英文普通转写第五批。在首批优先队列涉及的原录中核对其他独说轮次，含首批未放行的原录。
     method: 继承父版排除，整录避开诊断和留出，按原录切点和波形排除前批及内部重复。按原切点核对无提示转写、训练来源和回放，逐条读回。
     audio_construction: unknown
     text_source: unknown
