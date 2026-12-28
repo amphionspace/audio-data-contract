@@ -161,6 +161,10 @@
       "alias": "hotword_bench",
       "synced": "2026-12-11"
     },
+    "hotword_bench_negative@v1-20261228": {
+      "alias": "hotword_bench_negative",
+      "synced": "2026-12-28"
+    },
     "librimix_test@speakerbeam-v1-20261209": {
       "alias": "librimix_test",
       "synced": "2026-12-09"

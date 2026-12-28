@@ -1,0 +1,324 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: hotword_bench_negative
+  version: v1-20261228
+  languages:
+  - ar
+  - es
+  - id
+  - ja
+  - ko
+  - pt
+  - ru
+  - th
+  tasks:
+  - asr_hotwords
+  artifacts:
+  - name: cv_ar_negative-records
+    kind: audio-records
+    root_alias: hotword_bench_negative
+    relative_path: versions/v1-20261228/records/cv_ar_negative.jsonl.gz
+    sha256: b2aa71e1e423fa8b07e625c80168087a29b7da639086549423040c58653efc4c
+    metadata:
+      record_count: 500
+  - name: cv_ar_negative-audio_index
+    kind: audio-index
+    root_alias: hotword_bench_negative
+    relative_path: versions/v1-20261228/audio_index/cv_ar_negative.jsonl.gz
+    sha256: daa7b5bef5f8f9e6c520f8fbef65ada4cda1315ad5219e6e5fdcd37c4616b54e
+    metadata:
+      record_count: 500
+  - name: cv_es_negative-records
+    kind: audio-records
+    root_alias: hotword_bench_negative
+    relative_path: versions/v1-20261228/records/cv_es_negative.jsonl.gz
+    sha256: 7c7003247dbefbd3d94439a8574dbf1bca86685827e5e8383e4f8db33e9f958c
+    metadata:
+      record_count: 500
+  - name: cv_es_negative-audio_index
+    kind: audio-index
+    root_alias: hotword_bench_negative
+    relative_path: versions/v1-20261228/audio_index/cv_es_negative.jsonl.gz
+    sha256: 73b3a91587077841358e48d32dd77e39673a44cfe20439eb9c1caff0b40f1aad
+    metadata:
+      record_count: 500
+  - name: cv_id_negative-records
+    kind: audio-records
+    root_alias: hotword_bench_negative
+    relative_path: versions/v1-20261228/records/cv_id_negative.jsonl.gz
+    sha256: 297b8fbc685e833d71e09a6d908c6e1fbd2be62391633f2dcf71b1049e71351e
+    metadata:
+      record_count: 209
+  - name: cv_id_negative-audio_index
+    kind: audio-index
+    root_alias: hotword_bench_negative
+    relative_path: versions/v1-20261228/audio_index/cv_id_negative.jsonl.gz
+    sha256: c4865a6363d81daea8cf84ad2f25a5a1288e5343da2e37aeae212a418b0b9466
+    metadata:
+      record_count: 209
+  - name: cv_ja_negative-records
+    kind: audio-records
+    root_alias: hotword_bench_negative
+    relative_path: versions/v1-20261228/records/cv_ja_negative.jsonl.gz
+    sha256: 4011d552cf816a5037dfb98e354cb0f8bb28aa5033ba84fc7d953ab98b107b6b
+    metadata:
+      record_count: 500
+  - name: cv_ja_negative-audio_index
+    kind: audio-index
+    root_alias: hotword_bench_negative
+    relative_path: versions/v1-20261228/audio_index/cv_ja_negative.jsonl.gz
+    sha256: 27f2f1514fcf29c1ce236206941ef4f7b882e3f2e40cf31dc5413b79f3856720
+    metadata:
+      record_count: 500
+  - name: cv_ko_negative-records
+    kind: audio-records
+    root_alias: hotword_bench_negative
+    relative_path: versions/v1-20261228/records/cv_ko_negative.jsonl.gz
+    sha256: 9f16dc67c60390b868c39d81ba7992c8041bdd14f539e6fa581f1affd264d2d1
+    metadata:
+      record_count: 112
+  - name: cv_ko_negative-audio_index
+    kind: audio-index
+    root_alias: hotword_bench_negative
+    relative_path: versions/v1-20261228/audio_index/cv_ko_negative.jsonl.gz
+    sha256: f71877cfce6c0553966aa6e0aaf3efe66d068c0fbe5afc1202510a88005c6ccc
+    metadata:
+      record_count: 112
+  - name: cv_pt_negative-records
+    kind: audio-records
+    root_alias: hotword_bench_negative
+    relative_path: versions/v1-20261228/records/cv_pt_negative.jsonl.gz
+    sha256: 88fb08f04333bc8fd3a44151db76178b1317fbeee01f0440fb9081ca112606d6
+    metadata:
+      record_count: 500
+  - name: cv_pt_negative-audio_index
+    kind: audio-index
+    root_alias: hotword_bench_negative
+    relative_path: versions/v1-20261228/audio_index/cv_pt_negative.jsonl.gz
+    sha256: 8144134f509327b3999e386e1e081d243837963b7889172046676f6e0dd7a2f8
+    metadata:
+      record_count: 500
+  - name: cv_ru_negative-records
+    kind: audio-records
+    root_alias: hotword_bench_negative
+    relative_path: versions/v1-20261228/records/cv_ru_negative.jsonl.gz
+    sha256: 8630f03a3ec0f17ed0220cfeb5c262a452d8510a008cdb3ab06cefc0bfd81c46
+    metadata:
+      record_count: 500
+  - name: cv_ru_negative-audio_index
+    kind: audio-index
+    root_alias: hotword_bench_negative
+    relative_path: versions/v1-20261228/audio_index/cv_ru_negative.jsonl.gz
+    sha256: 5b8b8d0ab60db5c4e08b15de40fbde4f0b0e67787880968f24c60d4e0ca208c7
+    metadata:
+      record_count: 500
+  - name: cv_th_negative-records
+    kind: audio-records
+    root_alias: hotword_bench_negative
+    relative_path: versions/v1-20261228/records/cv_th_negative.jsonl.gz
+    sha256: 2fd779c0417d67747290395c4220fd95f05e89e03c9d7958084a87dc556e3d3e
+    metadata:
+      record_count: 500
+  - name: cv_th_negative-audio_index
+    kind: audio-index
+    root_alias: hotword_bench_negative
+    relative_path: versions/v1-20261228/audio_index/cv_th_negative.jsonl.gz
+    sha256: cc152bf4af2feb76575c0778d8b897fb1cdd03fbcf51a6e43cf68bf887216196
+    metadata:
+      record_count: 500
+  splits:
+    cv_ar_negative:
+      artifacts:
+        records:
+        - cv_ar_negative-records
+        audio_index:
+        - cv_ar_negative-audio_index
+      task: asr_hotwords
+      statistics:
+        records: 500
+        duration_hours: 0.589897
+        duration_basis: recognized clip
+        records_with_hotwords: 0
+        gold_words: 0
+        conditions:
+          k50_no_gold: 500
+        prompt_sha256: 8299362c5691a31c7c56694b94afba45314a4e3f0637c03f97e3674249063d06
+      provenance:
+        description: common_voice_ar@ar-eval-v1-20261127:test 整句，机器空标注，固定 50 个干扰词。
+    cv_es_negative:
+      artifacts:
+        records:
+        - cv_es_negative-records
+        audio_index:
+        - cv_es_negative-audio_index
+      task: asr_hotwords
+      statistics:
+        records: 500
+        duration_hours: 0.832063
+        duration_basis: recognized clip
+        records_with_hotwords: 0
+        gold_words: 0
+        conditions:
+          k50_no_gold: 500
+        prompt_sha256: 75475148a6ed77008c26481f9e076ec29c6d2b56d12d947cd45cda7d018f4061
+      provenance:
+        description: common_voice_es@legacy:test 整句，机器空标注，固定 50 个干扰词。
+    cv_id_negative:
+      artifacts:
+        records:
+        - cv_id_negative-records
+        audio_index:
+        - cv_id_negative-audio_index
+      task: asr_hotwords
+      statistics:
+        records: 209
+        duration_hours: 0.251949
+        duration_basis: recognized clip
+        records_with_hotwords: 0
+        gold_words: 0
+        conditions:
+          k50_no_gold: 209
+        prompt_sha256: 348f1995914a3c3e2700946364ae25c5ad2ab87510b8b06e9f5b13e18df116a0
+      provenance:
+        description: common_voice_id@id-eval-v1-20261203:test 整句，机器空标注，固定 50 个干扰词。
+    cv_ja_negative:
+      artifacts:
+        records:
+        - cv_ja_negative-records
+        audio_index:
+        - cv_ja_negative-audio_index
+      task: asr_hotwords
+      statistics:
+        records: 500
+        duration_hours: 0.678957
+        duration_basis: recognized clip
+        records_with_hotwords: 0
+        gold_words: 0
+        conditions:
+          k50_no_gold: 500
+        prompt_sha256: b1f6f903d0ff6704c59da05e435e93c151bd5b5174e7c6f1adde1646e7cd5685
+      provenance:
+        description: common_voice_ja@ja-eval-v1-20261203:test 整句，机器空标注，固定 50 个干扰词。
+    cv_ko_negative:
+      artifacts:
+        records:
+        - cv_ko_negative-records
+        audio_index:
+        - cv_ko_negative-audio_index
+      task: asr_hotwords
+      statistics:
+        records: 112
+        duration_hours: 0.15035
+        duration_basis: recognized clip
+        records_with_hotwords: 0
+        gold_words: 0
+        conditions:
+          k50_no_gold: 112
+        prompt_sha256: 0d2056b54ad6f9c736297acf22f75e67440f36e7ab4f2e7ea857ada4868cfaae
+      provenance:
+        description: common_voice_ko@ko-eval-v1-20261203:test 整句，机器空标注，固定 50 个干扰词。
+    cv_pt_negative:
+      artifacts:
+        records:
+        - cv_pt_negative-records
+        audio_index:
+        - cv_pt_negative-audio_index
+      task: asr_hotwords
+      statistics:
+        records: 500
+        duration_hours: 0.678463
+        duration_basis: recognized clip
+        records_with_hotwords: 0
+        gold_words: 0
+        conditions:
+          k50_no_gold: 500
+        prompt_sha256: b2a973dc4f0f8032b8d775a0ea25be70c323456cd10f49580a85b5be20183919
+      provenance:
+        description: common_voice_pt@pt-eval-v1-20261117:test 整句，机器空标注，固定 50 个干扰词。
+    cv_ru_negative:
+      artifacts:
+        records:
+        - cv_ru_negative-records
+        audio_index:
+        - cv_ru_negative-audio_index
+      task: asr_hotwords
+      statistics:
+        records: 500
+        duration_hours: 0.79348
+        duration_basis: recognized clip
+        records_with_hotwords: 0
+        gold_words: 0
+        conditions:
+          k50_no_gold: 500
+        prompt_sha256: 74cec30ed67c33ebffd741a9588cf690814b08889bdcd29058f7eb7958894517
+      provenance:
+        description: common_voice_ru@ru-eval-v1-20261203:test 整句，机器空标注，固定 50 个干扰词。
+    cv_th_negative:
+      artifacts:
+        records:
+        - cv_th_negative-records
+        audio_index:
+        - cv_th_negative-audio_index
+      task: asr_hotwords
+      statistics:
+        records: 500
+        duration_hours: 0.659657
+        duration_basis: recognized clip
+        records_with_hotwords: 0
+        gold_words: 0
+        conditions:
+          k50_no_gold: 500
+        prompt_sha256: ee9359e1c4aa53d564310c80b34498333900b923f5459ffcaef476a72aeae9ed
+      provenance:
+        description: common_voice_th@th-eval-v1-20261203:test 整句，机器空标注，固定 50 个干扰词。
+  provenance:
+    audio_construction: real_recording
+    text_source: unknown
+    speaker_source: corpus_labels
+    listening:
+      status: none
+    allowed_uses:
+    - model_selection
+    status: complete
+    synthetic: none
+    usage: evaluation_only
+    summary: 八语种热词负例，机器空标注，固定干扰词，仅供评测
+    sources:
+    - common_voice_ar@ar-eval-v1-20261127:test
+    - ts_asr_hotwords@ar-v1-20261127
+    - hotword_bench@ar-v1-20261127
+    - common_voice_es@legacy:test
+    - ts_asr_hotwords@es-v1-20261111
+    - hotword_bench@es-v1-20261111
+    - common_voice_id@id-eval-v1-20261203:test
+    - ts_asr_hotwords@id-v1-20261203
+    - hotword_bench@id-v1-20261203
+    - common_voice_ja@ja-eval-v1-20261203:test
+    - ts_asr_hotwords@ja-v1-20261203
+    - hotword_bench@ja-v1-20261203
+    - common_voice_ko@ko-eval-v1-20261203:test
+    - ts_asr_hotwords@ko-v1-20261203
+    - hotword_bench@ko-v1-20261203
+    - common_voice_pt@pt-eval-v1-20261117:test
+    - ts_asr_hotwords@pt-v1-20261117
+    - hotword_bench@pt-v1-20261117
+    - common_voice_ru@ru-eval-v1-20261203:test
+    - ts_asr_hotwords@ru-v1-20261203
+    - hotword_bench@ru-v1-20261203
+    - common_voice_th@th-eval-v1-20261203:test
+    - ts_asr_hotwords@th-v1-20261203
+    - hotword_bench@th-v1-20261203
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: ef4c11db7c6bc20e1883405813628d4e9a35ef4e
+      script: scripts/hotword_bench/build_negative.py
+      command: python scripts/hotword_bench/build_negative.py --output out
+      seed: 20261228
+      determinism: exact
+      params_file:
+        path: scripts/hotword_bench/recipe-negative-v1.yaml
+        sha256: 3b1290ee607acf476c330820605a3d9c2b415f04cde5b9469ecf349fa708e6eb
+      note: AmphionEval native v7 tokenization, numpy 2.5.3, SoundFile 0.14.0 (libsndfile
+        1.2.2) PCM16, SciPy 1.18.1 resample_poly.
+    description: 八语种 Common Voice test 原句，按来源和 ID 逐字核对参考。仅选 Qwen 抽取与热词字段均为空列表的记录。按旧版正例全集冻结词表，先定每语种
+      50 个干扰词，后排除全词表命中。
+    limitations: 未经人工听审。与普通 ASR 共享上游测试语料。训练排除限配方所列清单，不能证明所有模型预训练隔离。
