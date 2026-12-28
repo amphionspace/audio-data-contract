@@ -229,7 +229,8 @@ def _portable(path, roots, prefer):
     tie by name (e.g. aidc_data vs shared_storage for the same directory)."""
     if prefer in roots:
         root = Path(roots[prefer]).resolve()
-        resolved = Path(path).resolve()
+        path = root / path
+        resolved = path.resolve()
         if root in resolved.parents:
             return {"root_alias": prefer, "relative_path": resolved.relative_to(root).as_posix()}
     return portable_path(path, roots)

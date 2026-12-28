@@ -302,6 +302,20 @@ def test_ts_slots_and_ids_repeated_across_source_files(tmp_path):
     assert check_registration(catalog.get("demo", "ts"), roots) == []
 
 
+def test_lhotse_relative_source_uses_recordings_root(tmp_path):
+    spec = lhotse_spec(tmp_path)
+    path = tmp_path / "demo/l1/rec.jsonl.gz"
+    with gzip.open(path, "rt") as stream:
+        recording = json.load(stream)
+    recording["sources"][0]["source"] = "demo/l1/long.opus"
+    spec["artifacts"][0].update(write_jsonl(path, [recording]))
+    roots = {"data": tmp_path}
+    catalog, _ = register(spec, tmp_path, roots)
+    index = open_index(catalog, "demo", "l1", "record_index", roots)
+    row = to_table(index).to_pylist()[0]
+    assert (row["root_alias"], row["relative_path"]) == ("data", "demo/l1/long.opus")
+
+
 def test_lhotse_recording_without_channel_ids(tmp_path):
     spec = lhotse_spec(tmp_path)
     path = tmp_path / "demo/l1/rec.jsonl.gz"
