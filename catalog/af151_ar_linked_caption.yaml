@@ -1,0 +1,48 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: masc
+  version: ar-asr-linked-caption-v1-20261228
+  languages: [ar]
+  tasks: [asr]
+  derived_from: masc@ar-train-verbatim-20261214
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/masc/versions/ar-asr-linked-caption-v1-20261228/state.json
+  splits: {}
+  provenance:
+    preparation_status: building
+    owner: mingdong
+    run_dir: af151-scale-20261226/ar-emilia-text01/linked03
+    sources: [masc@ar-train-verbatim-20261214]
+    description: 阿语同视频独立分句在建，核验进度见状态文件。
+    method: 按本句核查同视频语种信号，核对父版双引擎记录和自动语种，继承旧排除，排除已交片段和诊断同源，核查波形与训练读取。
+    audio_construction: real_recording
+    text_source: unknown
+    speaker_source: none
+    listening: {status: none}
+    allowed_uses: [internal_diagnosis]
+- schema_version: dataset-catalog/2.0
+  dataset_id: yodas_ar
+  version: ar-asr-linked-caption-v1-20261228
+  languages: [ar]
+  tasks: [asr]
+  derived_from: yodas_ar@ar-train-verbatim-20261214
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/yodas_ar/versions/ar-asr-linked-caption-v1-20261228/state.json
+  splits: {}
+  provenance:
+    preparation_status: building
+    owner: mingdong
+    run_dir: af151-scale-20261226/ar-emilia-text01/linked03
+    sources: [yodas_ar@ar-train-verbatim-20261214]
+    description: 阿语同视频独立分句在建，核验进度见状态文件。
+    method: 按本句核查同视频语种信号，核对父版双引擎记录和自动语种，继承旧排除，排除已交片段和诊断同源，核查波形与训练读取。
+    audio_construction: real_recording
+    text_source: unknown
+    speaker_source: none
+    listening: {status: none}
+    allowed_uses: [internal_diagnosis]
