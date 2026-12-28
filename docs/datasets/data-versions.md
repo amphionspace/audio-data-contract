@@ -3767,7 +3767,7 @@ CS-Dialogue 对话中的中英混说语句
 | [emilia2@dialogue-asr-v4-20261228](../../catalog/af1112_dialogue_recovery.yaml#L1) | 16.7 | 已登记 | 没有 |
 | [emilia2@dialogue-asr-v5-20261228](../../catalog/af1112_dialogue_more_turns.yaml#L1) | 733.0 | 已登记 | 没有 |
 | [emilia2@dialogue-asr-v6-20261228](../../catalog/af1112_dialogue_sibling_turns.yaml#L1) | 62.1 | 已登记 | 没有 |
-| [emilia2@dialogue-asr-v7-20261228](../../catalog/af1112_dialogue_long_turns.yaml#L1) | 5.0 | 已登记 | 没有 |
+| [emilia2@dialogue-asr-v7-20261228](../../catalog/af1112_dialogue_long_turns.yaml#L1) | — | 未登记 | 没有 |
 | [emilia2@dialogue-gap-qc-v1-20261228](../../catalog/af1112_dialogue_gap_pilot.yaml#L1) | — | 未登记 | 没有 |
 | [emilia2@dialogue-long-zh-qc-v1-20261228](../../catalog/af1112_dialogue_long_review.yaml#L1) | — | 未登记 | 没有 |
 | [emilia2@extracted-enzh-flac16k-20261012](../../catalog/emilia2_extracted.yaml#L140) | — | 未登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/emilia2/` |
@@ -3789,7 +3789,7 @@ CS-Dialogue 对话中的中英混说语句
 - `emilia2@dialogue-asr-v4-20261228`：中英文对话普通识别第四批，中文 12,980 句，英文 2,863 句。来自此前因同录其他句与训练文本相似而暂缓的记录，沿用父版内部训练范围
 - `emilia2@dialogue-asr-v5-20261228`：中英文对话普通识别第五批，中文 195,662 条，英文 346,657 条。沿用父版内部训练范围
 - `emilia2@dialogue-asr-v6-20261228`：中英文对话普通识别第六批，中文 24,226 条，英文 21,803 条。沿用父版内部训练范围
-- `emilia2@dialogue-asr-v7-20261228`：第五、六批未收录的中文对话长句。只供普通识别训练，沿用父版授权
+- `emilia2@dialogue-asr-v7-20261228`：暂停中文长句初版训练使用，已撤回初版清单
 - `emilia2@dialogue-gap-qc-v1-20261228`：中英文普通对话邻句间隔试点，限内部质检
 - `emilia2@dialogue-long-zh-qc-v1-20261228`：中文长句音文分歧复核。只用于普通识别数据质量检查，尚未计入训练可用量
 - `emilia2@extracted-enzh-flac16k-20261012`：基于 extracted-enzh-20261012 的 dialog 和 long（standalone short 已在 emilia2@tts-unified-v0.1 中，不转）：每个 m4a 用与 DATA-TTS-UNIFIED Emilia2 接入相同的 FFmpeg 7.0.2 静态版完整解码（应用 edit list）， soxr 重采样到 16 kHz 单声道，按 round(gain*x*32768) 量化为 FLAC PCM16，峰值超出时整条降增益、不削波，写后逐样本回读核对。 目的：训练读取可随机跳转、不依赖 ffmpeg（原 m4a 读一个 120 秒窗口需 1–5 秒，16 kHz FLAC 约 0.03–0.3 秒）。 这份解包数据不用于 TTS（TTS 用 emilia2@tts-unified-v0.1）。 2026-10-17 转码完成：2,101,933 个文件、112,444 h 全部成功，FLAC 共 7.29 TB，20,240 个降了增益（最小 0.64）。 2026-10-18 删除原 m4a：逐个核对 FLAC 字节数与帧数后删除，保留 23 个仍被训练读取的 m4a（见 extracted-enzh-20261012 的 m4a_removed）。 emilia2_mix、emilia2_dialog、emilia2_zh_dialogue_diarize 的音频索引仍写 .m4a 路径，open-audio-llm（#63 起）读取时自动改读同名 .flac； 其他读取方需要自行把路径换成 .flac

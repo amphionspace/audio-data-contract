@@ -1,113 +1,27 @@
-  - schema_version: dataset-catalog/2.0
-    dataset_id: emilia2
-    version: dialogue-asr-v7-20261228
-    languages:
-      - zh
-    tasks:
-      - asr
-    derived_from: emilia2@extracted-enzh-flac16k-20261012
-    artifacts:
-      - name: selection
-        kind: build-parameters
-        root_alias: aidc_data
-        relative_path: datasets/emilia2/versions/dialogue-asr-v7-20261228/artifacts-02/selection.json
-        expected_bytes: 2230678
-        sha256: ed094db796d33001a12b89bc69f91e7721036384a4df1e8a398703d8fb532922
-      - name: review_script
-        kind: build-script
-        root_alias: aidc_data
-        relative_path: datasets/emilia2/versions/dialogue-asr-v7-20261228/artifacts-02/dialogue_particle_review.py
-        expected_bytes: 3131
-        sha256: cbbad10d4fd47ba95c97c9ee9bcdfa0470c55bdec98a81fbddc8b4730967ed50
-      - name: decisions
-        kind: selection-decisions
-        root_alias: aidc_data
-        relative_path: datasets/emilia2/versions/dialogue-asr-v7-20261228/artifacts-02/decisions.jsonl.gz
-        expected_bytes: 1445910
-        sha256: 2187f9187fe98079d42af93f27d516b33ad5dc8236e0f99f6c1928af605a5c25
-        metadata:
-          rows: 10006
-      - name: quality
-        kind: quality-report
-        root_alias: aidc_data
-        relative_path: datasets/emilia2/versions/dialogue-asr-v7-20261228/artifacts-02/quality.json
-        expected_bytes: 2086
-        sha256: d67ac2785527b266b8b543d7c5754a1f72546dc763a8f29c3b008cbb8932fdca
-      - name: recordings
-        kind: lhotse-recordings
-        root_alias: aidc_data
-        relative_path: datasets/emilia2/versions/dialogue-asr-v7-20261228/artifacts-02/manifests/recordings.jsonl.gz
-        expected_bytes: 35404
-        sha256: 96dbdfaae870d9615daf6a9176de9f4036a55b75be93602fb99f7b493ccce686
-        metadata:
-          record_count: 945
-      - name: supervisions
-        kind: lhotse-supervisions
-        root_alias: aidc_data
-        relative_path: datasets/emilia2/versions/dialogue-asr-v7-20261228/artifacts-02/manifests/supervisions.jsonl.gz
-        expected_bytes: 217902
-        sha256: f91bdc6937c96b72b8718a5f2a9b8fa3ae2d8efe4e4a13eae70261377e50e03b
-        metadata:
-          record_count: 1309
-          pass_count: 1309
-      - name: record_index
-        kind: lance-record-index
-        root_alias: aidc_data
-        relative_path: datasets/emilia2/versions/dialogue-asr-v7-20261228/artifacts-02/record_index/index.json
-        expected_bytes: 743
-        sha256: 2d6be7368aa4f6b5b2c3a4295f6d9fe2904f5c2aeb6bdd3c6096e1d1b99049a5
-        metadata:
-          snapshot_version: 13
-          rows: 1309
-          schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
-    splits:
-      train:
-        artifacts:
-          recordings:
-            - recordings
-          supervisions:
-            - supervisions
-          records_lance:
-            - record_index
-        statistics:
-          records: 1309
-          duration_hours: 4.968508333333333
-          duration_basis: sum of emitted turn lengths at 16 kHz / 57600000
-    provenance:
-      preparation_status: prepared
-      owner: data-eval-qc
-      run_dir: af151-scale-20261226/dialogue-read13
-      sources:
-        - emilia2@extracted-enzh-flac16k-20261012
-        - emilia2_zh_dialogue_diarize@moss-transcribe-diarize-0.9B-pro4plus-sim06
-        - emilia2_zh_dialogue_diarize@moss-transcribe-diarize-0.9B-m4a64k
-      description: 第五、六批未收录的中文对话长句。只供普通识别训练，沿用父版授权。
-      method: 使用原始 10 至 30 秒单人发言和 MOSS 机转文本。原标注无重叠且邻句间隔至少 200 毫秒。首两稿整轮只差一处同音代词时沿用原文。的、地、得按上下文逐条选字，585 轮仅修订该字。第三稿只作诊断，未改切点。
-      audio_construction: unknown
-      text_source: machine
-      speaker_source: none
-      listening:
-        status: none
-      allowed_uses:
-        - train
-      build:
-        repo: amphiondata
-        commit: ddde7b40bdc873ccad251199c691ae58dd05ed62
-        script: src/amphiondata/cleaning/dialogue_turns.py
-        command: python "$AIDC_DATA/datasets/emilia2/versions/dialogue-asr-v7-20261228/artifacts-02/dialogue_particle_review.py" "$AIDC_DATA/datasets/emilia2/versions/dialogue-asr-v7-20261228/artifacts-02/selection.json" --roots roots.json --output new-manifests
-        seed:
-        determinism: exact
-        params_file:
-          path: datasets/emilia2/versions/dialogue-asr-v7-20261228/artifacts-02/selection.json
-          sha256: ed094db796d33001a12b89bc69f91e7721036384a4df1e8a398703d8fb532922
-        note: 核对 review_script 摘要后运行。调用所列提交的 dialogue_turns 复建，再按决策记录逐字校验助词修订。索引由 ADC build-record-index 生成。
-      license:
-        - not stated in parent catalog; existing parent terms apply
-      source_keys:
-        - namespace: emilia2
-          fields:
-            - recording_id
-            - metadata.recording_id
-          pattern: (?<![0-9a-f])[0-9a-f]{16}(?![0-9a-f])
-      isolation: 继承父版排除，核留出来源、既有对话轮次、28 份训练来源和 12.05 R7 回放，排除相交片段。按 37 个开放划分检查 189,696 条参考。
-      limitations: 仅替换父版对应切段。机转可能有共同错字，读音不能判断指代和语法用字。未做逐字听审，未覆盖未开放划分。限普通识别，不作指定人、空答、翻译或独立验收。
+- schema_version: dataset-catalog/2.0
+  dataset_id: emilia2
+  version: dialogue-asr-v7-20261228
+  languages: [zh]
+  tasks: [asr]
+  derived_from: emilia2@extracted-enzh-flac16k-20261012
+  artifacts:
+    - name: preparation_state
+      kind: dataset-state
+      root_alias: aidc_data
+      relative_path: datasets/emilia2/versions/dialogue-asr-v7-20261228/state.json
+  splits: {}
+  provenance:
+    preparation_status: building
+    owner: data-eval-qc
+    run_dir: af151-scale-20261226/dialogue-read13
+    sources:
+      - emilia2@extracted-enzh-flac16k-20261012
+      - emilia2_zh_dialogue_diarize@moss-transcribe-diarize-0.9B-pro4plus-sim06
+      - emilia2_zh_dialogue_diarize@moss-transcribe-diarize-0.9B-m4a64k
+    description: 暂停中文长句初版训练使用，已撤回初版清单。
+    method: 按样本编号与三稿内容核对选字依据，暂扣第三稿在其他位置仍有分歧的轮次，重新检查隔离和复建。
+    audio_construction: unknown
+    text_source: machine
+    speaker_source: none
+    listening: {status: none}
+    allowed_uses: [internal_diagnosis]
