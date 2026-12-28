@@ -4,24 +4,81 @@
   languages: [zh]
   tasks: [ts_asr]
   artifacts:
-  - name: preparation_state
-    kind: dataset-state
+  - name: records
+    kind: audio-records
     root_alias: aidc_data
-    relative_path: datasets/ts_scene_pool/versions/zh-meeting-audit-v1-20261228/state.json
-  splits: {}
+    relative_path: datasets/ts_scene_pool/versions/zh-meeting-audit-v1-20261228/verified/records.jsonl.gz
+    expected_bytes: 8314
+    sha256: 08cb07549f771a1d38d6f34344fc5ff5271fc3543a5ce7e350595d96fe5893c6
+    metadata: {record_count: 33}
+  - name: audio
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/zh-meeting-audit-v1-20261228/verified/audio-index.jsonl.gz
+    expected_bytes: 4168
+    sha256: 5204ad11eff22e61a4cb43b6388ca805f3218f3e9339ad7dc945fe68f42f0365
+    metadata: {record_count: 66}
+  - name: tracks
+    kind: jsonl-metadata
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/zh-meeting-audit-v1-20261228/verified/tracks.jsonl.gz
+    expected_bytes: 11290
+    sha256: abc1def07ae83837377b2743af9881eed70d690745693fbcd65289a1f9dac7f5
+    metadata: {record_count: 66}
+  - name: recording-holdout
+    kind: source-keys
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/zh-meeting-audit-v1-20261228/verified/recording.txt
+    expected_bytes: 1196
+    sha256: 2274344d5b9bfb699d9a1bb563c2635c9a2a7a80cb495a81b8c81e4ee6730f97
+    metadata: {record_count: 48}
+  - name: speaker-holdout
+    kind: source-keys
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/zh-meeting-audit-v1-20261228/verified/speaker.txt
+    expected_bytes: 3672
+    sha256: 16f1776b7a4e0dd3b1a5961cf1644de7140152d70c6bfa6d07ee25dfd4c9dbcc
+    metadata: {record_count: 201}
+  splits:
+    zh:
+      group: train
+      task: ts_asr
+      artifacts: {records: [records], audio_index: [audio]}
+      statistics:
+        records: 33
+        duration_hours: 0.390215
+        duration_basis: distinct query intervals excluding enrollment audio
   provenance:
-    preparation_status: building
+    preparation_status: ready
     owner: ts-data
     run_dir: ts-scale-1228/meet01
-    description: 中文会议指定人窗口复查。父版本缺少音频与文本来源分类，沿用待核状态，暂无可训练切分。
+    description: 中文真实会议指定人小批次。29 窗目标在场、4 窗缺席。与父版本共享原录，按名单替换使用，勿重复混入。
     sources:
     - alimeeting_sdm@allspk-ts-v1-20261104-final-v4-20261127
     - aishell4@allspk-ts-v1-20261104-final-v4-20261127
-    - magicdata_ramc@allspk-ts-v1-20261104-final-v4-20261127
-    method: 继承各训练切分的排除记录，按窗检查注册音间隔、说话人、时间重叠和跨库留出，分开统计目标在场和缺席。
-    audio_construction: unknown
-    text_source: [unknown, none]
+    - alimeeting_sdm@icefall-20260908:train
+    - aishell4@icefall-20260908:train
+    method: >-
+      继承父版本的训练窗口和排除名单，回到原始训练集按注册人从人工标注提取目标原文，要求整窗轮次完整、注册独说、目标与终版规整后一致。
+      同录音间隔至少 30 秒，异人重叠至少 0.5 秒，在场要求目标参与重叠。核对录音、说话人、同句、局部 PCM、两路声纹及整窗自动听审。
+      录音和说话人名单针对两套来源的开发与测试切分。额外声纹比对覆盖所取参考音，不保证未登记来源无同人。
+    source_keys:
+    - {namespace: zh_meeting, fields: [metadata.recording_id]}
+    - {namespace: zh_meeting_speaker, fields: [metadata.participants]}
+    holdout:
+    - {namespace: zh_meeting, artifact: recording-holdout}
+    - {namespace: zh_meeting_speaker, artifact: speaker-holdout}
+    audio_construction: real_conversation
+    text_source: [human, none]
     speaker_source: corpus_labels
     listening: {status: none}
-    license: [AliMeeting terms unverified, AISHELL-4 terms unverified, MagicData-RAMC terms unverified]
-    allowed_uses: [internal_diagnosis]
+    license: [AliMeeting terms unverified, AISHELL-4 terms unverified]
+    allowed_uses: [train]
+    build:
+      repo: amphiondata
+      commit: 4198fab7f4f29682b6aa4df40e511db9f9c9a5e1
+      script: scripts/ts_data/package_meeting.py
+      command: python -B scripts/ts_data/package_meeting.py "$RUN" "$EMPTY_PATH"
+      seed: null
+      determinism: exact
+      note: 从冻结的双声纹、自动听审和训练读取回执及原始标注复建，仅自动听审，未计人工复核。
