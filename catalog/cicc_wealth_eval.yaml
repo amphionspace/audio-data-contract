@@ -1,0 +1,119 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: cicc_wealth_eval
+  version: v1-20261228
+  languages:
+  - zh
+  tasks:
+  - asr_hotwords
+  artifacts:
+  - name: recordings
+    kind: lhotse-recordings
+    root_alias: cicc_wealth_eval
+    relative_path: versions/v1-20261228/recordings.jsonl.gz
+    expected_bytes: 9240
+    sha256: 18cf0e1587f654c4874ebff468b8443f19041c883cdf6cb291178fca58d07e07
+    metadata:
+      record_count: 999
+  - name: supervisions
+    kind: lhotse-supervisions
+    root_alias: cicc_wealth_eval
+    relative_path: versions/v1-20261228/supervisions.jsonl.gz
+    expected_bytes: 91612
+    sha256: 1e3a550eeefa23db8f6a5af160c5024cd54056b9d722a3ee1a3362fcfd4aa917
+    metadata:
+      record_count: 999
+  - name: ids
+    kind: source-keys
+    root_alias: cicc_wealth_eval
+    relative_path: versions/v1-20261228/ids.txt
+    expected_bytes: 9990
+    sha256: 84d04df7f6e40f31fe64b810e9d97e3b1a1de81d52dd9ae6435fbaa72b6b86a2
+    metadata:
+      record_count: 999
+  - name: pool
+    kind: source-vocabulary
+    root_alias: cicc_wealth_eval
+    relative_path: versions/v1-20261228/pool.txt
+    expected_bytes: 5317
+    sha256: dfea62a00bc60ce55a66b3600dbbaa433ea6be858f89b33556091532ba5f49b1
+    metadata:
+      record_count: 427
+  - name: heldout_training
+    kind: source-keys
+    root_alias: cicc_wealth_eval
+    relative_path: versions/v1-20261228/heldout_training.txt
+    expected_bytes: 280
+    sha256: b36707d9f302165a1e150699241f92c97e87968dd2381545fbf2f040737ea905
+    metadata:
+      record_count: 28
+  - name: exclude_train_v1
+    kind: source-keys
+    root_alias: cicc_wealth_eval
+    relative_path: versions/v1-20261228/exclude-train-v1.txt
+    expected_bytes: 290
+    sha256: 09349ca834248b7d52edc547d176d3505957a162b7163602ff83a0d4b545586d
+    metadata:
+      record_count: 29
+  - name: checksums
+    kind: audio-checksums
+    root_alias: cicc_wealth_eval
+    relative_path: versions/v1-20261228/audio.sha256
+    expected_bytes: 94905
+    sha256: aa07757cbf829c49cefe9911d21cb8238f62b8b653eed392584f99a90ea1b65a
+    metadata:
+      record_count: 999
+  - name: qc
+    kind: quality-report
+    root_alias: cicc_wealth_eval
+    relative_path: versions/v1-20261228/qc.json
+    expected_bytes: 521
+    sha256: 21cfe6d634f833ff78fabc0dc832e29102803ca5a9f2c4ce69f5dd3691da3777
+  - name: record_index
+    kind: lance-record-index
+    root_alias: cicc_wealth_eval
+    relative_path: versions/v1-20261228/record_index/index.json
+    expected_bytes: 736
+    sha256: 7890d589bbc22028e893bb620a4cdfc646f97ef0a9905e60806b0261fe62bde9
+    metadata:
+      snapshot_version: 13
+      rows: 999
+      schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  splits:
+    test:
+      artifacts:
+        recordings:
+        - recordings
+        supervisions:
+        - supervisions
+        records_lance:
+        - record_index
+      statistics:
+        record_count: 999
+        duration_hours: 2.799733333333333
+        duration_basis: 16 kHz PCM frames
+        hotword_occurrences: 2029
+        pool_size: 427
+  provenance:
+    summary: 中文金融热词专项合成语音评测
+    description: 公开金融文档抽句后按词表覆盖率选句，使用随机音色合成。仅保留共享版的单声道 16 kHz 音频和对应标注。词表顺序固定，逐句真值仅用于评分与明确标记的真值对照。
+    synthetic: full
+    audio_construction: tts
+    text_source: tts_script
+    speaker_source: construction
+    listening:
+      status: unknown
+    allowed_uses:
+    - internal_diagnosis
+    source_keys:
+    - namespace: cicc_wealth_eval
+      fields:
+      - id
+    holdout:
+    - namespace: cicc_wealth_eval
+      artifact: ids
+    - namespace: cicc_wealth
+      artifact: heldout_training
+    known_issues:
+    - 词表与训练词表有交集。无法按原文档或音色全量去重。参考文本沿用共享标注，含少量斜杠。
+    eval_isolation: 与 cicc_wealth@train-v1-20261228 核对 16 kHz PCM 与归一化文本。28 条训练记录的字符四元组 Jaccard 大于
+      0.6，含 6 条归一化完全相同。训练使用 exclude_train_v1 并集排除 29 条。
