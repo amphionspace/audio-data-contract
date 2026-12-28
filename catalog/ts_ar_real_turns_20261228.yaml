@@ -1,0 +1,24 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: ts_scene_pool
+  version: ar-real-turns-v1-20261228
+  languages: [ar]
+  tasks: [ts_asr, asr]
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/ts_scene_pool/versions/ar-real-turns-v1-20261228/state.json
+  splits: {}
+  provenance:
+    preparation_status: building
+    owner: ts-data-v2
+    run_dir: ts-data-v2-1228
+    description: 阿语连续节目内真实换人和缺席目标试制。未核准训练。
+    sources: [mgb2@ar-train-v1-20261128]
+    method: 依据原录区间取连续音频，按节目隔离，复核说话人、同句和原始标注，单列普通转写和指定人用途。
+    audio_construction: [unknown]
+    text_source: [unknown, none]
+    speaker_source: corpus_labels
+    listening: {status: none}
+    license: [QCRI-ALT research license]
+    allowed_uses: [internal_diagnosis]
