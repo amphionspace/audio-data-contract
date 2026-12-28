@@ -1,25 +1,92 @@
 - schema_version: dataset-catalog/2.0
   dataset_id: gigaspeech
   version: asr-qc-linked-v1-20261228
-  languages: [en]
-  tasks: [asr]
+  languages:
+  - en
+  tasks:
+  - asr
   derived_from: gigaspeech@train-punc-v1-20261102-final-v1-20261120
   artifacts:
-  - name: preparation_state
-    kind: dataset-state
+  - name: recordings
+    kind: lhotse-recordings
+    relative_path: datasets/gigaspeech/versions/asr-qc-linked-v1-20261228/ordinary-en-01/manifests/recordings.jsonl.gz
     root_alias: aidc_data
-    relative_path: datasets/gigaspeech/versions/asr-qc-linked-v1-20261228/state.json
-  splits: {}
+    expected_bytes: 141752
+    sha256: 5148f198db0a54da59ec8c5b0afb3cb5fa851032315886f15690cc14e928f400
+    metadata:
+      record_count: 6713
+  - name: supervisions
+    kind: lhotse-supervisions
+    relative_path: datasets/gigaspeech/versions/asr-qc-linked-v1-20261228/ordinary-en-01/manifests/supervisions.jsonl.gz
+    root_alias: aidc_data
+    expected_bytes: 34380137
+    sha256: 58de52701556f9a156af6a57e02e33cf7d556afa8243d3c1cc49239a4b81603e
+    metadata:
+      record_count: 621010
+      pass_count: 621010
+  - name: record_index
+    kind: lance-record-index
+    root_alias: aidc_data
+    relative_path: datasets/gigaspeech/versions/asr-qc-linked-v1-20261228/ordinary-en-01/record_index/index.json
+    expected_bytes: 751
+    sha256: 3307b6cbd3de1cb69a53dc5cc8a48af36df1703ec534f245b90a0e6f315f9f54
+    metadata:
+      snapshot_version: 13
+      rows: 621010
+      schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  - name: selection
+    kind: build-parameters
+    root_alias: aidc_data
+    relative_path: datasets/gigaspeech/versions/asr-qc-linked-v1-20261228/ordinary-en-01/selection.json
+    expected_bytes: 1380
+    sha256: 6a8a1bf672b85d9b8e17ea7773dbd8ebad43831f9c99f9d185b6e3b54648152a
+  - name: decisions_01
+    kind: selection-decisions
+    root_alias: aidc_data
+    relative_path: datasets/gigaspeech/versions/asr-qc-linked-v1-20261228/ordinary-en-01/selected.jsonl.gz
+    expected_bytes: 63982003
+    sha256: e109f6f2f7f91c8ef29f1226c441ee2c296f8391b1fb4b3b3c956f4ad6446128
+  splits:
+    train:
+      artifacts:
+        recordings:
+        - recordings
+        supervisions:
+        - supervisions
+        records_lance:
+        - record_index
+      statistics:
+        records: 621010
+        duration_hours: 867.11825
+        duration_basis: sum of selected 16 kHz supervision frames / 57600000
   provenance:
-    preparation_status: building
+    preparation_status: prepared
     owner: data-eval-qc
-    run_dir: af151-scale-20261226/giga-turns01
+    run_dir: datasets/gigaspeech/versions/asr-qc-linked-v1-20261228
     sources:
     - gigaspeech@train-punc-v1-20261102-final-v1-20261120
-    description: 复核英语原录中因其他时段有相似短语而暂缓的转写，独立于已发布的首批。
-    method: 保留原文及切点，沿用既有音文逐词核对，排除已知重音频、同句、相交时段、原版隔离项及首批。核对训练读取和复建。
+    - gigaspeech@legacy-20260804
+    description: 普通英语 ASR 训练。可与首批合用，按原句替换父版对应记录，避免重复采样。
+    method: 对同录其他句与 MLS 有短语重合的 842054 条逐句核回，保留 621010 条原文和切点。无提示转写报告英语且规范化后逐词相同。暂缓原录风险或图书 71341 条、直接命中 108167 条、短键 41536 条。
     audio_construction: unknown
     text_source: unknown
     speaker_source: none
-    listening: {status: none}
-    allowed_uses: [internal_diagnosis]
+    listening:
+      status: none
+    allowed_uses:
+    - train
+    license:
+    - not stated in parent catalog; existing parent terms apply
+    build:
+      repo: amphiondata
+      commit: 8649640b91ba66ba423b91c99fb6af411848616e
+      script: src/amphiondata/cleaning/english_asr.py
+      command: python -m amphiondata.cleaning.english_asr "$AIDC_DATA/datasets/gigaspeech/versions/asr-qc-linked-v1-20261228/ordinary-en-01/selection.json" --roots roots.json --output new-manifests
+      seed: null
+      determinism: exact
+      params_file:
+        path: datasets/gigaspeech/versions/asr-qc-linked-v1-20261228/ordinary-en-01/selection.json
+        sha256: 6a8a1bf672b85d9b8e17ea7773dbd8ebad43831f9c99f9d185b6e3b54648152a
+      note: AIDC_DATA 取 roots.json 的 aidc_data。固定选取分片、父表行位、原文摘要、声道和切点。复建两份清单并校验字节摘要。索引用 ADC build-record-index 另建。
+    isolation: 复核 24691 个原排除编号、4341 个来源组和登记的来源隔离表。排除首批原录、命中句及重叠时段。与首批英语两库已留的波形摘要无交集。check_text.py 对 37 个开放划分共 189696 条参考无同句命中。
+    limitations: 沿用父版内部普通转写训练用途。复用既有解码与转写记录，未逐词人工听审。其他时段可能有相似短语，未开放划分、跨编码和人员关系未知。指定人、空答、翻译和热词另核。
