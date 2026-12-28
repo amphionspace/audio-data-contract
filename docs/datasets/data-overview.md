@@ -1,6 +1,6 @@
 # 数据总览
 
-当前登记 **411 个数据集**；另有 **33 个下载来源声明**和 **1 个训练混合配方**。登记不代表本机文件已齐备。
+当前登记 **412 个数据集**；另有 **33 个下载来源声明**和 **1 个训练混合配方**。登记不代表本机文件已齐备。
 
 时长取单个版本的最大值，不跨版本相加；≈ 为参考表或估算值，— 为暂无完整时长。各版本的时长、说明、COS 地址和质量证据见[版本明细](data-versions.md)。
 
@@ -282,6 +282,7 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [gigaspeech_bench](data-versions.md#gigaspeech_bench) | ar、en、fil、id、ja、ko、ms、th、vi、yue、zh | 语音识别、语音翻译、带说话人标注的语音识别、说话人分段与归属 | 903.6 | 多方言多语种 ASR 评测（GigaSpeechBench） | 没有 |
 | [hard_hw_sft](data-versions.md#hard_hw_sft) | en、zh | 热词增强语音识别 | 109.4 | 热词难例 SFT 数据（ShareGPT 格式） | 部分版本：`备份桶:audio-data-contract/datasets/hard_hw_sft/` |
 | [hotword_bench](data-versions.md#hotword_bench) | ar、en、es、id、ja、ko、pt、ru、th、zh | 热词增强语音识别 | — | 中英热词评测集，仅评测 | 部分版本：`备份桶:audio-data-contract/datasets/hotword_bench/` |
+| [hotword_bench_negative](data-versions.md#hotword_bench_negative) | ar、es、id、ja、ko、pt、ru、th | 热词增强语音识别 | 4.6 | 八语种热词负例，机器空标注，固定干扰词，仅供评测 | `备份桶:audio-data-contract/datasets/hotword_bench_negative/` |
 | [hungyi_lee_lectures](data-versions.md#hungyi_lee_lectures) | en、zh | 语音识别、语码转换语音识别 | 16.9 | 李宏毅 2025–2026 课程中英混说讲课 | 没有 |
 | [hw_sft](data-versions.md#hw_sft) | en、zh | 语音识别、热词增强语音识别 | 2,636.5 | 热词 SFT 数据（ShareGPT 格式），含普通转写 | 部分版本：`备份桶:audio-data-contract/datasets/hw_sft/` |
 | [indicvoices](data-versions.md#indicvoices) | as、bn、brx、doi、gu、hi、kn、kok、ks、mai、ml、mni、mr、ne、or、pa、sa、sat、sd、ta、te、ur | 语音识别 | — | 22 种印度语言自然语音（IndicVoices） | 快照 20260914 |

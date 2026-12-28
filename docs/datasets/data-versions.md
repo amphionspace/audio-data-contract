@@ -4041,6 +4041,18 @@ EmiliaDuplex 合成全双工对话双声道完整版
 - `hotword_bench@v3-20261020`：热词评测集 v3，只用于评测，不进训练。记录、音频、正确词和全部列表与 v2-20261019 相同（请求逐条一致，总指标可与 v2-20261019 直接比较），另加两种标签： metadata.hotword_types 为每个正确词按所在句子的意思标的类型（person / place / organization / product / work / term / other / common），contextasr_speech_zh 的 labels.domain_group 把 ContextASR 自带的自由文本领域归到 13 个大类，自由文本领域本身从 labels.domain 移到 metadata.domain （评测器按每个字符串标签分项，3,957 种取值会让 summary 超过 W&B 的 10 MB 上限）。doubao-seed-2-0-lite-260215 标注，deepseek-v4-pro-ga-260813 看着标注复核并以复核为准（类型复核后不变的占 98.5%）。生成脚本 scripts/hotword_bench/annotate.py，类型定义见 prompts.py
 - 已并入的旧版本：`hotword_bench@id-v1-20261203`（COS：没有）、`hotword_bench@ja-v1-20261203`（COS：没有）、`hotword_bench@ru-v1-20261203`（COS：没有）
 
+### hotword_bench_negative
+
+八语种热词负例，机器空标注，固定干扰词，仅供评测
+
+语言：ar、es、id、ja、ko、pt、ru、th · 任务：热词增强语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [hotword_bench_negative@v1-20261228](../../catalog/hotword_bench_negative.yaml#L1) | 4.6 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/hotword_bench_negative/` |
+
+- `hotword_bench_negative@v1-20261228`：八语种 Common Voice test 原句，按来源和 ID 逐字核对参考。仅选 Qwen 抽取与热词字段均为空列表的记录。按旧版正例全集冻结词表，先定每语种 50 个干扰词，后排除全词表命中
+
 ### hungyi_lee_lectures
 
 李宏毅 2025–2026 课程中英混说讲课

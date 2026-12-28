@@ -110,6 +110,7 @@
   "casablanca": "/workspace/data/datasets/casablanca",
   "kathbath": "/workspace/data/datasets/kathbath",
   "multilingual_asr_bench": "/workspace/data/datasets/multilingual_asr_bench",
+  "hotword_bench_negative": "/workspace/data/datasets/hotword_bench_negative",
   "voxpopuli_fr": "/workspace/data/datasets/voxpopuli_fr",
   "voxpopuli_de": "/workspace/data/datasets/voxpopuli_de",
   "golos": "/workspace/data/datasets/golos",
