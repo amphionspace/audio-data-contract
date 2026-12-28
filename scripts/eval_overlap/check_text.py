@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Same-sentence eval isolation check for a version about to be registered (catalog/README.md, 评测隔离).
 
-Rule, as open-audio-llm PR #175 and eval_overlap@oal-text-v1-20261128: NFKC, lower case, every non-word character
-removed, then equal strings. A reference with a CJK character counts from 8 characters, any other from 6 words.
+Compare normalized whole sentences, including single-word non-CJK prompts. Keep the original
+eight-character CJK minimum. Arabic marks and common spelling variants are folded for isolation only.
 
 - ``train``: a training version. The eval side is every evaluation entry of amphion-eval's built-in eval sets
   (``--eval-sets``, ``src/amphion_eval/defaults/eval-sets``). Per split, it prints how many records have an eval
@@ -37,7 +37,10 @@ import yaml
 
 from audio_data_contract import load_catalog, resolve_split
 
-MIN_CHARS, MIN_WORDS = 8, 6
+MIN_CHARS = 8
+ARABIC_FOLD = str.maketrans(
+    "أإآٱىةکی٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "اااايهكي01234567890123456789", "ـ"
+)
 CJK = re.compile(r"[぀-ヿ㐀-鿿豈-﫿]")
 NON_WORD = re.compile(r"[\W_]+")
 TEXT_TASKS = {
@@ -54,13 +57,14 @@ _STATE: dict = {}
 
 
 def norm(text: str | None) -> str:
-    return NON_WORD.sub("", unicodedata.normalize("NFKC", text or "").lower())
+    text = unicodedata.normalize("NFKC", text or "").lower()
+    return NON_WORD.sub("", text.translate(ARABIC_FOLD))
 
 
 def long_enough(text: str) -> bool:
     if CJK.search(text):
         return len(norm(text)) >= MIN_CHARS
-    return len(text.split()) >= MIN_WORDS
+    return bool(norm(text))
 
 
 def record_text(row: dict) -> str:
