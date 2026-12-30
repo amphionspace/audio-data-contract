@@ -6612,8 +6612,10 @@ LibriVox 西语有声书
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [maghrebi_ar@ar-cohere-batch1-20261230](../../catalog/af941_maghrebi_ar_batch1_20261230.yaml#L1) | — | 未登记 | 没有 |
+| [maghrebi_ar@ar-cohere-batch2-20261230](../../catalog/af941_maghrebi_ar_batch2_20261230.yaml#L1) | — | 未登记 | 没有 |
 
 - `maghrebi_ar@ar-cohere-batch1-20261230`：AF-941 马格里布阿语 Batch-1 预清洗候选集，待 Cohere 重标与验收，尚不可用于训练
+- `maghrebi_ar@ar-cohere-batch2-20261230`：AF-941 第二批预清洗录音。AF-1313 冻结候选，AF-1322 核验共享副本并预检八片重标计划。待 Cohere 重标、方言复听和新文本隔离
 
 ### magicdata_ja_conversation
 
