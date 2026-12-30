@@ -1,0 +1,94 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: duplex_causal
+  version: bilingual-v1-20261230
+  languages:
+  - zh
+  - en
+  tasks:
+  - full_duplex_dialogue
+  aliases: []
+  artifacts:
+  - name: records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/duplex_causal/versions/bilingual-v1-20261230/records.jsonl.gz
+    expected_bytes: 81792
+    sha256: 1e7322f55c644bc6feac87e0e506fc2939d4b8daac3035eac0866c374a68cc47
+  - name: audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/duplex_causal/versions/bilingual-v1-20261230/audio-index.jsonl.gz
+    expected_bytes: 30311
+    sha256: e2b637fa1a7224745a3c5d75936c888ab5319031d1516fb131af3a0b1f064ceb
+  - name: audit
+    kind: quality-report
+    root_alias: aidc_data
+    relative_path: datasets/duplex_causal/versions/bilingual-v1-20261230/audit.json
+    expected_bytes: 7864
+    sha256: 8aa2477e1a09b4fffc221bec7500d2f7d4d2dda82625e19f9930ff850f805bfe
+  - name: windows
+    kind: source-manifest
+    root_alias: aidc_data
+    relative_path: datasets/duplex_causal/versions/bilingual-v1-20261230/windows.jsonl
+    expected_bytes: 502770
+    sha256: be93125fb2067342dd26104cf13d6cf2d81144c4e5d0f6bb6a9304a6ec36c74c
+  - name: same-text
+    kind: quality-report
+    root_alias: aidc_data
+    relative_path: datasets/duplex_causal/versions/bilingual-v1-20261230/text-report.json
+    expected_bytes: 11489
+    sha256: 7ae597e8e5506a71c2cfc83ff8336c62ed57cad0c0f55a3697035b9976bc28a0
+  splits:
+    train:
+      artifacts:
+        records:
+        - records
+        audio_index:
+        - audio-index
+      statistics:
+        count: 575
+        duration_hours: 0.568501
+        duration_basis: Distinct physical WAVs, count channels once. Augmentations
+          can share time spans.
+  provenance:
+    audio_construction:
+    - real_conversation
+    - simulated_mix
+    text_source:
+    - machine
+    - none
+    speaker_source:
+    - corpus_labels
+    - construction
+    listening:
+      status: none
+    allowed_uses:
+    - train
+    sources:
+    - duplexconv@train-label-v1-20261201-ctxclean-20261202-nolyrics-20261203
+    - duplexconv@train-label-v1-20261201
+    - open_yap@train-label-v1-20261201
+    - open_yap@hf-a08b1c80e501
+    - otospeech_full_duplex_280h@hf-2414bdaaa9c9
+    - demand@zenodo-1227121-16k-20261023
+    build:
+      repo: https://git.amphiondev.com/amphion/amphiondata
+      commit: 04aeb708edcdd328afaa07f5529d2be16e4c546c
+      script: scripts/duplex/causal_windows.py
+      command: python scripts/duplex/causal_windows.py "$FINGERPRINTS" && python scripts/duplex/package_duplex.py
+        "$FINGERPRINTS" "$OUTPUT" real
+      seed: null
+      determinism: exact
+      origin: recorded
+      qc: datasets/duplex_causal/versions/bilingual-v1-20261230/audit.json
+      note: DUPLEX_ROOTS points to roots.json. Generate FINGERPRINTS with isolation.py.
+        For TTS set DUPLEX_TTS_MODEL to the local Qwen3-TTS-12Hz-0.6B-Base directory.
+    eval_isolation: 8fad469f19809243daff7925da181d5f74550dbbc65edcbbbc7d0db40c069546
+    summary: 中英真人判停、不流畅与模拟旁人干扰
+    method: Weak labels. Channel zero is microphone, optional channel one is partner.
+      side_talk replaces the user with an unrelated speaker. Noise preserves turn_label.
+      Times are source samples, WAVs already cropped.
+    text_check:
+      matched: 0
+      references: 242781
+      unreadable_entries: 68
