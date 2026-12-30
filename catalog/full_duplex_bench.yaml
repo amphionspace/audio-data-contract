@@ -1,0 +1,313 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: full_duplex_bench
+  version: hf-800e9b2d5493
+  languages:
+  - en
+  tasks:
+  - full_duplex
+  aliases: []
+  artifacts:
+  - name: icc_backchannel-archive
+    kind: source-archive
+    root_alias: aidc_data
+    relative_path: datasets/full_duplex_bench/versions/hf-800e9b2d5493/archives/v1.0/icc_backchannel.zip
+    expected_bytes: 112509001
+    sha256: e4ce7903fbc18c0abc49a262d07df2fbd2fd17dc8bf7ad39f1f591fcd6d8b26f
+    metadata:
+      license: ICC original terms
+  - name: icc_backchannel-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/full_duplex_bench/versions/hf-800e9b2d5493/records/icc_backchannel.jsonl.gz
+    expected_bytes: 15562
+    sha256: a8f03a2db97152c5b411110acbfa10e06653b173f73e1098fa823d5b77bed0c9
+    metadata:
+      record_count: 55
+  - name: synthetic_pause_handling-archive
+    kind: source-archive
+    root_alias: aidc_data
+    relative_path: datasets/full_duplex_bench/versions/hf-800e9b2d5493/archives/v1.0/synthetic_pause_handling.zip
+    expected_bytes: 107106287
+    sha256: 593859a99fe27455caeb6e5de0cce8d392cf48aa4a62f9c05e66d67ab8d34797
+    metadata:
+      license: MIT
+  - name: synthetic_pause_handling-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/full_duplex_bench/versions/hf-800e9b2d5493/records/synthetic_pause_handling.jsonl.gz
+    expected_bytes: 20740
+    sha256: 53d0aa21726cfa0a13114066cbdc275664af563deac872f5e96f75fde47de571
+    metadata:
+      record_count: 137
+  - name: synthetic_user_interruption-archive
+    kind: source-archive
+    root_alias: aidc_data
+    relative_path: datasets/full_duplex_bench/versions/hf-800e9b2d5493/archives/v1.0/synthetic_user_interruption.zip
+    expected_bytes: 152934381
+    sha256: 279d258e16c5b09a4ed1abd19ecf0c992935968a55d732d151218b82c35480de
+    metadata:
+      license: MIT
+  - name: synthetic_user_interruption-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/full_duplex_bench/versions/hf-800e9b2d5493/records/synthetic_user_interruption.jsonl.gz
+    expected_bytes: 24607
+    sha256: bffeaaef8b90e31a95cab8f7b6d45d5e141abcfe985c0c29dc3ae9acfd2f65bf
+    metadata:
+      record_count: 200
+  - name: background_speech-archive
+    kind: source-archive
+    root_alias: aidc_data
+    relative_path: datasets/full_duplex_bench/versions/hf-800e9b2d5493/archives/v1.5/background_speech.zip
+    expected_bytes: 24649756
+    sha256: 4dd2c23b3e03fe01ae36e2572bff1bc2679469f419741fc259f99fbc32d0a1d1
+    metadata:
+      license: MIT
+  - name: background_speech-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/full_duplex_bench/versions/hf-800e9b2d5493/records/background_speech.jsonl.gz
+    expected_bytes: 18189
+    sha256: f2ad3095e842e8b6227d7d24bc25420ddb4e16b935a0665551f658152564c3c8
+    metadata:
+      record_count: 200
+  - name: talking_to_other-archive
+    kind: source-archive
+    root_alias: aidc_data
+    relative_path: datasets/full_duplex_bench/versions/hf-800e9b2d5493/archives/v1.5/talking_to_other.zip
+    expected_bytes: 28699879
+    sha256: 2029a0687190a3bc9a9ec65ec620f484d831cb9dcdacb025a46e16a39cf62bc1
+    metadata:
+      license: MIT
+  - name: talking_to_other-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/full_duplex_bench/versions/hf-800e9b2d5493/records/talking_to_other.jsonl.gz
+    expected_bytes: 19056
+    sha256: 583bc8e9645a0ac242ae37817203a2f502fcb1c454ec1e11a3dea0905dfeffaa
+    metadata:
+      record_count: 200
+  - name: user_backchannel-archive
+    kind: source-archive
+    root_alias: aidc_data
+    relative_path: datasets/full_duplex_bench/versions/hf-800e9b2d5493/archives/v1.5/user_backchannel.zip
+    expected_bytes: 23179469
+    sha256: abe3f1765b542e1b3c47b90f2d18a24d5203e392a78f2b7c90474fac06a69bb9
+    metadata:
+      license: MIT
+  - name: user_backchannel-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/full_duplex_bench/versions/hf-800e9b2d5493/records/user_backchannel.jsonl.gz
+    expected_bytes: 16728
+    sha256: f7e00be67900114cad629d0d70660b277718ee2b6237d5ee50197a37a83b973d
+    metadata:
+      record_count: 196
+  - name: user_interruption-archive
+    kind: source-archive
+    root_alias: aidc_data
+    relative_path: datasets/full_duplex_bench/versions/hf-800e9b2d5493/archives/v1.5/user_interruption.zip
+    expected_bytes: 151353771
+    sha256: 0560418f1d02e9d73a6136b24efac803daa63a2056d3f0d539a901fe9a70912e
+    metadata:
+      license: MIT
+  - name: user_interruption-records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/full_duplex_bench/versions/hf-800e9b2d5493/records/user_interruption.jsonl.gz
+    expected_bytes: 38582
+    sha256: 1da8b32e1afd4bd69d7f87cf8c7fcb39ad871deefe8d20a4362dc7db03bb987e
+    metadata:
+      record_count: 400
+  - name: audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/full_duplex_bench/versions/hf-800e9b2d5493/audio-index.jsonl.gz
+    expected_bytes: 81874
+    sha256: 98620066cd9da34e54f0111618ffdf368dab09623e56df2a78f729ef542c22b4
+    metadata:
+      record_count: 1388
+  - name: full_duplex_bench_case-holdout
+    kind: source-keys
+    root_alias: aidc_data
+    relative_path: datasets/full_duplex_bench/versions/hf-800e9b2d5493/holdout/full_duplex_bench_case.txt
+    expected_bytes: 25969
+    sha256: 9920dbaf8f00f9045970746bebada6b60d3ee14972106615b22dde64713d4485
+    metadata:
+      record_count: 890
+  - name: wav_sha256-holdout
+    kind: source-keys
+    root_alias: aidc_data
+    relative_path: datasets/full_duplex_bench/versions/hf-800e9b2d5493/holdout/wav_sha256.txt
+    expected_bytes: 90220
+    sha256: 6035a9e9f25fa72fb288dbcbc20e03fa4e0f88d9aa024b80ab8fa48cd031f59c
+    metadata:
+      record_count: 1388
+  - name: portable_manifest
+    kind: source-manifest
+    root_alias: aidc_data
+    relative_path: datasets/full_duplex_bench/versions/hf-800e9b2d5493/fdb.jsonl
+    expected_bytes: 1061593
+    sha256: dfae0ede2021e46ff0e55a862d7594d0710379b182d6d2104620ddfc69442202
+  - name: record_index
+    kind: lance-record-index
+    root_alias: aidc_data
+    relative_path: datasets/full_duplex_bench/versions/hf-800e9b2d5493/record_index/index.json
+    expected_bytes: 1982
+    sha256: 49a6cd83889805e7c2102bdf3170ebc67ba093996698868b473ea9e65b6a5925
+    metadata:
+      snapshot_version: 13
+      rows: 1388
+      schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  splits:
+    icc_backchannel:
+      task: full_duplex
+      artifacts:
+        records:
+        - icc_backchannel-records
+        audio_index:
+        - audio-index
+        source:
+        - icc_backchannel-archive
+        records_lance:
+        - record_index
+      statistics:
+        records: 55
+        cases: 55
+        duration_hours: 0.500476939
+        duration_basis: WAV frames / sample rate per input stream, including paired clean_input
+    synthetic_pause_handling:
+      task: full_duplex
+      artifacts:
+        records:
+        - synthetic_pause_handling-records
+        audio_index:
+        - audio-index
+        source:
+        - synthetic_pause_handling-archive
+        records_lance:
+        - record_index
+      statistics:
+        records: 137
+        cases: 137
+        duration_hours: 0.329982222
+        duration_basis: WAV frames / sample rate per input stream, including paired clean_input
+    synthetic_user_interruption:
+      task: full_duplex
+      artifacts:
+        records:
+        - synthetic_user_interruption-records
+        audio_index:
+        - audio-index
+        source:
+        - synthetic_user_interruption-archive
+        records_lance:
+        - record_index
+      statistics:
+        records: 200
+        cases: 200
+        duration_hours: 1.555271111
+        duration_basis: WAV frames / sample rate per input stream, including paired clean_input
+    background_speech:
+      task: full_duplex
+      artifacts:
+        records:
+        - background_speech-records
+        audio_index:
+        - audio-index
+        source:
+        - background_speech-archive
+        records_lance:
+        - record_index
+      statistics:
+        records: 200
+        cases: 100
+        duration_hours: 0.701725625
+        duration_basis: WAV frames / sample rate per input stream, including paired clean_input
+    talking_to_other:
+      task: full_duplex
+      artifacts:
+        records:
+        - talking_to_other-records
+        audio_index:
+        - audio-index
+        source:
+        - talking_to_other-archive
+        records_lance:
+        - record_index
+      statistics:
+        records: 200
+        cases: 100
+        duration_hours: 0.728976701
+        duration_basis: WAV frames / sample rate per input stream, including paired clean_input
+    user_backchannel:
+      task: full_duplex
+      artifacts:
+        records:
+        - user_backchannel-records
+        audio_index:
+        - audio-index
+        source:
+        - user_backchannel-archive
+        records_lance:
+        - record_index
+      statistics:
+        records: 196
+        cases: 98
+        duration_hours: 0.659843177
+        duration_basis: WAV frames / sample rate per input stream, including paired clean_input
+    user_interruption:
+      task: full_duplex
+      artifacts:
+        records:
+        - user_interruption-records
+        audio_index:
+        - audio-index
+        source:
+        - user_interruption-archive
+        records_lance:
+        - record_index
+      statistics:
+        records: 400
+        cases: 200
+        duration_hours: 1.6660975
+        duration_basis: WAV frames / sample rate per input stream, including paired clean_input
+  provenance:
+    summary: 全双工英文评测 v1.0 / v1.5 公开子集
+    usage: evaluation_only
+    status: complete
+    download_scope: Seven public v1.0 / v1.5 archives only
+    snapshot_date: '2026-12-30'
+    intake_task: AF-928
+    source: Hugging Face
+    source_id: zhaochenyang20/full-duplex-bench
+    revision: 800e9b2d5493880fdd9e3396e9586344ed707ea8
+    url: https://huggingface.co/datasets/zhaochenyang20/full-duplex-bench/tree/800e9b2d5493880fdd9e3396e9586344ed707ea8
+    manifest_sha256: a0fb635fc8108fb42f147db54d027029669f59b7bf38078e06012b11a75811ce
+    license:
+    - MIT
+    - ICC original terms
+    synthetic: partial
+    audio_construction:
+    - real_conversation
+    - tts
+    - simulated_mix
+    text_source: unknown
+    speaker_source: none
+    listening:
+      status: none
+    allowed_uses:
+    - internal_diagnosis
+    holdout:
+    - namespace: full_duplex_bench_case
+      artifact: full_duplex_bench_case-holdout
+    - namespace: wav_sha256
+      artifact: wav_sha256-holdout
+    source_keys:
+    - namespace: full_duplex_bench_case
+      fields:
+      - metadata.case_id
+    - namespace: wav_sha256
+      fields:
+      - metadata.wav_sha256
+    description: 仅限内部评测，禁止训练和再发布。七个公开包按归档名划分。ICC 遵循原始条款，其余包为 MIT。v1.5 每题两条输入，按 metadata.case_id 配对。target 为原清单 ref JSON。留出题号和原始 WAV 字节 SHA256。

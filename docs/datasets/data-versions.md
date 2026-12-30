@@ -500,6 +500,18 @@ FoR for-norm 伪造检测训练集
 - 有含标点版本
 - 含派生版本（与源数据可能重叠）
 
+### full_duplex_bench
+
+全双工英文评测 v1.0 / v1.5 公开子集
+
+语言：en · 任务：full_duplex
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [full_duplex_bench@hf-800e9b2d5493](../../catalog/full_duplex_bench.yaml#L1) | 6.1 | 已登记 | 没有 |
+
+- `full_duplex_bench@hf-800e9b2d5493`：仅限内部评测，禁止训练和再发布。七个公开包按归档名划分。ICC 遵循原始条款，其余包为 MIT。v1.5 每题两条输入，按 metadata.case_id 配对。target 为原清单 ref JSON。留出题号和原始 WAV 字节 SHA256
+
 ### gigaspeech
 
 有声书、播客和 YouTube 英语（GigaSpeech）

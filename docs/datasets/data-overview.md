@@ -1,6 +1,6 @@
 # 数据总览
 
-当前登记 **417 个数据集**；另有 **33 个下载来源声明**和 **1 个训练混合配方**。登记不代表本机文件已齐备。
+当前登记 **418 个数据集**；另有 **33 个下载来源声明**和 **1 个训练混合配方**。登记不代表本机文件已齐备。
 
 时长取单个版本的最大值，不跨版本相加；≈ 为参考表或估算值，— 为暂无完整时长。各版本的时长、说明、COS 地址和质量证据见[版本明细](data-versions.md)。
 
@@ -55,6 +55,7 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [eurospeech](data-versions.md#eurospeech) | en | 语音识别 | 3,788.3 | 英国议会发言语音（EuroSpeech） | 没有 |
 | [fakeorreal_norm](data-versions.md#fakeorreal_norm) | en | deepfake_detection | 47.6 | FoR for-norm 伪造检测训练集 | 没有 |
 | [fleurs_en](data-versions.md#fleurs_en) | en | 语音识别 | 10.3 | 多语朗读英语部分（FLEURS） | 快照 20260914、`备份桶:audio-data-contract/datasets/fleurs_en/` |
+| [full_duplex_bench](data-versions.md#full_duplex_bench) | en | full_duplex | 6.1 | 全双工英文评测 v1.0 / v1.5 公开子集 | 没有 |
 | [gigaspeech](data-versions.md#gigaspeech) | en | 语音识别、diarization、带说话人标注的语音识别 | 10,050.7 | 有声书、播客和 YouTube 英语（GigaSpeech） | 部分版本：快照 20260914、`备份桶:audio-data-contract/datasets/gigaspeech/` |
 | [groundtruth_meetings_en_in](data-versions.md#groundtruth_meetings_en_in) | en | 语音识别、带说话人标注的语音识别、说话人分段与归属 | 15.0 | 印度英语三人会议，房间麦加领夹麦（GroundTruth） | 没有 |
 | [hifitts](data-versions.md#hifitts) | en | 语音识别、语音合成 | 291.7 | 英文有声书高保真朗读（Hi-Fi TTS） | `备份桶:audio-data-contract/DATA-TTS-UNIFIED/datasets/hifitts/`、`TTS 桶:HiFiTTS/`（原始数据） |
