@@ -3700,6 +3700,18 @@ WenetSpeech L 中的 YouTube 部分
 
 - `basque_parliament@hf-46208b3001c5`：巴斯克大学 GTTS 组整理的巴斯克议会全会录音（Basque Parliament Speech Corpus 1.0，论文 doi:10.3390/app14051951）：2013–2022 年 全会发言切成 3–10 秒的段，共 759,192 段、约 1,462 小时，MP3。以西班牙语为主（train 1,018.6 h），巴斯克语 409.5 h， 两种语言夹着说的约 17 h；每段带语种标签（es / eu / bi）、说话人编号和 PRR（转写和音频的音素匹配率，作者用来筛可靠段）。 train 来自 2013–2021 年 725 场会议、189 位说话人，转写由议会会议记录对齐而来；train_clean 是其中 PRR ≥ 95 的子集（661,871 段、1,315.5 h， 只是 train.tsv 的子集，音频不另存）；dev、test 取自 2022 年 2 月，转写经人工核对。tar 里另有 445 段 MP3（train 441、dev 1、test 3）在 TSV 里没有记录，按 TSV 使用即可。 AmphionASR 只用西语：按 language 列取 es（必要时加 bi），巴斯克语不在支持语种里，和西语打在同一批 tar 里无法单独删除。CC0
 
+### ce_selection
+
+—
+
+语言：ja、th · 任务：语音识别、目标说话人语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [ce_selection@af1329-th-ja-v1-20261230](../../catalog/af1329_th_ja_selection.yaml#L1) | 463.5 | 部分划分 | 没有 |
+
+- `ce_selection@af1329-th-ja-v1-20261230`：AF-1329 六语 CE 使用的记录 ID 清单。原文、音频和索引沿用父版本。配方按父版本和 split 应用各自白名单
+
 ### codecfake_ucas
 
 CodecFake 中英文编解码器重合成训练集

@@ -1,0 +1,722 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: ce_selection
+  version: af1329-th-ja-v1-20261230
+  languages:
+  - th
+  - ja
+  tasks:
+  - asr
+  - ts_asr
+  artifacts:
+  - name: base-exclude-media-voice-r6-all
+    kind: media-path-list
+    root_alias: aidc_data
+    relative_path: datasets/ce_selection/versions/af1329-th-ja-v1-20261230/ids/base/exclude-media-voice-r6-all.txt
+    expected_bytes: 1383993
+    sha256: edd97f0b951ed6d515b899cff0ebcf3cc32e5ba4882bb098a97c1fe759650488
+    metadata:
+      record_count: 11829
+  - name: base-excluded-media-sim_rir_slr28
+    kind: media-path-list
+    root_alias: aidc_data
+    relative_path: datasets/ce_selection/versions/af1329-th-ja-v1-20261230/ids/base/excluded-media-sim_rir_slr28.txt
+    expected_bytes: 48400
+    sha256: f95b2589ef0bbc0f6846b99440132fc5dd56be411f7afb2a0283b2f3de8b276a
+    metadata:
+      record_count: 300
+  - name: base-wenetspeech_clean-exclude
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ce_selection/versions/af1329-th-ja-v1-20261230/ids/base/wenetspeech_clean-exclude.txt
+    expected_bytes: 209172
+    sha256: bdf376a2887058d60e46fbe94ac61fd19c63537f7fce926f82a3edb1a4eac2e2
+    metadata:
+      record_count: 2214
+  - name: base-musan-noise-exclude-media
+    kind: media-path-list
+    root_alias: aidc_data
+    relative_path: datasets/ce_selection/versions/af1329-th-ja-v1-20261230/ids/base/musan-noise-exclude-media.txt
+    expected_bytes: 194
+    sha256: d83be78694e53ea2da73e93df606cd53b4dc68c03fa4326640f6ad1141dec28c
+    metadata:
+      record_count: 2
+  - name: base-ts_nonspeech_pool-musan-music-noise-exclude
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ce_selection/versions/af1329-th-ja-v1-20261230/ids/base/ts_nonspeech_pool-musan-music-noise-exclude.txt
+    expected_bytes: 81548
+    sha256: b870384dbae58b947c289b10f33559190608f544dfe570777dfe935ae0d37b66
+    metadata:
+      record_count: 2204
+  - name: base-aishell2@train-punc-v1-20261102-final-v4-20261127-exclude-r4
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ce_selection/versions/af1329-th-ja-v1-20261230/ids/base/aishell2@train-punc-v1-20261102-final-v4-20261127-exclude-r4.txt
+    expected_bytes: 1523948
+    sha256: d006e15758b083867f18a21909fed09a5cfdcc8b41ddb9c38c065051c0a4c493
+    metadata:
+      record_count: 22411
+  - name: base-musan@legacy-20260804-music-exclude-media-r7
+    kind: media-path-list
+    root_alias: aidc_data
+    relative_path: datasets/ce_selection/versions/af1329-th-ja-v1-20261230/ids/base/musan@legacy-20260804-music-exclude-media-r7.txt
+    expected_bytes: 20899
+    sha256: 7f5a35aee69bf19b03c9a6e436e53b4124871f6a7390a7b4ea2e785716b606ae
+    metadata:
+      record_count: 238
+  - name: base-asr_babble_speech_pool@v1-20261024-punc-20261102-final-v4-20261127--a68627ada5-r8
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ce_selection/versions/af1329-th-ja-v1-20261230/ids/base/asr_babble_speech_pool@v1-20261024-punc-20261102-final-v4-20261127--a68627ada5-r8.txt
+    expected_bytes: 89727
+    sha256: 57e2a149acd209c4815ef4241eb7ec9727ad65400ee53339319e88567064d53d
+    metadata:
+      record_count: 2719
+  - name: base-asr_distant_talk_pool@v1-20261102-punc-20261102-final-v4-20261127--7429d6d7c5-r8
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ce_selection/versions/af1329-th-ja-v1-20261230/ids/base/asr_distant_talk_pool@v1-20261102-punc-20261102-final-v4-20261127--7429d6d7c5-r8.txt
+    expected_bytes: 138400
+    sha256: 71ac305ec7f861cac877be813eb81c499f6df743dcfd0d825bdba23213a79094
+    metadata:
+      record_count: 4325
+  - name: base-asr_distant_talk_pool@v1-20261102-punc-20261102-final-v4-20261127--8ae499b494-r8
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ce_selection/versions/af1329-th-ja-v1-20261230/ids/base/asr_distant_talk_pool@v1-20261102-punc-20261102-final-v4-20261127--8ae499b494-r8.txt
+    expected_bytes: 138400
+    sha256: 71ac305ec7f861cac877be813eb81c499f6df743dcfd0d825bdba23213a79094
+    metadata:
+      record_count: 4325
+  - name: base-ts_nonspeech_pool@babble-20261024-final-v1-20261120--eea893039c-r8
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ce_selection/versions/af1329-th-ja-v1-20261230/ids/base/ts_nonspeech_pool@babble-20261024-final-v1-20261120--eea893039c-r8.txt
+    expected_bytes: 156040
+    sha256: 6d11db7d52e25ce7ea11b8846403f9714950513e63f2caccfecbccc85a25374c
+    metadata:
+      record_count: 3320
+  - name: base-asr_babble_speech_pool-42b45dfde3aba77
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ce_selection/versions/af1329-th-ja-v1-20261230/ids/base/asr_babble_speech_pool-42b45dfde3aba77.txt
+    expected_bytes: 13167
+    sha256: 42b45dfde3aba770da426a168cb3207182add5853cfdbc75bec91230cd8438be
+    metadata:
+      record_count: 399
+  - name: base-common_voice_en-82fa6c45fa9514e
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ce_selection/versions/af1329-th-ja-v1-20261230/ids/base/common_voice_en-82fa6c45fa9514e.txt
+    expected_bytes: 101044
+    sha256: 82fa6c45fa9514e536d52a5d07d5dadb679813dc8ca648e8c18bc2373676f05c
+    metadata:
+      record_count: 1150
+  - name: base-common_voice_es-3f0f053cd87cb08
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ce_selection/versions/af1329-th-ja-v1-20261230/ids/base/common_voice_es-3f0f053cd87cb08.txt
+    expected_bytes: 1936
+    sha256: 3f0f053cd87cb083986475682316f65ed587809735371f0da1fb0ff53473fe45
+    metadata:
+      record_count: 22
+  - name: base-common_voice_es-44d293705c97032
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ce_selection/versions/af1329-th-ja-v1-20261230/ids/base/common_voice_es-44d293705c97032.txt
+    expected_bytes: 14792
+    sha256: 44d293705c97032a92e302bc39aaa3a01f280d2b6dba9ae3fbef20fadf6e4ba3
+    metadata:
+      record_count: 172
+  - name: base-gigaspeech-1e86c139661d9e5
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ce_selection/versions/af1329-th-ja-v1-20261230/ids/base/gigaspeech-1e86c139661d9e5.txt
+    expected_bytes: 1100304
+    sha256: 1e86c139661d9e55e614bf8320c6d468efe7bba48a7490e64b0fe3172f0cf599
+    metadata:
+      record_count: 13584
+  - name: base-librispeech-b969f0e9463eaa0
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ce_selection/versions/af1329-th-ja-v1-20261230/ids/base/librispeech-b969f0e9463eaa0.txt
+    expected_bytes: 7453
+    sha256: b969f0e9463eaa0f1c1906c5a44b64dee74a27ecc7208149971a1dd32a458ed0
+    metadata:
+      record_count: 99
+  - name: base-magicdata_ramc-07c2b9089428111
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ce_selection/versions/af1329-th-ja-v1-20261230/ids/base/magicdata_ramc-07c2b9089428111.txt
+    expected_bytes: 216126
+    sha256: 07c2b9089428111cff2f0c5f954377a7235c6487aff5ab541b97753f60229942
+    metadata:
+      record_count: 3165
+  - name: base-magicdata_ramc-b047e5d0ec62632
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ce_selection/versions/af1329-th-ja-v1-20261230/ids/base/magicdata_ramc-b047e5d0ec62632.txt
+    expected_bytes: 1922731
+    sha256: b047e5d0ec626329bebda3281f27008943153f13b4444f54094e850374d6f122
+    metadata:
+      record_count: 17435
+  - name: base-mls_es-011a2f79c3b6eae
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ce_selection/versions/af1329-th-ja-v1-20261230/ids/base/mls_es-011a2f79c3b6eae.txt
+    expected_bytes: 420
+    sha256: 011a2f79c3b6eae47a5d78046ffcf1e9c703b6649e2dae797c63b2f7708ac21f
+    metadata:
+      record_count: 6
+  - name: base-talcs-2bedee0105d8b08
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ce_selection/versions/af1329-th-ja-v1-20261230/ids/base/talcs-2bedee0105d8b08.txt
+    expected_bytes: 6162
+    sha256: 2bedee0105d8b08c0d80f8579e8730f7ec75c93b048dcda6dde8b4c2826da679
+    metadata:
+      record_count: 65
+  - name: base-files
+    kind: json-metadata
+    root_alias: aidc_data
+    relative_path: datasets/ce_selection/versions/af1329-th-ja-v1-20261230/base-files.json
+    expected_bytes: 5071
+    sha256: 986f6b934354995125f937c4bf84843cf7bf33804564be106b77ab005ce5dfcc
+  - name: babble-ja-all-short
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ce_selection/versions/af1329-th-ja-v1-20261230/ids/babble-ja-all-short.txt
+    expected_bytes: 123187
+    sha256: 7c048ac89f66e0eb5f014ee2346839da7f662c27083b8999c4bbdc4dbd7ae61e
+    metadata:
+      record_count: 2621
+      source: ts_nonspeech_pool@ja-babble-20261203:all
+  - name: babble-ja-exclude
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ce_selection/versions/af1329-th-ja-v1-20261230/ids/babble-ja-exclude.txt
+    expected_bytes: 367775
+    sha256: 377a719a1be568afeaf968c277e71dc67661e6a6d5fc609bb58e344530a795c5
+    metadata:
+      record_count: 7825
+      source: ts_nonspeech_pool@ja-babble-20261203:all
+  - name: babble-ja-flag
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ce_selection/versions/af1329-th-ja-v1-20261230/ids/babble-ja-flag.txt
+    expected_bytes: 7896
+    sha256: d41e1145c245f33bc36e510ebd240d634e6e7672b2390c3fef9095fb45d92e50
+    metadata:
+      record_count: 168
+      source: ts_nonspeech_pool@ja-babble-20261203:all
+  - name: babble-ja-isolate
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ce_selection/versions/af1329-th-ja-v1-20261230/ids/babble-ja-isolate.txt
+    expected_bytes: 266960
+    sha256: c0fcb762de1897e6579e8220ae96762820e5b50b2d244b3590a77d439a428a1e
+    metadata:
+      record_count: 5680
+      source: ts_nonspeech_pool@ja-babble-20261203:all
+  - name: babble-ja-review
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ce_selection/versions/af1329-th-ja-v1-20261230/ids/babble-ja-review.txt
+    expected_bytes: 196225
+    sha256: 8313890f5ef5a393a7ccd62d89a6bfe839522f6151671f0be3693798eec5e5ab
+    metadata:
+      record_count: 4175
+      source: ts_nonspeech_pool@ja-babble-20261203:all
+  - name: babble-ja-short
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ce_selection/versions/af1329-th-ja-v1-20261230/ids/babble-ja-short.txt
+    expected_bytes: 92919
+    sha256: 46bef3211f15178f353280eaf9ff8835f6476b48359e57b805532150d6d993b3
+    metadata:
+      record_count: 1977
+      source: ts_nonspeech_pool@ja-babble-20261203:all
+  - name: babble-th-all-short
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ce_selection/versions/af1329-th-ja-v1-20261230/ids/babble-th-all-short.txt
+    expected_bytes: 123986
+    sha256: a9b4d4a4c907ce38469e4fddb3fb6c1c677f1507927f7be116f36473241f71fc
+    metadata:
+      record_count: 2638
+      source: ts_nonspeech_pool@th-babble-20261203:all
+  - name: babble-th-exclude
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ce_selection/versions/af1329-th-ja-v1-20261230/ids/babble-th-exclude.txt
+    expected_bytes: 268370
+    sha256: 87cee31a099b6531e734682f0e3fe38253c6086731310bfc9e3337261365a5c7
+    metadata:
+      record_count: 5710
+      source: ts_nonspeech_pool@th-babble-20261203:all
+  - name: babble-th-flag
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ce_selection/versions/af1329-th-ja-v1-20261230/ids/babble-th-flag.txt
+    expected_bytes: 1316
+    sha256: b5eb7d5aec982d5d3753dbf555c60fd187f92063462c73f37dcc55975af976b5
+    metadata:
+      record_count: 28
+      source: ts_nonspeech_pool@th-babble-20261203:all
+  - name: babble-th-isolate
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ce_selection/versions/af1329-th-ja-v1-20261230/ids/babble-th-isolate.txt
+    expected_bytes: 160975
+    sha256: 657062b4979c975be57cc5bcae7ad8856d279f36a5ecee07401b964716415d12
+    metadata:
+      record_count: 3425
+      source: ts_nonspeech_pool@th-babble-20261203:all
+  - name: babble-th-review
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ce_selection/versions/af1329-th-ja-v1-20261230/ids/babble-th-review.txt
+    expected_bytes: 295630
+    sha256: 2f82d6f0d4273f5fa53d8290259c6048b1240a5bdb096314ba3f7909c93d8031
+    metadata:
+      record_count: 6290
+      source: ts_nonspeech_pool@th-babble-20261203:all
+  - name: babble-th-short
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ce_selection/versions/af1329-th-ja-v1-20261230/ids/babble-th-short.txt
+    expected_bytes: 106079
+    sha256: ea6eca78bec5507df7e1bb16588a3ab5c13b483de73bf559fd9cc0fd48752033
+    metadata:
+      record_count: 2257
+      source: ts_nonspeech_pool@th-babble-20261203:all
+  - name: cap-hard-cut
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ce_selection/versions/af1329-th-ja-v1-20261230/ids/cap-hard-cut.txt
+    expected_bytes: 55
+    sha256: 7ff5143adfb3e679e1bf40c78a96bbd386953bb5bc77c8f4f095dc398202495d
+    metadata:
+      record_count: 1
+      source: gigaspeech2_th@th-train-v1-20261203:train
+  - name: cap
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ce_selection/versions/af1329-th-ja-v1-20261230/ids/cap.txt
+    expected_bytes: 2860064
+    sha256: ea73c43ca4dfdae707a1f4bcff4f4c34928d8226553084fabf55aef1f3788f70
+    metadata:
+      record_count: 52074
+      source: gigaspeech2_th@th-train-v1-20261203:train
+      frames_16k: 3127685959
+  - name: edge-clear
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ce_selection/versions/af1329-th-ja-v1-20261230/ids/edge-clear.txt
+    expected_bytes: 422527
+    sha256: 47336e153c41ec2832e367629768c1e7b85aaad9cde41e383ad1c9f374e7f470
+    metadata:
+      record_count: 7735
+      source: gigaspeech2_th@th-train-v1-20261203:train
+      frames_16k: 463881653
+  - name: edge-flagged
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ce_selection/versions/af1329-th-ja-v1-20261230/ids/edge-flagged.txt
+    expected_bytes: 1897377
+    sha256: 7865c09547b108d2a87af6f6a93a07b19a25d9a03cf4f746c56caa598f63518f
+    metadata:
+      record_count: 34742
+      source: gigaspeech2_th@th-train-v1-20261203:train
+  - name: ja-replay
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ce_selection/versions/af1329-th-ja-v1-20261230/ids/ja-replay.txt
+    expected_bytes: 1271300
+    sha256: 9c15ed058265ef92142add2d8e39b0d95ff67486aa3f1404c57dce0151e6553b
+    metadata:
+      record_count: 12713
+      source: emilia2@ja-train-v1-20261203:train
+      frames_16k: 1452780160
+  - name: scene-common_voice_ja@ja-train-v1-20261203
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ce_selection/versions/af1329-th-ja-v1-20261230/ids/scene-common_voice_ja@ja-train-v1-20261203.txt
+    expected_bytes: 53516
+    sha256: f8859a572a7f6669600c0ce2a1c8ddd6039895f9e16ec51fb614f752448840b1
+    metadata:
+      record_count: 787
+      source: common_voice_ja@ja-train-v1-20261203:train
+      frames_16k: 42899328
+  - name: scene-common_voice_th@th-train-v1-20261203
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ce_selection/versions/af1329-th-ja-v1-20261230/ids/scene-common_voice_th@th-train-v1-20261203.txt
+    expected_bytes: 76840
+    sha256: 5c793d1f14e0f7eb88cc6f80ea2ffecdd243f12f304a8310ef309db0dd658f44
+    metadata:
+      record_count: 1130
+      source: common_voice_th@th-train-v1-20261203:train
+      frames_16k: 59598080
+  - name: scene-disagreement
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ce_selection/versions/af1329-th-ja-v1-20261230/ids/scene-disagreement.txt
+    expected_bytes: 10907427
+    sha256: 1fa0da8e1ef00d4a6dccc1f7a0d216cbf80af346487e6adae85631d242d37fec
+    metadata:
+      record_count: 112054
+      source: ts_scene_pool@th-ja-scale-v5-20261229
+  - name: scene-emilia2@ja-train-v1-20261203
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ce_selection/versions/af1329-th-ja-v1-20261230/ids/scene-emilia2@ja-train-v1-20261203.txt
+    expected_bytes: 15160000
+    sha256: 5e0727244992214949c056656511bbe68b66cb8fd87c609d78015f3ecbff6506
+    metadata:
+      record_count: 151600
+      source: emilia2@ja-train-v1-20261203:train
+      frames_16k: 11020541020
+  - name: scene-emilia2@th-train-v1-20261203
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ce_selection/versions/af1329-th-ja-v1-20261230/ids/scene-emilia2@th-train-v1-20261203.txt
+    expected_bytes: 1134300
+    sha256: 9959baa6effdad81f88ac537b756d63d9330bceed9c025b3b9829a2eece57d63
+    metadata:
+      record_count: 11343
+      source: emilia2@th-train-v1-20261203:train
+      frames_16k: 666774880
+  - name: scene-emilia@ja-train-v1-20261203
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ce_selection/versions/af1329-th-ja-v1-20261230/ids/scene-emilia@ja-train-v1-20261203.txt
+    expected_bytes: 667161
+    sha256: 819de3df45ee8ff873807700e7162a8ab0a8c5c7fbc35a2d817c4625c16c1d14
+    metadata:
+      record_count: 6739
+      source: emilia@ja-train-v1-20261203:train
+      frames_16k: 556555091
+  - name: scene-emilia_yodas@ja-train-v1-20261203
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ce_selection/versions/af1329-th-ja-v1-20261230/ids/scene-emilia_yodas@ja-train-v1-20261203.txt
+    expected_bytes: 408660
+    sha256: 85ebd2372f46cb401f47a14358c6f764166abe5bc7786df828bee76d17a09ba3
+    metadata:
+      record_count: 3892
+      source: emilia_yodas@ja-train-v1-20261203:train
+      frames_16k: 347404700
+  - name: scene-fleurs_ja@ja-train-v1-20261203
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ce_selection/versions/af1329-th-ja-v1-20261230/ids/scene-fleurs_ja@ja-train-v1-20261203.txt
+    expected_bytes: 4011
+    sha256: 9239789287540c9f89de159c0be2663203b73f3697e72fc0acc856cc2c6fcbfe
+    metadata:
+      record_count: 78
+      source: fleurs_ja@ja-train-v1-20261203:train
+      frames_16k: 12329280
+  - name: scene-fleurs_th@th-train-v1-20261203
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ce_selection/versions/af1329-th-ja-v1-20261230/ids/scene-fleurs_th@th-train-v1-20261203.txt
+    expected_bytes: 9983
+    sha256: f149613377f58ca49dfad378bd4ea24d7102509b518f37362f34b6d5d0569a90
+    metadata:
+      record_count: 148
+      source: fleurs_th@th-train-v1-20261203:train
+      frames_16k: 23013120
+  - name: scene-gigaspeech2_th@th-train-v1-20261203
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ce_selection/versions/af1329-th-ja-v1-20261230/ids/scene-gigaspeech2_th@th-train-v1-20261203.txt
+    expected_bytes: 6795192
+    sha256: 6e0fb1981da00eccac3f2a71196fa16988ff7da16b9a3938581597922841dc09
+    metadata:
+      record_count: 123276
+      source: gigaspeech2_th@th-train-v1-20261203:train
+      frames_16k: 6083439425
+  - name: scene-opendatalab_multilingual@th-train-v1-20261203
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ce_selection/versions/af1329-th-ja-v1-20261230/ids/scene-opendatalab_multilingual@th-train-v1-20261203.txt
+    expected_bytes: 4875000
+    sha256: 11ac848a687bd78743a8b59a867a178ba69b1fc09853234971bbe0e408865832
+    metadata:
+      record_count: 46875
+      source: opendatalab_multilingual@th-train-v1-20261203:train
+      frames_16k: 2789091158
+  - name: scene-yodas_ja@ja-train-v1.1-20261214
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ce_selection/versions/af1329-th-ja-v1-20261230/ids/scene-yodas_ja@ja-train-v1.1-20261214.txt
+    expected_bytes: 60014
+    sha256: 6b8f3bea8ab8ffc6ac04a1375028e443014c347077ea4ed77acdd0cfa7cf2043
+    metadata:
+      record_count: 811
+      source: yodas_ja@ja-train-v1.1-20261214:train
+      frames_16k: 51464802
+  - name: ts-ja_real
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ce_selection/versions/af1329-th-ja-v1-20261230/ids/ts-ja_real.txt
+    expected_bytes: 192
+    sha256: 170f66e7f8de2d43fc07e709bb9a8b59f8e18be0eb2631c740f62603893f601d
+    metadata:
+      record_count: 8
+      source: ts_scene_pool@th-ja-prod-v1-20261229-internal:ja_real
+      records_sha256: 1f7eff38946d674cdeadc9433ab5e73dff735ee62852bf0a830d2769caca72d9
+  - name: ts-ja_synthetic
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ce_selection/versions/af1329-th-ja-v1-20261230/ids/ts-ja_synthetic.txt
+    expected_bytes: 6000
+    sha256: c25fbac9c81e6c6ffb25082f4c02571da9d691c3a97c692fd05935bd759b9ee4
+    metadata:
+      record_count: 200
+      source: ts_scene_pool@th-ja-prod-v1-20261229-internal:ja_synthetic
+      records_sha256: 2d87f67ff98ee0b22403c9b2f3300f5b4608666d8d0905bb791a55c17960a48a
+  - name: ts-music
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ce_selection/versions/af1329-th-ja-v1-20261230/ids/ts-music.txt
+    expected_bytes: 24
+    sha256: a740e7f245410f272498dd9ec5159a64528d3efc16e607d63ca5dff3b4938097
+    metadata:
+      record_count: 1
+      source: ts_scene_pool@th-ja-scale-v5-20261229:ja_real
+  - name: ts-th_synthetic
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ce_selection/versions/af1329-th-ja-v1-20261230/ids/ts-th_synthetic.txt
+    expected_bytes: 10800
+    sha256: deaef55901a8b849fd9860b6a05785f2f3ff450b976c3e96838ed0e8d8081e40
+    metadata:
+      record_count: 360
+      source: ts_scene_pool@th-ja-prod-v1-20261229-internal:th_synthetic
+      records_sha256: 642a6e483e309053a6187d8c701069708dd24d1f0de1bb19fe9b1c607443b98d
+  - name: tts-asr-reject
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ce_selection/versions/af1329-th-ja-v1-20261230/ids/tts-asr-reject.txt
+    expected_bytes: 10584
+    sha256: 279e8a7ce10b694dc658c4786ed50c9c2b8c6ea45ea34b0e5eec96c0300eb606
+    metadata:
+      record_count: 294
+      source: tts_crosslingual_enroll@th-ja-v1-20261229:validation
+  - name: tts-candidate-only
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ce_selection/versions/af1329-th-ja-v1-20261230/ids/tts-candidate-only.txt
+    expected_bytes: 18036
+    sha256: c394dff11f19813723d6a34f0e501bb967d65ad5946f059233357cd7b0469fa9
+    metadata:
+      record_count: 501
+      source: tts_crosslingual_enroll@th-ja-v1-20261229:validation
+  - name: tts-exclude
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ce_selection/versions/af1329-th-ja-v1-20261230/ids/tts-exclude.txt
+    expected_bytes: 17964
+    sha256: b049826101c98edbbada1427422a71fb65f841ebe98be98a4d30a400e0ab1c11
+    metadata:
+      record_count: 499
+      source: tts_crosslingual_enroll@th-ja-v1-20261229:validation
+  - name: tts-ja-zh-hold
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/ce_selection/versions/af1329-th-ja-v1-20261230/ids/tts-ja-zh-hold.txt
+    expected_bytes: 9000
+    sha256: 9025931e6ea66dccfa1581142b3afde16f8a63571890d6467d3750e1dc2aa8d1
+    metadata:
+      record_count: 250
+      source: tts_crosslingual_enroll@th-ja-v1-20261229:validation
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/ce_selection/versions/af1329-th-ja-v1-20261230/state.json
+    expected_bytes: 30911
+    sha256: c573ddd45c357c04d8c1f5fa09324633bca980bc98f4cdda00f1ff22ef60901f
+  splits:
+    base:
+      artifacts:
+        exclude_media:
+        - base-exclude-media-voice-r6-all
+        - base-excluded-media-sim_rir_slr28
+        - base-musan-noise-exclude-media
+        - base-musan@legacy-20260804-music-exclude-media-r7
+        exclude_records:
+        - base-wenetspeech_clean-exclude
+        - base-ts_nonspeech_pool-musan-music-noise-exclude
+        - base-aishell2@train-punc-v1-20261102-final-v4-20261127-exclude-r4
+        - base-asr_babble_speech_pool@v1-20261024-punc-20261102-final-v4-20261127--a68627ada5-r8
+        - base-asr_distant_talk_pool@v1-20261102-punc-20261102-final-v4-20261127--7429d6d7c5-r8
+        - base-asr_distant_talk_pool@v1-20261102-punc-20261102-final-v4-20261127--8ae499b494-r8
+        - base-ts_nonspeech_pool@babble-20261024-final-v1-20261120--eea893039c-r8
+        - base-asr_babble_speech_pool-42b45dfde3aba77
+        - base-common_voice_en-82fa6c45fa9514e
+        - base-common_voice_es-3f0f053cd87cb08
+        - base-common_voice_es-44d293705c97032
+        - base-gigaspeech-1e86c139661d9e5
+        - base-librispeech-b969f0e9463eaa0
+        - base-magicdata_ramc-07c2b9089428111
+        - base-magicdata_ramc-b047e5d0ec62632
+        - base-mls_es-011a2f79c3b6eae
+        - base-talcs-2bedee0105d8b08
+        sources:
+        - base-files
+      statistics: {}
+    babble_ja:
+      artifacts:
+        all_short:
+        - babble-ja-all-short
+        exclude_records:
+        - babble-ja-exclude
+        flag:
+        - babble-ja-flag
+        isolate:
+        - babble-ja-isolate
+        include_records:
+        - babble-ja-review
+        short:
+        - babble-ja-short
+      statistics:
+        records: 4175
+        excluded: 7825
+        held: 5680
+        flagged: 168
+        additional_short: 1977
+        minimum_seconds: 0.8
+    babble_th:
+      artifacts:
+        all_short:
+        - babble-th-all-short
+        exclude_records:
+        - babble-th-exclude
+        flag:
+        - babble-th-flag
+        isolate:
+        - babble-th-isolate
+        include_records:
+        - babble-th-review
+        short:
+        - babble-th-short
+      statistics:
+        records: 6290
+        excluded: 5710
+        held: 3425
+        flagged: 28
+        additional_short: 2257
+        minimum_seconds: 0.8
+    asr:
+      artifacts:
+        exclude_records:
+        - cap-hard-cut
+        - edge-flagged
+        - scene-disagreement
+        include_records:
+        - cap
+        - edge-clear
+        - ja-replay
+        - scene-common_voice_ja@ja-train-v1-20261203
+        - scene-common_voice_th@th-train-v1-20261203
+        - scene-emilia2@ja-train-v1-20261203
+        - scene-emilia2@th-train-v1-20261203
+        - scene-emilia@ja-train-v1-20261203
+        - scene-emilia_yodas@ja-train-v1-20261203
+        - scene-fleurs_ja@ja-train-v1-20261203
+        - scene-fleurs_th@th-train-v1-20261203
+        - scene-gigaspeech2_th@th-train-v1-20261203
+        - scene-opendatalab_multilingual@th-train-v1-20261203
+        - scene-yodas_ja@ja-train-v1.1-20261214
+      statistics:
+        records: 419201
+        duration_hours: 463.4975461111111
+        duration_basis: selected ordinary ASR PCM frames / 57600000
+        excluded: 146797
+    ts_diagnostic:
+      artifacts:
+        candidate_ids:
+        - ts-ja_real
+        - ts-ja_synthetic
+        - ts-th_synthetic
+        exclude_records:
+        - ts-music
+      statistics:
+        candidate_pairs: 568
+        excluded_music: 1
+    tts_diagnostic:
+      artifacts:
+        asr_reject:
+        - tts-asr-reject
+        candidate_ids:
+        - tts-candidate-only
+        exclude_records:
+        - tts-exclude
+        direction_hold:
+        - tts-ja-zh-hold
+      statistics:
+        checked: 1000
+        asr_reject: 294
+        ja_zh_hold: 250
+        candidate_only: 501
+        excluded: 499
+    manifest:
+      artifacts:
+        preparation_state:
+        - preparation_state
+      statistics: {}
+  provenance:
+    preparation_status: prepared
+    owner: mingdong
+    run_dir: datasets/ce_selection/versions/af1329-th-ja-v1-20261230
+    source: AF-1326, AF-1317
+    method: 固定父版本和记录 ID，分开登记普通识别、空答、指定人及跨语种禁用名单。
+    training_ready: false
+    export_train_allowed: false
+    audio_construction: unknown
+    text_source: none
+    speaker_source: none
+    listening:
+      status: none
+    allowed_uses:
+    - internal_diagnosis
+    description: AF-1329 六语 CE 使用的记录 ID 清单。原文、音频和索引沿用父版本。配方按父版本和 split 应用各自白名单。
+    sources:
+    - common_voice_ja@ja-train-v1-20261203
+    - common_voice_th@th-train-v1-20261203
+    - emilia2@ja-train-v1-20261203
+    - emilia2@th-train-v1-20261203
+    - emilia@ja-train-v1-20261203
+    - emilia_yodas@ja-train-v1-20261203
+    - fleurs_ja@ja-train-v1-20261203
+    - fleurs_th@th-train-v1-20261203
+    - gigaspeech2_th@th-train-v1-20261203
+    - opendatalab_multilingual@th-train-v1-20261203
+    - ts_nonspeech_pool@ja-babble-20261203
+    - ts_nonspeech_pool@th-babble-20261203
+    - ts_nonspeech_pool@th-ja-babble-qc-20261229
+    - ts_scene_pool@th-ja-scale-v5-20261229
+    - tts_crosslingual_enroll@th-ja-v1-20261229
+    - yodas_ja@ja-train-v1.1-20261214
+    asr: 普通 ASR 场景 346679 条，排除双师分歧 112054 条。增量排除 A18 硬切 1 条和边界告警 34742 条。保留泰语 59809 条及日语回放 12713 条。
+    babble: 24000 条依次剔除留出 9105、自动标疑 196、额外不足 0.8 秒 4234。all_short 与前两类重叠，剩余 10465 条只作空答。
+    ts: 568 对来自内部诊断导出。按 split 绑定 records 摘要，未放行训练。
+    tts: 日→中 250 条全部禁用，含 13 条通过内容检查的样本。整池 1000 条中反向转写拦截 294 条。501 条独立配对候选仅供复核，不进 CE。
+    scope: base 仅固定原四语未登记的排除文件。名单不改变父数据许可、留出或训练权限。
+    build:
+      repo: https://git.amphiondev.com/amphion/amphiondata.git
+      commit: 260cdc2dd30c6b62b41d6d2ce2485bbe4c91d646
+      script: scripts/ts_data/af1329_selection.py
+      command: python scripts/ts_data/af1329_selection.py --gate "$AF1326" --edge "$AF1317" --prep "$PREP" --data "$AIDC_DATA"
+        --base "$VERSION/base-files.json" --out "$VERSION/ids"
+      seed: null
+      determinism: exact
+      params_file:
+        path: datasets/ce_selection/versions/af1329-th-ja-v1-20261230/base-files.json
+        sha256: 986f6b934354995125f937c4bf84843cf7bf33804564be106b77ab005ce5dfcc
+      script_sha256: f4e42f4ca1d92a4c291c404d213eea5fc0b27c40b5b2335732f852798c0cc0d1
+      selection_sha256: 7d7ea3ad494facbc222c95ae1d31e75a7d1935dc4a93bfdf4a5e6d13eb5d8471
+      gate_sha256: b3d54e74b74d82b9d1d6b8c26b8ea8107d3f51cd7d1cdaad2944634c0ded0510
+      note: PREP 为冻结的泰日场景导出和 Babble 分窗证据。
