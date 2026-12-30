@@ -6591,6 +6591,18 @@ LibriVox 西语有声书
 - `librivox_spanish@hf-ef936a31638d`：LibriVox 西语有声书人工切分转写（LDC2020S01 的 HF 版本），讲者口音未标注
 - 含派生版本（与源数据可能重叠）
 
+### maghrebi_ar
+
+马格里布三国阿语候选录音，构建中，未开放训练。
+
+语言：ar · 任务：语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [maghrebi_ar@ar-cohere-batch1-20261230](../../catalog/af941_maghrebi_ar_batch1_20261230.yaml#L1) | — | 未登记 | 没有 |
+
+- `maghrebi_ar@ar-cohere-batch1-20261230`：AF-941 马格里布阿语 Batch-1 预清洗候选集，待 Cohere 重标与验收，尚不可用于训练
+
 ### magicdata_ja_conversation
 
 日语双人手机自然对话分轨（MagicData 样本）

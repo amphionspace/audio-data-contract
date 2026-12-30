@@ -1,6 +1,6 @@
 # 数据总览
 
-当前登记 **416 个数据集**；另有 **33 个下载来源声明**和 **1 个训练混合配方**。登记不代表本机文件已齐备。
+当前登记 **417 个数据集**；另有 **33 个下载来源声明**和 **1 个训练混合配方**。登记不代表本机文件已齐备。
 
 时长取单个版本的最大值，不跨版本相加；≈ 为参考表或估算值，— 为暂无完整时长。各版本的时长、说明、COS 地址和质量证据见[版本明细](data-versions.md)。
 
@@ -397,6 +397,7 @@ Top 20 与下表取值相同；覆盖图按数据集计数，至少一个版本�
 | [kathbath](data-versions.md#kathbath) | hi | 语音识别 | — | Kathbath 印地语手机朗读评测划分 | `备份桶:audio-data-contract/datasets/kathbath/` |
 | [koreaspeech](data-versions.md#koreaspeech) | ko | 语音识别 | 3,828.3 | 韩语语音识别数据（KoreaSpeech） | 快照 20260914 |
 | [librivox_spanish](data-versions.md#librivox_spanish) | es | 语音识别 | 73.0 | LibriVox 西语有声书 | `备份桶:audio-data-contract/datasets/librivox_spanish/` |
+| [maghrebi_ar](data-versions.md#maghrebi_ar) | ar | 语音识别 | — | 马格里布三国阿语候选录音，构建中，未开放训练。 | 没有 |
 | [magicdata_ja_conversation](data-versions.md#magicdata_ja_conversation) | ja | 语音识别、带说话人标注的语音识别 | 5.2 | 日语双人手机自然对话分轨（MagicData 样本） | 没有 |
 | [magichub_ar_egyptian_conversation](data-versions.md#magichub_ar_egyptian_conversation) | ar | 语音识别、带说话人标注的语音识别 | 2.6 | 埃及阿语双人对话分轨（MagicHub） | 没有 |
 | [magichub_ar_yemeni_conversation](data-versions.md#magichub_ar_yemeni_conversation) | ar | 语音识别、带说话人标注的语音识别 | 5.4 | 也门阿语双人对话分轨（MagicHub） | 没有 |
