@@ -68,6 +68,11 @@ entries:
   - path: /workspace/data/DATA-TTS/WenetSpeech-Wu
     owner: mingdong
     note: wenetspeech_dialects 的 cuts 用 dd 按偏移读 audios/ 下的 tar
+  - path: /workspace/data/cicc_wealth
+    contents: listed
+    note: 金融热词合成原料，训练版只引用 audio 下的合成语音
+  - path: /workspace/data/cicc_wealth/audio
+    note: cicc_wealth 的音频索引引用的原始合成语音
   - path: /workspace/data/datasets/farfield_speech_noise
     owner: lx
     note: farfield_speech_noise_{1,2,3}spk@20261014 的 records 直接引用 {1,2,3}spk/ 下的 wav

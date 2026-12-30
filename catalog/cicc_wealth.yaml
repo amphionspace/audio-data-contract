@@ -1,0 +1,221 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: cicc_wealth
+  version: source-20261227
+  languages:
+  - zh
+  tasks:
+  - asr_hotwords
+  artifacts:
+  - name: manifest
+    kind: source-manifest
+    root_alias: cicc_wealth
+    relative_path: source/source-20261227/manifest_clean.jsonl
+    expected_bytes: 447805237
+    sha256: 51cfc7f9a6128657ae912663f23744621ed9bafe1596c1b667f95e645ac556b9
+  - name: terms
+    kind: source-vocabulary
+    root_alias: cicc_wealth
+    relative_path: source/source-20261227/hotwords.tsv
+    expected_bytes: 1347815
+    sha256: c6d70a21373454a21c7b8eb4d782e1f5c4b725b52403d73e3fdda56961ecc346
+  - name: description
+    kind: source-documentation
+    root_alias: cicc_wealth
+    relative_path: source/source-20261227/README.md
+    expected_bytes: 3527
+    sha256: 8a75fd552e9f264e3dd91d7f3b093cb94c8c56f7affdf41ff0ace66870a4a84f
+  splits:
+    source:
+      artifacts:
+        original:
+        - manifest
+        - terms
+        - description
+  provenance:
+    summary: 中文金融热词合成语音，含清洗版及原稿
+    description: 以公开金融研究和保荐材料为脚本，由 dots.tts-soar 合成，使用随机音色及 AISHELL-2、AISHELL-3、MagicData 参考音色。原清单共 881427 条。音频沿用 aidc_data 下的 cicc_wealth/audio。
+    audio_construction: tts
+    text_source: tts_script
+    speaker_source: construction
+    listening:
+      status: unknown
+    allowed_uses:
+    - internal_diagnosis
+    known_issues:
+    - 含未规范化斜杠、复合热词及 64 处时长差异，训练应使用清洗版。
+- schema_version: dataset-catalog/2.0
+  dataset_id: cicc_wealth
+  version: train-v1-20261228
+  languages:
+  - zh
+  tasks:
+  - asr_hotwords
+  aliases: []
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: cicc_wealth
+    relative_path: versions/train-v1-20261228/state.json
+    expected_bytes: 206
+    sha256: d85d9855ce069a23d74ea1e269605d3b9a0c7a4b0b6d03bace9119562d1ef3e2
+  - name: train
+    kind: audio-records
+    root_alias: cicc_wealth
+    relative_path: versions/train-v1-20261228/records/train.jsonl.gz
+    expected_bytes: 124360275
+    sha256: 8812e98d3f12cbdcbabb78fe651ba7d0044603451f28201368464168ae9ac984
+    metadata:
+      record_count: 863547
+  - name: audio_index
+    kind: audio-index
+    root_alias: cicc_wealth
+    relative_path: versions/train-v1-20261228/audio_index/audio-index.jsonl.gz
+    expected_bytes: 8721728
+    sha256: 33ed6bea5cbc3e9d3e22d3307bc8adaddcd68bbc5ec0ee819e17d0bcd32ff4a5
+    metadata:
+      record_count: 863547
+  - name: vocabulary
+    kind: word-pool
+    root_alias: cicc_wealth
+    relative_path: versions/train-v1-20261228/hotwords.tsv
+    expected_bytes: 1346988
+    sha256: 66a6581ecde810fb5e7879e6a6a7b0f3cd7f483c895874ca4954203da79e27a9
+    metadata:
+      record_count: 23415
+      term_count: 23414
+      header_rows: 1
+  - name: slash_audit
+    kind: text-normalization-audit
+    root_alias: cicc_wealth
+    relative_path: versions/train-v1-20261228/slash-audit.jsonl
+    expected_bytes: 11440829
+    sha256: 89ada03146463f07042620df9ed2b84fb35251f78a020c66ed1b5b474f3f7daf
+    metadata:
+      record_count: 20952
+  - name: review_terms
+    kind: term-audit
+    root_alias: cicc_wealth
+    relative_path: versions/train-v1-20261228/review-terms.tsv
+    expected_bytes: 871
+    sha256: 85949bb7a18a61890ef37557948cd211f7b234058d55b30b22f3bb0cd18ca16d
+    metadata:
+      record_count: 14
+      term_count: 13
+      header_rows: 1
+  - name: review_ids
+    kind: record-id-list
+    root_alias: cicc_wealth
+    relative_path: versions/train-v1-20261228/review-ids.txt
+    expected_bytes: 178800
+    sha256: fc448ce43901d577f49518f44a580272cf91af8593103e9b88e13fbd431155a8
+    metadata:
+      record_count: 17880
+  - name: business_terms
+    kind: hotword-label-audit
+    root_alias: cicc_wealth
+    relative_path: versions/train-v1-20261228/business-terms.tsv
+    expected_bytes: 13850
+    sha256: 5d79d6eb1c6d04ccbe4ce4dee0d5ea9599c29b31406cbb30fbd24e749a2249fb
+    metadata:
+      record_count: 428
+      term_count: 427
+      header_rows: 1
+  - name: duration_corrections
+    kind: duration-audit
+    root_alias: cicc_wealth
+    relative_path: versions/train-v1-20261228/duration-corrections.tsv
+    expected_bytes: 2616
+    sha256: a9fd761cfc2ba894af9e1f6022411e8d396e47dbcf57572c6aaa59c346af8001
+  - name: qc
+    kind: quality-report
+    root_alias: cicc_wealth
+    relative_path: versions/train-v1-20261228/qc.json
+    expected_bytes: 4391
+    sha256: 96f7e73a186c567f653accde8f06ae0c472d52ec093fbcd23534aef8cd77c25e
+  - name: eval_overlap
+    kind: record-id-list
+    root_alias: cicc_wealth
+    relative_path: versions/train-v1-20261228/exclude-records.txt
+    expected_bytes: 10
+    sha256: 883a81e83c806bd1004167ba9ec363da2d35678862fe013956b7946cd93b3b34
+    metadata:
+      record_count: 1
+  - name: record_index
+    kind: lance-record-index
+    root_alias: cicc_wealth
+    relative_path: versions/train-v1-20261228/record_index/index.json
+    expected_bytes: 726
+    sha256: 4585240ec44cee18f0c1610d7b7f7266b044b25a39b8285d4ccabab3ee02b356
+    metadata:
+      snapshot_version: 13
+      rows: 863547
+      schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  splits:
+    train:
+      artifacts:
+        records:
+        - train
+        audio_index:
+        - audio_index
+        preparation_state:
+        - preparation_state
+        records_lance:
+        - record_index
+      statistics:
+        records: 863547
+        duration_hours: 3553.651422
+        duration_basis: FLAC STREAMINFO sample counts at 16 kHz
+        by_priority:
+          '0':
+            records: 100134
+            duration_hours: 399.9736
+          '1':
+            records: 151847
+            duration_hours: 622.903511
+          '2':
+            records: 611566
+            duration_hours: 2530.774311
+        with_hotwords: 489855
+        with_hard: 353415
+        with_427: 87587
+        multiple_occurrences_removed: 0
+        literal_mismatch: 0
+  provenance:
+    summary: 中文金融热词合成语音，规范并列项
+    description: 中文金融热词合成语音，剔除含斜杠的热词，规范有回识别依据的并列项，其余含斜杠的句子暂存待核。仅用于内部训练。
+    preparation_status: prepared
+    synthetic: full
+    audio_construction: tts
+    text_source: tts_script
+    speaker_source: construction
+    listening:
+      status: unknown
+    allowed_uses:
+    - train
+    source_keys:
+    - namespace: cicc_wealth
+      fields:
+      - id
+    - namespace: cicc_wealth_document
+      fields:
+      - metadata.src
+    sources:
+    - cicc_wealth@source-20261227
+    build:
+      repo: https://github.com/amphionspace/audio-data-contract
+      commit: b3edc1f561bb7c2b6fc37685890d85e0c93b4fde
+      script: scripts/cicc_register.py
+      command: python scripts/cicc_register.py --source cicc_wealth --headers headers --output rebuilt
+      seed: null
+      determinism: exact
+      qc: datasets/cicc_wealth/versions/train-v1-20261228/qc.json
+      note: >-
+        在 Python 3.12 环境下将 cicc_wealth 指向 aidc_data 下的同名原料目录，先运行
+        python scripts/cicc_headers.py cicc_wealth headers 核对帧数。
+        重建的训练清单、音频索引、词表与质检文件共 9 项逐字节一致。
+        状态文件、Lance 索引和评测排除名单单独生成，详见 docs/datasets/cicc-wealth.md。
+    known_issues:
+    - 未核实原合成代码的远端提交及真人音色对外交付授权。
+    - 专项测试词表参与训练标注。原作者去除了近似测试句，尚需取得原始评测清单独立查重。
+    - 难度来自原表和模型预估。合成后回识别筛选不计热词内部错误。
+    eval_isolation: 内置评测 4283 个切片，407761 条不同参考。与 KeSpeech 重合 1 条，训练通过 exclude_records 引用 eval_overlap。专项评测待取得原始清单后单独核对。
