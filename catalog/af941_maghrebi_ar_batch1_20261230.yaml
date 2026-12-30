@@ -1,0 +1,38 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: maghrebi_ar
+  version: ar-cohere-batch1-20261230
+  languages: [ar]
+  tasks: [asr]
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/maghrebi_ar/versions/ar-cohere-batch1-20261230/state.json
+  splits: {}
+  provenance:
+    preparation_status: building
+    ready_for_training: false
+    owner: mingdong
+    run_dir: datasets/maghrebi_ar/versions/ar-cohere-batch1-20261230
+    snapshot_date: '2026-12-30'
+    sources:
+    - nasrellahkharroubi/DarijaDz_speech (train, DZ)
+    - ArabicSpeech/MGB-5 (train, MA)
+    - MauriAI-lab/hassaniya-read-speech-v1 (train, MR)
+    - ArabicSpeech/ADI17 (train, MAU)
+    summary: 马格里布三国阿语候选录音，构建中，未开放训练。
+    description: AF-941 马格里布阿语 Batch-1 预清洗候选集，待 Cohere 重标与验收，尚不可用于训练。
+    method: 四源训练切分经语种过滤和评测隔离后冻结 16,320 段，合计 45.00312 小时。无稿段待重标后复查同句。
+    build:
+      repo: amphion/amphiondata
+      commit: 4d5cfc31ff6cde2046eee68f749584bf7490ee85
+      script: src/amphiondata/maghrebi/batch.py
+      command: python -m amphiondata.maghrebi.batch "$AMPHIONDATA_BATCH" "$RUN/initial_hits.json" "$RUN/adc-pre"
+      seed: null
+      determinism: statistical
+      note: 按该提交 docs/maghrebi-batch.md 准备输入及隔离快照。state.json 固定 candidates.jsonl 的 SHA256 和分源统计。
+    audio_construction: real_recording
+    text_source: unknown
+    speaker_source: unknown
+    listening: {status: none}
+    allowed_uses: [internal_diagnosis]
