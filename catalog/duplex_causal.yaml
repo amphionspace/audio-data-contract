@@ -92,3 +92,142 @@
       matched: 0
       references: 242781
       unreadable_entries: 68
+- schema_version: dataset-catalog/2.0
+  dataset_id: duplex_causal
+  version: bilingual-v2-20261230
+  languages:
+  - zh
+  - en
+  tasks:
+  - full_duplex_dialogue
+  aliases: []
+  artifacts:
+  - name: records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/duplex_causal/versions/bilingual-v2-20261230/records.jsonl.gz
+    expected_bytes: 776816
+    sha256: e7185167bf3b0800487368e2a098a53e7d234d2c952e198a796141801e463d82
+  - name: audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/duplex_causal/versions/bilingual-v2-20261230/audio-index.jsonl.gz
+    expected_bytes: 259103
+    sha256: dd37eeba24447ab79a79689219223d01090b520fa49aeaef76e493cc20fc1d71
+  - name: audit
+    kind: quality-report
+    root_alias: aidc_data
+    relative_path: datasets/duplex_causal/versions/bilingual-v2-20261230/audit.json
+    expected_bytes: 2874
+    sha256: f5cf11d706356e05530cabbf274d349ee63c291f194614543e84e4318ebb302a
+  - name: windows
+    kind: source-manifest
+    root_alias: aidc_data
+    relative_path: datasets/duplex_causal/versions/bilingual-v2-20261230/windows.jsonl
+    expected_bytes: 4726229
+    sha256: dd6cf31f8473804cba152d59f566e4f36fe1d73d77f7068181660d5952ca8744
+  - name: text-matches
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/duplex_causal/versions/bilingual-v2-20261230/text/duplex_causal@bilingual-v2-20261230@train.txt
+    expected_bytes: 44
+    sha256: 179111688e5211bd583d1db99bce98d6fb02800699c5a5a7fe0ec7089d478481
+  - name: exclude-records
+    kind: record-id-list
+    root_alias: aidc_data
+    relative_path: datasets/duplex_causal/versions/bilingual-v2-20261230/exclude-records.txt
+    expected_bytes: 99
+    sha256: defeccd3c0f684e99743e390a9344c5795d2d447fc048752576fb277817d8a5e
+  - name: same-text
+    kind: quality-report
+    root_alias: aidc_data
+    relative_path: datasets/duplex_causal/versions/bilingual-v2-20261230/text-report.json
+    expected_bytes: 12169
+    sha256: c7235b5fb6f82793f03bdd0d576660f01a5ed7be9a494e62bd950b009e88372d
+  - name: record_index
+    kind: lance-record-index
+    root_alias: aidc_data
+    relative_path: datasets/duplex_causal/versions/bilingual-v2-20261230/record-index/index.json
+    expected_bytes: 730
+    sha256: 15a877415f6f11f734d94d02cf16bc7a6204408357065e55ae9756c92948beb3
+    metadata:
+      snapshot_version: 13
+      rows: 5044
+      schema_hash: 65313b8531adce3b2160e6cde8e2e0e4bb8c42a7f544c2aaa50de2d7bedb08b0
+  splits:
+    train:
+      artifacts:
+        records:
+        - records
+        audio_index:
+        - audio-index
+        exclude_records:
+        - exclude-records
+        records_lance:
+        - record_index
+      statistics:
+        count: 5044
+        duration_hours: 3.982447
+        duration_basis: Distinct physical WAVs, count channels once. Augmentations
+          can share time spans.
+  provenance:
+    audio_construction:
+    - real_conversation
+    - simulated_mix
+    text_source:
+    - machine
+    - none
+    speaker_source:
+    - corpus_labels
+    - construction
+    listening:
+      status: none
+    allowed_uses:
+    - train
+    sources:
+    - duplexconv@train-label-v1-20261201-ctxclean-20261202-nolyrics-20261203
+    - duplexconv@train-label-v1-20261201
+    - open_yap@train-label-v1-20261201
+    - open_yap@hf-a08b1c80e501
+    - otospeech_full_duplex_280h@hf-2414bdaaa9c9
+    - demand@zenodo-1227121-16k-20261023
+    - seamless_interaction@train-label-v1-20261203
+    - duplex_causal@bilingual-v1-20261230
+    build:
+      repo: https://git.amphiondev.com/amphion/amphiondata
+      commit: 39f67953a37024ddb84cefd3c4a205f071ba5126
+      script: scripts/duplex/scale_windows.py
+      command: python scripts/duplex/scale_windows.py "$FINGERPRINTS" && python scripts/duplex/scale_windows.py
+        "$FINGERPRINTS" --backfill "$TEXT_MATCHES" && python scripts/duplex/package_duplex.py
+        "$FINGERPRINTS" "$OUTPUT" scale
+      seed: null
+      determinism: exact
+      origin: recorded
+      qc: datasets/duplex_causal/versions/bilingual-v2-20261230/audit.json
+      note: Set DUPLEX_ROOTS and initialize state.json as planned in a fresh directory.
+        Restore same-text and text-matches artifacts there. Set TEXT_MATCHES to the
+        latter. Replay mixes against clean WAVs and apply exclude-records before training.
+    eval_isolation: 8fad469f19809243daff7925da181d5f74550dbbc65edcbbbc7d0db40c069546
+    summary: 中英真人判停、不流畅与模拟旁人干扰
+    method: Weak labels. Channel zero is microphone, optional channel one is partner.
+      side_talk replaces the user with an unrelated speaker. Noise preserves turn_label.
+      Times are source samples, WAVs already cropped.
+    training_exclusions:
+      count: 4
+      top_eval:
+      - - hotword_bench@v1-20261018@gigaspeech_test
+        - 2
+      - - gigaspeech@asr-clean-v1-20261228@test
+        - 2
+      - - hotword_bench@v3-20261020@gigaspeech_test
+        - 2
+      - - hotword_bench@v2-20261019@gigaspeech_test
+        - 2
+      - - multilingual_asr_bench@v1-20261110@cv-en
+        - 1
+      method: Use exclude-records for exact text matches and all derived side_talk
+        donors.
+    text_check:
+      matched: 2
+      references: 405117
+      unreadable_entries: 69

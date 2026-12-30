@@ -280,3 +280,36 @@
       matched: 0
       references: 242781
       unreadable_entries: 68
+- schema_version: dataset-catalog/2.0
+  dataset_id: duplex_multitool
+  version: v5-disfluency-scale-20261230
+  languages: [zh, en]
+  tasks: [full_duplex_dialogue]
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/duplex_multitool/versions/v5-disfluency-scale-20261230/state.json
+  splits: {}
+  provenance:
+    preparation_status: building
+    owner: mingdong
+    run_dir: datasets/duplex_multitool/versions/v5-disfluency-scale-20261230
+    sources: [duplex_causal@bilingual-v1-20261230, demand@zenodo-1227121-16k-20261023]
+    method: AF-1289 单轮工具改口脚本，Qwen3-TTS 多参考音色合成和 ae 回听待排期，尚无可交训音频。
+    build:
+      repo: https://git.amphiondev.com/amphion/amphiondata
+      commit: 39f67953a37024ddb84cefd3c4a205f071ba5126
+      script: scripts/duplex/scale_plans.py
+      command: python -B scripts/duplex/scale_plans.py "$FINGERPRINTS" --output "$VERSION_DIR/plans.jsonl" --count 4800
+      determinism: exact
+      seed: null
+      origin: recorded
+      qc: datasets/duplex_multitool/versions/v5-disfluency-scale-20261230/plan-audit.json
+      note: Text plans only. See docs/scale_acp.md for synthesis and ae review. No audio released.
+    eval_isolation: 8fad469f19809243daff7925da181d5f74550dbbc65edcbbbc7d0db40c069546
+    listening: {status: none}
+    allowed_uses: [train]
+    audio_construction: [tts, simulated_mix]
+    text_source: tts_script
+    speaker_source: construction

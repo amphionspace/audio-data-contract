@@ -3725,6 +3725,7 @@ CS-Dialogue 对话中的中英混说语句
 | 版本 | 时长（小时） | 口径 | COS |
 |---|---:|---|---|
 | [duplex_causal@bilingual-v1-20261230](../../catalog/duplex_causal.yaml#L1) | 0.6 | 已登记 | 没有 |
+| [duplex_causal@bilingual-v2-20261230](../../catalog/duplex_causal.yaml#L95) | 4.0 | 已登记 | 没有 |
 
 ### duplex_multitool
 
@@ -3737,6 +3738,7 @@ CS-Dialogue 对话中的中英混说语句
 | [duplex_multitool@scale-v3-20261229](../../catalog/duplex_multitool.yaml#L1) | 10.2 | 已登记 | 没有 |
 | [duplex_multitool@scale-v4-omni-20261229](../../catalog/duplex_multitool.yaml#L84) | 64.0 | 已登记 | 没有 |
 | [duplex_multitool@v5-disfluency](../../catalog/duplex_multitool.yaml#L167) | 0.1 | 已登记 | 没有 |
+| [duplex_multitool@v5-disfluency-scale-20261230](../../catalog/duplex_multitool.yaml#L283) | — | 未登记 | 没有 |
 
 ### educs
 
