@@ -1806,6 +1806,18 @@ AliMeeting 远场会议切窗的多人按人转写数据
 - `cicc_wealth@source-20261227`：以公开金融研究和保荐材料为脚本，由 dots.tts-soar 合成，使用随机音色及 AISHELL-2、AISHELL-3、MagicData 参考音色。原清单共 881427 条。音频沿用 aidc_data 下的 cicc_wealth/audio
 - `cicc_wealth@train-v1-20261228`：中文金融热词合成语音，剔除含斜杠的热词，规范有回识别依据的并列项，其余含斜杠的句子暂存待核。仅用于内部训练
 
+### cicc_wealth_eval
+
+中文金融热词专项合成语音评测
+
+语言：zh · 任务：热词增强语音识别
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [cicc_wealth_eval@v1-20261228](../../catalog/cicc_wealth_eval.yaml#L1) | 2.8 | 已登记 | `amphion-audio-backup-1373259071:audio-data-contract/datasets/cicc_wealth_eval/` |
+
+- `cicc_wealth_eval@v1-20261228`：公开金融文档抽句后按词表覆盖率选句，使用随机音色合成。仅保留共享版的单声道 16 kHz 音频和对应标注。词表顺序固定，逐句真值仅用于评分与明确标记的真值对照
+
 ### cnceleb1
 
 中文跨场景声纹数据（CN-Celeb1）
