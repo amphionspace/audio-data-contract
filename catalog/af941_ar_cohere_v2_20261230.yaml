@@ -1,0 +1,1311 @@
+  - schema_version: dataset-catalog/2.0
+    dataset_id: common_voice_ar
+    version: ar-teacher-cohere-20261230v2
+    languages:
+      - ar
+    tasks:
+      - asr
+    aliases: []
+    derived_from: common_voice_ar@ar-train-v1-20261128
+    artifacts:
+      - name: train_recordings
+        kind: lhotse-recordings
+        root_alias: aidc_data
+        relative_path: datasets/common_voice_ar/versions/ar-teacher-cohere-20261230v2/cv-ar_recordings_train.jsonl.gz
+        expected_bytes: 315481
+        sha256: 704a9fb2719df093e661eaafc3f16679425fdeddde5df1d3f6790c065befdd4f
+        metadata:
+          record_count: 29855
+      - name: train_supervisions
+        kind: lhotse-supervisions
+        root_alias: aidc_data
+        relative_path: datasets/common_voice_ar/versions/ar-teacher-cohere-20261230v2/cv-ar_supervisions_train.jsonl.gz
+        expected_bytes: 3108066
+        sha256: b2ca0f3ec70392ee3d1ff0b012b5823ef109c7fc3163bf139a5b6f1255fc5f41
+        metadata:
+          record_count: 29855
+          pass_count: 29855
+          rows_with_hotwords: 5061
+      - name: train_hotwords_include_records
+        kind: record-id-list
+        root_alias: aidc_data
+        relative_path: datasets/common_voice_ar/versions/ar-teacher-cohere-20261230v2/include-hotwords-train.txt
+        expected_bytes: 384636
+        sha256: e1880b1d22159fbe846f7e7733dd1e6598d181e9efed0b7fbd258c3f3c48e7c1
+        metadata:
+          record_count: 5061
+          description: 含有效热词的 train 记录白名单（5,061 条，<dataset>@<version>:train:<id>）
+      - name: preparation_state
+        kind: dataset-state
+        root_alias: aidc_data
+        relative_path: datasets/common_voice_ar/versions/ar-teacher-cohere-20261230v2/state.json
+        expected_bytes: 1192
+        sha256: 899d5c617d0ad3b313c55e847f632dd8fce77bee8eec7d6e7961f593c4e1f8aa
+    splits:
+      train:
+        artifacts:
+          recordings:
+            - train_recordings
+          supervisions:
+            - train_supervisions
+          preparation_state:
+            - preparation_state
+        task: asr
+        statistics:
+          records: 29855
+          duration_hours: 34.676
+          duration_basis: sum of supervision durations of the kept rows
+          source_records: 32350
+          source_hours: 37.263
+          dropped_records:
+            low_confidence: 654
+            ctc_cover: 1352
+            holdout_20261228: 448
+            eval_sentence: 17
+            empty: 23
+            no_eos: 1
+    recipe_parameters:
+      teacher:
+        model: CohereLabs/cohere-transcribe-2.0
+        decoding: greedy, language=ar forced, bf16, 16 kHz mono
+        runtime: transformers 5.27.1
+      keep_rule:
+        text: non-empty, decoding ended with eos
+        lp_p10_min: -0.3
+        ctc_cover_max: 4.0
+        training_text: ar-v1; drop ar-4 / ar-5
+        eval_exclusion: dual eval sentence isolation (build_manifests.norm + eval_isolation.norm)
+      hotwords: retained when matched in Cohere text via AmphionEval contains(..., 'ar')
+    provenance:
+      audio_construction: real_recording
+      text_source: machine
+      speaker_source: corpus_labels
+      listening:
+        status: none
+      allowed_uses:
+        - train
+      preparation_status: prepared
+      owner: mingdong
+      snapshot_date: '2026-12-30'
+      sources:
+        - common_voice_ar@ar-train-v1-20261128
+      description: AF-941 V2 阿语 Cohere Transcribe 2.0 全量清洗版（common_voice_ar@ar-train-v1-20261128 派生）：保留 29,855 条 / 34.676 h（含热词行 5,061 条），已同步剔除 common_voice_ar@ar-holdout-v1-20261228 全部留出键（零重合），规则为非空、hit_eos、lp_p10 >= -0.3、ctc_cover <= 4.0、ar-v1 规整、剔除 ar-4/ar-5 及双评测集同句隔离。配套热词白名单 train_hotwords_include_records 已随版本登记。
+      build:
+        repo: https://github.com/amphionspace/audio-data-contract
+        commit: ca8dd2448a6311591bde70de22041a3a2b26f6a9
+        script: scripts/af941_ar_cohere/build_v2_all_cohere.py
+        command: python scripts/af941_ar_cohere/build_v2_all_cohere.py
+        seed:
+        determinism: exact
+      source_keys:
+        - namespace: common_voice_ar
+          fields:
+            - id
+          pattern: common_voice_ar_[0-9]+$
+      license:
+        - cc0-1.0
+  - schema_version: dataset-catalog/2.0
+    dataset_id: fleurs_ar
+    version: ar-teacher-cohere-20261230v2
+    languages:
+      - ar
+    tasks:
+      - asr
+    aliases: []
+    derived_from: fleurs_ar@ar-train-v1-20261128
+    artifacts:
+      - name: train_recordings
+        kind: lhotse-recordings
+        root_alias: aidc_data
+        relative_path: datasets/fleurs_ar/versions/ar-teacher-cohere-20261230v2/fleurs-ar_recordings_train.jsonl.gz
+        expected_bytes: 24085
+        sha256: 8ff37ece1ffcf5a91e7b4d2ec8c0fc986dce8ecc65af602b3ca345e32805bcc8
+        metadata:
+          record_count: 2075
+      - name: train_supervisions
+        kind: lhotse-supervisions
+        root_alias: aidc_data
+        relative_path: datasets/fleurs_ar/versions/ar-teacher-cohere-20261230v2/fleurs-ar_supervisions_train.jsonl.gz
+        expected_bytes: 328923
+        sha256: 0f821dfeb47749cee4fb39884340c73d5b71bd838049d374844749305cdf2bf8
+        metadata:
+          record_count: 2075
+          pass_count: 2075
+          rows_with_hotwords: 760
+      - name: train_hotwords_include_records
+        kind: record-id-list
+        root_alias: aidc_data
+        relative_path: datasets/fleurs_ar/versions/ar-teacher-cohere-20261230v2/include-hotwords-train.txt
+        expected_bytes: 46404
+        sha256: 593d0105c3ec62f1d49e20485b224ff6a913fc4339b017cf2841f2f02f674bef
+        metadata:
+          record_count: 760
+          description: 含有效热词的 train 记录白名单（760 条，<dataset>@<version>:train:<id>）
+      - name: preparation_state
+        kind: dataset-state
+        root_alias: aidc_data
+        relative_path: datasets/fleurs_ar/versions/ar-teacher-cohere-20261230v2/state.json
+        expected_bytes: 1112
+        sha256: a3a76472f89d05b656a7db0524627fba83f95e28623168167e5579687ef315f4
+    splits:
+      train:
+        artifacts:
+          recordings:
+            - train_recordings
+          supervisions:
+            - train_supervisions
+          preparation_state:
+            - preparation_state
+        task: asr
+        statistics:
+          records: 2075
+          duration_hours: 5.949
+          duration_basis: sum of supervision durations of the kept rows
+          source_records: 2088
+          source_hours: 5.981
+          dropped_records:
+            low_confidence: 13
+    recipe_parameters:
+      teacher:
+        model: CohereLabs/cohere-transcribe-2.0
+        decoding: greedy, language=ar forced, bf16, 16 kHz mono
+        runtime: transformers 5.27.1
+      keep_rule:
+        text: non-empty, decoding ended with eos
+        lp_p10_min: -0.3
+        ctc_cover_max: 4.0
+        training_text: ar-v1; drop ar-4 / ar-5
+        eval_exclusion: dual eval sentence isolation (build_manifests.norm + eval_isolation.norm)
+      hotwords: retained when matched in Cohere text via AmphionEval contains(..., 'ar')
+    provenance:
+      audio_construction: real_recording
+      text_source: machine
+      speaker_source: none
+      listening:
+        status: none
+      allowed_uses:
+        - train
+      preparation_status: prepared
+      owner: mingdong
+      snapshot_date: '2026-12-30'
+      sources:
+        - fleurs_ar@ar-train-v1-20261128
+      description: AF-941 V2 阿语 Cohere Transcribe 2.0 全量清洗版（fleurs_ar@ar-train-v1-20261128 派生）：保留 2,075 条 / 5.949 h（含热词行 760 条），规则为非空、hit_eos、lp_p10 >= -0.3（较 V1 -0.1 放宽以保留方言与带噪语料）、ctc_cover <= 4.0、ar-v1 规整、剔除 ar-4/ar-5 及双评测集同句隔离。配套热词白名单 train_hotwords_include_records 已随版本登记。
+      build:
+        repo: https://github.com/amphionspace/audio-data-contract
+        commit: ca8dd2448a6311591bde70de22041a3a2b26f6a9
+        script: scripts/af941_ar_cohere/build_v2_all_cohere.py
+        command: python scripts/af941_ar_cohere/build_v2_all_cohere.py
+        seed:
+        determinism: exact
+      license:
+        - cc-by-4.0
+  - schema_version: dataset-catalog/2.0
+    dataset_id: mgb2
+    version: ar-teacher-cohere-20261230v2
+    languages:
+      - ar
+    tasks:
+      - asr
+    aliases: []
+    derived_from: mgb2@ar-train-v1-20261128
+    artifacts:
+      - name: train_recordings
+        kind: lhotse-recordings
+        root_alias: aidc_data
+        relative_path: datasets/mgb2/versions/ar-teacher-cohere-20261230v2/mgb2_recordings_train.jsonl.gz
+        expected_bytes: 90438
+        sha256: d39358061edf0dae76f382163d68d24f84e0c60cd16e06bc9363ef499371f93c
+        metadata:
+          record_count: 2214
+      - name: train_supervisions
+        kind: lhotse-supervisions
+        root_alias: aidc_data
+        relative_path: datasets/mgb2/versions/ar-teacher-cohere-20261230v2/mgb2_supervisions_train.jsonl.gz
+        expected_bytes: 54510393
+        sha256: 358ac3281f6f81f1fb254b87a30201bfccc9e0b095a0744deabbbb3a4a3d3159
+        metadata:
+          record_count: 337287
+          pass_count: 337287
+          rows_with_hotwords: 167362
+      - name: train_hotwords_include_records
+        kind: record-id-list
+        root_alias: aidc_data
+        relative_path: datasets/mgb2/versions/ar-teacher-cohere-20261230v2/include-hotwords-train.txt
+        expected_bytes: 17556208
+        sha256: 34874b81d0c06ab2934cf715925db67d7bb7598ad490745e0b46a742db1aa6fb
+        metadata:
+          record_count: 167362
+          description: 含有效热词的 train 记录白名单（167,362 条，<dataset>@<version>:train:<id>）
+      - name: preparation_state
+        kind: dataset-state
+        root_alias: aidc_data
+        relative_path: datasets/mgb2/versions/ar-teacher-cohere-20261230v2/state.json
+        expected_bytes: 1079
+        sha256: 446e0985b40030a3a5ec777214010e7604fdbe3b369712c27c70f58713adcc5a
+    splits:
+      train:
+        artifacts:
+          recordings:
+            - train_recordings
+          supervisions:
+            - train_supervisions
+          preparation_state:
+            - preparation_state
+        task: asr
+        statistics:
+          records: 337287
+          duration_hours: 879.155
+          duration_basis: sum of supervision durations of the kept rows
+          source_records: 347444
+          source_hours: 902.221
+          dropped_records:
+            empty: 106
+            eval_sentence: 81
+            low_confidence: 8651
+            ctc_cover: 1312
+            no_eos: 6
+            ar-5: 1
+    recipe_parameters:
+      teacher:
+        model: CohereLabs/cohere-transcribe-2.0
+        decoding: greedy, language=ar forced, bf16, 16 kHz mono
+        runtime: transformers 5.27.1
+      keep_rule:
+        text: non-empty, decoding ended with eos
+        lp_p10_min: -0.3
+        ctc_cover_max: 4.0
+        training_text: ar-v1; drop ar-4 / ar-5
+        eval_exclusion: dual eval sentence isolation (build_manifests.norm + eval_isolation.norm)
+      hotwords: retained when matched in Cohere text via AmphionEval contains(..., 'ar')
+    provenance:
+      audio_construction: unknown
+      text_source: machine
+      speaker_source: corpus_labels
+      listening:
+        status: none
+      allowed_uses:
+        - train
+      preparation_status: prepared
+      owner: mingdong
+      snapshot_date: '2026-12-30'
+      sources:
+        - mgb2@ar-train-v1-20261128
+      description: AF-941 V2 阿语 Cohere Transcribe 2.0 全量清洗版（mgb2@ar-train-v1-20261128 派生）：保留 337,287 条 / 879.155 h（含热词行 167,362 条），规则为非空、hit_eos、lp_p10 >= -0.3（较 V1 -0.1 放宽以保留方言与带噪语料）、ctc_cover <= 4.0、ar-v1 规整、剔除 ar-4/ar-5 及双评测集同句隔离。配套热词白名单 train_hotwords_include_records 已随版本登记。
+      build:
+        repo: https://github.com/amphionspace/audio-data-contract
+        commit: ca8dd2448a6311591bde70de22041a3a2b26f6a9
+        script: scripts/af941_ar_cohere/build_v2_all_cohere.py
+        command: python scripts/af941_ar_cohere/build_v2_all_cohere.py
+        seed:
+        determinism: exact
+      license:
+        - other (QCRI-ALT research license)
+  - schema_version: dataset-catalog/2.0
+    dataset_id: yodas_ar
+    version: ar-teacher-cohere-20261230v2
+    languages:
+      - ar
+    tasks:
+      - asr
+    aliases: []
+    derived_from: yodas_ar@ar-train-verbatim-20261214
+    artifacts:
+      - name: train_recordings
+        kind: lhotse-recordings
+        root_alias: aidc_data
+        relative_path: datasets/yodas_ar/versions/ar-teacher-cohere-20261230v2/yodas-ar_recordings_train.jsonl.gz
+        expected_bytes: 454754
+        sha256: 4ca5076e1755e6003caeeb147f76c0b59e4996b264a183c512baa5eb1b96ada1
+        metadata:
+          record_count: 21646
+      - name: train_supervisions
+        kind: lhotse-supervisions
+        root_alias: aidc_data
+        relative_path: datasets/yodas_ar/versions/ar-teacher-cohere-20261230v2/yodas-ar_supervisions_train.jsonl.gz
+        expected_bytes: 2408794
+        sha256: 5a2ee65da54207f4fab2a38352de52cc35035cc9f663a5afd65433a230cc3c28
+        metadata:
+          record_count: 21646
+          pass_count: 21646
+          rows_with_hotwords: 3511
+      - name: train_hotwords_include_records
+        kind: record-id-list
+        root_alias: aidc_data
+        relative_path: datasets/yodas_ar/versions/ar-teacher-cohere-20261230v2/include-hotwords-train.txt
+        expected_bytes: 280880
+        sha256: 56525f08adc345843b9843586d6f8a4f2347f9fd9a9bc2ee627aeefeb46f0b4f
+        metadata:
+          record_count: 3511
+          description: 含有效热词的 train 记录白名单（3,511 条，<dataset>@<version>:train:<id>）
+      - name: preparation_state
+        kind: dataset-state
+        root_alias: aidc_data
+        relative_path: datasets/yodas_ar/versions/ar-teacher-cohere-20261230v2/state.json
+        expected_bytes: 1119
+        sha256: 1313609a75a8aa43a6efcd0631e905e210960b8654bcbbecff80c31de0ad8365
+    splits:
+      train:
+        artifacts:
+          recordings:
+            - train_recordings
+          supervisions:
+            - train_supervisions
+          preparation_state:
+            - preparation_state
+        task: asr
+        statistics:
+          records: 21646
+          duration_hours: 26.995
+          duration_basis: sum of supervision durations of the kept rows
+          source_records: 23808
+          source_hours: 30.321
+          dropped_records:
+            low_confidence: 894
+            ctc_cover: 1213
+            eval_sentence: 55
+    recipe_parameters:
+      teacher:
+        model: CohereLabs/cohere-transcribe-2.0
+        decoding: greedy, language=ar forced, bf16, 16 kHz mono
+        runtime: transformers 5.27.1
+      keep_rule:
+        text: non-empty, decoding ended with eos
+        lp_p10_min: -0.3
+        ctc_cover_max: 4.0
+        training_text: ar-v1; drop ar-4 / ar-5
+        eval_exclusion: dual eval sentence isolation (build_manifests.norm + eval_isolation.norm)
+      hotwords: retained when matched in Cohere text via AmphionEval contains(..., 'ar')
+    provenance:
+      audio_construction: real_recording
+      text_source: machine
+      speaker_source: none
+      listening:
+        status: none
+      allowed_uses:
+        - train
+      preparation_status: prepared
+      owner: mingdong
+      snapshot_date: '2026-12-30'
+      sources:
+        - yodas_ar@ar-train-verbatim-20261214
+      description: AF-941 V2 阿语 Cohere Transcribe 2.0 全量清洗版（yodas_ar@ar-train-verbatim-20261214 派生）：保留 21,646 条 / 26.995 h（含热词行 3,511 条），规则为非空、hit_eos、lp_p10 >= -0.3（较 V1 -0.1 放宽以保留方言与带噪语料）、ctc_cover <= 4.0、ar-v1 规整、剔除 ar-4/ar-5 及双评测集同句隔离。配套热词白名单 train_hotwords_include_records 已随版本登记。
+      build:
+        repo: https://github.com/amphionspace/audio-data-contract
+        commit: ca8dd2448a6311591bde70de22041a3a2b26f6a9
+        script: scripts/af941_ar_cohere/build_v2_all_cohere.py
+        command: python scripts/af941_ar_cohere/build_v2_all_cohere.py
+        seed:
+        determinism: exact
+      license:
+        - cc-by-3.0
+  - schema_version: dataset-catalog/2.0
+    dataset_id: masc
+    version: ar-teacher-cohere-20261230v2
+    languages:
+      - ar
+    tasks:
+      - asr
+    aliases: []
+    derived_from: masc@ar-train-verbatim-20261214
+    artifacts:
+      - name: train_recordings
+        kind: lhotse-recordings
+        root_alias: aidc_data
+        relative_path: datasets/masc/versions/ar-teacher-cohere-20261230v2/masc_recordings_train.jsonl.gz
+        expected_bytes: 4821893
+        sha256: b6723b0e485a6763daa2014864582d89b2a93e7bf24350965a5350081147ce87
+        metadata:
+          record_count: 386402
+      - name: train_supervisions
+        kind: lhotse-supervisions
+        root_alias: aidc_data
+        relative_path: datasets/masc/versions/ar-teacher-cohere-20261230v2/masc_supervisions_train.jsonl.gz
+        expected_bytes: 45334567
+        sha256: b19df81bdd15e81448965800ea9ca931a19d3254995d7fbf16c7d73e38e3fa92
+        metadata:
+          record_count: 386402
+          pass_count: 386402
+          rows_with_hotwords: 52150
+      - name: train_hotwords_include_records
+        kind: record-id-list
+        root_alias: aidc_data
+        relative_path: datasets/masc/versions/ar-teacher-cohere-20261230v2/include-hotwords-train.txt
+        expected_bytes: 3024700
+        sha256: 3dbf96884906efcc936d712f4d9ea01e77b1cdc6e8de5fa5c0ddd45810d2b600
+        metadata:
+          record_count: 52150
+          description: 含有效热词的 train 记录白名单（52,150 条，<dataset>@<version>:train:<id>）
+      - name: preparation_state
+        kind: dataset-state
+        root_alias: aidc_data
+        relative_path: datasets/masc/versions/ar-teacher-cohere-20261230v2/state.json
+        expected_bytes: 1090
+        sha256: 8f628de5fb0f4e909a475b6968916ea421bc038b9d82bd21e8e4905146d83324
+    splits:
+      train:
+        artifacts:
+          recordings:
+            - train_recordings
+          supervisions:
+            - train_supervisions
+          preparation_state:
+            - preparation_state
+        task: asr
+        statistics:
+          records: 386402
+          duration_hours: 390.008
+          duration_basis: sum of supervision durations of the kept rows
+          source_records: 410284
+          source_hours: 418.256
+          dropped_records:
+            low_confidence: 9825
+            ctc_cover: 13766
+            eval_sentence: 272
+            empty: 11
+            ar-5: 4
+            no_eos: 2
+            ar-4: 2
+    recipe_parameters:
+      teacher:
+        model: CohereLabs/cohere-transcribe-2.0
+        decoding: greedy, language=ar forced, bf16, 16 kHz mono
+        runtime: transformers 5.27.1
+      keep_rule:
+        text: non-empty, decoding ended with eos
+        lp_p10_min: -0.3
+        ctc_cover_max: 4.0
+        training_text: ar-v1; drop ar-4 / ar-5
+        eval_exclusion: dual eval sentence isolation (build_manifests.norm + eval_isolation.norm)
+      hotwords: retained when matched in Cohere text via AmphionEval contains(..., 'ar')
+    provenance:
+      audio_construction: real_recording
+      text_source: machine
+      speaker_source: none
+      listening:
+        status: none
+      allowed_uses:
+        - train
+      preparation_status: prepared
+      owner: mingdong
+      snapshot_date: '2026-12-30'
+      sources:
+        - masc@ar-train-verbatim-20261214
+      description: AF-941 V2 阿语 Cohere Transcribe 2.0 全量清洗版（masc@ar-train-verbatim-20261214 派生）：保留 386,402 条 / 390.008 h（含热词行 52,150 条），规则为非空、hit_eos、lp_p10 >= -0.3（较 V1 -0.1 放宽以保留方言与带噪语料）、ctc_cover <= 4.0、ar-v1 规整、剔除 ar-4/ar-5 及双评测集同句隔离。配套热词白名单 train_hotwords_include_records 已随版本登记。
+      build:
+        repo: https://github.com/amphionspace/audio-data-contract
+        commit: ca8dd2448a6311591bde70de22041a3a2b26f6a9
+        script: scripts/af941_ar_cohere/build_v2_all_cohere.py
+        command: python scripts/af941_ar_cohere/build_v2_all_cohere.py
+        seed:
+        determinism: exact
+      license:
+        - cc-by-4.0
+  - schema_version: dataset-catalog/2.0
+    dataset_id: opendatalab_multilingual
+    version: ar-teacher-cohere-20261230v2
+    languages:
+      - ar
+    tasks:
+      - asr
+    aliases: []
+    derived_from: opendatalab_multilingual@ar-train-v1-20261128
+    artifacts:
+      - name: train_recordings
+        kind: lhotse-recordings
+        root_alias: aidc_data
+        relative_path: datasets/opendatalab_multilingual/versions/ar-teacher-cohere-20261230v2/opendatalab-ar_recordings_train.jsonl.gz
+        expected_bytes: 11347010
+        sha256: 58f2de9df7c82b6000a9ac2530cbcb37874e9e93adf7c8373b7697696525dc6b
+        metadata:
+          record_count: 323330
+      - name: train_supervisions
+        kind: lhotse-supervisions
+        root_alias: aidc_data
+        relative_path: datasets/opendatalab_multilingual/versions/ar-teacher-cohere-20261230v2/opendatalab-ar_supervisions_train.jsonl.gz
+        expected_bytes: 62317867
+        sha256: 5810387190ee82ae9bc0da3b5883cdc037bf0c2b87b345db4dbea71cffee0ba0
+        metadata:
+          record_count: 323330
+          pass_count: 323330
+          rows_with_hotwords: 78872
+      - name: train_hotwords_include_records
+        kind: record-id-list
+        root_alias: aidc_data
+        relative_path: datasets/opendatalab_multilingual/versions/ar-teacher-cohere-20261230v2/include-hotwords-train.txt
+        expected_bytes: 8833664
+        sha256: e5f77a62546b5e730b87aba59e9989e0fec048c35a36a586ab2ace1c3b964218
+        metadata:
+          record_count: 78872
+          description: 含有效热词的 train 记录白名单（78,872 条，<dataset>@<version>:train:<id>）
+      - name: preparation_state
+        kind: dataset-state
+        root_alias: aidc_data
+        relative_path: datasets/opendatalab_multilingual/versions/ar-teacher-cohere-20261230v2/state.json
+        expected_bytes: 1218
+        sha256: 7c9b25975ca8b9de8e813c3cb01351cb18cfd0904d1907834ebea3decb63820f
+    splits:
+      train:
+        artifacts:
+          recordings:
+            - train_recordings
+          supervisions:
+            - train_supervisions
+          preparation_state:
+            - preparation_state
+        task: asr
+        statistics:
+          records: 323330
+          duration_hours: 997.577
+          duration_basis: sum of supervision durations of the kept rows
+          source_records: 341524
+          source_hours: 1036.051
+          dropped_records:
+            low_confidence: 12359
+            ctc_cover: 5600
+            eval_sentence: 187
+            ar-5: 5
+            no_eos: 11
+            empty: 31
+            ar-4: 1
+    recipe_parameters:
+      teacher:
+        model: CohereLabs/cohere-transcribe-2.0
+        decoding: greedy, language=ar forced, bf16, 16 kHz mono
+        runtime: transformers 5.27.1
+      keep_rule:
+        text: non-empty, decoding ended with eos
+        lp_p10_min: -0.3
+        ctc_cover_max: 4.0
+        training_text: ar-v1; drop ar-4 / ar-5
+        eval_exclusion: dual eval sentence isolation (build_manifests.norm + eval_isolation.norm)
+      hotwords: retained when matched in Cohere text via AmphionEval contains(..., 'ar')
+    provenance:
+      audio_construction: unknown
+      text_source: machine
+      speaker_source: none
+      listening:
+        status: none
+      allowed_uses:
+        - train
+      preparation_status: prepared
+      owner: mingdong
+      snapshot_date: '2026-12-30'
+      sources:
+        - opendatalab_multilingual@ar-train-v1-20261128
+      description: AF-941 V2 阿语 Cohere Transcribe 2.0 全量清洗版（opendatalab_multilingual@ar-train-v1-20261128 派生）：保留 323,330 条 / 997.577 h（含热词行 78,872 条），规则为非空、hit_eos、lp_p10 >= -0.3（较 V1 -0.1 放宽以保留方言与带噪语料）、ctc_cover <= 4.0、ar-v1 规整、剔除 ar-4/ar-5 及双评测集同句隔离。配套热词白名单 train_hotwords_include_records 已随版本登记。
+      build:
+        repo: https://github.com/amphionspace/audio-data-contract
+        commit: ca8dd2448a6311591bde70de22041a3a2b26f6a9
+        script: scripts/af941_ar_cohere/build_v2_all_cohere.py
+        command: python scripts/af941_ar_cohere/build_v2_all_cohere.py
+        seed:
+        determinism: exact
+      license:
+        - not stated (opendatalab_multilingual@computer-2-20261009 records no license)
+  - schema_version: dataset-catalog/2.0
+    dataset_id: emilia2
+    version: ar-teacher-cohere-full-20261230v2
+    languages:
+      - ar
+    tasks:
+      - asr
+    aliases: []
+    derived_from: emilia2@ar-train-v1-20261128
+    artifacts:
+      - name: train_recordings
+        kind: lhotse-recordings
+        root_alias: aidc_data
+        relative_path: datasets/emilia2/versions/ar-teacher-cohere-full-20261230v2/emilia2-ar_recordings_train.jsonl.gz
+        expected_bytes: 482576628
+        sha256: 09b153d930c88750994402be8175986fd309bd2cb3a7acdb378260ca8dc9199f
+        metadata:
+          record_count: 8944254
+      - name: train_supervisions
+        kind: lhotse-supervisions
+        root_alias: aidc_data
+        relative_path: datasets/emilia2/versions/ar-teacher-cohere-full-20261230v2/emilia2-ar_supervisions_train.jsonl.gz
+        expected_bytes: 982666762
+        sha256: 278e1bca7024601ddc81f887b8176c32c634c461de64ecbf2886a089ed7e5222
+        metadata:
+          record_count: 8944254
+          pass_count: 8944254
+      - name: preparation_state
+        kind: dataset-state
+        root_alias: aidc_data
+        relative_path: datasets/emilia2/versions/ar-teacher-cohere-full-20261230v2/state.json
+        expected_bytes: 976
+        sha256: 03fad7b9c360393d23310db2f7b2fecb2ebdf1385854c39d74c2b7ce12797bf5
+    splits:
+      train:
+        artifacts:
+          recordings:
+            - train_recordings
+          supervisions:
+            - train_supervisions
+          preparation_state:
+            - preparation_state
+        task: asr
+        statistics:
+          records: 8944254
+          duration_hours: 7500.481
+          duration_basis: sum of supervision durations of the kept rows
+          source_records: 9537367
+          dropped_records:
+            low_confidence: 543156
+            ctc_cover: 42606
+            eval_sentence: 3430
+            no_eos: 468
+            ar-4: 29
+            empty: 27
+            ar-5: 9
+            r7_excluded: 3388
+    recipe_parameters:
+      teacher:
+        model: CohereLabs/cohere-transcribe-2.0
+        decoding: greedy, language=ar forced, bf16, 16 kHz mono
+        runtime: transformers 5.27.1
+      keep_rule:
+        text: non-empty, decoding ended with eos
+        lp_p10_min: -0.3
+        ctc_cover_max: 4.0
+        training_text: ar-v1; drop ar-4 / ar-5
+        eval_exclusion: dual eval sentence isolation + R7 exclusion list
+      hotwords: dropped (custom.hotwords removed)
+    provenance:
+      audio_construction: real_recording
+      text_source: machine
+      speaker_source: model_inferred
+      listening:
+        status: none
+      allowed_uses:
+        - train
+      preparation_status: prepared
+      owner: mingdong
+      snapshot_date: '2026-12-30'
+      sources:
+        - emilia2@ar-train-v1-20261128
+      description: AF-941 V2 全量 Emilia2 阿语 Cohere Transcribe 2.0 重标版（emilia2@ar-train-v1-20261128 派生，合并 4 波次 9,537,367 条推理结果）：保留 8,944,254 条 / 7500.481 h（占全部可用 Emilia2 阿语 93.8%），规则为非空、hit_eos、lp_p10 >= -0.3、ctc_cover <= 4.0、ar-v1 规整、剔除 ar-4/ar-5、R7 排除表（3,388 条）及双评测集同句隔离（拦截 3,430 条）。
+      build:
+        repo: https://github.com/amphionspace/audio-data-contract
+        commit: ca8dd2448a6311591bde70de22041a3a2b26f6a9
+        script: scripts/af941_ar_cohere/build_v2_all_cohere.py
+        command: python scripts/af941_ar_cohere/build_v2_all_cohere.py
+        seed:
+        determinism: exact
+      license:
+        - not stated (emilia2@tts-unified-v0.1 records no license)
+  - schema_version: dataset-catalog/2.0
+    dataset_id: ts_scene_pool
+    version: ar-1spk-v1-20261129-cohere-20261230v2
+    languages:
+      - ar
+    tasks:
+      - ts_asr
+    aliases: []
+    derived_from: ts_scene_pool@ar-1spk-v1-20261129
+    artifacts:
+      - name: ar-records
+        kind: audio-records
+        root_alias: aidc_data
+        relative_path: datasets/ts_scene_pool/versions/ar-1spk-v1-20261129-cohere-20261230v2/records_ar.jsonl.gz
+        expected_bytes: 5116948
+        sha256: e4328f20c63a4a06d351fb0ffa8be6720e78c7750924c8d05aebcabea1815da5
+        metadata:
+          record_count: 42187
+          kept_pos: 42187
+          kept_neg: 0
+      - name: ar-audio-index
+        kind: audio-index
+        root_alias: aidc_data
+        relative_path: datasets/ts_scene_pool/versions/ar-1spk-v1-20261129-cohere-20261230v2/audio_index_ar.jsonl.gz
+        expected_bytes: 3375770
+        sha256: 086d9bf7fa9ed321bed5ee726ac1349d01288e63cdc843495bc8112d0cedc029
+        metadata:
+          record_count: 78542
+      - name: preparation_state
+        kind: dataset-state
+        root_alias: aidc_data
+        relative_path: datasets/ts_scene_pool/versions/ar-1spk-v1-20261129-cohere-20261230v2/state.json
+        expected_bytes: 932
+        sha256: e374faa1592d9f8a4435c7a166843312f493f94c8ec539b61fd4bfc17162fbf1
+    splits:
+      ar:
+        artifacts:
+          records:
+            - ar-records
+          audio_index:
+            - ar-audio-index
+          preparation_state:
+            - preparation_state
+        task: ts_asr
+        statistics:
+          records: 42187
+          duration_hours: 39.723
+          duration_basis: duration of the target (mixture slot) files
+          source_records: 48867
+          kept_pos: 42187
+          kept_neg: 0
+    recipe_parameters:
+      teacher:
+        model: CohereLabs/cohere-transcribe-2.0
+        decoding: greedy, language=ar forced, bf16, 16 kHz mono
+        runtime: transformers 5.27.1
+      keep_rule:
+        lp_p10_min: -0.3
+        ctc_cover_max: 4.0
+        training_text: ar-v1; drop ar-4 / ar-5
+        eval_exclusion: dual eval sentence isolation + parent safety exclusions
+        match_pos_neg_ratio: false
+    provenance:
+      audio_construction: real_recording
+      text_source: machine
+      speaker_source:
+        - corpus_labels
+        - model_inferred
+      listening:
+        status: none
+      allowed_uses:
+        - train
+      preparation_status: prepared
+      owner: mingdong
+      snapshot_date: '2026-12-30'
+      sources:
+        - ts_scene_pool@ar-1spk-v1-20261129
+        - emilia2@ar-teacher-cohere-full-20261230v2
+        - common_voice_ar@ar-teacher-cohere-20261230v2
+      description: AF-941 V2 阿语 Cohere Transcribe 2.0 同步标签版（ts_scene_pool@ar-1spk-v1-20261129 派生，消除 AF-1150 普通与指定人标签冲突）：保留 42,187 条（正 42,187 / 负 0，约 39.723 h），已完整剔除 common_voice_ar@ar-holdout-v1-20261228 留出键与场景掩码（剔除 363 条，零留出重合），全正样本池，正样本文本与热词同步替换为通过 lp_p10 >= -0.3 / ctc_cover <= 4.0 / 双评测隔离的 Cohere 2.0 转写。
+      build:
+        repo: https://github.com/amphionspace/audio-data-contract
+        commit: ca8dd2448a6311591bde70de22041a3a2b26f6a9
+        script: scripts/af941_ar_cohere/build_ts_and_babble_cohere.py
+        command: python scripts/af941_ar_cohere/build_ts_and_babble_cohere.py 20261230v2 --tau -0.3 --match-pos-neg-ratio --overwrite --ts-emilia-labels <ts_emilia2_labels_dir>
+        seed:
+        determinism: exact
+        note: 缺席负样本比例下采样使用基于 dataset_id/parent_ver/date 的确定性字符串随机种子。
+  - schema_version: dataset-catalog/2.0
+    dataset_id: ts_scene_pool
+    version: ar-alt-twins-20261129-cohere-20261230v2
+    languages:
+      - ar
+    tasks:
+      - ts_asr
+    aliases: []
+    derived_from: ts_scene_pool@ar-alt-twins-20261129-punchw-20261129
+    artifacts:
+      - name: ar-records
+        kind: audio-records
+        root_alias: aidc_data
+        relative_path: datasets/ts_scene_pool/versions/ar-alt-twins-20261129-cohere-20261230v2/records_ar.jsonl.gz
+        expected_bytes: 18696936
+        sha256: 5a0cbb8c9e8d5415d0ffa58b777025504e073280986a5a51be877d78dedb4cd2
+        metadata:
+          record_count: 33892
+          kept_pos: 23722
+          kept_neg: 10170
+      - name: ar-audio-index
+        kind: audio-index
+        root_alias: aidc_data
+        relative_path: datasets/ts_scene_pool/versions/ar-alt-twins-20261129/audio_index_ar.jsonl.gz
+        expected_bytes: 8054293
+        sha256: 2c8f31bc9f2b91917809c405c81f03dcec3e551843492f9ca742a5d9af78cb4c
+        metadata:
+          record_count: 171855
+      - name: preparation_state
+        kind: dataset-state
+        root_alias: aidc_data
+        relative_path: datasets/ts_scene_pool/versions/ar-alt-twins-20261129-cohere-20261230v2/state.json
+        expected_bytes: 976
+        sha256: 404d4aa77c30d38d8f96896654d859c95a6a5e586f2c477a815676fb145dbfea
+    splits:
+      ar:
+        artifacts:
+          records:
+            - ar-records
+          audio_index:
+            - ar-audio-index
+          preparation_state:
+            - preparation_state
+        task: ts_asr
+        statistics:
+          records: 33892
+          duration_hours: 29.963
+          duration_basis: clip duration (segment span, or the whole file)
+          source_records: 40000
+          kept_pos: 23722
+          kept_neg: 10170
+    recipe_parameters:
+      teacher:
+        model: CohereLabs/cohere-transcribe-2.0
+        decoding: greedy, language=ar forced, bf16, 16 kHz mono
+        runtime: transformers 5.27.1
+      keep_rule:
+        lp_p10_min: -0.3
+        ctc_cover_max: 4.0
+        training_text: ar-v1; drop ar-4 / ar-5
+        eval_exclusion: dual eval sentence isolation + parent safety exclusions
+        match_pos_neg_ratio: true
+    provenance:
+      audio_construction: simulated_mix
+      text_source:
+        - machine
+        - none
+      speaker_source: construction
+      listening:
+        status: none
+      allowed_uses:
+        - train
+      preparation_status: prepared
+      owner: mingdong
+      snapshot_date: '2026-12-30'
+      sources:
+        - ts_scene_pool@ar-alt-twins-20261129-punchw-20261129
+        - emilia2@ar-teacher-cohere-full-20261230v2
+        - common_voice_ar@ar-teacher-cohere-20261230v2
+      description: AF-941 V2 阿语 Cohere Transcribe 2.0 同步标签版（ts_scene_pool@ar-alt-twins-20261129-punchw-20261129 派生，消除 AF-1150 普通与指定人标签冲突）：保留 33,892 条（正 23,722 / 负 10,170，约 29.963 h），已完整剔除 common_voice_ar@ar-holdout-v1-20261228 留出键与场景掩码（剔除 334 条，零留出重合），同步按原正负比例下采样缺席负样本（原正比 69.99% -> 新正比 69.99%，消除 V1 漏听偏移），正样本文本与热词同步替换为通过 lp_p10 >= -0.3 / ctc_cover <= 4.0 / 双评测隔离的 Cohere 2.0 转写。
+      build:
+        repo: https://github.com/amphionspace/audio-data-contract
+        commit: ca8dd2448a6311591bde70de22041a3a2b26f6a9
+        script: scripts/af941_ar_cohere/build_ts_and_babble_cohere.py
+        command: python scripts/af941_ar_cohere/build_ts_and_babble_cohere.py 20261230v2 --tau -0.3 --match-pos-neg-ratio --overwrite --ts-emilia-labels <ts_emilia2_labels_dir>
+        seed:
+        determinism: exact
+        note: 缺席负样本比例下采样使用基于 dataset_id/parent_ver/date 的确定性字符串随机种子。
+  - schema_version: dataset-catalog/2.0
+    dataset_id: ts_scene_pool
+    version: ar-handover-20261129-cohere-20261230v2
+    languages:
+      - ar
+    tasks:
+      - ts_asr
+    aliases: []
+    derived_from: ts_scene_pool@ar-handover-20261129-punchw-20261129
+    artifacts:
+      - name: ar-records
+        kind: audio-records
+        root_alias: aidc_data
+        relative_path: datasets/ts_scene_pool/versions/ar-handover-20261129-cohere-20261230v2/records_ar.jsonl.gz
+        expected_bytes: 4291914
+        sha256: cb3473613a6aebcc8399af314d74cfbc105bc67e2437c9ee34568064e258e7b3
+        metadata:
+          record_count: 17302
+          kept_pos: 12120
+          kept_neg: 5182
+      - name: ar-audio-index
+        kind: audio-index
+        root_alias: aidc_data
+        relative_path: datasets/ts_scene_pool/versions/ar-handover-20261129/audio_index_ar.jsonl.gz
+        expected_bytes: 1704579
+        sha256: 0ce3a52eb5aefedab15236438743ad4475ee3965fa23244e6562fd595d771390
+        metadata:
+          record_count: 36440
+      - name: preparation_state
+        kind: dataset-state
+        root_alias: aidc_data
+        relative_path: datasets/ts_scene_pool/versions/ar-handover-20261129-cohere-20261230v2/state.json
+        expected_bytes: 971
+        sha256: 2b0c0780cbf2e0faf15e49d553a00da5e7b0668168a2b303beeef02bb5bbd214
+    splits:
+      ar:
+        artifacts:
+          records:
+            - ar-records
+          audio_index:
+            - ar-audio-index
+          preparation_state:
+            - preparation_state
+        task: ts_asr
+        statistics:
+          records: 17302
+          duration_hours: 15.178
+          duration_basis: clip duration (segment span, or the whole file)
+          source_records: 20000
+          kept_pos: 12120
+          kept_neg: 5182
+    recipe_parameters:
+      teacher:
+        model: CohereLabs/cohere-transcribe-2.0
+        decoding: greedy, language=ar forced, bf16, 16 kHz mono
+        runtime: transformers 5.27.1
+      keep_rule:
+        lp_p10_min: -0.3
+        ctc_cover_max: 4.0
+        training_text: ar-v1; drop ar-4 / ar-5
+        eval_exclusion: dual eval sentence isolation + parent safety exclusions
+        match_pos_neg_ratio: true
+    provenance:
+      audio_construction: simulated_mix
+      text_source:
+        - machine
+        - none
+      speaker_source: construction
+      listening:
+        status: none
+      allowed_uses:
+        - train
+      preparation_status: prepared
+      owner: mingdong
+      snapshot_date: '2026-12-30'
+      sources:
+        - ts_scene_pool@ar-handover-20261129-punchw-20261129
+        - emilia2@ar-teacher-cohere-full-20261230v2
+        - common_voice_ar@ar-teacher-cohere-20261230v2
+      description: AF-941 V2 阿语 Cohere Transcribe 2.0 同步标签版（ts_scene_pool@ar-handover-20261129-punchw-20261129 派生，消除 AF-1150 普通与指定人标签冲突）：保留 17,302 条（正 12,120 / 负 5,182，约 15.178 h），已完整剔除 common_voice_ar@ar-holdout-v1-20261228 留出键与场景掩码（剔除 55 条，零留出重合），同步按原正负比例下采样缺席负样本（原正比 70.05% -> 新正比 70.05%，消除 V1 漏听偏移），正样本文本与热词同步替换为通过 lp_p10 >= -0.3 / ctc_cover <= 4.0 / 双评测隔离的 Cohere 2.0 转写。
+      build:
+        repo: https://github.com/amphionspace/audio-data-contract
+        commit: ca8dd2448a6311591bde70de22041a3a2b26f6a9
+        script: scripts/af941_ar_cohere/build_ts_and_babble_cohere.py
+        command: python scripts/af941_ar_cohere/build_ts_and_babble_cohere.py 20261230v2 --tau -0.3 --match-pos-neg-ratio --overwrite --ts-emilia-labels <ts_emilia2_labels_dir>
+        seed:
+        determinism: exact
+        note: 缺席负样本比例下采样使用基于 dataset_id/parent_ver/date 的确定性字符串随机种子。
+  - schema_version: dataset-catalog/2.0
+    dataset_id: ts_scene_pool
+    version: ar-hard-20261129-cohere-20261230v2
+    languages:
+      - ar
+    tasks:
+      - ts_asr
+    aliases: []
+    derived_from: ts_scene_pool@ar-hard-20261129-punchw-20261129
+    artifacts:
+      - name: ar-records
+        kind: audio-records
+        root_alias: aidc_data
+        relative_path: datasets/ts_scene_pool/versions/ar-hard-20261129-cohere-20261230v2/records_ar.jsonl.gz
+        expected_bytes: 11998048
+        sha256: e0e2c5343466804ec30ff53c758451c0668bd687e8437f6711f0443aff741007
+        metadata:
+          record_count: 21201
+          kept_pos: 9639
+          kept_neg: 11562
+      - name: ar-audio-index
+        kind: audio-index
+        root_alias: aidc_data
+        relative_path: datasets/ts_scene_pool/versions/ar-hard-20261129/audio_index_ar.jsonl.gz
+        expected_bytes: 7313100
+        sha256: 3c72ff5ff6119b077f68d1c91e0a68ff6490c310ae34eb0d31904693ca2d057f
+        metadata:
+          record_count: 154385
+      - name: preparation_state
+        kind: dataset-state
+        root_alias: aidc_data
+        relative_path: datasets/ts_scene_pool/versions/ar-hard-20261129-cohere-20261230v2/state.json
+        expected_bytes: 955
+        sha256: db45d543300394fe9088e9a3b46ff3197e2dd345001b3524b1b4bb9662fcc8f3
+    splits:
+      ar:
+        artifacts:
+          records:
+            - ar-records
+          audio_index:
+            - ar-audio-index
+          preparation_state:
+            - preparation_state
+        task: ts_asr
+        statistics:
+          records: 21201
+          duration_hours: 18.257
+          duration_basis: clip duration (segment span, or the whole file)
+          source_records: 25000
+          kept_pos: 9639
+          kept_neg: 11562
+    recipe_parameters:
+      teacher:
+        model: CohereLabs/cohere-transcribe-2.0
+        decoding: greedy, language=ar forced, bf16, 16 kHz mono
+        runtime: transformers 5.27.1
+      keep_rule:
+        lp_p10_min: -0.3
+        ctc_cover_max: 4.0
+        training_text: ar-v1; drop ar-4 / ar-5
+        eval_exclusion: dual eval sentence isolation + parent safety exclusions
+        match_pos_neg_ratio: true
+    provenance:
+      audio_construction: simulated_mix
+      text_source:
+        - machine
+        - none
+      speaker_source: construction
+      listening:
+        status: none
+      allowed_uses:
+        - train
+      preparation_status: prepared
+      owner: mingdong
+      snapshot_date: '2026-12-30'
+      sources:
+        - ts_scene_pool@ar-hard-20261129-punchw-20261129
+        - emilia2@ar-teacher-cohere-full-20261230v2
+        - common_voice_ar@ar-teacher-cohere-20261230v2
+      description: AF-941 V2 阿语 Cohere Transcribe 2.0 同步标签版（ts_scene_pool@ar-hard-20261129-punchw-20261129 派生，消除 AF-1150 普通与指定人标签冲突）：保留 21,201 条（正 9,639 / 负 11,562，约 18.257 h），已完整剔除 common_voice_ar@ar-holdout-v1-20261228 留出键与场景掩码（剔除 178 条，零留出重合），同步按原正负比例下采样缺席负样本（原正比 45.46% -> 新正比 45.46%，消除 V1 漏听偏移），正样本文本与热词同步替换为通过 lp_p10 >= -0.3 / ctc_cover <= 4.0 / 双评测隔离的 Cohere 2.0 转写。
+      build:
+        repo: https://github.com/amphionspace/audio-data-contract
+        commit: ca8dd2448a6311591bde70de22041a3a2b26f6a9
+        script: scripts/af941_ar_cohere/build_ts_and_babble_cohere.py
+        command: python scripts/af941_ar_cohere/build_ts_and_babble_cohere.py 20261230v2 --tau -0.3 --match-pos-neg-ratio --overwrite --ts-emilia-labels <ts_emilia2_labels_dir>
+        seed:
+        determinism: exact
+        note: 缺席负样本比例下采样使用基于 dataset_id/parent_ver/date 的确定性字符串随机种子。
+  - schema_version: dataset-catalog/2.0
+    dataset_id: ts_scene_pool
+    version: ar-near-20261129-cohere-20261230v2
+    languages:
+      - ar
+    tasks:
+      - ts_asr
+    aliases: []
+    derived_from: ts_scene_pool@ar-near-20261129-punchw-20261129
+    artifacts:
+      - name: ar-records
+        kind: audio-records
+        root_alias: aidc_data
+        relative_path: datasets/ts_scene_pool/versions/ar-near-20261129-cohere-20261230v2/records_ar.jsonl.gz
+        expected_bytes: 29797228
+        sha256: c1c72ae3ba4c6b946a4a830721ea5621d13801130806743bfe5d6112a54f0e09
+        metadata:
+          record_count: 44280
+          kept_pos: 30914
+          kept_neg: 13366
+      - name: ar-audio-index
+        kind: audio-index
+        root_alias: aidc_data
+        relative_path: datasets/ts_scene_pool/versions/ar-near-20261129/audio_index_ar.jsonl.gz
+        expected_bytes: 11562454
+        sha256: 8e3d71515985aea2dbd2aaeb5bc9250aaf51d1fdcc7350373cf01bf6c1b75de7
+        metadata:
+          record_count: 247333
+      - name: preparation_state
+        kind: dataset-state
+        root_alias: aidc_data
+        relative_path: datasets/ts_scene_pool/versions/ar-near-20261129-cohere-20261230v2/state.json
+        expected_bytes: 956
+        sha256: f0242a84762ae146bbd160627e4d246553e1f9615bdeb85b473bf5c8056ff1f4
+    splits:
+      ar:
+        artifacts:
+          records:
+            - ar-records
+          audio_index:
+            - ar-audio-index
+          preparation_state:
+            - preparation_state
+        task: ts_asr
+        statistics:
+          records: 44280
+          duration_hours: 42.722
+          duration_basis: clip duration (segment span, or the whole file)
+          source_records: 60000
+          kept_pos: 30914
+          kept_neg: 13366
+    recipe_parameters:
+      teacher:
+        model: CohereLabs/cohere-transcribe-2.0
+        decoding: greedy, language=ar forced, bf16, 16 kHz mono
+        runtime: transformers 5.27.1
+      keep_rule:
+        lp_p10_min: -0.3
+        ctc_cover_max: 4.0
+        training_text: ar-v1; drop ar-4 / ar-5
+        eval_exclusion: dual eval sentence isolation + parent safety exclusions
+        match_pos_neg_ratio: true
+    provenance:
+      audio_construction: simulated_mix
+      text_source:
+        - machine
+        - none
+      speaker_source: construction
+      listening:
+        status: none
+      allowed_uses:
+        - train
+      preparation_status: prepared
+      owner: mingdong
+      snapshot_date: '2026-12-30'
+      sources:
+        - ts_scene_pool@ar-near-20261129-punchw-20261129
+        - emilia2@ar-teacher-cohere-full-20261230v2
+        - common_voice_ar@ar-teacher-cohere-20261230v2
+      description: AF-941 V2 阿语 Cohere Transcribe 2.0 同步标签版（ts_scene_pool@ar-near-20261129-punchw-20261129 派生，消除 AF-1150 普通与指定人标签冲突）：保留 44,280 条（正 30,914 / 负 13,366，约 42.722 h），已完整剔除 common_voice_ar@ar-holdout-v1-20261228 留出键与场景掩码（剔除 674 条，零留出重合），同步按原正负比例下采样缺席负样本（原正比 69.81% -> 新正比 69.81%，消除 V1 漏听偏移），正样本文本与热词同步替换为通过 lp_p10 >= -0.3 / ctc_cover <= 4.0 / 双评测隔离的 Cohere 2.0 转写。
+      build:
+        repo: https://github.com/amphionspace/audio-data-contract
+        commit: ca8dd2448a6311591bde70de22041a3a2b26f6a9
+        script: scripts/af941_ar_cohere/build_ts_and_babble_cohere.py
+        command: python scripts/af941_ar_cohere/build_ts_and_babble_cohere.py 20261230v2 --tau -0.3 --match-pos-neg-ratio --overwrite --ts-emilia-labels <ts_emilia2_labels_dir>
+        seed:
+        determinism: exact
+        note: 缺席负样本比例下采样使用基于 dataset_id/parent_ver/date 的确定性字符串随机种子。
+  - schema_version: dataset-catalog/2.0
+    dataset_id: ts_scene_pool
+    version: ar-solo-20261129-cohere-20261230v2
+    languages:
+      - ar
+    tasks:
+      - ts_asr
+    aliases: []
+    derived_from: ts_scene_pool@ar-solo-20261129-punchw-20261129
+    artifacts:
+      - name: ar-records
+        kind: audio-records
+        root_alias: aidc_data
+        relative_path: datasets/ts_scene_pool/versions/ar-solo-20261129-cohere-20261230v2/records_ar.jsonl.gz
+        expected_bytes: 4302939
+        sha256: 24ab4a9967b36538e8f4ed99dddec43327262b1ca995a6b0931da7567a0650bf
+        metadata:
+          record_count: 25460
+          kept_pos: 17889
+          kept_neg: 7571
+      - name: ar-audio-index
+        kind: audio-index
+        root_alias: aidc_data
+        relative_path: datasets/ts_scene_pool/versions/ar-solo-20261129/audio_index_ar.jsonl.gz
+        expected_bytes: 1680019
+        sha256: cf21282a78f66c3dcddac4a24cd59b53d8aae6d4fa0378425b1dea9a23b1bd60
+        metadata:
+          record_count: 36497
+      - name: preparation_state
+        kind: dataset-state
+        root_alias: aidc_data
+        relative_path: datasets/ts_scene_pool/versions/ar-solo-20261129-cohere-20261230v2/state.json
+        expected_bytes: 955
+        sha256: dfb809ca1f63d3161cde9e2f9bb640d0349a844fa8e82799d2910144e95524b4
+    splits:
+      ar:
+        artifacts:
+          records:
+            - ar-records
+          audio_index:
+            - ar-audio-index
+          preparation_state:
+            - preparation_state
+        task: ts_asr
+        statistics:
+          records: 25460
+          duration_hours: 17.136
+          duration_basis: clip duration (segment span, or the whole file)
+          source_records: 30000
+          kept_pos: 17889
+          kept_neg: 7571
+    recipe_parameters:
+      teacher:
+        model: CohereLabs/cohere-transcribe-2.0
+        decoding: greedy, language=ar forced, bf16, 16 kHz mono
+        runtime: transformers 5.27.1
+      keep_rule:
+        lp_p10_min: -0.3
+        ctc_cover_max: 4.0
+        training_text: ar-v1; drop ar-4 / ar-5
+        eval_exclusion: dual eval sentence isolation + parent safety exclusions
+        match_pos_neg_ratio: true
+    provenance:
+      audio_construction: simulated_mix
+      text_source:
+        - machine
+        - none
+      speaker_source: construction
+      listening:
+        status: none
+      allowed_uses:
+        - train
+      preparation_status: prepared
+      owner: mingdong
+      snapshot_date: '2026-12-30'
+      sources:
+        - ts_scene_pool@ar-solo-20261129-punchw-20261129
+        - emilia2@ar-teacher-cohere-full-20261230v2
+        - common_voice_ar@ar-teacher-cohere-20261230v2
+      description: AF-941 V2 阿语 Cohere Transcribe 2.0 同步标签版（ts_scene_pool@ar-solo-20261129-punchw-20261129 派生，消除 AF-1150 普通与指定人标签冲突）：保留 25,460 条（正 17,889 / 负 7,571，约 17.136 h），已完整剔除 common_voice_ar@ar-holdout-v1-20261228 留出键与场景掩码（剔除 78 条，零留出重合），同步按原正负比例下采样缺席负样本（原正比 70.26% -> 新正比 70.26%，消除 V1 漏听偏移），正样本文本与热词同步替换为通过 lp_p10 >= -0.3 / ctc_cover <= 4.0 / 双评测隔离的 Cohere 2.0 转写。
+      build:
+        repo: https://github.com/amphionspace/audio-data-contract
+        commit: ca8dd2448a6311591bde70de22041a3a2b26f6a9
+        script: scripts/af941_ar_cohere/build_ts_and_babble_cohere.py
+        command: python scripts/af941_ar_cohere/build_ts_and_babble_cohere.py 20261230v2 --tau -0.3 --match-pos-neg-ratio --overwrite --ts-emilia-labels <ts_emilia2_labels_dir>
+        seed:
+        determinism: exact
+        note: 缺席负样本比例下采样使用基于 dataset_id/parent_ver/date 的确定性字符串随机种子。
+  - schema_version: dataset-catalog/2.0
+    dataset_id: asr_babble_speech_pool
+    version: ar-v1-20261129-cohere-20261230v2
+    languages:
+      - ar
+    tasks:
+      - asr
+    aliases: []
+    derived_from: asr_babble_speech_pool@ar-v1-20261129
+    artifacts:
+      - name: ar-records
+        kind: audio-records
+        root_alias: aidc_data
+        relative_path: datasets/asr_babble_speech_pool/versions/ar-v1-20261129-cohere-20261230v2/records_ar.jsonl.gz
+        expected_bytes: 1337243
+        sha256: b4c2c9bf44314a4616933f9eeb08bca8f796f44665e8e54a0b435f982966c939
+        metadata:
+          record_count: 10925
+          kept_pos: 10925
+          kept_neg: 0
+      - name: ar-audio-index
+        kind: audio-index
+        root_alias: aidc_data
+        relative_path: datasets/asr_babble_speech_pool/versions/ar-v1-20261129-cohere-20261230v2/audio_index_ar.jsonl.gz
+        expected_bytes: 165000
+        sha256: d8f5c624852484749274e8f0f8088e4fc187ec6a56c1d2e97a8cb817acaeac0d
+        metadata:
+          record_count: 12000
+      - name: preparation_state
+        kind: dataset-state
+        root_alias: aidc_data
+        relative_path: datasets/asr_babble_speech_pool/versions/ar-v1-20261129-cohere-20261230v2/state.json
+        expected_bytes: 948
+        sha256: cdc50b95a3f12c8dddd370824517a633aa4eef7dbb141b4694dae94383eb73bf
+    splits:
+      ar:
+        artifacts:
+          records:
+            - ar-records
+          audio_index:
+            - ar-audio-index
+          preparation_state:
+            - preparation_state
+        task: asr
+        statistics:
+          records: 10925
+          duration_hours: 27.737
+          duration_basis: clip duration (segment span, or the whole file)
+          source_records: 12000
+          kept_pos: 10925
+          kept_neg: 0
+    recipe_parameters:
+      teacher:
+        model: CohereLabs/cohere-transcribe-2.0
+        decoding: greedy, language=ar forced, bf16, 16 kHz mono
+        runtime: transformers 5.27.1
+      keep_rule:
+        lp_p10_min: -0.3
+        ctc_cover_max: 4.0
+        training_text: ar-v1; drop ar-4 / ar-5
+        eval_exclusion: dual eval sentence isolation + parent safety exclusions
+        match_pos_neg_ratio: false
+    provenance:
+      audio_construction: simulated_mix
+      text_source: machine
+      speaker_source: construction
+      listening:
+        status: none
+      allowed_uses:
+        - train
+      preparation_status: prepared
+      owner: mingdong
+      snapshot_date: '2026-12-30'
+      sources:
+        - asr_babble_speech_pool@ar-v1-20261129
+        - emilia2@ar-teacher-cohere-full-20261230v2
+        - common_voice_ar@ar-teacher-cohere-20261230v2
+      description: AF-941 V2 阿语 Cohere Transcribe 2.0 同步标签版（asr_babble_speech_pool@ar-v1-20261129 派生，消除 AF-1150 普通与指定人标签冲突）：保留 10,925 条（正 10,925 / 负 0，约 27.737 h），已完整剔除 common_voice_ar@ar-holdout-v1-20261228 留出键与场景掩码（剔除 149 条，零留出重合），全正样本池，正样本文本与热词同步替换为通过 lp_p10 >= -0.3 / ctc_cover <= 4.0 / 双评测隔离的 Cohere 2.0 转写。
+      build:
+        repo: https://github.com/amphionspace/audio-data-contract
+        commit: ca8dd2448a6311591bde70de22041a3a2b26f6a9
+        script: scripts/af941_ar_cohere/build_ts_and_babble_cohere.py
+        command: python scripts/af941_ar_cohere/build_ts_and_babble_cohere.py 20261230v2 --tau -0.3 --match-pos-neg-ratio --overwrite --ts-emilia-labels <ts_emilia2_labels_dir>
+        seed:
+        determinism: exact
+        note: 缺席负样本比例下采样使用基于 dataset_id/parent_ver/date 的确定性字符串随机种子。
