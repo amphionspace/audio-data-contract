@@ -1,0 +1,282 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: duplex_multitool
+  version: scale-v3-20261229
+  languages:
+  - zh
+  - en
+  tasks:
+  - full_duplex_dialogue
+  aliases: []
+  artifacts:
+  - name: records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/duplex_multitool/versions/scale-v3-20261229/af928-audit/records.jsonl.gz
+    expected_bytes: 5624152
+    sha256: fbcd5b7e611617ad75bd5210fc1bbf2d0f4050da97034d5b57d0119917c7f750
+  - name: audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/duplex_multitool/versions/scale-v3-20261229/af928-audit/audio-index.jsonl.gz
+    expected_bytes: 189746
+    sha256: ce466ff34109af338753fef6b80610abc47a24e6d4b8b258422a774aa3c1c7c4
+  - name: audit
+    kind: quality-report
+    root_alias: aidc_data
+    relative_path: datasets/duplex_multitool/versions/scale-v3-20261229/af928-audit/audit.json
+    expected_bytes: 4400
+    sha256: 369fd1ebbb8f5b6937bdab1a269a6bc8e0c73dd228e196ae898191c8ae173abf
+  - name: same-text
+    kind: quality-report
+    root_alias: aidc_data
+    relative_path: datasets/duplex_multitool/versions/scale-v3-20261229/af928-audit/text-report.json
+    expected_bytes: 11489
+    sha256: 7ae597e8e5506a71c2cfc83ff8336c62ed57cad0c0f55a3697035b9976bc28a0
+  splits:
+    train:
+      artifacts:
+        records:
+        - records
+        audio_index:
+        - audio-index
+      statistics:
+        count: 1792
+        duration_hours: 10.176222
+        duration_basis: Unique stereo listen.wav SHA256, each dialogue counted once
+          across both channels
+  provenance:
+    audio_construction: tts
+    text_source: tts_script
+    speaker_source: construction
+    listening:
+      status: unknown
+    allowed_uses:
+    - train
+    sources:
+    - emilia@tts-unified-v0.1
+    build:
+      repo: https://git.amphiondev.com/amphion/amphiondata
+      commit: c09ac481fc17c4df418d79b54e73745140e84dfe
+      script: src/amphiondata/duplex/worker.py
+      origin: reconstructed
+      seed: null
+      determinism: statistical
+      command: amphion-data duplex worker "$RECIPE" --roots "$ROOTS" --commit "$COMMIT"
+        --to gate
+      qc: datasets/duplex_multitool/versions/scale-v3-20261229/af928-audit/audit.json
+      evidence:
+      - batches/*/run.lock.json
+      - batches/*/gate.state.json
+      note: Generation pins and seeds are per shard in run.lock.json and effective.yaml.
+        Audit records include each pin. Admission via scripts/duplex/register_pairs.py
+        after isolation. Registration script scripts/duplex/register_pairs.py at 04aeb708edcdd328afaa07f5529d2be16e4c546c.
+    summary: 中英六域双轨工具对话与因果判停切点
+    training_policy: AF-928 approved full paired selection. Legacy diagnostic exports
+      remain unchanged.
+    causal_read: For turn decisions use user[start_sample:cut_sample] and only the
+      cut history, heard_prefix and bg_state. Full scene and timeline are supervision
+      only.
+    eval_isolation: 8fad469f19809243daff7925da181d5f74550dbbc65edcbbbc7d0db40c069546
+    text_check:
+      matched: 0
+      references: 242781
+      unreadable_entries: 68
+- schema_version: dataset-catalog/2.0
+  dataset_id: duplex_multitool
+  version: scale-v4-omni-20261229
+  languages:
+  - zh
+  - en
+  tasks:
+  - full_duplex_dialogue
+  aliases: []
+  artifacts:
+  - name: records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/duplex_multitool/versions/scale-v4-omni-20261229/af928-audit/records.jsonl.gz
+    expected_bytes: 36073218
+    sha256: 3fa73ede673bda423e30bf9d14ac6afaded126c5ed25a8a9f95af4fc9e2fca88
+  - name: audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/duplex_multitool/versions/scale-v4-omni-20261229/af928-audit/audio-index.jsonl.gz
+    expected_bytes: 1147415
+    sha256: f59f8e9e9cc71b8b16df8a1c10f62281717e99fbfb717fd6eb649a9ac67c82e9
+  - name: audit
+    kind: quality-report
+    root_alias: aidc_data
+    relative_path: datasets/duplex_multitool/versions/scale-v4-omni-20261229/af928-audit/audit.json
+    expected_bytes: 14634
+    sha256: 960d973402d2234842a75c459f2e8a7352df19ef279b07e320ce8ceeb74cff24
+  - name: same-text
+    kind: quality-report
+    root_alias: aidc_data
+    relative_path: datasets/duplex_multitool/versions/scale-v4-omni-20261229/af928-audit/text-report.json
+    expected_bytes: 11489
+    sha256: 7ae597e8e5506a71c2cfc83ff8336c62ed57cad0c0f55a3697035b9976bc28a0
+  splits:
+    train:
+      artifacts:
+        records:
+        - records
+        audio_index:
+        - audio-index
+      statistics:
+        count: 10876
+        duration_hours: 63.987333
+        duration_basis: Unique stereo listen.wav SHA256, each dialogue counted once
+          across both channels
+  provenance:
+    audio_construction: tts
+    text_source: tts_script
+    speaker_source: construction
+    listening:
+      status: unknown
+    allowed_uses:
+    - train
+    sources:
+    - emilia@tts-unified-v0.1
+    build:
+      repo: https://git.amphiondev.com/amphion/amphiondata
+      commit: d541409392169f4e8d1dd5dc7e270b3fed1b6a7c
+      script: src/amphiondata/duplex/worker.py
+      origin: reconstructed
+      seed: null
+      determinism: statistical
+      command: amphion-data duplex worker "$RECIPE" --roots "$ROOTS" --commit "$COMMIT"
+        --to gate
+      qc: datasets/duplex_multitool/versions/scale-v4-omni-20261229/af928-audit/audit.json
+      evidence:
+      - batches/*/run.lock.json
+      - batches/*/gate.state.json
+      note: Generation pins and seeds are per shard in run.lock.json and effective.yaml.
+        Audit records include each pin. Admission via scripts/duplex/register_pairs.py
+        after isolation. Registration script scripts/duplex/register_pairs.py at 04aeb708edcdd328afaa07f5529d2be16e4c546c.
+    summary: 中英六域双轨工具对话与因果判停切点
+    training_policy: AF-928 approved full paired selection. Legacy diagnostic exports
+      remain unchanged.
+    causal_read: For turn decisions use user[start_sample:cut_sample] and only the
+      cut history, heard_prefix and bg_state. Full scene and timeline are supervision
+      only.
+    eval_isolation: 8fad469f19809243daff7925da181d5f74550dbbc65edcbbbc7d0db40c069546
+    text_check:
+      matched: 0
+      references: 242781
+      unreadable_entries: 68
+- schema_version: dataset-catalog/2.0
+  dataset_id: duplex_multitool
+  version: v5-disfluency
+  languages:
+  - zh
+  - en
+  tasks:
+  - full_duplex_dialogue
+  aliases: []
+  artifacts:
+  - name: records
+    kind: audio-records
+    root_alias: aidc_data
+    relative_path: datasets/duplex_multitool/versions/v5-disfluency/records.jsonl.gz
+    expected_bytes: 20276
+    sha256: 9c792e1974de58e10ab0138acc923c8cd05b4e47f1e479b129346d6e1724a4e5
+  - name: audio-index
+    kind: audio-index
+    root_alias: aidc_data
+    relative_path: datasets/duplex_multitool/versions/v5-disfluency/audio-index.jsonl.gz
+    expected_bytes: 5360
+    sha256: d31e86a68801027661352ddd10e42971d895cc9417a35af7690ec01b3fef16b9
+  - name: audit
+    kind: quality-report
+    root_alias: aidc_data
+    relative_path: datasets/duplex_multitool/versions/v5-disfluency/audit.json
+    expected_bytes: 6869
+    sha256: e07b20bb0141ed55ca060159cc375e942dda1a51327ad627b5eaeb99b10a1b5d
+  - name: same-text
+    kind: quality-report
+    root_alias: aidc_data
+    relative_path: datasets/duplex_multitool/versions/v5-disfluency/text-report.json
+    expected_bytes: 11489
+    sha256: 7ae597e8e5506a71c2cfc83ff8336c62ed57cad0c0f55a3697035b9976bc28a0
+  - name: asr-full-score
+    kind: quality-report
+    root_alias: aidc_data
+    relative_path: datasets/duplex_multitool/versions/v5-disfluency/ae-full/runs/run-20261230T062239Z-f312c7bf/score.json
+    expected_bytes: 63304
+    sha256: 90bc622d0deb72eeef911b303c70b9bcc1d7d07bb1f041604dd3c203b5a6e48f
+  - name: asr-full-manifest
+    kind: quality-manifest
+    root_alias: aidc_data
+    relative_path: datasets/duplex_multitool/versions/v5-disfluency/full.jsonl
+    expected_bytes: 20956
+    sha256: e59c0a5642218219bc449ee78d5a319097845c0a3e580aba1c1b2dcfdb4a0f50
+  - name: asr-full-predictions
+    kind: quality-report
+    root_alias: aidc_data
+    relative_path: datasets/duplex_multitool/versions/v5-disfluency/ae-full/runs/run-20261230T062239Z-f312c7bf/predictions.jsonl
+    expected_bytes: 35560
+    sha256: b7698fe510823e65000226d1c48391060b2f2cffb4776ca9f78b125f385baf2e
+  - name: asr-repair-score
+    kind: quality-report
+    root_alias: aidc_data
+    relative_path: datasets/duplex_multitool/versions/v5-disfluency/ae-repair/runs/run-20261230T062908Z-2e25a904/score.json
+    expected_bytes: 1880
+    sha256: 4a03d3a4b5820ee058a1ce4327eaf32bf57153c26f6ad7170092aa6d9f61b527
+  - name: asr-repair-manifest
+    kind: quality-manifest
+    root_alias: aidc_data
+    relative_path: datasets/duplex_multitool/versions/v5-disfluency/repair.jsonl
+    expected_bytes: 422
+    sha256: dfb391c3e7c09c364a2671752389ba726556c0a2bb24e15a600aa004ce57d7cd
+  - name: asr-repair-predictions
+    kind: quality-report
+    root_alias: aidc_data
+    relative_path: datasets/duplex_multitool/versions/v5-disfluency/ae-repair/runs/run-20261230T062908Z-2e25a904/predictions.jsonl
+    expected_bytes: 717
+    sha256: 909d2ad67a3f190f27f09524cc925241a29876e3d68d73c557958435ae94bc6e
+  splits:
+    train:
+      artifacts:
+        records:
+        - records
+        audio_index:
+        - audio-index
+      statistics:
+        count: 100
+        duration_hours: 0.139044
+        duration_basis: Distinct physical WAVs, count channels once. Augmentations
+          can share time spans.
+  provenance:
+    audio_construction:
+    - tts
+    - simulated_mix
+    text_source: tts_script
+    speaker_source: construction
+    listening:
+      status: none
+    allowed_uses:
+    - train
+    sources:
+    - duplex_multitool@scale-v4-omni-20261229
+    - duplex_causal@bilingual-v1-20261230
+    - demand@zenodo-1227121-16k-20261023
+    build:
+      repo: https://git.amphiondev.com/amphion/amphiondata
+      commit: 04aeb708edcdd328afaa07f5529d2be16e4c546c
+      script: scripts/duplex/intra_turn.py
+      command: python scripts/duplex/intra_turn.py "$FINGERPRINTS" --batch 10 && python
+        scripts/duplex/package_duplex.py "$FINGERPRINTS" "$OUTPUT" v5
+      seed: 928
+      determinism: statistical
+      origin: recorded
+      qc: datasets/duplex_multitool/versions/v5-disfluency/audit.json
+      note: DUPLEX_ROOTS points to roots.json. Generate FINGERPRINTS with isolation.py.
+        For TTS set DUPLEX_TTS_MODEL to the local Qwen3-TTS-12Hz-0.6B-Base directory.
+    eval_isolation: 8fad469f19809243daff7925da181d5f74550dbbc65edcbbbc7d0db40c069546
+    summary: 中英单轮工具改口与房间底噪
+    method: Single user turn, reference accent metadata only. Dispatch only non-superseded
+      calls.
+    text_check:
+      matched: 0
+      references: 242781
+      unreadable_entries: 68

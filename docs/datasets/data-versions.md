@@ -3716,6 +3716,28 @@ CS-Dialogue 对话中的中英混说语句
 
 - 含派生版本（与源数据可能重叠）
 
+### duplex_causal
+
+中英真人判停、不流畅与模拟旁人干扰
+
+语言：en、zh · 任务：full_duplex_dialogue
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [duplex_causal@bilingual-v1-20261230](../../catalog/duplex_causal.yaml#L1) | 0.6 | 已登记 | 没有 |
+
+### duplex_multitool
+
+中英六域双轨工具对话与因果判停切点
+
+语言：en、zh · 任务：full_duplex_dialogue
+
+| 版本 | 时长（小时） | 口径 | COS |
+|---|---:|---|---|
+| [duplex_multitool@scale-v3-20261229](../../catalog/duplex_multitool.yaml#L1) | 10.2 | 已登记 | 没有 |
+| [duplex_multitool@scale-v4-omni-20261229](../../catalog/duplex_multitool.yaml#L84) | 64.0 | 已登记 | 没有 |
+| [duplex_multitool@v5-disfluency](../../catalog/duplex_multitool.yaml#L167) | 0.1 | 已登记 | 没有 |
+
 ### educs
 
 网络英语教学课中英混说讲解（EduCS）
