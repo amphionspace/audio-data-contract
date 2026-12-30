@@ -1,0 +1,37 @@
+- schema_version: dataset-catalog/2.0
+  dataset_id: maghrebi_ar
+  version: ar-cohere-batch2-20261230
+  languages: [ar]
+  tasks: [asr]
+  artifacts:
+  - name: preparation_state
+    kind: dataset-state
+    root_alias: aidc_data
+    relative_path: datasets/maghrebi_ar/versions/ar-cohere-batch2-20261230/state.json
+  splits: {}
+  provenance:
+    preparation_status: building
+    ready_for_training: false
+    owner: mingdong
+    run_dir: datasets/maghrebi_ar/versions/ar-cohere-batch2-20261230
+    snapshot_date: '2026-12-30'
+    sources:
+    - nasrellahkharroubi/DarijaDz_speech (train, DZ, 51f60134563ce1503ac496635688726c19d454a5)
+    - ArabicSpeech/ADI17 (train, DZ/MA/LY/MR, bfb3990fb38b199806c1f994928d34847e3d10c6)
+    - oddadmix/arabic-audio-collection-tunisian-deep-confessions (train, TN, 73dcdffe8c7c057dc4d55e97481383d88a51dfd7)
+    summary: 马格里布五国阿语候选录音，构建中，未开放训练。
+    description: AF-941 第二批预清洗录音。AF-1313 冻结候选，AF-1322 核验共享副本并预检八片重标计划。待 Cohere 重标、方言复听和新文本隔离。
+    method: 三个来源的训练切分经语种筛查、评测隔离和批内及跨批去重，保留 30,262 段，共 97.26065 小时。19,665 段无原稿。时长按重标前候选片段求和。
+    build:
+      repo: amphion/amphiondata
+      commit: 4d5cfc31ff6cde2046eee68f749584bf7490ee85
+      script: src/amphiondata/cleaning/cohere.py
+      command: python -B -P -m amphiondata acp-clean cohere freeze
+      seed: null
+      determinism: exact
+      note: 使用 AF-1313 的 batch2.py 冻结结果。AMPHIONDATA_BATCH 指向 aidc_data 下的 run_dir，INPUT_SHA256 取自 state.json 的 metadata.input_sha256（2b1d8cca1406a498522dd490634efd58bec1a9f9b64822f48fd4add8f712e7ce）。此命令校验全量音频并冻结分片计划，不执行重标。
+    audio_construction: real_recording
+    text_source: unknown
+    speaker_source: unknown
+    listening: {status: none}
+    allowed_uses: [internal_diagnosis]
